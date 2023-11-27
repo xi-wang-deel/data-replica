@@ -1,9 +1,9 @@
--- stg_data_observability__looker_roles.sql
+-- stg_looker_deel__role.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'data_observability',
+    schema = 'looker_deel',
     tags = ['daily']
   )
 }}
@@ -21,8 +21,12 @@ with final as (
             when role_name in ('admin', 'sub_admin', 'developer', 'edit dashboards') then 64.61
             when role_name in ('user') then 37.48
             when role_name in ('download permission', 'alternate_login', 'viewer') then 3.23
-        end as role_price
-    from {{ source('data_observability', 'looker_roles') }}
+        end as role_price,
+
+        -- Timestamps
+        _fivetran_synced
+    from {{ source('looker', 'role') }}
+    where _fivetran_deleted = false
 )
 
 select *

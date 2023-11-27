@@ -2,16 +2,16 @@ version: 2
 
 models:
 
-  - name: stg_data_observability__looker_users
+  - name: stg_looker_deel__user_role
     description: |
       Data Owner: Analytics Engineering Team
       
       Slack Channel ID: C0514AZSN9Z
       
-      Table for staging looker user data from the data_observability.looker_users source.
+      Table for staging looker user data from the looker.user_role source.
 
     columns:
-      - name: user_id
+      - name: unique_key
         description: ''
         tests:
           - unique

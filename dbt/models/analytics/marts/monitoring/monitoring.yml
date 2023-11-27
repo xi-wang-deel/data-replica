@@ -178,108 +178,67 @@ models:
           description: |
             {{ doc("stg_deel_public_database_model_details__comment") }}
 
-    - name: looker_users
+    - name: dim_looker_users
       description: |
         Data Owner: Analytics Engineering Team
         
         Slack Channel ID: C0514AZSN9Z
   
-        TBD
+        This model is designed to output a row per use in our Looker. 
+        
+        Transformations are performed to include the highest priced role for each user. In addition, we source user metadata from the Deel Org Chart dataset.
 
       columns:
         - name: user_id
           description: |
-            {{ doc("stg_data_observability__looker_users__user_id") }}
+            {{ doc("stg_looker_deel_users__user_id") }}
           tests:
             - unique
             - not_null
 
-        - name: first_name
+        - name: user_email
           description: |
-            {{ doc("stg_data_observability__looker_users__first_name") }}
+            {{ doc("stg_looker_deel_users__email") }}
 
-        - name: last_name
-          description: |
-            {{ doc("stg_data_observability__looker_users__last_name") }}
+        - name: user_name
+          description: 'Name for the Looker user - pulled from internal Deel Org Chart dataset'
 
-        - name: email
-          description: |
-            {{ doc("stg_data_observability__looker_users__email") }}
+        - name: user_job_title
+          description: 'Job title for the Looker user - pulled from internal Deel Org Chart dataset'
 
-        - name: job_title
-          description: |
-            {{ doc("stg_data_observability__looker_users__job_title") }}
+        - name: user_department
+          description: 'Deel department for the Looker user - pulled from internal Deel Org Chart dataset'
 
-        - name: department
-          description: |
-            {{ doc("stg_data_observability__looker_users__department") }}
+        - name: manager_email
+          description: 'Manager email for the Looker user - pulled from internal Deel Org Chart dataset'
 
-        - name: team
-          description: |
-            {{ doc("stg_data_observability__looker_users__team") }}
-
-        - name: subteam
-          description: |
-            {{ doc("stg_data_observability__looker_users__subteam") }}
-
-        - name: last_login_method
-          description: |
-            {{ doc("stg_data_observability__looker_users__last_login_method") }}
-
-        - name: current_session_login_method
-          description: |
-            {{ doc("stg_data_observability__looker_users__current_session_login_method") }}
+        - name: manager_name
+          description: 'Manager name for the Looker user - pulled from internal Deel Org Chart dataset'
 
         - name: highest_value_role_name
-          description: 'Role name for the highest priced role that the user is assigned'
+          description: |
+            {{ doc("int_looker_user_role_price__highest_value_role_name") }}
 
         - name: highest_value_role_price
-          description: 'Price of the most expensive role the user is assigned'
+          description: |
+            {{ doc("int_looker_user_role_price__highest_value_role_price") }}
 
         - name: is_embedded_user
           description: |
-            {{ doc("stg_data_observability__looker_users__is_embedded_user") }}
+            {{ doc("stg_looker_deel__user_credential_embed__is_embedded_user") }}
 
         - name: is_disabled
           description: |
-            {{ doc("stg_data_observability__looker_users__is_disabled") }}
-
-        - name: is_mgmt
-          description: |
-            {{ doc("stg_data_observability__looker_users__is_mgmt") }}
-
-        - name: has_api_credentials
-          description: |
-            {{ doc("stg_data_observability__looker_users__has_api_credentials") }}
+            {{ doc("stg_looker_deel_users__is_disabled") }}
 
         - name: is_presumed_looker_employee
           description: |
-            {{ doc("stg_data_observability__looker_users__is_presumed_looker_employee") }}
+            {{ doc("stg_looker_deel_users__is_presumed_looker_employee") }}
 
         - name: is_verified_looker_employee
           description: |
-            {{ doc("stg_data_observability__looker_users__is_verified_looker_employee") }}
+            {{ doc("stg_looker_deel_users__is_verified_looker_employee") }}
 
-        - name: last_login_date
+        - name: max_login_at
           description: |
-            {{ doc("stg_data_observability__looker_users__last_login_date") }}
-
-        - name: current_session_created_at
-          description: |
-            {{ doc("stg_data_observability__looker_users__current_session_created_at") }}
-
-        - name: current_session_expires_at
-          description: |
-            {{ doc("stg_data_observability__looker_users__current_session_expires_at") }}
-
-        - name: last_updated_at
-          description: |
-            {{ doc("stg_data_observability__looker_users__last_updated_at") }}
-
-        - name: role_ids
-          description: |
-            {{ doc("stg_data_observability__looker_users__role_ids") }}
-
-        - name: group_ids
-          description: |
-            {{ doc("stg_data_observability__looker_users__group_ids") }}
+            {{ doc("stg_looker_deel_users__max_login_at") }}
