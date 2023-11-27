@@ -34,6 +34,8 @@ with final as (
         -- Timestamps
         created_at::timestampntz as created_at,
         updated_at::timestampntz as updated_at,
+        initiated_at::timestampntz as initiated_at,
+        execution_date::timestampntz as execution_date,
 
         -- JSON
         beneficiary_details,

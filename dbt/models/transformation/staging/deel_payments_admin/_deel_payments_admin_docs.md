@@ -56,12 +56,20 @@ Flag to denote if the payment part was manually paid
 Timestamp to denote when the payment part was created
 {% enddocs %}
 
+{% docs stg_deel_payments_admin__payment_request_parts__initiated_at %}
+Timestamp to denote when the payment part was initiated by API
+{% enddocs %}
+
 {% docs stg_deel_payments_admin__payment_request_parts__updated_at %}
 Timestamp to denote when the payment part was updated
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_request_parts__deleted_at %}
 Timestamp to denote when the payment part was deleted
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_request_parts__execution_date %}
+The date when the payment_request_part should be executed to reach the beneficiary's bank account on time
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_request_parts__beneficiary_details %}

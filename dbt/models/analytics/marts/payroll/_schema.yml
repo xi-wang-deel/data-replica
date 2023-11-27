@@ -89,4 +89,14 @@ models:
         description: |
           {{ doc("fact_employee_payroll_cycles__payment_request_created_at") }}
 
+      - name: payment_request_initiated_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_initiated_at") }}
 
+      - name: payment_request_execution_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_execution_date") }}
+
+      - name: payment_request_max_arrival_time
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}
