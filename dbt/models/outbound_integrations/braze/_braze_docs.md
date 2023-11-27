@@ -26,7 +26,7 @@ True if the organization has had a time-off request
 True if the organization has used the workflows feature
 {% enddocs %}
 
-{% docs braze_users__properties %}
+{% docs braze_users__payload %}
 A list of JSONs with all properties that have changed since the last sync. E.g. if the users last_name has changed:
 [{
     "last_name": 'New Last Name'
@@ -38,7 +38,7 @@ The last timestamp when our intermediate table was updated for the user in quest
 was changed in our internal database
 {% enddocs %}
 
-{% docs braze_users__braze_updated_at %}
+{% docs braze_users__updated_at %}
 The last timestamp when the user's row in braze_users was changed. That is, the last time we sent data for this user to 
 Braze
 {% enddocs %}

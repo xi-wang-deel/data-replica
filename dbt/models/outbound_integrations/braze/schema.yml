@@ -217,14 +217,14 @@ models:
         description: |
           {{ doc("deel_public_profile__first_name") }}
 
-      - name: properties
+      - name: payload
         description: |
-          {{ doc("braze_users__properties") }}
+          {{ doc("braze_users__payload") }}
 
       - name: internally_updated_at
         description: |
           {{ doc("braze_users__internally_updated_at") }}
 
-      - name: braze_updated_at
+      - name: updated_at
         description: |
-          {{ doc("braze_users__braze_updated_at") }}
+          {{ doc("braze_users__updated_at") }}

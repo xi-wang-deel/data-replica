@@ -55,7 +55,7 @@ properties_aggregated as (
         first_name,
         array_agg(
             object_delete(object_construct(*), 'USER_ID', 'EMAIL', 'FIRST_NAME', 'INTERNALLY_UPDATED_AT')
-        ) as properties,
+        ) as payload,
         internally_updated_at
     from changed_columns
     group by 1, 2, 3, 5
@@ -65,7 +65,7 @@ final as (
     select
         {{ dbt_utils.surrogate_key(['user_id', 'email', 'first_name']) }} as user_email_name_id,
         *,
-        current_timestamp as braze_updated_at
+        current_timestamp as updated_at
     from properties_aggregated
 )
 
