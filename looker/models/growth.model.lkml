@@ -254,7 +254,8 @@ explore: salesforce_opportunity_line_items {
   relationship: many_to_one
   sql_on: ${salesforce_opportunity_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   fields: [
-      salesforce_opportunities.opportunities_dimensions*
+      salesforce_opportunities.opportunities_dimensions*,
+      salesforce_opportunities.win_ratio
     ]
   }
   join: salesforce_accounts {
