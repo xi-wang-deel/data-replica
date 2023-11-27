@@ -2,6 +2,7 @@ connection: "snowflake_analytics"
 
 # Standard includes
 include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_postgres_rds/base/*.view.lkml"
 include: "../views/dbt_postgres_rds/refined/*.view.lkml"
@@ -1422,6 +1423,13 @@ explore: organization {
     type: left_outer
     sql_on: ${organization.organization_id} = ${dim_organization_document_status.organization_id};;
     relationship: one_to_many
+  }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Account Owner - Direct Manager"
+    type: left_outer
+    relationship: many_to_many
+    sql_on:  ${dim_deel_org_chart_relationships.child_profile_work_email} = ${organization.account_owner_email} ;;
   }
 
 }
