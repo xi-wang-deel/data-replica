@@ -13,7 +13,7 @@ with all_payments as (
         pr.beneficiary_id as contract_oid,
         min(pr.request_created_at) as payment_request_created_at,
         max(prp.initiated_at) as payment_request_initiated_at,
-        max(pr.request_updated_at) as payment_request_completed_at,
+        max(case when pr.status = 'COMPLETED' then pr.request_updated_at end) as payment_request_completed_at,
         max(prp.execution_date) as payment_request_execution_date,
         max(pr.max_arrival_time) as payment_request_max_arrival_time
     from
@@ -24,7 +24,6 @@ with all_payments as (
             on pp.payout_package_id = pr.payout_package_id
         left join {{ ref('stg_deel_payments_admin__payment_request_parts') }} as prp
             on pr.request_id = prp.payment_request_id
-    where pr.status = 'COMPLETED'
     group by 1, 2
 ),
 
