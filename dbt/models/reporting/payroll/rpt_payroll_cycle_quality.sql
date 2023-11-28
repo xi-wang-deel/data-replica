@@ -210,8 +210,8 @@ final as (
         -- Custom Booleans for Summary Metrics
         coalesce(pc.count_payslips = pc.count_payslips_published_on_time, false) as was_cycle_ontime,
         coalesce(
-            count_payslips_deleted_after_publishing = 0
-            and count_payslips_with_items_adjusted_within_7_day_window = 0,
+            coalesce(pc.count_payslips_deleted_after_publishing, 0) = 0
+            and coalesce(adj.count_payslips_with_items_adjusted_within_7_day_window, 0) = 0,
             false
         ) as was_cycle_accurate,
         coalesce(count_pcc_messages_per_cycle > 0, false) as has_customer_contact
