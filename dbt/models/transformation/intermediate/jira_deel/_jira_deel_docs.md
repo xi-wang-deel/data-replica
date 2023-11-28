@@ -955,6 +955,27 @@ Source: JIRA  - customfield_11343 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gsc_peo_request_type %}
+GSC Service Desk: What your request is related to? - 
+label: Request Type - PEO  - 
+Source: JIRA  - customfield_14172 - 
+Business Owner: natalia.lukianenko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_peo_case_chosen %}
+GSC Service Desk: Case Chosen  - 
+label: Case Chosen  - 
+Source: JIRA  - customfield_14173 - 
+Business Owner: natalia.lukianenko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_peo_preferred_go_live_date %}
+GSC Service Desk: Preferred Go-Live Date  - 
+label: Preferred Start Date - 
+Source: JIRA  - customfield_14174 - 
+Business Owner: natalia.lukianenko@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 
