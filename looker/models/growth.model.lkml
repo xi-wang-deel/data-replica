@@ -90,7 +90,6 @@ explore: inbound_leads {
 
 explore: salesforce_opportunities {
   label: "Salesforce Opportunities"
-  fields: [win_ratio]
 
   join: opportunity_owner_opportunity_creation {
     view_label: "User: Opportunity Owner - Opportunity Creation"
