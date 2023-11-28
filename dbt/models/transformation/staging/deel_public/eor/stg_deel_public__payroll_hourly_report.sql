@@ -10,8 +10,9 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['payrollid', 'hourlyreportid']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['payrollid', 'hourlyreportid']) }} as unique_key,
         payrollid as payroll_id,
+        payrollid as payroll_id_2,
         hourlyreportid as hourly_report_id,
         _fivetran_deleted,
         _fivetran_synced

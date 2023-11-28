@@ -303,7 +303,8 @@ union_categories as (--joining all products together
 
 final as (
     select distinct
-        {{ dbt_utils.surrogate_key(['uc.analysed_month','uc.organization_id', 'uc.revenue_category']) }} as revops_monthly_product_metrics_id,
+        {{ dbt_utils.generate_surrogate_key(['uc.analysed_month','uc.organization_id', 'uc.revenue_category']) }}
+            as revops_monthly_product_metrics_id,
         uc.analysed_month,
         uc.organization_id,
         do.account_id,

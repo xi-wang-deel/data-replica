@@ -67,7 +67,7 @@ invoices_paid_by_target_date as ( -- gather all invoices type payment, and paid 
 final as ( -- join org, opp, and contract data into final table - at contract level
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['o.organization_id', 'o.pts_target_first_payment_date', 'c.contract_id']) }} as pts_contracts_id,
+        {{ dbt_utils.generate_surrogate_key(['o.organization_id', 'o.pts_target_first_payment_date', 'c.contract_id']) }} as pts_contracts_id,
         o.organization_id,
         c.contract_id,
 

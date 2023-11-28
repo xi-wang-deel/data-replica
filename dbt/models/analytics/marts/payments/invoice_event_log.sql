@@ -144,7 +144,7 @@ union_invoices_and_line_items as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key([
+        {{ dbt_utils.generate_surrogate_key([
             'events.invoice_id',
             'events.hourly_report_id',
             'events.event_type',

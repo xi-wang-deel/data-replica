@@ -50,7 +50,7 @@ cross_join as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['cross_join.custom_data_reports_id', 'cross_join.column_type']) }} as dim_custom_data_reports_id,
+        {{ dbt_utils.generate_surrogate_key(['cross_join.custom_data_reports_id', 'cross_join.column_type']) }} as dim_custom_data_reports_id,
         cross_join.*,
         iff(favorite_data_reports.report_id is not null, true, false) as is_favorite
     from cross_join

@@ -10,7 +10,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['eor_id', 'health_provider_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['eor_id', 'health_provider_id']) }} as unique_key,
         eor_id,
         health_provider_id,
         _fivetran_deleted,

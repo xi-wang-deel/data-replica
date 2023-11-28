@@ -167,7 +167,7 @@ select
     p.valid_to,
     p.updated_at,
     count(*) over (partition by d.date, p.profile_id, p.profile_type order by p.profile_id) as team_count,
-    {{ dbt_utils.surrogate_key(['d.date', 'p.profile_id', 'p.team_id', 'p.profile_type']) }} as daily_key
+    {{ dbt_utils.generate_surrogate_key(['d.date', 'p.profile_id', 'p.team_id', 'p.profile_type']) }} as daily_key
 from
     profiles p
     join {{ ref('dim_date') }} d

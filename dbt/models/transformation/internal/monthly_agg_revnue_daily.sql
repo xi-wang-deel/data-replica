@@ -25,7 +25,7 @@ select
     total_revenue_usd,
     rev_month,
     revenue_stream_id,
-{{ dbt_utils.surrogate_key(['ingestion_date', 'rev_month']) }} as daily_unique_key
+{{ dbt_utils.generate_surrogate_key(['ingestion_date', 'rev_month']) }} as daily_unique_key
 from cte_agg
 
 

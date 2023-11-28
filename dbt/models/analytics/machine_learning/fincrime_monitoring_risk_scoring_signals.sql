@@ -20,7 +20,7 @@ select
     a.is_active,
     a.created_at,
     a.updated_at,
-    {{ dbt_utils.surrogate_key(['a.type', 'a.logical_group', 'a.variable_name', 'a.rule', 'a.is_active']) }} as monitoring_key
+    {{ dbt_utils.generate_surrogate_key(['a.type', 'a.logical_group', 'a.variable_name', 'a.rule', 'a.is_active']) }} as monitoring_key
 from values -- noqa
     (1, 'Contractor-EOR-Client', 'account_verification', 'SCORE_USER_VERIFIED', 'If the user is currently at a stage later than validation a point is deducted', true, '2023-06-01', current_timestamp),
     (2, 'Contractor-EOR-Client', 'account_verification', 'SCORE_RECENT', 'If the profile is less than 1 month old then a point is added, otherwise a point is deducted', true, '2023-06-01', current_timestamp),
@@ -111,5 +111,5 @@ from values -- noqa
 
 as a (rule_id, type, logical_group, variable_name, rule, is_active, created_at, updated_at)
 {% if is_incremental() %}
-where not exists (select 1 as v from {{ this }} i where i.rule_id = a.rule_id and i.monitoring_key = {{ dbt_utils.surrogate_key(['a.type', 'a.logical_group', 'a.variable_name', 'a.rule', 'a.is_active']) }})
+where not exists (select 1 as v from {{ this }} i where i.rule_id = a.rule_id and i.monitoring_key = {{ dbt_utils.generate_surrogate_key(['a.type', 'a.logical_group', 'a.variable_name', 'a.rule', 'a.is_active']) }})
 {% endif %}

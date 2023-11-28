@@ -18,7 +18,7 @@ with rank_order as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['wav.id', 'wav.status']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['wav.id', 'wav.status']) }} as unique_key,
         wav.id,
         wav.status,
         min(

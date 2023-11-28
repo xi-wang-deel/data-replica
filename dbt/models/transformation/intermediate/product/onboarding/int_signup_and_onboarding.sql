@@ -49,7 +49,7 @@ getting_onboarding_steps as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['profile_id' , 'profile_type', 'current_step']) }} as profile_step_id,
+        {{ dbt_utils.generate_surrogate_key(['profile_id' , 'profile_type', 'current_step']) }} as profile_step_id,
         *
     from getting_onboarding_steps
 )

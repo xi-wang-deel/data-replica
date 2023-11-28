@@ -51,7 +51,7 @@ dim_treasury_account as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['transactions_snapshot.financial_transaction_id', 'dim_date.date_time', 'transactions_snapshot.reconciliation_id']) }} as surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['transactions_snapshot.financial_transaction_id', 'dim_date.date_time', 'transactions_snapshot.reconciliation_id']) }} as surrogate_key,
         transactions_snapshot.financial_account_id,
         transactions_snapshot.reconciliation_id,
         transactions_snapshot.financial_transaction_id,

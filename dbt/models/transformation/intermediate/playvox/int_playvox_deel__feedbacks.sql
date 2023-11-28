@@ -6,7 +6,7 @@
 
 select
     --Primary Key
-    {{ dbt_utils.surrogate_key(['ef.evaluation_id', 'ef.answer_id' , 'ef.feedback_id', 'sf.value']) }} as feedback_key,
+    {{ dbt_utils.generate_surrogate_key(['ef.evaluation_id', 'ef.answer_id' , 'ef.feedback_id', 'sf.value']) }} as feedback_key,
 
     -- IDs
     ef.feedback_id,

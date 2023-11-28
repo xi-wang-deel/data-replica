@@ -87,7 +87,7 @@ any_equipments as (
 final as (
 
     select
-        {{ dbt_utils.surrogate_key(['d.date','a.any_equipment_id', 'h.hofy_equipment_id', 'p.provided_equipment_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date','a.any_equipment_id', 'h.hofy_equipment_id', 'p.provided_equipment_id']) }} as unique_key,
 
         d.date,
         d.is_month_last_day_or_now,

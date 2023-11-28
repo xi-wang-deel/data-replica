@@ -48,7 +48,7 @@ number_contracts as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['c.analysed_month', 'c.contract_first_month', 'c.is_mobility']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['c.analysed_month', 'c.contract_first_month', 'c.is_mobility']) }} as unique_key,
         c.contract_first_month,
         c.analysed_month,
         c.is_mobility,

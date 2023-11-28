@@ -51,7 +51,7 @@ max_month_per_client as ( -- grab first record per client
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['mcb.month_date', 'mcb.profile_id', 'mcb.organization_id']) }} as client_revenues_monthly_id,
+        {{ dbt_utils.generate_surrogate_key(['mcb.month_date', 'mcb.profile_id', 'mcb.organization_id']) }} as client_revenues_monthly_id,
         mcb.month_date,
         mcb.profile_id,
         mcb.organization_id,

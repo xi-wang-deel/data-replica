@@ -19,6 +19,6 @@ select distinct
     nullif(component, '') as component,
     current_timestamp as db_updated_at,
     platform_type as platform,
-    {{ dbt_utils.surrogate_key(['scorecard_id', 'question_id', 'platform']) }} as scorecard_question_key
+    {{ dbt_utils.generate_surrogate_key(['scorecard_id', 'question_id', 'platform']) }} as scorecard_question_key
 from
     {{ source('api', 'playvox_scorecards_sections_questions') }}

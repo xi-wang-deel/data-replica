@@ -61,7 +61,7 @@ with base as (
 )
 
 select
-    b.{{ dbt_utils.surrogate_key(['b.session_date', 'b.domain', 'b.country', 'b.destination_url', 'b.channel_group',
+    b.{{ dbt_utils.generate_surrogate_key(['b.session_date', 'b.domain', 'b.country', 'b.destination_url', 'b.channel_group',
         'b.channel', 'b.source', 'b.medium', 'b.campaign']) }}
         as pk,
     b.session_date,

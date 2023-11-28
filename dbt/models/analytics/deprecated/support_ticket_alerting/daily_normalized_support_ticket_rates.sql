@@ -32,7 +32,7 @@ daily_active_profiles as (
 
 daily_normalized_support_ticket_rates as (
     select
-        {{ dbt_utils.surrogate_key(['daily_active_profiles.date',
+        {{ dbt_utils.generate_surrogate_key(['daily_active_profiles.date',
                                    'daily_zd_support_tickets_per_root_cause.last_chat_load_root_cause',
                                    'daily_zd_support_tickets_per_root_cause.root_cause_team']) }} as daily_normalized_support_ticket_rate_id,
         daily_active_profiles.date,

@@ -173,7 +173,7 @@ int_union as (
 final as (
     select
         -- Primary Key
-        {{ dbt_utils.surrogate_key(['integration_id', 'type', 'created_at']) }} as surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['integration_id', 'type', 'created_at']) }} as surrogate_key,
 
         -- Foreign Keys
         integration_id,

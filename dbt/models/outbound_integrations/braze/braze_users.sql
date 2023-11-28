@@ -63,7 +63,7 @@ properties_aggregated as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['user_id', 'email', 'first_name']) }} as user_email_name_id,
+        {{ dbt_utils.generate_surrogate_key(['user_id', 'email', 'first_name']) }} as user_email_name_id,
         *,
         current_timestamp as updated_at
     from properties_aggregated

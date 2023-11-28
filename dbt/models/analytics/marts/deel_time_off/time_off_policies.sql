@@ -12,7 +12,7 @@
 
 with final as (
     select distinct
-        {{ dbt_utils.surrogate_key(['p.policy_id', 'pwt.worker_type', 'pa.policy_country']) }} as time_off_policies_id,
+        {{ dbt_utils.generate_surrogate_key(['p.policy_id', 'pwt.worker_type', 'pa.policy_country']) }} as time_off_policies_id,
         p.policy_id,
         p.policy_type_id,
         p.organization_id,

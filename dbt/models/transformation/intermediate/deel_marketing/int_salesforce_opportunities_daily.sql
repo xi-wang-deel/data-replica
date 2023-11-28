@@ -18,7 +18,7 @@ with opportunities as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['id', 'partition_date']) }} as opportunity_date_id,
+        {{ dbt_utils.generate_surrogate_key(['id', 'partition_date']) }} as opportunity_date_id,
         id as opportunity_id,
         partition_date,
         owner_id as opportunity_owner_id,

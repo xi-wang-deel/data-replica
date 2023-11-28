@@ -244,7 +244,7 @@ union_2022_to_2023 as (
 
 select
     distinct
-    {{ dbt_utils.surrogate_key(['merged.event_type', 'merged.eor_contract_id', 'merged.event_timestamp']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['merged.event_type', 'merged.eor_contract_id', 'merged.event_timestamp']) }} as unique_key,
     merged.event_type,
     merged.eor_contract_id,
     merged.contract_id,
@@ -281,7 +281,7 @@ union all
 
 select
     distinct
-    {{ dbt_utils.surrogate_key(['merged.event_type', 'merged.eor_contract_id', 'merged.event_timestamp']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['merged.event_type', 'merged.eor_contract_id', 'merged.event_timestamp']) }} as unique_key,
     merged.event_type,
     merged.eor_contract_id,
     merged.contract_id,

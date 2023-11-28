@@ -22,7 +22,7 @@ with group_by_step as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['termination_details_id', 'action']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['termination_details_id', 'action']) }} as unique_key,
         termination_details_id,
         action,
         is_current_step,

@@ -85,7 +85,7 @@ where max_length = values_length
 )
 
 select
-    {{ dbt_utils.surrogate_key(['org.name', 'r.day']) }} as pk,
+    {{ dbt_utils.generate_surrogate_key(['org.name', 'r.day']) }} as pk,
     org.name,
     org.account_owner,
     org.company_size_segment,

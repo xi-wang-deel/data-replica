@@ -146,7 +146,7 @@ new_properties as (
 with_key as (
     select
         *,
-        {{ dbt_utils.surrogate_key([
+        {{ dbt_utils.generate_surrogate_key([
             'poc_profile_id',
             'poc_email',
             'poc_first_name',

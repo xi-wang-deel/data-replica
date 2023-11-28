@@ -51,7 +51,7 @@ employees_in_paycycle as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['e.contract_oid','e.payroll_event_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['e.contract_oid','e.payroll_event_id']) }} as unique_key,
         e.payroll_legal_entity_id,
         e.payroll_event_id,
         e.cycle_start_date,

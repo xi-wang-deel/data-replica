@@ -11,6 +11,6 @@ select
     author_id,
     channel,
     created_at,
-    {{ dbt_utils.surrogate_key(['audit_id', 'ticket_id']) }} as audit_key
+    {{ dbt_utils.generate_surrogate_key(['audit_id', 'ticket_id']) }} as audit_key
 from
     {{ source('api', 'zd_ticket_audit') }}

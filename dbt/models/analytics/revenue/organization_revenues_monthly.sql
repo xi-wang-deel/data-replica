@@ -51,7 +51,7 @@ max_month_per_org as ( -- get first record per organization
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['mob.month_date', 'mob.organization_id']) }} as organization_revenues_monthly_id,
+        {{ dbt_utils.generate_surrogate_key(['mob.month_date', 'mob.organization_id']) }} as organization_revenues_monthly_id,
         mob.month_date,
         mob.organization_id,
         mob.month_date = mmpo.max_month_date as is_latest_month,

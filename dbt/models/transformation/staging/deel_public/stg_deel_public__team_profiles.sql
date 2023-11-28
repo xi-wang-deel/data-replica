@@ -10,7 +10,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['profileid', 'teamid']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['profileid', 'teamid']) }} as unique_key,
         profileid as profile_id,
         teamid as team_id,
         role,

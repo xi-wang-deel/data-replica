@@ -96,7 +96,7 @@ vo_unioned as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['vo.vitally_object_id', 'vo.organization_combined', 'vad.email', 'vo.leaderboard_type']) }} as cs_leaderboard_id,
+        {{ dbt_utils.generate_surrogate_key(['vo.vitally_object_id', 'vo.organization_combined', 'vad.email', 'vo.leaderboard_type']) }} as cs_leaderboard_id,
         vo.organization_combined as organization_id,
         vo.vitally_object_id,
         vo.category_id,

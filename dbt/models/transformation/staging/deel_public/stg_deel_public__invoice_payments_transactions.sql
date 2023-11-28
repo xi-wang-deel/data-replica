@@ -10,7 +10,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['invoice_id', 'payments_transaction_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'payments_transaction_id']) }} as unique_key,
         invoice_id,
         payments_transaction_id,
         null as deleted_at,

@@ -120,7 +120,7 @@ child_invoice_total_amount as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['i.invoice_id','i.client_profile_id','i.organization_id','t.financial_account_id',
+        {{ dbt_utils.generate_surrogate_key(['i.invoice_id','i.client_profile_id','i.organization_id','t.financial_account_id',
                                     't.reconciliation_id', 't.deel_platform_type']) }} as payin_id,
         i.invoice_id,
         i.invoice_oid,

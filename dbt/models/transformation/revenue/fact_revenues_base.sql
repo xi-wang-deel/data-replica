@@ -1994,7 +1994,7 @@ final as (
                 and manual_shift.revenue_stream_id = revenue_union.revenue_stream_id then true
             else false
         end as is_revenue_switched,
-        {{ dbt_utils.surrogate_key(
+        {{ dbt_utils.generate_surrogate_key(
             ['revenue_union.transaction_id',
             'revenue_union.invoice_id',
             'revenue_union.contract_id',

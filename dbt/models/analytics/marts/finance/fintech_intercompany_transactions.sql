@@ -84,7 +84,7 @@ receiver as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['buyer.buyer_tms_transaction_id', 'receiver.receiver_tms_transaction_id']) }}
+        {{ dbt_utils.generate_surrogate_key(['buyer.buyer_tms_transaction_id', 'receiver.receiver_tms_transaction_id']) }}
             as intercompany_transaction_id,
         buyer.buyer_tms_transaction_id,
         receiver.receiver_tms_transaction_id,

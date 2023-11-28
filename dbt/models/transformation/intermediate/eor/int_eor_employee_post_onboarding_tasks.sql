@@ -35,7 +35,7 @@ with eor_onboarding_tasks as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['eor_contract_id', 'task_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['eor_contract_id', 'task_name']) }} as unique_key,
         eor_contract_id,
         updated_at,
         task_name,

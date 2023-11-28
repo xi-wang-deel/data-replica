@@ -101,7 +101,7 @@ sessions as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['session_date',
+        {{ dbt_utils.generate_surrogate_key(['session_date',
                                     'device_id',
                                     'session_id']
                                   ) }} as session_date_id,

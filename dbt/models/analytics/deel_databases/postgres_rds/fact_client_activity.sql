@@ -269,8 +269,10 @@ first_full_outer as (
 
 select
         -- Primary key
-    {{ dbt_utils.surrogate_key(['coalesce(ffo.day, cip.date)', 'coalesce(ffo.client_id, cip.client_id)',
-        'coalesce(ffo.organization_id, cip.organization_id)']) }}
+    {{ dbt_utils.generate_surrogate_key(
+        ['coalesce(ffo.day, cip.date)',
+         'coalesce(ffo.client_id, cip.client_id)',
+         'coalesce(ffo.organization_id, cip.organization_id)']) }}
         as key,
     -- Groupings, should only duplicate columns here
     coalesce(ffo.day, cip.date) as day,

@@ -5,7 +5,7 @@
 ) }}
 
 select distinct
-    {{ dbt_utils.surrogate_key(['recipient', 'email_campaign_id']) }} as email_id,
+    {{ dbt_utils.generate_surrogate_key(['recipient', 'email_campaign_id']) }} as email_id,
     ev.id as event_id,
     ev.created as event_created_at,
     ev.type as event_type,

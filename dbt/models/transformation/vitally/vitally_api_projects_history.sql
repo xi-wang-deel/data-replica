@@ -8,7 +8,7 @@
 with final as (
     select
         current_date as partition_date,
-        {{ dbt_utils.surrogate_key(['project_id', 'partition_date']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['project_id', 'partition_date']) }} as unique_key,
         project_id,
         created_at,
         actual_completion_date,

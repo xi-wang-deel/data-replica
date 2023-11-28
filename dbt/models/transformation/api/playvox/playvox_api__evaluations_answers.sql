@@ -17,6 +17,6 @@ select distinct
     nullif(feedback, '') as feedback,
     current_timestamp as db_updated_at,
     platform_type as platform,
-    {{ dbt_utils.surrogate_key(['answer_id', 'evaluation_id', 'section_id', 'question_id', 'platform']) }} as answer_key
+    {{ dbt_utils.generate_surrogate_key(['answer_id', 'evaluation_id', 'section_id', 'question_id', 'platform']) }} as answer_key
 from
     {{ source('api', 'playvox_evaluations_sections_answers') }}

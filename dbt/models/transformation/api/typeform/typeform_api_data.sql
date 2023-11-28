@@ -8,7 +8,7 @@
 ) }}
 
 select 
-    {{ dbt_utils.surrogate_key(['response_id', 'field_id']) }} as unique_record_id,
+    {{ dbt_utils.generate_surrogate_key(['response_id', 'field_id']) }} as unique_record_id,
     response_id,
     field_id as answer_field_id,
     field_type as answer_field_type,

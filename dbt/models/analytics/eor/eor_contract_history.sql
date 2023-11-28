@@ -24,7 +24,7 @@ with eor_sow_history as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['eor_contract_id', 'updated_at']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['eor_contract_id', 'updated_at']) }} as unique_key,
     eor_contract_id,
     updated_at,
     case when previous_employee_legal_name != employee_legal_name then object_construct(previous_employee_legal_name, employee_legal_name) end as employee_legal_name_changed,

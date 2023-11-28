@@ -366,7 +366,7 @@ last_month_revenue_per_org as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.period', 'f.country', 'f.channel']) }} as pk,
+    {{ dbt_utils.generate_surrogate_key(['f.period', 'f.country', 'f.channel']) }} as pk,
     f.period,
     f.region,
     f.tier,

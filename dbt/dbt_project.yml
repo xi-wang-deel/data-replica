@@ -79,7 +79,6 @@ query-comment:
   comment: '{{ dbt_snowflake_monitoring.get_query_comment(node) }}'
   append: true # Snowflake removes prefixed comments.
 
-
 vars:
   lookup_date: null # Lookup date variable used in the dat_snapshot() macro. E.g: --vars '{"lookup_date": "2021-12-28 06:50:00"}'
   raw_db: DEV_RAW

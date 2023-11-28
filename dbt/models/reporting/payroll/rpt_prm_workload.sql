@@ -259,7 +259,7 @@ gp_onboarding as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['mct.country_name', 'mct.date_month']) }} as date_country_key,
+        {{ dbt_utils.generate_surrogate_key(['mct.country_name', 'mct.date_month']) }} as date_country_key,
         -- Strings
         mct.country_code,
         mct.country_name,

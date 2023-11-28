@@ -8,7 +8,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['ec.eor_contract_id', 'cr.contract_requirement_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ec.eor_contract_id', 'cr.contract_requirement_id']) }} as unique_key,
         ec.eor_contract_id,
         ec.employee_profile_id,
         cr.contract_requirement_id,

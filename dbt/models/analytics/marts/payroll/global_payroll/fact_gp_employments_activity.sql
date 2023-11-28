@@ -51,7 +51,7 @@ gp_payroll_event as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['dim_date.date', 'gp_employments.contract_oid']) }} as _surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'gp_employments.contract_oid']) }} as _surrogate_key,
         gp_employments.employment_id,
         gp_employments.contract_oid,
         gp_payroll_event.payroll_event_id,

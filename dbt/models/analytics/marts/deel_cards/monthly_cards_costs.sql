@@ -13,7 +13,7 @@ select
 
     -- IDs
     contractor_profile_id as contractor_id,
-    {{ dbt_utils.surrogate_key(['month', 'contractor_id']) }} as primary_key,
+    {{ dbt_utils.generate_surrogate_key(['month', 'contractor_id']) }} as primary_key,
 
     -- Strings
 

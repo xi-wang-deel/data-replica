@@ -36,7 +36,7 @@ website_data as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['c.name', 'c.day']) }} as pk,
+    {{ dbt_utils.generate_surrogate_key(['c.name', 'c.day']) }} as pk,
     c.name,
     c.day,
     sum(c.sent_count) as sent,

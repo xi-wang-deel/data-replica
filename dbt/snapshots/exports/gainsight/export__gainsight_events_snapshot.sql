@@ -564,7 +564,7 @@
     )
 
     select
-        {{ dbt_utils.surrogate_key(['event', 'tech_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['event', 'tech_id']) }} as unique_key,
         event,
         timestamp,
         organization_id,

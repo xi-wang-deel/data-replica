@@ -51,7 +51,7 @@ count_processing_per_parent as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['br.profile_id', 'br.invoice_id']) }} as invoice_report_base_id,
+        {{ dbt_utils.generate_surrogate_key(['br.profile_id', 'br.invoice_id']) }} as invoice_report_base_id,
         br.organization_id,
         br.team_id,
         br.eor_team_id,

@@ -95,7 +95,7 @@ document_has_been_viewed as (
 final as (
     select
             --worker document requirements
-        {{ dbt_utils.surrogate_key([
+        {{ dbt_utils.generate_surrogate_key([
             'all_docs.worker_document_requirement_id',
             'cl_tem.template_id',
             'c_files.file_id',

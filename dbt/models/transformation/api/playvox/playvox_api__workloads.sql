@@ -30,6 +30,6 @@ select distinct
     nullif(updated_at, '')::timestamp_tz as updated_at,
     current_timestamp as db_updated_at,
     platform_type as platform,
-    {{ dbt_utils.surrogate_key(['workload_id', 'platform']) }} as distinct_key_column
+    {{ dbt_utils.generate_surrogate_key(['workload_id', 'platform']) }} as distinct_key_column
 from
     {{ source('api', 'playvox_workloads') }}

@@ -57,6 +57,6 @@ select distinct
     current_timestamp as db_updated_at,
     reference,
     platform_type as platform,
-    {{ dbt_utils.surrogate_key(['evaluation_id', 'platform']) }} as distinct_key_column
+    {{ dbt_utils.generate_surrogate_key(['evaluation_id', 'platform']) }} as distinct_key_column
 from
     {{ source('api', 'playvox_evaluations') }}

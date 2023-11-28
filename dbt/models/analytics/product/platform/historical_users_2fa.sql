@@ -92,7 +92,7 @@ final_logic_for_trusted_devices as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['user_id', 'spine_date']) }} as historical_user_2fa_id,
+        {{ dbt_utils.generate_surrogate_key(['user_id', 'spine_date']) }} as historical_user_2fa_id,
         spine_date,
         user_id,
         is_2fa_enabled,

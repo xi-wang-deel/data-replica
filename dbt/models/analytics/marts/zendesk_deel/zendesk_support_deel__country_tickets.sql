@@ -102,7 +102,7 @@ final as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['zendesk_employee_country','month']) }} as country_ticket_id,
+    {{ dbt_utils.generate_surrogate_key(['zendesk_employee_country','month']) }} as country_ticket_id,
     month,
     zendesk_employee_country,
     coalesce(tickets, 0) as total_tickets,

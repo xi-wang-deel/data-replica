@@ -63,7 +63,7 @@ monthly_active_contracts as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['dim_date.calendar_date', 'payroll_qa_flag.flag_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['dim_date.calendar_date', 'payroll_qa_flag.flag_id']) }} as unique_key,
         payroll_qa_flag.flag_id,
         payroll_qa_flag.public_id,
         payroll_qa_flag.legal_entity_id,

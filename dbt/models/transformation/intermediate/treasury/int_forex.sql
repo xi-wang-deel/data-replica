@@ -18,7 +18,7 @@ with conversion as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['conversion_date', 'from_currency', 'to_currency']) }} as forex_id,
+    {{ dbt_utils.generate_surrogate_key(['conversion_date', 'from_currency', 'to_currency']) }} as forex_id,
 
     conversion_date,
     from_currency,

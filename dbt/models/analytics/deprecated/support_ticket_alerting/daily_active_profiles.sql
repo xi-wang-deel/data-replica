@@ -166,7 +166,7 @@ daily_contract_activity_unioned as (
 
 daily_aggregated_activity as (
     select
-        {{ dbt_utils.surrogate_key(['date', 'email']) }} as daily_active_profile_id, -- TODO: check if we have null emails
+        {{ dbt_utils.generate_surrogate_key(['date', 'email']) }} as daily_active_profile_id, -- TODO: check if we have null emails
 
         date,
         email,

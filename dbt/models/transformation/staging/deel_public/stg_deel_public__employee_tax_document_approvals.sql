@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['user_id', 'employee_tax_document_id']) }} as employee_tax_document_approval_id,
+        {{ dbt_utils.generate_surrogate_key(['user_id', 'employee_tax_document_id']) }} as employee_tax_document_approval_id,
         user_id,
         employee_tax_document_id,
 

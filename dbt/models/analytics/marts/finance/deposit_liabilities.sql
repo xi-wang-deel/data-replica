@@ -83,8 +83,7 @@ final as (
     select *
     from gp
 )
-
 select
-    {{ dbt_utils.surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'hourly_report_id']) }} as deposits_liability_key,
+    {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'hourly_report_id']) }} as deposits_liability_key,
     *
 from final

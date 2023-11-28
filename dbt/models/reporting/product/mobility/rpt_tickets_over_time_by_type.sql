@@ -127,6 +127,6 @@ final as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['id', 'type']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['id', 'type']) }} as unique_key,
     *
 from final

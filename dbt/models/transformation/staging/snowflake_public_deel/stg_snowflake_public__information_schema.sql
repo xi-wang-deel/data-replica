@@ -36,7 +36,7 @@ with final as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['db', 'table_schema', 'table_name']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['db', 'table_schema', 'table_name']) }} as unique_key,
     concat(db, '.', table_schema, '.', table_name) as reference,
     *
 from final

@@ -103,7 +103,7 @@ pivoted as (
 )
 
 select
-    u.{{ dbt_utils.surrogate_key(['u.date', 'u.country_code', 'u.company_size', 'u.channel', 'u.campaign', 'u.ad', 'u.owner_id']) }} as pk,
+    u.{{ dbt_utils.generate_surrogate_key(['u.date', 'u.country_code', 'u.company_size', 'u.channel', 'u.campaign', 'u.ad', 'u.owner_id']) }} as pk,
     u.date,
     u.country_code,
     u.campaign_region,

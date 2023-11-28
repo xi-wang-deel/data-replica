@@ -18,7 +18,7 @@ with int_cs_csat_typeform as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['profile_id', 'organization_id']) }} as profile_latest_id,
+        {{ dbt_utils.generate_surrogate_key(['profile_id', 'organization_id']) }} as profile_latest_id,
         profile_id,
         organization_id,
 

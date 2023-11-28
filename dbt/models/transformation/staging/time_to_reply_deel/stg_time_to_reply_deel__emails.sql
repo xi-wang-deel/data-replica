@@ -22,7 +22,7 @@ with transformed_emails as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['dt', '_line']) }} as timetoreply_id,
+        {{ dbt_utils.generate_surrogate_key(['dt', '_line']) }} as timetoreply_id,
         _line,
 
         -- Strings

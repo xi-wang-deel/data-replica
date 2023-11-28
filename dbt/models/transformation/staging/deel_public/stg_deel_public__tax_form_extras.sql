@@ -10,7 +10,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['taxyear', 'legalentityid','contractorid']) }} as tax_form_extras_id,
+        {{ dbt_utils.generate_surrogate_key(['taxyear', 'legalentityid','contractorid']) }} as tax_form_extras_id,
         legalentityid as legal_entity_id,
         contractorid as contractor_id,
         taxyear as tax_year,

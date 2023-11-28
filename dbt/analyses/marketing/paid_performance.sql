@@ -179,7 +179,7 @@ final_table as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.channel_group', 'f.channel', 'f.campaign']) }} as pk,
+    {{ dbt_utils.generate_surrogate_key(['f.day', 'f.channel_group', 'f.channel', 'f.campaign']) }} as pk,
     f.day,
     f.channel_group,
     f.channel,

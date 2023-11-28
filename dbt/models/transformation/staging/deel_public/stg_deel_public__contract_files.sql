@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['contractid', 'contractrequirementid', 'filename']) }} as contract_file_id,
+        {{ dbt_utils.generate_surrogate_key(['contractid', 'contractrequirementid', 'filename']) }} as contract_file_id,
         contractid as contract_id,
         contractrequirementid as contract_requirement_id,
         ownerid as owner_profile_id,

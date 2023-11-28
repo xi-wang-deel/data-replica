@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['user_id' , 'role_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['user_id' , 'role_id']) }} as unique_key,
         user_id,
         role_id,
 

@@ -222,12 +222,12 @@ users_all_orgs as (
 -- Add a unique key based on the grain of the table, and a massive hash of all properties' values for the new entry
 with_keys as (
     select
-        {{ dbt_utils.surrogate_key([
+        {{ dbt_utils.generate_surrogate_key([
             'user_id',
             'profile_id',
             'organization_id'
         ]) }} as user_profile_organization_key,
-        {{ dbt_utils.surrogate_key(properties) }} as properties_key,
+        {{ dbt_utils.generate_surrogate_key(properties) }} as properties_key,
         *
     from users_all_orgs
 ),

@@ -201,7 +201,7 @@ max_month_per_profile as ( -- grab first month per contract
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['mb.contract_id', 'mb.month_date', 'mb.profile_id', 'mb.organization_id']) }} as contract_revenues_monthly_id,
+        {{ dbt_utils.generate_surrogate_key(['mb.contract_id', 'mb.month_date', 'mb.profile_id', 'mb.organization_id']) }} as contract_revenues_monthly_id,
         mb.month_date,
         mb.organization_id,
         mb.profile_id,

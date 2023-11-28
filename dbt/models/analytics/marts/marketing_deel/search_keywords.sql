@@ -25,7 +25,7 @@ with base as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['date', 'country', 'device', 'keyword', 'page', 'position']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['date', 'country', 'device', 'keyword', 'page', 'position']) }} as pk,
         *
     from base
 )

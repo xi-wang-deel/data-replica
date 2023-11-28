@@ -15,7 +15,7 @@ models:
 
       - name: unique_key
         description: |
-          Unique Key generated using dbt_utils.surrogate_key macro with fields calendar_date and flag_id
+          Unique Key generated using dbt_utils.generate_surrogate_key macro with fields calendar_date and flag_id
         tests:
           - unique
           - not_null

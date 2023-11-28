@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['root_invoice_id', 'child_invoice_id']) }} as payment_child_invoice_id,
+        {{ dbt_utils.generate_surrogate_key(['root_invoice_id', 'child_invoice_id']) }} as payment_child_invoice_id,
         cast(root_invoice_id as int) as root_invoice_id,
         cast(child_invoice_id as int) as child_invoice_id,
 

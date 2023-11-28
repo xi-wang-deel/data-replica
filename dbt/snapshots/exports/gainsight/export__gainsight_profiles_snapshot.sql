@@ -16,7 +16,7 @@ with users as ( -- Todo: keeping legacy code from vitally - need to revisit our 
         p.profile_id,
         p.profile_type,
         ifnull(m.organization_id, p.last_organization_id) as organization_id,
-        {{ dbt_utils.surrogate_key(['p.profile_id','ifnull(m.organization_id, p.last_organization_id)','p.profile_type']) }} as profile_key,
+        {{ dbt_utils.generate_surrogate_key(['p.profile_id','ifnull(m.organization_id, p.last_organization_id)','p.profile_type']) }} as profile_key,
         p.last_sf_contact_id,
         p.first_name,
         p.last_name,

@@ -53,7 +53,7 @@ final as (
 
 select
     -- IDs
-    {{ dbt_utils.surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }} as reconciliation_invoice_id,
+    {{ dbt_utils.generate_surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }} as reconciliation_invoice_id,
     deel_platform_id,
     financial_account_id,
     financial_transaction_id,

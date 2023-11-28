@@ -76,7 +76,7 @@ transactions_table as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['ltb.financial_account_id','ltb.date']) }} as balance_diff_id,
+        {{ dbt_utils.generate_surrogate_key(['ltb.financial_account_id','ltb.date']) }} as balance_diff_id,
         ltb.financial_account_id,
 
         -- Strings
