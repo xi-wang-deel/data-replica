@@ -90,6 +90,7 @@ explore: inbound_leads {
 
 explore: salesforce_opportunities {
   label: "Salesforce Opportunities"
+  fields: [win_ratio]
 
   join: opportunity_owner_opportunity_creation {
     view_label: "User: Opportunity Owner - Opportunity Creation"
@@ -254,8 +255,7 @@ explore: salesforce_opportunity_line_items {
   relationship: many_to_one
   sql_on: ${salesforce_opportunity_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   fields: [
-      salesforce_opportunities.opportunities_dimensions*,
-      salesforce_opportunities.win_ratio
+      salesforce_opportunities.opportunities_dimensions*
     ]
   }
   join: salesforce_accounts {
