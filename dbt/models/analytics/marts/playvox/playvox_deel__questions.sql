@@ -11,6 +11,7 @@ select
     quest.question_key,
     quest.evaluation_id,
     quest.scorecard_id,
+    quest.section_id,
 
     -- Strings
     quest.question_name,
@@ -21,7 +22,8 @@ select
     feedb.value as feedback,
 
     -- Numerics
-    quest.question_score
+    quest.question_score,
+    quest.question_max_score
 
 
 
