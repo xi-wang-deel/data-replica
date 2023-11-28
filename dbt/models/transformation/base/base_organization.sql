@@ -49,7 +49,7 @@ legal_entities_per_org as (
 
 legal_entities_active_contracts as (
     select
-        teams.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
+        teams.legal_entity_id, --this is pointing at source, should be base_team
         count(distinct contract_activity.contract_oid) as active_contracts
     from
         {{ ref('int_all_contracts_activation_dates') }} as contract_activity
@@ -83,7 +83,12 @@ organization_country_from_legal_entity_temp2 as (
     select *
     from
         organization_country_from_legal_entity_temp1
-    qualify rank() over (partition by organization_id order by active_contracts desc, country_code asc) = 1
+    qualify
+        rank() over (
+            partition by
+                organization_id
+            order by active_contracts desc, country_code asc
+        ) = 1
 ),
 
 organization_country_from_legal_entity as (
@@ -94,22 +99,26 @@ organization_country_from_legal_entity as (
         city
     from
         organization_country_from_legal_entity_temp2
-    qualify row_number() over (partition by organization_id order by cnt desc, country_code asc) = 1
+    qualify
+        row_number() over (
+            partition by organization_id order by cnt desc, country_code asc
+        ) = 1
 ),
 
 vitally_accounts as (
     select
-        vitally_deel_accounts.organization_id,
-        vitally_deel_accounts.is_organization_churned_vitally,
-        vitally_deel_accounts.poc_profile_id,
-        deel_public_profile.first_name as poc_first_name,
-        deel_public_profile.last_name as poc_last_name,
-        deel_public_profile.email as poc_email,
-        deel_public_profile.phone_number as poc_phone_number
+        vda.organization_id,
+        vda.is_organization_churned_vitally,
+        vda.poc_profile_id,
+        dpp.first_name as poc_first_name,
+        dpp.last_name as poc_last_name,
+        dpp.email as poc_email,
+        dpp.phone_number as poc_phone_number
     from
-        {{ ref('stg_vitally_deel__accounts') }} as vitally_deel_accounts
-        left join {{ ref('stg_deel_public__profile') }} as deel_public_profile
-            on vitally_deel_accounts.poc_profile_id = deel_public_profile.profile_id
+        {{ ref('stg_vitally_deel__accounts') }} as vda
+        left join {{ ref('stg_deel_public__profile') }} as dpp
+            on
+                vda.poc_profile_id = dpp.profile_id
 ),
 
 gainsight_company as (
@@ -121,15 +130,16 @@ gainsight_company as (
 
 churn_input as (
     select
-        fact_revenues_base.organization_id,
-        max(fact_revenues_base.revenue_date) as last_saas_revenue_date
+        revenues.organization_id,
+        max(revenues.revenue_date) as last_saas_revenue_date
     from
-        {{ ref('fact_revenues_base') }} as fact_revenues_base
-        inner join {{ ref('int_revenue_stream') }} as revenue_stream
-            on fact_revenues_base.revenue_stream_id = revenue_stream.revenue_stream_id
+        {{ ref('fact_revenues_base') }} as revenues
+        inner join {{ ref('int_revenue_stream') }} as r_stream
+            on
+                revenues.revenue_stream_id = r_stream.revenue_stream_id
     where
-        revenue_stream.is_saas = true
-        and fact_revenues_base.contract_id is not null
+        r_stream.is_saas = true
+        and revenues.contract_id is not null
     group by 1
 ),
 
@@ -150,7 +160,8 @@ org_churn_prediction as (
         churn_predicted_probability,
         churn_predicted_at
     from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
-    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
+    where
+        analysed_month = date_trunc(month, current_date()) - interval '1 month'
 ),
 
 ticket_sentiment_indicator as (
@@ -185,10 +196,22 @@ auto_billing_enabled as (
 first_and_last_paid_invoice_per_org as (
     select
         dt.organization_id,
-        min(iff(ins.is_paid = true and ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date
+        min(
+            iff(
+                ins.is_paid = true and ins.type in (
+                    'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'
+                ),
+                ins.paid_at,
+                null
+            )
+        )::date
             as first_deposit_date,
-        min(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
-        max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
+        min(
+            iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null)
+        )::date as first_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null)
+        )::date as last_payment_date,
         min(ins.first_due_date) as first_due_date
     from {{ ref('base_invoices') }} as ins
         inner join {{ ref('stg_deel_public__teams') }} as dt
@@ -231,6 +254,14 @@ equity_by_org as (
     group by 1
 ),
 
+trading_companies as (
+    select distinct organization_id
+    from {{ ref('stg_deel_public__entity_tags') }}
+    where
+        tag_id = 799 --tag responsible to flag trading companies
+        and organization_id is not null
+),
+
 final as (
     select
         -- IDs
@@ -243,7 +274,13 @@ final as (
         -- Strings
         org.name,
         org.extracted_legal_company_name as legal_company_name,
-        replace(replace(coalesce(org.extracted_legal_company_name, org.name), ',', ''), '.', '') as legal_company_name_clean,
+        replace(
+            replace(
+                coalesce(org.extracted_legal_company_name, org.name), ',', ''
+            ),
+            '.',
+            ''
+        ) as legal_company_name_clean,
         org.extracted_domain as domain,
         org.type,
         org_admins.organization_admin_emails,
@@ -283,12 +320,18 @@ final as (
         abe.organization_id is not null as is_auto_billing_enabled,
         case
             when ci.last_saas_revenue_date is null then null
-            when date_trunc('month', ci.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
+            when
+                date_trunc(
+                    'month', ci.last_saas_revenue_date
+                ) < date_trunc(
+                    'month', current_timestamp() - interval '2 months'
+                ) then true
             else false
         end as is_churn,
         va.is_organization_churned_vitally,
         apiu.organization_id is not null as is_using_api,
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+        coalesce(tc.organization_id is not null, false) as is_trading_company,
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
         pa.is_global_payroll_enabled,
@@ -299,7 +342,8 @@ final as (
 
         -- Dates
         iff(
-            falpipo.first_deposit_date is null or falpipo.first_payment_date is null,
+            falpipo.first_deposit_date is null
+            or falpipo.first_payment_date is null,
             coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
             least(falpipo.first_deposit_date, falpipo.first_payment_date)
         ) as first_payment_date_including_deposits,
@@ -363,6 +407,8 @@ final as (
             on org.organization_id = pa.organization_id
         left join equity_by_org as equity
             on org.organization_id = equity.organization_id
+        left join trading_companies as tc
+            on tc.organization_id = org.organization_id
 )
 
 select *
