@@ -266,7 +266,7 @@ view: +golden_deel {
     description: "1 point per Org if there is at least one active IC shielded contract."
   }
 
-  dimension: points_product_ic_premium {
+  dimension: points_product_ic {
     type: number
     group_label: "Points - products"
     sql:  iff(${active_ic_contracts} > 0, 1, 0) ;;
