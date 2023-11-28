@@ -19,17 +19,23 @@ acc_int_history as (
     from {{ ref('stg_deel_accounting__integrations') }}
 ),
 
-ms_teams_integrations as (
+-- MS Teams, JIRA integrations
+integrations_from_integrations_service as (
     select
         integration_uuid,
         organization_id,
+        lower(integration_name) as type,
+        case
+            when integration_name = 'Microsoft Teams' then 'company communications'
+            when integration_name = 'JIRA' then 'sso'
+        end as category,
         is_fivetran_deleted,
         integration_created_at,
         integration_updated_at,
         integration_activated_at,
         integration_deleted_at
     from {{ ref('int_integration_schemas_mapped') }}
-    where integration_name = 'Microsoft Teams'
+    where integration_name in ('Microsoft Teams', 'JIRA')
 ),
 
 profile_organization as (
@@ -147,10 +153,10 @@ int_union as (
         integration_uuid as integration_id,
         null as creator_profile_id,
         organization_id,
-        'microsoft teams' as type,
+        type,
         null as status,
         null as sync_status,
-        'company communications' as category,
+        category,
         null as is_time_off_plugin_enabled,
         null as is_enabled_notification_plugin,
         null as is_adjustment_pending_for_approval_enabled,
@@ -160,7 +166,7 @@ int_union as (
         integration_updated_at as updated_at,
         integration_deleted_at as deleted_at,
         integration_activated_at as activated_at
-    from ms_teams_integrations
+    from integrations_from_integrations_service
 
 ),
 
