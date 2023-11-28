@@ -12,6 +12,9 @@ models:
 
       columns:
         - name: campaign_id
+          tests:
+            - unique
+            - not_null
           description: |
             {{ doc("stg_salesforce_deel_campaigns__campaign_id") }}
         - name: campaign_name

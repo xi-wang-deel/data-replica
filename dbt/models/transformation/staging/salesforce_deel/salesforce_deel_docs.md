@@ -152,6 +152,10 @@ List of countries where the client is active
 Identifier for an opportunity in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__opportunity_name %}
+Name of the opportunity
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__opportunity_owner_id %}
 The owner of the opportunity
 {% enddocs %}
@@ -160,16 +164,20 @@ The owner of the opportunity
 The Salesforce account associated with the opportunity
 {% enddocs %}
 
-{% docs stg_salesforce_deel_opportunities__main_contact_id %}
+{% docs stg_salesforce_deel_opportunities__opportunity_sdr_owner_id %}
+The sales development rep responsible for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_main_contact_id %}
 The main contact associated with the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id %}
+The main contact marked as POC for the opportunity (most often the same as main contact)
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__sdr_owner_email %}
 The email address of the SDR responsible for the opportunity
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__opportunity_name %}
-The name of the opportunity
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_type %}
@@ -181,6 +189,15 @@ One of:
 - Partnership Opportunity
 - Alliance Opportunity
 - Latam Partnership
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__onboarding_journey_types %}
+Some kind of campaign related to the onboarding of an opportunity. Most common values:
+- Core - Low Touch
+- IC - Drip Campaign
+- Global Payroll - Medium Touch
+- Core - Medium Touch
+- Drip Campaign
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__stage_name %}
@@ -198,6 +215,10 @@ Status of opportunity on salesforce.
 | Unqualified              | Prospect is not qualified enough to proceed sales process.     |
 | First Client to Deel     | It is first client to Deel.                                    |
 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__stage_name_ordered %}
+Same as stage_name, but with an integer before stage name to know the chronological order of the stages
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__is_won %}
@@ -247,6 +268,10 @@ Name of the competitor we lost the opportunity to
 
 {% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
 The main lead source for the opportunity, based on unknown logic inside Salesforce 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__partner_lead_source %}
+Lead source of the partner generating the opportunity 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__forecasting_category %}

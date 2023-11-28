@@ -12,6 +12,9 @@ models:
 
       columns:
         - name: account_id
+          tests:
+            - unique
+            - not_null
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_id") }}
         - name: organization_id

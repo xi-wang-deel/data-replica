@@ -13,14 +13,19 @@ models:
 
       columns:
         - name: account_id
+          tests:
+            - not_null
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
         - name: account_team_member_id
+          tests:
+            - not_null
           description: |
             {{ doc("stg_salesforce_deel_account_team_members__account_team_member_id") }}
         - name: team_member_role
           description: |
             {{ doc("stg_salesforce_deel_account_team_members__team_member_role") }}
-        - name: team_member_role
+        - name: account_team_member_created_at
           description: |
             {{ doc("stg_salesforce_deel_account_team_members__account_team_member_created_at") }}

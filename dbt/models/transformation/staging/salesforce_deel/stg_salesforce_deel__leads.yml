@@ -12,6 +12,9 @@ models:
   
       columns:
         - name: lead_id
+          tests:
+            - unique
+            - not_null
           description: | 
             {{ doc("stg_salesforce_deel_leads__lead_id") }}
 
@@ -26,6 +29,26 @@ models:
         - name: owner_id
           description: | 
             {{ doc("stg_salesforce_deel_leads__owner_id") }}
+
+        - name: amplitude_session_id
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__amplitude_session_id") }}
+
+        - name: amplitude_device_id
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__amplitude_device_id") }}
+
+        - name: heap_id
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__heap_id") }}
+
+        - name: contact_id
+          description: | 
+            {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+        - name: heap_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
         - name: name
           description: | 
@@ -67,9 +90,13 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_leads__lead_source") }}
 
-        - name: lead_source_detail
+        - name: lead_source_type
           description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_source_detail") }}
+            {{ doc("stg_salesforce_deel_leads__lead_source_type") }}
+
+        - name: lead_source_details
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__lead_source_details") }}
 
         - name: lead_source_assets
           description: | 
@@ -91,9 +118,13 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_leads__status_details") }}
 
-        - name: company_size
+        - name: lead_company_size
           description: | 
-            {{ doc("stg_salesforce_deel_leads__company_size") }}
+            {{ doc("stg_salesforce_deel_leads__lead_company_size") }}
+
+        - name: lead_company_size_segment
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__company_size_segment") }}
 
         - name: num_scheduled_demos
           description: | 
