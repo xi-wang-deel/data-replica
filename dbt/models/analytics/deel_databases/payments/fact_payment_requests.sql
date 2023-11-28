@@ -10,7 +10,6 @@
 with base_payment_request_timestamps as (
     select
         request_id,
-
         request_canceled_at,
         request_failed_at,
         request_approved_at,
@@ -23,7 +22,14 @@ payment_request_parts as (
         payment_request_id,
         external_id,
         method_uuid,
-        method_chain_id
+        method_chain_id,
+        automation_status,
+        automation_result_message,
+        automation_result_name,
+        automation_result_reason,
+        automation_result,
+        execution_date,
+        initiated_at
     from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
     -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by payment_request_id order by updated_at desc) = 1
@@ -96,6 +102,11 @@ select
     prs.currency,
     prs.payout_type,
     pp.package_name,
+    prp.automation_status,
+    prp.automation_result_message,
+    prp.automation_result_name,
+    prp.automation_result_reason,
+    prp.automation_result::text as automation_result,
 
     -- Numerics
     prs.amount,
@@ -115,7 +126,7 @@ select
 
     -- Timestamps
     prs.max_arrival_time,
-    prs.request_initiated_at,
+    coalesce(prs.request_initiated_at, prp.initiated_at) as request_initiated_at,
     prs.request_created_at,
     prs.request_updated_at,
     prs.request_deleted_at,
@@ -125,6 +136,7 @@ select
     bprt.request_completed_at,
     prr.request_first_retried_at,
     prr.request_last_retried_at,
+    prp.execution_date,
 
     -- JSON
     prs.psp_request_payload,
