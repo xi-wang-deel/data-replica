@@ -7,7 +7,16 @@
     tags = ['bi_daily']
 ) }}
 
-with payroll_cycles as (
+with payslips_on_time as (
+    select
+        payroll_event_external_id,
+        count_if(published_at::date <= expected_payslips_published_date::date) as count_payslips_published_on_time
+    from {{ ref('fact_payslips') }}
+    where published_at is not null
+    group by 1
+),
+
+payroll_cycles as (
     select
         pc.payroll_event_id,
         pc.payroll_cycle_reference,
@@ -17,13 +26,18 @@ with payroll_cycles as (
         pc.last_payroll_submitted_at,
         pc.last_payroll_approved_at,
         count(distinct payslips.payslip_id) as count_payslips,
-        sum(iff(payslips.deleted_at is not null and payslips.published_at is not null, 1, 0)) as count_payslips_deleted_after_publishing
+        sum(
+            iff(payslips.deleted_at is not null and payslips.published_at is not null, 1, 0)
+        ) as count_payslips_deleted_after_publishing,
+        max(pot.count_payslips_published_on_time) as count_payslips_published_on_time
     from
         {{ ref('fact_deel_employment_payroll_cycles') }} as pc
         left join {{ ref('dim_legal_entity') }} as le
             on pc.payroll_legal_entity_id = le.legal_entity_id
-        left join {{ ref('fact_payslips') }} as payslips
+        left join {{ ref('stg_deel_public__payslips') }} as payslips
             on pc.payroll_event_id = payslips.payroll_event_external_id
+        left join payslips_on_time as pot
+            on pc.payroll_event_id = pot.payroll_event_external_id
     group by all
 ),
 
@@ -149,6 +163,20 @@ adjustments_per_payslip as (
     group by 1
 ),
 
+-- Corrected Payroll Packages
+corrected_payslip_packages as (
+    select
+        payroll_event_external_id,
+        count(distinct payroll_package_id) as count_payslip_packages,
+        sum(case when is_correction = 'true' then 1 else 0 end) as count_corrected_payslip_packages
+    from
+        {{ ref('stg_deel_public__payroll_packages') }}
+    where
+        package_type in ('payslips', 'GPPayslips')
+        and payroll_event_external_id is not null
+    group by 1
+),
+
 final as (
     select
         -- Payroll Cycle Dimensions
@@ -161,19 +189,32 @@ final as (
 
         -- Payslip Metrics
         pc.count_payslips,
-        null as count_payslips_published_on_time,
-        pc.count_payslips_deleted_after_publishing,
+        coalesce(pc.count_payslips_published_on_time, 0) as count_payslips_published_on_time,
+        coalesce(pc.count_payslips_deleted_after_publishing, 0) as count_payslips_deleted_after_publishing,
+
+        -- Payroll Package Metrics
+        cpp.count_payslip_packages,
+        cpp.count_corrected_payslip_packages,
 
         -- Adjustment Metrics
         coalesce(adj.count_payslips_with_items_adjusted_within_7_day_window, 0) as count_payslips_with_items_adjusted_within_7_day_window,
         coalesce(adj.count_items_adjusted_on_payslip, 0) as count_items_adjusted_on_payslip,
 
         -- PCC Metrics
-        pcc.count_pcc_messages_per_cycle,
-        pcc.count_messages_per_contract_per_cycle,
+        coalesce(pcc.count_pcc_messages_per_cycle, 0) as count_pcc_messages_per_cycle,
+        coalesce(pcc.count_messages_per_contract_per_cycle, 0) as count_messages_per_contract_per_cycle,
 
         -- Zendesk Ticket Metrics
-        coalesce(zd_tickets.tickets_per_payslip, 0) as avg_tickets_per_payslip
+        coalesce(zd_tickets.tickets_per_payslip, 0) as avg_tickets_per_payslip,
+
+        -- Custom Booleans for Summary Metrics
+        coalesce(pc.count_payslips = pc.count_payslips_published_on_time, false) as was_cycle_ontime,
+        coalesce(
+            count_payslips_deleted_after_publishing = 0
+            and count_payslips_with_items_adjusted_within_7_day_window = 0,
+            false
+        ) as was_cycle_accurate,
+        coalesce(count_pcc_messages_per_cycle > 0, false) as has_customer_contact
 
     from
         payroll_cycles as pc
@@ -185,6 +226,8 @@ final as (
             on
                 date_trunc(month, pc.cycle_start_date) = zd_tickets.cycle_month
                 and pc.country_code = zd_tickets.country
+        left join corrected_payslip_packages as cpp
+            on pc.payroll_event_id = cpp.payroll_event_external_id
 )
 
 select *

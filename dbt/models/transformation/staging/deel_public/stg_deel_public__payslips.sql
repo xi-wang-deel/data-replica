@@ -34,6 +34,7 @@ with final as (
 
         -- Numerics
         -- Booleans
+        _fivetran_deleted as is_fivetran_deleted,
 
         -- Dates
         schedule_publishing_date::date as schedule_publishing_date,
@@ -49,9 +50,6 @@ with final as (
         -- Semi structured data
 
     from {{ source('deel_public', 'payslips') }}
-    where
-        _fivetran_deleted = false
-        and deleted_at is null
 )
 
 select *

@@ -33,6 +33,18 @@ view: rpt_payroll_cycle_quality {
     type: number
     sql: ${TABLE}."COUNT_PCC_MESSAGES_PER_CYCLE" ;;
   }
+  dimension: was_cycle_accurate {
+    type: yesno
+    sql: ${TABLE}."WAS_CYCLE_ACCURATE" ;;
+  }
+  dimension: has_customer_contact {
+    type: yesno
+    sql: ${TABLE}."HAS_CUSTOMER_CONTACT" ;;
+  }
+  dimension: was_cycle_ontime {
+    type: yesno
+    sql: ${TABLE}."WAS_CYCLE_ONTIME" ;;
+  }
   dimension_group: cycle_end {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
@@ -69,5 +81,49 @@ view: rpt_payroll_cycle_quality {
 
   measure: count {
     type: count
+  }
+
+  measure: count_cycles {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+  }
+
+  measure: count_cycles_ontime {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    filters: [was_cycle_ontime: "yes"]
+    description: "Count of Cycles with zero payslips published late"
+  }
+
+  measure: count_cycles_accurate {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    filters: [was_cycle_accurate: "yes"]
+    description: "Count of Cycles with deleted payslips or adjusted items"
+  }
+
+  measure: count_cycles_w_customer_contact {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    filters: [has_customer_contact: "yes"]
+    description: "Count of Cycles with PCC messages"
+  }
+
+  measure:  pct_cycles_ontime {
+    type: number
+    sql: nullif(${count_cycles_ontime}, 0) / ${count_cycles} ;;
+    value_format_name: percent_2
+  }
+
+  measure:  pct_cycles_accurate {
+    type: number
+    sql: nullif(${count_cycles_accurate}, 0) / ${count_cycles} ;;
+    value_format_name: percent_2
+  }
+
+  measure:  pct_cycles_w_customer_contact {
+    type: number
+    sql: nullif(${count_cycles_w_customer_contact}, 0) / ${count_cycles} ;;
+    value_format_name: percent_2
   }
 }
