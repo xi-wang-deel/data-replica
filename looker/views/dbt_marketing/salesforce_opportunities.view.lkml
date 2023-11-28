@@ -505,6 +505,14 @@ view: salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
+  measure: win_ratio {
+    label: "Win Ratio %"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_closed_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
   measure: expected_mrr {
     label: "Expected MRR"
     group_label: "ARR/Forecasts"
