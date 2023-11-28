@@ -240,6 +240,16 @@ hris_profile_dimensions as (
     from {{ ref('stg_deel_public__hris_profile_static') }}
 ),
 
+contract_po_number as (
+    select
+        ccf.contract_id,
+        max_by(ccf.value, ccf.created_at) as contract_po_number
+    from {{ ref('stg_deel_public__contract_custom_fields') }} as ccf
+        left join {{ ref('stg_deel_public__custom_fields') }} as cf on ccf.custom_field_id = cf.custom_field_id
+    where cf.name = 'Purchase Order Number'
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -305,6 +315,7 @@ final as (
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(contracts.created_at, 'yyyy-mm-dd')
         end as created_date_category,
+        po_number.contract_po_number,
 
         -- Numbers
         seniority.seniority_level as seniority_level,
@@ -437,7 +448,8 @@ final as (
             on contracts.contract_id = employee_org.employee_contract_id
         left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
             on contracts.contract_oid = sub.contract_oid
-
+        left join contract_po_number as po_number
+            on contracts.contract_id = po_number.contract_id
 
         -- Salary insight joins
         left join {{ ref('fact_salary_insights') }} as salary_insights

@@ -260,3 +260,10 @@ The periodic contribution cost the Client has to pay for the benefit. Client and
 {% docs int_ba_benefits_change_report__total_period_contribution %}
 Client period contribution + employee period contribution
 {% enddocs %}
+
+
+# int_contracts
+
+{% docs int_contracts__contract_po_number %}
+PO number attached to the contract from contract custom fields.
+{% enddocs %}

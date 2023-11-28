@@ -49,6 +49,7 @@ with final as (
         invoices.payment_method,
         invoices.external_transaction_id,
         invoices.approval_required_reason,
+        invoices.po_number,
         invoices.issued_at,
         invoices.paid_at,
         invoices.is_paid,

@@ -486,6 +486,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
 
+      - name: contract_po_number
+        description: |
+          {{ doc("int_contracts__contract_po_number") }}
+
       - name: confidence
         description: ""
 
