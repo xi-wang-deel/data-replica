@@ -51,7 +51,7 @@ profile_pending_overdue as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['coalesce(ppo.profile_id, pp.profile_id)', 'coalesce(ppo.organization_id, pp.organization_id)']) }} as invoice_report_profile_id,
+        {{ dbt_utils.generate_surrogate_key(['coalesce(ppo.profile_id, pp.profile_id)', 'coalesce(ppo.organization_id, pp.organization_id)']) }} as invoice_report_profile_id,
         coalesce(ppo.profile_id, pp.profile_id) as profile_id,
         coalesce(ppo.organization_id, pp.organization_id) as organization_id,
         ppo.min_overdue_start,

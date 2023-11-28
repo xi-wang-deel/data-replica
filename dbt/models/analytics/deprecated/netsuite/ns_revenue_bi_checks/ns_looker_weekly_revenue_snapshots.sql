@@ -316,7 +316,7 @@ select
     ns_revenue,
     comparison_outcome, 
     revenue_month::date as revenue_month,
-    {{ dbt_utils.surrogate_key(['run_timestamp', 'revenue_stream_id']) }} as unique_key
+    {{ dbt_utils.generate_surrogate_key(['run_timestamp', 'revenue_stream_id']) }} as unique_key
 from
     combined_streams
 order by

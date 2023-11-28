@@ -45,7 +45,7 @@ with customer_answers as (
 join_to_unique_question_spine as (
     select
         -- ids
-        {{ dbt_utils.surrogate_key(['case_id', 'answer_id', 'iteration_key', 'unique_question_spine.group_name']) }} as unique_id,
+        {{ dbt_utils.generate_surrogate_key(['case_id', 'answer_id', 'iteration_key', 'unique_question_spine.group_name']) }} as unique_id,
         customer_answers.answer_id,
         customer_answers.case_id,
         customer_answers.form_id,

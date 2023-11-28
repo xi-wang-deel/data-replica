@@ -8,7 +8,7 @@
 ) }}
 
 select
-    {{ dbt_utils.surrogate_key(['base_compliance.eor_contract_id', 
+    {{ dbt_utils.generate_surrogate_key(['base_compliance.eor_contract_id', 
         'base_compliance.is_delivered', 'base_compliance.contract_requirement_id']) }} as unique_key,
     base_compliance.eor_contract_id,
     base_compliance.employee_profile_id,

@@ -50,6 +50,6 @@ select distinct
     nullif(created_at, '')::timestamp_tz as created_at,
     nullif(updated_at, '')::timestamp_tz as updated_at,
     platform_type as platform,
-    {{ dbt_utils.surrogate_key(['scorecard_id', 'platform']) }} as distinct_key_column
+    {{ dbt_utils.generate_surrogate_key(['scorecard_id', 'platform']) }} as distinct_key_column
 from
     {{ source('api', 'playvox_scorecards') }}

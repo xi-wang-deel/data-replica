@@ -23,9 +23,16 @@ dag = DAG(
     catchup=False,
 )
 
-dbt_build_quarterly = BashOperator(
+dbt_build_weekly = BashOperator(
     dag=dag,
     task_id="dbt_build_weekly",
     bash_command=f"dbt --use-experimental-parser build -s tag:weekly {DBT_CONFIG}",
+    on_failure_callback=send_dbt_failure_alert,
+)
+
+project_evaluator_weekly = BashOperator(
+    dag=dag,
+    task_id="build_dbt_project_evaluator",
+    bash_command=f"dbt --use-experimental-parser build -s package:dbt_project_evaluator {DBT_CONFIG}",
     on_failure_callback=send_dbt_failure_alert,
 )

@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['id', 'partition_date']) }} as user_date_id,
+        {{ dbt_utils.generate_surrogate_key(['id', 'partition_date']) }} as user_date_id,
         id as user_id,
 
         -- Strings

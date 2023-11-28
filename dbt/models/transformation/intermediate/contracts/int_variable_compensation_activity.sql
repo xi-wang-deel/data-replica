@@ -75,7 +75,7 @@ variable_compensation_info as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['vci. variable_compensation_id', 'd.date']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['vci. variable_compensation_id', 'd.date']) }} as unique_key,
         d.date,
         vci.variable_compensation_id,
         vci.created_at,

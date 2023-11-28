@@ -30,10 +30,12 @@ with final as (
         affiliate,
         reasonblocked as reason_blocked,
         lastlogindata,
+        backup_email,
 
         -- Booleans
         can_fallback_to_email_otp,
         blocked as is_blocked,
+        is_backup_email_verified,
 
         -- Integers
         totpretry as totp_retry,
@@ -45,7 +47,8 @@ with final as (
         verifiedat as verified_at,
         loggedoutat as logged_out_at,
         resettedat as resetted_at,
-        password_changed_at
+        password_changed_at,
+        backup_email_verified_at
 
     from {{ source('deel_public', 'users') }}
     where _fivetran_deleted = false

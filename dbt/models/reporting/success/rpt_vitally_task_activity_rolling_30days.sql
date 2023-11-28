@@ -33,7 +33,7 @@ tasks as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['d.date', 't.task_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 't.task_id']) }} as unique_key,
         d.date,
         t.task_id,
         t.organization_id,

@@ -91,7 +91,7 @@ average_support_ticket_rates_previous_12_weeks as (
 
 daily_alerts as (
     select
-        {{ dbt_utils.surrogate_key(['support_ticket_rates_yesterday.date',
+        {{ dbt_utils.generate_surrogate_key(['support_ticket_rates_yesterday.date',
                                     'support_ticket_rates_yesterday.root_cause_team',
                                     'support_ticket_rates_yesterday.last_chat_load_root_cause']) }} as daily_alert_id,
 

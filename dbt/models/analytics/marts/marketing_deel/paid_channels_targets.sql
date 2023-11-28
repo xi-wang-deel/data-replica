@@ -9,7 +9,7 @@
 ) }}
 
 select
-    {{ dbt_utils.surrogate_key(['target_month',
+    {{ dbt_utils.generate_surrogate_key(['target_month',
                                 'region_tier',
                                 'channel'
                                 ]

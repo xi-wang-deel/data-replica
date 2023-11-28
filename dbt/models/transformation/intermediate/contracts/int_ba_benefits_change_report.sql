@@ -37,7 +37,8 @@ with benefit_base as (
         client_employee_contribution_type,
         client_dependent_contribution_type,
         client_employee_contribution_value,
-        client_dependent_contribution_value
+        client_dependent_contribution_value,
+        enrolled_at
 
     from {{ ref('int_ba_benefits') }}
 ),
@@ -147,7 +148,7 @@ ba_contract_benefit_base as (
         benefit_base.created_at,
         case
             when benefit_base.enrollment_status in ('ENROLLED', 'ENROLLED_PENDING_PROCESS') then 'JOINER'
-            when benefit_base.enrollment_status in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT') then 'LEAVER'
+            when benefit_base.enrollment_status in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED') then 'LEAVER'
         end as change_type,
         contract_base.employee_id,
         contract_base.contract_oid,
@@ -194,7 +195,8 @@ ba_contract_benefit_base as (
         null as beneficiary_amount,
         null as qle_event,
         null as qle_date,
-        null as qle_status
+        null as qle_status,
+        benefit_base.enrolled_at
 
     from benefit_base
         left join contract_base
@@ -262,7 +264,8 @@ ba_benefit_dependent_base as (
         dependent.benefit_percent as beneficiary_amount,
         null as qle_event,
         null as qle_date,
-        null as qle_status
+        null as qle_status,
+        null as enrolled_at
 
     from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as contract_dependent
         left join {{ ref('stg_deel_public__ba_benefit_dependents') }} as dependent
@@ -329,7 +332,8 @@ ba_qualifying_life_event_base as (
         null as beneficiary_amount,
         ba_qualifying_life_events.event_type as qle_event,
         ba_qualifying_life_events.event_date as qle_date,
-        ba_qualifying_life_events.status as qle_status
+        ba_qualifying_life_events.status as qle_status,
+        null as enrolled_at
 
     from {{ ref('stg_deel_public__ba_qualifying_life_events') }} as ba_qualifying_life_events
         left join ba_contract_benefit_base
@@ -393,7 +397,8 @@ ba_open_enrollment_base as (
         null as beneficiary_amount,
         null as qle_event,
         null as qle_date,
-        null as qle_status
+        null as qle_status,
+        null as enrolled_at
 
     from {{ ref('stg_deel_public__ba_open_enrollments') }} as open_enrollments
         left join ba_contract_benefit_base

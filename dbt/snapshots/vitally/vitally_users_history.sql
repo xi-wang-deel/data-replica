@@ -200,7 +200,7 @@
     )
 
     select
-        {{ dbt_utils.surrogate_key(['u.profile_id','u.organization_id','u.user_type']) }} as user_key,
+        {{ dbt_utils.generate_surrogate_key(['u.profile_id','u.organization_id','u.user_type']) }} as user_key,
         u.profile_id,
         u.last_sf_contact_id,
         u.user_type,

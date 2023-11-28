@@ -17,7 +17,7 @@ select
     a.is_active,
     a.created_at, 
     a.updated_at,
-    {{ dbt_utils.surrogate_key(['a.type' , 'a.rule', 'a.description', 'a.is_active']) }} as monitoring_key
+    {{ dbt_utils.generate_surrogate_key(['a.type' , 'a.rule', 'a.description', 'a.is_active']) }} as monitoring_key
 from values
     (1, 'topup', 'Failed to verify external account 24h', 'When a Client fails to confirm their payment method (using the confirmation code) 3 times in 24h', true, '2022-04-01', current_timestamp),
     (2, 'topup', 'Failed to verify external account all time', 'When a Client fails to confirm their payment method (using the confirmation code) 10 times all time', true, '2022-04-01', current_timestamp),
@@ -45,5 +45,5 @@ from values
     (24, 'transaction', 'High number of same transaction amounts in a short amount of time', 'When a user has more than 15 same Deel transaction amounts in a week', true, '2022-04-01', current_timestamp)
 as a (rule_id, type, rule, description, is_active, created_at, updated_at)
 {% if is_incremental() %}
-where not exists (select 1 as v from {{ this }} i where i.rule_id = a.rule_id and i.monitoring_key = {{ dbt_utils.surrogate_key(['a.type' , 'a.rule', 'a.description', 'a.is_active']) }})
+where not exists (select 1 as v from {{ this }} i where i.rule_id = a.rule_id and i.monitoring_key = {{ dbt_utils.generate_surrogate_key(['a.type' , 'a.rule', 'a.description', 'a.is_active']) }})
 {% endif %}

@@ -107,7 +107,7 @@ unioned as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['contact_id',
+    {{ dbt_utils.generate_surrogate_key(['contact_id',
                                 'lead_id',
                                 'salesforce_campaign_id',
                                 'touchpoint_source',

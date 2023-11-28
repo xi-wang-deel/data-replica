@@ -9,7 +9,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['ec.eor_contract_id', 'cewi.item_id', 'cewi.updated_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ec.eor_contract_id', 'cewi.item_id', 'cewi.updated_at']) }} as unique_key,
         ec.eor_contract_id,
         cewi.item_id,
         cewi.status as item_status,

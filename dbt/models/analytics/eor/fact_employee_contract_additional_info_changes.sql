@@ -55,7 +55,7 @@ combined as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['combined.contract_id', 'combined.changed_at', 'combined.field_name', 'combined.change_type']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['combined.contract_id', 'combined.changed_at', 'combined.field_name', 'combined.change_type']) }} as unique_key,
     combined.contract_id,
     combined.change_date,
     combined.changed_at,

@@ -13,9 +13,13 @@ models:
 
       columns:
         - name: opportunity_id
+          tests:
+            - not_null
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
         - name: opportunity_team_member_id
+          tests:
+            - not_null
           description: |
             {{ doc("stg_salesforce_deel_opportunity_team_members__opportunity_team_member_id") }}
         - name: team_member_role

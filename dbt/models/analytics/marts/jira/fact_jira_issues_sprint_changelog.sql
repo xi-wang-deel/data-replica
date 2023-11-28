@@ -10,7 +10,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['issues.issue_id' , 'spr_h.sprint_id', 'changelog.field_name',
+        {{ dbt_utils.generate_surrogate_key(['issues.issue_id' , 'spr_h.sprint_id', 'changelog.field_name',
             'changelog.field_value_updated' , 'changelog.field_updated_at']) }} as jira_issues_changelog_id,
         issues.issue_id,
         spr_h.sprint_id,

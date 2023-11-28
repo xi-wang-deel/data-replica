@@ -66,7 +66,8 @@
                               'customfield_13803', 'customfield_13801', 'customfield_10496', 'customfield_14092' , 'customfield_14095',
                                'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
                               'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954', 'customfield_12985',
-                              'customfield_12488', 'customfield_12986', 'customfield_11343', 'customfield_14167'
+                              'customfield_12488', 'customfield_12986', 'customfield_11343', 'customfield_14167', 'customfield_14172',
+                              'customfield_14173', 'customfield_14174'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -478,6 +479,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_12985', field_opt.field_option_name, null)) as gsc_request_is_related_to,
         min(iff(active_fh.field_id = 'customfield_12986', active_fh.value, null)) as gsc_volumes_to_be_processed,
         min(iff(active_fh.field_id = 'customfield_11343', active_fh.value, null)) as gsc_contract_id,
+        min(iff(active_fh.field_id = 'customfield_14172', field_opt.field_option_name, null)) as gsc_peo_request_type,
+        min(iff(active_fh.field_id = 'customfield_14173', field_opt.field_option_name, null)) as gsc_peo_case_chosen,
+        min(iff(active_fh.field_id = 'customfield_14174', active_fh.value, null)) as gsc_peo_preferred_go_live_date,
         --GOISD ONB Internal Service Desk
         min(iff(active_fh.field_id in ('customfield_14092', 'customfield_14124'), active_fh.value, null)) as goisd_additional_score_1,
         min(iff(active_fh.field_id in ('customfield_14095', 'customfield_14125'), active_fh.value, null)) as goisd_additional_score_2,
@@ -1114,6 +1118,9 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_request_is_related_to,
         aifhf.gsc_volumes_to_be_processed,
         aifhf.gsc_contract_id,
+        aifhf.gsc_peo_request_type,
+        aifhf.gsc_peo_case_chosen,
+        try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         --GOISD_project
         trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
         trim(aifhf.goisd_additional_score_2, '%') as goisd_additional_score_2,

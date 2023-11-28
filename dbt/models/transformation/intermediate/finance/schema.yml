@@ -42,6 +42,30 @@ models:
         description: |
           {{ doc("int_eor_deposit_liabilities__transacted_date") }}
 
+      - name: organization_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
   - name: int_gp_deposit_liabilities
     description:  |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
@@ -78,6 +102,30 @@ models:
       - name: transacted_date
         description: |
           {{ doc("int_gp_deposit_liabilities__transacted_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
 
   - name: int_shield_deposit_liabilities
     description:  |
@@ -119,3 +167,27 @@ models:
       - name: transacted_date
         description: |
           {{ doc("int_shield_deposit_liabilities__transacted_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_amount") }}

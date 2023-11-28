@@ -12,6 +12,7 @@
 with tasks_casted as (
     select
         *,
+        trim(replace(get_path(projects, '[0]:id'), '"')) as project_id,
         parse_json(replace(traits::variant, 'None', 'null')) as traits_casted
     from {{ ref('vitally_api_tasks_active_or_archived') }}
     where archived_at is null

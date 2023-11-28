@@ -11,7 +11,7 @@
 with final as (
     select distinct
         -- IDs
-        {{ dbt_utils.surrogate_key(['h.global_parameter_profile_id', 'h.parameter_event_action', 'h.event_timestamp']) }} as unique_record_id,
+        {{ dbt_utils.generate_surrogate_key(['h.global_parameter_profile_id', 'h.parameter_event_action', 'h.event_timestamp']) }} as unique_record_id,
         h.global_parameter_profile_id as profile_id,
 
         -- Strings

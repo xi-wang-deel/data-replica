@@ -353,7 +353,7 @@ base as (
 )
 
 select distinct
-    {{ dbt_utils.surrogate_key(['id', 'created_date', 'opportunity_id', 'device', 'country', 'channel', 'campaign', 'ad', 'keyword', 'place']) }}
+    {{ dbt_utils.generate_surrogate_key(['id', 'created_date', 'opportunity_id', 'device', 'country', 'channel', 'campaign', 'ad', 'keyword', 'place']) }}
         as pk,
     b.id,
     b.lead_or_contact,

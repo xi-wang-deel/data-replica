@@ -19,7 +19,7 @@ with first_payroll as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key([
+        {{ dbt_utils.generate_surrogate_key([
         "le.organization_id",
         "leds.legal_entity_document_submissions_id",
         "ledr.legal_entity_document_requirements_id",

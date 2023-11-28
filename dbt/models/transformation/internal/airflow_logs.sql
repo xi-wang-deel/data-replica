@@ -13,6 +13,6 @@ select
     execution_date,
     start_date as dag_start_date,
     end_date as dag_end_date,
-    {{ dbt_utils.surrogate_key(['task_id', 'dag_id', 'execution_date']) }} as task_key
+    {{ dbt_utils.generate_surrogate_key(['task_id', 'dag_id', 'execution_date']) }} as task_key
 from 
     {{ source('airflow', 'tasks') }}

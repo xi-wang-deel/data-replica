@@ -6,7 +6,7 @@
 ) }}
 
 select
-    {{ dbt_utils.surrogate_key(['pvq.evaluation_id', 'pvq.section_id']) }} as section_key,
+    {{ dbt_utils.generate_surrogate_key(['pvq.evaluation_id', 'pvq.section_id']) }} as section_key,
     pvq.zendesk_ticket_id,
     pvq.evaluation_id,
     pvq.scorecard_id,

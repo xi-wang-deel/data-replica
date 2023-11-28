@@ -145,6 +145,9 @@ zd_all_metrics_events as (
         max(case when metric = 'requester_wait_time' and sla_breached_at is not null then sla_name end) as requester_wait_time_sla_name,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
+        max(case when metric = 'agent_work_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as total_minutes_agent_work_time,
+        max(case when metric = 'requester_wait_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
+            as total_minutes_requester_wait_time,
         avg(case when metric = 'reply_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
         avg(case when metric = 'reply_time' and instance_id != 1 then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
     from {{ ref('int_zendesk_support_deel__slas') }}
@@ -384,6 +387,8 @@ select
     ame.requester_wait_time_sla_name,
     ame.first_reply_time_sla_name,
     ame.next_reply_time_sla_name,
+    ame.total_minutes_agent_work_time,
+    ame.total_minutes_requester_wait_time,
     ame.avg_min_first_reply_time,
     ame.avg_min_next_reply_time,
     ti3.handoff_destination as escalated_ticket_handoffed_to,

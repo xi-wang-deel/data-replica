@@ -10,7 +10,7 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['payslipid', 'approverid', 'createdat']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['payslipid', 'approverid', 'createdat']) }} as unique_key,
         payslipid as payslip_id,
         approverid as approver_user_id,
         oid as contract_oid,

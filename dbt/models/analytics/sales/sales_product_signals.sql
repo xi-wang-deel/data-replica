@@ -101,7 +101,7 @@ ic_contracts_active_more_2yr as (
     select
         organization_id,
         'IC contract active > 1 year' as signal_name,
-        {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct contract_id) as unit_ct,
         listagg(distinct concat(contract_oid, ': ', employee_or_contractor_name), ', ') as unit_details
     from active_contracts
@@ -118,7 +118,7 @@ ic_eor_active_same_job_title as (
     select
         c.organization_id,
         'IC-EOR same job title' as signal_name,
-        {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(*) as unit_ct,
         concat(
             'IC: ', listagg(
@@ -146,7 +146,7 @@ ic_eor_active_same_job_title_same_country as (
     select
         c.organization_id,
         'IC-EOR same job title and country' as signal_name,
-        {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(*) as unit_ct,
         concat(
             'IC: ', listagg(
@@ -176,7 +176,7 @@ org_expansion as (
     select
         organization_id,
         'Org has expanded last 6 months' as signal_name,
-        {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct country) as unit_ct,
         listagg(distinct country_first_ic_contract_oid_contractor_name, '; ') as unit_details
     from org_first_ic_contract_per_country
@@ -194,7 +194,7 @@ org_has_active_contractor_with_pto as (
     select
         c.organization_id,
         'IC contract with PTO' as signal_name,
-        {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct c.contract_id) as unit_ct,
         listagg(distinct concat(c.contract_oid, ': ', c.employee_or_contractor_name), ', ') as unit_details
     from
@@ -238,7 +238,7 @@ union_all_signal_results as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['current_timestamp()', 'o.organization_id', 'a.signal_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['current_timestamp()', 'o.organization_id', 'a.signal_id']) }} as unique_key,
         a.signal_id,
         o.sf_account_id,
         o.sf_owner_user_id,

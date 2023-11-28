@@ -102,6 +102,51 @@ view: fact_employee_payroll_cycles {
     description: "timestamp when the payment request was completed"
   }
 
+  dimension_group: payment_request_initiated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.PAYMENT_REQUEST_INITIATED_AT ;;
+    description: "Timestamp to denote when the payment part was initiated by API"
+  }
+
+  dimension_group: payment_request_execution_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.PAYMENT_REQUEST_EXECUTION_DATE ;;
+    description: "The date when the payment_request_part should be executed to reach the beneficiary's bank account on time"
+  }
+
+  dimension_group: payment_request_max_arrival_time {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.PAYMENT_REQUEST_MAX_ARRIVAL_TIME ;;
+    description: "Timestamp to specify max date when the money for this payment request is supposed to reach the beneficiary’s bank account. This is used mostly for filtering and running payroll however it’s NOT used for the actual payment process, so it is NOT guaranteed in any how that the money will actually arrive by this date"
+  }
+
   dimension_group: payment_request_created_at {
     type: time
     timeframes: [

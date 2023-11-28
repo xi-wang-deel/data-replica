@@ -145,7 +145,7 @@ final as (
     select
 
         -- Primary key
-        {{ dbt_utils.surrogate_key(['issues.d_date', 'issues.issue_id']) }} as key,
+        {{ dbt_utils.generate_surrogate_key(['issues.d_date', 'issues.issue_id']) }} as key,
 
         -- IDs
         issues.issue_id,

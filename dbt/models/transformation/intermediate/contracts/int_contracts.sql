@@ -232,27 +232,22 @@ salesforce_owner as (
     qualify row_number() over (partition by try_to_numeric(organization_id) order by account_created_at desc) = 1
 ),
 
-employee_organization as (
-    select
-        cs_employee.contract_id,
-        base_team.team_id,
-        base_team.organization_id
-    from contracts_with_last_info as cs_employee
-        left join {{ ref('base_eor_contracts') }} as base_eor
-            on cs_employee.contract_id = base_eor.employee_contract_id
-        left join contracts_with_last_info as contracts_eor
-            on base_eor.contract_id = contracts_eor.contract_id
-        left join {{ ref('base_team') }} as base_team
-            on contracts_eor.team_id = base_team.team_id
-    where cs_employee.contract_type = 'employee'
-),
-
 hris_profile_dimensions as (
     select
         hris_profile_id,
         primary_contract_id,
         hiring_status as people_list_status
     from {{ ref('stg_deel_public__hris_profile_static') }}
+),
+
+contract_po_number as (
+    select
+        ccf.contract_id,
+        max_by(ccf.value, ccf.created_at) as contract_po_number
+    from {{ ref('stg_deel_public__contract_custom_fields') }} as ccf
+        left join {{ ref('stg_deel_public__custom_fields') }} as cf on ccf.custom_field_id = cf.custom_field_id
+    where cf.name = 'Purchase Order Number'
+    group by 1
 ),
 
 final as (
@@ -264,7 +259,7 @@ final as (
         contracts.contractor_profile_id,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
-        base_eors.employee_profile_id,
+        eor_contracts.employee_profile_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
         contracts.client_legal_entity_id,
         coalesce(contracts.team_id, employee_org.team_id) as team_id,
@@ -320,6 +315,7 @@ final as (
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(contracts.created_at, 'yyyy-mm-dd')
         end as created_date_category,
+        po_number.contract_po_number,
 
         -- Numbers
         seniority.seniority_level as seniority_level,
@@ -384,8 +380,8 @@ final as (
         contracts.is_latest_contract_for_contractor,
         contracts.may_have_equity,
         contracts.has_required_docs,
-        base_eors.has_work_visa,
-        base_eors.has_mobility_management_fee_subscription,
+        eor_contracts.has_work_visa,
+        coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
         coalesce(has_benefit_flag.has_benefits, false) as has_benefits,
         coalesce(was_mass_upload.was_in_mass_upload, false) as was_in_mass_upload,
         coalesce(has_background_check.has_background_check, false) as has_background_check,
@@ -412,7 +408,7 @@ final as (
         contracts.effective_date,
         gp_contracts.gp_start_date,
         contracts.completion_date,
-        base_eors.eor_expected_pay_date,
+        eor_pay_dates.eor_expected_pay_date,
         coalesce(ic_paid_work.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
 
         -- Timestamps
@@ -434,10 +430,12 @@ final as (
         contracts_with_last_info as contracts
         left join {{ ref('base_team') }} as base_team
             on contracts.team_id = base_team.team_id
-        left join {{ ref('base_eor_contracts') }} as base_eors
-            on contracts.contract_id = base_eors.contract_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
+            on contracts.contract_id = eor_contracts.contract_id
+        left join {{ ref('int_eor_expected_pay_dates') }} as eor_pay_dates
+            on eor_contracts.eor_id = eor_pay_dates.eor_id
         left join contracts_with_last_info as cs_employee
-            on base_eors.employee_contract_id = cs_employee.contract_id
+            on eor_contracts.employee_contract_id = cs_employee.contract_id
         left join inv_first_last as inv_first_last
             on contracts.contract_id = inv_first_last.contract_id
         left join payment_cycle_status as payment_cycle
@@ -446,8 +444,12 @@ final as (
             on contracts.seniority_id = seniority.seniority_id
         left join update_of_contractor_signed_date as uocsd
             on contracts.contract_id = uocsd.contract_id
-        left join employee_organization as employee_org
-            on contracts.contract_id = employee_org.contract_id
+        left join {{ ref('int_eor_contract_org_referential') }} as employee_org
+            on contracts.contract_id = employee_org.employee_contract_id
+        left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
+            on contracts.contract_oid = sub.contract_oid
+        left join contract_po_number as po_number
+            on contracts.contract_id = po_number.contract_id
 
         -- Salary insight joins
         left join {{ ref('fact_salary_insights') }} as salary_insights
@@ -526,8 +528,6 @@ final as (
             on contracts.contract_oid = gp_contracts.contract_oid
         left join eligible_for_advance as eligible_for_advance
             on contracts.contractor_profile_id = eligible_for_advance.contractor_id
-        left join {{ ref('base_organization') }} as base_orgs
-            on coalesce(base_team.organization_id, employee_org.organization_id) = base_orgs.organization_id
         left join hris_profile_dimensions as hpd
             on
                 contracts.hris_profile_id = hpd.hris_profile_id

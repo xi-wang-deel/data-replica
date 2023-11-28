@@ -272,7 +272,9 @@ def send_dbt_failure_alert(context):
             f"Task: *_{ti.task_id}_*\n"
             f"Check the <{log_url}|Log>.\n"
             f"*Failure while parsing the dbt log.*\n"
-            f"``` {err} ```"
+            "```\n"
+            f"{err}\n"
+            "```\n"
         )
         slack_channel = "C0514AZSN9Z"  # data_analytics_engineering
         send_slack_message_api(msg, context, slack_channel)

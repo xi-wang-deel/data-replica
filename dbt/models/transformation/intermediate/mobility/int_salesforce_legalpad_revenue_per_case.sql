@@ -143,6 +143,6 @@ pivot_union as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['sf_case_id', 'contribution_date', 'service_price_contribution']) }} as case_rev_surrogate_key,
+    {{ dbt_utils.generate_surrogate_key(['sf_case_id', 'contribution_date', 'service_price_contribution']) }} as case_rev_surrogate_key,
     *
 from pivot_union

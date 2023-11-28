@@ -129,7 +129,7 @@ profile_requirement_cross_join as (
 
 final as (
     select distinct
-        {{ dbt_utils.surrogate_key(['prc.contract_requirement_id', 'prc.profile_id', 'prc.contract_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['prc.contract_requirement_id', 'prc.profile_id', 'prc.contract_id']) }} as unique_key,
         prc.contract_requirement_id,
         prc.profile_id,
         prc.contract_id,

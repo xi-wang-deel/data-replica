@@ -56,7 +56,7 @@ retention_matrix_background_checks as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['first_month', 'months']) }} as background_checks_retention_id,
+    {{ dbt_utils.generate_surrogate_key(['first_month', 'months']) }} as background_checks_retention_id,
     *
 from
     retention_matrix_background_checks

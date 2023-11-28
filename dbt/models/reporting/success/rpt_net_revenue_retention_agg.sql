@@ -89,7 +89,7 @@ lag_cleaned as ( -- only output realized amount for cases where we have expected
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['analysed_month', 'organization_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['analysed_month', 'organization_id']) }} as unique_key,
         analysed_month,
         organization_id,
         mrr_in_usd,

@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['id', 'call_id', 'name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['id', 'call_id', 'name']) }} as unique_key,
         id as call_tracker_id,
         call_id,
         workspace_id,

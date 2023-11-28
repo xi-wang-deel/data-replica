@@ -188,6 +188,13 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACT_TYPE_MAIN" ;;
   }
 
+  dimension: po_number {
+    label: "Purchase Order (PO)"
+    description: "Purchase Order attached to the contract"
+    type: string
+    sql: ${TABLE}."CONTRACT_PO_NUMBER" ;;
+  }
+
   dimension: contract_label {
     type: string
     sql:
@@ -1026,6 +1033,13 @@ view: fact_contracts {
   measure: count {
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: count_po_number {
+    label: "Count contracts with PO number"
+    description: "Count of contracts with a PO number attached to them"
+    type: count
+    filters: [po_number: "-NULL"]
   }
 
   measure: count_contracts_w_visa {

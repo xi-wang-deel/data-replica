@@ -24,7 +24,7 @@ with hris_worker_types as (
 
 final as (
     select distinct
-        {{ dbt_utils.surrogate_key(['cf.custom_field_id', 'hp.hris_profile_id', 'cf.organization_id', 'ccf.contract_id']) }}
+        {{ dbt_utils.generate_surrogate_key(['cf.custom_field_id', 'hp.hris_profile_id', 'cf.organization_id', 'ccf.contract_id']) }}
             as deel_hr_custom_usage_id,
         cf.custom_field_id,
         cf.team_id,

@@ -11,7 +11,7 @@
 select
     -- IDs
     contract_id,
-    {{ dbt_utils.surrogate_key(['contract_id', 'start_date']) }} as primary_key,
+    {{ dbt_utils.generate_surrogate_key(['contract_id', 'start_date']) }} as primary_key,
     contract_oid,
     -- Strings
     month,

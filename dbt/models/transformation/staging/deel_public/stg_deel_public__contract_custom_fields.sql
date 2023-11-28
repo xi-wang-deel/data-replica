@@ -10,7 +10,6 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['contractid', 'customfieldid', 'oldcustomfieldid']) }} as contract_custom_field_id,
         contractid as contract_id,
         customfieldid as custom_field_id,
         value,

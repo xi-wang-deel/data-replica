@@ -47,7 +47,7 @@ Usage level of roles feature - adopted = 1 or 2 org_admin and >= 2 team_admin an
 {% enddocs %}
 
 {% docs int_golden_deel__equipment_usage_level %}
-Usage level of equipment feature - % of active IC contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%
+Usage level of equipment feature - % of active contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%
 {% enddocs %}
 
 {% docs int_golden_deel__autopay_usage_level %}
@@ -55,7 +55,7 @@ Usage level of autopay feature - % of active IC contracts with at least one invo
 {% enddocs %}
 
 {% docs int_golden_deel__documents_usage_level %}
-Usage level of documents feature - % of active contracts with document engagement (submission, signature, acknowledgement); no_adoption = 0%; early_adoption <2%; adopted >=2%
+Usage level of documents feature - % of active contracts with document engagement (submission, signature, acknowledgement) in last 180 days;; no_adoption = 0%; early_adoption <2%; adopted >=2%
 {% enddocs %}
 
 {% docs int_golden_deel__travel_insurance_usage_level %}
@@ -67,7 +67,19 @@ Usage level of background check feature - number of active contracts with perfor
 {% enddocs %}
 
 {% docs int_golden_deel__expenses_usage_level %}
-Usage level of expenses feature - % of active contracts with expense in last 3 months; no_adoption <5%; early_adoption 5-10%; adopted >=10%
+Usage level of expenses feature - % of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%
+{% enddocs %}
+
+{% docs int_golden_deel__equity_usage_level %}
+Usage level of equity feature - % of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%
+{% enddocs %}
+
+{% docs int_golden_deel__time_off_usage_level %}
+Usage level of time off feature - % of active contracts (all except IC) with time off requests submitted; no_adoption 0%; early_adoption <20%; adopted >=20%
+{% enddocs %}
+
+{% docs int_golden_deel__custom_field_usage_level %}
+Usage level of custom fields feature - % of active workers with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
 {% enddocs %}
 
 {% docs int_golden_deel__workflows_threshold_definition %}
@@ -108,6 +120,18 @@ Definition of background_check threshold. Useful for reading historical data and
 
 {% docs int_golden_deel__expenses_threshold_definition %}
 Definition of expenses threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__equity_threshold_definition %}
+Definition of equity threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__time_off_threshold_definition %}
+Definition of time_off threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__custom_field_threshold_definition %}
+Definition of custom_field threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
 {% docs int_golden_deel__active_ic_contracts %}
@@ -156,6 +180,14 @@ Number of active EOR contracts with mobility
 
 {% docs int_golden_deel__active_contracts_with_premium %}
 Number of active IC premium contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_hourly_eor_contracts %}
+Number of active EOR contracts with hourly reporting
+{% enddocs %}
+
+{% docs int_golden_deel__count_entities %}
+Number of organization's entities
 {% enddocs %}
 
 {% docs int_golden_deel__count_active_ats_integrations %}
@@ -214,6 +246,14 @@ Number of active contracts that have background check done
 Number of active contracts that have expenses in last 3 months
 {% enddocs %}
 
+{% docs int_golden_deel__active_contracts_with_equity %}
+Number of active contracts that have equity tracked
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_time_off %}
+Number of active contracts that have time off request submitted
+{% enddocs %}
+
 {% docs int_golden_deel__profiles_with_org_admin_role %}
 Number of profiles with org_admin role assigned
 {% enddocs %}
@@ -224,6 +264,10 @@ Number of non org_admin profiles with team_admin role assigned
 
 {% docs int_golden_deel__profiles_with_non_admin_role %}
 Number of non org_admin and team_admin profiles with any other role assigned
+{% enddocs %}
+
+{% docs int_golden_deel__active_workers_using_custom_fields_with_value %}
+Number of active workers using custom field with value
 {% enddocs %}
 
 {% docs int_golden_deel__pct_active_contracts_with_equipment %}
@@ -246,20 +290,36 @@ Ratio of active EOR and IC shielded contracts that have travel insurance out of 
 Ratio of active EOR contracts that have expenses recorded in the last 3 months out of all active EOR contracts
 {% enddocs %}
 
+{% docs int_golden_deel__pct_active_contracts_with_equity %}
+Ratio of active contracts that have equity granter or offered out of all active contracts.
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_contracts_with_time_off %}
+Ratio of active contracts that have time off requests submitted out of all active contracts except IC.
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_workers_with_custom_field_value %}
+Ratio of active workers with at least one custom field value applied out of all active workers.
+{% enddocs %}
+
 {% docs int_golden_deel__feature_points %}
-Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all features
+Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all tracked features
 {% enddocs %}
 
 {% docs int_golden_deel__product_points %}
-Part of CSM scoring system - 1 product active = 1 point; sum of points from all products
+Part of CSM scoring system - 1 product active = 1 point; sum of points from all tracked products
 {% enddocs %}
 
 {% docs int_golden_deel__integration_points %}
-Part of CSM scoring system - 1 active integration = 1 point; sum of points from all integrations
+Part of CSM scoring system - 1 active integration = 1 point; sum of points from all tracked integrations
 {% enddocs %}
 
 {% docs int_golden_deel__total_points %}
 Part of CSM scoring system - sum of feature, product and integration points
+{% enddocs %}
+
+{% docs int_golden_deel__golden_threshold %}
+Number of points required to reach golden status.
 {% enddocs %}
 
 {% docs int_golden_deel__is_org_chart_adopted %}

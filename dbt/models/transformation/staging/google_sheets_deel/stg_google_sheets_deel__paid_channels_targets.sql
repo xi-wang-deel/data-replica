@@ -16,7 +16,7 @@ with final as (
         -- Numerics
         spend_budget,
         demo_occurred_target,
-        mql_target,
+        download_target,
         sqo_target
     from -- raw.google_sheets.paid_channels_budget_target
         {{ source('google_sheets', 'paid_channels_budget_target') }}

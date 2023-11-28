@@ -225,6 +225,18 @@ Front-end id used in the app for user accounts, that uniquely corresponds to a u
 which is used in the back-end
 {% enddocs %}
 
+{% docs deel_public_users__backup_email %}
+The email address of the backup email for the user.
+{% enddocs %}
+
+{% docs deel_public_users__is_backup_email_verified %}
+Boolean value to check if the backup email has been verified or not.
+{% enddocs %}
+
+{% docs deel_public_users__backup_email_verified_at %}
+The exact timestamp at which the backup email has been verified.
+{% enddocs %}
+
 # deel_public__deel_public_profile
 
 {% docs deel_public_profile__profile_id %}
@@ -2003,10 +2015,6 @@ Contract update date
 
 
 # stg_deel_public__contract_custom_fields
-
-{% docs deel_public_contract_custom_fields__contract_custom_field_id %}
-Primary key for each record, custom generated in this model
-{% enddocs %}
 
 {% docs deel_public_contract_custom_fields__contract_id %}
 Related id to contract id
@@ -5113,4 +5121,27 @@ Date when the Equity type was deleted
 
 {% docs stg_deel_public__admin_product_reviews___fivetran_synced %}
 ""
+{% enddocs %}
+
+
+# stg_deel_public__invoice_data_dumps
+
+{% docs stg_deel_public__invoice_data_dumps__data_dump_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__invoice_id %}
+Foreign key to public.invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__po_number %}
+Purchase ORder (PO) number attached to invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__created_at %}
+Timestamp of when the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__updated_at %}
+Timestamp of when the record was last updated
 {% enddocs %}

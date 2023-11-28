@@ -1,7 +1,0 @@
-version: 2
-
-sources:
-  - name: email_ingestor
-    database: RAW
-    tables:
-      - name: time_to_reply_emails

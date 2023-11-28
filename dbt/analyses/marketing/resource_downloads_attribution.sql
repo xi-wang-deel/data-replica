@@ -180,7 +180,7 @@ unioned as (
 )
 
 select
-    u.{{ dbt_utils.surrogate_key(['u.conversion_id', 'u.submitted_at', 'u.form_id', 'u.portal_id', 'u.channel',
+    u.{{ dbt_utils.generate_surrogate_key(['u.conversion_id', 'u.submitted_at', 'u.form_id', 'u.portal_id', 'u.channel',
         'u.campaign', 'u.ad', 'u.keyword', 'u.country_heap']) }}
         as pk,
     u.conversion_id,

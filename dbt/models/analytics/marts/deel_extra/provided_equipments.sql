@@ -10,7 +10,7 @@
 with final as (
     select
         --IDs
-        {{ dbt_utils.surrogate_key(['e.equipment_id', 'ec.equipment_contract_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['e.equipment_id', 'ec.equipment_contract_id']) }} as unique_key,
         e.equipment_id,
         ec.equipment_contract_id,
         f.organization_id,

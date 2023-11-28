@@ -1,8 +1,0 @@
-version: 2
-
-sources:
-  - name: data_observability
-    database: RAW
-    tables:
-      - name: looker_users
-      - name: looker_roles

@@ -98,7 +98,7 @@ aggregated as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['traffic_date',
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
                                     'platform_source',
                                     'platform_medium',
                                     'campaign_join_key',

@@ -94,6 +94,18 @@ models:
         description: |
           {{ doc("int_golden_deel__expenses_usage_level") }}
 
+      - name: equity_usage_level
+        description: |
+          {{ doc("int_golden_deel__equity_usage_level") }}
+
+      - name: time_off_usage_level
+        description: |
+          {{ doc("int_golden_deel__time_off_usage_level") }}
+
+      - name: custom_field_usage_level
+        description: |
+          {{ doc("int_golden_deel__custom_field_usage_level") }}
+
       - name: workflows_threshold_definition
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
@@ -133,6 +145,18 @@ models:
       - name: expenses_threshold_definition
         description: |
           {{ doc("int_golden_deel__expenses_threshold_definition") }}
+
+      - name: equity_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__equity_threshold_definition") }}
+
+      - name: time_off_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__time_off_threshold_definition") }}
+
+      - name: custom_field_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__custom_field_threshold_definition") }}
 
       - name: active_ic_contracts
         description: |
@@ -181,6 +205,14 @@ models:
       - name: active_contracts_with_premium
         description: |
           {{ doc("int_golden_deel__active_contracts_with_premium") }}
+
+      - name: active_hourly_eor_contracts
+        description: |
+          {{ doc("int_golden_deel__active_hourly_eor_contracts") }}
+
+      - name: count_entities
+        description: |
+          {{ doc("int_golden_deel__count_entities") }}
 
       - name: count_active_ats_integrations
         description: |
@@ -238,6 +270,14 @@ models:
         description: |
           {{ doc("int_golden_deel__active_contracts_with_expenses") }}
 
+      - name: active_contracts_with_equity
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_equity") }}
+
+      - name: active_contracts_with_time_off
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_time_off") }}
+
       - name: profiles_with_org_admin_role
         description: |
           {{ doc("int_golden_deel__profiles_with_org_admin_role") }}
@@ -249,6 +289,10 @@ models:
       - name: profiles_with_non_admin_role
         description: |
           {{ doc("int_golden_deel__profiles_with_non_admin_role") }}
+
+      - name: active_workers_using_custom_fields_with_value
+        description: |
+          {{ doc("int_golden_deel__active_workers_using_custom_fields_with_value") }}
 
       - name: pct_active_contracts_with_equipment
         description: |
@@ -270,6 +314,18 @@ models:
         description: |
           {{ doc("int_golden_deel__pct_active_contracts_with_expenses") }}
 
+      - name: pct_active_contracts_with_equity
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_equity") }}
+
+      - name: pct_active_contracts_with_time_off
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_time_off") }}
+
+      - name: pct_active_workers_with_custom_field_value
+        description: |
+          {{ doc("int_golden_deel__pct_active_workers_with_custom_field_value") }}
+
       - name: feature_points
         description: |
           {{ doc("int_golden_deel__feature_points") }}
@@ -285,6 +341,10 @@ models:
       - name: total_points
         description: |
           {{ doc("int_golden_deel__total_points") }}
+
+      - name: golden_threshold
+        description: |
+          {{ doc("int_golden_deel__golden_threshold") }}
 
       - name: is_org_chart_adopted
         description: |

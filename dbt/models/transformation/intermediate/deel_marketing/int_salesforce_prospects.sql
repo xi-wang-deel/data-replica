@@ -116,7 +116,7 @@ lead_contact as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
+        {{ dbt_utils.generate_surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
         *,
         least(
             coalesce(cast(lead_created_at as timestamp), current_timestamp),

@@ -13,7 +13,7 @@
 
 with unique_question_spine as (
     select distinct
-        {{ dbt_utils.surrogate_key(['form_id','question_id', 'field_name', 'field_type', 'field_placeholder',
+        {{ dbt_utils.generate_surrogate_key(['form_id','question_id', 'field_name', 'field_type', 'field_placeholder',
             'group_name', 'section_id', 'parent_id']) }} as unique_id,
         ca.form_id,
         ca.question_id,

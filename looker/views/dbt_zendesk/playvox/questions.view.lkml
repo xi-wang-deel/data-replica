@@ -65,7 +65,7 @@ view: questions {
     sql: ${TABLE}."QUESTION_NAME" ;;
   }
 
-  dimension: section_max_score {
+  dimension: question_max_score {
     type: number
     group_label: "Questions"
     sql: ${TABLE}."QUESTION_MAX_SCORE" ;;
@@ -83,7 +83,7 @@ view: questions {
     sql: ${TABLE}."QUESTION_SCORE" ;;
   }
 
-  dimension: question_feedbacks {
+  dimension: question_feedback {
     type: string
     group_label: "Questions"
     sql: ${TABLE}."QUESTION_FEEDBACK" ;;
@@ -126,7 +126,7 @@ view: questions {
   ######### SETS ################
 
   set: detail {
-    fields: [ZD_ticket_link, evaluations.agent_name, evaluations.workload_name, evaluations.team_leader_name, evaluations.team_name, question_name, question_score, question_feedbacks, question_comment
+    fields: [ZD_ticket_link, evaluations.agent_name, evaluations.workload_name, evaluations.team_leader_name, evaluations.team_name, question_name, question_score, question_feedback, question_comment
       ]
 
   }

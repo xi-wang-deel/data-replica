@@ -257,7 +257,7 @@ merged as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['onboarding_flow_id', 'previous_id', 'next_id', 'next_status_timestamp']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['onboarding_flow_id', 'previous_id', 'next_id', 'next_status_timestamp']) }} as unique_key,
         onboarding_flow_id,
         previous_status,
         previous_id,

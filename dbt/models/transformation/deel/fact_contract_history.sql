@@ -184,7 +184,7 @@ select
     c.valid_from,
     c.valid_to,
     current_date as dbt_updated_at,
-    {{ dbt_utils.surrogate_key(['c.contract_id', 'd.date']) }} as contract_key
+    {{ dbt_utils.generate_surrogate_key(['c.contract_id', 'd.date']) }} as contract_key
 from
     contracts c
     join {{ ref('dim_date') }} d

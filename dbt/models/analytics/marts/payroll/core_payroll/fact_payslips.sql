@@ -12,6 +12,9 @@
 with payslips as (
     select *
     from {{ ref('stg_deel_public__payslips') }}
+    where
+        is_fivetran_deleted = false
+        and deleted_at is null
 ),
 
 payslip_calendar as (

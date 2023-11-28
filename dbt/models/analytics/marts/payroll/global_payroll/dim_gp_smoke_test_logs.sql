@@ -340,7 +340,7 @@ final as ( -- unions everything together
 )
 
 select
-    {{ dbt_utils.surrogate_key(['current_timestamp()','smoke_test_type', 'employee_id', 'contract_oid', 'employee_number']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['current_timestamp()','smoke_test_type', 'employee_id', 'contract_oid', 'employee_number']) }} as unique_key,
     current_timestamp() as smoke_test_at,
     *
 from final

@@ -116,3 +116,36 @@ The name of the integrated tool. e.g. `Slack`, `Asana`
 {% docs stg_deel_integrations__integration_schemas__integration_type %}
 The type of the integration. e.g. `deel_hr`, `deel_accounting`, `sso`
 {% enddocs %}
+
+# stg_deel_integrations__resources
+
+{% docs stg_deel_integrations__resources__resource_id %}
+Number ID of the integration resource.
+{% enddocs %}
+
+{% docs stg_deel_integrations__resources__resource_uuid %}
+UUID of the integration resource.
+{% enddocs %}
+
+{% docs stg_deel_integrations__resources__resource_type %}
+The type of resource was synced. Can one one of:
+- `notification`
+- `scheduled_notification`
+- `person`
+- `sync`
+- `ticket`
+{% enddocs %}
+
+{% docs stg_deel_integrations__resources__resource_status %}
+The status of the resource. Can one one of:
+- `notification_sent`
+- `scheduled_notification_created`
+- `scheduled_notification_sent`
+- `people_match_unmatched`
+- `sync_complete`
+- `ticket_created`
+{% enddocs %}
+
+{% docs stg_deel_integrations__resources__data_json %}
+Raw data of the resource used to the sync.
+{% enddocs %}

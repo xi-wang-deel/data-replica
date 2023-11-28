@@ -153,11 +153,13 @@ final as (
         u.reason_blocked,
         uld.last_login_method,
         ucc.user_contract_classifier,
+        u.backup_email,
 
         -- Booleans
         u.can_fallback_to_email_otp,
         u.is_blocked,
         ud.totp_used_and_then_disabled,
+        u.is_backup_email_verified,
 
         -- Integers
         u.totp_retry,
@@ -171,7 +173,8 @@ final as (
         u.logged_out_at,
         u.resetted_at,
         u.password_changed_at,
-        uld.last_login_timestamp
+        uld.last_login_timestamp,
+        u.backup_email_verified_at
 
     from
         {{ ref('stg_deel_public__users') }} as u

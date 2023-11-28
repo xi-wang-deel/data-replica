@@ -46,6 +46,6 @@ final as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['table_id' , 'table_db']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['table_id' , 'table_db']) }} as unique_key,
     *
 from final

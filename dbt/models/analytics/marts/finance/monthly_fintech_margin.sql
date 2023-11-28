@@ -69,7 +69,7 @@ unioned as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['type','total_volumes_usd','month']) }}
+        {{ dbt_utils.generate_surrogate_key(['type','total_volumes_usd','month']) }}
             as monthly_fintech_margin_id,
         -- Strings
         sub_type,

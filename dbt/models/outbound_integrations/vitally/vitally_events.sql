@@ -675,7 +675,7 @@ with all_events as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['md.event', 'md.timestamp', 'md.account_id', 'md.user_id', 'md.meta_data']) }} as message_id,
+    {{ dbt_utils.generate_surrogate_key(['md.event', 'md.timestamp', 'md.account_id', 'md.user_id', 'md.meta_data']) }} as message_id,
     md.event,
     md.timestamp,
     md.account_id,

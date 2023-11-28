@@ -48,6 +48,6 @@ final as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['query_id', 'reference', 'column_name']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['query_id', 'reference', 'column_name']) }} as unique_key,
     *
 from final

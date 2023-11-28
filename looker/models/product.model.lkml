@@ -442,6 +442,17 @@ explore: fact_csat_ratings {
 
 }
 
+explore: fact_admin_csat_ratings {
+  label: "Admin CSAT Ratings"
+  join: dim_user {
+    from: dim_user
+    view_label: "Users"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_admin_csat_ratings.user_id} = ${dim_user.user_id} ;;
+  }
+}
+
 explore: signup_and_onboarding {
   label: "Signup and Onboarding"
   join: dim_signup_and_onboarding_steps {

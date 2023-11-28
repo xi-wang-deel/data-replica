@@ -51,6 +51,6 @@ final as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['month_date', 'customer_tier']) }} as organization_monthly_growth_revenue_id,
+    {{ dbt_utils.generate_surrogate_key(['month_date', 'customer_tier']) }} as organization_monthly_growth_revenue_id,
     *
 from final

@@ -9,3 +9,4 @@ sources:
       - name: calendar_usage
       - name: integrations
       - name: integration_schemas
+      - name: resources

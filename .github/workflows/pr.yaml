@@ -43,6 +43,7 @@ jobs:
           secret-ids: |
             arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ
           parse-json-secrets: true
+
       - name: dbt qa config
         run: |
           sudo add-apt-repository ppa:rmescandon/yq
@@ -65,7 +66,12 @@ jobs:
         run: |               
           bash orchestration/python_lint/python_lint.sh
 
+      - name: get commit message
+        run: |
+          echo "commit_message=$(git log -1 --no-merges --pretty=%B)" >> $GITHUB_ENV
+
       - name: sql lint
+        if: ${{ !contains(env.commit_message, 'no-lint') }}
         run: |
           pip3 -q install -r orchestration/sql_lint/requirements.txt
           diff-quality --violations sqlfluff --compare-branch origin/master --fail-under=100

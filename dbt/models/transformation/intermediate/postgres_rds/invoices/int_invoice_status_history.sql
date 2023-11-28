@@ -11,7 +11,7 @@ with first_processing_status as (
     select
         invoice_id,
         status,
-        {{ dbt_utils.surrogate_key(['invoice_id', 'status']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'status']) }} as unique_key,
         cast(min(dbt_valid_from) as timestamp_ntz) as updated_at,
         current_timestamp as inserted_at
     from {{ ref('deel_public__invoice_snapshot') }}
@@ -29,7 +29,7 @@ first_pending_status as (
     select
         invoice_id,
         status,
-        {{ dbt_utils.surrogate_key(['invoice_id', 'status']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'status']) }} as unique_key,
         cast(min(dbt_valid_from) as timestamp_ntz) as updated_at,
         current_timestamp as inserted_at
     from {{ ref('deel_public__invoice_snapshot') }}
@@ -47,7 +47,7 @@ first_frontend_pending_status as (
     select
         invoice_id,
         'frontend_pending' as status_temp, -- custom naming a status as per logic to filter for frontend alerting
-        {{ dbt_utils.surrogate_key(['invoice_id', 'status_temp']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'status_temp']) }} as unique_key,
         cast(min(dbt_valid_from) as timestamp_ntz) as updated_at, -- custom field to mirror client platform behavior - used in CS invoice_report_base model
         current_timestamp as inserted_at
     from {{ ref('deel_public__invoice_snapshot') }}

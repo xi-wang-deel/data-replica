@@ -97,7 +97,7 @@ end_status as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['date' , 'issue_id', 'sprint_id']) }} as jira_sprint_issue_status_history_id,
+        {{ dbt_utils.generate_surrogate_key(['date' , 'issue_id', 'sprint_id']) }} as jira_sprint_issue_status_history_id,
         date,
         sprint_id,
         issue_id,

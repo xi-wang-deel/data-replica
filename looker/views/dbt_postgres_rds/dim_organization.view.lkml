@@ -934,6 +934,13 @@ set: standard_organization_drill {
     description: "True if organization has active Net payment terms."
   }
 
+  dimension: is_trading_company {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql:  ${TABLE}."IS_TRADING_COMPANY" ;;
+    description: "Flag responsible to define trading companies using Trading Firm TM tag. Trading companies had contracts canceled in September23."
+  }
+
   dimension: deel_hr_enabled {
     group_label: "2) Organization Booleans"
     type: yesno

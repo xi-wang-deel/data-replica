@@ -19,7 +19,7 @@ deel_public_mapping as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['a.id', 'a.partition_date']) }} as account_date_id,
+        {{ dbt_utils.generate_surrogate_key(['a.id', 'a.partition_date']) }} as account_date_id,
         a.partition_date,
         a.id as account_id,
         a.owner_id as account_owner_id,

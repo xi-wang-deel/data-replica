@@ -9,54 +9,54 @@
 }}
 
 with final as (
-  select
+    select
     -- IDs
-    id as ba_contract_benefit_id,
-    selected_benefit_provider_id,
-    selected_benefit_provider_plan_id,
-    contract_id,
-    offered_through_qle_id,
-    offered_through_oe_id,
-    -- Strings
-    contract_type,
-    rejection_reason,
-    status,
-    employee_gender,
-    employee_contribution_type,
-    contribution_period,
-    client_contribution_type,
-    -- Numerics
-    client_contribution_value,
-    client_min_contribution,
-    client_max_contribution,
-    employee_period_contribution,
-    client_period_contribution,
-    employee_coverage_cost,
-    dependents_coverage_cost,
-    employee_total_contribution,
-    employee_contribution_value,
-    employee_max_contribution,
-    employee_min_contribution,
-    client_total_contribution,
-    employee_age,
-    -- Booleans
-    employee_is_tobacco_user as is_employee_tobacco_user,
-    employee_has_disability as has_employee_disability,
-    cover_dependents,
-    cover_all,
-    -- Dates
-    -- Timestamps
-    ended_at,
-    created_at,
-    updated_at,
-    enrolled_at,
-    deleted_at,
-    benefit_enrollment_window_starts_at,
-    benefit_enrollment_window_ends_at,
-    first_billing_date as first_billing_at
+        id as ba_contract_benefit_id,
+        selected_benefit_provider_id,
+        selected_benefit_provider_plan_id,
+        contract_id,
+        offered_through_qle_id,
+        offered_through_oe_id,
+        -- Strings
+        contract_type,
+        rejection_reason,
+        status,
+        employee_gender,
+        employee_contribution_type,
+        contribution_period,
+        client_contribution_type,
+        -- Numerics
+        client_contribution_value,
+        client_min_contribution,
+        client_max_contribution,
+        employee_period_contribution,
+        client_period_contribution,
+        employee_coverage_cost,
+        dependents_coverage_cost,
+        employee_total_contribution,
+        employee_contribution_value,
+        employee_max_contribution,
+        employee_min_contribution,
+        client_total_contribution,
+        employee_age,
+        -- Booleans
+        employee_is_tobacco_user as is_employee_tobacco_user,
+        employee_has_disability as has_employee_disability,
+        cover_dependents,
+        cover_all,
+        -- Dates
+        -- Timestamps
+        ended_at,
+        created_at,
+        updated_at,
+        enrolled_at,
+        deleted_at,
+        benefit_enrollment_window_starts_at,
+        benefit_enrollment_window_ends_at,
+        first_billing_date as first_billing_at
     -- Semi-structured data
-  from {{ source('deel_public', 'ba_contract_benefits') }}
-  where _fivetran_deleted = false
+    from {{ source('deel_public', 'ba_contract_benefits') }}
+    where _fivetran_deleted = false
 )
 
 select *

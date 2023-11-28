@@ -22,7 +22,7 @@ zd_email_admin_data as (
             on lower(u.email) = lower(p.email)
         left join {{ ref('stg_deel_public__organizations') }} as org
             on p.last_organization_id = org.organization_id
-        left join {{ ref('fact_eor_contracts') }} as eor
+        left join {{ ref('base_eor_contracts') }} as eor
             on p.profile_id = eor.employee_profile_id
     where
         p.profile_type not in ('icp')

@@ -22,7 +22,7 @@ with upsell_check as (
 salesforce_model as (
     select distinct
         -- surrogate_key
-        {{ dbt_utils.surrogate_key(['l.lead_id', 'o.opportunity_id', 'a.account_id']) }} as sf_model_surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['l.lead_id', 'o.opportunity_id', 'a.account_id']) }} as sf_model_surrogate_key,
 
         -- lead fields
         l.lead_id,

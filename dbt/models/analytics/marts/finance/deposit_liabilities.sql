@@ -15,10 +15,16 @@ with eor as (
         contract_oid,
         invoice_id,
         null as hourly_report_id,
-        type,
+        organization_id,
+        legal_entity_id,
+        organization_name,
+        legal_entity_name,
+        'eor' as type,
+        payment_currency,
+        payment_amount,
+        deposit_currency,
+        invoice_amount,
         transaction_type,
-        currency,
-        amount,
         transacted_date
     from {{ ref('int_eor_deposit_liabilities') }}
 ),
@@ -29,10 +35,16 @@ shield as (
         contract_oid,
         invoice_id,
         null as hourly_report_id,
-        type,
+        organization_id,
+        legal_entity_id,
+        organization_name,
+        legal_entity_name,
+        'shield' as type,
+        payment_currency,
+        payment_amount,
+        deposit_currency,
+        invoice_amount,
         transaction_type,
-        currency,
-        amount,
         transacted_date
     from {{ ref('int_shield_deposit_liabilities') }}
 ),
@@ -43,10 +55,16 @@ gp as (
         contract_oid,
         invoice_id,
         hourly_report_id,
-        type,
+        organization_id,
+        legal_entity_id,
+        organization_name,
+        legal_entity_name,
+        'gp' as type,
+        payment_currency,
+        payment_amount,
+        deposit_currency,
+        invoice_amount,
         transaction_type,
-        currency,
-        amount,
         transacted_date
     from {{ ref('int_gp_deposit_liabilities') }}
 ),
@@ -65,8 +83,7 @@ final as (
     select *
     from gp
 )
-
 select
-    {{ dbt_utils.surrogate_key(['contract_id' , 'invoice_id','amount', 'hourly_report_id']) }} as deposits_liability_key,
+    {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'hourly_report_id']) }} as deposits_liability_key,
     *
 from final

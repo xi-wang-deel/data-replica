@@ -216,7 +216,9 @@ full_outer as (
 
 select
         -- Primary key
-    {{ dbt_utils.surrogate_key(['coalesce(sfo.day, aca.date)', 'coalesce(sfo.contractor_id, aca.contractor_id)',
+    {{ dbt_utils.generate_surrogate_key([
+        'coalesce(sfo.day, aca.date)', 
+        'coalesce(sfo.contractor_id, aca.contractor_id)', 
         'coalesce(sfo.organization_id, aca.organization_id)']) }}
         as key,
     -- Groupings, should only duplicate columns here

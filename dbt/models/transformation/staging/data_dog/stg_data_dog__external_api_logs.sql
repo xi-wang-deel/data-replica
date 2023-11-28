@@ -28,7 +28,7 @@ with parsed_prod_logs as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['client_request_id', 'response_at']) }} as request_id,
+        {{ dbt_utils.generate_surrogate_key(['client_request_id', 'response_at']) }} as request_id,
         user_id,
         organization_id,
         profile_id,

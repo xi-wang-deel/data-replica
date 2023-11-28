@@ -63,14 +63,14 @@ treasury_transactions as (
             distinct case
                 when all_transactions.created_at::date < financial_account.opening_date::date then all_transactions.financial_transaction_id
             end
-        ) as treasury_transactions_before_opening_date,
+        ) as transactions_before_op_date,
         count(
             distinct case
                 when all_transactions.created_at::date > financial_account.closing_date::date then all_transactions.financial_transaction_id
             end
         ) as treasury_transactions_after_closing,
         count(all_transactions.financial_transaction_id) as count_transactions,
-        iff(opening_date_before_2021 = true, null, treasury_transactions_before_opening_date) as transactions_before_op_date
+        iff(opening_date_before_2021 = true, null, transactions_before_op_date) as treasury_transactions_before_opening_date
 
     from {{ ref('fact_treasury_transactions') }} as all_transactions
         left join {{ ref('dim_treasury_account') }} as financial_account
@@ -110,6 +110,7 @@ balances_before_opening_date as (
     select
         last_balance.financial_account_id,
         sum(iff(last_balance.date::date < ta.opening_date::date, 1, 0)) as total_balances_before_opening_date
+
     from {{ ref('fact_last_treasury_balance_per_day') }} as last_balance
         left join {{ ref('dim_treasury_account') }} as ta
             on last_balance.financial_account_id = ta.financial_account_id
@@ -122,15 +123,15 @@ first_and_last_balances as (
         first_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as first_balance,
         last_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as last_balance,
         case
-            when ta.opening_date::date <= '2021-01-01' then null
-            when first_balance = 0 then true
-            else false
-        end as is_first_balance_zero,
+            when ta.opening_date::date <= '2021-01-01' then 'not_applicable'
+            when first_balance = 0 then 'first_balance_ok'
+            else 'first_balance_not_ok'
+        end as first_balance_type,
         case
-            when ta.closing_date is null then null
-            when last_balance = 0 then true
-            else false
-        end as is_last_balance_zero
+            when ta.closing_date is null then 'not_applicable'
+            when last_balance = 0 then 'last_balance_ok'
+            else 'last_balance_not_ok'
+        end as last_balance_type
     from {{ ref('fact_last_treasury_balance_per_day') }} as last_balance
         left join {{ ref('dim_treasury_account') }} as ta
             on last_balance.financial_account_id = ta.financial_account_id
@@ -168,23 +169,23 @@ final as (
         b.balance_diff_totald_3,
         b.balances_after_closing_date,
         b.diffs_1_2_3_less_than_1000,
-        tt.treasury_transactions_before_opening_date,
-        tt.treasury_transactions_after_closing,
-        tt.count_transactions,
-        tt.transactions_before_op_date,
-        bop.total_balances_before_opening_date,
+        coalesce(tt.treasury_transactions_before_opening_date, 0) as treasury_transactions_before_opening_date,
+        coalesce(tt.treasury_transactions_after_closing, 0) as treasury_transactions_after_closing,
+        coalesce(tt.count_transactions, 0) as count_transactions,
+        coalesce(bop.total_balances_before_opening_date, 0) - iff(b.opening_date::date < '2021-01-01', 0, 1) as total_balances_before_opening_date,
         fal.percentage_locked_months,
         fal.min_unlocked_month,
         acc.start_balance_diff_at,
-        tt.transactions_before_op_date = 0 or tt.transactions_before_op_date is null as has_0_transactions_before_opening_date,
+        tt.treasury_transactions_before_opening_date = 0
+        or tt.treasury_transactions_before_opening_date is null as has_0_transactions_before_opening_date,
         abs(b.count_of_missing_balances) < 3 or b.count_of_missing_balances is null as has_less_than_3_missing_balances,
         abs(b.balance_diff_total) < 1000
         or b.diffs_1_2_3_less_than_1000 = true
         or b.diffs_1_2_3_less_than_1000 is null as has_balance_diff_less_than_1000,
         iff(b.account_status = 'Close', b.closing_date is not null, true) as has_closing_date, --- not in final cte
         (b.balances_after_closing_date = 0 or b.balances_after_closing_date is null) as has_0_balances_after_closing_date,
-        flb.is_first_balance_zero,
-        flb.is_last_balance_zero,
+        flb.first_balance_type,
+        flb.last_balance_type,
 
         iff(
             has_0_transactions_before_opening_date
@@ -192,19 +193,21 @@ final as (
             and has_balance_diff_less_than_1000
             and has_closing_date
             and has_0_balances_after_closing_date
-            and (flb.is_first_balance_zero or flb.is_first_balance_zero is null)
-            and (flb.is_last_balance_zero or flb.is_last_balance_zero is null),
+            and (flb.first_balance_type in ('not_applicable', 'first_balance_ok'))
+            and (flb.last_balance_type in ('not_applicable', 'last_balance_ok')),
             true,
             false
-        ) as quality_control_flag_active_closed,
+        ) as quality_control_flag,
 
-        iff(
-            b.account_status = 'Inactive' and tt.count_transactions = 0,
-            true,
-            false
-        ) as quality_control_inactive,
-
-        iff(quality_control_flag_active_closed or quality_control_inactive, true, false) as quality_control_flag
+        concat(
+            iff(has_0_transactions_before_opening_date, '', 'has_0_transactions_before_opening_date; '),
+            iff(has_less_than_3_missing_balances, '', 'has_less_than_3_missing_balances; '),
+            iff(has_balance_diff_less_than_1000, '', 'has_balance_diff_less_than_1000; '),
+            iff(has_closing_date, '', 'has_closing_date; '),
+            iff(has_0_balances_after_closing_date, '', 'has_0_balances_after_closing_date; '),
+            iff(flb.first_balance_type in ('not_applicable', 'first_balance_ok'), '', 'first_balance; '),
+            iff(flb.last_balance_type in ('not_applicable', 'last_balance_ok'), '', 'last_balance; ')
+        ) as quality_issues
 
     from balances as b
         left join treasury_transactions as tt
@@ -229,6 +232,9 @@ select
     account_status,
     currency_code,
     provider,
+    first_balance_type,
+    last_balance_type,
+    quality_issues,
 
     -- Numerics
     count_not_null_opening_balance_local_currency,
@@ -243,13 +249,10 @@ select
     treasury_transactions_before_opening_date,
     treasury_transactions_after_closing,
     count_transactions,
-    transactions_before_op_date,
     total_balances_before_opening_date,
     percentage_locked_months,
 
     -- Booleans
-    is_first_balance_zero,
-    is_last_balance_zero,
     quality_control_flag,
 
     -- Dates

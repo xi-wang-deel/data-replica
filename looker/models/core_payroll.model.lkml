@@ -201,7 +201,7 @@ explore: payroll_qa_flags {
 }
 
 explore: fact_employee_payroll_cycles {
-  label: "Snapshot of active employees in each payroll cycle along with their corresponding payment request data points"
+  label: "Fact employee payroll cycles"
 
   join: fact_deel_employment_payroll_cycles {
     view_label: "Payroll Cycles"

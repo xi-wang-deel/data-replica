@@ -10,7 +10,7 @@ with events_input as (
     select
         'Event' as activity_category,
         ev.event_id as activity_id,
-        {{ dbt_utils.surrogate_key(['activity_category', 'activity_id']) }} as unique_activity_key,
+        {{ dbt_utils.generate_surrogate_key(['activity_category', 'activity_id']) }} as unique_activity_key,
         ev.created_by_id,
         ev.created_date,
         ev.last_modified_by_id,
@@ -51,7 +51,7 @@ tasks_input as (
       select
         'Task' as activity_category,
         tt.task_id as activity_id,
-        {{ dbt_utils.surrogate_key(['activity_category', 'activity_id']) }} as unique_activity_key,
+        {{ dbt_utils.generate_surrogate_key(['activity_category', 'activity_id']) }} as unique_activity_key,
         tt.created_by_id,
         tt.created_date,
         tt.last_modified_by_id,

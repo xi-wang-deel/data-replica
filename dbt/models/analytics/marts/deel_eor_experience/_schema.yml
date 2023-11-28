@@ -2,6 +2,20 @@ version: 2
 
 models:
 
+  - name: dim_eor_contracts
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team 
+
+      This model consolidates all data that exists at EOR Contract granularity
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
   - name: eor_termination_flows
     description: |
       Data Owner (Ops): Maciej Szturo

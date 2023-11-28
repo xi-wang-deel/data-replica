@@ -1,0 +1,317 @@
+include: "/looker/views/dbt_finance/base/contractor_withdrawals_fintech_margin.view.lkml"
+
+view: +contractor_withdrawals_fintech_margin {
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Henrique Akio
+## Created date: 2023-11-08
+## Updated date: 2023-11-08
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+  dimension: diff_created_at_and_current_date{
+    type: number
+    group_label: "Calculated Fields"
+    label: "Diff: Created Date - Current Date"
+    description: "difference between the created date and the current date"
+    sql: datediff(day, ${payment_created_date}, current_date()) ;;
+  }
+  dimension: dynamic_timeframe_payment_created {
+    group_label: " Dynamic timeframes"
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${payment_created_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${payment_created_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${payment_created_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${payment_created_quarter}
+      end ;;
+  }
+  dimension: dynamic_timeframe_tms_transaction {
+    group_label: " Dynamic timeframes"
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${tms_transaction_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${tms_transaction_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${tms_transaction_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${tms_transaction_quarter}
+      end ;;
+  }
+  dimension: is_initial_and_final_currency_the_same{
+    type: yesno
+    group_label: "Calculated Fields"
+    description: "${initial_withdrawal_currency} = ${final_withdrawal_currency}"
+    sql: ${initial_withdrawal_currency} = ${final_withdrawal_currency} ;;
+  }
+
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+
+  ######################
+  #--- Count of IDs ---#
+  ######################
+
+  #{
+  measure: count_transactions {
+    type: count_distinct
+    group_label: "Count of IDs"
+    sql: ${transaction_id} ;;
+  }
+  measure: total_withdrawal_status_paid {
+    type:  count_distinct
+    group_label: "Count of IDs"
+    label: "Total withdrawal - Status Paid"
+    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED'"
+    value_format_name: decimal_0
+    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' then ${transaction_id} end;;
+  }
+  measure: total_withdrawal_status_paid_without_tms_transaction {
+    type:  count_distinct
+    group_label: "Count of IDs"
+    label: "Total withdrawal - Status Paid without tms transaction"
+    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED' AND tms_financial_transaction_id is null"
+    value_format_name: decimal_0
+    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' and ${tms_financial_transaction_id} is null then ${transaction_id} end;;
+  }
+
+  #}
+
+  #################
+  #--- Sum USD ---#
+  #################
+
+  #{
+  measure: total_initial_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of initial withdrawal amount usd"
+    label: "Total initial withdrawal amount usd"
+    value_format_name: currency_value_format
+    sql: ${initial_withdrawal_amount_usd} ;;
+  }
+  measure: total_payment_exchange_variable_revenue_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of payment exchange variable revenue usd"
+    label: "Total payment exchange variable revenue usd"
+    value_format_name: currency_value_format
+    sql: ${payment_exchange_variable_revenue_usd} ;;
+  }
+  measure: total_payment_fx_spread_revenue_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of payment fx spread revenue usd"
+    label: "Total payment fx spread revenue usd"
+    value_format_name: currency_value_format
+    sql: ${payment_fx_spread_revenue_usd} ;;
+  }
+  measure: total_fintech_revenue_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of fintech revenue usd"
+    label: "Total fintech revenue usd"
+    value_format_name: currency_value_format
+    sql: ${fintech_revenue_usd} ;;
+  }
+  measure: total_fintech_cost_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of fintech cost usd"
+    label: "Total fintech cost usd"
+    value_format_name: currency_value_format
+    sql: ${fintech_cost_usd} ;;
+  }
+  measure: total_fintech_margin_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of fintech margin usd"
+    label: "Total fintech margin usd"
+    value_format_name: currency_value_format
+    sql: ${fintech_margin_usd} ;;
+  }
+  measure: total_payment_exchange_fixed_revenue {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of payment_exchange_fixed_revenue"
+    value_format_name: currency_value_format
+    sql: ${payment_exchange_fixed_revenue} ;;
+  }
+  measure: total_final_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of final_withdrawal_amount_usd"
+    value_format_name: currency_value_format
+    sql: ${final_withdrawal_amount_usd} ;;
+  }
+  measure: sum_total_cashout_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of total_cashout_usd"
+    value_format_name: currency_value_format
+    sql: ${total_cashout_usd} ;;
+  }
+  measure: total_provider_fx_final_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "iff(${is_provider_running_fx_conversion}='Yes', 0,${final_withdrawal_amount_usd})"
+    value_format_name: currency_value_format
+    sql: iff(${is_provider_running_fx_conversion}='Yes', 0,${final_withdrawal_amount_usd}) ;;
+  }
+  measure: total_deel_fx_final_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "iff(${is_initial_and_final_currency_the_same}='Yes', 0,${final_withdrawal_amount_usd})"
+    value_format_name: currency_value_format
+    sql: iff(${is_initial_and_final_currency_the_same}='Yes', 0,${final_withdrawal_amount_usd}) ;;
+  }
+
+  #}
+
+  ###################
+  #--- Sum Rates ---#
+  ###################
+
+  #{
+  measure: total_impact_diff_rate_platform_vs_tms {
+    type: sum
+    group_label: "Sum Rates"
+    description: "Sum of impact diff rate platform vs tms"
+    label: "Total impact diff rate platform vs tms"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${impact_diff_rate_platform_vs_tms} ;;
+  }
+  measure: sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate {
+    type: sum
+    group_label: "Sum Rates"
+    description: "${impact_diff_rate_platform_vs_tms} + ${provider_fx_fee_diff_live_rate}"
+    value_format_name: decimal_2
+    sql: (coalesce(${impact_diff_rate_platform_vs_tms},0) + coalesce(${provider_fx_fee_diff_live_rate},0)) ;;
+  }
+  measure: sum_impact_diff_rate_platform_vs_tms {
+    type: sum
+    group_label: "Sum Rates"
+    value_format_name: decimal_2
+    sql: ${impact_diff_rate_platform_vs_tms};;
+  }
+  measure: sum_payment_platform_conversion_live_rate {
+    type: sum
+    group_label: "Sum Rates"
+    value_format_name: decimal_2
+    sql: ${payment_platform_conversion_live_rate};;
+  }
+
+  #}
+
+  ##########################
+  #--- Percentage - USD ---#
+  ##########################
+
+  #{
+  measure: fintech_margin_percent {
+    type:  number
+    group_label: "Percentage - USD"
+    description: "total_fintech_margin_usd/total_fintech_revenue_usd"
+    label: "Fintech margin percent"
+    value_format_name: percent_2
+    sql: ${total_fintech_margin_usd}/NULLIF(${total_fintech_revenue_usd},0) ;;
+  }
+
+  #}
+
+
+  #####################################
+  #--- Percentage - Local Currency ---#
+  #####################################
+
+  #{
+  measure: percent_without_tms_transaction_total_paid {
+    type:  number
+    group_label: "Percentage - LC"
+    label: "Percent without tms transaction - total paid"
+    value_format_name: percent_2
+    sql: div0(${total_withdrawal_status_paid_without_tms_transaction},${total_withdrawal_status_paid}) ;;
+  }
+  measure: percent_total_paid_total_transactions {
+    type:  number
+    group_label: "Percentage - LC"
+    label: "Percent total paid - total transactions"
+    value_format_name: percent_2
+    sql: div0(${total_withdrawal_status_paid},${count_transactions}) ;;
+  }
+
+  #}
+
+  ############################
+  #--- Percentage - Rates ---#
+  ############################
+
+  #{
+  measure: ratio_provider_live_rate__payment_plataform_conversion_live_rate {
+    type: number
+    group_label: "Percentage - Rates"
+    description: "${provider_live_rate} / ${payment_platform_conversion_live_rate} "
+    value_format_name: percent_2
+    sql: DIV0(${sum_impact_diff_rate_platform_vs_tms}, ${sum_payment_platform_conversion_live_rate}) ;;
+  }
+  measure: ratio_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate__total_cost_usd {
+    type: number
+    group_label: "Percentage - Rates"
+    description: "${impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate} / ${total_fintech_cost_usd}"
+    value_format_name: percent_2
+    sql: DIV0(${sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate}, ${total_fintech_cost_usd}) ;;
+  }
+
+  #}
+
+
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+
+}

@@ -35,7 +35,7 @@ final as (
         p.organization_id,
         case
             when p.project_country_name is not null
-                then {{ dbt_utils.surrogate_key(['p.organization_id', 'p.project_country_name']) }}
+                then {{ dbt_utils.generate_surrogate_key(['p.organization_id', 'p.project_country_name']) }}
             else null
         end as project_org_country_key,
         p.project_entity_id,

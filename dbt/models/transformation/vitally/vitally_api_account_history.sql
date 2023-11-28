@@ -34,5 +34,5 @@ select
     created_at,
     updated_at,
     dbt_updated_at,
-    {{ dbt_utils.surrogate_key(['organization_id', 'partition_date']) }} as organization_key
+    {{ dbt_utils.generate_surrogate_key(['organization_id', 'partition_date']) }} as organization_key
 from {{ ref('vitally_api_accounts') }}

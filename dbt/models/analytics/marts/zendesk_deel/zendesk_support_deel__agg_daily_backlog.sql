@@ -96,7 +96,7 @@ final as (
     select
 
         -- Primary key
-        {{ dbt_utils.surrogate_key(['d_date', 'ticket_id']) }} as key,
+        {{ dbt_utils.generate_surrogate_key(['d_date', 'ticket_id']) }} as key,
 
         -- IDs
         ticket_id,

@@ -57,7 +57,7 @@ ticket_handling as (
 final as (
     select
     -- IDs
-        {{ dbt_utils.surrogate_key(['t.updated', 't.ticket_id']) }} as key,
+        {{ dbt_utils.generate_surrogate_key(['t.updated', 't.ticket_id']) }} as key,
         t.ticket_id,
         t.curent_agent_assigned_id as agent_id,
 

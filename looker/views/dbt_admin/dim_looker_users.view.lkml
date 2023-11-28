@@ -1,5 +1,5 @@
-view: looker_users {
-  sql_table_name: dbt_admin.looker_users ;;
+view: dim_looker_users {
+  sql_table_name: dbt_admin.dim_looker_users ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -23,17 +23,14 @@ view: looker_users {
   set: detail {
     fields: [
       user_id,
-      first_name,
-      last_name,
-      email,
-      job_title,
-      department,
-      team,
-      subteam,
+      user_name,
+      user_email,
+      user_job_title,
+      user_department,
       highest_value_role_name,
       highest_value_role_price,
       highest_value_role_price_annualized,
-      last_login_date
+      max_login_date
     ]
   }
 
@@ -52,67 +49,46 @@ view: looker_users {
     description: "Looker user ID"
   }
 
-  dimension: first_name {
+  dimension: user_name {
     group_label: "User Dimensions"
     type: string
-    sql: ${TABLE}.first_name ;;
-    description: "First name of the Looker user"
+    sql: ${TABLE}.user_name ;;
+    description: "Name for the Looker user - pulled from internal Deel Org Chart dataset"
   }
 
-  dimension: last_name {
+  dimension: user_email {
     group_label: "User Dimensions"
     type: string
-    sql: ${TABLE}.last_name ;;
-    description: "Last name of the Looker user"
-  }
-
-  dimension: email {
-    group_label: "User Dimensions"
-    type: string
-    sql: ${TABLE}.email ;;
+    sql: ${TABLE}.user_email ;;
     description: "Email associated to the Looker user's account"
   }
 
-  dimension: job_title {
+  dimension: user_job_title {
     group_label: "User Dimensions"
     type: string
-    sql: ${TABLE}.job_title ;;
-    description: "Job title for the Looker user"
+    sql: ${TABLE}.user_job_title ;;
+    description: "Job title for the Looker user - pulled from internal Deel Org Chart dataset"
   }
 
-  dimension: department {
+  dimension: user_department {
     group_label: "User Dimensions"
     type: string
-    sql: ${TABLE}.department ;;
-    description: "Department for the Looker user"
+    sql: ${TABLE}.user_department ;;
+    description: "Deel department for the Looker user - pulled from internal Deel Org Chart dataset"
   }
 
-  dimension: team {
+  dimension: manager_email {
     group_label: "User Dimensions"
     type: string
-    sql: ${TABLE}.team ;;
-    description: "Team for the Looker user"
+    sql: ${TABLE}.manager_email ;;
+    description: "Manager email for the Looker user - pulled from internal Deel Org Chart dataset"
   }
 
-  dimension: subteam {
+  dimension: manager_name {
     group_label: "User Dimensions"
     type: string
-    sql: ${TABLE}.subteam ;;
-    description: "Sub team for the Looker user"
-  }
-
-  dimension: last_login_method {
-    group_label: "Login Dimensions"
-    type: string
-    sql: ${TABLE}.last_login_method ;;
-    description: ""
-  }
-
-  dimension: current_session_login_method {
-    group_label: "Login Dimensions"
-    type: string
-    sql: ${TABLE}.current_session_login_method ;;
-    description: ""
+    sql: ${TABLE}.manager_name ;;
+    description: "Manager name for the Looker user - pulled from internal Deel Org Chart dataset"
   }
 
   dimension: highest_value_role_name {
@@ -142,7 +118,7 @@ view: looker_users {
     group_label: "User Dimensions"
     type: yesno
     sql: ${TABLE}.is_embedded_user ;;
-    description: "Returns TRUE if user has a first name of Embed of a last name of User"
+    description: "Returns TRUE if the user is an embedded user and appears in the user_credential_embed table"
   }
 
   dimension: is_disabled {
@@ -150,20 +126,6 @@ view: looker_users {
     type: yesno
     sql: ${TABLE}.is_disabled ;;
     description: "Returns TRUE if the Looker user is disabled"
-  }
-
-  dimension: is_mgmt {
-    group_label: "User Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_mgmt ;;
-    description: "Returns TRUE if the Looker user is in a management role"
-  }
-
-  dimension: has_api_credentials {
-    group_label: "User Dimensions"
-    type: yesno
-    sql: ${TABLE}.has_api_credentials ;;
-    description: ""
   }
 
   dimension: is_presumed_looker_employee {
@@ -180,47 +142,13 @@ view: looker_users {
     description: ""
   }
 
-  dimension: last_login_date {
+  dimension: max_login_date {
     group_label: "Login Dimensions"
     type: date
-    sql: ${TABLE}.last_login_date ;;
-    description: ""
+    sql: ${TABLE}.max_login_at ;;
+    description: "Max timestamp from the 3 login values: google_login_at, email_login_at, saml_login_at"
   }
 
-  dimension: current_session_created_at {
-    group_label: "Login Dimensions"
-    type: date_time
-    sql: ${TABLE}.current_session_created_at ;;
-    description: ""
-  }
-
-  dimension: current_session_expires_at {
-    group_label: "Login Dimensions"
-    type: date_time
-    sql: ${TABLE}.current_session_expires_at ;;
-    description: ""
-  }
-
-  dimension: last_updated_at {
-    group_label: "User Dimensions"
-    type: date_time
-    sql: ${TABLE}.last_updated_at ;;
-    description: ""
-  }
-
-  dimension: role_ids {
-    group_label: "Role Dimensions"
-    type: string
-    sql: ${TABLE}.role_ids ;;
-    description: "Array of currently assigned roles for the user"
-  }
-
-  dimension: group_ids {
-    group_label: "Group Dimensions"
-    type: string
-    sql: ${TABLE}.group_ids ;;
-    description: "Array of currently assigned groups for the user"
-  }
 
 #}
 

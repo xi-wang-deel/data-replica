@@ -214,6 +214,6 @@ unioned as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['profile_id', 'email']) }} as profile_email_id,
+    {{ dbt_utils.generate_surrogate_key(['profile_id', 'email']) }} as profile_email_id,
     *
 from unioned

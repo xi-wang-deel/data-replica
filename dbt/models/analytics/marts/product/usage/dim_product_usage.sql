@@ -449,7 +449,7 @@ union_t as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['organization_id', 'product_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'product_id']) }} as unique_key,
         *
     from union_t
 )

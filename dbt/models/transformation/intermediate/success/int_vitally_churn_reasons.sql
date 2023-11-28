@@ -29,7 +29,7 @@ vitally_churn_reason_with_max_date as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['organization_id', 'last_churn_month']) }} as vitally_churn_reasons_id,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'last_churn_month']) }} as vitally_churn_reasons_id,
         organization_id,
         last_churn_month,
         churned_reason,

@@ -20,9 +20,13 @@ with final as (
         manual_psp::varchar(100) as manual_psp,
         provider_ref::varchar(100) as provider_ref,
         status,
+        automation_status,
+        automation_result['message'] as automation_result_message,
+        automation_result['name'] as automation_result_name,
+        automation_result['reason'] as automation_result_reason,
 
         -- Numerics
-        amount::number(17,4) as amount,
+        amount::number(17, 4) as amount,
         funds_distribution::integer as funds_distribution,
         retried_with::integer as retried_with,
 
@@ -34,15 +38,19 @@ with final as (
         -- Timestamps
         created_at::timestampntz as created_at,
         updated_at::timestampntz as updated_at,
+        initiated_at::timestampntz as initiated_at,
+        execution_date::timestampntz as execution_date,
 
         -- JSON
         beneficiary_details,
+        automation_result,
         debtor_details,
         payment_request_payload,
         psp_request_payload,
         psp_response_payload
     from {{ source('deel_payments_admin', 'payment_request_parts') }}
-    where true
+    where
+        true
         and _fivetran_deleted = false
         and deleted_at is null
 )

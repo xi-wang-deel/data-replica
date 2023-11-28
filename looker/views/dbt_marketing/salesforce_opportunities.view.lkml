@@ -118,6 +118,24 @@ view: salesforce_opportunities {
     sql: ${TABLE}."LOSS_DETAIL" ;;
   }
 
+  dimension: main_challenge {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MAIN_CHALLENGE" ;;
+  }
+
+  dimension: main_value {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MAIN_VALUE" ;;
+  }
+
+  dimension: competitor {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."COMPETITOR" ;;
+  }
+
   dimension: competitor_detail {
     group_label: "Loss Reason/Details"
     type: string
@@ -487,6 +505,14 @@ view: salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
+  measure: win_ratio {
+    label: "Win Ratio %"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_closed_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
   measure: expected_mrr {
     label: "Expected MRR"
     group_label: "ARR/Forecasts"
@@ -764,6 +790,10 @@ view: salesforce_opportunities {
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,
+      main_challenge,
+      main_value,
+      competitor,
+      competitor_detail,
       product_code_list,
       is_multiple_product,
       opportunity_owner_id,

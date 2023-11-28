@@ -61,6 +61,14 @@ explore: legalpad_visa_cases {
     sql_on: ${legalpad_visa_cases.opportunity_id} = ${legalpad_salesforce_model.opportunity_id} ;;
   }
 
+   join: legalpad_visa_field_history {
+    from: legalpad_visa_field_history
+    view_label: "Case Field History"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_field_history.sf_case_id} ;;
+  }
+
 }
 
 explore: deel_customer_h1_b_activity {
@@ -999,6 +1007,42 @@ explore:  deel_mobility_visa_applicants {
 }
 
 explore: deel_mobility_retention {
+}
+
+explore: fact_eor_revenues {
+  label: "Mobility Revenues"
+
+  join: revenue_contracts {
+    from: fact_contracts
+    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_revenues.contract_id} = ${revenue_contracts.contract_id} ;;
+  }
+
+  join: revenue_eor_contracts {
+    from: fact_eor_contracts
+    fields: []
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_contracts.contract_id} = ${revenue_eor_contracts.contract_id} ;;
+  }
+
+  join: employment_country {
+    from:  dim_country
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenue_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+  }
+
+  join: contracts {
+    from: fact_contracts
+    fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_contracts.contract_id} = ${contracts.contract_id} ;;
+  }
+
 }
 
 

@@ -100,7 +100,7 @@ final_table_base as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.channel', 'f.campaign', 'campaign_type', 'ad_type', 'campaign_region', 'tier']) }} as pk,
+    {{ dbt_utils.generate_surrogate_key(['f.day', 'f.country', 'f.channel', 'f.campaign', 'campaign_type', 'ad_type', 'campaign_region', 'tier']) }} as pk,
     f.day,
     f.country,
     f.channel_group,

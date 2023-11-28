@@ -66,8 +66,11 @@ with final as (
         payload['address']['city']::string as city,
         payload['address']['state']::string as state,
         payload['address']['postCode']::string as post_code,
-        payload['address']['country']::varchar as country,
-        ifnull(payload['currency'], payload['withdrawalCurrency'])::varchar as currency,
+        coalesce(
+            payload['address']['country'],
+            payload['bankCountryCode']
+        )::varchar as country,
+        coalesce(payload['currency'], payload['withdrawalCurrency'])::varchar as currency,
         settlement_currency,
 
         -- Numerics

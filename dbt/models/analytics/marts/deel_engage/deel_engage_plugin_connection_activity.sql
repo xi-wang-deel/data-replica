@@ -31,7 +31,7 @@ plugin_connections as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['d.date', 'pc.plugin_installation_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'pc.plugin_installation_id']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
         pc.plugin_installation_id,
