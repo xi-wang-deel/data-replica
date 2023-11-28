@@ -4,9 +4,17 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_finance/*.view.lkml"
+include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt_finance/deposit_liabilities.view.lkml"
+include: "../views/dbt_finance/eor_deposits.view.lkml"
+include: "../views/dbt_finance/intercompany_transactions.view.lkml"
+include: "../views/dbt_finance/base/contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
+include: "../views/dbt_finance/base/monthly_fintech_margin.view.lkml"
+include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
+include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -31,12 +39,19 @@ explore: deposit_liabilities {
 
 explore: contractor_withdrawals_fintech_margin {
   view_label: "» Contractor Withdrawals Fintech Margin"
-  description: "This model calculates the Finance margin checks for contractors paid withdrawals "
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/contractor_withdrawals_fintech_margin.md"
   join: contractor_profile {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
     sql_on: ${contractor_withdrawals_fintech_margin.contractor_profile_id} = ${contractor_profile.profile_id} ;;
+  }
+  join: country {
+    from: dim_country
+    type: left_outer
+    view_label: "Withdrawal Country"
+    sql_on: ${contractor_withdrawals_fintech_margin.withdrawal_country} = ${country.alpha_2} ;;
+    relationship: many_to_one
   }
 }
 
