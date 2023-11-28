@@ -29,11 +29,11 @@ select
     coalesce(hp_address.country, p_address.country, us_employee_profile.company_data:country) as country,
     coalesce(hp_address.zip, p_address.zip, us_employee_profile.company_data:zip) as zip,
     coalesce(
-        hris_p.date_of_birth::text,
-        us_employee_profile.birth_date::text,
+        hris_p.date_of_birth,
+        us_employee_profile.birth_date,
         nullif(us_employee_profile.company_data:personal:birthDate, ''),
         nullif(c.data:additionalInfo:dob, '')
-    ) as dob,
+    )::date::text as dob,
     c.data:additionalInfo:maritalStatus as marital_status,
     es.employee_nationality as nationality,
     coalesce(
@@ -309,7 +309,6 @@ from {{ ref('stg_deel_public__contract') }} as c
         on
             us_employee_bank_info.client_ref = us_employee_profile.profile_id::text
             and us_employee_bank_info.is_active_version = true
-            and us_employee_bank_info.is_default = true
             and us_employee_bank_info.archived_at is null
 qualify row_number() over (partition by c.contract_id order by c.updated_at) = 1
 
