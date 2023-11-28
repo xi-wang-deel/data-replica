@@ -30,11 +30,11 @@ select
     coalesce(hp_address.zip, p_address.zip, us_employee_profile.company_data:zip) as zip,
     TRY_TO_DATE(
         coalesce(
-            hris_p.date_of_birth,
-            us_employee_profile.birth_date,
+            hris_p.date_of_birth::text,
+            us_employee_profile.birth_date::text,
             nullif(us_employee_profile.company_data:personal:birthDate, ''),
             nullif(c.data:additionalInfo:dob, '')
-        )::text
+        )
     ) as dob,
     c.data:additionalInfo:maritalStatus as marital_status,
     es.employee_nationality as nationality,
