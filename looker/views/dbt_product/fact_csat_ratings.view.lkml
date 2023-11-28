@@ -122,7 +122,7 @@ view: fact_csat_ratings {
   measure: CSAT_score {
     type: number
     value_format_name: percent_0
-    sql: ${number_of_good_reviews} / ${total_number_reviews};;
+    sql: ${number_of_good_reviews} / nullif(${total_number_reviews},0);;
   }
 
   set: rating_details {
