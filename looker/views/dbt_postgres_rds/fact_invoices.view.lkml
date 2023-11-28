@@ -182,6 +182,13 @@ view: fact_invoices {
     sql: ${TABLE}."FILENAME" ;;
   }
 
+  dimension: po_number {
+    label: "Purchase Order (PO)"
+    description: "Purchase Order attached to the invoice, or PO number attached to the contract of the invoice, if the invoice PO does not exist"
+    type: string
+    sql: ${TABLE}."PO_NUMBER" ;;
+  }
+
   dimension_group: first_due {
     type: time
     timeframes: [
@@ -1397,6 +1404,13 @@ view: fact_invoices {
   measure: active_contracts {
     type: count_distinct
     sql:  ${contract_id} ;;
+  }
+
+  measure: count_po_number {
+    label: "Count invoices with PO number"
+    description: "Count of invoices with a PO number attached to them"
+    type: count
+    filters: [po_number: "-NULL"]
   }
 
 
