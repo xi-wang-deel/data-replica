@@ -265,6 +265,10 @@ Boolean to mark whether the organization had at least 1 active provided equipmen
 Boolean to mark whether the organization had at least 1 active nda at a given point in time.
 {% enddocs %}
 
+{% docs fact_churn_and_retention__is_org_travel_insurance %}
+Boolean to mark whether the organization had at least 1 active travel insurance at a given point in time.
+{% enddocs %}
+
 {% docs fact_churn_and_retention__is_org_dpa %}
 Boolean to mark whether the organization had at least 1 active dpa at a given point in time.
 {% enddocs %}
