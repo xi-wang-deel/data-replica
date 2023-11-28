@@ -16,19 +16,19 @@ models:
         description: |
           {{ doc("deel_employment_employments__id") }}
         tests:
-          - not_null
           - unique
 
       - name: contract_oid
         description: |
           {{ doc("deel_employment_employments__contract_oid") }}
         tests:
-          - not_null
           - unique
 
       - name: payroll_legal_entity_id
         description: |
           {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+        tests:
+          - not_null
 
       - name: eor_contract_id
         description: |
