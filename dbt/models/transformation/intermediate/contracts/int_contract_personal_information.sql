@@ -28,12 +28,14 @@ select
     coalesce(hp_address.state, p_address.state, us_employee_profile.company_data['state'], us_employee_profile.company_data['province']) as state,
     coalesce(hp_address.country, p_address.country, us_employee_profile.company_data:country) as country,
     coalesce(hp_address.zip, p_address.zip, us_employee_profile.company_data:zip) as zip,
-    coalesce(
-        hris_p.date_of_birth,
-        us_employee_profile.birth_date,
-        nullif(us_employee_profile.company_data:personal:birthDate, ''),
-        nullif(c.data:additionalInfo:dob, '')
-    )::date::text as dob,
+    TRY_TO_DATE(
+        coalesce(
+            hris_p.date_of_birth,
+            us_employee_profile.birth_date,
+            nullif(us_employee_profile.company_data:personal:birthDate, ''),
+            nullif(c.data:additionalInfo:dob, '')
+        )::text
+    ) as dob,
     c.data:additionalInfo:maritalStatus as marital_status,
     es.employee_nationality as nationality,
     coalesce(
