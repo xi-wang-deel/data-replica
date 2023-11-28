@@ -523,6 +523,20 @@ view: tickets{
     description: "Is true if Next Reply Time was breached at least once."
   }
 
+  dimension: total_minutes_agent_work_time {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.total_minutes_agent_work_time ;;
+    description: "Total Minutes Time spent in SLA Response."
+  }
+
+  dimension: total_minutes_requester_wait_time {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.total_minutes_requester_wait_time ;;
+    description: "Total Minutes Time spent in SLA Response."
+  }
+
   dimension: avg_minutes_first_reply_time {
     type: number
     hidden: yes

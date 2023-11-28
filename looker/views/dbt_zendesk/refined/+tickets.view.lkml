@@ -717,6 +717,24 @@ view: +tickets {
     description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1'"
   }
 
+  measure: average_minutes_agent_work_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${total_minutes_agent_work_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'Agent Work Time' SLA."
+  }
+
+  measure: average_minutes_first_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${total_minutes_requester_wait_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'Requester Wait Time' SLA."
+  }
+
   measure: average_minutes_first_reply_time {
     group_label: "CX measures"
     type: average
@@ -751,6 +769,60 @@ view: +tickets {
     sql: ${avg_minutes_next_reply_time}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Hs to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_minutes_agent_work_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${total_minutes_agent_work_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Agent Work Time' SLA."
+  }
+
+  measure: median_minutes_first_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${total_minutes_requester_wait_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: median_minutes_first_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_hs_first_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hs to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_minutes_next_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_hs_next_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hs to complete 'Next Reply Time' SLA."
   }
 
   dimension: is_zd_norah_resolved {

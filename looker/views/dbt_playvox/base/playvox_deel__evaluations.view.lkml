@@ -28,6 +28,15 @@ view: playvox_deel__evaluations {
     hidden: no
     primary_key: yes
     sql: ${TABLE}."EVALUATION_ID" ;;
+    description: "Evaluation ID"
+  }
+
+  dimension: scorecard_id {
+    group_label: "Evaluations"
+    type: string
+    hidden: yes
+    sql: ${TABLE}."Scorecard_id" ;;
+    description: "Scorecard ID"
   }
 
   dimension: zendesk_ticket_id {
@@ -118,62 +127,6 @@ view: playvox_deel__evaluations {
     description: "Evaluation General Feedback"
   }
 
-  dimension: section_name {
-    group_label: "Sections"
-    type: string
-    sql: ${TABLE}.section_name ;;
-    description: "Section Name"
-  }
-
-  dimension: section_feedback {
-    group_label: "Sections"
-    type: string
-    sql: ${TABLE}.section_feedback ;;
-    description: "Answer feedback"
-  }
-
-  dimension: question_name {
-    group_label: "Questions"
-    type: string
-    sql: ${TABLE}.question_name ;;
-    description: "Question Description"
-  }
-
-  dimension: question_remediation_tip {
-    group_label: "Questions"
-    type: string
-    sql: ${TABLE}.question_remediation_tip ;;
-    description: "Question Tip"
-  }
-
-  dimension: question_feedback {
-    group_label: "Questions"
-    type: string
-    sql: ${TABLE}.question_feedback ;;
-    description: "Answer feedback"
-  }
-
-  dimension: question_comment {
-    group_label: "Questions"
-    type: string
-    sql: ${TABLE}.question_comment ;;
-    description: "Answer Comment"
-  }
-
-  dimension: question_label {
-    group_label: "Questions"
-    type: string
-    sql: ${TABLE}.question_label ;;
-    description: "Scorecards answers label"
-  }
-
-  dimension: feedback {
-    group_label: "Feedbacks"
-    type: string
-    sql: ${TABLE}.feedback ;;
-    description: "Answer Value"
-  }
-
   dimension: agent_age {
     group_label: "Evaluations"
     type: number
@@ -208,36 +161,6 @@ view: playvox_deel__evaluations {
     type: number
     sql: ${TABLE}.total_errors ;;
     description: "Evaluation total errors"
-  }
-
-  dimension: section_max_score {
-    group_label: "Sections"
-    type: number
-    sql: ${TABLE}.section_max_score ;;
-    description: "Scorecard Maximum possible Score"
-  }
-
-  dimension: section_overall_score {
-    group_label: "Sections"
-    type: string
-    sql: ${TABLE}.section_overall_score ;;
-    description: "Answer Value"
-  }
-
-  dimension: section_performance_percentage {
-    group_label: "Sections"
-    label: "Section Performance"
-    type: number
-    value_format: "0.00%"
-    sql: ${TABLE}.section_performance_percentage ;;
-    description: "Answer Value"
-  }
-
-  dimension: question_score {
-    group_label: "Questions"
-    type: string
-    sql: ${TABLE}.question_score ;;
-    description: "Answer Value"
   }
 
   dimension: is_goal_achieved {
