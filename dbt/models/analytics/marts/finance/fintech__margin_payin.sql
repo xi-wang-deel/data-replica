@@ -39,17 +39,50 @@ aggregated_payin_revenue as (
 
 tms_reconciliations_invoices as (
     select
-        deel_platform_id,
-        financial_account_id,
-        invoice_id,
-        deel_platform_type,
-        sum(transactions_fees) as total_fees,
-        sum(transaction_amount) as total_cashin,
-        sum(transaction_usd_amount) as total_cashin_usd,
-        sum(invoice_payment_amount) as invoice_payment_amount
+        rec_inv.deel_platform_id,
+        rec_inv.invoice_id,
+        rec_inv.deel_platform_type,
+        sum(rec_inv.transaction_amount) as total_cashin,
+        sum(rec_inv.transaction_usd_amount) as total_cashin_usd,
+        sum(rec_inv.transactions_fees) as total_fees,
+        sum(rec_inv.invoice_payment_amount) as invoice_payment_amount,
+        array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
+        count(distinct rec_inv.financial_account_id) as count_financial_accounts,
+        count(distinct treasury_account.currency_code) as count_currency
 
-    from {{ ref('int_reconciliation_invoices') }}
+    from {{ ref('int_reconciliation_invoices') }} as rec_inv
+        left join {{ ref('dim_treasury_account') }} as treasury_account
+            on rec_inv.financial_account_id = treasury_account.financial_account_id
     group by all
+    having count_currency = 1
+
+    union all
+
+    /*
+    there are cases where one invoice is paid with many transactions with different accounts with different currencies.
+    For cases with different currencies, we'll convert the transaction_amount (local currency) to USD
+     */
+    select
+        rec_inv.deel_platform_id,
+        rec_inv.invoice_id,
+        rec_inv.deel_platform_type,
+        sum(rec_inv.transaction_usd_amount) as total_cashin,
+        sum(rec_inv.transaction_usd_amount) as total_cashin_usd,
+        sum(
+            (rec_inv.transaction_usd_amount / rec_inv.transaction_amount) * rec_inv.transactions_fees
+        ) as total_fees,
+        sum(
+            (rec_inv.transaction_usd_amount / rec_inv.transaction_amount) * rec_inv.invoice_payment_amount
+        ) as invoice_payment_amount,
+        array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
+        count(distinct rec_inv.financial_account_id) as count_financial_accounts,
+        count(distinct treasury_account.currency_code) as count_currency
+
+    from {{ ref('int_reconciliation_invoices') }} as rec_inv
+        left join {{ ref('dim_treasury_account') }} as treasury_account
+            on rec_inv.financial_account_id = treasury_account.financial_account_id
+    group by all
+    having count_currency > 1
 ),
 
 reconciliation_invoices_agg as (
@@ -77,6 +110,8 @@ tms_base_table as (
         tmt.financial_account_id,
         tmt.invoice_payment_amount,
         tmt.deel_platform_type,
+        tmt.count_currency,
+        tmt.count_financial_accounts,
         sum(tmt.invoice_payment_amount) over (partition by tmt.deel_platform_id) as total_invoice_payment_amount,
         iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.invoice_payment_amount / total_invoice_payment_amount, 1) as transaction_ratio,
         /*
@@ -137,13 +172,17 @@ final as (
         i.currency,
         i.payment_currency,
         a.name,
-        a.currency_code as account_currency,
+        iff(t.count_currency > 1, 'USD', a.currency_code) as account_currency,
         case
             when t.deel_platform_type = 'Invoice' and t.total_reconciliations = 1
                 then 'one invoice one transaction'
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1
-                then 'one invoice many transactions'
-            when t.deel_platform_type = 'InvoicePaymentTransaction'
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
+                then 'one invoice many transactions - same account'
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
+                then 'one invoice many transactions - same currency multiple accounts'
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
+                then 'one invoice many transactions - multiple currencies'
+            when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'many invoices one transaction'
             when t.financial_account_id is null
                 then 'not paired tms transaction'
@@ -179,8 +218,13 @@ final as (
         t.total_cashin_usd,
         (r.fintech_revenue - t.total_fees) as fintech_margin,
         (r.fintech_revenue_usd - (t.total_fees * (t.total_cashin_usd / t.total_cashin))) as fintech_margin_usd,
-        (i.payment_amount - t.total_cashin - t.total_fees) as fintech_cost_reconciliation,
-        fintech_cost_reconciliation * (t.total_cashin_usd / t.total_cashin) as fintech_cost_reconciliation_usd,
+        case
+            when
+                client_payment_invoice_type = 'one invoice many transactions - multiple currencies'
+                then round(i.payment_amount_usd - t.total_cashin_usd - total_fees_usd, 2)
+            else round(i.payment_amount - t.total_cashin - t.total_fees, 2)
+        end as fintech_cost_reconciliation,
+        round(fintech_cost_reconciliation * (t.total_cashin_usd / t.total_cashin), 2) as fintech_cost_reconciliation_usd,
         -- Booleans
         t.has_invoice_more_than_1_reconciliation,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
