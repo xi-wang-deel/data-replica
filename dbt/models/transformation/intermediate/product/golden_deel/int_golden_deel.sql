@@ -465,9 +465,9 @@ aggregates as (
         '% of active contracts (all except IC) with time off requests submitted; no_adoption 0%; early_adoption <20%; adopted >=20%'
             as time_off_threshold_definition,
         case
-            when pct_active_contracts_with_equity = 0 then 'no_adoption'
-            when pct_active_contracts_with_equity < 0.2 then 'early_adoption'
-            when pct_active_contracts_with_equity >= 0.2 then 'adopted'
+            when pct_active_contracts_with_time_off = 0 then 'no_adoption'
+            when pct_active_contracts_with_time_off < 0.2 then 'early_adoption'
+            when pct_active_contracts_with_time_off >= 0.2 then 'adopted'
         end as time_off_usage_level,
 
 
