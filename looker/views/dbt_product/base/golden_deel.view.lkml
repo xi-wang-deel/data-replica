@@ -9,7 +9,7 @@ view: golden_deel {
 
 ## Owner:'MACIEJ_SZTURO' ;;
 ## Created date:10/20/23;;
-## Updated date:11/17/23;;
+## Updated date:11/28/23;;
 ## Description: This model aims to track usage of all Deel features, integrations and products.
 
 #}
@@ -87,7 +87,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -102,7 +102,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -117,7 +117,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -132,7 +132,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -147,7 +147,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -162,7 +162,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -177,7 +177,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -192,7 +192,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -207,7 +207,7 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
@@ -222,11 +222,56 @@ view: golden_deel {
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
-    <p style="color: orange; font-size:100%; text-align:center">{{ rendered_value }}</p>
+    <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'adopted' %}
     <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% endif %}
     ;;
+  }
+
+  dimension: equity_usage_level {
+    type: string
+    group_label: "Feature: Equity"
+    sql: ${TABLE}.equity_usage_level ;;
+    description: "Usage level of equity feature - % of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
+  dimension: time_off_usage_level {
+    type: string
+    group_label: "Feature: Time Off"
+    sql: ${TABLE}.time_off_usage_level ;;
+    description: "Usage level of time off feature - % of active contracts (all except IC) with time off requests submitted; no_adoption 0%; early_adoption <20%; adopted >=20%"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
+  dimension: custom_field_usage_level {
+    type: string
+    group_label: "Feature: Custom Field"
+    sql: ${TABLE}.custom_field_usage_level ;;
+    description: "Usage level of custom fields feature - % of active workers with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
   }
 
   dimension: workflows_threshold_definition {
@@ -297,6 +342,27 @@ view: golden_deel {
     group_label: "Feature: Expenses"
     sql: ${TABLE}.expenses_threshold_definition ;;
     description: "Definition of expenses threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: equity_threshold_definition {
+    type: string
+    group_label: "Feature: Equity"
+    sql: ${TABLE}.equity_threshold_definition ;;
+    description: "Definition of equity threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: time_off_threshold_definition {
+    type: string
+    group_label: "Feature: Time Off"
+    sql: ${TABLE}.time_off_threshold_definition ;;
+    description: "Definition of time off threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: custom_field_threshold_definition {
+    type: string
+    group_label: "Feature: Custom Field"
+    sql: ${TABLE}.custom_field_threshold_definition ;;
+    description: "Definition of custom field threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: active_ic_contracts {
@@ -393,6 +459,22 @@ view: golden_deel {
     group_label: "Active contracts"
     sql: ${TABLE}.active_contracts_with_premium ;;
     description: "Number of active IC premium contracts"
+  }
+
+  dimension: active_hourly_eor_contracts {
+    type: number
+    label: "Active EOR hourly contracts"
+    group_label: "Active contracts"
+    sql: ${TABLE}.active_hourly_eor_contracts ;;
+    description: "Number of active EOR contracts with hourly reporting"
+  }
+
+  dimension: count_entities {
+    type: number
+    label: "Number of entities"
+    group_label: "Organization details"
+    sql: ${TABLE}.count_entities ;;
+    description: "Number of organization's entities"
   }
 
   dimension: count_active_ats_integrations {
@@ -504,6 +586,20 @@ view: golden_deel {
     description: "Number of active contracts that have expenses in last 3 months"
   }
 
+  dimension: active_contracts_with_equity {
+    type: number
+    group_label: "Feature: Equity"
+    sql: ${TABLE}.active_contracts_with_equity ;;
+    description: "Number of active contracts that have equity tracked"
+  }
+
+  dimension: active_contracts_with_time_off {
+    type: number
+    group_label: "Feature: Time Off"
+    sql: ${TABLE}.active_contracts_with_time_off ;;
+    description: "Number of active contracts that have time off request submitted"
+  }
+
   dimension: profiles_with_org_admin_role {
     type: number
     group_label: "Feature: Roles"
@@ -523,6 +619,13 @@ view: golden_deel {
     group_label: "Feature: Roles"
     sql: ${TABLE}.profiles_with_non_admin_role ;;
     description: "Number of non org_admin and team_admin profiles with any other role assigned"
+  }
+
+  dimension: active_workers_using_custom_fields_with_value {
+    type: number
+    group_label: "Feature: Custom Field"
+    sql: ${TABLE}.active_workers_using_custom_fields_with_value ;;
+    description: "Number of active workers using custom field with value"
   }
 
   dimension: pct_active_contracts_with_equipment {
@@ -570,25 +673,52 @@ view: golden_deel {
     description: "Ratio of active EOR contracts that have expenses recorded in the last 3 months out of all active EOR contracts"
   }
 
+  dimension: pct_active_contracts_with_equity {
+    type: number
+    label: "% Active contracts with equity"
+    group_label: "Feature: Equity"
+    sql: ${TABLE}.pct_active_contracts_with_equity ;;
+    value_format_name: percent_2
+    description: "Ratio of active contracts that have equity granter or offered out of all active contracts."
+  }
+
+  dimension: pct_active_contracts_with_time_off {
+    type: number
+    label: "% Active contracts with time off"
+    group_label: "Feature: Time Off"
+    sql: ${TABLE}.pct_active_contracts_with_time_off ;;
+    value_format_name: percent_2
+    description: "Ratio of active contracts that have time off requests submitted out of all active contracts except IC."
+  }
+
+  dimension: pct_active_workers_with_custom_field_value {
+    type: number
+    label: "% Active workers with custom field value"
+    group_label: "Feature: Custom Field"
+    sql: ${TABLE}.pct_active_workers_with_custom_field_value ;;
+    value_format_name: percent_2
+    description: "Ratio of active workers with at least one custom field value applied out of all active workers."
+  }
+
   dimension: feature_points {
     type: number
     group_label: "Points - aggregated"
     sql: ${TABLE}.feature_points ;;
-    description: "Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all features"
+    description: "Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all tracked features"
   }
 
   dimension: product_points {
     type: number
     group_label: "Points - aggregated"
     sql: ${TABLE}.product_points ;;
-    description: "Part of CSM scoring system - 1 product active = 1 point; sum of points from all products"
+    description: "Part of CSM scoring system - 1 product active = 1 point; sum of points from all tracked products"
   }
 
   dimension: integration_points {
     type: number
     group_label: "Points - aggregated"
     sql: ${TABLE}.integration_points ;;
-    description: "Part of CSM scoring system - 1 active integration = 1 point; sum of points from all integrations"
+    description: "Part of CSM scoring system - 1 active integration = 1 point; sum of points from all tracked integrations"
   }
 
   dimension: total_points {
@@ -596,6 +726,13 @@ view: golden_deel {
     group_label: "Points - aggregated"
     sql: ${TABLE}.total_points ;;
     description: "Part of CSM scoring system - sum of feature, product and integration points"
+  }
+
+  dimension: golden_threshold {
+    type: number
+    group_label: "Points - aggregated"
+    sql: ${TABLE}.golden_threshold ;;
+    description: "Number of points required to reach golden status."
   }
 
   dimension: is_org_chart_adopted {

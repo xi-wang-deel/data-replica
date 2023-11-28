@@ -109,6 +109,27 @@ navigation:
   <li>adopted: at least one background check performed</li>
   <li>no_adoption: no background checks</li>
 
+<br><br><strong>Equity:</strong> Feature tracked on contract level. Number of active contracts of the relevant type with equity tracked.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <5% contracts</li>
+  <li>adopted: >5% contracts</li>
+
+<br><br><strong>Time Off:</strong> Feature tracked on contract level. Number of active contracts of the relevant type with time off submitted.
+<br>Relevant contract types: All except IC
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <20% contracts</li>
+  <li>adopted: >20% contracts</li>
+
+<br><br><strong>Custom Fields:</strong> Feature tracked on contract level. Number of active workers of the relevant type with customfields filled in with a value.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <10% contracts</li>
+  <li>adopted: >10% contracts</li>
+
 
 <p><H4><u><strong>CONTRACTS</strong></u></H4>
 <br><br><strong>Active contracts:</strong> Currently active contracts of a given type per organisation. Definitions of active contracts are available under this link:

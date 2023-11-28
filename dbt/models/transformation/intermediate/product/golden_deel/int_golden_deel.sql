@@ -95,6 +95,23 @@ roles_per_org as (
     group by 1
 ),
 
+custom_fields as (
+    select
+        cf.organization_id,
+        max(dhr.active_count) as active_workers,
+        count(distinct case when cf.field_value is not null then cf.deel_hr_custom_usage_id end)
+            as active_workers_using_custom_fields_with_value,
+        active_workers_using_custom_fields_with_value / active_workers as pct_active_workers_with_custom_field_value
+    from {{ ref('deel_hr_custom_field_usage') }} as cf
+        inner join {{ ref('stg_deel_hr__usage') }}
+            as dhr on cf.organization_id = dhr.organization_id
+        and dhr.snapshot_date = current_date()
+        and dhr.active_count != 0
+        and dhr.active_count is not null
+    group by 1
+),
+
+
 
 -----------------------------------------
 -- FEATURES ON CONTRACT LEVEL
@@ -183,6 +200,28 @@ expenses_per_contract as (
     group by 1
 ),
 
+-- EQUITY
+equity_per_contract as (
+    select
+        contract_id,
+        count(distinct equity_id) as count_equities
+    from {{ ref('int_equities_with_contracts') }}
+    where contract_type_main is not null
+    group by 1
+),
+
+-- TIME OFF
+time_off_per_contract as (
+    select
+        coalesce(ec.contract_id, fc.contract_id) as contract_id,
+        count(distinct toff.time_off_id) as count_time_off_requests
+    from {{ ref('time_off_requests') }} as toff
+        inner join {{ ref('stg_deel_public__contract') }} as fc on toff.requestor_profile_id = fc.contractor_profile_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec on fc.contract_id = ec.employee_contract_id
+    group by 1
+),
+
+
 -----------------------------------------
 -- INTEGRATIONS
 -----------------------------------------
@@ -229,7 +268,13 @@ aggregates_contract_level as (
         count(case when ac.has_background_check = true then ac.contract_id end) as active_contracts_with_background_check,
 
         -- expenses - only EOR contracts
-        count(case when expc.count_expenses > 0 then ac.contract_id end) as active_contracts_with_expenses
+        count(case when expc.count_expenses > 0 then ac.contract_id end) as active_contracts_with_expenses,
+
+        -- equity - all contract types
+        count(case when eqpc.count_equities > 0 then ac.contract_id end) as active_contracts_with_equity,
+
+        -- time off - all contract types
+        count(case when topc.count_time_off_requests > 0 then ac.contract_id end) as active_contracts_with_time_off
 
     from active_contracts as ac
         left join equipments_per_contract as epc
@@ -244,6 +289,10 @@ aggregates_contract_level as (
                 and (ac.contract_type_main = 'eor' or (ac.contract_type_main = 'ic' and ac.is_shielded = true)) -- Only EOR or IC shielded contracts
         left join expenses_per_contract as expc
             on ac.eor_contract_id = expc.eor_contract_id
+        left join equity_per_contract as eqpc
+            on ac.contract_id = eqpc.contract_id
+        left join time_off_per_contract as topc
+            on ac.contract_id = topc.contract_id and ac.contract_type_main != 'ic' -- All except IC
     group by 1
 ),
 
@@ -270,8 +319,10 @@ aggregates as (
         org.count_eor_contracts_active_with_mobility as active_eor_contracts_with_mobility,
         org.count_milestone_contracts_active + org.count_fixed_contracts_active + org.count_payg_contracts_active as active_ic_contracts,
         org.count_total_contracts_active_w_premium as active_contracts_with_premium,
+        org.count_hourly_eor_contracts_active as active_hourly_eor_contracts,
         org.has_insights_enabled as has_deel_iq_enabled,
         org.is_deel_engage_enabled,
+        org.count_entities,
 
         --INTEGRATIONS
         ipo.count_active_ats_integrations,
@@ -320,6 +371,17 @@ aggregates as (
             when profiles_with_org_admin_role in (1, 2) and profiles_with_team_admin_role >= 2 and profiles_with_non_admin_role >= 3 then 'adopted'
             else 'no_adoption'
         end as roles_usage_level,
+
+        -- custom field
+        coalesce(cf.pct_active_workers_with_custom_field_value, 0) as pct_active_workers_with_custom_field_value,
+        coalesce(cf.active_workers_using_custom_fields_with_value, 0) as active_workers_using_custom_fields_with_value,
+        '% of active workers with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%'
+            as custom_field_threshold_definition,
+        case
+            when pct_active_workers_with_custom_field_value = 0 then 'no_adoption'
+            when pct_active_workers_with_custom_field_value < 0.1 then 'early_adoption'
+            when pct_active_workers_with_custom_field_value >= 0.1 then 'adopted'
+        end as custom_field_usage_level,
 
 
         -- CONTRACT LEVEL FEATURES
@@ -385,6 +447,29 @@ aggregates as (
             when pct_active_contracts_with_expenses >= 0.3 then 'adopted'
         end as expenses_usage_level,
 
+        -- equity - all
+        acl.active_contracts_with_equity,
+        coalesce(acl.active_contracts_with_equity / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_equity,
+        '% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%'
+            as equity_threshold_definition,
+        case
+            when pct_active_contracts_with_equity = 0 then 'no_adoption'
+            when pct_active_contracts_with_equity < 0.05 then 'early_adoption'
+            when pct_active_contracts_with_equity >= 0.05 then 'adopted'
+        end as equity_usage_level,
+
+        -- time off - all
+        acl.active_contracts_with_time_off,
+        coalesce(acl.active_contracts_with_time_off / nullif(total_active_contracts - active_ic_contracts, 0), 0)
+            as pct_active_contracts_with_time_off,
+        '% of active contracts (all except IC) with time off requests submitted; no_adoption 0%; early_adoption <20%; adopted >=20%'
+            as time_off_threshold_definition,
+        case
+            when pct_active_contracts_with_equity = 0 then 'no_adoption'
+            when pct_active_contracts_with_equity < 0.2 then 'early_adoption'
+            when pct_active_contracts_with_equity >= 0.2 then 'adopted'
+        end as time_off_usage_level,
+
 
         -- SCORING
         iff(workflows_usage_level = 'adopted', 1, 0)
@@ -396,17 +481,19 @@ aggregates as (
         + iff(documents_usage_level = 'adopted', 1, 0)
         + iff(travel_insurance_usage_level = 'adopted', 1, 0)
         + iff(background_check_usage_level = 'adopted', 1, 0)
-        + iff(expenses_usage_level = 'adopted', 1, 0) as feature_points,
+        + iff(expenses_usage_level = 'adopted', 1, 0)
+        + iff(equity_usage_level = 'adopted', 1, 0)
+        + iff(time_off_usage_level = 'adopted', 1, 0)
+        + iff(custom_field_usage_level = 'adopted', 1, 0) as feature_points,
 
         iff(active_gp_contracts > 0, 1, 0)
         + iff(active_eor_contracts > 0, 1, 0)
         + iff(active_peo_contracts > 0, 1, 0)
-        + iff(active_ic_milestone_contracts > 0, 1, 0)
-        + iff(active_ic_fixed_contracts > 0, 1, 0)
-        + iff(active_ic_payg_contracts > 0, 1, 0)
+        + iff(active_ic_contracts > 0, 1, 0)
         + iff(active_ic_shielded_contracts > 0, 1, 0)
         + iff(active_eor_contracts_with_mobility > 0, 1, 0)
-        + iff(active_contracts_with_premium > 0, 1, 0) as product_points,
+        + iff(active_hourly_eor_contracts > 0, 1, 0)
+        + iff(org.count_entities >= 2, 1, 0) as product_points,
 
         iff(ipo.count_active_ats_integrations > 0, 1, 0)
         + iff(ipo.count_active_bookkeeping_integrations > 0, 1, 0)
@@ -419,8 +506,14 @@ aggregates as (
 
         feature_points + product_points + integration_points as total_points,
 
-        total_points >= 10 as is_golden_organization
+        case
+            when org.account_csm_segment ilike '%scale%' then 8
+            when org.account_csm_segment ilike '%l2%' then 10
+            when org.account_csm_segment ilike '%l1%' then 12
+            when org.account_csm_segment is null then 12
+        end as golden_threshold,
 
+        iff(total_points >= golden_threshold, true, false) as is_golden_organization
 
     from {{ ref('dim_organization') }} as org
 
@@ -433,6 +526,8 @@ aggregates as (
             on org.organization_id = ocdh.organization_id
         left join roles_per_org as rpo
             on org.organization_id = rpo.organization_id
+        left join custom_fields as cf
+            on org.organization_id = cf.organization_id
 
         -- PER CONTRACT CTEs
         left join aggregates_contract_level as acl
@@ -464,6 +559,9 @@ final as (
         travel_insurance_usage_level,
         background_check_usage_level,
         expenses_usage_level,
+        equity_usage_level,
+        time_off_usage_level,
+        custom_field_usage_level,
 
         workflows_threshold_definition,
         org_chart_threshold_definition,
@@ -475,6 +573,9 @@ final as (
         travel_insurance_threshold_definition,
         background_check_threshold_definition,
         expenses_threshold_definition,
+        equity_threshold_definition,
+        time_off_threshold_definition,
+        custom_field_threshold_definition,
 
         -- Numerics
         active_ic_contracts,
@@ -489,6 +590,8 @@ final as (
         total_active_contracts,
         active_eor_contracts_with_mobility,
         active_contracts_with_premium,
+        active_hourly_eor_contracts,
+        count_entities,
 
         count_active_ats_integrations,
         count_active_bookkeeping_integrations,
@@ -505,20 +608,27 @@ final as (
         active_contracts_with_travel_insurance,
         active_contracts_with_background_check,
         active_contracts_with_expenses,
+        active_contracts_with_equity,
+        active_contracts_with_time_off,
         profiles_with_org_admin_role,
         profiles_with_team_admin_role,
         profiles_with_non_admin_role,
+        active_workers_using_custom_fields_with_value,
 
         pct_active_contracts_with_equipment,
         pct_active_contracts_with_autopay,
         pct_active_contracts_with_documents,
         pct_active_contracts_with_travel_insurance,
         pct_active_contracts_with_expenses,
+        pct_active_contracts_with_equity,
+        pct_active_contracts_with_time_off,
+        pct_active_workers_with_custom_field_value,
 
         feature_points,
         product_points,
         integration_points,
         total_points,
+        golden_threshold,
 
         -- Booleans
         is_org_chart_adopted,

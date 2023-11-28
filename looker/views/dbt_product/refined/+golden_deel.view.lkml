@@ -7,7 +7,7 @@ view: +golden_deel {
 
 ## Owner:'MACIEJ_SZTURO' ;;
 ## Created date:10/20/23;;
-## Updated date:10/23/23;;
+## Updated date:11/28/23;;
 ## Description: This refined view for model that aims to track usage / adoption of all Deel features per organization.
 
 
@@ -66,7 +66,13 @@ view: +golden_deel {
       profiles_with_team_admin_role,
       profiles_with_non_admin_role,
       travel_insurance_usage_level,
-      pct_active_contracts_with_travel_insurance
+      pct_active_contracts_with_travel_insurance,
+      equity_usage_level,
+      pct_active_contracts_with_equity,
+      time_off_usage_level,
+      pct_active_contracts_with_time_off,
+      custom_field_usage_level,
+      pct_active_workers_with_custom_field_value
     ]
   }
 
@@ -208,6 +214,27 @@ view: +golden_deel {
     description: "1 point per Org if DEEL HR feature is adopted."
   }
 
+  dimension: points_feature_equity {
+    type: number
+    group_label: "Points - features"
+    sql:  iff(${equity_usage_level} = 'adopted', 1, 0) ;;
+    description: "1 point per Org if EQUITY feature is adopted."
+  }
+
+  dimension: points_feature_time_off {
+    type: number
+    group_label: "Points - features"
+    sql:  iff(${time_off_usage_level} = 'adopted', 1, 0) ;;
+    description: "1 point per Org if TIME OFF feature is adopted."
+  }
+
+  dimension: points_feature_custom_field {
+    type: number
+    group_label: "Points - features"
+    sql:  iff(${custom_field_usage_level} = 'adopted', 1, 0) ;;
+    description: "1 point per Org if CUSTOM FIELD feature is adopted."
+  }
+
 
   #PRODUCT POINTS
 
@@ -232,27 +259,6 @@ view: +golden_deel {
     description: "1 point per Org if there is at least one active PEO contract."
   }
 
-  dimension: points_product_ic_milestone {
-    type: number
-    group_label: "Points - products"
-    sql:  iff(${active_ic_milestone_contracts} > 0, 1, 0) ;;
-    description: "1 point per Org if there is at least one active IC Milestone contract."
-  }
-
-  dimension: points_product_ic_fixed {
-    type: number
-    group_label: "Points - products"
-    sql:  iff(${active_ic_fixed_contracts} > 0, 1, 0) ;;
-    description: "1 point per Org if there is at least one active IC Fixed contract."
-  }
-
-  dimension: points_product_ic_payg {
-    type: number
-    group_label: "Points - products"
-    sql:  iff(${active_ic_payg_contracts} > 0, 1, 0) ;;
-    description: "1 point per Org if there is at least one active IC Payg contract."
-  }
-
   dimension: points_product_ic_shielded {
     type: number
     group_label: "Points - products"
@@ -263,8 +269,8 @@ view: +golden_deel {
   dimension: points_product_ic_premium {
     type: number
     group_label: "Points - products"
-    sql:  iff(${active_contracts_with_premium} > 0, 1, 0) ;;
-    description: "1 point per Org if there is at least one active IC Premium contract."
+    sql:  iff(${active_ic_contracts} > 0, 1, 0) ;;
+    description: "1 point per Org if there is at least one active IC contract (Premium, Fixed, Payg, Milestone)."
   }
 
   dimension: points_product_eor_with_mobility {
@@ -272,6 +278,20 @@ view: +golden_deel {
     group_label: "Points - products"
     sql:  iff(${active_eor_contracts_with_mobility} > 0, 1, 0) ;;
     description: "1 point per Org if there is at least one active EOR contract with mobility."
+  }
+
+  dimension: points_product_hourly_eor {
+    type: number
+    group_label: "Points - products"
+    sql:  iff(${active_hourly_eor_contracts} > 0, 1, 0) ;;
+    description: "1 point per Org if there is at least one active EOR hourly contract."
+  }
+
+  dimension: points_product_org_entities {
+    type: number
+    group_label: "Points - products"
+    sql:  iff(${count_entities} >= 2, 1, 0) ;;
+    description: "1 point per Org if organization has at least 2 entities."
   }
 
 #}
