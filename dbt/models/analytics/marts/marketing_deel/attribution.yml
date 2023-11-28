@@ -82,7 +82,7 @@ models:
 
       - name: lead_source_details
         description: |
-          {{ doc("stg_salesforce_deel_contacts__lead_source_detail") }}
+          {{ doc("stg_salesforce_deel_contacts__lead_source_details") }}
 
       - name: country_name
         description: |

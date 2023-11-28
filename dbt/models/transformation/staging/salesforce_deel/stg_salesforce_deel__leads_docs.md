@@ -56,7 +56,7 @@ The lead's phone number, if we have it
 
 {% enddocs %}
 
-{% docs stg_salesforce_deel_leads__lead_source_detail %}
+{% docs stg_salesforce_deel_leads__lead_source_details %}
 One of:
 - Gated Content
 - Salary Insights
@@ -79,8 +79,12 @@ Third level details of lead source
 Product that the lead has shown interest in
 {% enddocs %}
 
-{% docs stg_salesforce_deel_leads__company_size %}
+{% docs stg_salesforce_deel_leads__lead_company_size %}
 Number of employees in the lead's company, according to form input
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__company_size_segment %}
+Mapping from lead company size to SMB(1-200) / MM(201-2000) / ENT (2001+)
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__hubspot_id %}
@@ -91,8 +95,25 @@ Hubspot identifier of a lead in Salesforce
 The owner of a lead in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__amplitude_session_id %}
+Actually not a unique identifier for a user session; it's just the timestamp when the session started as an int, 
+strangely. Can be combined with device ID as a proxy for a website session
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__amplitude_device_id %}
+Identifier for a device in Amplitude
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__heap_id %}
+User Identifier in Heap (our old events tracking platform, before Amplitude)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__lead_source %}
-Used for identifying inbound vs outbound leads
+Used for identifying inbound vs outbound leads, with some detail
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__lead_source_type %}
+Higher level lead source info; Inbound/Outbound/Partner
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__partner_lead_source %}

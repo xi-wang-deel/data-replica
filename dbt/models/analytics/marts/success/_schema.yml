@@ -76,6 +76,10 @@ models:
         description: |
           {{ doc("fact_churn_and_retention__is_org_nda") }}
 
+      - name: is_org_travel_insurance
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_travel_insurance") }}
+
       - name: is_org_dpa
         description: |
           {{ doc("fact_churn_and_retention__is_org_dpa") }}

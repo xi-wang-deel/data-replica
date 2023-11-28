@@ -59,9 +59,9 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_contacts__lead_source") }}
 
-        - name: lead_source_detail
+        - name: lead_source_details
           description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source_detail") }}
+            {{ doc("stg_salesforce_deel_contacts__lead_source_details") }}
 
         - name: partner_lead_source
           description: | 

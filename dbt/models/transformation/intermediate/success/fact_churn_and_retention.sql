@@ -116,6 +116,15 @@ shield_activity as (
     where is_month_last_day_or_now = true
     group by 1, 2
 ),
+
+travel_insurance_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id
+    from {{ ref('travel_insurance_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1, 2
+),
 -------------
 
 onboarding_assignments as ( -- Todo: remove this section once the sf historical assignment is built
@@ -197,6 +206,7 @@ final as (
         na.organization_id is not null as is_org_nda,
         da.organization_id is not null as is_org_dpa,
         sa.organization_id is not null as is_org_shield,
+        ti.organization_id is not null as is_org_travel_insurance,
         oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
         cc.is_org_first_month,
@@ -276,6 +286,10 @@ final as (
             on
                 cc.organization_id = sa.organization_id
                 and cc.analysed_month = sa.activity_month
+        left join travel_insurance_activity as ti
+            on
+                cc.organization_id = ti.organization_id
+                and cc.analysed_month = ti.activity_month
         left join onboarding_assignments as oa
             on cc.organization_id = oa.organization_id
         left join stg_deel_public__eor_contracts as ec

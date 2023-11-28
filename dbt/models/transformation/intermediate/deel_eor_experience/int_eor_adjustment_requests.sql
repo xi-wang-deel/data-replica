@@ -22,9 +22,9 @@ with last_verification as (
         b.description as last_verification_description,
         u.email as last_verifier_email
     from
-        {{ ref('stg_deel_eor_experience__payroll_verification_details') }} b
-    left join {{ ref('stg_deel_public__users') }} u
-        on b.verified_by_user_id = u.user_id
+        {{ ref('stg_deel_eor_experience__payroll_verification_details') }} as b
+        left join {{ ref('stg_deel_public__users') }} as u
+            on b.verified_by_user_id = u.user_id
     qualify rank() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
 ),
 
@@ -36,11 +36,11 @@ fist_bop_action as (
         b.verified_by_user_id as bop_first_verified_by_user_id,
         u.email as bop_first_verifier_email
     from
-        {{ ref('stg_deel_eor_experience__payroll_verification_details') }} b
-    left join {{ ref('stg_deel_public__users') }} u
-        on b.verified_by_user_id = u.user_id
+        {{ ref('stg_deel_eor_experience__payroll_verification_details') }} as b
+        left join {{ ref('stg_deel_public__users') }} as u
+            on b.verified_by_user_id = u.user_id
     where b.status in ('APPROVED', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
-        qualify rank() over (partition by b.adjustment_request_id order by b.verified_at asc) = 1
+    qualify rank() over (partition by b.adjustment_request_id order by b.verified_at asc) = 1
 ),
 
 last_awaiting_review as (
@@ -48,11 +48,11 @@ last_awaiting_review as (
         b.adjustment_request_id,
         b.verified_at as last_awaiting_review_verified_at
     from
-        {{ ref('stg_deel_eor_experience__payroll_verification_details') }} b
-    left join {{ ref('stg_deel_public__users') }} u
-        on b.verified_by_user_id = u.user_id
+        {{ ref('stg_deel_eor_experience__payroll_verification_details') }} as b
+        left join {{ ref('stg_deel_public__users') }} as u
+            on b.verified_by_user_id = u.user_id
     where b.status in ('AWAITING_REVIEW')
-        qualify rank() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
+    qualify rank() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
 ),
 
 historical_verifications as (
@@ -76,19 +76,21 @@ new_supporting_docs_uploaded as (
 ),
 
 forex as (
-  select
-    conversion_date,
-    from_currency,
-    to_currency,
-    fx_rate
-  from {{ ref('int_forex') }}
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 eor_contract as (
-  select
-    eor_contract_id,
-    currency
-  from {{ ref('base_eor_contracts') }}
+    select
+        ec.eor_contract_id,
+        c.currency
+    from {{ ref('stg_deel_public__eor_contracts') }} as ec
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on ec.contract_id = c.contract_id
 ),
 
 final as (
@@ -147,14 +149,14 @@ final as (
                 ar.status = 'APPROVED'
                 and ar.reviewed_at is not null
                 and fba.bop_first_verified_at is not null
-            then datediff(minute, ar.reviewed_at, fba.bop_first_verified_at) / 60
+                then datediff(minute, ar.reviewed_at, fba.bop_first_verified_at) / 60
             -- when first BOP verification hasn't happened yet but adjustment is in progress
             when
                 ar.status = 'APPROVED'
                 and ar.reviewed_at is not null
                 and fba.bop_first_verified_at is null
                 and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
-            then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
+                then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
         end as hours_from_client_review_to_bop_verification_or_now,
         case
             -- when verification happened
@@ -163,13 +165,13 @@ final as (
                 and ar.reviewed_at is not null
                 and ar.payroll_verification_status in ('APPROVED', 'PROCESSED_WITHOUT_REVIEW')
                 and lv.last_verified_at is not null
-            then datediff(minute, ar.reviewed_at, lv.last_verified_at) / 60
+                then datediff(minute, ar.reviewed_at, lv.last_verified_at) / 60
             -- when verification hasn't happened yet but adjustment is in progress
             when
                 ar.status = 'APPROVED'
                 and ar.reviewed_at is not null
                 and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
-            then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
+                then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
         end as hours_from_client_review_to_approval_or_now,
         case
             -- when followup review happened
@@ -179,7 +181,7 @@ final as (
                 and ar.one_off_payment_id is null -- is not ODP
                 and ar.reviewed_at is not null
                 and coalesce(hv.count_requires_clarification, 0) > 0
-            then datediff(minute, lar.last_awaiting_review_verified_at, lv.last_verified_at) / 60
+                then datediff(minute, lar.last_awaiting_review_verified_at, lv.last_verified_at) / 60
             -- when followup review hasn't happened yet but adjustment is in progress
             when
                 ar.status = 'APPROVED' -- approved by client
@@ -187,25 +189,31 @@ final as (
                 and ar.one_off_payment_id is null -- is not ODP
                 and ar.reviewed_at is not null
                 and coalesce(hv.count_requires_clarification, 0) > 0
-            then datediff(minute, lar.last_awaiting_review_verified_at, current_timestamp()) / 60
+                then datediff(minute, lar.last_awaiting_review_verified_at, current_timestamp()) / 60
         end as hours_from_ready_to_followup_review_to_approval_or_now,
 
         -- Booleans
         ar.is_recurring,
         pp.is_completed as is_payout_package_completed,
         lv.is_last_verification_done_by_ai,
-        iff(ar.payroll_verification_status = 'AWAITING_REVIEW'
+        iff(
+            ar.payroll_verification_status = 'AWAITING_REVIEW'
             and ar.status = 'APPROVED' -- approved by client
             and ar.one_off_payment_id is null -- is not ODP
             and ar.reviewed_at is not null
-            and coalesce(hv.count_requires_clarification, 0) = 0, true, false) as is_awaiting_1st_review,
-        iff(ar.payroll_verification_status = 'AWAITING_REVIEW'
+            and coalesce(hv.count_requires_clarification, 0) = 0, true, false
+        ) as is_awaiting_1st_review,
+        iff(
+            ar.payroll_verification_status = 'AWAITING_REVIEW'
             and ar.status = 'APPROVED' -- approved by client
             and ar.one_off_payment_id is null -- is not ODP
             and ar.reviewed_at is not null
-            and coalesce(hv.count_requires_clarification, 0) > 0, true, false) as is_awaiting_2nd_review,
-        iff(payroll_report_column_system_name = 'EXPENSE'
-            and ar.one_off_payment_id is null, true, false) as is_on_expenses_board,
+            and coalesce(hv.count_requires_clarification, 0) > 0, true, false
+        ) as is_awaiting_2nd_review,
+        iff(
+            payroll_report_column_system_name = 'EXPENSE'
+            and ar.one_off_payment_id is null, true, false
+        ) as is_on_expenses_board,
         hours_from_client_review_to_bop_verification_or_now > 72 as is_bop_sla_breached,
         hours_from_client_review_to_approval_or_now > 72 as is_total_processing_time_sla_breached,
         hours_from_ready_to_followup_review_to_approval_or_now > 24 as is_followup_review_sla_breached,
@@ -222,33 +230,35 @@ final as (
 
         -- Semi-structured data
 
-    from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }} ar
-    left join {{ ref('stg_deel_eor_experience__fixed_adjustments') }} fa
-        on fa.fixed_adjustment_id = ar.fixed_adjustment_id
-    left join {{ ref('stg_deel_eor_experience__adjustment_categories') }} ac
-        on ac.adjustment_category_id = ar.adjustment_category_id
-    left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} acg
-        on acg.adjustment_category_group_id = ac.adjustment_category_group_id
-    left join {{ ref('stg_deel_employment__payout_packages') }} as pp
-        on pp.payroll_event_id = ar.payroll_event_id
-        and pp.payout_type != 'EOR_LIABILITIES'
-    left join {{ ref('stg_deel_employment__payroll_report_columns') }} as prc
-        on prc.payroll_report_column_id = ar.payroll_report_column_id
-    left join last_verification lv
-        on lv.adjustment_request_id = ar.adjustment_request_id
-    left join fist_bop_action fba
-        on fba.adjustment_request_id = ar.adjustment_request_id
-    left join historical_verifications hv
-        on hv.adjustment_request_id = ar.adjustment_request_id
-    left join last_awaiting_review lar
-        on lar.adjustment_request_id = ar.adjustment_request_id
-    left join eor_contract as eorc
-        on eorc.eor_contract_id = ar.eor_contract_id
-    left join new_supporting_docs_uploaded as nsdu
-        on nsdu.adjustment_request_id = ar.adjustment_request_id
-    left join forex
-        on forex.to_currency = eorc.currency
-        and forex.conversion_date = date(ar.created_at)
+    from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }} as ar
+        left join {{ ref('stg_deel_eor_experience__fixed_adjustments') }} as fa
+            on ar.fixed_adjustment_id = fa.fixed_adjustment_id
+        left join {{ ref('stg_deel_eor_experience__adjustment_categories') }} as ac
+            on ar.adjustment_category_id = ac.adjustment_category_id
+        left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} as acg
+            on ac.adjustment_category_group_id = acg.adjustment_category_group_id
+        left join {{ ref('stg_deel_employment__payout_packages') }} as pp
+            on
+                ar.payroll_event_id = pp.payroll_event_id
+                and pp.payout_type != 'EOR_LIABILITIES'
+        left join {{ ref('stg_deel_employment__payroll_report_columns') }} as prc
+            on ar.payroll_report_column_id = prc.payroll_report_column_id
+        left join last_verification as lv
+            on ar.adjustment_request_id = lv.adjustment_request_id
+        left join fist_bop_action as fba
+            on ar.adjustment_request_id = fba.adjustment_request_id
+        left join historical_verifications as hv
+            on ar.adjustment_request_id = hv.adjustment_request_id
+        left join last_awaiting_review as lar
+            on ar.adjustment_request_id = lar.adjustment_request_id
+        left join eor_contract as eorc
+            on ar.eor_contract_id = eorc.eor_contract_id
+        left join new_supporting_docs_uploaded as nsdu
+            on ar.adjustment_request_id = nsdu.adjustment_request_id
+        left join forex
+            on
+                eorc.currency = forex.to_currency
+                and forex.conversion_date = date(ar.created_at)
 )
 
 select *

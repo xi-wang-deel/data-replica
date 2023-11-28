@@ -70,9 +70,9 @@ view: paid_channels_targets {
     value_format_name: decimal_0
   }
 
-  measure: mql_target {
+  measure: download_target {
     type: sum
-    sql:${TABLE}."MQL_TARGET" ;;
+    sql:${TABLE}."DOWNLOAD_TARGET" ;;
     value_format_name: decimal_0
   }
 

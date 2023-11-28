@@ -881,3 +881,26 @@ models:
         description: |
           {{ doc("deposit_liabilities__transacted_date") }}
 
+      - name: organization_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_amount") }}

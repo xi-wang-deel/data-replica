@@ -486,6 +486,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
 
+      - name: contract_po_number
+        description: |
+          {{ doc("int_contracts__contract_po_number") }}
+
       - name: confidence
         description: ""
 
@@ -1233,6 +1237,10 @@ models:
 
       - name: sf_onboarding_status
         description: ''
+
+      - name: is_trading_company
+        description: |
+          {{ doc("dim_organization__is_trading_company") }}
 
       - name: engage_billing_status
         description: 'billing status for the deel engage app - new, trial, free, activate or inactive'

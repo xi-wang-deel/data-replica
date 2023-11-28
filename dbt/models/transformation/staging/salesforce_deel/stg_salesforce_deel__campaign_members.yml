@@ -23,6 +23,8 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_campaign_members__contact_id") }}
         - name: campaign_id
+          tests:
+            - not_null
           description: |
             {{ doc("stg_salesforce_deel_campaign_members__campaign_id") }}
         - name: status

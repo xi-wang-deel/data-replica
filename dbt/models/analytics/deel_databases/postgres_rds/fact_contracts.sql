@@ -83,6 +83,7 @@ final as (
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
         contracts.created_date_category,
+        contracts.contract_po_number,
 
 
         -- Numbers

@@ -771,6 +771,18 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gsc_contract_id") }}
 
+      - name: gsc_peo_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_peo_request_type") }}
+
+      - name: gsc_peo_case_chosen
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_peo_case_chosen") }}
+
+      - name: gsc_peo_preferred_go_live_date
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
+
       - name: goisd_additional_score_1
         description: |
           {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}

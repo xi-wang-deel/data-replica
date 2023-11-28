@@ -354,6 +354,13 @@ explore: tmp_salesforce_activities {
     sql_on: ${tmp_salesforce_activities.account_id} = ${salesforce_accounts.account_id} ;;
   }
 
+  join: account_owner {
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner.user_id}
+      and ${account_owner.partition_date} = current_date -1;;
+  }
+
   join: sdr_owner {
     from: salesforce_users_daily
     relationship: many_to_one

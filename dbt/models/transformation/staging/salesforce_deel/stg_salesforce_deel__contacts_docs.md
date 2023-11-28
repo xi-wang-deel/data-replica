@@ -2,6 +2,19 @@
 Identifier for a contact in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__amplitude_session_id %}
+Actually not a unique identifier for a user session; it's just the timestamp when the session started as an int, 
+strangely. Can be combined with device ID as a proxy for a website session
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__amplitude_device_id %}
+Identifier for a device in Amplitude
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__heap_id %}
+User Identifier in Heap (our old events tracking platform, before Amplitude)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__email %}
 Email address of a lead in Salesforce
 {% enddocs %}
@@ -26,6 +39,14 @@ The country of the contact, written out in lower case
 The company's website
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__contact_company_size %}
+Number of employees in the lead's company, according to form input
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__contact_company_size_segment %}
+Mapping from lead company size to SMB (1-200) / MM (201-2000) / ENT (2001+)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__phone %}
 The contact's phone number, if we have it
 {% enddocs %}
@@ -44,7 +65,7 @@ One of:
 - Marketing Engaged
 {% enddocs %}
 
-{% docs stg_salesforce_deel_contacts__lead_source_detail %}
+{% docs stg_salesforce_deel_contacts__lead_source_details %}
 One of:
 - Gated Content
 - Salary Insights
@@ -80,7 +101,11 @@ The owner of a contact in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__lead_source %}
-Used for identifying inbound vs outbound leads
+Used for identifying inbound vs outbound leads, with some detail
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__lead_source_type %}
+Higher level lead source info; Inbound/Outbound/Partner
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__partner_lead_source %}

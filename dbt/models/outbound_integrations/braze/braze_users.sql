@@ -2,96 +2,71 @@
 
 {{ config(
     materialized = 'incremental',
-    unique_key = 'user_id',
+    unique_key = 'user_email_name_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'braze_cloud_ingestion',
     tags = ['daily']
 ) }}
 
+{% set properties = [
+    'profile_type', 'is_eligible_for_advance', 'role', 'poc_last_name', 'salesforce_account_name',
+    'company_size',  'company_segment', 'cs_customer_tier', 'owned_entities', 'max_stage_name',
+    'main_poc_contact_email', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request',
+    'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date',
+    'first_shield_contractor_start_date', 'num_active_contracts'] %}
 
-with roles as (
-    select
-        profile_id,
-        organization_id,
-        role
-    from {{ ref('stg_deel_public__organization_profiles') }}
+-- Get all rows for the last updated_at timestamp; those are the updated user+org combos we should send to Braze
+with users_organizations as (
+    select *
+    from {{ ref('braze_users_organizations') }}
+    {% if is_incremental() %}
+        where updated_at > (select max(this.internally_updated_at) from {{ this }} as this)
+    {% endif %}
 ),
 
-profiles as (
+-- For all changed users, we loop through all their properties, and add their new values for any that have changed
+-- (unchanged properties will have NULL values, which means they will not be included in the 'properties' object in the
+-- final step)
+changed_columns as (
     select
         user_id,
         email,
         first_name,
         profile_id,
-        profile_type,
-        is_eligible_for_advance,
-        is_unsubscribed
-    from {{ ref('dim_profile') }}
+        organization_id,
+        {% for property in properties %}
+            case
+                when {{ property }}_changed
+                    then {{ property }}
+            end as {{ property }}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %},
+        updated_at as internally_updated_at
+    from users_organizations
+    where properties_changed
 ),
 
-all_orgs as (
+properties_aggregated as (
     select
-        profiles.user_id,
-        min(profiles.email) as email,
-        min(profiles.first_name) as first_name,
+        user_id,
+        email,
+        first_name,
         array_agg(
-            object_construct(
-                'profile_id', profiles.profile_id,
-                'organization_id', roles.organization_id,
-                'organization_role', roles.role,
-                'profile_type', profiles.profile_type,
-                'is_eligible_for_advance', profiles.is_eligible_for_advance,
-                'is_unsubscribed', profiles.is_unsubscribed
-            )
-        )
-        within group (
-            order by
-                profiles.profile_id,
-                roles.organization_id,
-                roles.role,
-                profiles.profile_type,
-                profiles.is_eligible_for_advance,
-                profiles.is_unsubscribed
-        ) as profile_orgs
-    from
-        profiles
-        left join roles
-            on profiles.profile_id = roles.profile_id
-    group by 1
-),
-
-with_key as (
-    select
-        *,
-        {{ dbt_utils.surrogate_key([
-            'email',
-            'first_name',
-            'profile_orgs'
-        ]) }} as properties_key
-    from all_orgs
+            object_delete(object_construct(*), 'USER_ID', 'EMAIL', 'FIRST_NAME', 'INTERNALLY_UPDATED_AT')
+        ) as payload,
+        internally_updated_at
+    from changed_columns
+    group by 1, 2, 3, 5
 ),
 
 final as (
-    {% if is_incremental() %}
-        select
-            with_key.*,
-            case
-                when with_key.properties_key = oldie.properties_key
-                    then oldie.updated_at
-                else current_timestamp
-            end as updated_at
-        from
-            with_key
-            left join {{ this }} as oldie
-                on with_key.user_id = oldie.user_id
-
-    {% else %}
-        select
-            *,
-            current_timestamp as updated_at
-        from
-            with_key
-    {% endif %}
+    select
+        {{ dbt_utils.surrogate_key(['user_id', 'email', 'first_name']) }} as user_email_name_id,
+        *,
+        current_timestamp as updated_at
+    from properties_aggregated
 )
 
 select * from final

@@ -12,6 +12,9 @@ models:
 
       columns:
         - name: activity_id
+          tests:
+            - unique
+            - not_null
           description: | 
             {{ doc("stg_salesforce_deel_activities__activity_id") }}
 

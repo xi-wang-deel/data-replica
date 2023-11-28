@@ -101,6 +101,7 @@ final as (
         c.is_org_nda,
         c.is_org_dpa,
         c.is_org_shield,
+        c.is_org_travel_insurance,
         c.org_integration_types,
         c.has_onboarding_assignment,
         c.org_first_month,

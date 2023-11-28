@@ -13,8 +13,15 @@ models:
       columns:
 
         - name: opportunity_id
+          tests:
+            - unique
+            - not_null
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+        - name: opportunity_name
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
 
         - name: opportunity_owner_id
           description: | 
@@ -24,6 +31,18 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__account_id") }}
 
+        - name: opportunity_main_poc_contact_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id") }}
+
+        - name: opportunity_main_contact_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_main_contact_id") }}
+
+        - name: opportunity_sdr_owner_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_sdr_owner_id") }}
+
         - name: sdr_owner_email
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__sdr_owner_email") }}
@@ -32,9 +51,17 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
 
+        - name: onboarding_journey_types
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__onboarding_journey_types") }}
+
         - name: stage_name
           description: | 
-            {{ doc("stg_salesforce_deel_opportunities__stage_name") }} 
+            {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+        - name: stage_name_ordered
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__stage_name_ordered") }} 
 
         - name: is_won
           description: | 

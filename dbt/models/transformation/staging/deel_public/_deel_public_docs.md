@@ -2016,10 +2016,6 @@ Contract update date
 
 # stg_deel_public__contract_custom_fields
 
-{% docs deel_public_contract_custom_fields__contract_custom_field_id %}
-Primary key for each record, custom generated in this model
-{% enddocs %}
-
 {% docs deel_public_contract_custom_fields__contract_id %}
 Related id to contract id
 {% enddocs %}
@@ -5125,4 +5121,27 @@ Date when the Equity type was deleted
 
 {% docs stg_deel_public__admin_product_reviews___fivetran_synced %}
 ""
+{% enddocs %}
+
+
+# stg_deel_public__invoice_data_dumps
+
+{% docs stg_deel_public__invoice_data_dumps__data_dump_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__invoice_id %}
+Foreign key to public.invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__po_number %}
+Purchase ORder (PO) number attached to invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__created_at %}
+Timestamp of when the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_data_dumps__updated_at %}
+Timestamp of when the record was last updated
 {% enddocs %}

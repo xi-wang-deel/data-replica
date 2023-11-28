@@ -177,19 +177,6 @@ early_payout_transaction as (
         and t.deleted_at is null
 ),
 
-tms_amount_cross_check as (
-    select
-        r.deel_platform_id,
-        round(sum(tt.amount), 2) as tms_amount_in_lc,
-        round(sum(tt.fee), 2) as tms_fee_in_lc
-    from
-        {{ ref('stg_deel_treasury__reconciliations') }} as r
-        left join {{ ref('stg_deel_treasury__financial_transactions') }} as tt
-            on r.reconciliation_id = tt.reconciliation_id
-    where r.deel_platform_type = 'Invoice'
-    group by 1
-),
-
 parent_paid_invoice_number_per_client as (
     select
         i.invoice_id,
@@ -294,6 +281,24 @@ pro_rata_calculation as (
     group by 1
 ),
 
+eor_contracts_to_eors_legal_entity_ids as (
+    select
+        c.contract_id,
+        e.legal_entity_id
+    from {{ ref('stg_deel_public__eor_contracts') }} as c
+        left join {{ ref('stg_deel_public_eor__eors') }} as e on c.eor_id = e.eor_id
+),
+
+contract_po_number as (
+    select
+        ccf.contract_id,
+        max_by(ccf.value, ccf.created_at) as po_number
+    from {{ ref('stg_deel_public__contract_custom_fields') }} as ccf
+        left join {{ ref('stg_deel_public__custom_fields') }} as cf on ccf.custom_field_id = cf.custom_field_id
+    where cf.name = 'Purchase Order Number'
+    group by 1
+),
+
 final as (
     select
         i.invoice_id,
@@ -317,7 +322,7 @@ final as (
         i.autopilot_root_invoice_id,
         i.recipient_legal_entity_id,
         i.moved_to_processing_by_user_id,
-        i.sender_legal_entity_id,
+        coalesce(i.sender_legal_entity_id, eorsleids.legal_entity_id) as sender_legal_entity_id,
         i.proof_of_payment_file_id,
         i.shield_msa_invoice_id,
 
@@ -354,6 +359,7 @@ final as (
         i.payment_method,
         i.external_transaction_id,
         i.approval_required_reason,
+        coalesce(invoice_po_number.po_number, contract_po_number.po_number) as po_number,
         i.issued_at,
         i.paid_at,
         i.is_paid,
@@ -578,6 +584,16 @@ final as (
         -- Pro Rata
         left join pro_rata_calculation as prc
             on i.invoice_id = prc.invoice_id
+
+        -- Eor legal entity id
+        left join eor_contracts_to_eors_legal_entity_ids as eorsleids
+            on i.contract_id = eorsleids.contract_id
+
+        -- invoice PO number
+        left join contract_po_number
+            on i.contract_id = contract_po_number.contract_id
+        left join {{ ref('stg_deel_public__invoice_data_dumps') }} as invoice_po_number
+            on i.invoice_id = invoice_po_number.invoice_id
 
 )
 

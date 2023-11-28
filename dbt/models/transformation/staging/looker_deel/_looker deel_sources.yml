@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: looker
+    database: RAW
+    tables:
+      - name: users
+      - name: role
+      - name: user_role
+      - name: user_credential_embed

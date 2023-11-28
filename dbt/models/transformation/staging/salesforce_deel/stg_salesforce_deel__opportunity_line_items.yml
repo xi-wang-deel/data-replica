@@ -14,10 +14,15 @@ models:
 
       columns:
         - name: opportunity_id
+          tests:
+            - not_null
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
 
         - name: line_item_id
+          tests:
+            - unique
+            - not_null
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
 

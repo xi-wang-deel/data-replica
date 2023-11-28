@@ -146,6 +146,10 @@ Percent (%) change in realized revenue (all streams) during the last two complet
 Annual recurring revenue, a projects of revenue where is_arr is true. We utilize the last completed month and multiply the value by 12.
 {% enddocs %}
 
+{% docs dim_organization__is_trading_company %}
+Flag responsible to define trading companies using Trading Firm TM tag. Trading companies had contracts canceled in September23.
+{% enddocs %}
+
 {% docs dim_organization__total_arr_non_saas %}
 Annual recurring revenue where the revenue stream has is_saas as false
 {% enddocs %}
