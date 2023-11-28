@@ -105,15 +105,6 @@ explore: pts_contracts {
   }
 }
 
-explore: time_to_reply {
-  join: salesforce_users {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${time_to_reply.email_address_clean} = ${salesforce_users.user_email} ;;
-  }
-}
-
 explore: vitally_projects_api {
   label: "Vitally Projects"
   view_label: "Vitally Projects"
