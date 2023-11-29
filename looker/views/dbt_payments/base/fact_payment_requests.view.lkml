@@ -496,4 +496,18 @@ view: fact_payment_requests {
     sql: DIV0(${count_packages_executed_via_api}, ${count_packages});;
   }
 
+  measure: count_packages_executed_automatically {
+    type: count_distinct
+    description: "The number of packages that has been successfully executed automatically"
+    sql: ${package_id};;
+    filters: [automation_status: "SUCCEEDED"]
+  }
+
+  measure: percentage_of_packages_executed_automatically {
+    type: number
+    description: "Percentage of packages that has been successfully executed automatically"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_packages_executed_automatically}, ${count_packages});;
+  }
+
 }
