@@ -95,7 +95,7 @@ prep_active_entities as (
 gp_active_contracts as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['dim_date.date', 'prep_active_contracts.contract_oid']) }} as _surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'prep_active_contracts.contract_oid']) }} as _surrogate_key,
         prep_active_contracts.employment_id,
         prep_active_contracts.contract_oid,
         gp_payroll_event.payroll_event_id,
@@ -128,7 +128,7 @@ gp_active_contracts as (
 gp_active_entities as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['dim_date.date', 'prep_active_entities.payroll_legal_entity_id']) }} as _surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'prep_active_entities.payroll_legal_entity_id']) }} as _surrogate_key,
         null as employment_id,
         null as contract_oid,
         entities_wo_contract.payroll_event_id,
