@@ -26,6 +26,7 @@ with payroll as (
         inner join {{ ref('stg_deel_employment__payroll_settings') }} settings
             on events.payroll_settings_id = settings.payroll_settings_id
     where settings.experience_type in ('GP', 'EOR', 'PEO')
+        and  settings.payroll_legal_entity_id not in ('62505', '70764', '68730') --ID of test Entities in PROD
 ),
 
 entities as (
