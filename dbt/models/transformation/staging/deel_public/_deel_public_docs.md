@@ -5145,3 +5145,30 @@ Timestamp of when the record was created
 {% docs stg_deel_public__invoice_data_dumps__updated_at %}
 Timestamp of when the record was last updated
 {% enddocs %}
+
+
+# stg_deel_public__equity_enabled_profiles
+
+{% docs stg_deel_public__equity_enabled_profiles__equity_enabled_profile_id %}
+PK of the table
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__hris_profile_id %}
+Reference to the Hris Profile entity
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__organization_id %}
+Reference to the Organization entity
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__public_id %}
+Sytem public ID
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__created_at %}
+Date when the flag was created
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__updated_at %}
+Date when the flag was updated
+{% enddocs %}
