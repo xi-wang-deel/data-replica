@@ -11,9 +11,9 @@ with main as (
         'Legal entity created by test profile ID' as source,
         le._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_profiles') }} as pr
-        inner join {{ source('deel_public', 'legalentities') }} as le
-            on pr.test_profile_id = le.creatorid
+        {{ ref('stg_test_profiles') }} pr
+        join {{ source('deel_public', 'legalentities') }} le
+            on le.creatorid = pr.test_profile_id
 
     union all
 
@@ -23,9 +23,9 @@ with main as (
         'Legal entity linked to test organization' as source,
         le._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_organizations') }} as org
-        inner join {{ source('deel_public', 'legalentities') }} as le
-            on org.test_org_id = le.organizationid
+        {{ ref('stg_test_organizations') }} org
+        join {{ source('deel_public', 'legalentities') }} le
+            on le.organizationid = org.test_org_id
 )
 
 select
