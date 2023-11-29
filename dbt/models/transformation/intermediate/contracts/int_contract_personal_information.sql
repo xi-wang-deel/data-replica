@@ -292,7 +292,10 @@ select
     end as bank_information_bank_name
 
 from {{ ref('stg_deel_public__contract') }} as c
-    left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on c.contract_id = eor_contract.contract_id
+    left join {{ ref('stg_deel_public__contract') }} as contract_eor
+        on contract_eor.hris_profile_id = c.hris_profile_id
+        and contract_eor.contract_type = 'eor'
+    left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on contract_eor.contract_id = eor_contract.contract_id
     left join {{ ref('stg_deel_public_eor__eor_sow') }} as es on eor_contract.contract_id = es.eor_contract_id and es.status = 'ACTIVE'
     left join {{ ref('stg_deel_eor_experience__termination_flows') }} as tf
         on
@@ -312,6 +315,7 @@ from {{ ref('stg_deel_public__contract') }} as c
             us_employee_bank_info.client_ref = us_employee_profile.profile_id::text
             and us_employee_bank_info.is_active_version = true
             and us_employee_bank_info.archived_at is null
+where c.contract_type != 'eor'
 qualify row_number() over (partition by c.contract_id order by c.updated_at) = 1
 
 
