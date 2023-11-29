@@ -68,7 +68,7 @@ properties_aggregated as (
 
 final as (
     select
-        user_id as external_id,
+        user_id::varchar as external_id,
         email,
         object_construct(
             'profile_orgs', profile_orgs
