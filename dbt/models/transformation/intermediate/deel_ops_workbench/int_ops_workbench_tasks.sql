@@ -58,14 +58,14 @@ final as (
         'https://admin.deel.network/ops-workbench/' || tasks.task_id as admin_link,
         tasks.name,
         tasks.description,
-        tasks.source_type,
+        task_configs.source_type,
         tasks.status,
         user.email as assignee_email,
 
         -- Numerics
         status_time.time_in_escalated_minutes,
         status_time.time_on_hold_minutes,
-        tasks.sla_time_seconds,
+        task_configs.sla_time_seconds,
 
         -- Dates
 
@@ -119,6 +119,9 @@ final as (
         left join
             {{ ref('stg_deel_public__users') }} as user
             on ops_users.user_id = user.user_id
+        left join
+            {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
+            on tasks.task_configuration_id = task_configs.task_configuration_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
     {{ dbt_utils.group_by(n=15) }} --noqa
