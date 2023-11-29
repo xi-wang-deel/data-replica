@@ -14,8 +14,8 @@ with active_eor_payrolls as (
         d.date,
         p.eor_contract_id
     from {{ ref('eor_payrolls_snapshot') }} as p
-    join {{ ref('dim_date') }} as d 
-        on d.date between p.start_at and p.ends_at
+        inner join {{ ref('dim_date') }} as d
+            on d.date between p.start_at and p.ends_at
     where
         p.status in ('completed', 'locked', 'active')
         and p.deleted_at is null
@@ -42,17 +42,18 @@ invoices as (
 contract_salaries as (
     select
         c.contract_id,
-        case 
-            when ifnull(ws.rate, 0) = 0 then i.average_invoice_amount 
+        case
+            when coalesce(ws.rate, 0) = 0 then i.average_invoice_amount
             else ws.rate
         end as ws_rate,
-        case 
-            when ifnull(ws.rate, 0) = 0
+        case
+            when
+                coalesce(ws.rate, 0) = 0
                 or ws.scale = 'custom'
-                or ws.scale is null then ws.cycle_scale 
-            else ws.scale 
+                or ws.scale is null then ws.cycle_scale
+            else ws.scale
         end as ws_scale,
-        case 
+        case
             when ws_scale = 'hourly' then 2048  -- 8 hours in a day
             when ws_scale = 'daily' then 256
             when ws_scale = 'weekly' then 52
@@ -68,42 +69,43 @@ contract_salaries as (
             when annual_salary_in_usd >= 2000000 then null
             else annual_salary_in_usd
         end as annual_salary_usd
-    from 
-        {{ ref('fact_contracts') }} c
-        left join {{ ref('base_eor_contracts') }} ec
+    from
+        {{ ref('fact_contracts') }} as c
+        left join {{ ref('base_eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws
-            on ws.contract_id = c.contract_id
-            and ws.status = 'active'
-        left join conversion fxcs
-            on fxcs.to_currency = c.currency
-            and fxcs.conversion_date = c.created_at::date
-        left join invoices i 
-            on i.contract_id = c.contract_id
+            on
+                c.contract_id = ws.contract_id
+                and ws.status = 'active'
+        left join conversion as fxcs
+            on
+                c.currency = fxcs.to_currency
+                and fxcs.conversion_date = c.created_at::date
+        left join invoices as i
+            on c.contract_id = i.contract_id
 ),
 
 
 active_contracts as (
-    select 
-        d.date,
+    select
+        aca.date,
+        aca.is_month_last_day_or_now,
         case
-            when d.date = last_day(d.date) and date_trunc('month', d.date) != date_trunc('month', current_date()) then 1
-            when d.date = current_date() then 1
-            else 0
-        end as is_month_last_day_or_now,
-        case
-            when d.date = last_day(d.date, 'quarter') and date_trunc('quarter', d.date) != date_trunc('quarter', current_date()) then 1
-            when d.date = current_date() then 1
+            when aca.date = last_day(aca.date, 'quarter') and date_trunc('quarter', aca.date) != date_trunc('quarter', current_date()) then 1
+            when aca.date = current_date() then 1
             else 0
         end as is_end_of_quarter_or_now,
-        c.contract_id,
-        c.client_profile_id,
-        c.contractor_profile_id,
+        aca.contract_id,
+        aca.client_profile_id,
+        aca.contractor_profile_id,
+        aca.is_effective,
         c.team_id,
-        c.is_shielded,
-        c.organization_id,
-        'https://admin.deel.network/contracts/' || c.contract_oid as admin_dash_link,
+        aca.is_shielded,
+        aca.organization_id,
+        'https://admin.deel.network/contracts/' || aca.contract_oid as admin_dash_link,
         c.contract_type,
+        c.contract_type_main,
+        c.contract_type_group,
         c.status as contract_status,
         c.completed_at as completed_date,
         c.country,
@@ -119,8 +121,8 @@ active_contracts as (
         con.name as contractor_name,
         con.country as contractor_country,
         org.name as company_name,
-        lag(d.date) over(partition by c.contract_id order by d.date asc) as previous_date,
-        lag(d.date) over(partition by c.contract_id order by d.date desc) as next_date,
+        lag(aca.date) over (partition by c.contract_id order by aca.date asc) as previous_date,
+        lag(aca.date) over (partition by c.contract_id order by aca.date desc) as next_date,
         -- EOR Fields
         ec.employment_country,
         ec.employment_state,
@@ -129,7 +131,7 @@ active_contracts as (
         eor.eor_type,
         eor.is_internal as eor_is_internal,
         case
-            when ec.is_termination_in_progress = 1 and d.date = current_date() then 'termination_in_progress'
+            when ec.is_termination_in_progress = 1 and aca.date = current_date() then 'termination_in_progress'
             when ec.first_deposit_paid_at is null then 'awaiting_deposit'
             when ec.actual_start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
@@ -138,191 +140,128 @@ active_contracts as (
         iff(p.eor_contract_id is null, false, true) as is_payroll_active,
         -- PR fields
         coalesce(c.job_title_name, ec.job_title) as job_title,
-        case
-            when coalesce(c.job_title_name, ec.job_title) ilike '%software%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%front-end%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%frontend%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%front end%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%back-end%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%backend%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%back end%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%full-stack%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%fullstack%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%full stack%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%devops%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%developer%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%mobile engineer%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%android engineer%'
-                then 'Software Engineer'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%qa engineer%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%quality assurance%'
-                or coalesce(c.job_title_name, ec.job_title) like '%QA%'
-                then 'QA Engineer'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%marketing%'
-                then 'Marketing'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%product%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%project manager%'
-                then 'Product'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%account manager%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%account executive%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%sdr%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%sales%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%business development%'
-                then 'Sales'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%assistant%'
-                then 'Assistant'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%customer success%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%csm%'
-                then 'Success'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%financial%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%finance%'
-                then 'Finance'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%trader%'
-                then 'Traders'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%statistician%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%machine learning%'
-                then 'Research'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%content%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%editor%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%writer%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%animator%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%artist%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%influencer%'
-                then 'Content'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%csr%'
-                 or coalesce(c.job_title_name, ec.job_title) ilike '%customer service%'
-                 or coalesce(c.job_title_name, ec.job_title) ilike '%customer support%'
-                then 'Customer Support'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%recruiter%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%talent%'
-                then 'Recruiting'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%agent%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%teammate%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%contractor%'
-                then 'General worker'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%consult%'
-                then 'Consulting'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%tutor%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%teacher%'
-                then 'Teaching'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%designer%'
-                then 'Design'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%data engineer%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%data analyst%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%data scientist%'
-                or coalesce(c.job_title_name, ec.job_title) ilike 'analyst%'
-                then 'Data'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%operations%'
-                then 'Operations'
-            when coalesce(c.job_title_name, ec.job_title) ilike '%accounting%'
-                or coalesce(c.job_title_name, ec.job_title) ilike '%accountant%' then 'Accountant'
-            when coalesce(c.job_title_name, ec.job_title) like '%AI %'
-                or coalesce(c.job_title_name, ec.job_title) like '%artificial intelligence%' then 'AI'
-            else 'Other'
-        end as job_title_group,
-        coalesce(iff(org.billing_country_code = 'Unknown', null, org.billing_country_code),
-                iff(org.legal_entity_country_code = 'Unknown', null, org.legal_entity_country_code), 
-                cli.country) as hiring_country,
+        {{ generate_job_title_group('c.job_title_name', 'ec.job_title') }} as job_title_group,
+        coalesce(
+            iff(org.billing_country_code = 'Unknown', null, org.billing_country_code),
+            iff(org.legal_entity_country_code = 'Unknown', null, org.legal_entity_country_code),
+            cli.country
+        ) as hiring_country,
         csal.annual_salary_usd,
         case
-            when d.date < '2023-10-01'
+            when
+                aca.date < '2023-10-01'
                 and org.legal_entity_country_code not in ('US', 'CA')
-                and c.contract_type not in ('eor', 'payg_milestones', 'milestones', 'ongoing_time_based', 'payg_tasks', 'pay_as_you_go_time_based', 'time_based')
+                and aca.contract_type_main not in ('eor', 'ic')
                 and c.country not in {{ list_bgc_eligible_countries() }}
                 then false
             else true
         end as is_background_check_eligible,
-        coalesce(bc.contract_id is not null, false) as has_background_check
-    from 
-        {{ ref('dim_date') }} d
-        left join {{ ref('fact_contracts') }} c
-            on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-            and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
-            and c.contract_id > 0
-            and (
-                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                    and c.completed_at >= d.date)
-                )
+        coalesce(bc.contract_id is not null, false) as has_background_check,
+        iff(c.contract_type in ('employee', 'shield_msa'), true, false) as is_msa,
+        aca.activated_at,
+        aca.deactivated_at
+    from
+        {{ ref('int_all_contracts_activity') }} as aca
+        left join {{ ref('int_contracts') }} as c
+            on aca.contract_oid = c.contract_oid
         left join {{ ref('dim_team') }} as ts
-            on ts.team_id = c.team_id
+            on c.team_id = ts.team_id
         left join {{ ref('dim_organization') }} as org
             on ts.organization_id = org.organization_id
-        left join {{ ref('stg_deel_public__profile') }} cli
-            on c.client_profile_id = cli.profile_id
-        left join {{ ref('stg_deel_public__profile') }} con
-            on c.contractor_profile_id = con.profile_id
+        left join {{ ref('stg_deel_public__profile') }} as cli
+            on aca.client_profile_id = cli.profile_id
+        left join {{ ref('stg_deel_public__profile') }} as con
+            on aca.contractor_profile_id = con.profile_id
         -- EOR joins
-        left join {{ ref('fact_eor_contracts') }} ec
-            on ec.contract_id = c.contract_id
-        left join {{ ref('dim_eors') }} eor
+        left join {{ ref('fact_eor_contracts') }} as ec
+            on aca.contract_id = ec.contract_id
+        left join {{ ref('dim_eors') }} as eor
             on ec.eor_id = eor.eor_id
-        left join active_eor_payrolls p
-            on p.eor_contract_id = ec.eor_contract_id
-            and p.date = d.date
-        left join contract_salaries csal
-            on c.contract_id = csal.contract_id
-        left join {{ ref('eor_termination_flows') }} et
-            on et.eor_contract_id = ec.eor_contract_id
-            and et.status != 'CANCELLED'
+        left join active_eor_payrolls as p
+            on
+                ec.eor_contract_id = p.eor_contract_id
+                and aca.date = p.date
+        left join contract_salaries as csal
+            on aca.contract_id = csal.contract_id
+        left join {{ ref('eor_termination_flows') }} as et
+            on
+                ec.eor_contract_id = et.eor_contract_id
+                and et.status != 'CANCELLED'
         left join {{ ref('fact_background_checks') }} as bc
-            on bc.contract_id = c.contract_id
-            and d.date >= bc.created_at
-            and c.status not in ('completed', 'user_cancelled', 'cancelled')
-    where 
-        d.date <= current_date()
-        and c.contract_id > 0
+            on
+                aca.contract_id = bc.contract_id
+                and aca.date >= bc.created_at
+                and c.status not in ('completed', 'user_cancelled', 'cancelled')
+    where
+        aca.contract_id > 0
 )
 
 select
+
     date,
     is_month_last_day_or_now,
     is_end_of_quarter_or_now,
+
+    -- IDs
     contract_id,
     client_profile_id,
     contractor_profile_id,
     organization_id,
     team_id,
-    is_shielded,
+    client_last_organization_id,
+
+    -- Strings
     admin_dash_link,
     contract_type,
+    contract_type_main,
+    contract_type_group,
     contract_status,
-    completed_date,
-    start_date,
-    iff(contract_type in ('employee', 'shield_msa'), true, false) as is_msa,
-    iff(to_char(date, 'YYYY-MM') < to_char(start_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_contract,
     client_email,
     client_name,
     client_country,
-    client_last_organization_id,
     contractor_email,
     contractor_name,
     contractor_country,
     company_name,
-    previous_date,
-    next_date,
-    is_background_check_eligible,
-    has_background_check,
+    job_title,
+    job_title_group,
+    hiring_country,
     -- EOR Fields
     employment_country,
     employment_state,
     eor_name,
     eor_legal_name,
     eor_type,
-    eor_is_internal,
     eor_active_type,
     eor_termination_type,
-    is_payroll_active,
     country,
     state,
     currency,
     job_title_name,
-    case when previous_date is null or previous_date < date - interval '1 day' then 'activated_contract'
-         when next_date is null and date < current_date() then 'deactivated_contract'
+
+    -- Booleans
+    eor_is_internal,
+    is_payroll_active,
+    is_shielded,
+    is_msa, -- will always be false as we are not recording msa contracts here anymore
+    iff(to_char(date, 'YYYY-MM') < to_char(start_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_contract,
+    is_background_check_eligible,
+    has_background_check,
+    case
+        when previous_date is null or previous_date < date - interval '1 day' then 'activated_contract'
+        when next_date is null and date < current_date() then 'deactivated_contract'
     end as is_activated_or_deactivated,
-    job_title,
-    job_title_group,
-    hiring_country,
-    annual_salary_usd
+    is_effective,
+
+    -- Numbers
+    annual_salary_usd,
+
+    -- Dates
+    completed_date,
+    start_date,
+    previous_date,
+    next_date,
+    activated_at,
+    deactivated_at
+
 from active_contracts

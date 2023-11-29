@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: fincrime_risk_scoring_contractor
+    description: |
+      Owner: Panayiotis Kattides
+
+      Table which stores the Contractor risk scoring for Fin-crime operations.
+      See signals documentation in fincrime_monitoring_risk_scoring_signals.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_risk_scoring_contractor_history
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Keeping history of fincrime_risk_scoring_contractor.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - not_null
+
+  - name: fincrime_risk_scoring_eor
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the EOR risk scoring for Fin-crime operations.
+      See signals documentation in fincrime_monitoring_risk_scoring_signals.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_risk_scoring_eor_history
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Keeping history of fincrime_risk_scoring_eor.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - not_null
+
+  - name: fincrime_risk_scoring_client
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the Client risk scoring for Fin-crime operations.
+      See signals documentation in fincrime_monitoring_risk_scoring_signals.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_risk_scoring_client_history
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Keeping history of fincrime_risk_scoring_client.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - not_null
+
+  - name: fincrime_risk_scoring_organization
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the Organization risk scoring for Fin-crime operations.
+      See signals documentation in fincrime_monitoring_risk_scoring_signals.
+    columns:
+      - name: organization_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_risk_scoring_organization_history
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Keeping history of fincrime_risk_scoring_organization.
+    columns:
+      - name: organization_id
+        description: "Primary key"
+        tests:
+          - not_null
+
+  - name: fincrime_aml_scoring
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the AML risk scoring for Fin-crime operations.
+      Based on combination of contractor and client signals.
+    columns:
+      - name: contractor_profile_id
+        description: "Composite primary key"
+        tests:
+          - not_null
+      - name: client_profile_id
+        description: "Composite primary key"
+        tests:
+          - not_null
+
+  - name: fincrime_account_takeover_scoring
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the Account Takeover risk scoring for Fin-crime operations.
+      Based on combination of contractor and client signals.
+    columns:
+      - name: contractor_profile_id
+        description: "Composite primary key"
+        tests:
+          - not_null
+      - name: client_profile_id
+        description: "Composite primary key"
+        tests:
+          - not_null
+
+  - name: fincrime_chargeback_scoring
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the Charge-back risk scoring for Fin-crime operations.
+      Based on combination of contractor and client signals.
+    columns:
+      - name: contractor_profile_id
+        description: "Composite primary key"
+        tests:
+          - not_null
+      - name: client_profile_id
+        description: "Composite primary key"
+        tests:
+          - not_null
