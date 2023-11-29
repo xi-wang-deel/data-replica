@@ -60,6 +60,7 @@ final as (
             else 'No SF Data'
         end as company_size_segment,
         salesforce_accounts.account_csm_segment,
+        salesforce_source_accounts.csm_journey,
         salesforce_accounts.account_industry as industry,
         account_owners.name as account_owner,
         account_owners.email as account_owner_email,
@@ -82,6 +83,8 @@ final as (
             on salesforce_accounts_platform.sf_account_id = salesforce_accounts.account_id
         left join {{ ref('stg_salesforce_deel__accounts') }} as alliance_source_accounts
             on salesforce_accounts.alliance_source_account_id = alliance_source_accounts.account_id
+        left join {{ ref('stg_salesforce_deel__accounts') }} as salesforce_source_accounts
+            on salesforce_accounts.account_id = salesforce_source_accounts.account_id
         left join salesforce_users as alliance_managers
             on
                 salesforce_accounts.account_alliance_manager_id = alliance_managers.user_id
