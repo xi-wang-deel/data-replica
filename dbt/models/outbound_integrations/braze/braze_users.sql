@@ -1,8 +1,7 @@
 -- braze_users.sql
 
 {{ config(
-    materialized = 'incremental',
-    unique_key = 'user_email_name_id',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'braze_cloud_ingestion',
     tags = ['daily']
@@ -55,7 +54,7 @@ properties_aggregated as (
         first_name,
         array_agg(
             object_delete(object_construct(*), 'USER_ID', 'EMAIL', 'FIRST_NAME', 'INTERNALLY_UPDATED_AT')
-        ) as payload,
+        )::varchar as payload,
         internally_updated_at
     from changed_columns
     group by 1, 2, 3, 5
