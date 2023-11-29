@@ -8,6 +8,7 @@
 select
     -- IDs
     eval.evaluation_id,
+    eval.scorecard_id,
     eval.zendesk_ticket_id,
     eval.jira_issue_key_id,
 

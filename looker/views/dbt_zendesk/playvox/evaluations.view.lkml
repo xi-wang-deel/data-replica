@@ -54,7 +54,8 @@ view: evaluations {
     sql: ${TABLE}."AGENT_ID" ;;
   }
 
-  dimension: agent_name {
+  dimension: agent {
+    label: "Agent Name"
     type: string
     group_label: "Evaluations"
     sql: ${TABLE}."AGENT" ;;
@@ -100,7 +101,7 @@ view: evaluations {
     type: duration
     intervals: [week]
     sql_start: ${agent_cohort_starting_flag_raw};;
-    sql_end: ${evaluated_at_raw};;
+    sql_end: ${evaluation_date_raw};;
     description: "The week age between the Agent finished Oboarding and the evaluation creation"
   }
 
@@ -111,7 +112,7 @@ view: evaluations {
     sql: ${TABLE}."TEAM_LEADER_ID" ;;
   }
 
-  dimension: team_leader_name {
+  dimension: team_leader {
     type: string
     group_label: "Evaluations"
     sql: ${TABLE}."TEAM_LEADER" ;;
@@ -123,7 +124,7 @@ view: evaluations {
     sql: ${TABLE}."TEAM_NAME" ;;
   }
 
-  dimension: evaluator_name {
+  dimension: evaluator {
     type: string
     group_label: "Evaluations"
     sql: ${TABLE}."EVALUATOR" ;;
@@ -149,7 +150,7 @@ view: evaluations {
     sql: ${TABLE}."EVALUATION_TIME" / 86400.0 ;;
   }
 
-  dimension_group: evaluated_at {
+  dimension_group: evaluation_date {
     type: time
     label: "Evaluation Created At"
     datatype: timestamp
@@ -169,7 +170,7 @@ view: evaluations {
     sql: ${TABLE}."EVALUATION_DATE" ;;
   }
 
-  dimension_group: evaluation_completed_at {
+  dimension_group: evaluation_updated_date {
     type: time
     label: "Evaluation Completed At"
     datatype: timestamp
@@ -189,7 +190,7 @@ view: evaluations {
     sql: ${TABLE}."EVALUATION_UPDATED_DATE" ;;
   }
 
-  dimension: signed_at_date {
+  dimension: signed_date {
     type: string
     group_label: "Evaluations"
     sql: ${TABLE}."SIGNED_DATE" ;;
@@ -207,14 +208,14 @@ view: evaluations {
     sql: ${TABLE}."POINTS" ;;
   }
 
-  dimension: QA_score {
+  dimension: qa_score {
     type: number
     value_format: "0.00"
     group_label: "Evaluations"
     sql: ${TABLE}."QA_SCORE" ;;
   }
 
-  dimension: goal {
+  dimension: scorecard_goal {
     type: number
     group_label: "Evaluations"
     sql: ${TABLE}."SCORECARD_GOAL" ;;
@@ -278,10 +279,10 @@ view: evaluations {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${evaluated_at_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${evaluated_at_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${evaluated_at_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${evaluated_at_quarter})
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${evaluation_date_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${evaluation_date_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${evaluation_date_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${evaluation_date_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
@@ -297,8 +298,8 @@ view: evaluations {
     type: yesno
     group_label: "CX report filters"
     sql: case
-          when ${evaluated_at_raw} is not null
-            and ${evaluated_at_raw} between date_trunc('day', {% parameter date_selector %})
+          when ${evaluation_date_raw} is not null
+            and ${evaluation_date_raw} between date_trunc('day', {% parameter date_selector %})
             and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
             then 'true'
             else 'false'
@@ -318,7 +319,7 @@ view: evaluations {
     type: number
     group_label: "Evaluations"
     value_format: "0.00"
-    sql: nullif(100-${evaluations.QA_score},0);;
+    sql: nullif(100-${evaluations.qa_score},0);;
     description: "100- Evaluation QA Score"
   }
 
@@ -404,7 +405,7 @@ view: evaluations {
       precision: 2
       value_format: "0.0"
       #group_label: "Evaluations"
-      sql: ${QA_score};;
+      sql: ${qa_score};;
       drill_fields: [detail*]
     }
 
@@ -449,12 +450,12 @@ view: evaluations {
   ######### SETS ################
 
     set: detail {
-      fields: [ZD_ticket_link, jira_issue_link, agent_name, workload_name, team_leader_name, team_name, points, QA_score, is_goal_achieved, evaluator_name, evaluated_at_date, ]
+      fields: [ZD_ticket_link, jira_issue_link, agent, workload_name, team_leader, team_name, points, qa_score, is_goal_achieved, evaluator, evaluation_date_date, ]
 
     }
 
   set: risk_score_detail {
-    fields: [ZD_ticket_link, jira_issue_link, category_prioritization, evaluated_at_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
+    fields: [ZD_ticket_link, jira_issue_link, category_prioritization, evaluation_date_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
 
   }
 

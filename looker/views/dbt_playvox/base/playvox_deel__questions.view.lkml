@@ -35,6 +35,13 @@ view: playvox_deel__questions {
     sql: ${TABLE}."SCORECARD_ID" ;;
   }
 
+  dimension: section_id {
+    hidden:  yes
+    type: string
+    group_label: "Questions"
+    sql: ${TABLE}."SECTION_ID" ;;
+  }
+
   dimension: question_key {
     type: string
     hidden: yes
@@ -90,6 +97,13 @@ view: playvox_deel__questions {
     type: string
     sql: ${TABLE}.question_score ;;
     description: "Answer Value"
+  }
+
+  dimension: question_max_score {
+    type: number
+    group_label: "Questions"
+    sql: ${TABLE}."QUESTION_MAX_SCORE" ;;
+    description: "Question Max Score Value"
   }
 
 #}

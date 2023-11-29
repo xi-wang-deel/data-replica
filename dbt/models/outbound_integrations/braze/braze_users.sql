@@ -1,8 +1,7 @@
 -- braze_users.sql
 
 {{ config(
-    materialized = 'incremental',
-    unique_key = 'user_email_name_id',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'braze_cloud_ingestion',
     tags = ['daily']
@@ -19,9 +18,7 @@
 with users_organizations as (
     select *
     from {{ ref('braze_users_organizations') }}
-    {% if is_incremental() %}
-        where updated_at > (select max(this.internally_updated_at) from {{ this }} as this)
-    {% endif %}
+    qualify rank() over (order by updated_at desc) = 1
 ),
 
 -- For all changed users, we loop through all their properties, and add their new values for any that have changed
@@ -55,7 +52,7 @@ properties_aggregated as (
         first_name,
         array_agg(
             object_delete(object_construct(*), 'USER_ID', 'EMAIL', 'FIRST_NAME', 'INTERNALLY_UPDATED_AT')
-        ) as payload,
+        )::varchar as payload,
         internally_updated_at
     from changed_columns
     group by 1, 2, 3, 5
@@ -63,7 +60,7 @@ properties_aggregated as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['user_id', 'email', 'first_name']) }} as user_email_name_id,
+        {{ dbt_utils.generate_surrogate_key(['user_id', 'email', 'first_name']) }} as external_id,
         *,
         current_timestamp as updated_at
     from properties_aggregated

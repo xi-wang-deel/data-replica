@@ -26,17 +26,6 @@ view: +playvox_deel__evaluations {
 
   }
 
-  set: question_detail {
-    fields: [ZD_ticket_link, agent, workload_name, team_leader, team_name, question_name, question_score, question_feedback, question_comment
-    ]
-
-  }
-
-  set: section_detail {
-    fields: [ZD_ticket_link, agent, workload_name, team_leader, team_name, section_name, section_overall_score, section_performance_percentage ]
-
-  }
-
   set: risk_score_detail {
     fields: [ZD_ticket_link, jira_issue_link, category_prioritization, evaluation_date_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
 
@@ -126,8 +115,8 @@ view: +playvox_deel__evaluations {
   dimension: did_agent_use_improper_language {
     type: yesno
     group_label: "Evaluations"
-    sql: iff(${question_name} = 'Did the agent use appropriate language and tone of voice?'
-      and ${question_score} in ('0'), true, false);;
+    sql: iff(${playvox_deel_questions.question_name} = 'Did the agent use appropriate language and tone of voice?'
+      and ${playvox_deel_questions.question_score} in ('0'), true, false);;
     description: "Score 1 or 2 to question: Did the agent use appropriate language and tone of voice?"
   }
 
@@ -224,12 +213,6 @@ view: +playvox_deel__evaluations {
     link: {label: "risk_score_details"  url: "{{ sort_by_risk_score._link }}&sorts=evaluations.public_escalation_risk_score+desc"}
   }
 
-  measure: count {
-    type: count
-    group_label: "Questions"
-    drill_fields: [question_detail*]
-  }
-
   measure: count_distinct_ZD_tickets {
     group_label: "Evaluations"
     type: count_distinct
@@ -279,34 +262,6 @@ view: +playvox_deel__evaluations {
     precision: 2
     sql: ${total_errors};;
     drill_fields: [detail*]
-  }
-
-
-  measure: avg_score_per_question {
-    group_label: "Questions"
-    type: average
-    precision: 2
-    value_format: "0.0"
-    sql: ${question_score};;
-    drill_fields: [detail*]
-  }
-
-  measure: avg_score_per_section {
-    group_label: "Sections"
-    type: average
-    precision: 2
-    value_format: "0.0"
-    sql: ${section_overall_score};;
-    drill_fields: [section_detail*]
-  }
-
-  measure: avg_performance_per_section {
-    group_label: "Sections"
-    type: average
-    precision: 2
-    value_format: "0.0"
-    sql: ${section_performance_percentage};;
-    drill_fields: [section_detail*]
   }
 
 #}

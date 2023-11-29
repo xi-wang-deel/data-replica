@@ -64,7 +64,7 @@ view: sections {
     sql: ${TABLE}."SECTION_OVERALL_SCORE" ;;
   }
 
-  dimension: section_performance {
+  dimension: section_performance_percentage {
     type: number
     value_format: "0.00%"
     group_label: "Sections"
@@ -102,7 +102,7 @@ view: sections {
     precision: 2
     value_format: "0.0"
     #group_label: "Sections"
-    sql: ${section_performance};;
+    sql: ${section_performance_percentage};;
     drill_fields: [detail*]
   }
 
@@ -110,7 +110,7 @@ view: sections {
   ######### SETS ################
 
   set: detail {
-    fields: [ZD_ticket_link, evaluations.agent_name, evaluations.workload_name, evaluations.team_leader_name, evaluations.team_name, section_name, section_overall_score, section_performance ]
+    fields: [ZD_ticket_link, evaluations.agent_name, evaluations.workload_name, evaluations.team_leader_name, evaluations.team_name, section_name, section_overall_score, section_performance_percentage ]
 
   }
 

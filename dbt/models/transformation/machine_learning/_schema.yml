@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: fincrime_duplicate_profiles_input
+    description: |
+      Owner: Panayiotis Kattides
+      Slack Channel ID: C051AL1FQS3
+
+      Table serving as input for the fincrime duplicate/multiple profiles identification.
+      Includes the criteria that are being checked.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - not_null
+
+  - name: fincrime_profile_risk_scoring_features
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the features used to create the signals/rules for the contractor/eor risk scoring.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_risk_scoring_client_features
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the features used to create the signals/rules for the client risk scoring.
+      fincrime_profile_risk_scoring_features is a subset of this table.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_individual_risk_scoring_signals
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which uses the features and creates the signals/rules for individuals (contractors / eor).
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_organization_risk_scoring_features
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the features used to create the signals/rules for the organization risk scoring.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fincrime_organization_risk_scoring_features_history
+    description: |
+      Owner: Panayiotis Kattides
+      
+      Table which stores the history of the features used to create the signals/rules for the organization risk scoring.
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - not_null

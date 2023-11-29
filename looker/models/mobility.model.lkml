@@ -61,6 +61,14 @@ explore: legalpad_visa_cases {
     sql_on: ${legalpad_visa_cases.opportunity_id} = ${legalpad_salesforce_model.opportunity_id} ;;
   }
 
+   join: legalpad_visa_field_history {
+    from: legalpad_visa_field_history
+    view_label: "Case Field History"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_field_history.sf_case_id} ;;
+  }
+
 }
 
 explore: deel_customer_h1_b_activity {

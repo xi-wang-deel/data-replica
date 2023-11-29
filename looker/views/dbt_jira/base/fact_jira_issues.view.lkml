@@ -1292,6 +1292,48 @@ dimension_group: sla_start_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: gsc_peo_request_type {
+    type: string
+    label: "Request Type - PEO"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_peo_request_type ;;
+    description: "GSC Project: What your request is related to? -
+    Source: JIRA customfield_14172 -
+    Business Owner: natalia.lukianenko@deel.com"
+  }
+
+  dimension: gsc_peo_case_chosen {
+    type: string
+    label: "Case Chosen"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_peo_case_chosen ;;
+    description: "GSC Project: Case Chosen  -
+    Source: JIRA customfield_14173 -
+    Business Owner: natalia.lukianenko@deel.com"
+  }
+
+  dimension: gsc_peo_preferred_go_live_date {
+    type: date_time
+    label: "Preferred Start Date"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_peo_preferred_go_live_date ;;
+    description: "GSC Project: Preferred Go-Live Date  -
+    Source: JIRA customfield_14174 -
+    Business Owner: natalia.lukianenko@deel.com"
+  }
+
+  dimension: gsc_client_name {
+    type: string
+    label: "Client Name"
+    group_label: "GSC"
+    sql: ${opsf_client_name};;
+    description: "POST & GSC Project: Client Name  -
+    Source: JIRA customfield_10577 -
+    Business Owner: Jaafar Al Tell"
+  }
+
+
+
   dimension: was_this_false_alarm {
     type: string
     sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;

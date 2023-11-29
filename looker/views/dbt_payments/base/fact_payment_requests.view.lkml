@@ -259,6 +259,7 @@ view: fact_payment_requests {
 
   dimension: request_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."REQUEST_ID" ;;
   }
 
@@ -335,6 +336,56 @@ view: fact_payment_requests {
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: automation_status {
+    type: string
+    sql: ${TABLE}."AUTOMATION_STATUS" ;;
+    group_label: "Automation details"
+    description: "The status of payment request automation"
+  }
+
+  dimension: automation_result_message {
+    type: string
+    sql: ${TABLE}."AUTOMATION_RESULT_MESSAGE" ;;
+    group_label: "Automation details"
+    description: "Returned message from request automation"
+  }
+
+  dimension: automation_result_name {
+    type: string
+    sql: ${TABLE}."AUTOMATION_RESULT_NAME" ;;
+    group_label: "Automation details"
+    description: "Returned result name from request automation"
+  }
+
+  dimension: automation_result_reason {
+    type: string
+    sql: ${TABLE}."AUTOMATION_RESULT_REASON" ;;
+    group_label: "Automation details"
+    description: "Returned result reason from request automation"
+  }
+
+  dimension: automation_result {
+    type: string
+    sql: ${TABLE}."AUTOMATION_RESULT" ;;
+    group_label: "Automation details"
+    description: "JSON with automation result"
+  }
+
+  dimension_group: execution {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EXECUTION_DATE" ;;
+    description: "The date when the payment_request_part should be executed to reach the beneficiary's bank account on time"
   }
 
   ##### MEASURES #####
@@ -443,6 +494,20 @@ view: fact_payment_requests {
     description: "Percentage of packages that has been executed via API"
     value_format_name: "percent_2"
     sql: DIV0(${count_packages_executed_via_api}, ${count_packages});;
+  }
+
+  measure: count_packages_executed_automatically {
+    type: count_distinct
+    description: "The number of packages that has been successfully executed automatically"
+    sql: ${package_id};;
+    filters: [automation_status: "SUCCEEDED"]
+  }
+
+  measure: percentage_of_packages_executed_automatically {
+    type: number
+    description: "Percentage of packages that has been successfully executed automatically"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_packages_executed_automatically}, ${count_packages});;
   }
 
 }

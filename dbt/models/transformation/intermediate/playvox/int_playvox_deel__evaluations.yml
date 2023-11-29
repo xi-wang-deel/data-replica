@@ -16,6 +16,10 @@ models:
         description: |
           {{ doc("stg_playvox_deel_evaluations__zendesk_ticket_id") }}
 
+      - name: scorecard_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__scorecard_id") }}
+
       - name: jira_issue_key_id
         description: |
           {{ doc("stg_playvox_deel_evaluations__jira_issue_key_id") }}

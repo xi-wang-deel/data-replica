@@ -12,7 +12,7 @@ models:
 
     columns:
 
-      - name: feedback_key
+      - name: question_key
         description: |
           {{ doc("stg_playvox_deel_evaluations__distinct_key_column") }}
 
