@@ -18,9 +18,7 @@
 with users_organizations as (
     select *
     from {{ ref('braze_users_organizations') }}
-    {% if is_incremental() %}
-        where updated_at > (select max(this.internally_updated_at) from {{ this }} as this)
-    {% endif %}
+    qualify rank() over (order by updated_at desc) = 1
 ),
 
 -- For all changed users, we loop through all their properties, and add their new values for any that have changed
@@ -62,7 +60,7 @@ properties_aggregated as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['user_id', 'email', 'first_name']) }} as user_email_name_id,
+        {{ dbt_utils.generate_surrogate_key(['user_id', 'email', 'first_name']) }} as external_id,
         *,
         current_timestamp as updated_at
     from properties_aggregated
