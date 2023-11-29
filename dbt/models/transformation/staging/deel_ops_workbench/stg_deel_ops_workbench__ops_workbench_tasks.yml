@@ -19,6 +19,10 @@ models:
           - unique
           - not_null
 
+      - name: task_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__task_configuration_id") }}
+
       - name: assignee_id
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__assignee_id") }}
@@ -38,14 +42,6 @@ models:
       - name: status
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__status") }}
-
-      - name: source_type
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__source_type") }}
-
-      - name: sla_time_seconds
-        description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__sla_time_seconds") }}
 
       - name: created_at
         description: |

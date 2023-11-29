@@ -46,7 +46,7 @@ models:
 
       - name: source_type
         description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__source_type") }}
+          {{ doc("stg_deel_ops_workbench__task_configurations__source_type") }}
 
       - name: status
         description: |
@@ -66,7 +66,7 @@ models:
 
       - name: sla_time_seconds
         description: |
-          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__sla_time_seconds") }}
+          {{ doc("stg_deel_ops_workbench__task_configurations__sla_time_seconds") }}
 
       - name: created_at
         description: |
