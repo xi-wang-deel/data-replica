@@ -33,19 +33,19 @@ contract_with_cycle as (
 
 parallel_entity_no_contract as (
     select
-        ge.payroll_legal_entity_id,
+        gp_employments.payroll_legal_entity_id,
         events.payroll_event_id,
         events.payroll_event_type = 'PARALLEL' as is_parallel_payroll,
         min(events.cycle_start_date) as payroll_cycle_start_date,
         max(events.cycle_end_date) as payroll_cycle_end_date
-    from gp_employments as ge
+    from gp_employments
         left join {{ ref('stg_deel_employment__payroll_settings') }} as settings
-            on ge.payroll_legal_entity_id = settings.payroll_legal_entity_id
+            on gp_employments.payroll_legal_entity_id = settings.payroll_legal_entity_id
         left join {{ ref('stg_deel_employment__payroll_events') }} as events
             on settings.payroll_settings_id = events.payroll_settings_id
     group by 1, 2, 3
     -- filtering only gp entity with no contracts or with all contracts without first cycle date
-    having count_if(first_cycle_start_date_no_offcycle is null) = count(*)
+    having count_if(gp_employments.first_cycle_start_date_no_offcycle is null) = count(*)
 ),
 
 gp_contracts as (
