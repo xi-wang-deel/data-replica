@@ -59,6 +59,7 @@ select
     prospects.touchpoint_category,
     opportunities.opportunity_name,
     opportunities.opportunity_type,
+    opportunities.stage_name,
 
     -- Numerics
     prospects.days_since_last_touch,
