@@ -19,7 +19,6 @@ select
     quest.question_feedback,
     quest.question_comment,
     quest.question_label,
-    feedb.value as feedback,
 
     -- Numerics
     quest.question_score,
@@ -37,7 +36,3 @@ select
 
 from
     {{ ref('int_playvox_deel__questions') }} as quest
-    left join {{ ref('int_playvox_deel__feedbacks') }} as feedb
-        on
-            quest.evaluation_id = feedb.evaluation_id
-            and quest.answer_id = feedb.answer_id

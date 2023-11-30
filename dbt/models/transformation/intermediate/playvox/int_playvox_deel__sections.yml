@@ -48,6 +48,6 @@ models:
         description: |
           {{ doc("stg_playvox_deel_evaluations_answers__value") }}
 
-      - name: section_feedback
+      - name: section_aggregated_feedback
         description: |
           {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}

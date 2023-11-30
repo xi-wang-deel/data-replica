@@ -119,6 +119,10 @@ select
     feedback,
     scorecard_name,
     platform,
+    concat(
+        iff(platform = 'deel', 'https://deel.playvox.com/quality/scorecard-answers/', 'https://deel2.playvox.com/quality/scorecard-answers/'),
+        evaluation_id
+    ) as evaluation_link,
     deel_department,
 
     -- Numerics

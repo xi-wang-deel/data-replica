@@ -16,7 +16,7 @@ select
     -- Strings
 
     sect.section_name,
-    sect.section_feedback,
+    sect.section_aggregated_feedback,
 
     -- Numerics
     sect.section_max_score,

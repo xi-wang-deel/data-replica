@@ -7,6 +7,8 @@
 with feedback_aggregated_by_question as (
     select
         ef.evaluation_id,
+        ef.section_id,
+        ef.question_id,
         sf.scorecard_id,
         ef.answer_id,
         array_agg(distinct sf.value) as question_feedback
@@ -17,8 +19,8 @@ with feedback_aggregated_by_question as (
                 ef.value = sf.option_id
                 and ef.feedback_id = sf.feedback_id
                 and ef.platform = sf.platform
-    where ef.platform = 'deel'
-    group by 1, 2, 3
+    --where ef.platform = 'deel'
+    group by 1, 2, 3, 4, 5
 ),
 
 final as (
@@ -41,14 +43,19 @@ final as (
         array_to_string(sc.question_feedback, ', ') as question_feedback
     from
         {{ ref('stg_playvox_deel__evaluations') }} as pe
+        left join {{ ref('stg_playvox_deel__scorecards') }} as scd
+            on
+                pe.scorecard_id = scd.scorecard_id
+                and pe.platform = scd.platform
+        left join {{ ref('stg_playvox_deel__scorecards_sections') }} as es
+            on
+                scd.scorecard_id = es.scorecard_id
+                and pe.platform = es.platform
         left join {{ ref('stg_playvox_deel__evaluations_answers') }} as ea
             on
                 pe.evaluation_id = ea.evaluation_id
+                and es.section_id = ea.section_id
                 and pe.platform = ea.platform
-        left join {{ ref('stg_playvox_deel__scorecards_sections') }} as es
-            on
-                ea.section_id = es.section_id
-                and pe.platform = es.platform
         left join {{ ref('stg_playvox_deel__scorecards_questions') }} as eq
             on
                 es.section_id = eq.section_id
@@ -66,7 +73,10 @@ final as (
             on
                 pe.evaluation_id = sc.evaluation_id
                 and ea.answer_id = sc.answer_id
+                and sa.section_id = sc.section_id
+                and sa.question_id = sc.question_id
                 and sa.scorecard_id = sc.scorecard_id
+    where eq.scorecard_question_key is not null
 )
 
 select

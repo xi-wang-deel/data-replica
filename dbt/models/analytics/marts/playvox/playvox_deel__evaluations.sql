@@ -19,6 +19,8 @@ select
     eval.team_leader,
     eval.team_name,
     eval.evaluator,
+    eval.platform,
+    eval.evaluation_link,
     eval.workload_name,
     eval.deel_department,
     eval.scorecard_name,

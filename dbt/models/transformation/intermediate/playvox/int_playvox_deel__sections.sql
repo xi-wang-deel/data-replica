@@ -15,7 +15,7 @@ with final as (
         pvq.section_max_score,
         sum(pvq.question_score) as section_overall_score,
         round(nullif(sum(pvq.question_score), 0.001) / nullif(pvq.section_max_score, 0), 2) as section_performance_percentage,
-        array_to_string(array_agg(pvq.question_feedback), ', ') as section_feedback
+        array_to_string(array_agg(pvq.question_feedback), ', ') as section_aggregated_feedback
     from
         {{ ref('int_playvox_deel__questions') }} as pvq
     group by 1, 2, 3, 4, 5, 6, 7
@@ -33,7 +33,7 @@ select
 
     -- Strings
     section_name,
-    section_feedback,
+    nullif(section_aggregated_feedback, '') as section_aggregated_feedback,
 
     -- Numerics
     section_max_score,
