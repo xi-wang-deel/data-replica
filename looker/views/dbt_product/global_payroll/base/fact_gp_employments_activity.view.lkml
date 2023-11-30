@@ -14,6 +14,14 @@ view: fact_gp_employments_activity {
 #---DIMENSIONS---#
 ##################
 
+  dimension: _surrogate_key {
+    group_label: "ID"
+    hidden: yes
+    description: "PK. It is a random string"
+    type: string
+    sql: ${TABLE}."_SURROGATE_KEY" ;;
+  }
+
   dimension_group: activity_date {
     group_label: "Date Fields"
     description: "Time period selected to identify active gp contracts"
@@ -97,6 +105,14 @@ view: fact_gp_employments_activity {
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
   }
 
+  dimension: is_parallel_payroll {
+    group_label: "Activity information"
+    description: "TRUE if the payroll cycle is PARALLEL"
+    type: yesno
+    sql: ${TABLE}."IS_PARALLEL_PAYROLL" ;;
+  }
+
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
@@ -113,7 +129,7 @@ view: fact_gp_employments_activity {
 #################
 
   measure: count {
-    description: "Total count of OID contracts or employment ID. They are the same value as each employment_id has only one contract_oid"
+    description: "Total count records. See the specific counts to query total count of contracts, entities or organization"
     type: count
     drill_fields: []
   }
