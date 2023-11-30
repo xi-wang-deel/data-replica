@@ -55,6 +55,13 @@ view: fact_gp_employments_activity {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: organization_id {
+    group_label: "ID"
+    description: "ID of the client. The entity's organization ID"
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension: employment_id {
     group_label: "ID"
     description: "Employment ID of GP employee"
