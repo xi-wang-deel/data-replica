@@ -399,6 +399,7 @@ final as (
         end as created_date_category,
         empc.additional_information_reviewed_at,
 
+
         -- Main Contract Data
         c.status,
         c.currency as currency,
@@ -743,6 +744,7 @@ select
     cancellation_reason,
     cancellation_message,
     sow_status,
+    sow_amendment_type,
     scope,
     job_title,
     employee_legal_name,
@@ -826,6 +828,7 @@ select
     was_migrated_to_gp,
     is_payroll_eligible,
     is_employee_onboarding_delayed,
+    sow_is_initial,
     has_variable_compensation,
     has_probation_period,
     msa_has_attachment,
