@@ -14,6 +14,12 @@ with dim_date as (
 ),
 
 gp_employments as (
+    select *
+    from {{ ref('int_deel_employment_enriched') }}
+    where gp_contract_id is not null
+),
+
+contract_with_cycle as (
     select
         employment_id,
         contract_oid,
@@ -21,8 +27,25 @@ gp_employments as (
         gp_contract_id,
         first_cycle_start_date_no_offcycle,
         last_payroll_end_date_no_offcycle
-    from {{ ref('int_deel_employment_enriched') }}
-    where gp_contract_id is not null
+    from gp_employments
+    where first_cycle_start_date_no_offcycle is not null
+),
+
+parallel_entity_no_contract as (
+    select
+        gp_employments.payroll_legal_entity_id,
+        events.payroll_event_id,
+        events.payroll_event_type = 'PARALLEL' as is_parallel_payroll,
+        min(events.cycle_start_date) as payroll_cycle_start_date,
+        max(events.cycle_end_date) as payroll_cycle_end_date
+    from gp_employments
+        left join {{ ref('stg_deel_employment__payroll_settings') }} as settings
+            on gp_employments.payroll_legal_entity_id = settings.payroll_legal_entity_id
+        left join {{ ref('stg_deel_employment__payroll_events') }} as events
+            on settings.payroll_settings_id = events.payroll_settings_id
+    group by 1, 2, 3
+    -- filtering only gp entity with no contracts or with all contracts without first cycle date
+    having count_if(gp_employments.first_cycle_start_date_no_offcycle is null) = count(*)
 ),
 
 gp_contracts as (
@@ -31,7 +54,7 @@ gp_contracts as (
         organization_id,
         contractor_profile_id,
         effective_date
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where contract_type = 'global_payroll'
 ),
 
@@ -41,28 +64,30 @@ gp_payroll_event as (
         payroll_event_id,
         payroll_cycle_reference,
         cycle_start_date,
-        cycle_end_date
+        cycle_end_date,
+        payroll_legal_entity_id,
+        payroll_event_type = 'PARALLEL' as is_parallel_payroll
     from {{ ref('int_deel_employment_payroll_events_joined') }}
     where
         gp_contract_id is not null
         and payroll_event_type not in ('OFFCYCLE', 'HISTORICAL') -- need to remove to not duplicate rows after join in final cte
 ),
 
-final as (
+gp_active_contracts as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'gp_employments.contract_oid']) }} as _surrogate_key,
-        gp_employments.employment_id,
-        gp_employments.contract_oid,
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'contract_with_cycle.contract_oid']) }} as _surrogate_key,
+        contract_with_cycle.employment_id,
+        contract_with_cycle.contract_oid,
         gp_payroll_event.payroll_event_id,
-        gp_employments.payroll_legal_entity_id,
-        gp_employments.gp_contract_id,
-        gp_contracts.organization_id,
+        contract_with_cycle.payroll_legal_entity_id,
+        contract_with_cycle.gp_contract_id,
         gp_contracts.contractor_profile_id,
 
         -- Strings
         -- Numerics
         -- Booleans
+        gp_payroll_event.is_parallel_payroll,
         -- Dates
         dim_date.date as activity_date,
 
@@ -70,21 +95,73 @@ final as (
         gp_contracts.effective_date as start_effective_date
 
     from dim_date
-        inner join gp_employments
+        inner join contract_with_cycle
             on
-                dim_date.date >= gp_employments.first_cycle_start_date_no_offcycle
-                and dim_date.date <= gp_employments.last_payroll_end_date_no_offcycle
+                dim_date.date >= contract_with_cycle.first_cycle_start_date_no_offcycle
+                and dim_date.date <= contract_with_cycle.last_payroll_end_date_no_offcycle
         left join gp_contracts
-            on gp_employments.contract_oid = gp_contracts.contract_oid
+            on contract_with_cycle.contract_oid = gp_contracts.contract_oid
         left join gp_payroll_event
-            on gp_employments.employment_id = gp_payroll_event.employment_id
-            -- iff condition to identify BI-WEEKLY payroll and avoid rows duplication. For BW payroll the cycle_end_date for the 1st half is equal the cycle_start_date of 2nd half
-            and iff(
-                left(gp_payroll_event.payroll_cycle_reference, 2) != 'BW',
-                dim_date.date between gp_payroll_event.cycle_start_date and gp_payroll_event.cycle_end_date,
-                dim_date.date between gp_payroll_event.cycle_start_date and dateadd(day, -1, gp_payroll_event.cycle_end_date)
-            )
+            on
+                contract_with_cycle.employment_id = gp_payroll_event.employment_id
+                and dim_date.date between gp_payroll_event.cycle_start_date and gp_payroll_event.cycle_end_date
+),
+
+parallel_entities as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'parallel_entity_no_contract.payroll_legal_entity_id']) }} as _surrogate_key,
+        null as employment_id,
+        null as contract_oid,
+        parallel_entity_no_contract.payroll_event_id,
+        parallel_entity_no_contract.payroll_legal_entity_id,
+        null as gp_contract_id,
+        null as contractor_profile_id,
+
+        -- Strings
+        -- Numerics
+        -- Booleans
+        parallel_entity_no_contract.is_parallel_payroll,
+
+        -- Dates
+        dim_date.date as activity_date,
+
+        -- Timestamps
+        null as start_effective_date
+
+    from dim_date
+        inner join parallel_entity_no_contract
+            on
+                dim_date.date >= parallel_entity_no_contract.payroll_cycle_start_date
+                and dim_date.date <= parallel_entity_no_contract.payroll_cycle_end_date
+),
+
+-- Union of all active contracts with all active entities
+
+union_all as (
+    select *
+    from gp_active_contracts
+    union all
+    select *
+    from parallel_entities
+),
+
+/* For 525 contracts, the date 2023-02-19 is the cycle end date for one payroll cycle event
+    and the start date of the next payroll cycle event which should not occur
+    The next treatment is to remove the duplication that results from this behavior
+ */
+final as (
+    select
+        *,
+        row_number() over (partition by _surrogate_key order by 1) as rn
+    from union_all
 )
 
-select *
+select * exclude rn
 from final
+where
+    not
+    (
+        rn = 2
+        and activity_date = '2023-02-19'
+    )

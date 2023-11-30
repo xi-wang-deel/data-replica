@@ -69,13 +69,6 @@ view: fact_gp_employments_activity {
     sql: ${TABLE}."GP_CONTRACT_ID" ;;
   }
 
-  dimension: organization_id {
-    group_label: "ID"
-    description: "Client ID"
-    type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
-
   dimension: payroll_legal_entity_id {
     group_label: "ID"
     description: "Entity ID"
