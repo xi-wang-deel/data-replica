@@ -14,7 +14,6 @@ include: "../views/dbt_aml/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_zendesk/*/*.view.lkml"
-include: "../views/dbt_zendesk/playvox/*.view.lkml"
 include: "../views/dbt_playvox/*/*.view.lkml"
 
 ################
