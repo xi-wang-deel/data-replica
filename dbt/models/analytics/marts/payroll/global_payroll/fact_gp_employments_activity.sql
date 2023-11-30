@@ -13,10 +13,22 @@ with dim_date as (
     where date <= current_date()
 ),
 
+gp_contracts as (
+    select
+        contract_oid,
+        organization_id,
+        contractor_profile_id,
+        effective_date
+    from {{ ref('int_contracts') }}
+    where contract_type = 'global_payroll'
+),
+
 gp_employments as (
-    select *
-    from {{ ref('int_deel_employment_enriched') }}
-    where gp_contract_id is not null
+    select employment.*
+    from {{ ref('int_deel_employment_enriched') }} as employment
+        inner join gp_contracts
+            on employment.contract_oid = gp_contracts.contract_oid
+    where employment.gp_contract_id is not null
 ),
 
 contract_with_cycle as (
@@ -34,6 +46,7 @@ contract_with_cycle as (
 parallel_entity_no_contract as (
     select
         gp_employments.payroll_legal_entity_id,
+        entity.organization_id,
         events.payroll_event_id,
         events.payroll_event_type = 'PARALLEL' as is_parallel_payroll,
         min(events.cycle_start_date) as payroll_cycle_start_date,
@@ -43,19 +56,11 @@ parallel_entity_no_contract as (
             on gp_employments.payroll_legal_entity_id = settings.payroll_legal_entity_id
         left join {{ ref('stg_deel_employment__payroll_events') }} as events
             on settings.payroll_settings_id = events.payroll_settings_id
-    group by 1, 2, 3
+        left join {{ ref('dim_gp_entities') }} as entity
+            on settings.payroll_legal_entity_id = entity.payroll_legal_entity_id
+    {{ dbt_utils.group_by(n=4) }}
     -- filtering only gp entity with no contracts or with all contracts without first cycle date
     having count_if(gp_employments.first_cycle_start_date_no_offcycle is null) = count(*)
-),
-
-gp_contracts as (
-    select
-        contract_oid,
-        organization_id,
-        contractor_profile_id,
-        effective_date
-    from {{ ref('int_contracts') }}
-    where contract_type = 'global_payroll'
 ),
 
 gp_payroll_event as (
@@ -81,6 +86,7 @@ gp_active_contracts as (
         contract_with_cycle.contract_oid,
         gp_payroll_event.payroll_event_id,
         contract_with_cycle.payroll_legal_entity_id,
+        gp_contracts.organization_id,
         contract_with_cycle.gp_contract_id,
         gp_contracts.contractor_profile_id,
 
@@ -115,6 +121,7 @@ parallel_entities as (
         null as contract_oid,
         parallel_entity_no_contract.payroll_event_id,
         parallel_entity_no_contract.payroll_legal_entity_id,
+        parallel_entity_no_contract.organization_id,
         null as gp_contract_id,
         null as contractor_profile_id,
 
