@@ -25,8 +25,8 @@ with invoices as ( -- this cte filters invoices to set of records that should be
         currency::varchar as currency,
         recipient_legal_entity_id::varchar as recipient_legal_entity_id,
         sender_legal_entity_id::varchar as sender_legal_entity_id,
-        due_date::varchar as due_date,
-        issued_at::varchar as issued_at,
+        to_date(due_date)::varchar as due_date,
+        to_date(issued_at)::varchar as issued_at,
         dbt_valid_from as snapshot_at,
         coalesce(dbt_valid_to, to_timestamp_ntz('9999-12-31 00:00:00')) as dbt_valid_to
     from {{ ref('deel_public__invoice_snapshot') }}
