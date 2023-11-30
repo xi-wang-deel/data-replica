@@ -32,6 +32,7 @@ include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_workbench/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 
+
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
   allowed_values: [ "yes" ]

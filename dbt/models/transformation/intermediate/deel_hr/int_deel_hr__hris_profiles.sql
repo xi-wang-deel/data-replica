@@ -14,24 +14,42 @@ with active_hris_profiles as (
     where i.is_active_now
 ),
 
-equity_eligible_profiles as (
+equity_enabled_eor_profiles as (
     select
         ahp.hris_profile_id,
-        case
-            when
-                (max(c.is_shielded) and count(distinct c.contract_type_main) = 1)
-                or (max(c.contract_type_main = 'eor') and eep.hris_profile_id is null) then false
-            when
-                max(c.is_shielded) and count(distinct c.contract_type_group) = 1
-                and (max(c.contract_type_main = 'eor') and eep.hris_profile_id is null) then false
-            else true
-        end as is_hris_profile_equity_eligible
-    from active_hris_profiles as ahp -- only profiles that have at least 1 active contract can be eligible
+        iff(eep.hris_profile_id is null, false, true) as equity_enabled_eor_profile
+    from active_hris_profiles as ahp
+        left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as eep
+            on ahp.hris_profile_id = eep.hris_profile_id
         left join {{ ref('int_contracts') }} as c
             on ahp.hris_profile_id = c.hris_profile_id
-        left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as eep
-            on c.hris_profile_id = eep.hris_profile_id
-    group by ahp.hris_profile_id, eep.hris_profile_id
+    where c.contract_type_main = 'eor'
+),
+
+equity_eligible_contracts as (
+    select
+        ahp.hris_profile_id,
+        c.contract_id,
+        case
+            when c.is_shielded then false
+            when not eeep.equity_enabled_eor_profile then false
+            else true
+        end as equity_contract_equity_eligible
+    from active_hris_profiles as ahp -- only profiles that have at least 1 active contract can be eligible
+        inner join {{ ref('int_contracts') }} as c
+            on ahp.hris_profile_id = c.hris_profile_id
+        left join equity_enabled_eor_profiles as eeep
+            on ahp.hris_profile_id = eeep.hris_profile_id
+),
+
+equity_eligible_profiles as (
+    select
+        hp.hris_profile_id,
+        coalesce (max(eec.equity_contract_equity_eligible), false) as is_hris_profile_equity_eligible
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join equity_eligible_contracts as eec
+            on hp.hris_profile_id = eec.hris_profile_id
+    group by 1
 ),
 
 final as (
@@ -56,7 +74,7 @@ final as (
 
         -- Boeleans
         iff(ahp.hris_profile_id is not null, true, false) as is_hris_profile_active,
-        iff(eep.is_hris_profile_equity_eligible is null, false, eep.is_hris_profile_equity_eligible) as is_hris_profile_equity_eligible,
+        eep.is_hris_profile_equity_eligible,
 
         -- Dates
         hp.date_of_birth,
