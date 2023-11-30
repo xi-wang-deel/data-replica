@@ -32,20 +32,20 @@ contract_with_cycle as (
 ),
 
 parallel_entity_no_contract as (
-        select
-            ge.payroll_legal_entity_id,
-            events.payroll_event_id,
-            events.payroll_event_type = 'PARALLEL' as is_parallel_payroll,
-            min(events.cycle_start_date) as payroll_cycle_start_date,
-            max(events.cycle_end_date) as payroll_cycle_end_date
-        from gp_employments ge
-            left join {{ ref('stg_deel_employment__payroll_settings') }} settings
-                on ge.payroll_legal_entity_id = settings.payroll_legal_entity_id
-            left join {{ ref('stg_deel_employment__payroll_events') }} events
-                on settings.payroll_settings_id = events.payroll_settings_id
-        group by 1, 2, 3
-        -- filtering only gp entity with no contracts or with all contracts without first cycle date
-        having count_if(first_cycle_start_date_no_offcycle is null) = count(1)
+    select
+        ge.payroll_legal_entity_id,
+        events.payroll_event_id,
+        events.payroll_event_type = 'PARALLEL' as is_parallel_payroll,
+        min(events.cycle_start_date) as payroll_cycle_start_date,
+        max(events.cycle_end_date) as payroll_cycle_end_date
+    from gp_employments as ge
+        left join {{ ref('stg_deel_employment__payroll_settings') }} as settings
+            on ge.payroll_legal_entity_id = settings.payroll_legal_entity_id
+        left join {{ ref('stg_deel_employment__payroll_events') }} as events
+            on settings.payroll_settings_id = events.payroll_settings_id
+    group by 1, 2, 3
+    -- filtering only gp entity with no contracts or with all contracts without first cycle date
+    having count_if(first_cycle_start_date_no_offcycle is null) = count(*)
 ),
 
 gp_contracts as (
@@ -102,25 +102,26 @@ gp_active_contracts as (
         left join gp_contracts
             on contract_with_cycle.contract_oid = gp_contracts.contract_oid
         left join gp_payroll_event
-            on contract_with_cycle.employment_id = gp_payroll_event.employment_id
-            and dim_date.date between gp_payroll_event.cycle_start_date and gp_payroll_event.cycle_end_date
+            on
+                contract_with_cycle.employment_id = gp_payroll_event.employment_id
+                and dim_date.date between gp_payroll_event.cycle_start_date and gp_payroll_event.cycle_end_date
 ),
 
 parallel_entities as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'penc.payroll_legal_entity_id']) }} as _surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'parallel_entity_no_contract.payroll_legal_entity_id']) }} as _surrogate_key,
         null as employment_id,
         null as contract_oid,
-        penc.payroll_event_id,
-        penc.payroll_legal_entity_id,
+        parallel_entity_no_contract.payroll_event_id,
+        parallel_entity_no_contract.payroll_legal_entity_id,
         null as gp_contract_id,
         null as contractor_profile_id,
 
         -- Strings
         -- Numerics
         -- Booleans
-        penc.is_parallel_payroll,
+        parallel_entity_no_contract.is_parallel_payroll,
 
         -- Dates
         dim_date.date as activity_date,
@@ -129,10 +130,10 @@ parallel_entities as (
         null as start_effective_date
 
     from dim_date
-        inner join parallel_entity_no_contract penc
+        inner join parallel_entity_no_contract
             on
-                dim_date.date >= penc.payroll_cycle_start_date
-                and dim_date.date <= penc.payroll_cycle_end_date
+                dim_date.date >= parallel_entity_no_contract.payroll_cycle_start_date
+                and dim_date.date <= parallel_entity_no_contract.payroll_cycle_end_date
 ),
 
 -- Union of all active contracts with all active entities
@@ -158,7 +159,9 @@ final as (
 
 select * exclude rn
 from final
-where not
-    (rn = 2
-    and activity_date = '2023-02-19'
+where
+    not
+    (
+        rn = 2
+        and activity_date = '2023-02-19'
     )
