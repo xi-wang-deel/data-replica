@@ -35,7 +35,7 @@ view: playvox_deel__evaluations {
     group_label: "Evaluations"
     type: string
     hidden: yes
-    sql: ${TABLE}."Scorecard_id" ;;
+    sql: ${TABLE}."SCORECARD_ID" ;;
     description: "Scorecard ID"
   }
 
@@ -97,6 +97,22 @@ view: playvox_deel__evaluations {
     type: string
     sql: ${TABLE}.evaluator ;;
     description: "The user's name "
+  }
+
+  dimension: platform {
+    group_label: "Evaluations"
+    hidden: yes
+    type: string
+    sql: ${TABLE}.platform ;;
+    description: "Playvox Domain used for the Evaluation"
+  }
+
+  dimension: evaluation_link {
+    group_label: "Evaluations"
+    type: string
+    sql: ${TABLE}.evaluation_link  ;;
+    html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.playvox.com" height=16 width=16> {{ evaluation_id }}</a> ;;
+    description: "Playvox Evaluation Link"
   }
 
   dimension: workload_name {
