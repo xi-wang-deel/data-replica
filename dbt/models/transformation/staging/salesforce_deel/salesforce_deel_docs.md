@@ -113,6 +113,10 @@ The industry the account's company is in
 Classification of the account for CS purposes
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__account_csm_journey %}
+The account's csm journey which is a filter between Escalations Only / CSM Owned accounts
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__account_company_size_segment %}
 SMB / MM / ENT; mapped from account company size (SMB - 1-200 ; MM - 201-2000 ; ENT - 2001+)
 {% enddocs %}

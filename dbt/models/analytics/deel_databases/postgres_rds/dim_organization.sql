@@ -300,7 +300,8 @@ final as (
         salesforce_accounts.source,
         salesforce_accounts.company_segment,
         coalesce(salesforce_accounts.company_size_segment, 'No SF Data') as company_size_segment,
-        salesforce_accounts.account_csm_segment, -- this is a segmenting specific to cs team
+        salesforce_accounts.account_csm_segment,
+        salesforce_accounts.csm_journey,
         salesforce_accounts.industry as industry,
         salesforce_accounts.account_owner,
         salesforce_accounts.account_owner_email,
