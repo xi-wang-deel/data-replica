@@ -52,6 +52,13 @@ view: +dim_gp_employments {
     drill_fields: [employment_drill_fields*]
   }
 
+  measure: count_employees_with_compliance_docs {
+    type: count_distinct
+    sql: ${contract_oid} ;;
+    filters: [has_compliance_docs: "true"]
+    drill_fields: [employment_drill_fields*]
+  }
+
   measure: count_employees_without_bank_info {
     type: count_distinct
     sql: ${contract_oid} ;;
@@ -59,10 +66,24 @@ view: +dim_gp_employments {
     drill_fields: [employment_drill_fields*]
   }
 
+  measure: count_employees_with_bank_info {
+    type: count_distinct
+    sql: ${contract_oid} ;;
+    filters: [has_bank_details: "true"]
+    drill_fields: [employment_drill_fields*]
+  }
+
   measure: count_employees_without_additional_data {
     type: count_distinct
     sql: ${contract_oid} ;;
     filters: [has_additional_details: "false"]
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: count_employees_with_additional_data {
+    type: count_distinct
+    sql: ${contract_oid} ;;
+    filters: [has_additional_details: "true"]
     drill_fields: [employment_drill_fields*]
   }
 
@@ -122,11 +143,27 @@ view: +dim_gp_employments {
     drill_fields: [employment_drill_fields*]
   }
 
+  measure: count_employees_not_logged_in{
+    type: count_distinct
+    sql: ${employment_id};;
+    filters: [dim_profile.has_logged_in: "no"]
+    description: "Count of distinct employee profile id's where employee has NOT logged in"
+    drill_fields: [employment_drill_fields*]
+  }
+
   measure: count_onboardings_at_risk {
     type: count_distinct
     sql: ${contract_oid} ;;
     filters: [people_list_status: "onboarding_at_risk"]
     description: "Count of distinct contract ID's where employee is at risk of missing onboarding deadline"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: count_onboardings_over_10_days {
+    type: count_distinct
+    sql: ${contract_oid} ;;
+    filters: [days_to_onboard: ">10"]
+    description: "Count of distinct contract ID's where employee days to onboard was > 10 days"
     drill_fields: [employment_drill_fields*]
   }
 
@@ -180,9 +217,25 @@ view: +dim_gp_employments {
 
   measure: avg_days_to_onboard {
     type: average
-    value_format_name: decimal_1
+    value_format: "0.# \" days\""
     sql: ${days_to_onboard} ;;
     description: "Average Days to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: median_days_to_onboard {
+    type: median
+    value_format: "0.# \" days\""
+    sql: ${days_to_onboard} ;;
+    description: "Median Days to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: pct_onboardings_over_10_days {
+    type: number
+    value_format_name: percent_1
+    sql: ${count_onboardings_over_10_days} / ${count_onboarded} ;;
+    description: "Percent of employees that took longer than 10 days to onboard"
     drill_fields: [employment_drill_fields*]
   }
 

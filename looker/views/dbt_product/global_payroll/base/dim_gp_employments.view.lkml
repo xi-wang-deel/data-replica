@@ -6,6 +6,15 @@ view: dim_gp_employments {
     sql: ${TABLE}."ACTUAL_CONTRACT_STATUS" ;;
   }
 
+  dimension: admin_link_to_contract {
+    type: string
+    sql: ${TABLE}."ADMIN_LINK_TO_CONTRACT" ;;
+    link: {
+      label: "Admin link to contract"
+      url: "{{ admin_link_to_contract }}"
+    }
+  }
+
   dimension: people_list_status {
     type: string
     sql: ${TABLE}."PEOPLE_LIST_STATUS" ;;
@@ -117,6 +126,11 @@ view: dim_gp_employments {
     sql: ${TABLE}."INTEGRATION_TYPE" ;;
   }
 
+  dimension: onboarding_method {
+    type: string
+    sql: ${TABLE}."ONBOARDING_METHOD" ;;
+  }
+
    dimension: is_profiles_first_gp_contract {
     type: yesno
     description: "Indicates whether this GP employment is the first for the Profile. Will aid as filter for Employee onboarding timestamps"
@@ -181,6 +195,21 @@ view: dim_gp_employments {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."LAST_LOGIN_AT" ;;
+  }
+
+  dimension_group: user_created_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."USER_CREATED_AT" ;;
   }
 
   dimension_group: compliance_docs_completed_at {

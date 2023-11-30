@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_global_payroll/base/*.view.lkml" ##to deprecate
 include: "../views/dbt_global_payroll/refined/*.view.lkml" ##to deprecate
+include: "../views/dbt_product/global_payroll/*.view.lkml"
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 include: "../views/dbt_product/global_payroll/refined/*.view.lkml"
@@ -91,6 +92,7 @@ explore: dim_gp_employments {
     sql_on: ${fact_hris_termination_details.contract_id} = ${dim_gp_employments.gp_contract_id} ;;
     sql_where:  ${fact_hris_termination_details.type} = 'GLOBAL_PAYROLL' ;;
   }
+
 }
 
 explore: fact_gp_employments_activity {
@@ -255,5 +257,9 @@ explore: dim_gp_general_ledger {
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
   }
+}
 
+explore: gp_zendesk_tickets_per_gp_contract_in_onboarding {
+  label: "GP Zendesk Ticket Inbound"
+  description: "Global Payroll tickets created per contracts in onboarding by month"
 }
