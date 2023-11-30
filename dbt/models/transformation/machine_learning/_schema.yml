@@ -57,7 +57,7 @@ models:
       
       Table which stores the features used to create the signals/rules for the organization risk scoring.
     columns:
-      - name: profile_id
+      - name: organization_id
         description: "Primary key"
         tests:
           - unique
@@ -69,7 +69,7 @@ models:
       
       Table which stores the history of the features used to create the signals/rules for the organization risk scoring.
     columns:
-      - name: profile_id
+      - name: organization_id
         description: "Primary key"
         tests:
           - not_null
