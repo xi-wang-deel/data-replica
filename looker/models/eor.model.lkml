@@ -39,6 +39,12 @@ explore: eor_contracts_base {
   view_name: eor_contracts_base
   view_label: "EOR Contracts"
 
+  join: dim_eor_contracts {
+    view_label: "EOR Contracts Consolidated"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts_base.contract_id} = ${dim_eor_contracts.contract_id} ;;
+  }
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
