@@ -58,7 +58,7 @@ parallel_entity_no_contract as (
             on settings.payroll_settings_id = events.payroll_settings_id
         left join {{ ref('dim_gp_entities') }} as entity
             on settings.payroll_legal_entity_id = entity.payroll_legal_entity_id
-    {{ dbt_utils.group_by(n=4) }}
+    group by 1, 2, 3, 4
     -- filtering only gp entity with no contracts or with all contracts without first cycle date
     having count_if(gp_employments.first_cycle_start_date_no_offcycle is null) = count(*)
 ),
