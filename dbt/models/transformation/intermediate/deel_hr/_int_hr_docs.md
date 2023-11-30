@@ -1,0 +1,10 @@
+# int_deel_hr__hris_profiles
+
+{% docs int_deel_hr_hris_profiles__is_hris_profile_active %}
+Boolean retuns true if hris profile has at least 1 active contract attach to it
+{% enddocs %}
+
+{% docs int_deel_hr_hris_profiles__is_hris_profile_equity_eligible %}
+Boolean returns true if hris profile has at least 1 active contract attach to it (any type)
+that is not only a shield contract or not only an eor contract that is not equity enabled profile
+{% enddocs %}
