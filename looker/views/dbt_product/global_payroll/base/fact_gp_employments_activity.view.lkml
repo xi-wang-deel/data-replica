@@ -14,6 +14,14 @@ view: fact_gp_employments_activity {
 #---DIMENSIONS---#
 ##################
 
+  dimension: _surrogate_key {
+    group_label: "ID"
+    hidden: yes
+    description: "PK. It is a random string"
+    type: string
+    sql: ${TABLE}."_SURROGATE_KEY" ;;
+  }
+
   dimension_group: activity_date {
     group_label: "Date Fields"
     description: "Time period selected to identify active gp contracts"
