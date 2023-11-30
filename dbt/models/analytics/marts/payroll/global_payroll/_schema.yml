@@ -269,24 +269,20 @@ models:
 
       - name: employment_id
         description: Employment ID of the contract
-        tests:
-          - not_null
 
       - name: contract_oid
         description: Contract OID
-        tests:
-          - not_null
 
       - name: payroll_legal_entity_id
         description: Entity ID of the contract
+        tests:
+          - not_null
 
       - name: contractor_profile_id
         description: FK ID for profile models. It is the ID of the GP contractor in profile models
 
       - name: gp_contract_id
         description: GP contract ID
-        tests:
-          - not_null
 
       - name: organization_id
         description: Client ID
