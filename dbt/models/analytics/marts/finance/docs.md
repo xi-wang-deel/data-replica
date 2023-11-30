@@ -32,6 +32,10 @@ total volume payments made out in usd
 overall type of payout
 {% enddocs %}
 
+{% docs monthly_fintech_margin__fx_final_usd_amount %}
+Total USD amount (final_withdrawal_amount_usd and receiver_amount_usd) for transactions with FX applied.
+{% enddocs %}
+
 {% docs monthly_fintech_margin__monthly_fintech_margin_id %}
 Surrogate key for fintech margins. Uses type, revenue_usd and month
 {% enddocs %}

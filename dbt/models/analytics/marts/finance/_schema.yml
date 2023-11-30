@@ -744,6 +744,10 @@ models:
         description: |
           {{ doc("monthly_fintech_margin__type") }}
 
+      - name: fx_final_usd_amount
+        description: |
+          {{ doc("monthly_fintech_margin__fx_final_usd_amount") }}                    
+
       - name: payment_exchange_fixed_revenue_usd
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
