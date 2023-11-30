@@ -97,6 +97,14 @@ view: fact_gp_employments_activity {
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
   }
 
+  dimension: is_parallel_payroll {
+    group_label: "Activity information"
+    description: "TRUE if the payroll cycle is PARALLEL"
+    type: yesno
+    sql: ${TABLE}."IS_PARALLEL_PAYROLL" ;;
+  }
+
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
@@ -113,7 +121,7 @@ view: fact_gp_employments_activity {
 #################
 
   measure: count {
-    description: "Total count of OID contracts or employment ID. They are the same value as each employment_id has only one contract_oid"
+    description: "Total count records. See the specific counts to query total count of contracts, entities or organization"
     type: count
     drill_fields: []
   }
