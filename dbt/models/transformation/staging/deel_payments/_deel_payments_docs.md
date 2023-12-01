@@ -202,8 +202,20 @@ Variable and fixed part of fee charged by Deel (revenue)
 Spread charged by Deel (revenue)
 {% enddocs %}
 
+{% docs stg_deel_payments__payment__fees_provider_fixed %}
+Total fixed fee from the provider
+{% enddocs %}
+
+{% docs stg_deel_payments__payment__fees_provider_variable %}
+Total variable fee from the provider
+{% enddocs %}
+
 {% docs stg_deel_payments__payment__fees_provider_cost_transaction %}
 Partial cost charged by bank/PSP to Deel
+{% enddocs %}
+
+{% docs stg_deel_payments__payment__fees_provider_cross_border %}
+Fee associated with cross border transactions
 {% enddocs %}
 
 {% docs stg_deel_payments__payment__fees_user_rate %}

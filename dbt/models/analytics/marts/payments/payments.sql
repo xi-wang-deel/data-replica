@@ -1,3 +1,5 @@
+-- payments.sql
+
 {{
   config(
     materialized = 'table',
@@ -42,7 +44,10 @@ select
     fees_exchange_variable,
     fees_exchange_total,
     fees_fx_spread,
+    fees_provider_fixed,
+    fees_provider_variable,
     fees_provider_cost_transaction,
+    fees_provider_cross_border,
     fees_user_rate,
 
     -- Booleans

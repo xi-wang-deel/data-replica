@@ -444,6 +444,18 @@ models:
         description: |
           Amount in USD Deel actually used for this transaction from Deel account
 
+      - name: fees_provider_fixed
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_fixed") }}
+
+      - name: fees_provider_variable
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_variable") }}
+
+      - name: fees_provider_cross_border
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_cross_border") }}
+
       - name: is_error
         description: |
           {{ doc("deel_payments_payment__result_is_error") }}
@@ -783,9 +795,21 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__fees_fx_spread") }}
 
+      - name: fees_provider_fixed
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_fixed") }}
+
+      - name: fees_provider_variable
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_variable") }}
+
       - name: fees_provider_cost_transaction
         description: |
           {{ doc("stg_deel_payments__payment__fees_provider_cost_transaction") }}
+
+      - name: fees_provider_cross_border
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_cross_border") }}
 
       - name: fees_user_rate
         description: |
@@ -962,9 +986,21 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__fees_fx_spread") }}
 
+      - name: fees_provider_fixed
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_fixed") }}
+
+      - name: fees_provider_variable
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_variable") }}
+
       - name: fees_provider_cost_transaction
         description: |
           {{ doc("stg_deel_payments__payment__fees_provider_cost_transaction") }}
+
+      - name: fees_provider_cross_border
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_cross_border") }}
 
       - name: fees_user_rate
         description: |

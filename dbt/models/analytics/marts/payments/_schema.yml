@@ -490,9 +490,21 @@ models:
         description: |
           {{ doc("deel_payments_payment__fees_fxSpread") }}
 
+      - name: fees_provider_fixed
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_fixed") }}
+
+      - name: fees_provider_variable
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_variable") }}
+
       - name: fees_provider_cost_transaction
         description: |
           {{ doc("deel_payments_payment__fees_providerCostTransaction") }}
+
+      - name: fees_provider_cross_border
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_cross_border") }}
 
       - name: fees_user_rate
         description: |
