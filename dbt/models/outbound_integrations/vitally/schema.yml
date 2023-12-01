@@ -137,6 +137,10 @@ models:
         description: |
           {{ doc("vitally_users_history__count_shielded_contracts_active") }}
 
+      - name: count_total_contracts_active_w_premium
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active_w_premium") }}
+
       - name: count_new_contracts
         description: |
           {{ doc("vitally_users_history__count_new_contracts") }}

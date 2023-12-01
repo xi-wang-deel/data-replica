@@ -324,6 +324,7 @@
         po.count_fixed_contracts_active,
         po.count_payg_contracts_active,
         po.count_shielded_contracts_active,
+        po.count_total_contracts_active_w_premium,
         cs.count_new_contracts,
         cs.count_waiting_for_client_sign_contracts,
         cs.count_waiting_for_contractor_sign_contracts,
