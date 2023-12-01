@@ -25,9 +25,7 @@ explore: zd_chatloads_per_active {
   label: "Chatloads per Active"
 }
 explore: help_support_fast_lane {}
-explore: zendesk_issue_reporting {
-  label: "Issue Reporting"
-}
+
 explore: chatbot_deflection {}
 explore: zendesk_support_deel__country_tickets {
   label: "Benefits Chatload by Month and Country"
