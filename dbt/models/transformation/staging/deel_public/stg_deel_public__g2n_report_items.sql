@@ -40,6 +40,7 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
+        deleted_at,
 
         -- Semi-structured data
         data
