@@ -6,9 +6,9 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_global_payroll/base/*.view.lkml" ##to deprecate
-include: "../views/dbt_global_payroll/refined/*.view.lkml" ##to deprecate
-include: "../views/dbt_product/global_payroll/*/*.view.lkml"
+include: "../views/dbt_payroll/global_payroll/base/*.view.lkml"
+include: "../views/dbt_payroll/global_payroll/refined/*.view.lkml"
+include: "../views/dbt_payroll/global_payroll/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/reporting/*.view.lkml"

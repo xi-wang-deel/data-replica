@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/core_payroll/base/*"
+include: "/looker/views/dbt_payroll/core_payroll/base/*"
 view: +payroll_support_messages {
 
 set: support_message_set {

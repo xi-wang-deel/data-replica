@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/global_payroll/base/fact_gp_employments_activity.view.lkml"
+include: "/looker/views/dbt_payroll/global_payroll/base/fact_gp_employments_activity.view.lkml"
 view: +fact_gp_employments_activity {
 
   measure: count_active_contracts {

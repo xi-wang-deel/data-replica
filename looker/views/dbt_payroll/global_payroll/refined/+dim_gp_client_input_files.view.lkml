@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_global_payroll/base/dim_gp_client_input_files.view.lkml"
+include: "/looker/views/dbt_payroll/global_payroll/base/dim_gp_client_input_files.view.lkml"
 view: +dim_gp_client_input_files {
 
   ############## CUSTOM DIMENSIONS ###################

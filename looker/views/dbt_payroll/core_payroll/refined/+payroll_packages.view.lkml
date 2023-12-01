@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/core_payroll/base/payroll_packages.view.lkml"
+include: "/looker/views/dbt_payroll/core_payroll/base/payroll_packages.view.lkml"
 view: +payroll_packages {
 
   measure: count_g2n_3rd_party_uploaded {

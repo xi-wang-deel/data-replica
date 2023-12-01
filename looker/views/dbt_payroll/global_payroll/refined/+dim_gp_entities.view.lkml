@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/global_payroll/base/dim_gp_entities.view.lkml"
+include: "/looker/views/dbt_payroll/global_payroll/base/dim_gp_entities.view.lkml"
 view: +dim_gp_entities {
 
   measure: count_entities {
