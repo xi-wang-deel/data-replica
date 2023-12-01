@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: stg_gong_deel__call
+  - name: stg_gong_data_cloud__conversation_trackers
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
@@ -10,10 +10,10 @@ models:
       
       DEV Owner: N/A
 
-      This model is for staging the data from the gongio.call source.
+      This model is for staging the data from the gong_data_cloud.conversation_trackers source.
 
     columns:
-      - name: call_id
+      - name: unique_key
         description: ''
         tests:
           - unique

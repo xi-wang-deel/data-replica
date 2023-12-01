@@ -1,4 +1,4 @@
--- stg_gong_deel__users.sql
+-- stg_gong_data_cloud__users.sql
 
 {{ config(
     materialized = 'view',
@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        id as user_id,
+        user_id,
         manager_id,
 
         -- Strings
@@ -22,10 +22,11 @@ with final as (
         active as is_active,
 
         -- Timestamps
-        created as created_at,
-        _fivetran_synced
-    from {{ source('gongio', 'users') }}
-    where _fivetran_deleted = false
+        etl_modified_datetime as updated_at
+    from {{ source('gong_data_cloud', 'users') }}
+    where
+        dbt_valid_to is null
+        and is_deleted = false
 )
 
 select *

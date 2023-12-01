@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
-    tags = ['bi_daily'],
+    tags = ['bi_daily']
 ) }}
 
 ------------------------------
@@ -18,26 +18,30 @@ with big_dot_courses as (
 
 gong_calls as (
     select *
-    from {{ ref('stg_gong_deel__call') }}
+    from {{ ref('stg_gong_data_cloud__calls') }}
 ),
 
 gong_users as (
     select *
-    from {{ ref('stg_gong_deel__users') }}
+    from {{ ref('stg_gong_data_cloud__users') }}
 ),
 
-gong_call_context_object as (
+gong_call_conversation_contexts as (
     select *
-    from {{ ref('stg_gong_deel__call_context_object') }}
-    where object_type = 'Opportunity' -- filter for only opportunity objects
+    from {{ ref('stg_gong_data_cloud__conversation_contexts') }}
+    where object_type = 'opportunity' -- filter for only opportunity objects
 ),
 
-gong_call_tracker as (
-    select ct.*
+gong_conversation_trackers as (
+    select
+        ct.*,
+        t.*
     from
-        {{ ref('stg_gong_deel__call_tracker') }} as ct
+        {{ ref('stg_gong_data_cloud__conversation_trackers') }} as ct
+        left join {{ ref('stg_gong_data_cloud__trackers') }} as t
+            on t.tracker_id = ct.tracker_id
         inner join big_dot_courses as bd -- filter out records where we do not reference the phrase/keyword in a course
-            on ct.call_tracker_name = bd.keyword
+            on t.tracker_name = bd.keyword
 ),
 
 ------------------
@@ -47,21 +51,21 @@ gong_call_tracker as (
 
 call_transformed as ( -- join call data to objects to get opp id, bring in tracker and phrase info per call, max aggregation used to remove duplicates due to multiple opps tied to a call
     select
-        gc.call_id,
+        gc.conversation_id as call_id,
         gcco.object_id as opportunity_id,
         gu.email_address,
-        gct.call_tracker_type,
-        gct.call_tracker_name,
-        gc.call_started_date,
-        max(gct.count_call_tracker) as count_call_tracker -- use max aggregation as its more efficient than avg
+        gct.tracker_type as call_tracker_type,
+        gct.tracker_name as call_tracker_name,
+        gc.effective_start_date as call_started_date,
+        max(gct.count_tracker) as count_call_tracker -- use max aggregation as its more efficient than avg
     from
         gong_calls as gc
         inner join gong_users as gu
-            on gc.user_id = gu.user_id
-        left join gong_call_context_object as gcco
-            on gc.call_id = gcco.call_id
-        left join gong_call_tracker as gct
-            on gc.call_id = gct.call_id
+            on gc.owner_id = gu.user_id
+        left join gong_call_conversation_contexts as gcco
+            on gc.conversation_key = gcco.conversation_key
+        left join gong_conversation_trackers as gct
+            on gc.conversation_key = gct.conversation_key
     group by 1, 2, 3, 4, 5, 6
 ),
 
