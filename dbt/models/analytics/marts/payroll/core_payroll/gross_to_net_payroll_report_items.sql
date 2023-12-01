@@ -19,7 +19,7 @@ agg_metrics as (
     select
         g2n_report_id,
         case
-            when count(deleted_at) > 0 then count(g2n_report_item_id)/count(deleted_at)
+            when count(deleted_at) > 0 then count(g2n_report_item_id) / count(deleted_at)
             else 1
         end as count_g2n_versions
     from g2n_item
