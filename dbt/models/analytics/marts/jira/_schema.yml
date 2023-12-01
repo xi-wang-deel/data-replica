@@ -9,11 +9,12 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: JIRA Boards that can aggregate several Projects. Table which links boards to issues in a many-to-many relationship and therefore has no primary key.
+        Model Description: "Dim Jira Boards" links boards to issues in a many-to-many relationship. JIRA Boards can aggregate several Projects and their JIRA Issues. Jira Boards play a crucial role in managing projects. They can aggregate tasks from multiple projects and facilitate a many-to-many relationship with issues. While a Jira project contains all the tasks needed for a specific goal, a Jira board is the dynamic tool used to oversee these tasks from creation to completion. Boards are versatile tools, adapting to different team working styles. For instance: Scrum Teams: Use the board to display a prioritized set of issues committed to completing within a sprint. Other issues reside in the backlog. Kanban Teams: Employ the board as their work management tool for all issues, guiding each issue through columns from creation to completion. Large Projects or Multiple Workstreams: Utilize multiple or cross-project boards to effectively track and manage various types of work. These boards come in different types such as Kanban, Scrum, Simple, or null, allowing teams to choose the most suitable approach for their unique workflows.
 
       columns:
         - name: board_id
-          description: Unique identifier for each Board
+          description: |
+            {{ doc("jira_deel_board__id") }}
           tests:
             - not_null
 
@@ -29,6 +30,27 @@ models:
           description: |
             {{ doc("jira_deel_issue__id") }}
 
+    - name: dim_jira_issue_labels
+      description:  |
+        Data Owner: Javier Gamboa
+      
+        Slack Channel ID: 
+  
+        DEV Owner: N/A
+  
+        Model Description: The "Dim Jira Issues labels" table is like a neat list that keeps track of labels assigned to different tasks or issues in Jira. Imagine it as a table where each row represents a specific label attached to a Jira issue. This helps you see, at a glance, how many times a particular label has been used across all your tasks. In simpler terms, it's a way to organize and count labels to understand which issues or tasks are associated with certain keywords or themes. This makes it easy to measure the performance or progress of specific topics or tasks by looking at the number of times their corresponding labels appear in the table. It's like a quick summary to see what's going on with different aspects of your Jira issues. Labels in Jira are tags or keywords that you can add to issues to show whether they possess certain characteristics.
+
+      columns:
+        - name: issue_id
+          description: |
+            {{ doc("jira_deel_issue__id") }}
+          tests:
+            - not_null
+
+        - name: label_value
+          description: |
+            {{ doc("dim_jira_issue_labels__label_value") }}
+
     - name: dim_jira_status_duration
       description: |
         Data Owner: Javier Gamboa
@@ -37,7 +59,7 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: Table to calculate the hours a ticket spent in each status.
+        Model Description: The "Dim Jira Status Duration " table calculates the hours & number of times a ticket spent in each status. Its primary function is to facilitate the easy display of durations for a JIRA issue in a specific status. This includes providing insights into the average or median time an issue remained in a particular status.
 
       columns:
         - name: issue_id
@@ -182,7 +204,23 @@ models:
         - name: total_hours_as_archive
           description: |
             {{ doc("dim_jira_status_duration__total_hours_as_archive") }}
-  
+
+        - name: total_hours_as_clarification_needed
+          description: |
+            {{ doc("dim_jira_status_duration__total_hours_as_clarification_needed") }}
+
+        - name: total_hours_as_doc_check_in_progress
+          description: |
+            {{ doc("dim_jira_status_duration__total_hours_as_doc_check_in_progress") }}
+
+        - name: total_hours_as_sent_to_vensure
+          description: |
+            {{ doc("dim_jira_status_duration__total_hours_as_sent_to_vensure") }}
+
+        - name: total_hours_as_rebranding_in_progress
+          description: |
+            {{ doc("dim_jira_status_duration__total_hours_as_rebranding_in_progress") }}
+
         - name: total_business_hours_as_new
           description: |
             {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
@@ -323,6 +361,22 @@ models:
           description: |
             {{ doc("dim_jira_status_duration__total_business_hours_as_archive") }}
 
+        - name: total_business_hours_as_clarification_needed
+          description: |
+            {{ doc("dim_jira_status_duration__total_business_hours_as_clarification_needed") }}
+
+        - name: total_business_hours_as_doc_check_in_progress
+          description: |
+            {{ doc("dim_jira_status_duration__total_business_hours_as_doc_check_in_progress") }}
+
+        - name: total_business_hours_as_sent_to_vensure
+          description: |
+            {{ doc("dim_jira_status_duration__total_business_hours_as_sent_to_vensure") }}
+
+        - name: total_business_hours_as_rebranding_in_progress
+          description: |
+            {{ doc("dim_jira_status_duration__total_business_hours_as_rebranding_in_progress") }}
+
         - name: total_hours_as_new_in_sprint
           description: |
             {{ doc("dim_jira_status_duration__total_hours_as_new_in_sprint") }}  
@@ -354,6 +408,34 @@ models:
         - name: total_times_as_pending_customer
           description: |
             {{ doc("dim_jira_status_duration__total_times_as_pending_customer") }}
+
+        - name: total_times_as_open
+          description: |
+            {{ doc("dim_jira_status_duration__total_times_as_open") }}           
+
+        - name: total_times_as_reopened
+          description: |
+            {{ doc("dim_jira_status_duration__total_times_as_reopened") }}     
+
+        - name: total_times_as_cancel
+          description: |
+            {{ doc("dim_jira_status_duration__total_times_as_cancel") }} 
+
+        - name: total_times_as_clarification_needed
+          description: |
+            {{ doc("dim_jira_status_duration__total_times_as_clarification_needed") }} 
+
+        - name: total_times_as_doc_check_in_progress
+          description: |
+            {{ doc("dim_jira_status_duration__total_times_as_doc_check_in_progress") }}
+
+        - name: total_times_as_sent_to_vensure
+          description: |
+            {{ doc("dim_jira_status_duration__total_times_as_sent_to_vensure") }}
+
+        - name: total_times_as_rebranding_in_progress
+          description: |
+            {{ doc("dim_jira_status_duration__total_times_as_rebranding_in_progress") }}
 
     - name: fact_jira_agg_daily_backlog
       description:  |

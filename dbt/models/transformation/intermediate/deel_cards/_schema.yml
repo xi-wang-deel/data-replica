@@ -268,10 +268,14 @@ models:
   - name: int_deel_card_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
+      
       Slack Channel ID: C05BE04PLTF
+      
       DEV Owner: Deel Cards
+      
       This table represents prod Deel Cards transactions (i.e. that have valid prod users attached to them),
       decorated (i.e. joined) with cards, users, and card mcc code data.
+
     columns:
       - name: card_transaction_id
         description: |
