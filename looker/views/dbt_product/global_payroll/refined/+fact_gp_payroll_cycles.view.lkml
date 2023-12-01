@@ -8,6 +8,13 @@ view: +fact_gp_payroll_cycles {
     description: "Number of payroll cycle references independent of the state"
   }
 
+  measure: count_parallel_payroll_cycle {
+    type: count
+    filters: [is_parallel_payroll: "Yes"]
+    label: "Count parallel Payroll"
+    description: "Number of payroll events with PARALLEL payroll type"
+  }
+
   measure: count_cycle_biweekly {
     type: count
     label: "Count Cycle Biweekly"

@@ -516,6 +516,12 @@ view: fact_gp_payroll_cycles {
     sql: coalesce(${first_payroll_published_date} is not null, false) ;;
   }
 
+  dimension: is_parallel_payroll {
+    type: yesno
+    description: "YES when the payroll type is PARALLEL"
+    sql: coalesce(${payroll_event_type} = 'PARALLEL', false) ;;
+  }
+
   dimension: is_payroll_approved {
     type: yesno
     description: "Boolean flag to identify whether a payroll has been APPROVED by client at least one time. A GP Payroll is considered approved when the action is SELF_PAYMENT or DEEL_PAYMENT"
@@ -528,6 +534,7 @@ view: fact_gp_payroll_cycles {
     description: "Difference in hours between the date the client submitted the payroll report and the date the client approved the payroll event"
     sql: ${hours_between_submitted_to_prm_uploaded}+${hours_between_prm_uploaded_to_published}+${hours_between_published_to_approved} ;;
   }
+
 
 ##################
 #--- MEASURES ---#
