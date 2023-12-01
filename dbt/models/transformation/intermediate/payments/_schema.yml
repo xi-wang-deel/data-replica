@@ -96,6 +96,7 @@ models:
         description: |
           {{ doc("deel_public__auto_billing_configurations__deleted_at") }}
 
+
   - name: fact_withdrawals
     description: |
       Data Owner: Anthony Li
@@ -348,6 +349,7 @@ models:
         description: |
           {{ doc("deel_payments_withdrawal_notification__payment_status") }}
 
+
   - name: fact_payments
     description: |
       Data Owner: Anthony Li
@@ -480,6 +482,7 @@ models:
         description: |
           {{ doc("deel_payments_payment__updated_at") }}
 
+
   - name: int_automation_approval_results
     description: |
       Data Owner: Daniel Horvath
@@ -494,6 +497,7 @@ models:
           - unique
           - not_null
 
+
   - name: int_w9_required_profiles
     description: |
       Data Owner: Daniel Horvath
@@ -507,6 +511,7 @@ models:
         tests:
           - unique
           - not_null
+
 
   - name: int_client_balance_transactions
     description: |
@@ -563,6 +568,7 @@ models:
       - name: type
         description: |
           {{ doc("deel_public_client_balance_transactions__type") }}
+
 
   - name: int_payments_method
     description: |
@@ -645,10 +651,11 @@ models:
         description: |
           {{ doc("deel_payments_method__country_code") }}
 
+
   - name: int_transactions
     description: |
       
-      Data Owner: Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -658,10 +665,83 @@ models:
 
     columns:
       - name: transaction_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_id") }}
         tests:
           - unique
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_oid") }}
+
+      - name: team_id
+        description: |
+          {{ doc("int_transactions__team_id") }}
+
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public__transactions__item_id") }}
+
+      - name: deel_card_tx_id
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}
+
+      - name: repayment_id
+        description: |
+          {{ doc("stg_deel_public__transactions__repayment_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__transactions__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__transactions__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__transactions__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__transactions___fivetran_synced") }}
 
 
   - name: int_payments_payment
@@ -1041,6 +1121,7 @@ models:
       - name: exceeded_limits
         description: |
           {{ doc("stg_deel_payments__payment__exceeded_limits") }}
+
 
   - name: int_payment_child_invoices
     description: |

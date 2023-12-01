@@ -40,3 +40,10 @@ Is the withdrawal net new (the first paid) when grouped by withdrawer_profile_id
 {% docs fact_withdrawals__is_net_new_per_withdrawer_profile_id_payment_provider_currency %}
 Is the withdrawal net new (the first paid) when group by withdrawer_profile_id, payment provider, and currency
 {% enddocs %}
+
+
+# int_transactions
+
+{% docs int_transactions__team_id %}
+Coalescing of team ids from multiple sources. References public.teams.id.
+{% enddocs %}
