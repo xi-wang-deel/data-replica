@@ -64,6 +64,7 @@ select
     -- Numerics
     onb.onboarding_duration_days,
     qes.qes_count,
+    ntile(10) over (order by onb.onboarding_duration_days) as onboarding_duration_percentile_group,
 
     -- Booleans
     coalesce(ec.is_ea_wet_ink_signature_required, false) as is_ea_wet_ink_signature_required,
@@ -73,6 +74,15 @@ select
     v.contract_id is not null as has_mobility_visa,
     ecr.eor_contract_id is not null as has_ea_client_review,
     ape.eor_contract_id is not null as has_amendment_pre_ea,
+    iff(
+        coalesce(ec.is_ea_wet_ink_signature_required, false) = false
+        and has_redline = false
+        and has_qes = false
+        and is_hourly = false
+        and has_mobility_visa = false
+        and has_ea_client_review = false
+        and has_amendment_pre_ea = false, true, false
+    ) as has_no_obstacles,
 
     -- Timestamps
     rl.first_redline_requested_at
