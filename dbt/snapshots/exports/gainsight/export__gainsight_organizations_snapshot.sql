@@ -208,7 +208,7 @@
             o.count_gp_contracts_active as count_contracts_active_gp,
             o.count_peo_contracts_active as count_contracts_active_peo,
             o.count_hris_contracts_active as count_contracts_active_hris,
-            o.count_total_contracts_active_w_premium as count_contracts_active_premium,
+            o.count_total_contracts_active_w_premium as count_contracts_active_w_premium,
             coalesce(ret.count_terminations_eor_requested_last30d, 0) as count_terminations_eor_requested_last30d,
             coalesce(rit.count_terminations_ic_requested_last30d, 0) as count_terminations_ic_requested_last30d,
             coalesce(rit.count_terminations_shield_requested_last30d, 0) as count_terminations_shield_requested_last30d,
