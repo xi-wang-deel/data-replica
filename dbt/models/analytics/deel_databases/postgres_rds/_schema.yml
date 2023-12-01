@@ -1365,6 +1365,10 @@ models:
       - name: count_total_contracts_active_w_work_visa
         description: ''
 
+      - name: count_total_contracts_active_w_premium
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active_w_premium") }}
+
       - name: eor_contracts_count
         description: "Total number of EOR contracts for the organization"
 
