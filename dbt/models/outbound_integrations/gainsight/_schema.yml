@@ -272,6 +272,10 @@ models:
         description: |
           {{ doc("export_gainsight_organizations__count_contracts_payg_no_work") }}
 
+      - name: count_total_contracts_active_w_premium
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active_w_premium") }}
+
       - name: count_terminations_eor_requested_last30d
         description: |
           {{ doc("export_gainsight_organizations__count_terminations_eor_requested_last30d") }}
