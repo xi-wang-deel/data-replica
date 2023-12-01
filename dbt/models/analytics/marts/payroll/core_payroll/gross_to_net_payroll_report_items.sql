@@ -54,7 +54,7 @@ final as (
         round(agg_metrics.count_g2n_versions, 2) as count_g2n_versions,
 
         -- Booleans
-        deleted_at is null as is_last_version,
+        g2n_item.deleted_at is null as is_last_version,
 
         -- Dates
         -- Timestamps
