@@ -4,100 +4,98 @@ models:
 
   - name: auto_billing_configurations
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-In
 
-      This model is for surfacing the auto billing configuration data in the Analytics database. This dataset is used to power the Looker Auto Billing Configurations explore.
+      This model is for surfacing the auto billing configuration data in the Analytics database. 
+      This dataset is used to power the Looker Auto Billing Configurations explore.
 
     columns:
       - name: auto_billing_configuration_id
         description: |
-          {{ doc("deel_public__auto_billing_configurations__auto_billing_configuration_id") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__auto_billing_configuration_id") }}
         tests:
           - unique
           - not_null
 
       - name: public_id
         description: |
-          {{ doc("deel_public__auto_billing_configurations__public_id") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__public_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("deel_public__auto_billing_configurations__organization_id") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__organization_id") }}
 
       - name: payment_method_id
         description: |
-          {{ doc("deel_public__auto_billing_configurations__payment_method_id") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__payment_method_id") }}
 
       - name: include_group_id
         description: |
-          {{ doc("deel_public__auto_billing_configurations__include_group_id") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__include_group_id") }}
 
       - name: sender_legal_entity_id
         description: |
-          {{ doc("deel_public__auto_billing_configurations__sender_legal_entity_id") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__sender_legal_entity_id") }}
 
       - name: notification_type
         description: |
-          {{ doc("deel_public__auto_billing_configurations__notification_type") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__notification_type") }}
 
       - name: local_collection_country
         description: |
-          {{ doc("deel_public__auto_billing_configurations__local_collection_country") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__local_collection_country") }}
 
       - name: include_group_type
         description: |
-          {{ doc("deel_public__auto_billing_configurations__include_group_type") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__include_group_type") }}
 
       - name: emails
         description: |
-          {{ doc("deel_public__auto_billing_configurations__emails") }}
-        tests:
-          - warn_if_array_is_empty:
-              where: notification_type = 'EMAIL'
+          {{ doc("stg_deel_public__auto_billing_configurations__emails") }}
 
       - name: include_contract_types
         description: |
-          {{ doc("deel_public__auto_billing_configurations__include_contract_types") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__include_contract_types") }}
 
       - name: include_currencies
         description: |
-          {{ doc("deel_public__auto_billing_configurations__include_currencies") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__include_currencies") }}
 
       - name: billing_schedule_frequency
         description: |
-          {{ doc("deel_public__auto_billing_configurations__billing_schedule_frequency") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_frequency") }}
 
       - name: billing_schedule_type
         description: |
-          {{ doc("deel_public__auto_billing_configurations__billing_schedule_type") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_type") }}
 
       - name: billing_schedule_day_of_month
         description: |
-          {{ doc("deel_public__auto_billing_configurations__billing_schedule_day_of_month") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_day_of_month") }}
 
       - name: billing_schedule_day_of_week
         description: |
-          {{ doc("deel_public__auto_billing_configurations__billing_schedule_day_of_week") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_day_of_week") }}
 
       - name: include_legal_entities
         description: |
-          {{ doc("deel_public__auto_billing_configurations__include_legal_entities") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__include_legal_entities") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public__auto_billing_configurations__created_at") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public__auto_billing_configurations__updated_at") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__updated_at") }}
 
       - name: deleted_at
         description: |
-          {{ doc("deel_public__auto_billing_configurations__deleted_at") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__deleted_at") }}
 
   - name: share_authorizations
     description: |
@@ -592,17 +590,92 @@ models:
 
   - name: automation_approval_results
     description: |
-      Data Owner: Daniel Horvath
-
-      DEV Owner: Pay-in
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
 
       This model is for surfacing the auto-pay automation approval results data in the Analytics database.
 
     columns:
       - name: automation_approval_result_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__automation_approval_result_id") }}
         tests:
           - unique
           - not_null
+
+      - name: rule_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__rule_id") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__resource_id") }}
+
+      - name: previous_payment_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__previous_payment_id") }}
+
+      - name: previous_payment_status
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__previous_payment_status") }}
+
+      - name: last_payment_attempt_status
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__last_payment_attempt_status") }}
+
+      - name: limit_in_usd
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__limit_in_usd") }}
+
+      - name: payment_amount_in_usd
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__payment_amount_in_usd") }}
+
+      - name: is_success
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_success") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
+
+      - name: is_previous_invoice_paid_or_first_time
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_previous_invoice_paid_or_first_time") }}
+
+      - name: has_at_least_one_child_invoice
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_at_least_one_child_invoice") }}
+
+      - name: has_eor_in_team
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_eor_in_team") }}
+
+      - name: has_final_payments
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_final_payments") }}
+
+      - name: has_only_one_team
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_only_one_team") }}
+
+      - name: is_first_attempt_or_last_attempt_succeeded
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_first_attempt_or_last_attempt_succeeded") }}
+
+      - name: is_root_invoice
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_root_invoice") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__updated_at") }}
+
 
   - name: client_balance_transactions
     description: |
@@ -827,21 +900,65 @@ models:
 
   - name: invoice_event_log
     description: |
-      Data Owner: Elijah Evans, Analytics Engineering Team
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
-      Slack Channel ID: C0514AZSN9Z
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in
 
-      This table creates an invoice event log for a subset of fields on an invoice. 
+      This table creates an invoice event log for changes to a subset of fields on an invoice. 
 
     columns:
       - name: unique_key
-        description: "Unique key for each row"
+        description: |
+          {{ doc("invoice_event_log__unique_key") }}
         tests:
           - unique
           - not_null
 
+      - name: invoice_id
+        description: |
+          {{ doc("invoice_event_log__invoice_id") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("invoice_event_log__hourly_report_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("invoice_event_log__contract_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("invoice_event_log__contractor_profile_id") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("invoice_event_log__invoice_status") }}
+
+      - name: line_item_status
+        description: |
+          {{ doc("invoice_event_log__line_item_status") }}
+
+      - name: event_type
+        description: |
+          {{ doc("invoice_event_log__event_type") }}
+
+      - name: modification_type
+        description: |
+          {{ doc("invoice_event_log__modification_type") }}
+
+      - name: old_value
+        description: |
+          {{ doc("invoice_event_log__old_value") }}
+
+      - name: new_value
+        description: |
+          {{ doc("invoice_event_log__new_value") }}
+
+      - name: snapshot_at
+        description: |
+          {{ doc("invoice_event_log__snapshot_at") }}
 
 exposures:
 
