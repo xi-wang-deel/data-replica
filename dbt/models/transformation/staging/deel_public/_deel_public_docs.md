@@ -93,6 +93,275 @@ Context regarding when to create the statements (e.g. `{type: 'SPECIFIC_DAY', da
 {% enddocs %}
 
 
+# stg_deel_public__hourly_report
+
+{% docs stg_deel_public__hourly_report__hourly_report_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__contract_id %}
+References public.contract.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__invoice_id %}
+References public.invoice.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__shield_source_invoice_id %}
+References public.invoice.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__shield_source_contract_id %}
+References public.contract.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__reporter_profile_id %}
+References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__reviewer_profile_id %}
+References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__remover_profile_id %}
+References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__deposit_id %}
+References public.deposits.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__payment_cycle_id %}
+References public.payment_cycle.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__recurring_report_id %}
+References public.recurringreports.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__invoice_report_category_id %}
+References public.invoice_report_category.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__service_report_id %}
+References public.servicereports.id
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__description %}
+Description
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__status %}
+Report status
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__currency %}
+Currency
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__filename %}
+Filename
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__title %}
+Title
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__review_reason %}
+Review reason
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__type %}
+Type
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__delete_reason %}
+Reason for deletion
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__bonus_amount %}
+Bonus amount
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__amount %}
+Amount
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__total %}
+Total amount
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__revenue %}
+column to track revenue on invoices
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__deel_commission %}
+Deel commission
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__is_confirmed %}
+Whether or not the line item is confirmed
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__was_amount_edited %}
+Whether or not the amount was edited
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__reported_at %}
+When line item was reported
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__reviewed_at %}
+Timestamp when hourly report record reviewed
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__created_at %}
+Timestamp when hourly report record was created
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__deleted_at %}
+Timestamp when hourly report record was (soft) deleted
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report___fivetran_deleted %}
+Whether or not the hourly report record was deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report___fivetran_synced %}
+Timestamp when the hourly report record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__hourly_report__accounting_integrations_data %}
+Accounting integrations data JSON
+{% enddocs %}
+
+
+# stg_deel_public__payment_cycle
+
+{% docs stg_deel_public__payment_cycle__payment_cycle_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__contract_id %}
+References public.contract.id
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__is_reminder_sent %}
+true is a reminder was sent to client to pay
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__status %}
+cycle status: 
+active - current cycle (can be only 1), 
+completed - finished cycle, 
+overdue - past cycle which was not paid yet, 
+deleted - cancelled cycle
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__disable_withholding_tax %}
+Whether or not to disable witholding tax
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__completed_by_amendment %}
+Whether or not completed by amendment
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__start_at %}
+Payment cycle start date
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__end_at %}
+Payment cycle end date
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__due_at %}
+Payment cycle due date. When contractor should get their money
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__issue_at %}
+when invocie for this cycle should be issued (usually ~5 days before end date)
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle__created_at %}
+Timestamp when payment cycle record was created
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle___fivetran_deleted %}
+Whether or not the payment cycle record is deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__payment_cycle___fivetran_synced %}
+Timestamp when payment cycle record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_public__payment_methods
+
+{% docs stg_deel_public__payment_methods__method_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__profile_id %}
+References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__organization_id %}
+References public.organizations.id
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__verify_attempts %}
+verification attempts on ach
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__payment_method %}
+type of payment method
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__verification_status %}
+Verification status
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__is_active %}
+true when this method is enabled
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__is_default %}
+Whether or not method is default
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__is_cross_border %}
+if the payment method is a cross border method
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__payload %}
+`SENSITIVE` extra data for this method, required when using 3rd party service to pay/withdraw
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__refreshed_at %}
+last time the method payload was refreshed
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__created_at %}
+Timestamp when the method record was created
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__updated_at %}
+Timestamp when the method record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__deleted_at %}
+Timestamp when the method record was (soft) deleted
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods___fivetran_deleted %}
+Whether or not the method record is deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods___fivetran_synced %}
+Timestamp when the method record was synced via Fivetran
+{% enddocs %}
+
+
 # stg_deel_public__employee_tax_document_approvals
 
 {% docs deel_public__employee_tax_document_approvals__employee_tax_document_approval_id %}
