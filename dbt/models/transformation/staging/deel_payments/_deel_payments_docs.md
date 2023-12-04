@@ -1,18 +1,18 @@
 # stg_deel_payments__method
 
-{% docs deel_payments_method__id %}
+{% docs stg_deel_payments_method__payment_method_id %}
 Standard auto incrementing identifier. It's currently referenced in `public.withdraw_method.payload->>deel` column and `public.client_method.payload->>deel`
 {% enddocs %}
 
-{% docs deel_payments_method__uuid %}
+{% docs stg_deel_payments_method__payment_method_uuid %}
 UUID of the method.
 {% enddocs %}
 
-{% docs deel_payments_method__method_chain_id %}
+{% docs stg_deel_payments_method__payment_method_chain_id %}
 Id of the method versions chain. When the method data is edited - new method is created with the same method_chain_id.
 {% enddocs %}
 
-{% docs deel_payments_method__status %}
+{% docs stg_deel_payments_method__status %}
 Some providers will need to approve a new method before it can be used. For other providers the method will be created with the APPROVED status.
 - NEW: The method has been newly created.
 - PENDING: The payment provider has been called and the new method is waiting for callback approval.
@@ -20,11 +20,11 @@ Some providers will need to approve a new method before it can be used. For othe
 - APPROVED: The method creation has been attempted and was successful.
 {% enddocs %}
 
-{% docs deel_payments_method__provider %}
+{% docs stg_deel_payments_method__provider %}
 Represents the external PSP in which the method belongs. Details in the data column are formatted are stored against the specific payment provider specified.
 {% enddocs %}
 
-{% docs deel_payments_method__client_ref %}
+{% docs stg_deel_payments_method__client_ref %}
 The client-side id of the entity the method belongs to. References different external resources depending on client_type:
 - CONTRACTOR_V1 - public.profile.id
 - CLIENT_V1 - public.profile.id
@@ -37,47 +37,50 @@ The client-side id of the entity the method belongs to. References different ext
 - TREASURY_V1 - used by Treasury team for fund transfers between Deel accounts
 {% enddocs %}
 
-{% docs deel_payments_method__provider_ref %}
+{% docs stg_deel_payments_method__provider_ref %}
 For contractors, the provider ref is unique for the profile id, so there can't be multiple methods. 
 For client methods, there can be multiple methods belonging to the same user with the same provider ref.
 {% enddocs %}
 
-{% docs deel_payments_method__default %}
-Represents if the method is selected as preferred.
-{% enddocs %}
-
-{% docs deel_payments_method__is_active_version %}
-Represents if the method record contains the active version of method data among all method versions with same method_chain_id.
-{% enddocs %}
-
-{% docs deel_payments_method__data %}
-JSON object with method details. i.e: address, account information. Every method has a "currency" field which is the target currency of the transfer, except for coinbase which has `withdrawalCurrency`. 
-The blob is specifically formatted against the provider of the data row, and are not reusable with any other provider options.
-{% enddocs %}
-
-{% docs deel_payments_method__created_at %}
-{% enddocs %}
-
-{% docs deel_payments_method__updated_at %}
-{% enddocs %}
-
-{% docs deel_payments_method__archived_at %}
-{% enddocs %}
-
-{% docs deel_payments_method__method_name %}
+{% docs stg_deel_payments_method__method_name %}
 Name for the method given by the user.
 {% enddocs %}
 
-{% docs deel_payments_method__client_type %}
+{% docs stg_deel_payments_method__client_type %}
 The client type. A (client_type, client_ref) pair represents a unique method owner.
 {% enddocs %}
 
-{% docs deel_payments_method__funds_distribution %}
+{% docs stg_deel_payments_method__country_code %}
+Country code of lead. It is registered as alpha2 country code.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__funds_distribution %}
 Percentage of funds distribution between methods (bank accounts) of client/employee.
 {% enddocs %}
 
-{% docs deel_payments_method__country_code %}
-Country code of lead. It is registered as alpha2 country code.
+{% docs stg_deel_payments_method__is_default %}
+Represents if the method is selected as preferred.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__is_active_version %}
+Represents if the method record contains the active version of method data among all method versions with same method_chain_id.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__created_at %}
+{% enddocs %}
+
+{% docs stg_deel_payments_method__updated_at %}
+{% enddocs %}
+
+{% docs stg_deel_payments_method__archived_at %}
+{% enddocs %}
+
+{% docs stg_deel_payments_method__deleted_at %}
+{% enddocs %}
+
+{% docs stg_deel_payments_method__data %}
+JSON object with method details. i.e: address, account information. Every method has a "currency" field which is the target currency of the transfer, except for coinbase which has `withdrawalCurrency`. 
+The blob is specifically formatted against the provider of the data row, and are not reusable with any other provider options.
 {% enddocs %}
 
 
@@ -319,4 +322,83 @@ Json of transaction details, some useful keys include:
 
 {% docs stg_deel_payments__transaction__created_at %}
 Timestamp when the transaction record was created
+{% enddocs %}
+
+
+# stg_deel_payments__withdrawal_notification
+
+{% docs stg_deel_payments__withdrawal_notification__withdrawal_notification_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__payment_id %}
+Integer id reference for Payments table.
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__external_ref %}
+Before the payment is COMPLETED this column references to the external payment reference. 
+After the withdrawal is COMPLETED it references the same payment_id row in Payments table.
+External withdrawal reference.
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__provider %}
+The provider in which the withdrawal was made. Examples: 'bts', 'dlocal', 'jpmorgan', 'revolut', 'wise'
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__notification_type %}
+The withdrawal notification type:
+* UPDATE - Payment provider submitted a payment update, usually the status.
+* RFI - Payment provider is requesting additional documents from the recipient to execute the payout.
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__ops_review_status %}
+The status of the payment:
+* PENDING - The notification is waiting for fintech ops action.
+* IN_PROGRESS - The notification being investigated by fintech ops.
+* COMPLETED - The notification was handled by fintech ops.
+* SKIPPED - The notification was skipped by fintech ops.
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__notes %}
+Deprecated column. Was never used - Notes regarding the withdrawal notification
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__rfi_type %}
+used in pair with notification_type = RFI
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__payment_status %}
+Updated status of the linked payment, used with status_updates
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__payment_type %}
+Used to specify payment type, depends on notification_type value.
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__provider_delay_duration %}
+Delay duration from the provider
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__is_known_error %}
+True/False
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__eta_at %}
+Timestamp of the ETA
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__completed_at %}
+Default field for action completed, null in this table
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__created_at %}
+Timestamp when the withdrawal notification record was created
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__updated_at %}
+Timestamp when the withdrawal notification record was last updated
+{% enddocs %}
+
+{% docs stg_deel_payments__withdrawal_notification__data %}
+JSON object with provider withdrawal attempt response data.
 {% enddocs %}

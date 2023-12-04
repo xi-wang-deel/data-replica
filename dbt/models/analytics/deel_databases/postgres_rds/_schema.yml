@@ -2257,7 +2257,7 @@ models:
 
       - name: invoice_id
         description: |
-          {{ doc("deel_public__invoice_id") }}
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
 
       - name: bill_to_legal_entity_name
         description: |

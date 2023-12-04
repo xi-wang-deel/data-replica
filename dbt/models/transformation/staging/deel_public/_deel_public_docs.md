@@ -1122,46 +1122,48 @@ the timestamp of updating the records - currently for this feature there is no u
 {% enddocs %}
 
 
+# stg_deel_public__share_authorizations
 
-# stg_deel_public_share_authorizations
-
-{% docs stg_deel_public_share_authorizations__id %}
+{% docs stg_deel_public__share_authorizations__share_authorization_id %}
 Primary Key.
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__resource_id %}
+{% docs stg_deel_public__share_authorizations__resource_id %}
 The ID of the resource to share, the referenced data structure is defined by the resource_type, since it's a polymorphic relation no database foreign keys are enforced.
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__created_by_profile_id %}
+{% docs stg_deel_public__share_authorizations__created_by_profile_id %}
 The profile ID of the user who shared the resource.
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__oid %}
+{% docs stg_deel_public__share_authorizations__oid %}
 Encoded id of the record.
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__resource_type %}
+{% docs stg_deel_public__share_authorizations__resource_type %}
 The resource type, supports any custom type which makes the authorization reusable for any deel resource that needs to be shared with guests.
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__is_revoked %}
+{% docs stg_deel_public__share_authorizations__is_revoked %}
 Boolean to indicate if this token access was revoked or not by the user who shared the resource.
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__created_at %}
+{% docs stg_deel_public__share_authorizations__created_at %}
+Timestamp when the share authorization record was created
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__updated_at %}
+{% docs stg_deel_public__share_authorizations__updated_at %}
+Timestamp when the share authorization record was last updated
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__expired_at %}
+{% docs stg_deel_public__share_authorizations__expired_at %}
 The date when the access token expires, usually is never null however the expired at is set after the share access is created because the share authorization ID is needed to generate the authorization token.
 {% enddocs %}
 
-{% docs stg_deel_public_share_authorizations__revoked_at %}
+{% docs stg_deel_public__share_authorizations__revoked_at %}
 The date when the access token was revoked.
 {% enddocs %}
+
 
 # stg_deel_public_shareholders
 
@@ -2753,53 +2755,56 @@ Date to schedule the publishing of the payslip
 
 # stg_deel_public__prepaid_billing_client_contracts
 
-{% docs deel_public__prepaid_billing_client_contract_id %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__prepaid_billing_client_contract_id %}
 Primary Key for the table
 {% enddocs %}
 
-{% docs deel_public__organization_id %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__organization_id %}
 Reference to the organization that owns the contract
 {% enddocs %}
 
-{% docs deel_public__invoice_id %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__invoice_id %}
 Reference to the invoice created to charge the client
 {% enddocs %}
 
-{% docs deel_public__contract_pdf_url %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__contract_pdf_url %}
 URL to the place where pdf contract signed by client is saved
 {% enddocs %}
 
-{% docs deel_public__currency %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__currency %}
 Currency on which the client have to paid the prepaid amount
 {% enddocs %}
 
-{% docs deel_public__status %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__status %}
 At the creation of the contract it will be active, when the end date is reached it will be completed, if the contract is cancelled at any moment before completion it will be cancelled
 {% enddocs %}
 
-{% docs deel_public__prepaid_amount_total %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__prepaid_amount_total %}
 How much the client agreed to pay for the whole contract, it will be forecasted by sales depending on products usage
 {% enddocs %}
 
-{% docs deel_public__amount_granted %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__amount_granted %}
 The total amount granted to the client, the client will receive this amount plus the prepaid as credit for fees
 {% enddocs %}
 
-{% docs deel_public__start_date %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__start_date %}
 The contract is going to have this date as start date. At this date the invoice must be created. It could be the same or after the creation date
 {% enddocs %}
 
-{% docs deel_public__end_date %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__end_date %}
 Contracts have a duration length, the end date is calculated from the start date
 {% enddocs %}
 
-{% docs deel_public__created_at %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__created_at %}
+Timestamp when the agreement record was created
 {% enddocs %}
 
-{% docs deel_public__canceled_at %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__canceled_at %}
+Timestamp when the agreement was canceled
 {% enddocs %}
 
-{% docs deel_public__updated_at %}
+{% docs stg_deel_public__prepaid_billing_client_contracts__updated_at %}
+Timestamp when the agreement record was last updated
 {% enddocs %}
 
 
@@ -4898,6 +4903,126 @@ Work cycle end date
 Work cycle end date
 {% enddocs %}
 
+
+# stg_deel_public__withdrawal
+
+{% docs stg_deel_public__withdrawal__withdrawal_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__automation_rule_id %}
+Link to automation rule table
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__transaction_id %}
+Link to transaction table
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__external_transaction_id %}
+Link to transaction table or external transaction id ref
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__withdrawal_method %}
+Link to withdrawal method table
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__client_method %}
+Link to client method table
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__account_number %}
+Withdrawal account number
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__payments_method_uuid %}
+References method in payments service payment.method.uuid
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__status %}
+Withdrawal status: 'cancelled', 'failed', 'paid', 'pending', 'processing'
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__reference %}
+Text withdrawal reference
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__payment_method %}
+PAyment method: 'bank_transfer', 'coinbase', 'deel_card', 'eth', 'pay_pal', 'payoneer', 'revolut', 'transferwise'
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__used_psp %}
+Used payment service provider - Transaction PSP if used
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__purpose %}
+Withdrawal purpose: 'client_refund' or 'contractor_payment'
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__approval_required_reason %}
+If approval is required, why
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__type %}
+Type of payment
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__city %}
+Withdrawal address city
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__state %}
+Withdrawal address state
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__post_code %}
+Withdrawal address postal code
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__country %}
+Withdrawal address country
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__currency %}
+Withdrawal currency
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__settlement_currency %}
+Currency used to pay for withdrawal - Currency Deel actually used for this transaction from Deel account
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__settlement_amount %}
+Amount of sent money - Amount Deel actually used for this transaction from Deel account
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__revenue %}
+Amount of revenue - revenue generated (manual field)
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__skip_fees %}
+If the fees should be skipped in payment service
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__paid_at %}
+Timestamp when the withdrawal was paid out
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__created_at %}
+Timestamp when the withdrawal record was created
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__updated_at %}
+Timestamp when the withdrawal record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__payload %}
+JSON of withdrawal info
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__rates %}
+JSON of conversion rates
+{% enddocs %}
+
+
 # stg_deel_public__client_payroll_input_file
 
 {% docs stg_deel_public__client_payroll_input_file__client_payroll_input_file_id %}
@@ -5653,6 +5778,49 @@ Whether or not the record is deleted via Fivetran
 
 {% docs stg_deel_public__invoice___fivetran_synced %}
 Timestamp of when the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_public__client_balance_transactions
+
+{% docs stg_deel_public__client_balance_transactions__client_balance_transaction_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__organization_id %}
+Reference to Organizations table
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__item_id %}
+ID of the item which the transaction belongs to
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__client_balance_transaction_oid %}
+Unique identifier for the balance transactions without a sequential number
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__idempotency_key %}
+The idempotency_key column holds a unique value for each transaction, used to ensure that each transaction is performed only once
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__currency %}
+Currency of a client balance transaction
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__type %}
+Transaction types
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__amount %}
+Amount in currency
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__created_at %}
+The timestamp of when the transaction was created
+{% enddocs %}
+
+{% docs stg_deel_public__client_balance_transactions__cancelled_at %}
+The timestamp of when a transaction is cancelled
 {% enddocs %}
 
 

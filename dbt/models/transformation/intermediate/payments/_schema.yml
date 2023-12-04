@@ -99,7 +99,9 @@ models:
 
   - name: fact_withdrawals
     description: |
-      Data Owner: Anthony Li
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
 
@@ -107,145 +109,135 @@ models:
 
     columns:
       - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__withdrawal_id") }}
         tests:
           - unique
           - not_null
 
       - name: automation_rule_id
         description: |
-          {{ doc("deel_public_withdrawal__automation_rule_id") }}
+          {{ doc("stg_deel_public__withdrawal__automation_rule_id") }}
 
       - name: transaction_id
         description: |
-          {{ doc("deel_public_withdrawal__internal_tx_id") }}
+          {{ doc("stg_deel_public__withdrawal__transaction_id") }}
 
       - name: external_transaction_id
         description: |
-          {{ doc("deel_public_withdrawal__tx_id") }}
+          {{ doc("stg_deel_public__withdrawal__external_transaction_id") }}
 
       - name: withdrawer_profile_id
         description: |
-          Link to profile table
-
-      - name: withdrawal_method
-        description: |
-          {{ doc("deel_public_withdrawal__withdrawal_method") }}
-
-      - name: client_method
-        description: |
-          {{ doc("deel_public_withdrawal__client_method") }}
+          {{ doc("stg_deel_public__transactions__profile_id") }}
 
       - name: account_number
         description: |
-          {{ doc("deel_public_withdrawal__payload_account_number") }}
+          {{ doc("stg_deel_public__withdrawal__account_number") }}
 
-      - name: status
+      - name: withdrawal_method
         description: |
-          {{ doc("deel_public_withdrawal__status") }}
+          {{ doc("stg_deel_public__withdrawal__withdrawal_method") }}
 
-      - name: reference
+      - name: client_method
         description: |
-          {{ doc("deel_public_withdrawal__reference") }}
-
-      - name: payment_method
-        description: |
-          {{ doc("deel_public_withdrawal__payment_method") }}
-
-      - name: used_psp
-        description: |
-          {{ doc("deel_public_withdrawal__used_psp") }}
-
-      - name: purpose
-        description: |
-          {{ doc("deel_public_withdrawal__purpose") }}
-
-      - name: approval_required_reason
-        description: |
-          {{ doc("deel_public_withdrawal__approval_required_reason") }}
-
-      - name: type
-        description: |
-          {{ doc("deel_public_withdrawal__payload_type") }}
-
-      - name: city
-        description: |
-          {{ doc("deel_public_withdrawal__payload_city") }}
-
-      - name: state
-        description: |
-          {{ doc("deel_public_withdrawal__payload_state") }}
-
-      - name: post_code
-        description: |
-          {{ doc("deel_public_withdrawal__payload_postcode") }}
-
-      - name: country
-        description: |
-          {{ doc("deel_public_withdrawal__payload_country") }}
-
-      - name: currency
-        description: |
-          {{ doc("deel_public_withdrawal__payload_currency") }}
-
-      - name: settlement_currency
-        description: |
-          {{ doc("deel_public_withdrawal__settlement_currency") }}
+          {{ doc("stg_deel_public__withdrawal__client_method") }}
 
       - name: payments_method_uuid
         description: |
-           {{ doc("deel_public_withdrawal__payments_method_uuid") }}
+           {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__withdrawal__status") }}
+
+      - name: reference
+        description: |
+          {{ doc("stg_deel_public__withdrawal__reference") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__withdrawal__payment_method") }}
+
+      - name: used_psp
+        description: |
+          {{ doc("stg_deel_public__withdrawal__used_psp") }}
+
+      - name: purpose
+        description: |
+          {{ doc("stg_deel_public__withdrawal__purpose") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("stg_deel_public__withdrawal__approval_required_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__withdrawal__type") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__withdrawal__city") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__withdrawal__state") }}
+
+      - name: post_code
+        description: |
+          {{ doc("stg_deel_public__withdrawal__post_code") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__withdrawal__country") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__withdrawal__currency") }}          
+
+      - name: settlement_currency
+        description: |
+          {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
+
+      - name: payment_provider
+        description: |
+          {{ doc("stg_deel_payments__payment__provider") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
 
       - name: transaction_currency_with_crypto
         description: |
-          Currency of the internal Deel transaction in the transaction table taking crypto into account
+          {{ doc("fact_withdrawals__transaction_currency_with_crypto") }}
 
       - name: conversion_rate
         description: |
-          Conversion rate for transaction currency to USD (divide)
+          {{ doc("fact_withdrawals__conversion_rate") }}
+
+      - name: custom_payment_method
+        description: |
+          {{ doc("fact_withdrawals__custom_payment_method") }}
 
       - name: settlement_amount
         description: |
-          {{ doc("deel_public_withdrawal__settlement_amount") }}
-
-      - name: fees_exchange_fixed
-        description: |
-          {{ doc("deel_payments_payment__fees_exchangeFixed") }}
-
-      - name: fees_exchange_variable
-        description: |
-          {{ doc("deel_payments_payment__fees_exchangeVariable") }}
-
-      - name: fees_exchange_total
-        description: |
-          {{ doc("deel_payments_payment__fees_exchangeTotal") }}
-
-      - name: fees_fx_spread
-        description: |
-          {{ doc("deel_payments_payment__fees_fxSpread") }}
-
-      - name: fees_provider_cost_transaction
-        description: |
-          {{ doc("deel_payments_payment__fees_providerCostTransaction") }}
-
-      - name: fees_user_rate
-        description: |
-          {{ doc("deel_payments_payment__fees_userRate") }}
+          {{ doc("stg_deel_public__withdrawal__settlement_amount") }}
 
       - name: revenue
         description: |
-          {{ doc("deel_public_withdrawal__revenue") }}
+          {{ doc("stg_deel_public__withdrawal__revenue") }}
 
       - name: transaction_amount
         description: |
-          Amount of the internal Deel transaction in the transaction table
+          {{ doc("fact_withdrawals__transaction_amount") }}
 
       - name: withdrawal_amount_usd
         description: |
-          Withdrawal amount in USD
+          {{ doc("fact_withdrawals__withdrawal_amount_usd") }}
 
       - name: skip_fees
         description: |
-          {{ doc("deel_public_withdrawal__skip_fees") }}
+          {{ doc("stg_deel_public__withdrawal__skip_fees") }}
 
       - name: is_net_new_per_withdrawer_profile_id_payment_provider
         description: |
@@ -257,20 +249,30 @@ models:
 
       - name: paid_at
         description: |
-          {{ doc("deel_public_withdrawal__paid_at") }}
+          {{ doc("stg_deel_public__withdrawal__paid_at") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_withdrawal__created_at") }}
+           {{ doc("stg_deel_public__withdrawal__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_withdrawal__updated_at") }}
+           {{ doc("stg_deel_public__withdrawal__updated_at") }}
+
+      - name: first_ever_failed_cancelled_at
+        description: |
+           {{ doc("fact_withdrawals__first_ever_failed_cancelled_at") }}
+
+      - name: first_ever_paid_at
+        description: |
+           {{ doc("fact_withdrawals__first_ever_paid_at") }}
 
 
   - name: fact_withdrawal_notifications
     description: |
-      Data Owner: Anthony Li
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
 
@@ -279,80 +281,111 @@ models:
     columns:
       - name: withdrawal_notification_id
         description: |
-          {{ doc("deel_payments_withdrawal_notification__id") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__withdrawal_notification_id") }}
         tests:
           - unique
           - not_null
 
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_id") }}
+
+      - name: external_ref
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__external_ref") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider") }}
+
       - name: notification_type
         description: |
-          {{ doc("deel_payments_withdrawal_notification__notification_type") }}
-
-      - name: notes
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__notes") }}
-
-      - name: data
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__data") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__created_at") }}
-
-      - name: deleted_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__deleted_at") }}
-
-      - name: completed_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__completed_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__updated_at") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
+        tests:
+          - accepted_values:
+              values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
+              config:
+                severity: warn
 
       - name: ops_review_status
         description: |
-          {{ doc("deel_payments_withdrawal_notification__ops_review_status") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
         tests:
           - accepted_values:
               values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
               config:
                 severity: warn
 
-      - name: provider
+      - name: notes
         description: |
-          {{ doc("deel_payments_withdrawal_notification__provider") }}
-
-      - name: payment_id
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__payment_id") }}
-
-      - name: external_ref
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__external_ref") }}
-
-      - name: is_known_error
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__is_known_error") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__notes") }}
 
       - name: rfi_type
         description: |
-          {{ doc("deel_payments_withdrawal_notification__rfi_type") }}
-
-      - name: payment_type
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__payment_type") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__rfi_type") }}
 
       - name: payment_status
         description: |
-          {{ doc("deel_payments_withdrawal_notification__payment_status") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_status") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_type") }}
+
+      - name: provider_delay_duration
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider_delay_duration") }}
+
+      - name: is_known_error
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__is_known_error") }}
+
+      - name: eta_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__eta_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__updated_at") }}
+
+      - name: linked_to_withdrawal_at
+        description: |
+          {{ doc("fact_withdrawal_notifications__linked_to_withdrawal_at") }}
+
+      - name: moved_to_in_progress_at
+        description: |
+          {{ doc("fact_withdrawal_notifications__moved_to_in_progress_at") }}
+
+      - name: moved_to_completed_at
+        description: |
+          {{ doc("fact_withdrawal_notifications__moved_to_completed_at") }}
+
+      - name: first_response_time
+        description: |
+          {{ doc("fact_withdrawal_notifications__first_response_time") }}
+
+      - name: first_completion_time
+        description: |
+          {{ doc("fact_withdrawal_notifications__first_completion_time") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__data") }}
 
 
   - name: fact_payments
     description: |
-      Data Owner: Anthony Li
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
 
@@ -361,90 +394,127 @@ models:
     columns:
       - name: payment_id
         description: |
-          {{ doc("deel_payments_payment__id") }}
+          {{ doc("stg_deel_payments__payment__payment_id") }}
         tests:
           - unique
           - not_null
 
       - name: transaction_id
         description: |
-          {{ doc("deel_payments_payment__client_ref") }}
+          {{ doc("int_payments_payment__transaction_id") }}
 
       - name: provider_ref
         description: |
-          {{ doc("deel_payments_payment__provider_ref") }}
+          {{ doc("stg_deel_payments__payment__provider_ref") }}
 
       - name: beneficiary_swift
         description: |
-          {{ doc("deel_payments_payment__data_method_data_bic") }}
+          {{ doc("stg_deel_payments__payment__beneficiary_swift") }}
 
       - name: intermediary_swift
         description: |
-          {{ doc("deel_payments_payment__data_method_data_int_bic") }}
+          {{ doc("stg_deel_payments__payment__intermediary_swift") }}
+
+      - name: method_id
+        description: |
+          {{ doc("stg_deel_payments__payment__method_id") }}
+
+      - name: method_uuid
+        description: |
+          {{ doc("stg_deel_payments__payment__method_uuid") }}
+
+      - name: paysend_global_id
+        description: |
+          {{ doc("stg_deel_payments__payment__paysend_global_id") }}
+
+      - name: jpm_ach_trace_id
+        description: |
+          {{ doc("stg_deel_payments__payment__jpm_ach_trace_id") }}
 
       - name: status
         description: |
-          {{ doc("deel_payments_payment__status") }}
+          {{ doc("stg_deel_payments__payment__status") }}
+        tests:
+          - accepted_values:
+              values: [ 'NEW','PENDING','PROCESSING','FAILED','SUCCEEDED' ]
+              config:
+                severity: warn
 
       - name: provider
         description: |
-          {{ doc("deel_payments_payment__provider") }}
-
-      - name: currency
-        description: |
-          {{ doc("deel_payments_payment__currency") }}
-
-      - name: to_currency
-        description: |
-          {{ doc("deel_payments_payment__fees_currency") }}
-
-      - name: fx_rate_currency
-        description: |
-          {{ doc("deel_payments_payment__fees_exchangeRate") }}
-
-      - name: settlement_currency
-        description: |
-          {{ doc("deel_payments_payment__settlement_currency") }}
-
-      - name: settlement_currency
-        description: |
-          {{ doc("deel_payments_payment__settlement_currency") }}
-
-      - name: bank_data_currency
-        description: |
-          {{ doc("deel_payments_payment__data_method_data_bank_data_currency") }}
+          {{ doc("stg_deel_payments__payment__provider") }}
 
       - name: country
         description: |
-          {{ doc("deel_payments_payment__data_address_country") }}
+          {{ doc("stg_deel_payments__payment__country") }}
+
+      - name: bank_data_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__bank_data_currency") }} 
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__payment__currency") }}
+
+      - name: to_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__to_currency") }}
+
+      - name: fx_rate_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__fx_rate_currency") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__settlement_currency") }}
 
       - name: legal_type
         description: |
-          {{ doc("deel_payments_payment__data_legal_type") }}
+          {{ doc("stg_deel_payments__payment__legal_type") }}
+
+      - name: uetr
+        description: |
+          {{ doc("stg_deel_payments__payment__uetr") }}
 
       - name: fx_rate_usd
         description: |
-          FX conversion rate from payment currency to usd
+          {{ doc("fact_payments__fx_rate_usd") }}
 
       - name: amount
         description: |
-          {{ doc("deel_payments_payment__amount") }}
+          {{ doc("stg_deel_payments__payment__amount") }}
 
       - name: to_currency_amount
         description: |
-          Payment amount in payment fee currency (to_currency)
+          {{ doc("fact_payments__to_currency_amount") }}
 
       - name: amount_usd
         description: |
-          Payment amount in usd
+          {{ doc("fact_payments__amount_usd") }}
 
       - name: settlement_amount
         description: |
-          {{ doc("deel_payments_payment__settlement_amount") }}
+          {{ doc("stg_deel_payments__payment__settlement_amount") }}
 
       - name: settlement_amount_usd
         description: |
-          Amount in USD Deel actually used for this transaction from Deel account
+          {{ doc("fact_payments__settlement_amount_usd") }}
+
+      - name: fees_exchange_fixed
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_exchange_fixed") }}
+
+      - name: fees_exchange_variable
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_exchange_variable") }}
+
+      - name: fees_exchange_total
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_exchange_total") }}
+
+      - name: fees_fx_spread
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_fx_spread") }}
 
       - name: fees_provider_fixed
         description: |
@@ -454,33 +524,53 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__fees_provider_variable") }}
 
+      - name: fees_provider_cost_transaction
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_cost_transaction") }}
+
       - name: fees_provider_cross_border
         description: |
           {{ doc("stg_deel_payments__payment__fees_provider_cross_border") }}
 
+      - name: fees_user_rate
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_user_rate") }}
+
       - name: is_error
         description: |
-          {{ doc("deel_payments_payment__result_is_error") }}
+          {{ doc("stg_deel_payments__payment__is_error") }}
 
       - name: error_message
         description: |
-          {{ doc("deel_payments_payment__result_error_message") }}
+          {{ doc("stg_deel_payments__payment__error_message") }}
 
       - name: first_succeeded_at
         description: |
           {{ doc("fact_payments__first_succeeded_at") }}
 
+      - name: last_succeeded_at
+        description: |
+          {{ doc("fact_payments__last_succeeded_at") }}
+
       - name: first_failed_at
         description: |
           {{ doc("fact_payments__first_failed_at") }}
 
+      - name: first_eta_at
+        description: |
+          {{ doc("fact_payments__first_eta_at") }}
+
+      - name: last_eta_at
+        description: |
+          {{ doc("fact_payments__last_eta_at") }}
+
       - name: created_at
         description: |
-          {{ doc("deel_payments_payment__created_at") }}
+          {{ doc("stg_deel_payments__payment__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_payments_payment__updated_at") }}
+          {{ doc("stg_deel_payments__payment__updated_at") }}
 
 
   - name: int_automation_approval_results
@@ -599,7 +689,9 @@ models:
 
   - name: int_client_balance_transactions
     description: |
-      Data Owner: Daniel Horvath
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in
 
@@ -608,56 +700,57 @@ models:
     columns:
       - name: client_balance_transaction_id
         description: |
-          {{ doc("deel_public_client_balance_transactions__id") }}
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_id") }}
         tests:
           - unique
           - not_null
 
-      - name: client_balance_transaction_oid
-        description: |
-          {{ doc("deel_public_client_balance_transactions__oid") }}
-
-      - name: amount
-        description: |
-          {{ doc("deel_public_client_balance_transactions__amount") }}
-
-      - name: amount_usd
-        description: |
-          Amount converted to USD
-
-      - name: currency
-        description: |
-          {{ doc("deel_public_client_balance_transactions__currency") }}
-
       - name: organization_id
         description: |
-          {{ doc("deel_public_client_balance_transactions__organization_id") }}
+          {{ doc("stg_deel_public__client_balance_transactions__organization_id") }}
 
       - name: item_id
         description: |
-          {{ doc("deel_public_client_balance_transactions__item_id") }}
+          {{ doc("stg_deel_public__client_balance_transactions__item_id") }}
+
+      - name: client_balance_transaction_oid
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_oid") }}
 
       - name: idempotency_key
         description: |
-          {{ doc("deel_public_client_balance_transactions__idempotency_key") }}
+          {{ doc("stg_deel_public__client_balance_transactions__idempotency_key") }}
 
-      - name: created_at
+      - name: currency
         description: |
-          {{ doc("deel_public_client_balance_transactions__created_at") }}
-
-      - name: cancelled_at
-        description: |
-          {{ doc("deel_public_client_balance_transactions__cancelled_at") }}
+          {{ doc("stg_deel_public__client_balance_transactions__currency") }}
 
       - name: type
         description: |
-          {{ doc("deel_public_client_balance_transactions__type") }}
+          {{ doc("stg_deel_public__client_balance_transactions__type") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_client_balance_transactions__amount_usd") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__created_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}
 
 
   - name: int_payments_method
     description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
 
@@ -666,74 +759,78 @@ models:
     columns:
       - name: payment_method_id
         description: |
-          {{ doc("deel_payments_method__id") }}
+          {{ doc("stg_deel_payments_method__payment_method_id") }}
         tests:
           - unique
           - not_null
 
       - name: payment_method_uuid
         description: |
-          {{ doc("deel_payments_method__uuid") }}
+          {{ doc("stg_deel_payments_method__payment_method_uuid") }}
 
       - name: payment_method_chain_id
         description: |
-          {{ doc("deel_payments_method__method_chain_id") }}
+          {{ doc("stg_deel_payments_method__payment_method_chain_id") }}
 
       - name: status
         description: |
-          {{ doc("deel_payments_method__status") }}
+          {{ doc("stg_deel_payments_method__status") }}
 
       - name: provider
         description: |
-          {{ doc("deel_payments_method__provider") }}
+          {{ doc("stg_deel_payments_method__provider") }}
 
       - name: client_ref
         description: |
-          {{ doc("deel_payments_method__client_ref") }}
-
-      - name: provider_ref
-        description: |
-          {{ doc("deel_payments_method__provider_ref") }}
-
-      - name: is_default
-        description: |
-          {{ doc("deel_payments_method__default") }}
-
-      - name: is_active_version
-        description: |
-          {{ doc("deel_payments_method__is_active_version") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_payments_method__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_payments_method__updated_at") }}
-
-      - name: archived_at
-        description: |
-          {{ doc("deel_payments_method__archived_at") }}
-
-      - name: method_name
-        description: |
-          {{ doc("deel_payments_method__method_name") }}
-
-      - name: client_type
-        description: |
-          {{ doc("deel_payments_method__client_type") }}
-
-      - name: funds_distribution
-        description: |
-          {{ doc("deel_payments_method__funds_distribution") }}
+          {{ doc("stg_deel_payments_method__client_ref") }}
 
       - name: profile_id
         description: |
           {{ doc("int_payments_method__profile_id") }}
 
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_payments_method__provider_ref") }}
+
+      - name: method_name
+        description: |
+          {{ doc("stg_deel_payments_method__method_name") }}
+
+      - name: client_type
+        description: |
+          {{ doc("stg_deel_payments_method__client_type") }}
+
       - name: country_code
         description: |
-          {{ doc("deel_payments_method__country_code") }}
+          {{ doc("stg_deel_payments_method__country_code") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("stg_deel_payments_method__funds_distribution") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_payments_method__is_default") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("stg_deel_payments_method__is_active_version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments_method__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments_method__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_payments_method__archived_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_payments_method__deleted_at") }}
 
 
   - name: int_transactions
