@@ -152,7 +152,7 @@ view: deposit_liabilities {
 
   measure: sum_amount {
     type: sum
-    sql: ${TABLE}.amount;;
+    sql: ${TABLE}.invoice_amount;;
     description: "transactional value in local currency"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
@@ -161,7 +161,7 @@ view: deposit_liabilities {
   measure: sum_deposit_amount {
     type: sum
     filters: [transaction_type: "deposit"]
-    sql: ${TABLE}.amount;;
+    sql: ${TABLE}.invoice_amount;;
     description: "sum_deposit_amount"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
@@ -170,7 +170,7 @@ view: deposit_liabilities {
   measure: sum_refund_amount {
     type: sum
     filters: [transaction_type: "refund"]
-    sql: ${TABLE}.amount;;
+    sql: ${TABLE}.invoice_amount;;
     description: "sum_refund_amount"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
