@@ -583,6 +583,15 @@ models:
       - name: profile_type
         description: |
           {{ doc("dim_signup_and_onboarding_profile_steps__profile_type") }}
+      
+      - name: groups_minutes_spent_on_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__groups_minutes_spent_on_each_step") }}
+
+      - name: groups_minutes_spent_on_each_step_number
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__groups_minutes_spent_on_each_step_number") }}
+
 
   - name: dim_signup_and_onboarding_profiles
     description:  |
@@ -779,6 +788,18 @@ models:
       - name: first_contract_status
         description: |
           {{ doc("dim_signup_and_onboarding_profiles__first_contract_status") }}
+
+      - name: is_activation_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__is_activation_completed") }}
+
+      - name: is_onboarding_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__is_onboarding_completed") }}
+
+      - name: is_signup_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__is_signup_completed") }}
 
   - name: fact_admin_csat_ratings
     description:  |

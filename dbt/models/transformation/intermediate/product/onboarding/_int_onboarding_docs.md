@@ -178,6 +178,34 @@ profile id
 "onboarding or signup step"
 {% enddocs %}
 
+{% docs int_signup_and_onboarding_pivoted__current_step %}
+"current onboarding or signup step for the profile_id"
+{% enddocs %}
+
+{% docs int_signup_and_onboarding_pivoted__is_employee %}
+"boolean that indicates if the profile is an employee versus a contractor"
+{% enddocs %}
+
+{% docs int_signup_and_onboarding_pivoted__onboarding_minutes_start_to_finish %}
+""
+{% enddocs %}
+
+{% docs int_signup_and_onboarding_pivoted__profile_type %}
+""
+{% enddocs %}
+
+{% docs int_signup_and_onboarding_pivoted__signup_minutes_start_to_finish %}
+""
+{% enddocs %}
+
+{% docs int_signup_and_onboarding_pivoted__created_at %}
+""
+{% enddocs %}
+
+{% docs int_signup_and_onboarding_pivoted__current_step_completed_at %}
+""
+{% enddocs %}
+
 # int_signup_and_onboarding_invoices
 
 {% docs int_signup_and_onboarding_invoices__profile_id %}
