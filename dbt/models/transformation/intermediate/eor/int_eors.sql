@@ -119,7 +119,10 @@ final as (
         eor.is_internal,
         eor.is_invoice_breakdown_enabled,
         eor.is_countersign_enabled,
-        eor.is_auto_quote_validation_enabled
+        eor.is_auto_quote_validation_enabled,
+
+        -- Timestamps
+        eor.auto_quote_validation_enabled_at
 
     from
         {{ ref('stg_deel_public_eor__eors') }} as eor

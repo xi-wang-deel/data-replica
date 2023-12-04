@@ -50,6 +50,10 @@ with final as (
         -- Dates
         paymentdueday as payment_due_day,
         payday as pay_day,
+
+        -- Timestamps
+        auto_quote_validation_enabled_at,
+
         _fivetran_deleted,
         _fivetran_synced
     from {{ source('deel_public', 'eors') }}
