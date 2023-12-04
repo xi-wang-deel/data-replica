@@ -1,4 +1,4 @@
--- PROFILE NOTES
+# stg_deel_admin__profile_notes
 
 {% docs stg_deel_admin__profile_notes__profile_note_id %}
 Unique id for each row
@@ -40,4 +40,18 @@ Field to allow or deny the record to be updated.
 
 {% docs stg_deel_admin__profile_notes__profile_note_values %}
 Raw JSON containing other data on the Profile Note.
+{% enddocs %}
+
+# stg_deel_admin__payments_transaction_info
+
+{% docs stg_deel_admin__payments_transaction_info__payments_transaction_id %}
+Primary key. References payments.transaction.id
+{% enddocs %}
+
+{% docs stg_deel_admin__payments_transaction_info__payment_type %}
+Payment ype
+{% enddocs %}
+
+{% docs stg_deel_admin__payments_transaction_info__review_status %}
+Review status
 {% enddocs %}

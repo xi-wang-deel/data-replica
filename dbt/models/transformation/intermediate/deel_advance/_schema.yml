@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_deel_advances_repaid_by_failed_invoices
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
 
       DEV Owner: Deel Advance
 
@@ -13,16 +13,20 @@ models:
 
     columns:
       - name: advance_id
-        description: "Primary key"
+        description: |
+          {{ doc("int_deel_advances_repaid_by_failed_invoices__advance_id") }}
         tests:
           - unique
           - not_null
 
       - name: profile_id
-        description: "Contractor profile ID"
+        description: |
+          {{ doc("int_deel_advances_repaid_by_failed_invoices__profile_id") }}
 
       - name: failed_transaction_ids
-        description: "List of IDs of the failed transactions that were supposed to settle (at least partly) the advance"
+        description: |
+          {{ doc("int_deel_advances_repaid_by_failed_invoices__failed_transaction_ids") }}
 
       - name: failed_invoice_ids
-        description: "List of IDs of the failed invoices that were supposed to settle (at least partly) the advance"
+        description: |
+          {{ doc("int_deel_advances_repaid_by_failed_invoices__failed_invoice_ids") }}

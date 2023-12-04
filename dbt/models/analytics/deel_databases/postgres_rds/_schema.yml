@@ -913,71 +913,107 @@ models:
 
   - name: fact_transactions
     description: |
-      Owner: Anthony Li
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: TBD
+      
       Table of all Deel transactions, both incoming and outgoing.
+
     columns:
       - name: transaction_id
-        description: "Primary key"
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_id") }}
         tests:
           - unique
           - not_null
 
       - name: profile_id
-        description: "Link to profile table"
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
 
       - name: contract_id
-        description: "Link to contract table"
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
 
       - name: invoice_id
-        description: "Link to invoice table, transaction_type = 'pay_in' only"
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
 
       - name: advance_id
-        description: "Link to advances table"
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}
 
       - name: item_id
-        description: "Interal Deel item id, can be used to link to invoices"
+        description: |
+          {{ doc("stg_deel_public__transactions__item_id") }}
 
       - name: card_transaction_id
-        description: "Link to card transactions (fact cards) table"
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}
 
       - name: repayment_id
-        description: "Link to repayments table for Deel advances"
-
-      - name: transaction_type
-        description: "'pay_in' (into the profile) or 'pay_out' (out of the profile)"
-
-      - name: pending
-        description: "True/False"
+        description: |
+          {{ doc("stg_deel_public__transactions__repayment_id") }}
 
       - name: team_id
-        description: "Link to teams table"
+        description: |
+          {{ doc("int_transactions__team_id") }}
 
-      - name: created_at
-        description: ""
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
 
-      - name: updated_at
-        description: ""
-
-      - name: completed_at
-        description: "Date the transaction completed"
-
-      - name: amount_local_currency
-        description: "Transaction amount"
-
-      - name: transaction_currency
-        description: "Transaction currency"
-
-      - name: currency_fx_rate
-        description: "Conversion rate for transaction currency to USD (divide)"
-
-      - name: amount_usd
-        description: "Transaction amount in USD"
-
-      - name: transaction_country
-        description: "Transaction country"
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
 
       - name: used_psp
-        description: "Transaction PSP if used"
+        description: |
+          {{ doc("fact_transactions__used_psp") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: transaction_country
+        description: |
+          {{ doc("fact_transactions__transaction_country") }}
+
+      - name: amount_local_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: currency_fx_rate
+        description: |
+          {{ doc("fact_transactions__currency_fx_rate") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("fact_transactions__amount_usd") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__transactions__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__transactions__updated_at") }}
+
+
+
+
+
+
+
+
+
+
 
   - name: dim_custom_data_reports
     description: |

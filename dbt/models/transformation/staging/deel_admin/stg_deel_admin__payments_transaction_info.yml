@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_admin__payments_transaction_info
     description: |
-      Data Owner: Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
@@ -13,7 +13,16 @@ models:
 
     columns:
       - name: payments_transaction_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__payments_transaction_id") }}
         tests:
           - unique
           - not_null
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__payment_type") }}
+
+      - name: review_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__review_status") }}

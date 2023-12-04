@@ -81,16 +81,52 @@ view: deposit_liabilities {
     description: "deposit of refund"
   }
 
-  dimension: currency {
+  dimension: deposit_currency {
     type: string
-    sql: ${TABLE}.currency ;;
+    sql: ${TABLE}.deposit_currency ;;
     description: "Payment currency of the contract"
   }
 
-  dimension: amount {
+  dimension: invoice_amount {
     type: string
-    sql: ${TABLE}.amount ;;
+    sql: ${TABLE}.invoice_amount ;;
     description: "transactional value"
+  }
+
+  dimension: organization_id  {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "organization id"
+  }
+
+  dimension: legal_entity_id {
+    type: string
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "legal entity id"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "organization name"
+  }
+
+  dimension: legal_entity_name  {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "legal entity name"
+  }
+
+  dimension: payment_currency {
+    type: string
+    sql: ${TABLE}.payment_currency ;;
+    description: "currency that the payment was made in"
+  }
+
+  dimension: payment_amount  {
+    type: string
+    sql: ${TABLE}.payment_amount ;;
+    description: "transactional amount of payment"
   }
 
   dimension_group: transacted {
@@ -116,7 +152,7 @@ view: deposit_liabilities {
 
   measure: sum_amount {
     type: sum
-    sql: ${TABLE}.amount;;
+    sql: ${TABLE}.invoice_amount;;
     description: "transactional value in local currency"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
@@ -125,7 +161,7 @@ view: deposit_liabilities {
   measure: sum_deposit_amount {
     type: sum
     filters: [transaction_type: "deposit"]
-    sql: ${TABLE}.amount;;
+    sql: ${TABLE}.invoice_amount;;
     description: "sum_deposit_amount"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
@@ -134,7 +170,7 @@ view: deposit_liabilities {
   measure: sum_refund_amount {
     type: sum
     filters: [transaction_type: "refund"]
-    sql: ${TABLE}.amount;;
+    sql: ${TABLE}.invoice_amount;;
     description: "sum_refund_amount"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]

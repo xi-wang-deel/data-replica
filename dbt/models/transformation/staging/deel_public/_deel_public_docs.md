@@ -1,94 +1,94 @@
 # stg_deel_public__auto_billing_configurations
 
-{% docs deel_public__auto_billing_configurations__auto_billing_configuration_id %}
+{% docs stg_deel_public__auto_billing_configurations__auto_billing_configuration_id %}
 Primary Key
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__public_id %}
+{% docs stg_deel_public__auto_billing_configurations__public_id %}
 System public ID
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__organization_id %}
+{% docs stg_deel_public__auto_billing_configurations__organization_id %}
 Reference to `organizations` table
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__payment_method_id %}
+{% docs stg_deel_public__auto_billing_configurations__payment_method_id %}
 Reference to `payment_method` table
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__include_group_id %}
+{% docs stg_deel_public__auto_billing_configurations__include_group_id %}
 ID of the group to filter by
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__sender_legal_entity_id %}
+{% docs stg_deel_public__auto_billing_configurations__sender_legal_entity_id %}
 Custom sender legal entity, used if bill needs to send the statements from a different legal entity, by default `NULL` sender legal entity will pick the Deel US entity
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__notification_type %}
+{% docs stg_deel_public__auto_billing_configurations__notification_type %}
 Used to define which way to notify the client or csm with
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__local_collection_country %}
+{% docs stg_deel_public__auto_billing_configurations__local_collection_country %}
 Indicates the country related to the local collection meaning a custom sender legal entity is used and the payment statement needs VAT added
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__include_group_type %}
+{% docs stg_deel_public__auto_billing_configurations__include_group_type %}
 Allows to select how to filter the invoices to bill
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__emails %}
+{% docs stg_deel_public__auto_billing_configurations__emails %}
 List of email addresses to send an email if the notification type is `EMAIL`
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__include_contract_types %}
+{% docs stg_deel_public__auto_billing_configurations__include_contract_types %}
 Allows to filter invoices by contract type
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__include_currencies %}
+{% docs stg_deel_public__auto_billing_configurations__include_currencies %}
 Currencies of the invoices to be filtered
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__billing_schedule_frequency %}
+{% docs stg_deel_public__auto_billing_configurations__billing_schedule_frequency %}
 `frequency` from `billing_schedule`
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__billing_schedule_type %}
+{% docs stg_deel_public__auto_billing_configurations__billing_schedule_type %}
 `type` from `billing_schedule`
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__billing_schedule_day_of_month %}
+{% docs stg_deel_public__auto_billing_configurations__billing_schedule_day_of_month %}
 `dayOfMonth` from `billing_schedule`
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__billing_schedule_day_of_week %}
+{% docs stg_deel_public__auto_billing_configurations__billing_schedule_day_of_week %}
 `dayOfWeek` from `billing_schedule`
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__include_legal_entities %}
+{% docs stg_deel_public__auto_billing_configurations__include_legal_entities %}
 List of legal entities to select invoices from
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__created_at %}
-
+{% docs stg_deel_public__auto_billing_configurations__created_at %}
+Timestamp when the record was created
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__updated_at %}
-
+{% docs stg_deel_public__auto_billing_configurations__updated_at %}
+Timestamp when the record was last updated
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__deleted_at %}
-
+{% docs stg_deel_public__auto_billing_configurations__deleted_at %}
+Timestamp when the record was soft-deleted
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations___fivetran_synced %}
-
+{% docs stg_deel_public__auto_billing_configurations___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations___fivetran_deleted %}
-
+{% docs stg_deel_public__auto_billing_configurations___fivetran_deleted %}
+Whether or not the record is deleted via Fivetran
 {% enddocs %}
 
-{% docs deel_public__auto_billing_configurations__billing_schedule %}
+{% docs stg_deel_public__auto_billing_configurations__billing_schedule %}
 Context regarding when to create the statements (e.g. `{type: 'SPECIFIC_DAY', day: 25}` or `{type: 'LAST_DAY_OF_MONTH'}`)
 {% enddocs %}
 
@@ -3506,88 +3506,195 @@ Status of change request field
 
 # stg_deel_public__advance_eligibility_intervals
 
-{% docs deel_public__advance_eligibility_intervals__eligibility_check_id %}
+{% docs stg_deel_public__advance_eligibility_intervals__eligibility_check_id %}
 Id of eligibility check.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__contractor_id %}
+{% docs stg_deel_public__advance_eligibility_intervals__contractor_id %}
 Link to profile table where profile_type = 'contractor'.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__contract_id %}
+{% docs stg_deel_public__advance_eligibility_intervals__contract_id %}
 Link to contracts table.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__client_name %}
+{% docs stg_deel_public__advance_eligibility_intervals__client_name %}
 Name of client.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__contract_type %}
+{% docs stg_deel_public__advance_eligibility_intervals__contract_type %}
 Type of contract.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__current_payment_cycle_length %}
+{% docs stg_deel_public__advance_eligibility_intervals__current_payment_cycle_length %}
 Contract payment cycle at the moment of eligibility check.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__max_payment_cycle_length_threshold %}
+{% docs stg_deel_public__advance_eligibility_intervals__max_payment_cycle_length_threshold %}
 Payment cycle threshold defined by eligibility rules.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__payments_count %}
+{% docs stg_deel_public__advance_eligibility_intervals__payments_count %}
 The number of payments contractor received.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__min_payments_threshold %}
+{% docs stg_deel_public__advance_eligibility_intervals__min_payments_threshold %}
 The number of payments threshold defined by eligibility rules.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__has_eligible_cycle_length %}
+{% docs stg_deel_public__advance_eligibility_intervals__has_eligible_cycle_length %}
 True if payment cycle ≤ 1 month.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__has_payment_continuity %}
+{% docs stg_deel_public__advance_eligibility_intervals__has_payment_continuity %}
 True if contractor is in continuous engagement with their organization for at least 2 months. The 2 months period starts from the first payment start date, not contract creation. 
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__is_eligible_contract_type %}
+{% docs stg_deel_public__advance_eligibility_intervals__is_eligible_contract_type %}
 True if contractor is on a fixed or PAYG contract (if PAYG, must be time-based).
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__is_not_pending_termination %}
+{% docs stg_deel_public__advance_eligibility_intervals__is_not_pending_termination %}
 True if contract was not terminated or pending termination. If pending termination, the termination date should be at least 1 cycle out.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__is_eligible_organization %}
+{% docs stg_deel_public__advance_eligibility_intervals__is_eligible_organization %}
 True if organization is not on the blacklist for Deel Advance.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__is_contract_eligible_for_advance %}
+{% docs stg_deel_public__advance_eligibility_intervals__is_contract_eligible_for_advance %}
 Sums up (logical AND) all contract related criteria — the ones that are grouped under contract property. If all criteria are true, then it is true. If at least one is false, then it is false.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__is_kyc_verified %}
+{% docs stg_deel_public__advance_eligibility_intervals__is_kyc_verified %}
 True if contractor is KYC verified.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__contract_end_at %}
+{% docs stg_deel_public__advance_eligibility_intervals__contract_end_at %}
 Timestamp when contract ends.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__created_at %}
+{% docs stg_deel_public__advance_eligibility_intervals__created_at %}
 Timestamp when eligibility check was initiated.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__validity_start_at %}
+{% docs stg_deel_public__advance_eligibility_intervals__validity_start_at %}
 Timestamp when contractor became eligible for advance.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__validity_end_at %}
+{% docs stg_deel_public__advance_eligibility_intervals__validity_end_at %}
 Timestamp when eligibility for advance ended. Open rows (validity_end = NULL) would describe currently eligible contractors, closed rows intervals of eligibility that happened in the past.
 {% enddocs %}
 
-{% docs deel_public__advance_eligibility_intervals__last_checked_at %}
+{% docs stg_deel_public__advance_eligibility_intervals__last_checked_at %}
 Check can be initiated several times for contractor. Timestamp when last check was initiated.
+{% enddocs %}
+
+{% docs stg_deel_public__advance_eligibility_intervals__updated_at %}
+Timestamp the record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__advance_eligibility_intervals___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__advance_eligibility_intervals__last_check_details %}
+JSON blob of details of latest eligibility check
+{% enddocs %}
+
+
+# stg_deel_public__advances
+
+{% docs stg_deel_public__advances__advance_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__advances__profile_id %}
+References public.profile.id where profile_type = 'contractor'
+{% enddocs %}
+
+{% docs stg_deel_public__advances__contract_id %}
+References public.contract.id
+{% enddocs %}
+
+{% docs stg_deel_public__advances__automation_rule_id %}
+References public.automationrules.id
+{% enddocs %}
+
+{% docs stg_deel_public__advances__status %}
+status: new, pending, declined, active, overdue, lost, paid
+{% enddocs %}
+
+{% docs stg_deel_public__advances__approval_required_reason %}
+reason that manual approval is required
+{% enddocs %}
+
+{% docs stg_deel_public__advances__limit_version %}
+version of the limit calculation strategy used
+{% enddocs %}
+
+{% docs stg_deel_public__advances__tos_version %}
+version of the terms of service the user accepted to request the Advance
+{% enddocs %}
+
+{% docs stg_deel_public__advances__limit_amount %}
+maximum advance amount that was available at the moment of request
+{% enddocs %}
+
+{% docs stg_deel_public__advances__purchased_amount %}
+Total amount the user has to repay in contract's currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__advance_amount %}
+Total the user would like to borrow in contract's currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__discount_rate %}
+Rate of cost of the advance
+{% enddocs %}
+
+{% docs stg_deel_public__advances__discount_amount %}
+Total cost of the advance for the user in contract's currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__agreed_at %}
+timestamp when contractor agreed advance contract
+{% enddocs %}
+
+{% docs stg_deel_public__advances__pending_at %}
+timestamp when advance sent to review
+{% enddocs %}
+
+{% docs stg_deel_public__advances__approved_at %}
+timestamp when advance approved
+{% enddocs %}
+
+{% docs stg_deel_public__advances__settled_at %}
+timestamp when advance is settled
+{% enddocs %}
+
+{% docs stg_deel_public__advances__declined_at %}
+timestamp when advance is declined
+{% enddocs %}
+
+{% docs stg_deel_public__advances__due_date %}
+timestamp when advance should be repaid
+{% enddocs %}
+
+{% docs stg_deel_public__advances__created_at %}
+Timestamp when the advance record was created
+{% enddocs %}
+
+{% docs stg_deel_public__advances__updated_at %}
+Timestamp when the advance record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__advances___fivetran_deleted %}
+Whether or not the record has been deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__advances___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
 {% enddocs %}
 
 
@@ -5144,6 +5251,606 @@ Timestamp of when the record was created
 
 {% docs stg_deel_public__invoice_data_dumps__updated_at %}
 Timestamp of when the record was last updated
+{% enddocs %}
+
+
+# stg_deel_public__transactions
+
+{% docs stg_deel_public__transactions__transaction_id %}
+PRimary key
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__profile_id %}
+References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__contract_id %}
+References public.contract.id
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__advance_id %}
+References public.advances.id
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__item_id %}
+optional id of any entity related to transaction Invoice->id | Profile->id | uuid
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__deel_card_tx_id %}
+transaction id from deel cards DB
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__repayment_id %}
+References public.repayments.id
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__transaction_type %}
+pay in or pay out type of transaction
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__currency %}
+currency of transaction
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__pending %}
+true if this transaction is still pending and was not completed yet
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__amount %}
+amount in USD
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__completed_at %}
+Timestamp when transaction is completed
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__created_at %}
+Timestamp when the transaction record was created
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__updated_at %}
+Timestamp when the transaction record was last updated 
+{% enddocs %}
+
+{% docs stg_deel_public__transactions__deleted_at %}
+Timestamp when the transaction record was soft-deleted
+{% enddocs %}
+
+{% docs stg_deel_public__transactions___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_public__invoice
+
+{% docs stg_deel_public__invoice__invoice_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__contract_id %}
+References public.contract.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__contractor_profile_id %}
+References public.profile.id for contractor profile type
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__profile_id %}
+References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__root_invoice_id %}
+when not null, this is the root invoice when part of a mass-payment invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__transaction_id %}
+Reference to transaction table (incoming transaction for client balance), public.transaction.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__contractor_tx_id %}
+Reference to transaction table (outgoing transaction to contractor balance), public.transaction.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__organization_id %}
+References public.organization.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__team_id %}
+References public.teams.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__eor_team_id %}
+References public.teams.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_method_id %}
+References public.paymentmethods.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__organization_payment_terms_id %}
+referencing the organization payment terms used to calculate the statement due date, public.organization_payment_terms.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__reactivated_invoice_id %}
+id of new invoice created on reactivation
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__automation_rule_id %}
+References public.automationrules.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__autopay_rule_id %}
+References public.automationrules.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__invoice_oid %}
+alphanumeric id (also used as slug name for invoice)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__autopilot_root_invoice_id %}
+
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__recipient_legal_entity_id %}
+Legal entity id of invoice recipient, public.legalentities.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__moved_to_processing_by_user_id %}
+References public.users.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__sender_legal_entity_id %}
+Legal entity id of invoice sender, public.legalentities.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__proof_of_payment_file_id %}
+References public.files.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__shield_msa_invoice_id %}
+
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__user_rates %}
+exchange rates that will cover/hide exchange fees
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__preserve %}
+when true this invoice won’t be invalidated
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__source_of_revenue %}
+If revenue is from invoice total or only certain items on it
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_auto %}
+
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__skip_releasing_balance %}
+Whether or not to skip releasing balance
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_sealed %}
+Whether or not the invoice is sealed
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__shield_is_prepared %}
+Whether or not shield is prepared
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__sharing_enabled %}
+boolean to specify whether the payment sharing feature is enabled
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__shield_exchange_fee %}
+shield exchange fee determined by payment method currency
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__can_release_funds %}
+boolean to specify whether the invoice funds can be released to the invoice beneficiary
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__skipped_reason %}
+The reason why an invoice was skipped
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_organization_payment %}
+to easily filter root invoices containing only global organization invoices and are not related to any specific team
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__sub_total %}
+sum of the amounts of hourly and service reports
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__total_tax %}
+sum of line level taxes associated with hourly and service reports (in line_item_taxes table)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__type %}
+Invoice type
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__status %}
+invoice status: 
+pending - waiting for payment, 
+preprocessing - in process of payment processing - paid but not yet confirmed, 
+paid - payment received, 
+cancelled - cancelled invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__shield_shielded_status %}
+
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__amount %}
+subTotal + totalTax: sum of the hourly and service report amounts and corresponding line level taxes
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_amount %}
+payment amount in the payment currency
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__actual_amount_paid %}
+amount received in the payment currency
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__currency %}
+currency to use for invoice (contract currency)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_currency %}
+currency to use for receipts (client paid)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__exchange_fee %}
+exchange fee detrmined by invoice and payment currencies
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__fee %}
+fee related to Invoice->payment_method, setting on pay for invoice (one of Invoice->paymentFees value)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__deel_fee %}
+fees to pay to deel (in USD)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_method_fees %}
+Fees associated with payment method
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_method %}
+method used to pay for this invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__external_transaction_id %}
+External payment system transaction id from stripe | paypal | wire transfer ref
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__approval_required_reason %}
+Reason for approval being required
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__refund_for %}
+this invoice refunds the invoice with the mentioned id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__due_date %}
+timestamp when invoice is due
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__issued_at %}
+Timestamp when the invoice was issued
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__paid_at %}
+timestamp when client paid
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_paid %}
+Whether or not the invoice is paid
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__released_by_date %}
+when the contractor money is released
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__beneficiary_details %}
+Details of the beneficiary
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__money_received_at %}
+timestamp when we received actual payment
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__period_end %}
+End of the period
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__period_start %}
+Start of the period
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_processed_at %}
+timestamp when we moved the invoice to paid but it is possible that deel has not received the money yet
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__processed_at %}
+date when the invoice was processed, it can happen when the invoice is paid or before Deel receives the funds if it is trusted to receive the money later on. The invoice processing step means that any business logic to release the invoice goods is triggered, it usually means allowing releasing the invoice funds when the invoice is due regardless of client payment status
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_early_paid %}
+is invoice was early paid to contractor
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_paid_to_contractor %}
+true when money from invoice payment paid to contractor
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__adjustment %}
+extra amount adjustment
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__filename %}
+custom filename to use
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__ref %}
+external invoice reference
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__charge_back %}
+Timestamp of charge back
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__terminate_contract_after_payment %}
+indicate whethere to terminate contarct after payment or not
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__description %}
+Extra text description to show in list
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__cancellation_reason %}
+Reason for invoice cancellation
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__cancelled_at %}
+Timestamp when the invoice was cancelled
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__currency_rates %}
+currency exchange rate when this invoice was created
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_fees %}
+list of all related fees (deel, wire transfer etc)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__exchange_fees %}
+list of all payment exchange fees
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__fx_fees_params %}
+Exchange fees parameters
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__created_at %}
+Timestamp when the invoice record was created
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__updated_at %}
+Timestamp when the invoice record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__deleted_at %}
+Timestamp when the invoice record was soft-deleted
+{% enddocs %}
+
+{% docs stg_deel_public__invoice___fivetran_deleted %}
+Whether or not the record is deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__invoice___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_public__repayments
+
+{% docs stg_deel_public__repayments__repayment_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__advance_id %}
+References public.advances.id
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__advance_external_repayment_id %}
+References public.advance_external_repayments.id
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__left_to_pay %}
+Left to pay
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__currency_rates %}
+JSON of currency exchange rates
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__created_at %}
+Timestamp when the repayments record was created
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__updated_at %}
+Timestamp when the repayments record was last updated
+{% enddocs %}
+
+
+# stg_deel_public__pro_rata_payments
+
+{% docs stg_deel_public__pro_rata_payments__payment_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__profile_id %}
+References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__calculation_type %}
+calculation type: 
+work_days - working days
+calendar_days - all days 
+custom_amount - custom amount of pro rata
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__type %}
+pro rata payment type: 
+first_payment - first payment
+final_payment - last payment
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__filename %}
+filename of attachment
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__custom_amount %}
+pro rata custom amount
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__cycle_work_days %}
+days worked in cycle
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__remaining_days %}
+remaining working days in cycle
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__daily_rate %}
+contract work daily rate
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__total %}
+total amount by working days
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__work_week_start %}
+start day of work week
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__work_week_end %}
+end day of work week
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__original_cycle_start %}
+start of original working cycle
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__cycle_start %}
+start of working cycle
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__cycle_end %}
+end of working cycle
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pro_rata_payments__updated_at %}
+Timestamp when the record was last updated
+{% enddocs %}
+
+
+# stg_deel_public__automation_approval_results
+
+{% docs stg_deel_public__automation_approval_results__automation_approval_result_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__rule_id %}
+References public.automationrules.id
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__resource_id %}
+Reference to the resource where the automation was ran on, it could be an invoice, advance, payment notification and so on
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__previous_payment_id %}
+Payment id of the previous payment
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__previous_payment_status %}
+Payment status of the previous payment
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__last_payment_attempt_status %}
+Status of the last payment attempt
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__limit_in_usd %}
+Limit in USD
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__payment_amount_in_usd %}
+Payment amount in USD
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__is_success %}
+If the automation approval was successful or not
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__rejection_reason %}
+Message explaining why the automation was rejected
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__is_previous_invoice_paid_or_first_time %}
+Whether or not the previous invoice was paid or was first time
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__has_at_least_one_child_invoice %}
+Whether or not there is at least one child invoice
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__has_eor_in_team %}
+Whether or not eor is in team
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__has_final_payments %}
+Whether or not has final payments
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__has_only_one_team %}
+Whether or not has only one team
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__is_first_attempt_or_last_attempt_succeeded %}
+Whether or not first attempt or last attempt succeeded
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__is_root_invoice %}
+Whether or not is root invoice
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__updated_at %}
+Timestamp when the record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results__deleted_at %}
+Timestamp when the record was soft-deleted
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__automation_approval_results___fivetran_deleted %}
+Whether or not the record was deleted via Fivetran
 {% enddocs %}
 
 
