@@ -1,6 +1,6 @@
 {{ config(
-    materialized = "table",
-    tags = ["adhoc"]
+    materialized = 'table',
+    tags = ['daily']
 ) }}
 
 with cte_my_date as (
@@ -19,7 +19,11 @@ final as (
         weekofyear(my_date) as week_of_year,
         day(my_date) as day,
         dayofweek(my_date) as day_of_week,
-        dayofyear(my_date) as day_of_year
+        dayofyear(my_date) as day_of_year,
+        {{ is_last_day_or_now('week') }},
+        {{ is_last_day_or_now('month') }},
+        {{ is_last_day_or_now('quarter') }},
+        {{ is_last_day_or_now('year') }}
     from cte_my_date
     order by 1 asc
 )
