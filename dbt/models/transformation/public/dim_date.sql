@@ -5,7 +5,7 @@
 
 with cte_my_date as (
     select dateadd(day, seq4(), '2018-01-01 00:00:00') as my_date
-    from table(generator(rowcount=>4748))
+    from table(generator(rowcount => 4748))
 ),
 
 final as (

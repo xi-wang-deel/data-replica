@@ -208,6 +208,7 @@ final as (
         utm_campaign,
         utm_content,
         utm_term,
+        utm_place,
 
         -- Other touchpoint info
         referrer,

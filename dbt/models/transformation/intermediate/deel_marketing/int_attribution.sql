@@ -42,6 +42,7 @@ select
     prospects.utm_campaign,
     prospects.utm_content,
     prospects.utm_term,
+    prospects.utm_place,
     prospects.referrer,
     prospects.salesforce_campaign_name,
     prospects.lead_source,
@@ -60,6 +61,7 @@ select
     opportunities.opportunity_name,
     opportunities.opportunity_type,
     opportunities.stage_name,
+    opportunities.product_code_list,
 
     -- Numerics
     prospects.days_since_last_touch,
