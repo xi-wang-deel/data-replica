@@ -35,6 +35,8 @@ final as (
         d.date,
         d.is_month_last_day_or_now,
         pc.plugin_installation_id,
+        pc.status,
+        pc.app_name,
         pc.organization_id
     from
         date_spine as d
