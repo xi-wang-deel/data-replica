@@ -51,3 +51,88 @@ models:
       - name: csm_call_time
         description: |
           {{ doc("int_eor_termination_upsell__csm_call_time") }}
+
+  - name: int_eor_revenues
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics team
+      
+      Slack Channel ID: C04SEHYPA85
+
+      Intermediate model consolidating "base" data on EOR Contracts
+
+    columns:
+      - name: invoice_id
+        description: {{ doc("invoice_id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: int_eors
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating data on EOR entities
+
+    columns:
+      - name: eor_id
+        tests:
+          - unique
+          - not_null
+
+  - name: int_eor_management_commissions
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating management commissions for EOR contracts
+
+    columns:
+      - name: eor_contract_id
+        tests:
+          - unique
+          - not_null
+
+  - name: int_eor_expected_pay_dates
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating expected pay dates per EOR
+
+    columns:
+      - name: eor_id
+        tests:
+          - unique
+          - not_null
+
+  - name: int_eor_country_data
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating data per EOR country
+
+    columns:
+      - name: country_data_id
+        tests:
+          - unique
+          - not_null
+
+  - name: int_eor_contract_requirements
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating contract requirements data per EOR contract
+
+    columns:
+      - name: eor_contract_id
+        tests:
+          - unique
+          - not_null
