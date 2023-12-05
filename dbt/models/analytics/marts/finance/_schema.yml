@@ -933,3 +933,11 @@ models:
       - name: payment_amount
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: invoice_amount_usd_todays_fx_rate
+        description: |
+          {{ doc("int_shield_deposit_liabilities__invoice_amount_usd_todays_fx_rate") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_shield_deposit_liabilities__fx_rate") }}

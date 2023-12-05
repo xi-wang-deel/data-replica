@@ -82,8 +82,44 @@ final as (
 
     select *
     from gp
+),
+
+forex as (
+    select
+        fx_rate,
+        conversion_date,
+        to_currency
+    from {{ ref('int_forex') }}
+    where date_trunc(day, conversion_date) = current_date()
 )
+
 select
-    {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'hourly_report_id']) }} as deposits_liability_key,
-    *
-from final
+    -- IDs
+    {{ dbt_utils.generate_surrogate_key(['f.contract_id' , 'f.invoice_id','f.invoice_amount', 'f.hourly_report_id']) }} as deposits_liability_key,
+    f.contract_id,
+    f.contract_oid,
+    f.invoice_id,
+    f.organization_id,
+    f.legal_entity_id,
+    -- Strings
+    f.organization_name,
+    f.legal_entity_name,
+    f.type,
+    f.payment_currency,
+    f.deposit_currency,
+    f.transaction_type,
+
+    -- Numerics
+    f.payment_amount,
+    f.invoice_amount,
+    round((f.invoice_amount / fx.fx_rate), 2) as invoice_amount_usd_todays_fx_rate,
+    fx.fx_rate,
+    -- Booleans
+
+    -- Dates
+    f.transacted_date
+    -- Timestamps
+
+from final as f
+    inner join forex as fx
+        on f.deposit_currency = fx.to_currency

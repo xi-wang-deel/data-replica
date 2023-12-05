@@ -609,3 +609,10 @@ date timestamp of transaction payout
 "Surrogate key generated from contract_id and invoice_id"
 {% enddocs %}
 
+{% docs int_shield_deposit_liabilities__invoice_amount_usd_todays_fx_rate %}
+this field converts invoice amount to a USD amount by dividing todays USD rate for that specific currency
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__fx_rate %}
+daily fx rate which is generated from int_forex model
+{% enddocs %}
