@@ -191,6 +191,27 @@ view: fact_organization_daily {
     description: "Number of EOR contracts migrated to GP for an organization on a given day, we utilize the migration date to capture this activity"
   }
 
+  dimension: engage_plugins_active {
+    group_label: "Product Usage Dimensions"
+    type: number
+    sql: ${TABLE}.engage_plugins_active ;;
+    description: "Number of Deel Engage Plugins active"
+  }
+
+  dimension: equities_created {
+    group_label: "Product Usage Dimensions"
+    type: number
+    sql: ${TABLE}.equities_created ;;
+    description: "Number of Equity records created in the specified period"
+  }
+
+  dimension: api_calls_requested {
+    group_label: "Product Usage Dimensions"
+    type: number
+    sql: ${TABLE}.api_calls_requested ;;
+    description: "Number of API calls made by an organization on a given day"
+  }
+
   dimension: benefits_active {
     group_label: "Contract Add-on Dimensions"
     type: number

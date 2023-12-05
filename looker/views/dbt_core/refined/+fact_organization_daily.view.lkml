@@ -79,6 +79,27 @@ view: +fact_organization_daily {
       description: "Count of PEO contracts active for an organization on a given day"
     }
 
+    measure: count_engage_plugins_active {
+      group_label: "Product Usage Measures"
+      type: sum
+      sql: ${TABLE}.engage_plugins_active ;;
+      description: "Count of Deel Engage Plugins active"
+    }
+
+    measure: count_equities_created {
+      group_label: "Product Usage Measures"
+      type: sum
+      sql: ${TABLE}.equities_created ;;
+      description: "Count of Equity records created in the specified period"
+    }
+
+    measure: count_api_calls_requested {
+      group_label: "Product Usage Measures"
+      type: sum
+      sql: ${TABLE}.api_calls_requested ;;
+      description: "Count of API calls made by an organization on a given day"
+    }
+
     measure: count_benefits_active {
       group_label: "Contract Add-on Measures"
       type: sum
@@ -573,6 +594,69 @@ view: +fact_organization_daily {
         {% endif %} ;;
   }
 
+
+
+  dimension: engage_plugins_active_eow {
+    group_label: "Contract Measures"
+    hidden: yes
+    type: number
+    sql: iff(${is_week_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
+    description: "Number of contracts active for an organization on the last day of a given week, or the current day"
+  }
+
+  dimension: engage_plugins_active_eom {
+    group_label: "Contract Measures"
+    hidden: yes
+    type: number
+    sql: iff(${is_month_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
+    description: "Number of contracts active for an organization on the last day of a given month, or the current day"
+  }
+
+  dimension: engage_plugins_active_eoq {
+    group_label: "Contract Measures"
+    hidden: yes
+    type: number
+    sql: iff(${is_quarter_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
+    description: "Number of contracts active for an organization on the last day of a given quarter, or the current day"
+  }
+
+  dimension: engage_plugins_active_eoy {
+    group_label: "Contract Measures"
+    hidden: yes
+    type: number
+    sql: iff(${is_year_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
+    description: "Number of contracts active for an organization on the last day of a given year, or the current day"
+  }
+
+  measure: count_enage_plugins_active_dynamic {
+    group_label: "Product Usage Measures"
+    label: "{%
+    if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Count Engage Plugins Active EOQ{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Count Engage Plugins Active EOY{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Monthly' %}Count Engage Plugins Active EOM{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Weekly' %}Count Engage Plugins Active EOW{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Daily' %}Count Engage Plugins Active{%
+    else %}Count Engage Plugins Active Dynamic{%
+    endif %}"
+    type: sum
+    description: "Dynamic field to select either engage plugins active by day, end of week (EOW), EOM, EOQ, and EOY"
+    sql:
+        {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
+          ${engage_plugins_active}
+        {% elsif parameters.date_granularity_param._parameter_value == 'Weekly' %}
+          ${engage_plugins_active_eow}
+        {% elsif parameters.date_granularity_param._parameter_value == 'Monthly' %}
+          ${engage_plugins_active_eom}
+        {% elsif parameters.date_granularity_param._parameter_value == 'Quarterly' %}
+          ${engage_plugins_active_eoq}
+        {% elsif parameters.date_granularity_param._parameter_value == 'Yearly' %}
+          ${engage_plugins_active_eoy}
+        {% else %}
+          ${engage_plugins_active}
+        {% endif %} ;;
+  }
+
+
 #}
 
 
@@ -616,6 +700,18 @@ view: +fact_organization_daily {
       label: "Contracts Active"
       value: "contracts_active"
     }
+    allowed_value: {
+      label: "Equities Created"
+      value: "equities_created"
+    }
+    allowed_value: {
+      label: "API Requests"
+      value: "api_requests"
+    }
+    allowed_value: {
+      label: "Engage Plugins Active"
+      value: "enagge_plugins_active"
+    }
   }
 
   measure: kpi_dynamic {
@@ -629,6 +725,9 @@ view: +fact_organization_daily {
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'organizations_active' %}Organizations Active{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'gp_migrations' %}GP Migrations{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'contracts_active' %}Contracts Active{%
+    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'equities_created' %}Equities Created{%
+    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'api_requests' %}API Requests{%
+    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'enagge_plugins_active' %}Engage Plugins Active{%
     else %}KPI Dynamic{%
     endif %}"
     type: number
@@ -650,6 +749,12 @@ view: +fact_organization_daily {
         ${count_eor_contracts_gp_migrated}
       {% elsif fact_organization_kpi_selector._parameter_value == "contracts_active" %}
         ${count_contracts_active_dynamic}
+      {% elsif fact_organization_kpi_selector._parameter_value == "equities_created" %}
+        ${count_equities_created}
+      {% elsif fact_organization_kpi_selector._parameter_value == "api_requests" %}
+        ${count_api_calls_requested}
+      {% elsif fact_organization_kpi_selector._parameter_value == "enagge_plugins_active" %}
+        ${count_enage_plugins_active_dynamic}
       {% else %}
         ${sum_revenue_usd}
       {% endif %} ;;
@@ -681,6 +786,24 @@ view: +fact_organization_daily {
     ;;
   }
 
+  dimension_group: selected_reference_date {
+    type: time
+    timeframes: [raw,hour,date,week,month,month_name,month_num,year,hour_of_day,day_of_week_index,day_of_month,day_of_year]
+    sql: {% date_start parameters.select_reference_date_advanced %} ;;
+  }
+
+  dimension: selected_reference_date_month_of_quarter_advanced {
+    type: number
+    hidden: yes
+    sql:
+      CASE
+        WHEN ${selected_reference_date_month_num} IN (1,4,7,10) THEN 1
+        WHEN ${selected_reference_date_month_num} IN (2,5,8,11) THEN 2
+        ELSE 3
+      END
+    ;;
+  }
+
   dimension: is_to_date_advanced {
     hidden: yes
     type: yesno
@@ -689,15 +812,15 @@ view: +fact_organization_daily {
       {% else %}
         {% if parameters.apply_to_date_filter_advanced._parameter_value == 'true' %}
           {% if parameters.select_timeframe_advanced._parameter_value == 'week' %}
-            ${date_day_of_week_index} <= ${parameters.current_timestamp_advanced_day_of_week_index}
+            ${date_day_of_week_index} <= ${selected_reference_date_day_of_week_index}
           {% elsif parameters.select_timeframe_advanced._parameter_value == 'day' %}
-            ${date_hour_of_day} <= ${parameters.current_timestamp_advanced_hour_of_day}
-          {% elsif parameters.select_dynamic_timeframe_advanced._parameter_value == 'quarter' %}
-            ${created_month_of_quarter_advanced} <= ${parameters.current_timestamp_month_of_quarter_advanced}
+            ${date_hour_of_day} <= ${selected_reference_date_hour_of_day}
+          {% elsif parameters.select_timeframe_advanced._parameter_value == 'quarter' %}
+            ${created_month_of_quarter_advanced} <= ${selected_reference_date_month_of_quarter_advanced}
           {% elsif parameters.select_timeframe_advanced._parameter_value == 'year' %}
-            ${date_day_of_year} <= ${parameters.current_timestamp_advanced_day_of_year}
+            ${date_day_of_year} <= ${selected_reference_date_day_of_year}
           {% else %}
-            ${date_day_of_month} <= ${parameters.current_timestamp_advanced_day_of_month}
+            ${date_day_of_month} <= ${selected_reference_date_day_of_month}
           {% endif %}
         {% else %} true
         {% endif %}
