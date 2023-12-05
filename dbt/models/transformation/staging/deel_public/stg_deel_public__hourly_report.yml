@@ -3,17 +3,155 @@ version: 2
 models:
   - name: stg_deel_public__hourly_report
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
 
       Staging model for deel_public.hourly_report source.
+      These records are line items for invoices
 
     columns:
       - name: hourly_report_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_public__hourly_report__hourly_report_id") }}
         tests:
           - unique
           - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__invoice_id") }}
+
+      - name: shield_source_invoice_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__shield_source_invoice_id") }}
+
+      - name: shield_source_contract_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__shield_source_contract_id") }}
+
+      - name: reporter_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reporter_profile_id") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reviewer_profile_id") }}
+
+      - name: remover_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__remover_profile_id") }}
+
+      - name: deposit_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deposit_id") }}
+
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__payment_cycle_id") }}
+
+      - name: recurring_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__recurring_report_id") }}
+
+      - name: invoice_report_category_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__invoice_report_category_id") }}
+
+      - name: service_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__service_report_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__hourly_report__description") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__hourly_report__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__hourly_report__currency") }}
+
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public__hourly_report__filename") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_public__hourly_report__title") }}
+
+      - name: review_reason
+        description: |
+          {{ doc("stg_deel_public__hourly_report__review_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__hourly_report__type") }}
+
+      - name: delete_reason
+        description: |
+          {{ doc("stg_deel_public__hourly_report__delete_reason") }}
+
+      - name: bonus_amount
+        description: |
+          {{ doc("stg_deel_public__hourly_report__bonus_amount") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__hourly_report__amount") }}
+
+      - name: total
+        description: |
+          {{ doc("stg_deel_public__hourly_report__total") }}
+
+      - name: revenue
+        description: |
+          {{ doc("stg_deel_public__hourly_report__revenue") }}
+
+      - name: deel_commission
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deel_commission") }}
+
+      - name: is_confirmed
+        description: |
+          {{ doc("stg_deel_public__hourly_report__is_confirmed") }}
+
+      - name: was_amount_edited
+        description: |
+          {{ doc("stg_deel_public__hourly_report__was_amount_edited") }}
+
+      - name: reported_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reported_at") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reviewed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deleted_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__hourly_report___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hourly_report___fivetran_synced") }}
+
+      - name: accounting_integrations_data
+        description: |
+          {{ doc("stg_deel_public__hourly_report__accounting_integrations_data") }}

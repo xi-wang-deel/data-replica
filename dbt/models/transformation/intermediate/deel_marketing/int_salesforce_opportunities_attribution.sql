@@ -28,6 +28,7 @@ opportunities as (
         opportunity_name,
         opportunity_type,
         stage_name,
+        product_code_list,
         opportunity_created_at,
         sales_qualified_date,
         opportunity_close_date,
@@ -57,6 +58,7 @@ touchpoints_opportunities as (
         opportunities.opportunity_name,
         opportunities.opportunity_type,
         opportunities.stage_name,
+        opportunities.product_code_list,
         opportunities.opportunity_created_at,
         opportunities.sales_qualified,
         opportunities.closed_won,
@@ -144,6 +146,7 @@ final as (
         opportunity_name,
         opportunity_type,
         stage_name,
+        product_code_list,
 
         -- Numerics
         fifty_fifty_multiplier,

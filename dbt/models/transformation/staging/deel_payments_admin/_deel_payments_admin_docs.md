@@ -36,6 +36,22 @@ An external PSP identifier, used for manual reconciliation and investigation, op
 Status of the payment part
 {% enddocs %}
 
+{% docs stg_deel_payments_admin__payment_request_parts__automation_status %}
+The status of payment request automation
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_request_parts__automation_result_message %}
+Returned message from request automation
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_request_parts__automation_result_name %}
+Returned result name from request automation
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_request_parts__automation_result_reason %}
+Returned result reason from request automation
+{% enddocs %}
+
 {% docs stg_deel_payments_admin__payment_request_parts__amount %}
 Amount to be paid by this particular `payment_request_part`, calculated as `PaymentRequest.amount * payment_request_part.funds_distribution / 100`
 {% enddocs %}
@@ -56,16 +72,12 @@ Flag to denote if the payment part was manually paid
 Timestamp to denote when the payment part was created
 {% enddocs %}
 
-{% docs stg_deel_payments_admin__payment_request_parts__initiated_at %}
-Timestamp to denote when the payment part was initiated by API
-{% enddocs %}
-
 {% docs stg_deel_payments_admin__payment_request_parts__updated_at %}
 Timestamp to denote when the payment part was updated
 {% enddocs %}
 
-{% docs stg_deel_payments_admin__payment_request_parts__deleted_at %}
-Timestamp to denote when the payment part was deleted
+{% docs stg_deel_payments_admin__payment_request_parts__initiated_at %}
+Timestamp to denote when the payment part was initiated by API
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_request_parts__execution_date %}
@@ -74,6 +86,10 @@ The date when the payment_request_part should be executed to reach the beneficia
 
 {% docs stg_deel_payments_admin__payment_request_parts__beneficiary_details %}
 <b>SENSITIVE</b> JSON with all the requirements related to the beneficiary destination account that will be passed to the payment provider, the requirements can vary depending on the provider
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_request_parts__automation_result %}
+JSON with automation result
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_request_parts__debtor_details %}
@@ -92,25 +108,6 @@ The date when the payment_request_part should be executed to reach the beneficia
 <b>SENSITIVE</b> JSON with the payment provider response after the payment request was initiated
 {% enddocs %}
 
-{% docs stg_deel_payments_admin__payment_request_parts__automation_status %}
-The status of payment request automation
-{% enddocs %}
-
-{% docs stg_deel_payments_admin__payment_request_parts__automation_result_message %}
-Returned message from request automation
-{% enddocs %}
-
-{% docs stg_deel_payments_admin__payment_request_parts__automation_result_name %}
-Returned result name from request automation
-{% enddocs %}
-
-{% docs stg_deel_payments_admin__payment_request_parts__automation_result_reason %}
-Returned result reason from request automation
-{% enddocs %}
-
-{% docs stg_deel_payments_admin__payment_request_parts__automation_result %}
-JSON with automation result
-{% enddocs %}
 
 # stg_deel_payments_admin__payment_requests
 
@@ -256,4 +253,31 @@ Timestamp when the record was deleted
 
 {% docs stg_deel_payments_admin__payment_requests__debtor_details %}
 <b>SENSITIVE</b> JSON with the debtor account details (Usually a deel account) where the money will be deducted, the format is defined by the payment provider
+{% enddocs %}
+
+
+# stg_deel_payments_admin__payout_packages
+
+{% docs stg_deel_payments_admin_payout_packages__payout_package_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_payments_admin_payout_packages__reference %}
+ID (cuid) of the related record in the employment.PayoutPackage table
+{% enddocs %}
+
+{% docs stg_deel_payments_admin_payout_packages__package_name %}
+Name of the payout package
+{% enddocs %}
+
+{% docs stg_deel_payments_admin_payout_packages__is_ocp %}
+Custom boolean field. True if name has "OCP" substring.
+{% enddocs %}
+
+{% docs stg_deel_payments_admin_payout_packages__created_at %}
+When payout package is created
+{% enddocs %}
+
+{% docs stg_deel_payments_admin_payout_packages__updated_at %}
+When payout package is updated lastly
 {% enddocs %}

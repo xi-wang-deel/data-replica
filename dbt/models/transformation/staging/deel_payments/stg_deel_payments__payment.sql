@@ -49,7 +49,10 @@ with final as (
         fees['exchangeVariable']::float as fees_exchange_variable,
         fees['exchangeTotal']::float as fees_exchange_total,
         fees['fxSpread']::float as fees_fx_spread,
+        fees['providerFixed']::float as fees_provider_fixed,
+        fees['providerVariable']::float as fees_provider_variable,
         fees['providerCostTransaction']::float as fees_provider_cost_transaction,
+        fees['providerCrossBorder']::float as fees_provider_cross_border,
         fees['userRate']::float as fees_user_rate,
 
         -- Booleans

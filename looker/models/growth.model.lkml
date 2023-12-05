@@ -369,5 +369,4 @@ explore: tmp_salesforce_activities {
 }
 
 explore: paid_channels_targets {
-    hidden: yes
 }

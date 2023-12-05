@@ -51,10 +51,20 @@ invoice_amt_conversion as (
                 and coalesce(i.paid_at, i.updated_at)::date = c2.conversion_date
 ),
 
+-- importing CTE for shield contracts
+shield_contracts as (
+    select contract_id
+    from {{ ref('stg_deel_public__shield_contracts') }}
+),
+
 -- importing CTE for contract stg file
 contracts as (
-    select *
-    from {{ ref('stg_deel_public__contract') }}
+    select
+        c.*,
+        coalesce(scs.contract_id is not null, false) as is_contract_shielded
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join shield_contracts as scs
+            on c.contract_id = scs.contract_id
 ),
 
 -- cte gets invoice id's for EOR contracts
@@ -311,6 +321,7 @@ final as (
         i.transaction_id,
         i.contractor_tx_id,
         coalesce(i.team_id, root.team_id) as team_id, -- use the team id from the root invoice when null
+        cs.team_id as contract_team_id,
         coalesce(i.organization_id, root.organization_id, t1.organization_id, t2.organization_id) as organization_id, -- use the root invoice team to get org when null, use org id field when team when null
         i.eor_team_id,
         i.payment_method_id,
@@ -584,6 +595,12 @@ final as (
         -- Pro Rata
         left join pro_rata_calculation as prc
             on i.invoice_id = prc.invoice_id
+
+        -- EOR Type
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
+            on eorc.contract_id = cs.contract_id
+        left join {{ ref('int_eors') }} as ieors
+            on eorc.eor_id = ieors.eor_id
 
         -- Eor legal entity id
         left join eor_contracts_to_eors_legal_entity_ids as eorsleids

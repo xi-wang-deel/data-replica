@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__advances
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
@@ -13,7 +13,96 @@ models:
 
     columns:
       - name: advance_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_public__advances__advance_id") }}
         tests:
           - unique
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__advances__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__advances__contract_id") }}
+
+      - name: automation_rule_id
+        description: |
+          {{ doc("stg_deel_public__advances__automation_rule_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__advances__status") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("stg_deel_public__advances__approval_required_reason") }}
+
+      - name: limit_version
+        description: |
+          {{ doc("stg_deel_public__advances__limit_version") }}
+
+      - name: tos_version
+        description: |
+          {{ doc("stg_deel_public__advances__tos_version") }}
+
+      - name: limit_amount
+        description: |
+          {{ doc("stg_deel_public__advances__limit_amount") }}
+
+      - name: purchased_amount
+        description: |
+          {{ doc("stg_deel_public__advances__purchased_amount") }}
+
+      - name: advance_amount
+        description: |
+          {{ doc("stg_deel_public__advances__advance_amount") }}
+
+      - name: discount_rate
+        description: |
+          {{ doc("stg_deel_public__advances__discount_rate") }}
+
+      - name: discount_amount
+        description: |
+          {{ doc("stg_deel_public__advances__discount_amount") }}
+
+      - name: agreed_at
+        description: |
+          {{ doc("stg_deel_public__advances__agreed_at") }}
+
+      - name: pending_at
+        description: |
+          {{ doc("stg_deel_public__advances__pending_at") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_public__advances__approved_at") }}
+
+      - name: settled_at
+        description: |
+          {{ doc("stg_deel_public__advances__settled_at") }}
+
+      - name: declined_at
+        description: |
+          {{ doc("stg_deel_public__advances__declined_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__advances__due_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__advances__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__advances__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__advances___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__advances___fivetran_synced") }}

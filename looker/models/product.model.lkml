@@ -10,7 +10,6 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
-include: "../views/dbt_product/tax_forms/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
@@ -501,16 +500,6 @@ explore: dim_signup_and_onbaording_steps_organizations {
     relationship: one_to_one
   }
 
-}
-
-explore: 1099_legal_entities {
-  label: "Tax 1099"
-  join: 1099_tax_forms {
-    from: 1099_tax_forms
-    type: left_outer
-    sql_on: ${1099_tax_forms.legal_entity_id} = ${1099_legal_entities.legal_entity_id} ;;
-    relationship: one_to_many
-  }
 }
 
 

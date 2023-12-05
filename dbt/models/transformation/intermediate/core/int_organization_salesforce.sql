@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'core',
-    tags = ['salesforce']
+    tags = ['salesforce', 'core']
 ) }}
 
 /*

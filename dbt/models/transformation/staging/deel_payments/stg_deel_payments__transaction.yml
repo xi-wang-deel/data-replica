@@ -4,17 +4,55 @@ models:
 
   - name: stg_deel_payments__transaction
     description: |
-      Data Owner: Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
       DEV Owner:
 
       This staging table is for surfacing the data from the deel_payments.transaction source.
+      All of the money transactions on all accounts. Data is pulled from the Payment Service Providers (PSP) using cron jobs
 
     columns:
       - name: payment_transaction_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_payments__transaction__payment_transaction_id") }}
         tests:
           - unique
           - not_null
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__transaction__provider") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_payments__transaction__provider_ref") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_payments__transaction__type") }}
+
+      - name: account
+        description: |
+          {{ doc("stg_deel_payments__transaction__account") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_payments__transaction__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__transaction__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_payments__transaction__description") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__transaction__data") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__transaction__created_at") }}

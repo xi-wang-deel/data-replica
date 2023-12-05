@@ -87,13 +87,13 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_account_number") }}
 
-      - name: payment_reference
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_requests__payment_reference") }}
-
       - name: debtor_provider
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__debtor_provider") }}
+
+      - name: payment_reference
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payment_reference") }}
 
       - name: currency
         description: |

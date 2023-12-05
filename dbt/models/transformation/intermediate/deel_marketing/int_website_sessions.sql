@@ -16,6 +16,7 @@ with amplitude_sessions as (
         utm_campaign,
         utm_content,
         utm_term,
+        utm_place,
         referrer,
         session_date,
         session_started_at
@@ -34,6 +35,7 @@ heap_sessions as (
         utm_campaign,
         utm_content,
         utm_term,
+        utm_place,
         referrer,
         heap_session_time::date as session_date,
         heap_session_time as session_started_at

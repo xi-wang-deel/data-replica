@@ -19,6 +19,7 @@
 with users_organizations as (
     select *
     from {{ ref('braze_users_organizations') }}
+    where updated_at is not null
     qualify rank() over (order by updated_at desc) = 1
 ),
 

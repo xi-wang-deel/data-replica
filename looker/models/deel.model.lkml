@@ -93,6 +93,9 @@ explore: client_activity {
 }
 
 explore: contracts_activity {
+
+# default to having internal deel eors excluded.
+  sql_always_where: ${contracts_activity.eor_is_internal} is null or ${contracts_activity.eor_is_internal} = false;;
   from: fact_contracts_activity
   join: derived_active_entity_count {
     type: left_outer
@@ -145,7 +148,7 @@ explore: contracts_activity {
   join: contract {
     from: fact_contracts
     type: left_outer
-    sql_on: ${eor_contracts.contract_id} = ${contract.contract_id} ;;
+    sql_on: ${contracts_activity.contract_id} = ${contract.contract_id} ;;
     relationship: one_to_one
   }
   join: employee_contract {
@@ -1153,25 +1156,7 @@ explore: nda_activity {
   }
 }
 
-# New unified contracts activity model for all contract types with the updated logic
 
-explore: all_contracts_activity {
-
-  # default to having internal deel eors excluded.
-  sql_always_where: ${all_contracts_activity.is_internal} is null or ${all_contracts_activity.is_internal} = false;;
-  join: fact_contracts {
-    view_label: "Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
-  }
-  join: dim_organization {
-    view_label: "Organizations"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${all_contracts_activity.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
 
 explore: contractor_file_requirements_and_uploads {
   label: "Doc Requests"

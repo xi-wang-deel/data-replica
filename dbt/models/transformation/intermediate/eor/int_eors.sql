@@ -1,8 +1,8 @@
 -- int_eors.sql
 
 {{ config(
-    materialized = "table",
-    schema = "eor",
+    materialized = 'table',
+    schema = 'eor',
     tags = ['hourly', 'eor']
 ) }}
 
@@ -11,17 +11,17 @@ with eor_profile_info as (
         eor.eor_id,
         iff(p.name = 'Deel', p.name || ' ' || p.country, p.name) as eor_name,
         p.email as eor_email,
-        coalesce(p.legal_company_name, le.legal_entity_name) as eor_legal_name,
+        coalesce(p.legal_company_name, le.name) as eor_legal_name,
         coalesce(p.company_province, le.province) as eor_state,
         coalesce(p.company_city, le.city) as eor_city,
         p.company_street as eor_address,
         p.company_zip as eor_zip,
         coalesce(p.signature, tx.signer) as signer_name_on_sow_and_ea,
         icp.name as icp_name,
-        le.phone_number as legal_entity_phone_number,
+        le.phone as legal_entity_phone_number,
         le.registration_number as legal_entity_registration_number,
         le.vat_id as legal_entity_vat_id,
-        ble.legal_entity_name as billing_legal_entity_name
+        ble.name as billing_legal_entity_name
     from
         {{ ref('stg_deel_public_eor__eors') }} as eor
         left join {{ ref('stg_deel_public__profile') }} as p
@@ -30,9 +30,9 @@ with eor_profile_info as (
             on eor.eor_taxdata_id = tx.eor_tax_data_id
         left join {{ ref('stg_deel_public__icps') }} as icp
             on eor.icp_id = icp.icp_id
-        left join {{ ref('dim_legal_entity') }} as le
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
             on eor.legal_entity_id = le.legal_entity_id
-        left join {{ ref('dim_legal_entity') }} as ble
+        left join {{ ref('stg_deel_public__legal_entities') }} as ble
             on eor.billing_legal_entity_id = ble.legal_entity_id
 ),
 
@@ -119,7 +119,10 @@ final as (
         eor.is_internal,
         eor.is_invoice_breakdown_enabled,
         eor.is_countersign_enabled,
-        eor.is_auto_quote_validation_enabled
+        eor.is_auto_quote_validation_enabled,
+
+        -- Timestamps
+        eor.auto_quote_validation_enabled_at
 
     from
         {{ ref('stg_deel_public_eor__eors') }} as eor

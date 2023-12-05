@@ -13,18 +13,9 @@ with integrations as (
 ),
 
 calendar as (
-    select
-        *,
-        case
-            when date = last_day(date)
-                then true
-            when date = current_date()
-                then true
-            else false
-        end as is_month_last_day_or_now
+    select *
     from {{ ref('dim_date') }}
-    where
-        date between '2021-06-07' and current_date()
+    where date between '2021-06-07' and current_date()
 ),
 
 final as (

@@ -66,6 +66,7 @@ website_touchpoints as (
         website_sessions.utm_campaign,
         website_sessions.utm_content,
         website_sessions.utm_term,
+        website_sessions.utm_place,
         website_sessions.referrer,
         website_sessions.session_started_at as touched_at,
         null as salesforce_campaign_name,
@@ -88,6 +89,7 @@ campaign_touchpoints as (
         sf_touches.utm_campaign,
         sf_touches.utm_content,
         sf_touches.utm_term,
+        null as utm_place,
         null as referrer,
         sf_touches.created_at as touched_at,
         max(sf_campaigns.campaign_name) as salesforce_campaign_name,
@@ -97,7 +99,7 @@ campaign_touchpoints as (
         sf_touches
         inner join sf_campaigns
             on sf_touches.campaign_id = sf_campaigns.campaign_id
-    {{ dbt_utils.group_by(n=11) }}
+    {{ dbt_utils.group_by(n=12) }}
 ),
 
 unioned as (

@@ -66,7 +66,10 @@ with final as (
         is_internal,
         is_invoice_breakdown_enabled,
         is_countersign_enabled,
-        is_auto_quote_validation_enabled
+        is_auto_quote_validation_enabled,
+
+        -- Timestamps
+        auto_quote_validation_enabled_at
 
     from
         {{ ref('int_eors') }}

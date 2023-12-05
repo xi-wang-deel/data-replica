@@ -3,9 +3,55 @@ version: 2
 models:
 
   - name: base_deel_payments_admin__payment_requests
-    description: ''
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
+      A table for payment requests transformations on payment requests snapshot
+
     columns:
       - name: request_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_id") }}
         tests:
           - unique
           - not_null
+
+      - name: beneficiary_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_id") }}
+
+      - name: payroll_cycle_start
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payroll_cycle_start") }}
+
+      - name: payroll_cycle_end
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payroll_cycle_end") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__status") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_created_at") }}
+
+      - name: request_canceled_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_canceled_at") }}
+
+      - name: request_failed_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_failed_at") }}
+
+      - name: request_approved_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_approved_at") }}
+
+      - name: request_completed_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_completed_at") }}
