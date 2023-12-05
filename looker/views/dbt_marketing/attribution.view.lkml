@@ -134,6 +134,12 @@ view: attribution {
     type: string
     sql: ${TABLE}."UTM_TERM" ;;
   }
+
+  dimension: utm_place {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_PLACE" ;;
+  }
 #}
 
 #marketing_contents{
@@ -296,6 +302,19 @@ view: attribution {
     group_label: "Opportunity Details"
     type: string
     sql: ${TABLE}."STAGE_NAME" ;;
+  }
+
+  dimension: product_code_list {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
+  }
+
+  dimension: is_multiple_product {
+    group_label: "Opportunity Details"
+    description: "True if the opportunity has more than one product code (e.g. EOR + GP)."
+    type: yesno
+    sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
   }
 
   dimension: salesforce_campaign_name {
@@ -699,8 +718,9 @@ view: attribution {
   ##########
 #{
   set: drill_set {
-    fields: [touchpoint_id, prospect_id, contact_id, lead_id, opportunity_id, utm_medium, utm_source, marketing_campaigns.campaign_name, lead_source, lead_source_details, prospect_country_name, prospect_company_size,
-      prospect_multiplier, opportunity_multiplier, touched_date,  prospect_created_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date]
+    fields: [contact_id, lead_id, opportunity_id, lead_source, lead_source_details, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
+      touched_date,  prospect_created_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date,
+      num_downloads, num_marketing_qualified, num_demo, num_sales_qualified]
   }
 #}
 
@@ -717,6 +737,7 @@ view: attribution {
 #download{
   measure: num_downloads {
     hidden: yes
+    label: "# Download"
     description: "Count of Gated Asset Downloads"
     type: sum
     sql: ${TABLE}."DOWNLOADS" ;;
@@ -784,6 +805,7 @@ view: attribution {
 #mql{
   measure: num_marketing_qualified {
     hidden: yes
+    label: "# MQL"
     description: "Count of Marketing Qualified Leads"
     type: sum
     sql:
@@ -872,6 +894,7 @@ view: attribution {
 #demo{
   measure: num_demo {
     hidden: yes
+    label: "# Demo"
     description: "Count of Demos Occurred"
     type: sum
     sql:
@@ -960,6 +983,7 @@ view: attribution {
 #sqo{
   measure: num_sales_qualified {
     hidden: yes
+    label: "# SQO"
     description: "Count of Sales Qualified Opportunities"
     type: sum
     sql:
