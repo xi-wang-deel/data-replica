@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/core_payroll/base/data_changes_management_logs.view.lkml"
+include: "/looker/views/dbt_payroll/payroll/base/data_changes_management_logs.view.lkml"
 view: +data_changes_management_logs {
 
   dimension_group: time_to_last_checked {

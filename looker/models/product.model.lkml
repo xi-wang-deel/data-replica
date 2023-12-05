@@ -17,7 +17,7 @@ include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_product/refined/*.view.lkml"
-include: "../views/dbt_product/global_payroll/*/*.view.lkml"
+include: "../views/dbt_payroll/*/*/*.view.lkml"
 
 
 

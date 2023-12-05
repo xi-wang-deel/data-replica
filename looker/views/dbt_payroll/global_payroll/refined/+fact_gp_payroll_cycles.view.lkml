@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/global_payroll/base/fact_gp_payroll_cycles.view.lkml"
+include: "/looker/views/dbt_payroll/global_payroll/base/fact_gp_payroll_cycles.view.lkml"
 view: +fact_gp_payroll_cycles {
 
   measure: count_payroll_cycle {

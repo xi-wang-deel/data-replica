@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/global_payroll/base/fact_gp_organization.view.lkml"
+include: "/looker/views/dbt_payroll/global_payroll/base/fact_gp_organization.view.lkml"
 view: +fact_gp_organization {
 
   measure: avg_time_to_onboarding_client {

@@ -6,10 +6,9 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_product/core_payroll/*/*.view.lkml"
+include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
-include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 include: "../views/dbt_deel_payroll_qa/*/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 

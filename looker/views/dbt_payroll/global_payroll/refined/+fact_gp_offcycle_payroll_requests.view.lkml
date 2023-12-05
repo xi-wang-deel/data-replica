@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_global_payroll/base/fact_gp_offcycle_payroll_requests.view.lkml"
+include: "/looker/views/dbt_payroll/global_payroll/base/fact_gp_offcycle_payroll_requests.view.lkml"
 view: +fact_gp_offcycle_payroll_requests {
 
   ############## CUSTOM DIMENSIONS ###################

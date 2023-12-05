@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_product/core_payroll/base/fact_employee_payroll_cycles.view.lkml"
+include: "/looker/views/dbt_payroll/payroll/base/fact_employee_payroll_cycles.view.lkml"
 view: +fact_employee_payroll_cycles {
 
   dimension: payment_completed_ontime {
