@@ -205,3 +205,54 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: int_organization_engage_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+      
+      Slack Channel ID: C0514AZSN9Z
+      
+      DEV Owner: 
+
+      This model aggregates a daily log for Deel Engage Plugin usage at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: 'Unique key'
+        tests:
+          - unique
+          - not_null
+
+  - name: int_organization_equities_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+      
+      Slack Channel ID: C0514AZSN9Z
+      
+      DEV Owner: 
+
+      This model aggregates a daily log for Equities created at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: 'Unique key'
+        tests:
+          - unique
+          - not_null
+
+  - name: int_organization_api_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+      
+      Slack Channel ID: C0514AZSN9Z
+      
+      DEV Owner: 
+
+      This model aggregates a daily log for Equities created at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: 'Unique key'
+        tests:
+          - unique
+          - not_null

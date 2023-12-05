@@ -84,6 +84,21 @@ gmv_by_org_by_day as (
     from {{ ref('int_organization_gmv_daily') }}
 ),
 
+engage_plugins_by_org_by_day as (
+    select *
+    from {{ ref('int_organization_engage_daily') }}
+),
+
+equities_by_org_by_day as (
+    select *
+    from {{ ref('int_organization_equities_daily') }}
+),
+
+api_usage_by_org_by_day as (
+    select *
+    from {{ ref('int_organization_api_daily') }}
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['dos.date', 'dos.organization_id']) }} as unique_key,
@@ -122,9 +137,18 @@ final as (
         caod.nda_active,
         caod.background_check_active,
 
+        -- equity products created
+        equ.equities_created,
+
+        -- engage plugins active
+        ep.engage_plugins_active,
+
         -- payment product usage
         payments.deel_cards_active,
         payments.deel_advances_used,
+
+        -- api usage
+        api.api_calls_requested,
 
         -- count zd tickets
         zd_tickets.tickets_created,
@@ -215,6 +239,18 @@ final as (
             on
                 gmv.date::date = dos.date::date
                 and dos.organization_id = gmv.organization_id
+        left join engage_plugins_by_org_by_day as ep
+            on
+                dos.date::date = ep.date::date
+                and dos.organization_id = ep.organization_id
+        left join equities_by_org_by_day as equ
+            on
+                dos.date::date = equ.date
+                and dos.organization_id = equ.organization_id
+        left join api_usage_by_org_by_day as api
+            on
+                dos.date::date = api.date
+                and dos.organization_id = api.organization_id
 )
 
 select *

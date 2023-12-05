@@ -315,3 +315,21 @@ ARR recognized under revenue category 'Deel shield' for an organization on a giv
 {% docs int_organization_revenue_daily__other_arr_usd %}
 ARR recognized, outside of the following categories ('EOR', 'Contractor fees', 'Deel shield'), for an organization on a given day
 {% enddocs %}
+
+# int_organization_engage_daily
+
+{% docs int_organization_engage_daily__engage_plugins_active %}
+Number of Deel Engage Plugins active
+{% enddocs %}
+
+# int_organization_equities_daily
+
+{% docs int_organization_equities_daily__equities_created %}
+Number of Equity records created in the specified period
+{% enddocs %}
+
+# int_organization_api_daily
+
+{% docs int_organization_api_daily__api_calls_requested %}
+Number of API calls made by an organization on a given day
+{% enddocs %}

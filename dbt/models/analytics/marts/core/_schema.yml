@@ -109,7 +109,19 @@ models:
       - name: deel_cards_active
         description: |
           {{ doc("int_organization_payments_daily__deel_cards_active") }}
-      
+
+      - name: engage_plugins_active
+        description: |
+          {{ doc("int_organization_engage_daily__engage_plugins_active") }}
+
+      - name: equities_created
+        description: |
+          {{ doc("int_organization_equities_daily__equities_created") }}
+
+      - name: api_calls_requested
+        description: |
+          {{ doc("int_organization_api_daily__api_calls_requested") }}
+
       - name: deel_advances_used
         description: |
           {{ doc("int_organization_payments_daily__deel_advances_used") }}

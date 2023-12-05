@@ -29,6 +29,10 @@ invoices as ( -- add custom logic for invoice records
             else 'other_invoice'
         end as custom_invoice_type
     from {{ ref('base_invoices') }}
+    where
+        type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        and status in ('paid', 'processing', 'pending', 'open')
+        and contract_id not in ('-223', '-200')
 ),
 
 invoice_gmv_metrics as ( -- define KPIs for gmv metrics
@@ -44,7 +48,6 @@ invoice_gmv_metrics as ( -- define KPIs for gmv metrics
         invoices as i
         left join {{ ref('stg_deel_public__teams') }} as te
             on i.team_id = te.team_id
-    where i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
     group by 1, 2
 ),
 
