@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_payroll/core_payroll/base/fact_payslips.view.lkml"
+include: "/looker/views/dbt_payroll/payroll/base/fact_payslips.view.lkml"
 view: +fact_payslips {
 
   measure: count_uploaded_5_days_before_cycle_end {
