@@ -8,6 +8,28 @@ This image was customised for our use case at Deel and cloned originally from: h
 
 The CLI builds a Docker container image locally that’s similar to a MWAA production image. This allows you to run a local Apache Airflow environment to develop and test DAGs, custom plugins, and dependencies before deploying to MWAA.
 
+## Preliquisites 
+
+We use colima in place for docker desktop. To install colima
+- if installed, move docker desktop to bin to unistall both docker desktop and docker CLI.
+- install colima 
+```bash
+brew install colima 
+```
+- install docker 
+```bash
+brew install docker 
+```
+- install docker-compose
+```bash
+brew install docker-compose 
+```
+- start colima. Run the command below to start colima with the specified architecture, vm type, compute, and ram units. 
+```bash
+colima start --arch aarch64 --vm-type=vz --vz-rosetta --cpu 4 --memory 6
+```
+- ensure dbt profile file existing in ```~/.dbt.profiles.yml```
+- ensure snowflake key in ```~/rsa_snowflake_key.p8```. See [guide](https://docs.snowflake.com/en/user-guide/key-pair-auth) on how to generate one and add to your user. (Only users with the SECURITYADMIN role or higher can alter a user.)
 
 ## Get started
 
@@ -16,7 +38,33 @@ cd aws-mwaa-local-runner;
 ./mwaa-local-env --help
 ```
 
-### Step one: Building the Docker image
+### Step one: profile_docker file 
+create ```~/.dbt.profiles_docker.yml``` with the following contents. Replace the placeholders with your info.
+```
+snowflake:
+  target: transformation
+  outputs:
+    transformation:
+      &snowflake-common
+      type: snowflake
+      account: dd28057.eu-west-1
+      user: <EMAIL>
+      role: DEVELOPER
+      private_key_path: /usr/local/deel_user_files/rsa_snowflake_key.p8
+      private_key_passphrase: <PASSPHRASE>
+      database: DEV_TRANSFORMATION
+      warehouse: DEV
+      schema: dbt
+      threads: 3
+      client_session_keep_alive: False
+      query_tag: dbt_<YOUR_NAME>
+
+    analytics:
+      <<: *snowflake-common
+      database: DEV_ANALYTICS
+```
+
+### Step two: Building the Docker image
 
 Build the Docker container image using the following command:
 
@@ -26,7 +74,7 @@ Build the Docker container image using the following command:
 
 **Note**: it takes several minutes to build the Docker image locally.
 
-### Step two: Running Apache Airflow
+### Step three: Running Apache Airflow
 
 #### Local runner
 
@@ -35,10 +83,18 @@ Runs a local Apache Airflow environment that is a close representation of MWAA b
 ```bash
 ./mwaa-local-env start
 ```
-
+### Note
+if you encounter this error while starting the container
+```
+error getting credentials - err: exec: "docker-credential-desktop": executable file not found in $PATH, out: ```
+```
+delete the docker configuration file by running the command below from your root folder. See [issue]() for more info. 
+```bash
+rm ~/.docker/config.json
+``````
 To stop the local environment, Ctrl+C on the terminal and wait till the local runner and the postgres containers are stopped.
 
-### Step three: Importing Deel's Variables and connections 
+### Step four: Importing Deel's Variables and connections 
 #### Setup Deel's Airflow variables and connections
 
 ```bash
@@ -168,7 +224,7 @@ After filling the placeholders on the connections, run:
 ./mwaa-local-env import-vars && ./mwaa-local-env start
 ```
 
-### Step three: Accessing the Airflow UI
+### Step five: Accessing the Airflow UI
 
 By default, the `bootstrap.sh` script creates a username and password for your local Airflow environment.
 
