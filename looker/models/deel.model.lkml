@@ -148,7 +148,7 @@ explore: contracts_activity {
   join: contract {
     from: fact_contracts
     type: left_outer
-    sql_on: ${eor_contracts.contract_id} = ${contract.contract_id} ;;
+    sql_on: ${contracts_activity.contract_id} = ${contract.contract_id} ;;
     relationship: one_to_one
   }
   join: employee_contract {
