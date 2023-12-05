@@ -63,12 +63,12 @@ final as (
         aprs.payroll_cycle_start,
         aprs.payroll_cycle_end,
         aprs.status,
-        aprs.created_at as request_created_at,
+        aprs.request_created_at,
         cap.canceled_at as request_canceled_at,
         fp.failed_at as request_failed_at,
         ap.approved_at as request_approved_at,
         cop.completed_at as request_completed_at
-    from {{ active_snapshot('payment_request_snapshot') }} as aprs
+    from {{ ref('stg_deel_payments_admin__payment_requests') }} as aprs
     left join canceled_payments as cap
         on aprs.beneficiary_id = cap.beneficiary_id
         and aprs.payroll_cycle_start = cap.payroll_cycle_start
