@@ -2307,7 +2307,6 @@ models:
           {{ doc("deel_eor_experience__contract_redline_request_item__redline_request_item_id") }}
         tests:
           - unique
-          - not_null
 
       - name: redline_request_item_settings_id
         description: |

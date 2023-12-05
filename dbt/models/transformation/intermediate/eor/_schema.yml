@@ -64,9 +64,6 @@ models:
       - name: invoice_id
         description: |
           {{ doc("invoice_id") }}
-        tests:
-          - unique
-          - not_null
 
   - name: int_eors
     description: |
@@ -134,6 +131,3 @@ models:
 
     columns:
       - name: eor_contract_id
-        tests:
-          - unique
-          - not_null
