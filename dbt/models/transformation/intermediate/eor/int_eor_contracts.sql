@@ -444,6 +444,7 @@ final as (
         ec.registered_by_icp,
         ec.registered_by_icp_at,
         ec.was_migrated_to_gp,
+        ec.migrated_to_gp_at,
         ec.payroll_eligible as is_payroll_eligible,
         ec.cancellation_reason,
         ec.cancellation_message,
@@ -894,6 +895,7 @@ select
     last_onhold_note_created_at,
     last_profile_note_created_at,
     first_redline_requested_at,
+    migrated_to_gp_at,
 
 
     -- Semi Structured Data

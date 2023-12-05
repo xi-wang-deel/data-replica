@@ -31,6 +31,11 @@ contract_terminations as (
     from {{ ref('int_contracts_termination_daily') }}
 ),
 
+contract_migrations as (
+    select *
+    from {{ ref('int_contract_migrations_daily') }}
+),
+
 active_org_ranges as ( -- Union all datasets with start and end date per object
     select
         organization_id,
@@ -55,6 +60,15 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         min(date)::date as start_date,
         max(date)::date as end_date
     from contract_terminations
+    group by 1
+
+    union all
+
+    select
+        organization_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from contract_migrations
     group by 1
 ),
 
@@ -107,6 +121,16 @@ org_terminations_daily as ( -- aggregate and define KPIs for organization termin
     group by 1, 2
 ),
 
+org_eor_to_gp_migrations_daily as ( -- aggregate and define KPIs for organization eor contracts migrated to gp
+    select
+        cm.date,
+        cm.organization_id,
+        count(distinct cm.contract_oid) as eor_contracts_gp_migrated
+    from contract_migrations as cm
+    where cm.migration_type = 'eor_to_gp'
+    group by 1, 2
+),
+
 org_active_contract_addons_daily as ( -- aggregate and define KPIs for organization contract add-ons
     select
         aca.date,
@@ -144,7 +168,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         oacad.nda_active,
         oacad.background_check_active,
         otd.terminations_executed,
-        otd.terminations_addressable_executed
+        otd.terminations_addressable_executed,
+        oegm.eor_contracts_gp_migrated
     from
         active_org_date_spine as acods
         left join org_active_contracts_daily as oacd
@@ -159,6 +184,10 @@ final as ( -- join all aggregations together and use date spine to represent all
             on
                 acods.date::date = otd.date::date
                 and acods.organization_id = otd.organization_id
+        left join org_eor_to_gp_migrations_daily as oegm
+            on
+                acods.date::date = oegm.date::date
+                and acods.organization_id = oegm.organization_id
 )
 
 select *

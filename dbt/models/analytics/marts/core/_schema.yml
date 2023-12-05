@@ -77,7 +77,11 @@ models:
       - name: terminations_addressable_executed
         description: |
           {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
-      
+
+      - name: eor_contracts_gp_migrated
+        description: |
+          {{ doc("int_organization_contracts_daily__eor_contracts_gp_migrated") }}          
+
       - name: benefits_active
         description: |
           {{ doc("int_organization_contracts_daily__benefits_active") }}
@@ -181,7 +185,27 @@ models:
       - name: mass_pay_fx_amount_usd_paid
         description: |
           {{ doc("int_organization_invoices_paid_daily__mass_pay_fx_amount_usd_paid") }}
-      
+
+      - name: gmv_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_amount_usd") }}
+
+      - name: gmv_paid_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_paid_amount_usd") }}
+
+      - name: gmv_processing_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_processing_amount_usd") }}
+
+      - name: gmv_pending_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_pending_amount_usd") }}
+
+      - name: gmv_open_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_organization_revenue_daily__revenue_usd") }}
@@ -253,3 +277,6 @@ models:
       - name: other_arr_usd
         description: |
           {{ doc("int_organization_revenue_daily__other_arr_usd") }}
+
+      - name: is_organization_active
+        description: 'Returns TRUE if an organization has either revenue above 0 or contracts active above 0 in a given day'

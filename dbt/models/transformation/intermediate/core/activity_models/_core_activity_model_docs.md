@@ -45,6 +45,10 @@ Number of contract terminations (completed) for an organization on a given day. 
 Number of terminations completed on a given day, and having a value of TRUE for is_addressable
 {% enddocs %}
 
+{% docs int_organization_contracts_daily__eor_contracts_gp_migrated %}
+Number of EOR contracts migrated to GP for an organization on a given day, we utilize the migration date to capture this activity
+{% enddocs %}
+
 {% docs int_organization_contracts_daily__benefits_active %}
 Number of contracts with an active Benefits Add-on for an organization on a given day
 {% enddocs %}
@@ -167,6 +171,76 @@ Amount paid on Mass Pay FX invoices for an organization on a given day (in usd)
 
 
 
+
+
+
+# int_organization_gmv_daily
+
+{% docs int_organization_gmv_daily__gmv_amount_usd %}
+Total amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are paid, processing, pending, and open
+{% enddocs %}
+
+{% docs int_organization_gmv_daily__gmv_paid_amount_usd %}
+Total amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are paid only
+{% enddocs %}
+
+{% docs int_organization_gmv_daily__gmv_processing_amount_usd %}
+Total amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are processing only
+{% enddocs %}
+
+{% docs int_organization_gmv_daily__gmv_pending_amount_usd %}
+Total amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are pending only
+{% enddocs %}
+
+{% docs int_organization_gmv_daily__gmv_open_amount_usd %}
+Total amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are open only
+{% enddocs %}
+
+gmv_amount_usd
+gmv_paid_amount_usd
+gmv_processing_amount_usd
+gmv_pending_amount_usd
+gmv_open_amount_usd
+
+  measure: gmv_amount_usd {
+    group_label: "GMV Measures"
+    value_format_name: currency_value_format
+    type: sum
+    sql: ${TABLE}.gmv_amount_usd ;;
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are paid, processing, pending, and open"
+  }
+
+  measure: gmv_paid_amount_usd {
+    group_label: "GMV Measures"
+    value_format_name: currency_value_format
+    type: sum
+    sql: ${TABLE}.gmv_paid_amount_usd ;;
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are paid only"
+  }
+
+  measure: gmv_processing_amount_usd {
+    group_label: "GMV Measures"
+    value_format_name: currency_value_format
+    type: sum
+    sql: ${TABLE}.gmv_processing_amount_usd ;;
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are processing only"
+  }
+
+  measure: gmv_pending_amount_usd {
+    group_label: "GMV Measures"
+    value_format_name: currency_value_format
+    type: sum
+    sql: ${TABLE}.gmv_pending_amount_usd ;;
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are pending only"
+  }
+
+  measure: gmv_open_amount_usd {
+    group_label: "GMV Measures"
+    value_format_name: currency_value_format
+    type: sum
+    sql: ${TABLE}.gmv_open_amount_usd ;;
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are open only"
+  }
 
 # int_organization_revenue_daily
 

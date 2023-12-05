@@ -79,6 +79,11 @@ zd_tickets_by_org_by_day as (
     from {{ ref('int_organization_zd_tickets_daily') }}
 ),
 
+gmv_by_org_by_day as (
+    select *
+    from {{ ref('int_organization_gmv_daily') }}
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['dos.date', 'dos.organization_id']) }} as unique_key,
@@ -105,6 +110,9 @@ final as (
         -- terminations
         caod.terminations_executed,
         caod.terminations_addressable_executed,
+
+        -- contract migrations
+        caod.eor_contracts_gp_migrated,
 
         -- contract addons
         caod.benefits_active,
@@ -142,6 +150,13 @@ final as (
         ipod.mass_pay_fx_invoices_paid,
         ipod.mass_pay_fx_amount_usd_paid,
 
+        -- gmv
+        gmv.gmv_amount_usd,
+        gmv.gmv_paid_amount_usd,
+        gmv.gmv_processing_amount_usd,
+        gmv.gmv_pending_amount_usd,
+        gmv.gmv_open_amount_usd,
+
         -- revenues, MRR, & ARR
         rod.revenue_usd,
         rod.mrr_usd,
@@ -160,7 +175,10 @@ final as (
         rod.eor_arr_usd,
         rod.contractor_arr_usd,
         rod.shield_arr_usd,
-        rod.other_arr_usd
+        rod.other_arr_usd,
+
+        -- boolean check
+        rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active
     from
         date_org_spine as dos
         left join account_owner_by_org_by_day as aood
@@ -193,6 +211,10 @@ final as (
             on
                 zd_tickets.date::date = dos.date::date
                 and dos.organization_id = zd_tickets.organization_id
+        left join gmv_by_org_by_day as gmv
+            on
+                gmv.date::date = dos.date::date
+                and dos.organization_id = gmv.organization_id
 )
 
 select *

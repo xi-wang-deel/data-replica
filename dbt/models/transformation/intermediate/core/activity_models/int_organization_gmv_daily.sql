@@ -1,0 +1,70 @@
+-- int_organization_gmv_daily.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['daily', 'core']
+  )
+}}
+
+with date_base as ( -- import date values for date spine
+    select
+        date,
+        is_month_last_day_or_now
+    from {{ ref('dim_date') }}
+),
+
+invoices as ( -- add custom logic for invoice records
+    select
+        *,
+        -- Custom Invoice Type Field
+        case
+            when is_parent_invoice = true and currency != payment_currency then 'mass_pay_fx_invoice'
+            when is_parent_invoice = true then 'mass_pay_invoice'
+            when contract_id < 0 and is_parent_invoice = false then 'deel_invoice'
+            when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then 'deel_fx_invoice'
+            when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then 'contractor_fx_invoice'
+            when contract_id > 0 and is_parent_invoice = false then 'contractor_invoice'
+            else 'other_invoice'
+        end as custom_invoice_type
+    from {{ ref('base_invoices') }}
+),
+
+invoice_gmv_metrics as ( -- define KPIs for gmv metrics
+    select
+        i.issued_at::date as date, -- categorize issued_at as date field
+        te.organization_id,
+        round(sum(iff(i.status in ('paid', 'processing', 'pending', 'open'), i.amount_usd, null)), 2) as gmv_amount_usd,
+        round(sum(iff(i.status = 'paid', i.amount_usd, null)), 2) as gmv_paid_amount_usd,
+        round(sum(iff(i.status = 'processing', i.amount_usd, null)), 2) as gmv_processing_amount_usd,
+        round(sum(iff(i.status = 'pending', i.amount_usd, null)), 2) as gmv_pending_amount_usd,
+        round(sum(iff(i.status = 'open', i.amount_usd, null)), 2) as gmv_open_amount_usd
+    from
+        invoices as i
+        left join {{ ref('stg_deel_public__teams') }} as te
+            on i.team_id = te.team_id
+    where i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+    group by 1, 2
+),
+
+final as ( -- combine gmv KPIs and date spine
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date' , 'igm.organization_id']) }} as unique_key,
+        d.date,
+        d.is_month_last_day_or_now,
+        igm.organization_id,
+        igm.gmv_amount_usd,
+        igm.gmv_paid_amount_usd,
+        igm.gmv_processing_amount_usd,
+        igm.gmv_pending_amount_usd,
+        igm.gmv_open_amount_usd
+    from
+        date_base as d
+        left join invoice_gmv_metrics as igm
+            on d.date = igm.date
+            -- joining on issued date so we have a record per day where organization has gmv recorded
+)
+
+select *
+from final
