@@ -67,15 +67,19 @@ Represents if the method record contains the active version of method data among
 {% enddocs %}
 
 {% docs stg_deel_payments_method__created_at %}
+Timestamp when the payments method record was created
 {% enddocs %}
 
 {% docs stg_deel_payments_method__updated_at %}
+Timestamp when the payments method record was last updated
 {% enddocs %}
 
 {% docs stg_deel_payments_method__archived_at %}
+Timestamp when the payments method record was archived
 {% enddocs %}
 
 {% docs stg_deel_payments_method__deleted_at %}
+Timestamp when the payments method record was (soft) deleted
 {% enddocs %}
 
 {% docs stg_deel_payments_method__data %}
