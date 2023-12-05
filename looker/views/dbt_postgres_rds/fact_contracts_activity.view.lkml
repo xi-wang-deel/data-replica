@@ -71,6 +71,18 @@
       sql: ${TABLE}."CONTRACT_TYPE" ;;
     }
 
+    dimension: contract_type_main {
+      type: string
+      description: "Main contract type (ic, hris, eor, peo, gp)"
+      sql: ${TABLE}."CONTRACT_TYPE_MAIN" ;;
+    }
+
+    dimension: contract_type_group {
+      type: string
+      description: "Grouping of the contract type"
+      sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
+    }
+
     dimension: contractor_country {
       type: string
       sql: ${TABLE}."CONTRACTOR_COUNTRY" ;;
@@ -267,6 +279,36 @@
         year
       ]
       sql: ${TABLE}."START_DATE" ;;
+    }
+
+    dimension_group: activated {
+      type: time
+      description: "Date of activation of contract"
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: ${TABLE}."ACTIVATED_AT" ;;
+    }
+
+    dimension_group: deactivated {
+      type: time
+      description: "Date of deactivation of contract"
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: ${TABLE}."DEACTIVATED_AT" ;;
     }
 
     dimension: state {
