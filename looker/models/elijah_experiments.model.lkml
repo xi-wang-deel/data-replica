@@ -8,6 +8,8 @@ include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_core/base/*.view.lkml"
+include: "../views/dbt_core/refined/*.view.lkml"
 
 # # Select the views that should be a part of this model,
 # # and define the joins that connect them together.
@@ -44,4 +46,45 @@ explore: elijah_churn_and_retention {
     relationship: many_to_one
     sql_on: ${elijah_churn_and_retention.contract_country} = ${dim_country.alpha_2} ;;
   }
+}
+
+### replace any reference to order_items by the explore of your choosing
+### We're assuming here that the explore we we want to leverage in the PoP is order_items.
+
+explore: fact_organization_daily {
+  description: "This explore contains organization level metrics at the granularity of organization / day. We join to Organization and User level metadata."
+  sql_always_where:
+    1=1
+    {% if fact_organization_daily.current_vs_previous_period_advanced._in_query %}and ${fact_organization_daily.current_vs_previous_period_advanced} is not null{% endif %}
+    {% if parameters.apply_to_date_filter_advanced._is_filtered %}and ${fact_organization_daily.is_to_date_advanced}{% endif %}
+  ;;
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_organization_daily.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: dim_salesforce_user {
+    view_label: "Account Owner"
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.owner_id} = ${dim_salesforce_user.user_id} ;;
+  }
+  join: dim_salesforce_user_csm {
+    from: dim_salesforce_user
+    view_label: "Customer Success Manager"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
+  }
+  join: parameters {}
+}
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+named_value_format: currency_value_format_2dec {
+  value_format: "$0"
+  # strict_value_format: yes
 }
