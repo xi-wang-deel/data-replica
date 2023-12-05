@@ -62,7 +62,8 @@ models:
 
     columns:
       - name: invoice_id
-        description: {{ doc("invoice_id") }}
+        description: |
+          {{ doc("invoice_id") }}
         tests:
           - unique
           - not_null

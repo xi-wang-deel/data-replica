@@ -1156,25 +1156,7 @@ explore: nda_activity {
   }
 }
 
-# New unified contracts activity model for all contract types with the updated logic
 
-explore: all_contracts_activity {
-
-  # default to having internal deel eors excluded.
-  sql_always_where: ${all_contracts_activity.is_internal} is null or ${all_contracts_activity.is_internal} = false;;
-  join: fact_contracts {
-    view_label: "Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
-  }
-  join: dim_organization {
-    view_label: "Organizations"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${all_contracts_activity.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
 
 explore: contractor_file_requirements_and_uploads {
   label: "Doc Requests"
