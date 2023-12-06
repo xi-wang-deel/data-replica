@@ -48,8 +48,8 @@ onboarding as (
 active_entities_contracts as (
     select
         to_char(activity_date, 'YYYY-MM') as month,
-        count(distinct payroll_legal_entity_id) as count_entities,
-        count(distinct contract_oid) as count_contracts
+        count(distinct payroll_legal_entity_id) as active_entities,
+        count(distinct contract_oid) as active_contracts
     from {{ ref('fact_gp_employments_activity') }}
     where
         (is_parallel_payroll is null or is_parallel_payroll = false)
@@ -198,8 +198,8 @@ final as (
         w.*,
         r.revenue,
         o.median_days_to_onboard,
-        e.count_entities,
-        e.count_contracts,
+        e.active_entities,
+        e.active_contracts,
         c.churned_entities,
         pr.days_to_process_payroll,
         cp.cycle_published_rate,
