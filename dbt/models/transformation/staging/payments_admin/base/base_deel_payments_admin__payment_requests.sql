@@ -13,7 +13,7 @@ with payment_milestones as (
         beneficiary_id,
         payroll_cycle_start,
         payroll_cycle_end,
-        max(iff(status = 'CANCELED', updated_at, null)) as canceled_at,
+        max(iff(status = 'CANCELLED', updated_at, null)) as canceled_at,
         max(iff(status = 'FAILED', updated_at, null)) as failed_at,
         max(iff(status = 'PENDING', updated_at, null)) as approved_at,
         max(iff(status = 'COMPLETED', updated_at, null)) as completed_at
