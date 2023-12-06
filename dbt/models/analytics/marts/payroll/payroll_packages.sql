@@ -27,7 +27,7 @@ payroll_cycles as (
         first_payroll_published_at,
         first_payroll_prm_uploaded_at,
         first_payroll_approved_at
-    from {{ ref('fact_deel_employment_payroll_cycles') }}
+    from {{ ref('fact_payroll_cycles') }}
 ),
 
 payroll_settings as (
