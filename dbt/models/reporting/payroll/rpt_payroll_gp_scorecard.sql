@@ -5,6 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
+    unique_key = 'month',
     tags = ['bi_daily']
 ) }}
 
@@ -80,7 +81,7 @@ time_to_run_payroll as (
     select
         date_trunc(month, cycle_start_date) as month,
         avg(datediff(day, first_payroll_submitted_at, first_payroll_approved_at)) as days_to_process_payroll
-    from {{ ref('fact_deel_employment_payroll_cycles') }}
+    from {{ ref('fact_payroll_cycles') }}
     where
         cycle_start_date between '2023-06-01' and current_date()
         and experience_type = 'GP'
@@ -97,7 +98,7 @@ cycle_published as (
         / count(distinct payroll_event_id) as published_ontime_rate,
         count(distinct iff(first_payslip_published_at is not null, payroll_event_id, null))
         / count(distinct payroll_event_id) as cycle_published_rate
-    from {{ ref('fact_deel_employment_payroll_cycles') }}
+    from {{ ref('fact_payroll_cycles') }}
     where
         cycle_start_date between '2023-06-01' and current_date()
         and experience_type = 'GP'
