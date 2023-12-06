@@ -1,0 +1,21 @@
+version: 2
+
+models:
+
+  - name: int_deel_employees
+    description: |
+      Data Owner: Analytics Engineering Team
+      
+      Slack Channel ID: C0514AZSN9Z
+      
+      DEV Owner: 
+
+      This model is a source of truth for Deel Employees on the Deel org chart. 
+      This table includes foreign keys to other key systems like Jira, Deel Admin, Salesforce, and Zendesk.
+
+    columns:
+      - name: engage_org_profile_id
+        description: 'Unique key'
+        tests:
+          - unique
+          - not_null
