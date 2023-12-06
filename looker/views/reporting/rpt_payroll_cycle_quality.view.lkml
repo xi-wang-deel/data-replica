@@ -45,6 +45,14 @@ view: rpt_payroll_cycle_quality {
     type: yesno
     sql: ${TABLE}."WAS_CYCLE_ONTIME" ;;
   }
+  dimension: was_perfect_cycle {
+    type: yesno
+    sql:
+      iff(
+        ${was_cycle_accurate} = true
+        and ${was_cycle_ontime} = true
+        and ${has_customer_contact} = false, true, false);;
+  }
   dimension_group: cycle_end {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
@@ -88,6 +96,13 @@ view: rpt_payroll_cycle_quality {
     sql: ${payroll_event_id} ;;
   }
 
+  measure: count_perfect_cycles {
+    type: count_distinct
+    filters: [was_perfect_cycle: "yes"]
+    sql: ${payroll_event_id} ;;
+    description: "Count of perfect cycles: accurate, on-time, w/o customer contact"
+  }
+
   measure: count_cycles_ontime {
     type: count_distinct
     sql: ${payroll_event_id} ;;
@@ -111,19 +126,25 @@ view: rpt_payroll_cycle_quality {
 
   measure:  pct_cycles_ontime {
     type: number
-    sql: nullif(${count_cycles_ontime}, 0) / ${count_cycles} ;;
+    sql: nullif(${count_cycles_ontime}, 0) / nullif(${count_cycles}, 0) ;;
     value_format_name: percent_2
   }
 
   measure:  pct_cycles_accurate {
     type: number
-    sql: nullif(${count_cycles_accurate}, 0) / ${count_cycles} ;;
+    sql: nullif(${count_cycles_accurate}, 0) / nullif(${count_cycles}, 0) ;;
     value_format_name: percent_2
   }
 
   measure:  pct_cycles_w_customer_contact {
     type: number
-    sql: nullif(${count_cycles_w_customer_contact}, 0) / ${count_cycles} ;;
+    sql: nullif(${count_cycles_w_customer_contact}, 0) / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: pct_cycles_perfect {
+    type: number
+    sql: nullif(${count_perfect_cycles}, 0) / nullif(${count_cycles}, 0) ;;
     value_format_name: percent_2
   }
 }
