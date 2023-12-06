@@ -22,6 +22,22 @@ ID of the compliance docs requirement that needs to be fufilled by employee
 ID of the profile of the employee
 {% enddocs %}
 
+{% docs int_compliance_documents__contract_id %}
+ID of the contract related to the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__contract_type %}
+Type of the contract related to the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__contract_type_main %}
+Main type of the contract related to the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__contract_type_group %}
+Group type of the contract related to the employee
+{% enddocs %}
+
 {% docs int_compliance_documents__file_created_at %}
 Timestamp of when the file was uploaded/delivered by the employee
 {% enddocs %}
@@ -36,6 +52,10 @@ Flag to whether it's optional to upload/deliver the compliance document
 
 {% docs int_compliance_documents__deel_fillable %}
 Flag to whether the document is able to be filled on platform
+{% enddocs %}
+
+{% docs int_compliance_documents__deel_fillable_test_mode_enabled %}
+Flag to whether we are testing the ability of document to be filled on platform
 {% enddocs %}
 
 {% docs int_compliance_documents__can_submit_on_platform %}

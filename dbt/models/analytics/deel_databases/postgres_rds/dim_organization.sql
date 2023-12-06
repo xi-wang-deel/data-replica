@@ -395,6 +395,7 @@ final as (
         base_organization.is_ea_redlining_allowed,
         base_organization.is_ea_review_allowed,
         base_organization.ea_review_default_value,
+        base_organization.is_eor_amendments_v2_enabled,
         base_organization.engage_billing_status,
         base_organization.is_offboarding_fee_waived,
         base_organization.is_auto_billing_enabled,
@@ -420,7 +421,6 @@ final as (
         base_organization.is_deel_peo_enabled,
         base_organization.is_deel_shield_enabled,
         base_organization.is_equity_enabled,
-
 
         -- Dates
         base_organization.first_payment_date_including_deposits,

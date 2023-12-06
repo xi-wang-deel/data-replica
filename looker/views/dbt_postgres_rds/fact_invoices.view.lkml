@@ -288,6 +288,12 @@ view: fact_invoices {
     sql: ${TABLE}."IS_PARENT_INVOICE" ;;
   }
 
+  dimension: is_written_off {
+    description: "Boolean field to identify if the invoice is a write off (YES value)"
+    type: yesno
+    sql: ${TABLE}."IS_WRITTEN_OFF" ;;
+  }
+
   dimension_group: issued {
     type: time
     timeframes: [
