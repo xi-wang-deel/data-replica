@@ -1,0 +1,100 @@
+  - name: rpt_payroll_gp_scorecard
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table is the reporting layer of core business metrics for Global Payroll, consisting of Growth, Experience, Cost & Efficiency metrics.  
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__month") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: active_contracts
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__active_contracts") }}
+
+      - name: active_entities
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__active_entities") }}
+
+      - name: avg_escalations_resolution_hours
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__avg_escalations_resolution_hours") }}
+
+      - name: avg_issues_resolution_hours
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__avg_issues_resolution_hours") }}
+
+      - name: avg_risks_resolution_hours
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__avg_risks_resolution_hours") }}
+
+      - name: churned_entities
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__churned_entities") }}
+
+      - name: closed_won
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__closed_won") }}
+
+      - name: cost_per_payslip
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__cost_per_payslip") }}
+
+      - name: countries_enabled
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__countries_enabled") }}
+
+      - name: csat_score
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__csat_score") }}
+
+      - name: cycle_published_rate
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__cycle_published_rate") }}
+
+      - name: days_to_process_payroll
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__days_to_process_payroll") }}
+
+      - name: escalation_tickets
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__escalation_tickets") }}
+
+      - name: feature_adoption_rate
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__feature_adoption_rate") }}
+
+      - name: issues_tickets
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__issues_tickets") }}
+
+      - name: l1_chatload
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__l1_chatload") }}
+
+      - name: median_days_to_onboard
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__median_days_to_onboard") }}
+
+
+      - name: oshd_tickets
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__oshd_tickets") }}
+
+      - name: payroll_quality_score
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__payroll_quality_score") }}
+
+      - name: revenue
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__revenue") }}
+
+      - name: risks_tickets
+        description: |
+          {{ doc("rpt_payroll_gp_scorecard__risks_tickets") }}

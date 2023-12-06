@@ -8,9 +8,15 @@
     tags = ['bi_daily']
 ) }}
 
-with revenue as (
+with date_spine as (
+    select distinct date_trunc(month, date) as month
+    from {{ ref('dim_date') }}
+    where date between to_date('2023-06-01') and current_date()
+),
+
+revenue as (
     select
-        to_char(r.revenue_date, 'YYYY-MM') as month,
+        date_trunc(month, r.revenue_date) as month,
         sum(r.revenue_in_usd) as revenue
     from {{ ref('fact_revenues') }} as r
         left join {{ ref('dim_revenue_stream') }} as s
@@ -23,7 +29,7 @@ with revenue as (
 
 closed_won as (
     select
-        to_char(closed_won_date, 'YYYY-MM') as month,
+        date_trunc(month, closed_won_date) as month,
         count(distinct opportunity_id) as closed_won
     from {{ ref('salesforce_opportunities') }}
     where
@@ -35,7 +41,7 @@ closed_won as (
 
 onboarding as (
     select
-        to_char(first_payroll_cycle_generated_at, 'YYYY-MM') as month,
+        date_trunc(month, first_payroll_cycle_generated_at) as month,
         avg(time_to_onboard_client_days) as avg_days_to_onboard,
         median(time_to_onboard_client_days) as median_days_to_onboard
     from {{ ref('fact_gp_organization') }}
@@ -47,7 +53,7 @@ onboarding as (
 
 active_entities_contracts as (
     select
-        to_char(activity_date, 'YYYY-MM') as month,
+        date_trunc(month, activity_date) as month,
         count(distinct payroll_legal_entity_id) as active_entities,
         count(distinct contract_oid) as active_contracts
     from {{ ref('fact_gp_employments_activity') }}
@@ -59,7 +65,7 @@ active_entities_contracts as (
 
 churned as (
     select
-        to_char(a.activity_date, 'YYYY-MM') as month,
+        date_trunc(month, a.activity_date) as month,
         count(distinct a.payroll_legal_entity_id) as churned_entities
     from {{ ref('fact_gp_employments_activity') }} as a
         left join {{ ref('dim_organization') }} as o
@@ -72,7 +78,7 @@ churned as (
 
 time_to_run_payroll as (
     select
-        to_char(cycle_start_date, 'YYYY-MM') as month,
+        date_trunc(month, cycle_start_date) as month,
         avg(datediff(day, first_payroll_submitted_at, first_payroll_approved_at)) as days_to_process_payroll
     from {{ ref('fact_deel_employment_payroll_cycles') }}
     where
@@ -83,13 +89,13 @@ time_to_run_payroll as (
 
 cycle_published as (
     select
-        to_char(cycle_start_date, 'YYYY-MM') as month,
+        date_trunc(month, cycle_start_date) as month,
         count(distinct payroll_event_id) as pay_cycles,
-        count(distinct case when payslip_publishing_status in ('on-time', 'early') then payroll_event_id end) as published_ontime_cycles,
-        count(distinct case when first_payslip_published_at is not null then payroll_event_id end) as published_cycles,
-        count(distinct case when payslip_publishing_status in ('on-time', 'early') then payroll_event_id end)
+        count(distinct iff(payslip_publishing_status in ('on-time', 'early'), payroll_event_id, null)) as published_ontime_cycles,
+        count(distinct iff(first_payslip_published_at is not null, payroll_event_id, null)) as published_cycles,
+        count(distinct iff(payslip_publishing_status in ('on-time', 'early'), payroll_event_id, null))
         / count(distinct payroll_event_id) as published_ontime_rate,
-        count(distinct case when first_payslip_published_at is not null then payroll_event_id end)
+        count(distinct iff(first_payslip_published_at is not null, payroll_event_id, null))
         / count(distinct payroll_event_id) as cycle_published_rate
     from {{ ref('fact_deel_employment_payroll_cycles') }}
     where
@@ -100,7 +106,7 @@ cycle_published as (
 
 l1_chatload as (
     select
-        to_char(t.created_at, 'YYYY-MM') as month,
+        date_trunc(month, t.created_at) as month,
         count(distinct t.ticket_id) as l1_chatload
     from {{ ref('zendesk_support_deel__tickets') }} as t
         left join {{ ref('zendesk_support_deel__groups') }} as g
@@ -116,7 +122,7 @@ l1_chatload as (
 
 jira_tickets as (
     select
-        to_char(created_at, 'YYYY-MM') as month,
+        date_trunc(month, created_at) as month,
         count(distinct case when project_key = 'OSHD' and oshd_request_type2 = 'Global Payroll Bugs' then issue_id end) as oshd_tickets,
         count(distinct case when project_key = 'RR' and rr_team in ('Global Payroll', 'GP & US Embedded Payroll Business Unit') then issue_id end)
             as risks_tickets,
@@ -167,15 +173,9 @@ jira_tickets as (
     group by 1
 ),
 
-date_spine as (
-    select distinct to_date(to_char(date, 'YYYY-MM-01')) as month
-    from {{ ref('dim_date') }}
-    where date between to_date('2023-06-01') and current_date()
-),
-
 countries as (
     select
-        to_char(d.month, 'YYYY-MM') as month,
+        d.month,
         count(distinct c.alpha_2) as countries_enabled
     from date_spine as d
         left join {{ ref('dim_gp_countries') }} as c
@@ -185,7 +185,7 @@ countries as (
 
 placeholder as (
     select
-        to_char(month, 'YYYY-MM') as month,
+        month,
         'N/A' as csat_score,
         'N/A' as feature_adoption_rate,
         'N/A' as payroll_quality_score,
@@ -195,49 +195,59 @@ placeholder as (
 
 final as (
     select
-        w.*,
+        d.month,
+
+        -- Growth Metrics
         r.revenue,
+        w.closed_won,
         o.median_days_to_onboard,
         e.active_entities,
         e.active_contracts,
-        c.churned_entities,
-        pr.days_to_process_payroll,
-        cp.cycle_published_rate,
         co.countries_enabled,
-        l1.l1_chatload,
-        j.oshd_tickets,
+
+        -- Experience Metrics
+        c.churned_entities,
+        p.csat_score,
+        p.feature_adoption_rate,
         j.risks_tickets,
         j.issues_tickets,
         j.escalation_tickets,
         j.avg_risks_resolution_hours,
         j.avg_issues_resolution_hours,
         j.avg_escalations_resolution_hours,
-        p.csat_score,
-        p.feature_adoption_rate,
-        p.payroll_quality_score,
-        p.cost_per_payslip
 
-    from closed_won as w
+        -- Cost & Efficiency Metrics
+        p.cost_per_payslip,
+        pr.days_to_process_payroll,
+        cp.cycle_published_rate,
+        p.payroll_quality_score,
+        l1.l1_chatload,
+        j.oshd_tickets
+
+    from
+        date_spine as d
         left join revenue as r
-            on w.month = r.month
+            on d.month = r.month
+        left join closed_won as w
+            on d.month = w.month
         left join onboarding as o
-            on w.month = o.month
+            on d.month = o.month
         left join active_entities_contracts as e
-            on w.month = e.month
+            on d.month = e.month
         left join churned as c
-            on w.month = c.month
+            on d.month = c.month
         left join time_to_run_payroll as pr
-            on w.month = pr.month
+            on d.month = pr.month
         left join cycle_published as cp
-            on w.month = cp.month
+            on d.month = cp.month
         left join l1_chatload as l1
-            on w.month = l1.month
+            on d.month = l1.month
         left join jira_tickets as j
-            on w.month = j.month
+            on d.month = j.month
         left join countries as co
-            on w.month = co.month
+            on d.month = co.month
         left join placeholder as p
-            on w.month = p.month
+            on d.month = p.month
 )
 
 select *
