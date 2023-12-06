@@ -3,8 +3,9 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_employment',
-    tags = ['hourly', 'product']
+    unique_key = 'payroll_event_id',
+    schema = 'payroll',
+    tags = ['hourly']
 ) }}
 
 with calendar as (
@@ -16,9 +17,16 @@ calendar_comparison as (
     select
         payroll_event_id,
         datediff(day, first_payroll_submitted_at, expected_payroll_submission_date) as payroll_submission_datediff,
+        datediff(day, first_payroll_published_at, expected_payroll_publishing_date) as payroll_publishing_datediff,
         datediff(day, first_payroll_approved_at, expected_payroll_approval_date) as payroll_approval_datediff,
+        datediff(day, first_payslip_published_at, expected_payslips_published_date) as payslip_published_datediff,
         datediff(day, current_date(), expected_payroll_submission_date) as days_till_expected_payroll_submission,
-        datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval
+        datediff(day, current_date(), expected_payroll_publishing_date) as days_till_expected_payroll_publishing,
+        datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval,
+        datediff(day, current_date(), expected_payslips_published_date) as days_till_expected_payslip_published,
+        datediff(hour, first_payroll_submitted_at, first_payroll_prm_uploaded_at) as hours_between_submitted_to_prm_uploaded,
+        datediff(hour, first_payroll_prm_uploaded_at, first_payroll_published_at) as hours_between_prm_uploaded_to_published,
+        datediff(hour, first_payroll_published_at, first_payroll_approved_at) as hours_between_published_to_approved
     from calendar
     where payroll_calendar_id is not null
 ),
@@ -28,7 +36,6 @@ final as (
         -- IDs
         calendar.payroll_event_id,
         calendar.payroll_settings_id,
-        calendar.payroll_cycle_reference,
         calendar.payroll_schedule_id,
         calendar.payroll_legal_entity_id,
         calendar.icp_id,
@@ -36,10 +43,13 @@ final as (
 
 
         -- Strings
+        calendar.payroll_cycle_reference,
         calendar.cycle_state,
         calendar.cycle_action_state,
         calendar.cycle_type,
         calendar.experience_type,
+        calendar.payroll_event_type,
+
         case
             when calendar_comparison.payroll_submission_datediff = 0
                 then 'on_time'
@@ -62,6 +72,27 @@ final as (
         end as payroll_submission_status,
 
         case
+            when calendar_comparison.payroll_publishing_datediff = 0
+                then 'on_time'
+            when calendar_comparison.payroll_publishing_datediff > 0
+                then 'early'
+            when calendar_comparison.payroll_publishing_datediff < 0
+                then 'late'
+            when calendar.expected_payroll_publishing_date is null
+                then 'missing_calendar'
+            when calendar.first_payroll_published_at is null
+                then
+                    case
+                        when calendar_comparison.days_till_expected_payroll_publishing = 0
+                            then 'due_today'
+                        when calendar_comparison.days_till_expected_payroll_publishing < 0
+                            then 'overdue'
+                        when calendar_comparison.days_till_expected_payroll_publishing > 0
+                            then 'due_later'
+                    end
+        end as payroll_publishing_status,
+
+        case
             when calendar_comparison.payroll_approval_datediff = 0
                 then 'on_time'
             when calendar_comparison.payroll_approval_datediff > 0
@@ -82,19 +113,54 @@ final as (
                     end
         end as payroll_approval_status,
 
+        case
+            when calendar_comparison.payslip_published_datediff = 0
+                then 'on_time'
+            when calendar_comparison.payslip_published_datediff > 0
+                then 'early'
+            when calendar_comparison.payslip_published_datediff < 0
+                then 'late'
+            when calendar_comparison.days_till_expected_payslip_published is null
+                then 'missing_calendar'
+            when calendar.first_payslip_published_at is null
+                then
+                    case
+                        when calendar_comparison.days_till_expected_payslip_published = 0
+                            then 'due_today'
+                        when calendar_comparison.days_till_expected_payslip_published < 0
+                            then 'overdue'
+                        when calendar_comparison.days_till_expected_payslip_published > 0
+                            then 'due_later'
+                    end
+        end as payslip_publishing_status,
+
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
+        calendar_comparison.payroll_publishing_datediff,
         calendar_comparison.payroll_approval_datediff,
+        calendar_comparison.payslip_published_datediff,
         calendar_comparison.days_till_expected_payroll_submission,
+        calendar_comparison.days_till_expected_payroll_publishing,
         calendar_comparison.days_till_expected_payroll_approval,
+        calendar_comparison.days_till_expected_payslip_published,
+        calendar_comparison.hours_between_submitted_to_prm_uploaded,
+        calendar_comparison.hours_between_prm_uploaded_to_published,
+        calendar_comparison.hours_between_published_to_approved,
 
         -- Booleans
         calendar.is_payroll_entity_setting_active,
+        calendar.is_liability_payment_uploaded,
+        calendar.is_salary_payment_uploaded,
+        calendar.is_gl_report_uploaded,
+        calendar.is_liabilities_report_uploaded,
+        calendar.is_g2n_report_uploaded,
+        calendar.is_soft_gp_enabled,
 
         -- Dates
         calendar.cycle_start_date,
         calendar.cycle_end_date,
         calendar.expected_payroll_submission_date,
+        calendar.expected_payroll_publishing_date,
         calendar.expected_payroll_approval_date,
         calendar.expected_payroll_funding_date,
         calendar.expected_payment_receipt_date,
@@ -102,12 +168,19 @@ final as (
         calendar.expected_pay_date,
 
         -- Timestamps
+        calendar.payroll_event_created_at,
         calendar.cycle_lock_at,
         calendar.first_payroll_submitted_at,
         calendar.last_payroll_submitted_at,
+        calendar.first_payroll_prm_uploaded_at,
+        calendar.last_payroll_prm_uploaded_at,
+        calendar.first_payroll_published_at,
+        calendar.last_payroll_published_at,
         calendar.first_payroll_approved_at,
         calendar.last_payroll_approved_at,
-        calendar.calendar_updated_at
+        calendar.calendar_updated_at,
+        calendar.first_payslip_published_at,
+        calendar.last_payslip_published_at
 
     from calendar
         left join calendar_comparison
