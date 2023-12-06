@@ -162,7 +162,7 @@ view: deposit_liabilities {
     drill_fields: [detail*]
   }
 
-  measure: sum_amount {
+  measure: sum_amount_lc {
     type: sum
     sql: ${TABLE}.invoice_amount;;
     description: "transactional value in local currency"
@@ -178,21 +178,39 @@ view: deposit_liabilities {
     drill_fields: [detail*]
   }
 
-  measure: sum_deposit_amount {
+  measure: sum_deposit_amount_lc {
     type: sum
     filters: [transaction_type: "deposit"]
     sql: ${TABLE}.invoice_amount;;
-    description: "sum_deposit_amount"
+    description: "sum_deposit_amount in contract currency"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
   }
 
-  measure: sum_refund_amount {
+  measure: sum_refund_amount_lc {
     type: sum
     filters: [transaction_type: "refund"]
     sql: ${TABLE}.invoice_amount;;
-    description: "sum_refund_amount"
+    description: "sum_refund_amount in contract currency"
     value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_deposit_amount_usd {
+    type: sum
+    filters: [transaction_type: "deposit"]
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
+    description: "sum_deposit_amount converted to USD with daily rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_refund_amount_usd {
+    type: sum
+    filters: [transaction_type: "refund"]
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
+    description: "sum_refund_amount converted to USD with daily rates"
+    value_format_name: negative_million_thousand_value_format
     drill_fields: [detail*]
   }
 
