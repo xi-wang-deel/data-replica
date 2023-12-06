@@ -384,6 +384,7 @@ final as (
         i.period_start,
         i.is_early_paid,
         i.is_paid_to_contractor,
+        i.is_written_off,
         i.adjustment,
         i.filename,
         i.ref,

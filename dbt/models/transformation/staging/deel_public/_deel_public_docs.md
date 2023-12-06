@@ -5981,6 +5981,10 @@ is invoice was early paid to contractor
 true when money from invoice payment paid to contractor
 {% enddocs %}
 
+{% docs stg_deel_public_invoice__is_written_off %}
+Flag to indicate if an invoice has been written off
+{% enddocs %}
+
 {% docs stg_deel_public__invoice__adjustment %}
 extra amount adjustment
 {% enddocs %}

@@ -1,4 +1,4 @@
--- stg_deel_public__invoice
+-- stg_deel_public__invoice.sql
 
 {{
   config(
@@ -83,6 +83,7 @@ with final as (
 
         is_early_paid,
         is_paid_to_contractor,
+        coalesce(is_written_off, false) as is_written_off,
         adjustment,
         filename,
         ref,

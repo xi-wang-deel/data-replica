@@ -275,6 +275,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__is_paid_to_contractor") }}
 
+      - name: is_written_off
+        description: |
+          {{ doc("stg_deel_public_invoice__is_written_off") }}
+
       - name: adjustment
         description: |
           {{ doc("stg_deel_public__invoice__adjustment") }}
