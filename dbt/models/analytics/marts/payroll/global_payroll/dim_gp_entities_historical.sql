@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    unique_key = 'pkey',
     schema = 'payroll',
     tags = ['hourly']
 ) }}
@@ -68,6 +69,7 @@ chart_accounts as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['gp_entity_settings.payroll_legal_entity_id', 'gp_entity_settings.is_payroll_entity_setting_active']) }} as pkey,
         gp_entity_settings.payroll_legal_entity_id,
         gp_entity_settings.icp_id,
         entities.organization_id,
