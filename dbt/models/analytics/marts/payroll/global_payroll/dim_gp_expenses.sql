@@ -48,8 +48,9 @@ with final as (
             on c.contract_id = er.contract_id
         left join {{ ref('stg_deel_public__profile') }} as p
             on p.last_organization_id = c.client_profile_id
-        left join {{ ref('fact_deel_employment_payroll_cycles') }} as epc
+        left join {{ ref('fact_payroll_cycles') }} as epc
             on epc.payroll_event_id = er.payroll_event_id
+    where c.contract_type_main = 'gp'
 )
 
 select *

@@ -124,36 +124,36 @@ view: payroll_packages {
     sql: ${TABLE}."WORK_CYCLE_END_DATE" ;;
   }
 
-  dimension_group: first_gp_payroll_submitted {
+  dimension_group: first_payroll_submitted_at {
     group_label: "Date Fields"
     description: "Identify when the packages`s payroll was SUBMITTED by the first time. Submitted payroll means a payroll with action = SUBMIT_REPORT"
     type: time
     timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}."FIRST_GP_PAYROLL_SUBMITTED_AT" ;;
+    sql: ${TABLE}."FIRST_PAYROLL_SUBMITTED_AT" ;;
   }
 
-  dimension_group: first_gp_payroll_published {
+  dimension_group: first_payroll_published_at {
     group_label: "Date Fields"
     description: "Identify when the packages`s payroll was PUBLISHED by the first time. Published payroll means a payroll with action = APPROVE"
     type: time
     timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}."FIRST_GP_PAYROLL_PUBLISHED_AT" ;;
+    sql: ${TABLE}."FIRST_PAYROLL_PUBLISHED_AT" ;;
   }
 
-  dimension_group: first_gp_payroll_prm_uploaded {
+  dimension_group: first_payroll_prm_uploaded_at {
     group_label: "Date Fields"
     description: "Identify when the packages`s payroll was uploaded by PRM. PRM uploaded payroll means a payroll with action = PUBLISH"
     type: time
     timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}."FIRST_GP_PAYROLL_PRM_UPLOADED_AT" ;;
+    sql: ${TABLE}."FIRST_PAYROLL_PRM_UPLOADED_AT" ;;
   }
 
-  dimension_group: first_gp_payroll_approved {
+  dimension_group: first_payroll_approved_at {
     group_label: "Date Fields"
     description: "Identify when the packages`s payroll was APPROVED by the client. Approved payroll means a payroll with action is SELF_PAYMENT or DEEL_PAYMENT"
     type: time
     timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}."FIRST_GP_PAYROLL_APPROVED_AT" ;;
+    sql: ${TABLE}."FIRST_PAYROLL_APPROVED_AT" ;;
   }
 
   dimension: experience_type {

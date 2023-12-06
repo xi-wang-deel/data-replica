@@ -1,4 +1,4 @@
--- fact_deel_employment_payroll_cycles.sql
+-- fact_payroll_cycles.sql
 
 {{ config(
     materialized = 'table',
