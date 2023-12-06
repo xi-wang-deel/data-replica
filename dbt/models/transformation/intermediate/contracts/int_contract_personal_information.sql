@@ -17,7 +17,7 @@ select
     us_employee_profile.first_name as first_name,
     us_employee_profile.last_name as last_name,
     c.data:additionalInfo:gender::text as gender,
-    c.data:additionalInfo:socialSecurity as ssn,
+    c.data:additionalInfo:socialSecurity::text as ssn,
     us_employee_profile.email as email,
     coalesce(
         hp_address.street,
