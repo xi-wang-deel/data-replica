@@ -50,6 +50,7 @@ with final as (
             on p.last_organization_id = c.client_profile_id
         left join {{ ref('fact_payroll_cycles') }} as epc
             on epc.payroll_event_id = er.payroll_event_id
+    where epc.experience_type = 'GP'
 )
 
 select *
