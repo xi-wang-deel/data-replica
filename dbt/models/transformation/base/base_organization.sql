@@ -339,6 +339,7 @@ final as (
         org.is_ea_redlining_allowed,
         org.is_ea_review_allowed,
         org.ea_review_default_value,
+        org.is_eor_amendments_v2_enabled,
         org.deel_hr_enabled,
         org.has_api_enabled,
         org.engage_billing_status,
