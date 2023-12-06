@@ -20,7 +20,7 @@ with all_payments as (
         {{ ref('stg_deel_employment__payout_packages') }} as epp
         left join {{ ref('int_payout_packages') }} as pp
             on epp.payout_package_id = pp.reference
-        left join {{ ref('stg_deel_payments_admin__payment_requests') }} as pr
+        left join {{ ref('base_deel_payments_admin__payment_requests') }} as pr
             on pp.payout_package_id = pr.payout_package_id
         left join {{ ref('stg_deel_payments_admin__payment_request_parts') }} as prp
             on pr.request_id = prp.payment_request_id

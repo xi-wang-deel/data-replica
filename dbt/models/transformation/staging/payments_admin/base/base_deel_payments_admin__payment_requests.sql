@@ -58,16 +58,60 @@ completed_payments as (
 
 final as (
     select
+        -- IDs
         aprs.request_id,
+        aprs.external_id,
+        aprs.legal_entity_id,
+        aprs.payroll_id,
         aprs.beneficiary_id,
+        aprs.beneficiary_profile_id,
+        aprs.payout_package_id,
+
+        -- Strings
+        aprs.manual_psp,
+        aprs.purpose_code,
+        aprs.product,
+        aprs.status,
+        aprs.employment_country,
+        aprs.initiated_via,
+        aprs.legal_entity_name,
+        aprs.beneficiary_name,
+        aprs.beneficiary_type,
+        aprs.beneficiary_bank_name,
+        aprs.beneficiary_account_number,
+        aprs.debtor_provider,
+        aprs.payment_reference,
+        aprs.currency,
+        aprs.payout_type,
+
+        -- Numerics
+        aprs.amount,
+
+        -- Booleans
+        aprs.payroll_is_offcycle,
+
+        -- Dates
         aprs.payroll_cycle_start,
         aprs.payroll_cycle_end,
-        aprs.status,
+
+        -- Timestamps
+        aprs.max_arrival_time,
+        aprs.request_initiated_at,
         aprs.request_created_at,
+        aprs.request_updated_at,
+        aprs.request_deleted_at,
         cap.canceled_at as request_canceled_at,
         fp.failed_at as request_failed_at,
         ap.approved_at as request_approved_at,
-        cop.completed_at as request_completed_at
+        cop.completed_at as request_completed_at,
+
+        -- JSON
+        aprs.psp_request_payload,
+        aprs.psp_response_payload,
+        aprs.payment_request_payload,
+        aprs.beneficiary_details,
+        aprs.debtor_details
+
     from {{ ref('stg_deel_payments_admin__payment_requests') }} as aprs
     left join canceled_payments as cap
         on aprs.beneficiary_id = cap.beneficiary_id

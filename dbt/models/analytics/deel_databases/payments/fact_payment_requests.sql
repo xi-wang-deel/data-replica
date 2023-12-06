@@ -7,17 +7,7 @@
     tags = ["payments", "hourly", "transform"]
 ) }}
 
-with base_payment_request_timestamps as (
-    select
-        request_id,
-        request_canceled_at,
-        request_failed_at,
-        request_approved_at,
-        request_completed_at
-    from {{ ref('base_deel_payments_admin__payment_requests') }}
-),
-
-payment_request_parts as (
+with payment_request_parts as (
     select
         payment_request_id,
         external_id,
@@ -130,10 +120,10 @@ select
     prs.request_created_at,
     prs.request_updated_at,
     prs.request_deleted_at,
-    bprt.request_canceled_at,
-    bprt.request_failed_at,
-    bprt.request_approved_at,
-    bprt.request_completed_at,
+    prs.request_canceled_at,
+    prs.request_failed_at,
+    prs.request_approved_at,
+    prs.request_completed_at,
     prr.request_first_retried_at,
     prr.request_last_retried_at,
     prp.execution_date,
@@ -144,9 +134,7 @@ select
     prs.payment_request_payload,
     prs.beneficiary_details,
     prs.debtor_details
-from {{ ref('stg_deel_payments_admin__payment_requests') }} as prs
-    left join base_payment_request_timestamps as bprt
-        on prs.request_id = bprt.request_id
+from {{ ref('base_deel_payments_admin__payment_requests') }} as prs
     left join payment_request_parts as prp
         on prs.request_id = prp.payment_request_id
     left join conversion as c
