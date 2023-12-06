@@ -24,6 +24,8 @@ include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
+include: "../views/dbt_deel_framework/base/*.view.lkml"
+include: "../views/dbt_deel_framework/refined/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 include: "../views/dbt_deel_extra/base/*.view.lkml"
@@ -1094,6 +1096,24 @@ explore: equities {
     type:  left_outer
     relationship: many_to_one
     sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
+  }
+}
+
+explore: scope_of_work {
+  view_label: "» Scope of work"
+  join: dim_profile {
+    view_label: "Profile information"
+    type:  left_outer
+    fields: [dim_profile.profile_type]
+    relationship: many_to_one
+    sql_on: ${scope_of_work.profile_id} = ${dim_profile.profile_id} ;;
+  }
+  join: dim_team {
+    view_label: "Team information"
+    type:  left_outer
+    fields: [dim_team.organization_id, dim_team.owner_id, dim_team.company, dim_team.name]
+    relationship: many_to_one
+    sql_on: ${scope_of_work.team_id} = ${dim_team.team_id} ;;
   }
 }
 
