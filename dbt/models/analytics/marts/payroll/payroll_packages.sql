@@ -78,7 +78,7 @@ final as (
         payroll_cycles.first_payroll_submitted_at,
         payroll_cycles.first_payroll_published_at,
         payroll_cycles.first_payroll_prm_uploaded_at,
-        payroll_cycles.first_payroll_approved_at,
+        payroll_cycles.first_payroll_approved_at
 
     from packages
         left join payroll_events
