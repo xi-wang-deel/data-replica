@@ -129,6 +129,18 @@ view: deposit_liabilities {
     description: "transactional amount of payment"
   }
 
+  dimension: fx_rate {
+    type: string
+    sql: ${TABLE}.fx_rate ;;
+    description: "fx rate generated on a daily basis from int_forex model"
+  }
+
+  dimension: amount_usd {
+    type: string
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate ;;
+    description: "invoice amount converted to USD amount based current daily forex rates"
+  }
+
   dimension_group: transacted {
     type: time
     description: "transacted date"
@@ -154,6 +166,14 @@ view: deposit_liabilities {
     type: sum
     sql: ${TABLE}.invoice_amount;;
     description: "transactional value in local currency"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_amount_usd {
+    type: sum
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
+    description: "transactional value in USD calculated with current daily fx rates"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
   }
