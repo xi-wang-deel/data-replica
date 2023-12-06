@@ -1043,18 +1043,18 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("all_contracts_activity__unique_key") }}
+          {{ doc("int_all_contracts_activity__unique_key") }}
         tests:
           - unique
           - not_null
 
       - name: date
         description: |
-          {{ doc("all_contracts_activity__date") }}
+          {{ doc("int_all_contracts_activity__date") }}
 
       - name: is_month_last_day_or_now
         description: |
-          {{ doc("all_contracts_activity__is_month_last_day_or_now") }}
+          {{ doc("int_all_contracts_activity__is_month_last_day_or_now") }}
 
       - name: contract_oid
         description: |
@@ -1064,31 +1064,31 @@ models:
 
       - name: client_profile_id
         description: |
-          {{ doc("all_contracts_activity__client_profile_id") }}
+          {{ doc("int_all_contracts_activity__client_profile_id") }}
 
       - name: contract_id
         description: |
-          {{ doc("all_contracts_activity__contract_id") }}
+          {{ doc("int_all_contracts_activity__contract_id") }}
 
       - name: client_legal_entity_id
         description: |
-          {{ doc("all_contracts_activity__client_legal_entity_id") }}
+          {{ doc("int_all_contracts_activity__client_legal_entity_id") }}
 
       - name: contractor_profile_id
         description: |
-          {{ doc("all_contracts_activity__contractor_profile_id") }}
+          {{ doc("int_all_contracts_activity__contractor_profile_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("all_contracts_activity__organization_id") }}
+          {{ doc("int_all_contracts_activity__organization_id") }}
 
       - name: is_shielded
         description: |
-          {{ doc("all_contracts_activity__is_shielded") }}
+          {{ doc("int_all_contracts_activity__is_shielded") }}
 
       - name: is_internal
         description: |
-          {{ doc("all_contracts_activity__is_internal") }}
+          {{ doc("int_all_contracts_activity__is_internal") }}
 
       - name: contract_type_group
         description: |
