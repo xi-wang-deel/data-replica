@@ -1,5 +1,5 @@
 view: fact_deel_employment_payroll_cycles {
-  sql_table_name: "DBT_DEEL_EMPLOYMENT"."FACT_DEEL_EMPLOYMENT_PAYROLL_CYCLES" ;;
+  sql_table_name: "DBT_PAYROLL"."FACT_DEEL_EMPLOYMENT_PAYROLL_CYCLES" ;;
 
   dimension_group: calendar_updated {
     type: time
