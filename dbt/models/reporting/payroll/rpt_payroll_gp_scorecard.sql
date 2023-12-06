@@ -18,7 +18,7 @@ with date_spine as (
 revenue as (
     select
         date_trunc(month, r.revenue_date) as month,
-        sum(r.revenue_in_usd) as revenue
+        sum(r.revenue_in_usd) as revenue_usd
     from {{ ref('fact_revenues') }} as r
         left join {{ ref('dim_revenue_stream') }} as s
             on r.revenue_stream_id = s.revenue_stream_id
@@ -199,7 +199,7 @@ final as (
         d.month,
 
         -- Growth Metrics
-        r.revenue,
+        r.revenue_usd,
         w.closed_won,
         o.median_days_to_onboard,
         e.active_entities,
