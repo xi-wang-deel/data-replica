@@ -4526,6 +4526,10 @@ Category
 Indicates if submission is optional
 {% enddocs %}
 
+{% docs deel_public_contract_requirements__deel_fillable_test_mode_enabled %}
+Flag to whether we are testing the ability of document to be filled on platform
+{% enddocs %}
+
 {% docs deel_public_contract_requirements__deel_fillable %}
 Whether a contract requirement is fillable through Deel’s platform or not.
 {% enddocs %}

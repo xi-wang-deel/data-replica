@@ -21,6 +21,7 @@ select
     type,
     optional as is_optional,
     coalesce(deel_fillable, false) as deel_fillable,
+    coalesce(deel_fillable_test_mode_enabled, false) as deel_fillable_test_mode_enabled,
     template,
     state,
     requiredforpayroll as is_required_for_payroll,
