@@ -13,7 +13,7 @@ select
     c.contract_id as contract_id,
     us_employee_profile.profile_id as employee_id,
     c.contract_oid as employee_oid,
-    c.contract_type as contract_type,
+    IFF(contract_eor.contract_id is not null, 'eor', c.contract_type) as contract_type,
     us_employee_profile.first_name as first_name,
     us_employee_profile.last_name as last_name,
     c.data:additionalInfo:gender::text as gender,
