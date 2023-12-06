@@ -201,3 +201,13 @@ explore: deel_hr_hris_profiles{
     sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
   }
 }
+
+explore: time_off_activity {
+  label: "Time Off Activity"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.organization_id} =  ${time_off_activity.organization_id} ;;
+  }
+}
