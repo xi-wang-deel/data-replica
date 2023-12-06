@@ -20,14 +20,14 @@ payroll_events as (
     from {{ ref('stg_deel_employment__payroll_events') }}
 ),
 
-gp_payroll_cycles as (
+payroll_cycles as (
     select
         payroll_event_id,
         first_payroll_submitted_at,
         first_payroll_published_at,
         first_payroll_prm_uploaded_at,
         first_payroll_approved_at
-    from {{ ref('fact_gp_payroll_cycles') }}
+    from {{ ref('fact_deel_employment_payroll_cycles') }}
 ),
 
 payroll_settings as (
@@ -75,18 +75,18 @@ final as (
         packages.updated_at,
         packages.published_at,
         packages.deleted_at,
-        gp_payroll_cycles.first_payroll_submitted_at as first_gp_payroll_submitted_at,
-        gp_payroll_cycles.first_payroll_published_at as first_gp_payroll_published_at,
-        gp_payroll_cycles.first_payroll_prm_uploaded_at as first_gp_payroll_prm_uploaded_at,
-        gp_payroll_cycles.first_payroll_approved_at as first_gp_payroll_approved_at
+        payroll_cycles.first_payroll_submitted_at,
+        payroll_cycles.first_payroll_published_at,
+        payroll_cycles.first_payroll_prm_uploaded_at,
+        payroll_cycles.first_payroll_approved_at,
 
     from packages
         left join payroll_events
             on packages.payroll_event_external_id = payroll_events.payroll_event_id
         left join payroll_settings
             on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
-        left join gp_payroll_cycles
-            on packages.payroll_event_external_id = gp_payroll_cycles.payroll_event_id
+        left join payroll_cycles
+            on packages.payroll_event_external_id = payroll_cycles.payroll_event_id
 )
 
 select *
