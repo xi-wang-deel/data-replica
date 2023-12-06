@@ -97,4 +97,4 @@
 
       - name: risks_tickets
         description: |
-          {{ doc("rpt_payroll_gp_scorecard__risks_tickets") }}
+          {{ doc("rpt_payroll_gp_scorecard__risks_tickets") }}     
