@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  
+
   - name: rpt_payroll_gp_scorecard
     description:  |
         Data Owner: Lam Dinh, Payroll
