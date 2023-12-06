@@ -29,11 +29,13 @@ view: deel_engage_plugin_connection_activity {
 
   dimension: status {
     type: string
+    description: "Status of the plugin (active, trial, expired, uninstalled)"
     sql: ${TABLE}."STATUS" ;;
   }
 
   dimension: app_name {
     type: string
+    description: "Plugin name (time off, kudos, etc.)"
     sql: ${TABLE}."APP_NAME" ;;
   }
 
