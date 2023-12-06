@@ -209,7 +209,7 @@ models:
 
   - name: int_payroll_events
     description:  |
-        Data Owner: First Last, Payroll
+        Data Owner: Joao Ducatti, Payroll
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
