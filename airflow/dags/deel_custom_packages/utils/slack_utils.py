@@ -280,5 +280,11 @@ def send_dbt_failure_alert(context):
         send_slack_message_api(msg, context, slack_channel)
     else:
         logging.info(data.head(10))
-        write_dbt_build_log_parser_snowflake(data, context)
-        slack_dbt_error(data, context)
+        try:
+            write_dbt_build_log_parser_snowflake(data, context)
+        except Exception as err:
+            logging.info(f"Write to Snowflake failed. See {err}")
+        try:
+            slack_dbt_error(data, context)
+        except Exception as err:
+            logging.info(f"Send Slack about DBT error failed. See {err}")
