@@ -96,6 +96,12 @@ view: data_changes_management_logs {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: data_point_name {
+    type: string
+    description: "The name of attribute that had the value changed. The name of the attribute that has had its value changed. Each attribute is a dimension of a database "
+    sql: ${TABLE}."DATA_POINT_NAME" ;;
+  }
+
   dimension: data_changed_in_table {
     type: string
     description: "Identify the table name where the data changed"
