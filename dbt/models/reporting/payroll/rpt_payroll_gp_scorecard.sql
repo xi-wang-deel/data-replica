@@ -1,13 +1,14 @@
 -- rpt_payroll_gp_scorecard.sql
 
-
-{{ config(
-    materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'payroll',
-    unique_key = 'month',
-    tags = ['bi_daily']
-) }}
+{{
+    config(
+        materialized = 'table',
+        database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+        schema = 'payroll',
+        unique_key = 'month',
+        tags = ['bi_daily']
+    )
+}}
 
 with date_spine as (
     select distinct date_trunc(month, date) as month
