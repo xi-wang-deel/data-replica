@@ -1,0 +1,617 @@
+view: fact_payroll_cycles {
+  label: "Fact Payroll Cycles"
+  sql_table_name: dbt_payroll.fact_payroll_cycles ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Joao Ducatti ;;
+## Created date: 07-dec-23;;
+## Updated date: 07-dec-23;;
+## Description: 'SOT fact table with payroll cycles data for GP, EOR and PEO payroll;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      payroll_event_id,
+      payroll_legal_entity_id,
+      cycle_type,
+      experience_type,
+      payroll_event_type
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: payroll_event_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Identify the payroll event (cycle)"
+  }
+
+  dimension: payroll_settings_id {
+    type: string
+    sql: ${TABLE}.payroll_settings_id ;;
+    description: "Identify the configuration of the payroll event"
+  }
+
+  dimension: payroll_schedule_id {
+    type: string
+    sql: ${TABLE}.payroll_schedule_id ;;
+    description: "FK for payroll schedule database"
+  }
+
+  dimension: payroll_legal_entity_id {
+    type: string
+    sql: ${TABLE}.payroll_legal_entity_id ;;
+    description: "Identify the entity running the payroll event"
+  }
+
+  dimension: icp_id {
+    type: string
+    sql: ${TABLE}.icp_id ;;
+    description: "FK for ICP database"
+  }
+
+  dimension: payroll_calendar_id {
+    type: string
+    sql: ${TABLE}.payroll_calendar_id ;;
+    description: "FK for calendar database. Identify the payroll calendar configuration"
+  }
+
+  dimension: payroll_cycle_reference {
+    type: string
+    sql: ${TABLE}.payroll_cycle_reference ;;
+    description: "Payroll cycle reference from the payroll package in the form of payroll type (weekly, monthly, offycle, etc) and payroll cycle date"
+  }
+
+  dimension: cycle_state {
+    type: string
+    sql: ${TABLE}.cycle_state ;;
+    description: "The state of payroll. It could be OPEN, LOCKED or CLOSED"
+  }
+
+  dimension: cycle_action_state {
+    type: string
+    sql: ${TABLE}.cycle_action_state ;;
+    description: "The state of payroll event that is reflected to GP clients"
+  }
+
+  dimension: cycle_type {
+    type: string
+    sql: ${TABLE}.cycle_type ;;
+    description: "Indicates the type of payroll event"
+  }
+
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}.experience_type ;;
+    description: "Identifies the type of experience (GP or EOR) these settings refer to"
+  }
+
+  dimension: payroll_event_type {
+    type: string
+    sql: ${TABLE}.payroll_event_type ;;
+    description: "The type of payroll running. It could be HISTORICAL, PARALLEL, REGULAR or OFFCYCLE"
+  }
+
+  dimension: payroll_submission_status {
+    type: string
+    sql: ${TABLE}.payroll_submission_status ;;
+    description: "Status of payroll submission. It could be used to identify if publishing submission on-time or late"
+  }
+
+  dimension: payroll_publishing_status {
+    type: string
+    sql: ${TABLE}.payroll_publishing_status ;;
+    description: "Status of payroll publishing. It could be used to identify if payroll is publishing on-time or late"
+  }
+
+  dimension: payroll_approval_status {
+    type: string
+    sql: ${TABLE}.payroll_approval_status ;;
+    description: "Status of payroll approval. It could be used to identify if payroll is being approved on-time or late"
+  }
+
+  dimension: payslip_publishing_status {
+    type: string
+    sql: ${TABLE}.payslip_publishing_status ;;
+    description: "Status of payslip publishing. It could be used to identify if payslip is publishing on-time or late"
+  }
+
+  dimension: payroll_submission_datediff {
+    type: number
+    sql: ${TABLE}.payroll_submission_datediff ;;
+    description: "Number of days between the first payroll submission date and the expected date to be submitted"
+  }
+
+  dimension: payroll_publishing_datediff {
+    type: number
+    sql: ${TABLE}.payroll_publishing_datediff ;;
+    description: "Number of days between the first payroll publishing date and the expected date to be published"
+  }
+
+  dimension: payroll_approval_datediff {
+    type: number
+    sql: ${TABLE}.payroll_approval_datediff ;;
+    description: "Number of days between the first payroll approval date and the expected date to be approved"
+  }
+
+  dimension: payslip_published_datediff {
+    type: number
+    sql: ${TABLE}.payslip_published_datediff ;;
+    description: "Number of days between the first payslips publishing date and the expected date to be published"
+  }
+
+  dimension: days_till_expected_payroll_submission {
+    type: number
+    sql: ${TABLE}.days_till_expected_payroll_submission ;;
+    description: "Number of days left from the current date to reach the expected payroll submission date"
+  }
+
+  dimension: days_till_expected_payroll_publishing {
+    type: number
+    sql: ${TABLE}.days_till_expected_payroll_publishing ;;
+    description: "Number of days left from the current date to reach the expected payroll publishing date"
+  }
+
+  dimension: days_till_expected_payroll_approval {
+    type: number
+    sql: ${TABLE}.days_till_expected_payroll_approval ;;
+    description: "Number of days left from the current date to reach the expected payroll approval date"
+  }
+
+  dimension: days_till_expected_payslip_published {
+    type: number
+    sql: ${TABLE}.days_till_expected_payslip_published ;;
+    description: "Number of days left from the current date to reach the expected payslip publishing date"
+  }
+
+  dimension: hours_between_submitted_to_prm_uploaded {
+    type: number
+    sql: ${TABLE}.hours_between_submitted_to_prm_uploaded ;;
+    description: "Number of hours between the payroll submission date and the date the PRM uploaded the documents"
+  }
+
+  dimension: hours_between_prm_uploaded_to_published {
+    type: number
+    sql: ${TABLE}.hours_between_prm_uploaded_to_published ;;
+    description: "Number of hours between the date the PRM uploaded the documents and the publication of the payroll"
+  }
+
+  dimension: hours_between_published_to_approved {
+    type: number
+    sql: ${TABLE}.hours_between_published_to_approved ;;
+    description: "Number of hours between the publication date of the payroll and the payroll approval"
+  }
+
+  dimension: is_payroll_entity_setting_active {
+    type: yesno
+    sql: ${TABLE}.is_payroll_entity_setting_active ;;
+    description: "YES if the the payroll has a setting configuration active"
+  }
+
+  dimension: is_liability_payment_uploaded {
+    type: yesno
+    sql: ${TABLE}.is_liability_payment_uploaded ;;
+    description: "YES value if a payroll event has generated Liability Payment package"
+  }
+
+  dimension: is_salary_payment_uploaded {
+    type: yesno
+    sql: ${TABLE}.is_salary_payment_uploaded ;;
+    description: "YES value if a payroll event has generated Salary Payment package"
+  }
+
+  dimension: is_gl_report_uploaded {
+    type: yesno
+    sql: ${TABLE}.is_gl_report_uploaded ;;
+    description: "YES value if a payroll event has uploaded General Ledger report"
+  }
+
+  dimension: is_liabilities_report_uploaded {
+    type: yesno
+    sql: ${TABLE}.is_liabilities_report_uploaded ;;
+    description: "YES value if a payroll event has uploaded Liabilities report"
+  }
+
+  dimension: is_g2n_report_uploaded {
+    type: yesno
+    sql: ${TABLE}.is_g2n_report_uploaded ;;
+    description: "YES value if a payroll event has uploaded G2N report"
+  }
+
+  dimension: is_soft_gp_enabled {
+    type: yesno
+    sql: ${TABLE}.is_soft_gp_enabled ;;
+    description: "YES if the entity has Deel Payroll Connect enabled"
+  }
+
+  dimension_group: cycle_start {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: datetime
+    sql: ${TABLE}.cycle_start_date ;;
+    description: "Start date of payroll cycle"
+  }
+
+  dimension_group: cycle_end {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    sql: ${TABLE}.cycle_end_date ;;
+    description: "End date of payroll cycle"
+  }
+
+  dimension_group: expected_payroll_submission {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_payroll_submission_date ;;
+    description: "Deadline for client to submit client payroll report"
+  }
+
+  dimension_group: expected_payroll_publishing {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_payroll_publishing_date ;;
+    description: "Deadline for PRM to publish payroll package"
+  }
+
+  dimension_group: expected_payroll_approval {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_payroll_approval_date ;;
+    description: "Deadline for client to approve payroll package"
+  }
+
+  dimension_group: expected_payroll_funding {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_payroll_funding_date ;;
+    description: "Deadline for client to fund Deel"
+  }
+
+  dimension_group: expected_payment_receipt {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_payment_receipt_date ;;
+    description: "Deadline for receipt of client funds"
+  }
+
+  dimension_group: expected_payslips_published {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_payslips_published_date ;;
+    description: "Deadline for PRM to publish employee payslips"
+  }
+
+  dimension_group: expected_pay {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_pay_date ;;
+    description: "Deadline for paying the contractor"
+  }
+
+  dimension_group: payroll_event_created {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.payroll_event_created_at ;;
+    description: "Timestamp to identify when the payroll event was created"
+  }
+
+  dimension_group: cycle_lock {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cycle_lock_at ;;
+    description: "Date when the payroll cycle is locked"
+  }
+
+  dimension_group: first_payroll_submitted {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_submitted_at ;;
+    description: "First date the client submitted the payroll report"
+  }
+
+  dimension_group: last_payroll_submitted {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_submitted_at ;;
+    description: "Last date the client submitted the payroll report"
+  }
+
+  dimension_group: first_payroll_prm_uploaded {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_prm_uploaded_at ;;
+    description: "First date the PRM uploaded G2N and Payslips files. For offcyles and parallel events the payslips file is not mandatory"
+  }
+
+  dimension_group: last_payroll_prm_uploaded {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_prm_uploaded_at ;;
+    description: "Last date the PRM uploaded G2N and Payslips files. For offcyles and parallel events the payslips file is not mandatory"
+  }
+
+  dimension_group: first_payroll_published {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_published_at ;;
+    description: "First date the PRM published the payroll package on GP Cycle View"
+  }
+
+  dimension_group: last_payroll_published {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_published_at ;;
+    description: "Last date the PRM  published the payroll package on GP Cycle View"
+  }
+
+  dimension_group: first_payroll_approved {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_approved_at ;;
+    description: "First date the client approved the payroll event"
+  }
+
+  dimension_group: last_payroll_approved {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_approved_at ;;
+    description: "Last date the client approved the payroll event"
+  }
+
+  dimension_group: calendar_updated {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.calendar_updated_at ;;
+    description: ""
+  }
+
+  dimension_group: first_payslip_published {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payslip_published_at ;;
+    description: "After a payroll is closed, this is the first timestamp of when the payslip has been published on entity + cycle level"
+  }
+
+  dimension_group: last_payslip_published_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payslip_published_at ;;
+    description: "After a payroll is closed, this is the last timestamp of when the payslip has been published on entity + cycle level"
+  }
+
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    description: "Count of payroll events (cycles)"
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

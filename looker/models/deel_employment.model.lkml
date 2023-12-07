@@ -36,17 +36,17 @@ explore: dim_deel_employment_employments {
     sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
-  join: fact_deel_employment_payroll_cycles {
+  join: fact_payroll_cycles {
     type: left_outer
     relationship: one_to_many
-    sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_deel_employment_payroll_cycles.payroll_legal_entity_id} ;;
+    sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
   }
 
   join: rpt_payroll_cycle_quality  {
     view_label: "Payroll Cycle Quality Indicators - v0"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${rpt_payroll_cycle_quality.payroll_event_id} = ${fact_deel_employment_payroll_cycles.payroll_event_id} ;;
+    sql_on: ${rpt_payroll_cycle_quality.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
   join: contract {
