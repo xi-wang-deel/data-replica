@@ -18,7 +18,8 @@ with change_log as (
 data_points as (
     select
         data_point_id,
-        table_name
+        table_name,
+        data_point_name
     from {{ ref('stg_deel_payroll_change_logs__data_points') }}
 ),
 
@@ -37,6 +38,7 @@ final as (
         change_log.employment_country_code,
         change_log.status,
         data_points.table_name as data_changed_in_table,
+        data_points.data_point_name,
 
         -- Numerics
         -- Booleans
