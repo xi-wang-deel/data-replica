@@ -960,6 +960,13 @@ explore: golden_deel {
     relationship: one_to_one
     sql_on: ${golden_deel.organization_id} = ${organizations.organization_id};;
   }
+
+  join: customer_success_manager {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organizations.csm_id} = ${customer_success_manager.user_id} ;;
+  }
 }
 
 
