@@ -33,7 +33,7 @@ anytime_payroll_fees as (
 
 payment_request as (
     select *
-    from {{ ref('base_deel_payments_admin__payment_requests') }}
+    from {{ ref('int_payment_requests') }}
 ),
 
 final as (
