@@ -51,5 +51,6 @@ interest_rates = SnowflakeOperator(
     SELECT t.$1 as date, t.$2 as currency, t.$3 as credit_base_rate, t.$4 as debit_base_rate,
            current_timestamp as updated_at
     FROM @S3_STAGE/interest_rates (file_format => 'csv_skip_header', pattern=>'.*[.]CSV') t
+    group by 1,2,3,4;
     """,
 )
