@@ -259,6 +259,7 @@ final as (
         select
             *,
             True as properties_changed,
+            True as is_new,
             {% for property in properties %}
                 True as {{ property }}_changed,
             {% endfor %}
