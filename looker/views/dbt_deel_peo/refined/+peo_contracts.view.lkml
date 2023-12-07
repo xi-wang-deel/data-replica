@@ -64,6 +64,18 @@ view: +peo_contracts {
     description: "Dynamic timeframe allowing date agregation in filters - created date."
   }
 
+  dimension: dynamic_timeframe_peo_start {
+    type: string
+    group_label: "Contract details"
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' THEN ${peo_start_date}
+        when {% parameter timeframe_picker %} = 'Week' THEN ${peo_start_week}
+        when {% parameter timeframe_picker %} = 'Month' THEN ${peo_start_month}
+      end ;;
+    description: "Dynamic timeframe allowing date agregation in filters - PEO start date."
+  }
+
 #}
 
 #################
