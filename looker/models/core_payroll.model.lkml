@@ -19,11 +19,11 @@ include: "../views/dbt_contracts/*.view.lkml"
 explore: payroll_support_messages {
   label: "Payroll Support Messages"
 
-  join: fact_deel_employment_payroll_cycles {
+  join: fact_payroll_cycles {
     view_label: "Payroll Cycles"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${payroll_support_messages.payroll_event_id} = ${fact_deel_employment_payroll_cycles.payroll_event_id} ;;
+    sql_on: ${payroll_support_messages.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
   join: dim_legal_entity {
@@ -202,11 +202,11 @@ explore: payroll_qa_flags {
 explore: fact_employee_payroll_cycles {
   label: "Fact employee payroll cycles"
 
-  join: fact_deel_employment_payroll_cycles {
+  join: fact_payroll_cycles {
     view_label: "Payroll Cycles"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_employee_payroll_cycles.payroll_event_id} = ${fact_deel_employment_payroll_cycles.payroll_event_id} ;;
+    sql_on: ${fact_employee_payroll_cycles.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
   join: dim_legal_entity {

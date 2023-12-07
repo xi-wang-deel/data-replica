@@ -1,5 +1,5 @@
 include: "/looker/views/dbt_deel_employment/*.view.lkml"
-view: +fact_deel_employment_payroll_cycles {
+view: +fact_payroll_cycles {
 
 #########################
 #---CUSTOM DIMENSIONS---#

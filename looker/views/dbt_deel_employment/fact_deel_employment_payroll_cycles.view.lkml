@@ -1,4 +1,4 @@
-view: fact_deel_employment_payroll_cycles {
+view: fact_payroll_cycles {
   label: "Fact Payroll Cycles"
   sql_table_name: dbt_payroll.fact_payroll_cycles ;;
 
