@@ -23,6 +23,33 @@ with users_organizations as (
     qualify rank() over (order by updated_at desc) = 1
 ),
 
+new_users as (
+    select
+        user_id,
+        email,
+        profile_id,
+        case
+            when is_main_poc
+                then organization_id
+        end as organization_id,
+        {% for property in profile_properties %}
+            {{ property }}
+            {% if not loop.last or is_main_poc %}
+                ,
+            {% endif %}
+        {% endfor %}
+        {% if is_main_poc %}
+            {% for property in organization_properties %}
+                {{ property }}
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    from users_organizations
+    where is_new
+),
+
 -- For all changed users, we loop through all their properties, and add their new values for any that have changed
 -- (unchanged properties will have NULL values, which means they will not be included in the 'properties' object in the
 -- final step)
@@ -39,43 +66,74 @@ changed_columns as (
             case
                 when {{ property }}_changed
                     then {{ property }}
-            end as {{ property }},
-        {% endfor %}
-        {% for property in organization_properties %}
-            case
-                when
-                    {{ property }}_changed
-                    and is_main_poc
-                    then {{ property }}
             end as {{ property }}
-            {% if not loop.last %}
+            {% if not loop.last or is_main_poc %}
                 ,
             {% endif %}
         {% endfor %}
+        {% if is_main_poc %}
+            {% for property in organization_properties %}
+                case
+                    when
+                        {{ property }}_changed
+                        then {{ property }}
+                end as {{ property }}
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+        {% endif %}
     from users_organizations
     where properties_changed
 ),
 
-properties_aggregated as (
+new_users_aggregated as (
     select
         user_id,
         email,
-        array_agg(
-            object_delete(object_construct(*), 'USER_ID', 'EMAIL')
+        to_json(
+            object_construct(
+                'profile_orgs',
+                array_agg(
+                    object_delete(object_construct(*), 'USER_ID', 'EMAIL')
+                )
+            )
         ) as profile_orgs
+    from new_users
+    group by 1, 2
+),
+
+changed_properties_aggregated as (
+    select
+        user_id as external_id,
+        email,
+        to_json(
+            object_construct(
+                '_merge_objects', 'true',
+                'profile_orgs',
+                object_construct(
+                    '$update',
+                    array_agg(
+                        object_delete(object_construct(*), 'USER_ID', 'EMAIL')
+                    )
+                )
+            )
+        ) as payload
     from changed_columns
     group by 1, 2
 ),
 
+unioned as (
+    select * from new_users_aggregated
+    union
+    select * from changed_properties_aggregated
+),
+
 final as (
     select
-        user_id::varchar as external_id,
-        email,
-        object_construct(
-            'profile_orgs', profile_orgs
-        )::varchar as payload,
+        *,
         current_timestamp as updated_at
-    from properties_aggregated
+    from unioned
 )
 
 select * from final

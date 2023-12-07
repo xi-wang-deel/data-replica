@@ -239,6 +239,7 @@ final as (
     {% if is_incremental() %}
         select
             with_keys.*,
+            old.properties_key is null as is_new,
             with_keys.properties_key != old.properties_key as properties_changed,
             {% for property in properties %}
                 with_keys.{{ property }} != old.{{ property }} as {{ property }}_changed,
