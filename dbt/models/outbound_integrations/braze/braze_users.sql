@@ -98,7 +98,7 @@ new_users_aggregated as (
                     object_delete(object_construct(*), 'USER_ID', 'EMAIL')
                 )
             )
-        ) as profile_orgs
+        ) as payload
     from new_users
     group by 1, 2
 ),
