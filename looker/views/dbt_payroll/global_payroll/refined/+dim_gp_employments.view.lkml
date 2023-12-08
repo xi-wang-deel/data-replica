@@ -234,7 +234,7 @@ view: +dim_gp_employments {
   measure: pct_onboardings_over_10_days {
     type: number
     value_format_name: percent_1
-    sql: ${count_onboardings_over_10_days} / ${count_onboarded} ;;
+    sql: nullif(${count_onboardings_over_10_days},0) / ${count_onboarded} ;;
     description: "Percent of employees that took longer than 10 days to onboard"
     drill_fields: [employment_drill_fields*]
   }

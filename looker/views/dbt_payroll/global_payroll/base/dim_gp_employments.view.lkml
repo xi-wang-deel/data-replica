@@ -409,4 +409,44 @@ view: dim_gp_employments {
   set: employment_drill_fields {
     fields: [dim_gp_entities.legal_entity_name, dim_gp_entities.country_code, name, contract_status, is_onboarded, onboarding_due_date_date, onboarding_completed_at_date]
   }
+
+
+
+
+
+parameter: date_granularity_param {
+  type: unquoted
+  allowed_value: {value: "Daily"}
+  allowed_value: {value: "Weekly"}
+  allowed_value: {value: "Monthly"}
+  allowed_value: {value: "Quarterly"}
+  allowed_value: {value: "Yearly"}
+}
+
+dimension: dynamic_date_field{
+  label: "{%
+  if date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
+  elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Yearly' %}Years{%
+  elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Monthly' %}Months{%
+  elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Weekly' %}Weeks{%
+  elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Daily' %}Days{%
+  else %}Dynamic Date Field{%
+  endif %}"
+  group_label: "Dynamic Fields"
+  description: "Date field that can be set to a specified aggregate level via parameter selection."
+  sql:
+    {% if date_granularity_param._parameter_value == 'Daily' %}
+      ${contract_created_at_date}
+    {% elsif date_granularity_param._parameter_value == 'Weekly' %}
+      ${contract_created_at_week}
+    {% elsif date_granularity_param._parameter_value == 'Monthly' %}
+      ${contract_created_at_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${contract_created_at_quarter}
+    {% elsif date_granularity_param._parameter_value == 'Yearly' %}
+      ${contract_created_at_year}
+    {% else %}
+      ${contract_created_at_date}
+    {% endif %} ;;
+}
 }
