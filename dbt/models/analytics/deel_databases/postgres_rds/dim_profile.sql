@@ -25,6 +25,7 @@ deduping_organization_profile as (
     select
         ops.profile_id,
         ops.organization_id,
+        ops.role,
         bo.creator_profile_id,
         bo.deel_hr_enabled
     from
@@ -341,6 +342,7 @@ select distinct
         when dop.creator_profile_id = bp.profile_id then 'org_owner'
         else 'org_member'
     end as org_status,
+    dop.role,
     bp.last_login,
     iff(od.opp_domain is null, false, true) as is_opportunity_with_that_domain,
     iff(fpwd.profile_id is not null, true, false) as is_first_profile_with_domain,
