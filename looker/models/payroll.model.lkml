@@ -1,0 +1,517 @@
+connection: "snowflake_analytics"
+
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_eor/*/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_payroll/*/*/*.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_deel_payroll_qa/*/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+
+################
+#---EXPLORES---#
+################
+
+explore: payroll_support_messages {
+  label: "Payroll Communication Center"
+  view_label: "» Payroll Communication Center"
+  description: "This explore highlights data from the Payroll Communication Center, offering insights into the combined data of messages and support requests"
+
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_support_messages.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_support_messages.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_support_messages.affected_employee_contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+}
+
+explore: data_changes_management_logs {
+  label: "Employment Data Changes"
+  view_label: "» Employment Data Changes"
+  description: "This explore enables you to highlight and monitor changes in values for employee and contract personal information, as well as terms of employment data when updates occur. The data source for this dashboard is the deel_payroll_change_logs database."
+
+  join: fact_contracts {
+    view_label: "Contract Types & Status"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${data_changes_management_logs.employee_contract_oid} = ${fact_contracts.contract_oid} ;;
+    fields: [fact_contracts.contract_type, fact_contracts.contract_type_group, fact_contracts.is_active_now]
+  }
+}
+
+
+explore: eor_offcycle_payroll_requests {
+  label: "EOR On-Demand Payroll Requests"
+  view_label: "» EOR On-Demand Payroll Requests"
+  description: "This explore contains data related to all off-cycle payroll requests for EOR."
+
+  join: fact_invoices {
+    view_label: "Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_offcycle_payroll_requests.invoice_id} = ${fact_invoices.invoice_id} ;;
+    fields: [fact_invoices.invoice_id, fact_invoices.admin_dash_link,  fact_invoices.created_date,
+      fact_invoices.issued_date, fact_invoices.issued_week, fact_invoices.issued_month , fact_invoices.issued_quarter, fact_invoices.paid_date]
+  }
+
+  join: eor_adjustment_requests {
+    view_label: "Adjustment Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_offcycle_payroll_requests.one_off_payment_id} = ${eor_adjustment_requests.one_off_payment_id} ;;
+    fields: [adjustment_request_id, payroll_report_column_system_name, created_date, last_verified_date, last_verifier_email, adjustment_category_group_name, last_verification_escalation_description, last_verification_escalation_reason]
+  }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_offcycle_payroll_requests.contract_oid} = ${fact_contracts.contract_oid} ;;
+    fields: [fact_contracts.client_legal_entity_id]
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity Names"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.legal_entity_name]
+  }
+}
+
+explore: employee_tax_documents {
+  label: "Employee Tax Documents"
+  view_label: "» Employee Tax Documents"
+  description: "Employees tax documents and their related data on client and approval profiles"
+
+  join: dim_legal_entity {
+    view_label: "Client Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${employee_tax_documents.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_profile {
+    view_label: "Approver Profile Info"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${employee_tax_documents.approved_by_id} = ${dim_profile.users_id} ;;
+    fields: [dim_profile.email, dim_profile.name]
+  }
+}
+
+explore: gross_to_net_payroll_reports {
+  label: "G2N Reports"
+  view_label: "» G2N Reports"
+  description: "Explore on Gross to Net payroll reports and their items"
+
+  join: gross_to_net_payroll_report_items {
+    view_label: "G2N Report Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gross_to_net_payroll_reports.g2n_report_id} = ${gross_to_net_payroll_report_items.g2n_report_id} ;;
+  }
+
+  join: dim_deel_employment_entities {
+    view_label: "Employment Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
+  }
+}
+
+explore: fact_payslips {
+  label: "Payslips"
+  view_label: "» Payslips"
+  description: "This explore is designed to display payslips for EOR, GP, PEO, and HRIS contracts."
+
+  join: fact_eor_payslip_approvals {
+    view_label: "Payslip Approvals"
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_payslips.payslip_id} = ${fact_eor_payslip_approvals.payslip_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payslips.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+explore: payroll_packages {
+  label: "Payroll Packages"
+  view_label: "» Payroll Packages"
+  description: "This explore is designed to display payroll packages and related data on their entities"
+
+  join: entity {
+    from: dim_legal_entity
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_packages.legal_entity_id} = ${entity.legal_entity_id} ;;
+    fields: [
+      entity.organization_id,
+      entity.legal_entity_name,
+      entity.is_deel_shield,
+      entity.is_gp_expenses_enabled,
+      entity.is_gp_plugin_enabled]
+  }
+
+  join: gp_entity {
+    from: dim_gp_entities
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:${payroll_packages.legal_entity_id} = ${gp_entity.payroll_legal_entity_id} ;;
+    fields: [
+      gp_entity.payroll_legal_entity_id,
+      gp_entity.has_embedded_payroll_enabled,
+      gp_entity.count
+      ]
+  }
+
+}
+
+explore: payroll_qa_flags {
+  label: "Payroll QA Flags"
+  view_label: "» Payroll QA Flags"
+  description: "This table holds the source records for the Deel Payroll QA Flags database."
+
+  # # default to having internal deel eors excluded.
+  # always_filter: {
+  #   filters: [all_contracts_activity.is_internal: "NULL", all_contracts_activity.is_internal: "false"]
+  # }
+  # sql_always_where: ${all_contracts_activity.is_internal} is null or ${all_contracts_activity.is_internal} = false;;
+  # join: all_contracts_activity  {
+  #   view_label: "All Contracts Activity"
+  #   type: left_outer
+  #   relationship: many_to_many
+  #   sql_on: ${all_contracts_activity.date_date} = ${payroll_qa_flags.created_at_date} ;;
+  # }
+
+}
+
+explore: fact_employee_payroll_cycles {
+  label: "Employees in Payroll Cycle"
+  view_label: "» Employees in Payroll Cycle"
+  description: "Active employees in each payroll cycle along with timestamps detailing their payment funnel"
+
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_cycles.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+
+
+################
+#---GLOBAL PAYROLL EXPLORES---#
+################
+
+explore: dim_gp_employments {
+  label: "Global Payroll Base"
+  view_label: "» Global Payroll Base"
+  description: "This explore stores the current state of all global payroll employments at the level of employment granularity"
+
+  join: fact_payroll_cycles {
+    view_label: "Global Payroll Cycles"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_gp_entities {
+    view_label: "Global Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: fact_gp_organization {
+    view_label: "Global Payroll Organzations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_organization.organization_id} = ${dim_gp_entities.organization_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Global Payroll Organzations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_organization.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: dim_profile {
+    view_label: "Profiles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.profile_id} = ${dim_gp_employments.contractor_profile_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    view_label: "Customer Success Manager"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
+  join: dim_country {
+    view_label: "Go-Live Status by Country"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${dim_country.alpha_2} = ${dim_gp_entities.country_code} ;;
+    fields: [dim_country.country, dim_country.count]
+  }
+
+  join: simplesat_hrx_nps_surveys {
+    from: simplesat_hrx_nps_surveys
+    view_label: "Customer NPS Surveys"
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${dim_profile.email} ;;
+    relationship: many_to_one
+  }
+
+  join: dim_gp_smoke_test_logs {
+    view_label: "Global Payroll Smoke Test Logs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_employments.contract_oid} = ${dim_gp_smoke_test_logs.contract_oid} ;;
+  }
+
+  join: fact_hris_termination_details {
+    view_label: "Global Payroll Terminations"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_hris_termination_details.contract_id} = ${dim_gp_employments.gp_contract_id} ;;
+    sql_where:  ${fact_hris_termination_details.type} = 'GLOBAL_PAYROLL' ;;
+  }
+
+}
+
+explore: fact_gp_employments_activity {
+  label: "Global Payroll Employments Activity"
+  view_label: "» Global Payroll Employments Activity"
+  description: "This explore contains data on active global payroll contracts at a daily granularity, including dimensions such as organizations, entities, profiles, MSA files, payroll cycles, and payslips."
+  join: dim_gp_employments {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.contract_oid} = ${dim_gp_employments.contract_oid} ;;
+  }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: payslips {
+    view_label: "Payslips of Active Contracts"
+    from: fact_payslips
+    type: left_outer
+    sql_on: ${fact_gp_employments_activity.gp_contract_id} = ${payslips.global_payroll_contract_id} ;;
+    relationship: many_to_many
+  }
+
+  join: dim_public_files {
+    view_label: "GP MSAs"
+    from: dim_public_files
+    type: left_outer
+    sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_public_files.organization_id} and ${dim_public_files.public_file_key} like '%_msa.pdf%';;
+    relationship: many_to_many
+  }
+
+  join: dim_profile {
+    view_label: "Employee Profile Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.contractor_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_employments_activity.payroll_event_id};;
+  }
+}
+
+explore: fact_gp_offcycle_payroll_requests {
+  label: "GP Offcycle Payroll Requests"
+  view_label: "» GP Offcycle Payroll Requests"
+  description: "This explore stores data on GP off-cycle payroll requests along with their related dimension data on contracts and entities"
+
+  join: dim_deel_employment_employments {
+    view_label: "Employments"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_offcycle_payroll_requests.contract_oid} = ${dim_deel_employment_employments.contract_oid} ;;
+  }
+
+  join: dim_deel_employment_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_offcycle_payroll_requests.payroll_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
+  }
+}
+
+explore: dim_gp_expenses {
+  label: "Global Payroll Expense Requests"
+  view_label: "» Global Payroll Expense Requests"
+  description: "This explore stores attribution data for GP expense requests along with related information on organizations, entities, and employees."
+
+  join: dim_deel_employment_entities {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_deel_employment_entities.payroll_legal_entity_id} = ${dim_gp_expenses.client_legal_entity_id} ;;
+  }
+
+  join: dim_deel_employment_employments {
+    view_label: "GP Employments"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${dim_deel_employment_employments.contract_oid} = ${dim_gp_expenses.contract_oid} ;;
+    sql_where: ${dim_deel_employment_employments.gp_contract_id} is not null ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.organization_id} = ${dim_deel_employment_employments.organization_id} ;;
+  }
+}
+
+explore: fact_payroll_cycles {
+  label: "Payroll Cycles"
+  view_label: "» Payroll Cycles"
+  description: "Payroll event level table storing expected dates and actual dates of each payroll cycle for all experience types, along with their related data on G2N , entities and organization"
+
+  join: payroll_packages {
+    view_label: "Payroll Packages"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
+  }
+
+  join: gross_to_net_payroll_reports {
+    view_label: "Deel G2N Reports"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.company_name]
+  }
+
+  join: dim_gp_client_input_files {
+    view_label: "GP Client Upload Files"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
+  }
+
+}
+
+explore: dim_gp_countries {
+  label: "GP Country Metrics"
+  view_label: "» GP Country Metrics"
+  description: "Country level dimension data for Global Payroll"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.country_code} = ${dim_gp_countries.alpha_2};;
+  }
+}
+
+explore: dim_gp_general_ledger {
+  label: "GP General Ledger"
+  view_label: "» GP General Ledger"
+  description: "Explorer to deep dive in GP GL templates created and published by entities"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_general_ledger.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+explore: gp_zendesk_tickets_per_gp_contract_in_onboarding {
+  label: "GP Zendesk Ticket Inbound"
+  description: "Global Payroll tickets created per contracts in onboarding by month"
+}

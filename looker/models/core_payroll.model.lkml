@@ -11,13 +11,20 @@ include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_deel_payroll_qa/*/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
 
 ################
 #---EXPLORES---#
 ################
 
 explore: payroll_support_messages {
-  label: "Payroll Support Messages"
+  label: "Payroll Communication Center"
+  view_label: "» Payroll Communication Center"
+  description: "This explore highlights data from the Payroll Communication Center, offering insights into the combined data of messages and support requests"
+
 
   join: fact_payroll_cycles {
     view_label: "Payroll Cycles"
@@ -27,7 +34,7 @@ explore: payroll_support_messages {
   }
 
   join: dim_legal_entity {
-    view_label: "Legal Entity"
+    view_label: "Legal Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${payroll_support_messages.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
@@ -44,8 +51,11 @@ explore: payroll_support_messages {
 
 explore: data_changes_management_logs {
   label: "Employee Data Changes"
+  view_label: "» Employee Data Changes"
+  description: "This explore is designed to present data related to change management in the Analytics database."
 
   join: fact_contracts {
+    view_label: "Contract Types & Status"
     type: left_outer
     relationship: many_to_one
     sql_on: ${data_changes_management_logs.employee_contract_oid} = ${fact_contracts.contract_oid} ;;
@@ -55,9 +65,12 @@ explore: data_changes_management_logs {
 
 
 explore: eor_offcycle_payroll_requests {
-  label: "On Demand Payroll Requests"
+  label: "EOR On-Demand Payroll Requests"
+  view_label: "» EOR On-Demand Payroll Requests"
+  description: "This explore contains data related to all off-cycle payroll requests for EOR."
 
   join: fact_invoices {
+    view_label: "Invoices"
     type: left_outer
     relationship: one_to_one
     sql_on: ${eor_offcycle_payroll_requests.invoice_id} = ${fact_invoices.invoice_id} ;;
@@ -66,6 +79,7 @@ explore: eor_offcycle_payroll_requests {
   }
 
   join: eor_adjustment_requests {
+    view_label: "Adjustment Requests"
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_offcycle_payroll_requests.one_off_payment_id} = ${eor_adjustment_requests.one_off_payment_id} ;;
@@ -73,6 +87,7 @@ explore: eor_offcycle_payroll_requests {
   }
 
   join: fact_contracts {
+    view_label: "Contracts"
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_offcycle_payroll_requests.contract_oid} = ${fact_contracts.contract_oid} ;;
@@ -80,7 +95,7 @@ explore: eor_offcycle_payroll_requests {
   }
 
   join: dim_legal_entity {
-    view_label: "Legal Entity Name"
+    view_label: "Legal Entity Names"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
@@ -90,9 +105,11 @@ explore: eor_offcycle_payroll_requests {
 
 explore: employee_tax_documents {
   label: "Employee Tax Documents"
+  view_label: "» Employee Tax Documents"
+  description: "Employees tax documents and their related data on client and approval profiles"
 
   join: dim_legal_entity {
-    view_label: "Client Legal Entity"
+    view_label: "Client Legal Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${employee_tax_documents.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
@@ -109,6 +126,8 @@ explore: employee_tax_documents {
 
 explore: gross_to_net_payroll_reports {
   label: "G2N Reports"
+  view_label: "» G2N Reports"
+  description: "Explore on Gross to Net payroll reports and their items"
 
   join: gross_to_net_payroll_report_items {
     view_label: "G2N Report Items"
@@ -127,6 +146,8 @@ explore: gross_to_net_payroll_reports {
 
 explore: fact_payslips {
   label: "Payslips"
+  view_label: "» Payslips"
+  description: "This explore is designed to display payslips for EOR, GP, PEO, and HRIS contracts."
 
   join: fact_eor_payslip_approvals {
     view_label: "Payslip Approvals"
@@ -143,7 +164,7 @@ explore: fact_payslips {
   }
 
   join: dim_legal_entity {
-    view_label: "Entity"
+    view_label: "Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
@@ -152,10 +173,12 @@ explore: fact_payslips {
 
 explore: payroll_packages {
   label: "Payroll Packages"
+  view_label: "» Payroll Packages"
+  description: "This explore is designed to display payroll packages and related data on their entities"
 
   join: entity {
     from: dim_legal_entity
-    view_label: "Entity"
+    view_label: "Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${payroll_packages.legal_entity_id} = ${entity.legal_entity_id} ;;
@@ -169,7 +192,7 @@ explore: payroll_packages {
 
   join: gp_entity {
     from: dim_gp_entities
-    view_label: "GP Entity"
+    view_label: "GP Entities"
     type: left_outer
     relationship: many_to_one
     sql_on:${payroll_packages.legal_entity_id} = ${gp_entity.payroll_legal_entity_id} ;;
@@ -177,13 +200,14 @@ explore: payroll_packages {
       gp_entity.payroll_legal_entity_id,
       gp_entity.has_embedded_payroll_enabled,
       gp_entity.count
-      ]
+    ]
   }
 
 }
 
 explore: payroll_qa_flags {
   label: "Payroll QA Flags"
+  description: "This table holds the source records for the Deel Payroll QA Flags database."
 
   # # default to having internal deel eors excluded.
   # always_filter: {
@@ -200,7 +224,10 @@ explore: payroll_qa_flags {
 }
 
 explore: fact_employee_payroll_cycles {
-  label: "Fact employee payroll cycles"
+  label: "Employees in Payroll Cycle"
+  view_label: "» Employees in Payroll Cycle"
+  description: "Active employees in each payroll cycle along with timestamps detailing their payment funnel"
+
 
   join: fact_payroll_cycles {
     view_label: "Payroll Cycles"
@@ -210,7 +237,7 @@ explore: fact_employee_payroll_cycles {
   }
 
   join: dim_legal_entity {
-    view_label: "Legal Entity"
+    view_label: "Legal Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_employee_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;

@@ -4,48 +4,58 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_eor/*/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_deel_payroll_qa/*/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_contracts/*.view.lkml"
-include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
 
 
-
 ################
-#---EXPLORES---#
+#---GLOBAL PAYROLL EXPLORES---#
 ################
 
 explore: dim_gp_employments {
   label: "Global Payroll Base"
+  view_label: "» Global Payroll Base"
+  description: "This explore stores the current state of all global payroll employments at the level of employment granularity"
+
   join: fact_gp_payroll_cycles {
+    view_label: "Global Payroll Cycles"
     type: left_outer
     relationship: one_to_many
     sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_gp_payroll_cycles.payroll_legal_entity_id} ;;
   }
 
   join: dim_gp_entities {
+    view_label: "Global Payroll Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
   join: fact_gp_organization {
+    view_label: "Global Payroll Organzations"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_organization.organization_id} = ${dim_gp_entities.organization_id} ;;
   }
 
   join: dim_organization {
+    view_label: "Global Payroll Organzations"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_organization.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: dim_profile {
+    view_label: "Profiles"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_profile.profile_id} = ${dim_gp_employments.contractor_profile_id} ;;
@@ -53,6 +63,7 @@ explore: dim_gp_employments {
 
   join: customer_success_manager {
     from: customer_success_manager
+    view_label: "Customer Success Manager"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
@@ -66,22 +77,23 @@ explore: dim_gp_employments {
     fields: [dim_country.country, dim_country.count]
   }
 
-   join: simplesat_hrx_nps_surveys {
+  join: simplesat_hrx_nps_surveys {
     from: simplesat_hrx_nps_surveys
+    view_label: "Customer NPS Surveys"
     type: left_outer
     sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${dim_profile.email} ;;
     relationship: many_to_one
   }
 
   join: dim_gp_smoke_test_logs {
-    view_label: "GP Smoke Test Logs"
+    view_label: "Global Payroll Smoke Test Logs"
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_gp_employments.contract_oid} = ${dim_gp_smoke_test_logs.contract_oid} ;;
   }
 
   join: fact_hris_termination_details {
-    view_label: "GP Terminations"
+    view_label: "Global Payroll Terminations"
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_hris_termination_details.contract_id} = ${dim_gp_employments.gp_contract_id} ;;
@@ -92,6 +104,8 @@ explore: dim_gp_employments {
 
 explore: fact_gp_employments_activity {
   label: "Global Payroll Employments Activity"
+  view_label: "» Global Payroll Employments Activity"
+  description: "This explore contains data on active global payroll contracts at a daily granularity, including dimensions such as organizations, entities, profiles, MSA files, payroll cycles, and payslips."
   join: dim_gp_employments {
     type: left_outer
     relationship: many_to_one
@@ -106,6 +120,7 @@ explore: fact_gp_employments_activity {
   }
 
   join: dim_organization {
+    view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
@@ -144,6 +159,8 @@ explore: fact_gp_employments_activity {
 
 explore: fact_gp_offcycle_payroll_requests {
   label: "GP Offcycle Payroll Requests"
+  view_label: "» GP Offcycle Payroll Requests"
+  description: "This explore stores data on GP off-cycle payroll requests along with their related dimension data on contracts and entities"
 
   join: dim_deel_employment_employments {
     view_label: "Employments"
@@ -162,6 +179,8 @@ explore: fact_gp_offcycle_payroll_requests {
 
 explore: dim_gp_expenses {
   label: "Global Payroll Expense Requests"
+  view_label: "» Global Payroll Expense Requests"
+  description: "This explore stores attribution data for GP expense requests along with related information on organizations, entities, and employees."
 
   join: dim_deel_employment_entities {
     view_label: "Entities"
@@ -179,7 +198,7 @@ explore: dim_gp_expenses {
   }
 
   join: dim_organization {
-    view_label: "Organization"
+    view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_organization.organization_id} = ${dim_deel_employment_employments.organization_id} ;;
@@ -187,7 +206,9 @@ explore: dim_gp_expenses {
 }
 
 explore: fact_gp_payroll_cycles {
-  label: "GP Payroll Cycle"
+  label: "GP Payroll Cycles"
+  view_label: "» GP Payroll Cycles"
+  description: "Payroll event level table storing expected dates and actual dates of each payroll cycle for all experience types, along with their related data on G2N , entities and organization"
 
   join: payroll_packages {
     view_label: "Payroll Packages"
@@ -197,19 +218,21 @@ explore: fact_gp_payroll_cycles {
   }
 
   join: gross_to_net_payroll_reports {
-    view_label: "Deel G2N report"
+    view_label: "Deel G2N Reports"
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_id} ;;
   }
 
   join: dim_gp_entities {
+    view_label: "GP Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_payroll_cycles.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
   join: dim_organization {
+    view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
@@ -227,6 +250,8 @@ explore: fact_gp_payroll_cycles {
 
 explore: dim_gp_countries {
   label: "GP Country Metrics"
+  view_label: "» GP Country Metrics"
+  description: "Country level dimension data for Global Payroll"
 
   join: dim_gp_entities {
     view_label: "GP Entities"
@@ -238,16 +263,18 @@ explore: dim_gp_countries {
 
 explore: dim_gp_general_ledger {
   label: "GP General Ledger"
-  view_label: "GP General Ledger"
+  view_label: "» GP General Ledger"
   description: "Explorer to deep dive in GP GL templates created and published by entities"
 
   join: dim_gp_entities {
+    view_label: "GP Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_general_ledger.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
   join: dim_organization {
+    view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
