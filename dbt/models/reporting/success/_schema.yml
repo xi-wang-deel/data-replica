@@ -210,43 +210,59 @@ models:
 
     columns:
       - name: unique_course_id
-        description: "Unique identifier for the BigDot course, representing a row in the source googlesheet"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__unique_course_id") }}
         tests:
           - unique
           - not_null
 
       - name: user_email_address
-        description: 'Email address for the Deel employee attending the course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__user_email_address") }}
 
       - name: user_segment
-        description: "User's segment entered in BigDOT dataset"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__user_segment") }}
 
       - name: region
-        description: "User's region entered in BigDOT dataset"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__region") }}
 
       - name: direct_manager
-        description: "Name of the user's manager"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__direct_manager") }}
 
       - name: manager_email
-        description: "Email of the user's manager"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__manager_email") }}
 
       - name: course_name
-        description: 'Name of BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_name") }}
 
       - name: course_enrollment_status
-        description: 'Status of the course, ex. completed, enrolled, suspended, in progress'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_enrollment_status") }}
 
       - name: keyword
-        description: 'Keyword from the BigDot course topic'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__keyword") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__product") }}
 
       - name: final_score
-        description: 'Final score recorded for BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__final_score") }}
 
       - name: course_progress
-        description: 'Progress recorded for BigDot course, 0 - 100'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_progress") }}
 
       - name: training_material_time
-        description: 'Time spent on the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__training_material_time") }}
 
       - name: count_calls
         description: 'Number of calls started AFTER the course enrollment date'
@@ -269,20 +285,32 @@ models:
       - name: count_opportunities_won_with_call_tracker
         description: 'Count of WON opportunities associated with a call record that has a call tracker count above 0'
 
+      - name: count_opportunities_with_product_match
+        description: 'Count of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item'
+
+      - name: count_opportunities_won_with_product_match
+        description: 'Count of WON opportunities associated with a BigDOT course Product Code - pulled from the opp line item'
+
       - name: is_course_required
-        description: 'True/ False: Is this course required for this user’s segment?'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__is_course_required") }}
 
       - name: is_course_completed
-        description: 'True/ False: Does the course have a completion date present?'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__is_course_completed") }}
 
       - name: enrollment_date
-        description: 'Date that the user enrolled in the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__enrollment_date") }}
 
       - name: completion_date
-        description: 'Date that the user completed in the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__completion_date") }}
 
       - name: course_first_access_date
-        description: 'Date that the user first accessed the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_first_access_date") }}
 
       - name: course_last_access_date
-        description: 'Date that the user last accessed the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_last_access_date") }}

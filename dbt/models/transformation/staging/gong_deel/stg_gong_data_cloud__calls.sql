@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'gong_deel',
-    tags = ['bi_daily']
+    tags = ['daily']
 ) }}
 
 with final as (
@@ -13,6 +13,9 @@ with final as (
         owner_id,
         workspace_id,
         conversation_key,
+
+        -- String
+        status,
 
         -- Dates
         effective_start_datetime::date as effective_start_date,
