@@ -27,6 +27,7 @@ view: rpt_big_dot_gtm_pipeline {
       course_name,
       course_enrollment_status,
       keyword,
+      product,
       course_progress,
       final_score,
       enrollment_date,
@@ -37,7 +38,10 @@ view: rpt_big_dot_gtm_pipeline {
       pct_calls_with_call_tracker,
       sum_opportunities_total_with_call_tracker,
       sum_opportunities_won_with_call_tracker,
-      pct_opportunities_won_with_call_tracker
+      pct_opportunities_won_with_call_tracker,
+      sum_opportunities_with_product_match,
+      sum_opportunities_won_with_product_match,
+      pct_opportunities_won_with_product_match
     ]
   }
 
@@ -112,6 +116,13 @@ view: rpt_big_dot_gtm_pipeline {
     description: "Keyword from the BigDot course topic"
   }
 
+  dimension: product {
+    group_label: "Course Dimensions"
+    type: string
+    sql: ${TABLE}.product ;;
+    description: "Product Codes associated with the BigDOT course"
+  }
+
   dimension: final_score {
     group_label: "Course Dimensions"
     type: number
@@ -147,13 +158,6 @@ view: rpt_big_dot_gtm_pipeline {
     description: "Count of cals with the count call tracker value above 0"
   }
 
-  dimension: count_call_tracker {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.count_call_tracker ;;
-    description: "Count of call tracker word usage"
-  }
-
   dimension: count_opportunities_total {
     hidden: yes
     type: number
@@ -180,6 +184,20 @@ view: rpt_big_dot_gtm_pipeline {
     type: number
     sql: ${TABLE}.count_opportunities_total_with_call_tracker ;;
     description: "Count of total opportunities associated with a call that has a call tracker count above 0"
+  }
+
+  dimension: count_opportunities_with_product_match {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_opportunities_with_product_match ;;
+    description: "Count of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
+  }
+
+  dimension: count_opportunities_won_with_product_match {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_opportunities_won_with_product_match ;;
+    description: "Count of WON opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
   }
 
   dimension: is_course_required {
@@ -322,14 +340,6 @@ view: rpt_big_dot_gtm_pipeline {
     drill_fields: [detail*]
   }
 
-  measure: sum_call_tracker {
-    group_label: "Call Measures"
-    description: "Sum of the count of instances in which a keyword is utilized during a call"
-    type: sum
-    sql: ${TABLE}.count_call_tracker ;;
-    drill_fields: [detail*]
-  }
-
   measure: sum_opportunities_total {
     group_label: "Opportunity Measures"
     description: "Sum of opportunities that are associated to the call through the call object"
@@ -379,6 +389,32 @@ view: rpt_big_dot_gtm_pipeline {
     sql:  ${sum_opportunities_won_with_call_tracker} / nullif(${sum_opportunities_total_with_call_tracker}, 0) ;;
     drill_fields: [detail*]
   }
+
+  measure: sum_opportunities_with_product_match {
+    group_label: "Opportunity Measures"
+    description: "Sum of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
+    type: sum
+    sql: ${TABLE}.count_opportunities_total_with_call_tracker ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_opportunities_won_with_product_match {
+    group_label: "Opportunity Measures"
+    description: "Sum of associated opportunities with an is_won value of TRUE; only for opps with line items match a Product Code to the course"
+    type: sum
+    sql: ${TABLE}.count_opportunities_won_with_call_tracker ;;
+    drill_fields: [detail*]
+  }
+
+  measure: pct_opportunities_won_with_product_match {
+    group_label: "Opportunity Measures"
+    description: "Rate of opportunities won out of total oppurtunities in which the opp line items had a matching Product Code to the course"
+    type: number
+    value_format_name: percent_2
+    sql:  ${sum_opportunities_won_with_product_match} / nullif(${sum_opportunities_with_product_match}, 0) ;;
+    drill_fields: [detail*]
+  }
+
 
 #}
 
