@@ -3886,6 +3886,10 @@ JSON blob of details of latest eligibility check
 Primary key
 {% enddocs %}
 
+{% docs stg_deel_public_advances__root_advance_id %}
+id of root advance in the advances chain (e.g. when user has multiple active advances)
+{% enddocs %}
+
 {% docs stg_deel_public__advances__profile_id %}
 References public.profile.id where profile_type = 'contractor'
 {% enddocs %}

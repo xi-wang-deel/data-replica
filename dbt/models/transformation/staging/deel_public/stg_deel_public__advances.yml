@@ -19,6 +19,10 @@ models:
           - unique
           - not_null
 
+      - name: root_advance_id
+        description: |
+          {{ doc("stg_deel_public_advances__root_advance_id") }}
+
       - name: profile_id
         description: |
           {{ doc("stg_deel_public__advances__profile_id") }}

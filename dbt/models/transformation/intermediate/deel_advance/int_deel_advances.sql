@@ -76,6 +76,7 @@ advances_repaid_by_failed_invoices as (
 final as (
     select
         adv.advance_id,
+        adv.root_advance_id,
         adv.contract_id,
         adv.profile_id as contractor_id,
         adv.automation_rule_id,
