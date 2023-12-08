@@ -1,5 +1,5 @@
 view: rpt_ic_eor_offboardings {
-  sql_table_name: DEV_ANALYTICS.dbt_success.rpt_ic_eor_offboardings ;;
+  sql_table_name: dbt_success.rpt_ic_eor_offboardings ;;
 
 ##################
 #---DESCRIPTION---#
