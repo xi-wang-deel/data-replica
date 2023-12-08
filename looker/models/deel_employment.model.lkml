@@ -105,7 +105,6 @@ explore: dim_deel_employment_employments {
     relationship: one_to_many
     sql_on: ${dim_deel_employment_employments.payroll_legal_entity_id} = ${payroll_packages.legal_entity_id} ;;
   }
-
 }
 
 explore: dim_internal_employees {}
