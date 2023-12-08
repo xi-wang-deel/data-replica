@@ -14,6 +14,8 @@ include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
+include: "../views/reporting/*.view.lkml"
+
 
 
 ################
@@ -514,4 +516,55 @@ explore: dim_gp_general_ledger {
 explore: gp_zendesk_tickets_per_gp_contract_in_onboarding {
   label: "GP Zendesk Ticket Inbound"
   description: "Global Payroll tickets created per contracts in onboarding by month"
+}
+
+explore: rpt_payroll_gp_scorecard {
+  label: "Global Payroll Executive Scorecard"
+  description: "Executive Scorecard for Global Payroll, featuring key business metrics tracked on a monthly basis"
+
+}
+
+# to be depreciated
+
+explore: fact_gp_payroll_cycles {
+  label: "GP Payroll Cycles"
+  view_label: "» GP Payroll Cycles"
+  description: "Payroll event level table storing expected dates and actual dates of each payroll cycle for just GP experience types, along with their related data on G2N , entities and organization"
+
+  join: payroll_packages {
+    view_label: "Payroll Packages"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
+  }
+
+  join: gross_to_net_payroll_reports {
+    view_label: "Deel G2N Reports"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_id} ;;
+  }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_payroll_cycles.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.company_name]
+  }
+
+  join: dim_gp_client_input_files {
+    view_label: "GP Client Upload Files"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
+  }
+
 }
