@@ -1971,6 +1971,10 @@ models:
           - accepted_values:
               values: [ 'org_member', 'org_owner', 'no_org' ]
 
+      - name: role
+        description: |
+          {{ doc("deel_public__organization_profiles__role") }}
+
       - name: last_login
         description: "Last login of the profile in Deel's app"
 
