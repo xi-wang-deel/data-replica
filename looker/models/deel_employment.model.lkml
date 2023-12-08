@@ -114,12 +114,6 @@ explore: dim_deel_employment_employments {
     sql_on: ${contract.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
   }
 
-  join: payroll_packages {
-    view_label: "Payroll Package"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_deel_employment_employments.payroll_legal_entity_id} = ${payroll_packages.legal_entity_id} ;;
-  }
 }
 
 explore: dim_internal_employees {}
