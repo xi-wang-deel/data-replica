@@ -10,26 +10,30 @@
 
 with payout as (
     select
-        substr(payment_created_at, 0, 7) as month,
+        date_trunc('month', payment_created_at) as month,
         tms_provider_name as provider,
         round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
         round(sum(fintech_revenue_usd), 2) as revenue_usd,
         round(sum(fintech_cost_usd), 2) as cost_usd,
         round(sum(fintech_margin_usd), 2) as margin_usd,
-        round(sum(payment_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd
+        round(sum(payment_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount
+
     from {{ ref('contractor_withdrawals_fintech_margin') }}
     group by 1, 2
 ),
 
 intercompany as (
     select
-        substr(receiver_created_at, 0, 7) as month,
+        date_trunc('month', receiver_created_at) as month,
         receiver_provider as provider,
         round(sum(buyer_amount_usd), 2) as total_volumes_usd,
         0 as revenue_usd,
         round(sum(total_costs_usd), 2) as cost_usd,
         -round(sum(total_costs_usd), 2) as margin_usd,
-        0 as payment_exchange_fixed_revenue_usd
+        0 as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(bool_is_currency_buyer_receiver_the_same = 1, 0, receiver_amount_usd)), 2) as fx_final_usd_amount
+
     from {{ ref('fintech_intercompany_transactions') }}
     where is_wise = 'Yes'
     group by 1, 2
@@ -45,7 +49,8 @@ unioned as (
         revenue_usd,
         cost_usd,
         margin_usd,
-        payment_exchange_fixed_revenue_usd
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount
     from payout
     where month is not null
 
@@ -60,7 +65,8 @@ unioned as (
         revenue_usd,
         cost_usd,
         margin_usd,
-        payment_exchange_fixed_revenue_usd
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount
     from intercompany
     where month is not null
 
@@ -81,6 +87,7 @@ final as (
         cost_usd,
         margin_usd,
         payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
         -- Booleans
 
         -- Dates

@@ -63,6 +63,7 @@ with final as (
         invoices.period_start,
         invoices.is_early_paid,
         invoices.is_paid_to_contractor,
+        invoices.is_written_off,
         invoices.adjustment,
         invoices.filename,
         invoices.ref,

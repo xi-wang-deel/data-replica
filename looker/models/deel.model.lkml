@@ -24,12 +24,16 @@ include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
-include: "../views/dbt_product/global_payroll/*/*.view.lkml"
+include: "../views/dbt_deel_framework/base/*.view.lkml"
+include: "../views/dbt_deel_framework/refined/*.view.lkml"
+include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 include: "../views/dbt_deel_extra/base/*.view.lkml"
 include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_workbench/*.view.lkml"
+include: "../views/dbt_payments/base/*.view.lkml"
+
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -91,6 +95,9 @@ explore: client_activity {
 }
 
 explore: contracts_activity {
+
+# default to having internal deel eors excluded.
+  sql_always_where: ${contracts_activity.eor_is_internal} is null or ${contracts_activity.eor_is_internal} = false;;
   from: fact_contracts_activity
   join: derived_active_entity_count {
     type: left_outer
@@ -143,7 +150,7 @@ explore: contracts_activity {
   join: contract {
     from: fact_contracts
     type: left_outer
-    sql_on: ${eor_contracts.contract_id} = ${contract.contract_id} ;;
+    sql_on: ${contracts_activity.contract_id} = ${contract.contract_id} ;;
     relationship: one_to_one
   }
   join: employee_contract {
@@ -1092,6 +1099,24 @@ explore: equities {
   }
 }
 
+explore: scope_of_work {
+  view_label: "» Scope of work"
+  join: dim_profile {
+    view_label: "Profile information"
+    type:  left_outer
+    fields: [dim_profile.profile_type]
+    relationship: many_to_one
+    sql_on: ${scope_of_work.profile_id} = ${dim_profile.profile_id} ;;
+  }
+  join: dim_team {
+    view_label: "Team information"
+    type:  left_outer
+    fields: [dim_team.organization_id, dim_team.owner_id, dim_team.company, dim_team.name]
+    relationship: many_to_one
+    sql_on: ${scope_of_work.team_id} = ${dim_team.team_id} ;;
+  }
+}
+
 
 explore: equipment_activity {
   label: "Equipment Activity"
@@ -1151,25 +1176,7 @@ explore: nda_activity {
   }
 }
 
-# New unified contracts activity model for all contract types with the updated logic
 
-explore: all_contracts_activity {
-
-  # default to having internal deel eors excluded.
-  sql_always_where: ${all_contracts_activity.is_internal} is null or ${all_contracts_activity.is_internal} = false;;
-  join: fact_contracts {
-    view_label: "Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
-  }
-  join: dim_organization {
-    view_label: "Organizations"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${all_contracts_activity.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
 
 explore: contractor_file_requirements_and_uploads {
   label: "Doc Requests"

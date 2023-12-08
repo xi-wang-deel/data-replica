@@ -1019,7 +1019,7 @@ view: fact_eor_employee_onboarding_flows {
   dimension: is_duration_above_x_days {
     type: yesno
     hidden: yes
-    sql: case  when ${onboarding_duration_days} > 10 then true else false end;;
+    sql: case when ${onboarding_duration_days} > (coalesce(${eor_country_data.start_date_buffer}, 9) + 1) then true else false end;; #take start date buffer but if it is null, then take 9 days
   }
 
   dimension: dynamic_timeframe_deel_countersigned_ea {
@@ -1128,7 +1128,7 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${count_onboardings_above_x_days} / nullif(${count_countersigned}, 0) ;;
     value_format_name: percent_1
     drill_fields: [detail*]
-    description: "Percantage of onboardings with countersigned EA that were processed above 10 days in total."
+    description: "Percantage of onboardings with countersigned EA that were processed above stard date buffer + 1 days in total."
   }
 
   measure: pct_onboaring_with_delayed_start_date {

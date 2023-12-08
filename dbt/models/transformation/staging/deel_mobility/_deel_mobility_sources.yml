@@ -46,3 +46,6 @@ sources:
           identifier: visa_wait_list_requests
         - name: visa_requirements
           identifier: visa_requirements
+        - name: applications
+          identifier: applications
+

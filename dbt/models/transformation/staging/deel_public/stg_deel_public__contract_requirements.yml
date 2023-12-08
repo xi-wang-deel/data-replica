@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("deel_public_contract_requirements__deel_fillable") }}
 
+      - name: deel_fillable_test_mode_enabled
+        description: |
+          {{ doc("deel_public_contract_requirements__deel_fillable_test_mode_enabled") }}
+
       - name: is_required_for_payroll
         description: |
           {{ doc("deel_public_contract_requirements__is_required_for_payroll") }}

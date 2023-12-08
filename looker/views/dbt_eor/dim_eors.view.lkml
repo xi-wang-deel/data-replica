@@ -286,6 +286,21 @@ view: dim_eors {
     sql: ${TABLE}."COUNTRY_OF_INCORPORATION" ;;
   }
 
+  dimension_group: auto_quote_validation_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.auto_quote_validation_enabled_at ;;
+    description: "Timestamp at which the Quote Validation has been enabled."
+  }
+
   ############ MEASURES  #####################
 
   measure: count {

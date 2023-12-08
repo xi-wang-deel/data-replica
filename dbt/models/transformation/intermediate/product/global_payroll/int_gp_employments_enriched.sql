@@ -12,6 +12,7 @@
 with employments as (
     select
         e.employment_id,
+        e.employee_id,
         e.email_type,
         e.is_registered_by_icp,
         e.onboarding_due_date,
@@ -43,6 +44,7 @@ employment_cycle_flag as (
         employment_cycles.gp_contract_id,
         employment_cycles.client_team_id,
         employment_cycles.employee_number,
+        employments.employee_id,
         employment_cycles.icp_id,
         employment_cycles.is_migrated_from_previous_payroll_provider,
         employments.is_registered_by_icp,
@@ -59,7 +61,7 @@ employment_cycle_flag as (
     from employment_cycles
         left join employments
             on employment_cycles.employment_id = employments.employment_id
-    {{ dbt_utils.group_by(n=14) }}
+    {{ dbt_utils.group_by(n=15) }} --noqa
 ),
 
 employment_activity as (
@@ -71,6 +73,7 @@ employment_activity as (
         client_team_id,
         icp_id,
         employee_number,
+        employee_id,
         is_migrated_from_previous_payroll_provider,
         is_registered_by_icp,
         onboarding_due_date,
@@ -121,6 +124,7 @@ final as (
                 then 'completed'
         end as actual_contract_status,
         employment_activity.employee_number,
+        employment_activity.employee_id,
         employment_activity.email_type,
         employment_activity.employment_country,
         employment_activity.employment_state,

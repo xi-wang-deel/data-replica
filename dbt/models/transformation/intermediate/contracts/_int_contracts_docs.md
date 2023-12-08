@@ -267,3 +267,211 @@ Client period contribution + employee period contribution
 {% docs int_contracts__contract_po_number %}
 PO number attached to the contract from contract custom fields.
 {% enddocs %}
+
+{% docs int_contracts__seniority_name %}
+Job seniority name
+{% enddocs %}
+
+{% docs int_contracts__i9_sections_1_status %}
+I9 section 1 status
+{% enddocs %}
+
+{% docs int_contracts__i9_sections_2_status %}
+I9 section 2 status
+{% enddocs %}
+
+{% docs int_contracts__payment_cycle_status %}
+Contract's payment cycle status
+{% enddocs %}
+
+{% docs int_contracts__created_date_category %}
+Category for contract creation date (created in the last 30 days or +30 days ago)
+{% enddocs %}
+
+{% docs int_contracts__seniority_level %}
+Job seniority level
+{% enddocs %}
+
+{% docs int_contracts__month_scaling %}
+Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)
+{% enddocs %}
+
+{% docs int_contracts__salary_histogram_bucket %}
+Salary distribution bucket for which the contract's salary fits into
+{% enddocs %}
+
+{% docs int_contracts__is_shielded %}
+Boolean flag to identify if contract is shielded
+{% enddocs %}
+
+{% docs int_contracts__is_premium %}
+Boolean flag to identify if contract is premium
+{% enddocs %}
+
+{% docs int_contracts__is_latest_contract_for_contractor %}
+Boolean flag (true/false) to identify if contract is latest contract
+{% enddocs %}
+
+{% docs int_contracts__was_in_mass_upload %}
+ True if the contract was created using the mass upload tool from the add people page
+{% enddocs %}
+
+{% docs int_contracts__has_background_check %}
+True if the contract is associated with a background check
+{% enddocs %}
+
+{% docs int_contracts__has_pending_ws %}
+Boolean flag to identify if the contract has pending work statement
+{% enddocs %}
+
+{% docs int_contracts__is_eligible_for_advance %}
+True if contractor is eligible for deel advance
+{% enddocs %}
+
+{% docs int_contracts__is_salary_insight_match %}
+Boolean flag to identify if contract is match for salary insights product
+{% enddocs %}
+
+{% docs int_contracts__is_w9_tax_form_required %}
+Boolean flag to identify if w9 tax form is required
+{% enddocs %}
+
+{% docs int_contracts__has_w9_tax_form_uploaded %}
+Boolean flag to identify if w9 tax form is uploaded
+{% enddocs %}
+
+{% docs int_contracts__has_start_date_on_creation %}
+Boolean flag to identify if the contract had any start date during contract creation
+{% enddocs %}
+
+{% docs int_contracts__has_end_date_on_creation %}
+Boolean flag to identify if the contract had any end date during contract creation
+{% enddocs %}
+
+{% docs int_contracts__is_only_missing_country %}
+Boolean flag to identify if contract is missing country data
+{% enddocs %}
+
+{% docs int_contracts__is_only_missing_seniority %}
+Boolean flag to identify if contract is missing seniority data
+{% enddocs %}
+
+{% docs int_contracts__is_only_missing_jobtitle %}
+Boolean flag to identify if contract is missing job title data
+{% enddocs %}
+
+{% docs int_contracts__contractor_signed_at_updated_date %}
+Updated contractor signature date
+{% enddocs %}
+
+{% docs int_contracts__first_payment_at %}
+Contract's first payment date
+{% enddocs %}
+
+{% docs int_contracts__last_payment_at %}
+Last payment date for the contract
+{% enddocs %}
+
+{% docs int_contracts__next_payment_due_at %}
+Contract's next payment due date
+{% enddocs %}
+
+{% docs int_contracts__people_list_status %} 
+Is the status that shows up in App People List for each workers status
+{% enddocs %}
+
+{% docs int_contracts__has_work_visa %} 
+Boolean flag to identify if worker has work visa from contract object
+{% enddocs %}
+
+{% docs int_contracts__has_mobility_management_fee_subscription %} 
+Indicates if a contract has a subscription in mobility.subscriptions
+{% enddocs %}
+
+{% docs int_contracts__has_work_submitted_payg %} 
+Indicates if a payg contract has work submitted during current month. Criteria:
+status not in ('new', 'not_payable', 'declined') and type not in ('deduction', 'time_off')
+{% enddocs %}
+
+{% docs int_contracts__has_benefits %} 
+Boolean flag to identify contacts with benefits
+{% enddocs %}
+
+{% docs int_contracts__current_tags %} 
+Name from the tags object
+{% enddocs %}
+
+{% docs int_contracts__confidence %} 
+Confidence level from salaryinsights table
+{% enddocs %}
+
+{% docs int_contracts__payment_cycle_scale %} 
+Cycle scale from work statements
+{% enddocs %}
+
+{% docs int_contracts__new_or_renewal_payment %} 
+Shows the status of the payment, whether it is a new or a renewal.
+{% enddocs %}
+
+{% docs int_contracts__rate %} 
+Rate from employment terms for gp
+{% enddocs %}
+
+{% docs int_contracts__ic_paid_work_last_complete_month %} 
+Total amount paid to the contractor for the submitted work in the last complete month (USD)
+{% enddocs %}
+
+{% docs int_contracts__gp_start_date %} 
+Start date written in employment terms for gp
+{% enddocs %}
+
+{% docs int_contracts__contractor_invited_at %} 
+Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)
+{% enddocs %}
+
+{% docs int_contracts__client_invited_at %} 
+Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)
+{% enddocs %}
+
+
+# int_all_contracts_activity
+
+{% docs int_all_contracts_activity__unique_key %}
+Primary key
+{% enddocs %}
+
+{% docs int_all_contracts_activity__date %}
+Any day from 2018 until current date
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_month_last_day_or_now %}
+Whether the date is the last day of the given month or the current date
+{% enddocs %}
+
+{% docs int_all_contracts_activity__contract_id %}
+ID of the contract
+{% enddocs %}
+
+{% docs int_all_contracts_activity__client_profile_id %}
+Client profile ID
+{% enddocs %}
+
+{% docs int_all_contracts_activity__contractor_profile_id %}
+Link to the contractor profile ID
+{% enddocs %}
+
+{% docs int_all_contracts_activity__client_legal_entity_id %}
+Client legal entity ID
+{% enddocs %}
+
+{% docs int_all_contracts_activity__organization_id %}
+Organization ID
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_shielded %}
+Boolean flag to identify if contract is shielded. Only IC contracts can be shielded.
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_internal %}
+Boolean flag to identify if contract is deel internal eor contract.
+{% enddocs %}

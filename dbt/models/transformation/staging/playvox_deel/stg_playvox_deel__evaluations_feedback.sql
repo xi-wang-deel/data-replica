@@ -11,6 +11,8 @@ select
 
     -- IDs
     evaluation_id,
+    section_id,
+    question_id,
     answer_id,
     feedback_id,
 

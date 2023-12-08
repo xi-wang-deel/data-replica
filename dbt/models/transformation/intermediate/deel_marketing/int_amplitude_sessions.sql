@@ -30,13 +30,14 @@ utm_events as (
         utm_campaign,
         utm_content,
         utm_term,
+        utm_place,
         referrer
     from events
     where
         utm_medium is not null
         and utm_source is not null
     qualify row_number() over (
-        partition by event_at, session_id, device_id
+        partition by session_id, device_id
         order by event_at
     ) = 1
 ),
@@ -68,6 +69,7 @@ with_first_utms as (
         utm_events.utm_campaign,
         utm_events.utm_content,
         utm_events.utm_term,
+        utm_events.utm_place,
         events.referrer,
 
         events.event_at::date as session_date,
@@ -92,6 +94,7 @@ sessions as (
         max(utm_campaign) as utm_campaign,
         max(utm_content) as utm_content,
         max(utm_term) as utm_term,
+        max(utm_place) as utm_place,
         max(referrer) as referrer,
         min(event_at) as session_started_at,
         max(event_at) as session_completed_at

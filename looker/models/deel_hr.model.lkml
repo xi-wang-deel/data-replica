@@ -10,7 +10,10 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../models/eor.model.lkml"
-
+include: "../views/dbt_deel_hr/base/*.view.lkml"
+include: "../views/dbt_deel_hr/refined/*.view.lkml"
+include: "../views/dbt_deel_extra/base/*.view.lkml"
+include: "../views/dbt_deel_extra/refined/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -182,3 +185,19 @@ explore: deel_hr_mass_edit_usage {
 }
 
 explore: deel_hr_hris_change_requests {}
+
+explore: deel_hr_hris_profiles{
+  label: "HRIS Profiles"
+  join: equities {
+    view_label: "Hris profiles with equities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${equities.hris_profile_id} = ${deel_hr_hris_profiles.hris_profile_id} ;;
+  }
+  join: equities_count_per_hris_profile{
+    view_label: "Average Equity Count per HRIS Profile"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
+  }
+}

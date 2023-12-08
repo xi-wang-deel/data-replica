@@ -12,12 +12,19 @@
 with gp_employments as (
     select
         c.contract_id,
-        c.created_at,
+        c.created_at as contract_created_at,
+        u.created_at as user_created_at,
         gp.*
     from
         {{ ref('int_gp_employments_enriched') }} as gp
         left join {{ ref('stg_deel_public__contract') }} as c
             on gp.contract_oid = c.contract_oid
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on
+                gp.employee_id = p.employee_external_id
+                and p.profile_type = 'direct_employee'
+        left join {{ ref('stg_deel_public__users') }} as u
+            on p.user_id = u.user_id
 ),
 
 gp_employees_via_integration as (
@@ -40,7 +47,9 @@ gp_employees_mass_upload_ranking as (
     select
         employment_id,
         payroll_legal_entity_id,
-        row_number() over (partition by payroll_legal_entity_id, date_trunc(minute, created_at) order by created_at) as employee_upload_window_num
+        row_number()
+            over (partition by payroll_legal_entity_id, date_trunc(minute, contract_created_at) order by contract_created_at)
+            as employee_upload_window_num
     from gp_employments
 ),
 
@@ -72,7 +81,7 @@ onboarding_step_timestamps as (
         inner join gp_employments as gp
             on e.contract_id = gp.contract_id
     where
-        e.status = 'DONE'
+        e.status = 'done'
         and e.eor_contract_id is null
         and e.name in ('compliance_docs', 'additional_details', 'bank_details')
     group by 1
@@ -84,17 +93,24 @@ final as (
         gp.contract_id,
         gp.contract_oid,
 
-        -- Integration Fields
-        coalesce(gpi.contract_id is not null, false) as was_created_via_integration,
+        -- Onboarding Method Fields
+        case
+            when gpi.contract_id is not null then 'integration'
+            when gpm.employment_id is not null then 'mass_upload'
+            else 'manual'
+        end as onboarding_method,
         gpi.integration_type,
-
-        -- Mass Upload Field
+        coalesce(gpi.contract_id is not null, false) as was_created_via_integration,
         coalesce(gpm.employment_id is not null, false) as was_created_via_mass_upload,
 
         -- Employee Onboarding Timestamps
         ost.compliance_docs_completed_at,
         ost.additional_details_completed_at,
-        ost.bank_details_completed_at
+        ost.bank_details_completed_at,
+
+        -- Other Timestamps
+        gp.contract_created_at,
+        gp.user_created_at
 
     from
         gp_employments as gp

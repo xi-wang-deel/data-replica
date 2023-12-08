@@ -233,3 +233,5 @@ sources:
       - name: equity_grant_types
       - name: equity_files
       - name: admin_product_reviews
+      - name: equity_enabled_profiles
+      - name: scopes

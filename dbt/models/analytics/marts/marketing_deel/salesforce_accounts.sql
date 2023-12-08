@@ -67,6 +67,7 @@ final as (
         accounts.account_name,
         accounts.account_website,
         accounts.account_csm_segment,
+        accounts.csm_journey,
         accounts.account_billing_country_name,
         accounts.account_type,
         accounts.partner_ref_code,

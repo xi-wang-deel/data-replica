@@ -57,12 +57,14 @@ shield_deposits as (
             on c.team_id = teams.team_id
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
             on c.contract_id = shield_deposit_refunds.contract_id
-        left join {{ ref('stg_deel_public__organizations') }} as o
+        inner join {{ ref('stg_deel_public__organizations') }} as o
             on teams.organization_id = o.organization_id
-        left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on
-                teams.organization_id = le.organization_id
-                and c.client_legal_entity_id = le.legal_entity_id
+        inner join {{ ref('stg_deel_public__shield_contracts') }} as sadc
+            on c.contract_id = sadc.contract_id
+        inner join {{ ref('stg_deel_public__shield_agreements') }} as sad
+            on sadc.shield_agreement_datum_id = sad.shield_agreement_id
+        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+            on sad.client_legal_entity_id = le.legal_entity_id
     where
         ci.type = 'SHIELD_DEPOSIT'
         and ci.is_parent_invoice = false
@@ -106,12 +108,14 @@ shield_deposit_refunds as (
             on c.team_id = teams.team_id
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
             on c.contract_id = shield_deposit_refunds.contract_id
-        left join {{ ref('stg_deel_public__organizations') }} as o
+        inner join {{ ref('stg_deel_public__organizations') }} as o
             on teams.organization_id = o.organization_id
-        left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on
-                teams.organization_id = le.organization_id
-                and c.client_legal_entity_id = le.legal_entity_id
+        inner join {{ ref('stg_deel_public__shield_contracts') }} as sadc
+            on c.contract_id = sadc.contract_id
+        inner join {{ ref('stg_deel_public__shield_agreements') }} as sad
+            on sadc.shield_agreement_datum_id = sad.shield_agreement_id
+        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+            on sad.client_legal_entity_id = le.legal_entity_id
     where
         ci.type = 'SHIELD_DEPOSIT'
         and ci.is_parent_invoice = false

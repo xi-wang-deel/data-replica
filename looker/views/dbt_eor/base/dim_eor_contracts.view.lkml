@@ -1,0 +1,3874 @@
+view: dim_eor_contracts {
+  sql_table_name: dbt_eor.dim_eor_contracts ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'ALAIN_ALAFRIZ' ;;
+## Created date:11/30/23;;
+## Updated date:11/30/23;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: eor_contract_id {
+    type: number
+    sql: ${TABLE}.eor_contract_id ;;
+    description: "Primary key for eor contract"
+  }
+
+  dimension: active_eor_sow_id {
+    type: number
+    sql: ${TABLE}.active_eor_sow_id ;;
+    description: ""
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}.contract_id ;;
+    description: ""
+  }
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}.contract_oid ;;
+    description: ""
+  }
+
+  dimension: employee_contract_id {
+    type: number
+    sql: ${TABLE}.employee_contract_id ;;
+    description: ""
+  }
+
+  dimension: employee_contract_oid {
+    type: string
+    sql: ${TABLE}.employee_contract_oid ;;
+    description: ""
+  }
+
+  dimension: employee_profile_id {
+    type: number
+    sql: ${TABLE}.employee_profile_id ;;
+    description: ""
+  }
+
+  dimension: eor_id {
+    type: number
+    sql: ${TABLE}.eor_id ;;
+    description: ""
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: ""
+  }
+
+  dimension: client_legal_entity_id {
+    type: number
+    sql: ${TABLE}.client_legal_entity_id ;;
+    description: ""
+  }
+
+  dimension: country_data_version_id {
+    type: number
+    sql: ${TABLE}.country_data_version_id ;;
+    description: ""
+  }
+
+  dimension: health_plan_id {
+    type: number
+    sql: ${TABLE}.health_plan_id ;;
+    description: ""
+  }
+
+  dimension: employee_selected_health_plan_id {
+    type: number
+    sql: ${TABLE}.employee_selected_health_plan_id ;;
+    description: ""
+  }
+
+  dimension: refund_client_method_id {
+    type: number
+    sql: ${TABLE}.refund_client_method_id ;;
+    description: ""
+  }
+
+  dimension: employee_personal_id {
+    type: string
+    sql: ${TABLE}.employee_personal_id ;;
+    description: ""
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: ""
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: ""
+  }
+
+  dimension: timezone {
+    type: string
+    sql: ${TABLE}.timezone ;;
+    description: ""
+  }
+
+  dimension: eor_type {
+    type: string
+    sql: ${TABLE}.eor_type ;;
+    description: ""
+  }
+
+  dimension: contract_admin_dash_link {
+    type: string
+    sql: ${TABLE}.contract_admin_dash_link ;;
+    description: ""
+  }
+
+  dimension: employee_contract_admin_dash_link {
+    type: string
+    sql: ${TABLE}.employee_contract_admin_dash_link ;;
+    description: ""
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: ""
+  }
+
+  dimension: employment_country {
+    type: string
+    sql: ${TABLE}.employment_country ;;
+    description: ""
+  }
+
+  dimension: employment_country_name {
+    type: string
+    sql: ${TABLE}.employment_country_name ;;
+    description: ""
+  }
+
+  dimension: deel_region {
+    type: string
+    sql: ${TABLE}.deel_region ;;
+    description: ""
+  }
+
+  dimension: employment_state {
+    type: string
+    sql: ${TABLE}.employment_state ;;
+    description: ""
+  }
+
+  dimension: quote_rejection_reason {
+    type: string
+    sql: ${TABLE}.quote_rejection_reason ;;
+    description: ""
+  }
+
+  dimension: first_rejection_type {
+    type: string
+    sql: ${TABLE}.first_rejection_type ;;
+    description: ""
+  }
+
+  dimension: first_rejection_reason {
+    type: string
+    sql: ${TABLE}.first_rejection_reason ;;
+    description: ""
+  }
+
+  dimension: first_rejection_message {
+    type: string
+    sql: ${TABLE}.first_rejection_message ;;
+    description: ""
+  }
+
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}.created_date_category ;;
+    description: ""
+  }
+
+  dimension: health_insurance_plan_status {
+    type: string
+    sql: ${TABLE}.health_insurance_plan_status ;;
+    description: ""
+  }
+
+  dimension: health_insurance_registration_number {
+    type: string
+    sql: ${TABLE}.health_insurance_registration_number ;;
+    description: ""
+  }
+
+  dimension: health_insurance_offer_status {
+    type: string
+    sql: ${TABLE}.health_insurance_offer_status ;;
+    description: ""
+  }
+
+  dimension: quote {
+    type: string
+    sql: ${TABLE}.quote ;;
+    description: ""
+  }
+
+  dimension: ea_request_changes_reason {
+    type: string
+    sql: ${TABLE}.ea_request_changes_reason ;;
+    description: ""
+  }
+
+  dimension: ending_type {
+    type: string
+    sql: ${TABLE}.ending_type ;;
+    description: ""
+  }
+
+  dimension: ending_info_reason {
+    type: string
+    sql: ${TABLE}.ending_info_reason ;;
+    description: ""
+  }
+
+  dimension: ending_approval_status {
+    type: string
+    sql: ${TABLE}.ending_approval_status ;;
+    description: ""
+  }
+
+  dimension: cancellation_reason {
+    type: string
+    sql: ${TABLE}.cancellation_reason ;;
+    description: ""
+  }
+
+  dimension: cancellation_message {
+    type: string
+    sql: ${TABLE}.cancellation_message ;;
+    description: ""
+  }
+
+  dimension: sow_status {
+    type: string
+    sql: ${TABLE}.sow_status ;;
+    description: ""
+  }
+
+  dimension: scope {
+    type: string
+    sql: ${TABLE}.scope ;;
+    description: ""
+  }
+
+  dimension: job_title {
+    type: string
+    sql: ${TABLE}.job_title ;;
+    description: ""
+  }
+
+  dimension: employee_legal_name {
+    type: string
+    sql: ${TABLE}.employee_legal_name ;;
+    description: ""
+  }
+
+  dimension: employee_email {
+    type: string
+    sql: ${TABLE}.employee_email ;;
+    description: ""
+  }
+
+  dimension: employee_address {
+    type: string
+    sql: ${TABLE}.employee_address ;;
+    description: ""
+  }
+
+  dimension: employee_nationality {
+    type: string
+    sql: ${TABLE}.employee_nationality ;;
+    description: ""
+  }
+
+  dimension: employment_type {
+    type: string
+    sql: ${TABLE}.employment_type ;;
+    description: ""
+  }
+
+  dimension: employee_qualification {
+    type: string
+    sql: ${TABLE}.employee_qualification ;;
+    description: ""
+  }
+
+  dimension: time_off_type {
+    type: string
+    sql: ${TABLE}.time_off_type ;;
+    description: ""
+  }
+
+  dimension: variable {
+    type: string
+    sql: ${TABLE}.variable ;;
+    description: ""
+  }
+
+  dimension: organization_type {
+    type: string
+    sql: ${TABLE}.organization_type ;;
+    description: ""
+  }
+
+  dimension: holidays_type {
+    type: string
+    sql: ${TABLE}.holidays_type ;;
+    description: ""
+  }
+
+  dimension: probation_period_type {
+    type: string
+    sql: ${TABLE}.probation_period_type ;;
+    description: ""
+  }
+
+  dimension_group: salary_effective_timezone {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.salary_effective_timezone ;;
+    description: ""
+  }
+
+  dimension: msa_template_name {
+    type: string
+    sql: ${TABLE}.msa_template_name ;;
+    description: ""
+  }
+
+  dimension: step_additional_details {
+    type: string
+    sql: ${TABLE}.step_additional_details ;;
+    description: ""
+  }
+
+  dimension: step_bank_details {
+    type: string
+    sql: ${TABLE}.step_bank_details ;;
+    description: ""
+  }
+
+  dimension: step_compliance_docs {
+    type: string
+    sql: ${TABLE}.step_compliance_docs ;;
+    description: ""
+  }
+
+  dimension: step_deposit {
+    type: string
+    sql: ${TABLE}.step_deposit ;;
+    description: ""
+  }
+
+  dimension: step_sexual_harassment_training {
+    type: string
+    sql: ${TABLE}.step_sexual_harassment_training ;;
+    description: ""
+  }
+
+  dimension: step_sign_contract {
+    type: string
+    sql: ${TABLE}.step_sign_contract ;;
+    description: ""
+  }
+
+  dimension: step_sign_up {
+    type: string
+    sql: ${TABLE}.step_sign_up ;;
+    description: ""
+  }
+
+  dimension: step_signing_bonus {
+    type: string
+    sql: ${TABLE}.step_signing_bonus ;;
+    description: ""
+  }
+
+  dimension: proof_of_work_status {
+    type: string
+    sql: ${TABLE}.proof_of_work_status ;;
+    description: ""
+  }
+
+  dimension: severance_accrual_status {
+    type: string
+    sql: ${TABLE}.severance_accrual_status ;;
+    description: ""
+  }
+
+  dimension: first_month_employer_cost {
+    type: number
+    sql: ${TABLE}.first_month_employer_cost ;;
+    description: ""
+  }
+
+  dimension: first_month_salary {
+    type: number
+    sql: ${TABLE}.first_month_salary ;;
+    description: ""
+  }
+
+  dimension: signing_bonus {
+    type: number
+    sql: ${TABLE}.signing_bonus ;;
+    description: ""
+  }
+
+  dimension: signing_bonus_usd {
+    type: string
+    sql: ${TABLE}.signing_bonus_usd ;;
+    description: ""
+  }
+
+  dimension: deposit_months {
+    type: number
+    sql: ${TABLE}.deposit_months ;;
+    description: ""
+  }
+
+  dimension: health_allowance {
+    type: number
+    sql: ${TABLE}.health_allowance ;;
+    description: ""
+  }
+
+  dimension: health_insurance_amount_paid {
+    type: number
+    sql: ${TABLE}.health_insurance_amount_paid ;;
+    description: ""
+  }
+
+  dimension: number_of_dependents_on_plan {
+    type: number
+    sql: ${TABLE}.number_of_dependents_on_plan ;;
+    description: ""
+  }
+
+  dimension: health_allowance_realized {
+    type: number
+    sql: ${TABLE}.health_allowance_realized ;;
+    description: ""
+  }
+
+  dimension: health_insurance_amount_realized {
+    type: number
+    sql: ${TABLE}.health_insurance_amount_realized ;;
+    description: ""
+  }
+
+  dimension: employer_cost {
+    type: number
+    sql: ${TABLE}.employer_cost ;;
+    description: ""
+  }
+
+  dimension: salary {
+    type: number
+    sql: ${TABLE}.salary ;;
+    description: ""
+  }
+
+  dimension: salary_usd {
+    type: string
+    sql: ${TABLE}.salary_usd ;;
+    description: ""
+  }
+
+  dimension: annual_variable_compensation {
+    type: number
+    sql: ${TABLE}.annual_variable_compensation ;;
+    description: ""
+  }
+
+  dimension: probation_period {
+    type: number
+    sql: ${TABLE}.probation_period ;;
+    description: ""
+  }
+
+  dimension: management_fee {
+    type: number
+    sql: ${TABLE}.management_fee ;;
+    description: ""
+  }
+
+  dimension: management_fee_usd {
+    type: string
+    sql: ${TABLE}.management_fee_usd ;;
+    description: ""
+  }
+
+  dimension: health_benefit {
+    type: number
+    sql: ${TABLE}.health_benefit ;;
+    description: ""
+  }
+
+  dimension: count_deposits {
+    type: number
+    sql: ${TABLE}.count_deposits ;;
+    description: ""
+  }
+
+  dimension: total_deposit_paid {
+    type: number
+    sql: ${TABLE}.total_deposit_paid ;;
+    description: ""
+  }
+
+  dimension: total_deposit_paid_usd {
+    type: number
+    sql: ${TABLE}.total_deposit_paid_usd ;;
+    description: ""
+  }
+
+  dimension: eor_management_commission {
+    type: number
+    sql: ${TABLE}.eor_management_commission ;;
+    description: ""
+  }
+
+  dimension: pay_day {
+    type: number
+    sql: ${TABLE}.pay_day ;;
+    description: ""
+  }
+
+  dimension: severance_accrual_amount_paid {
+    type: string
+    sql: ${TABLE}.severance_accrual_amount_paid ;;
+    description: ""
+  }
+
+  dimension: severance_accrual_total_amount {
+    type: string
+    sql: ${TABLE}.severance_accrual_total_amount ;;
+    description: ""
+  }
+
+  dimension: severance_accrual_paid_months {
+    type: number
+    sql: ${TABLE}.severance_accrual_paid_months ;;
+    description: ""
+  }
+
+  dimension: severance_accrual_total_months {
+    type: number
+    sql: ${TABLE}.severance_accrual_total_months ;;
+    description: ""
+  }
+
+  dimension: total_requirements {
+    type: number
+    sql: ${TABLE}.total_requirements ;;
+    description: ""
+  }
+
+  dimension: total_non_optional_requirements {
+    type: number
+    sql: ${TABLE}.total_non_optional_requirements ;;
+    description: ""
+  }
+
+  dimension: total_uploaded_files {
+    type: number
+    sql: ${TABLE}.total_uploaded_files ;;
+    description: ""
+  }
+
+  dimension: total_non_optional_uploaded_files {
+    type: number
+    sql: ${TABLE}.total_non_optional_uploaded_files ;;
+    description: ""
+  }
+
+  dimension: total_missing_files {
+    type: number
+    sql: ${TABLE}.total_missing_files ;;
+    description: ""
+  }
+
+  dimension: total_non_optional_missing_files {
+    type: number
+    sql: ${TABLE}.total_non_optional_missing_files ;;
+    description: ""
+  }
+
+  dimension: total_acrrual_deposit_paid {
+    type: number
+    sql: ${TABLE}.total_acrrual_deposit_paid ;;
+    description: ""
+  }
+
+  dimension: total_acrrual_deposit_paid_usd {
+    type: number
+    sql: ${TABLE}.total_acrrual_deposit_paid_usd ;;
+    description: ""
+  }
+
+  dimension: total_active_payslips {
+    type: number
+    sql: ${TABLE}.total_active_payslips ;;
+    description: ""
+  }
+
+  dimension: total_active_payslips_pending_approval {
+    type: number
+    sql: ${TABLE}.total_active_payslips_pending_approval ;;
+    description: ""
+  }
+
+  dimension: total_active_payslips_approved {
+    type: number
+    sql: ${TABLE}.total_active_payslips_approved ;;
+    description: ""
+  }
+
+  dimension: redline_request_count {
+    type: number
+    sql: ${TABLE}.redline_request_count ;;
+    description: ""
+  }
+
+  dimension: is_internal {
+    type: yesno
+    sql: ${TABLE}.is_internal ;;
+    description: ""
+  }
+
+  dimension: supports_automatic_quote_generation {
+    type: yesno
+    sql: ${TABLE}.supports_automatic_quote_generation ;;
+    description: ""
+  }
+
+  dimension: is_definite_contract {
+    type: yesno
+    sql: ${TABLE}.is_definite_contract ;;
+    description: ""
+  }
+
+  dimension: is_fully_countersigned {
+    type: yesno
+    sql: ${TABLE}.is_fully_countersigned ;;
+    description: ""
+  }
+
+  dimension: has_signing_bonus {
+    type: yesno
+    sql: ${TABLE}.has_signing_bonus ;;
+    description: ""
+  }
+
+  dimension: health_setting_cover_all {
+    type: yesno
+    sql: ${TABLE}.health_setting_cover_all ;;
+    description: ""
+  }
+
+  dimension: health_setting_cover_dependents {
+    type: yesno
+    sql: ${TABLE}.health_setting_cover_dependents ;;
+    description: ""
+  }
+
+  dimension: has_work_visa {
+    type: yesno
+    sql: ${TABLE}.has_work_visa ;;
+    description: ""
+  }
+
+  dimension: is_ea_review_enabled {
+    type: yesno
+    sql: ${TABLE}.is_ea_review_enabled ;;
+    description: ""
+  }
+
+  dimension: is_fx_contract {
+    type: yesno
+    sql: ${TABLE}.is_fx_contract ;;
+    description: ""
+  }
+
+  dimension: is_auto_quote_validation_passed {
+    type: yesno
+    sql: ${TABLE}.is_auto_quote_validation_passed ;;
+    description: ""
+  }
+
+  dimension: registered_by_icp {
+    type: yesno
+    sql: ${TABLE}.registered_by_icp ;;
+    description: ""
+  }
+
+  dimension: was_migrated_to_gp {
+    type: yesno
+    sql: ${TABLE}.was_migrated_to_gp ;;
+    description: ""
+  }
+
+  dimension: is_payroll_eligible {
+    type: yesno
+    sql: ${TABLE}.is_payroll_eligible ;;
+    description: ""
+  }
+
+  dimension: is_employee_onboarding_delayed {
+    type: yesno
+    sql: ${TABLE}.is_employee_onboarding_delayed ;;
+    description: ""
+  }
+
+  dimension: has_variable_compensation {
+    type: yesno
+    sql: ${TABLE}.has_variable_compensation ;;
+    description: ""
+  }
+
+  dimension: has_probation_period {
+    type: yesno
+    sql: ${TABLE}.has_probation_period ;;
+    description: ""
+  }
+
+  dimension: msa_has_attachment {
+    type: yesno
+    sql: ${TABLE}.msa_has_attachment ;;
+    description: ""
+  }
+
+  dimension: is_offboarding_fee_required {
+    type: yesno
+    sql: ${TABLE}.is_offboarding_fee_required ;;
+    description: ""
+  }
+
+  dimension: is_fx_currency_allowed {
+    type: yesno
+    sql: ${TABLE}.is_fx_currency_allowed ;;
+    description: ""
+  }
+
+  dimension: is_ea_wet_ink_signature_required {
+    type: yesno
+    sql: ${TABLE}.is_ea_wet_ink_signature_required ;;
+    description: ""
+  }
+
+  dimension: has_adjs_to_approve {
+    type: yesno
+    sql: ${TABLE}.has_adjs_to_approve ;;
+    description: ""
+  }
+
+  dimension: has_fixed_adjustment_from_quote_flow {
+    type: yesno
+    sql: ${TABLE}.has_fixed_adjustment_from_quote_flow ;;
+    description: ""
+  }
+
+  dimension: is_tenure_shorter_than_6_months {
+    type: yesno
+    sql: ${TABLE}.is_tenure_shorter_than_6_months ;;
+    description: ""
+  }
+
+  dimension: is_final_invoice_paid {
+    type: yesno
+    sql: ${TABLE}.is_final_invoice_paid ;;
+    description: ""
+  }
+
+  dimension: has_mobility_management_fee_subscription {
+    type: yesno
+    sql: ${TABLE}.has_mobility_management_fee_subscription ;;
+    description: ""
+  }
+
+  dimension: is_deel_covered_country {
+    type: number
+    sql: ${TABLE}.is_deel_covered_country ;;
+    description: ""
+  }
+
+  dimension: is_active_payroll {
+    type: number
+    sql: ${TABLE}.is_active_payroll ;;
+    description: ""
+  }
+
+  dimension: invoice_updated_after_15th {
+    type: yesno
+    sql: ${TABLE}.invoice_updated_after_15th ;;
+    description: ""
+  }
+
+  dimension: invoice_updated_after_25th {
+    type: yesno
+    sql: ${TABLE}.invoice_updated_after_25th ;;
+    description: ""
+  }
+
+  dimension: is_ex_onhold {
+    type: yesno
+    sql: ${TABLE}.is_ex_onhold ;;
+    description: ""
+  }
+
+  dimension: has_redline_request {
+    type: yesno
+    sql: ${TABLE}.has_redline_request ;;
+    description: ""
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: ""
+  }
+
+  dimension_group: eor_contract_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_contract_updated_at ;;
+    description: ""
+  }
+
+  dimension_group: quote_requested_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.quote_requested_at ;;
+    description: ""
+  }
+
+  dimension_group: start_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.start_date ;;
+    description: ""
+  }
+
+  dimension_group: late_start_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.late_start_date ;;
+    description: ""
+  }
+
+  dimension_group: actual_start_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.actual_start_date ;;
+    description: ""
+  }
+
+  dimension_group: end_of_probation_period {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.end_of_probation_period ;;
+    description: ""
+  }
+
+  dimension_group: end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.end_date ;;
+    description: ""
+  }
+
+  dimension: eor_expected_pay_date {
+    type: date
+    sql: ${TABLE}.eor_expected_pay_date ;;
+    description: ""
+  }
+
+  dimension_group: benefit_reporting_end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.benefit_reporting_end_date ;;
+    description: ""
+  }
+
+  dimension_group: exclusivity_end {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.exclusivity_end ;;
+    description: ""
+  }
+
+  dimension_group: ending_approved_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ending_approved_at ;;
+    description: ""
+  }
+
+  dimension_group: end_date_confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.end_date_confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: ending_documents_confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ending_documents_confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: ending_final_payment_confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ending_final_payment_confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: sow_effective_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_effective_date ;;
+    description: ""
+  }
+
+  dimension_group: msa_effective_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_effective_date ;;
+    description: ""
+  }
+
+  dimension_group: termination_completed_end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_completed_end_date ;;
+    description: ""
+  }
+
+  dimension_group: proof_of_work_expiration_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.proof_of_work_expiration_date ;;
+    description: ""
+  }
+
+  dimension_group: first_rejection_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_rejection_at ;;
+    description: ""
+  }
+
+  dimension_group: quote_responded_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.quote_responded_at ;;
+    description: ""
+  }
+
+  dimension_group: quote_sent_to_client_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.quote_sent_to_client_at ;;
+    description: ""
+  }
+
+  dimension_group: deel_sign_sow_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deel_sign_sow_at ;;
+    description: ""
+  }
+
+  dimension_group: client_sign_sow_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.client_sign_sow_at ;;
+    description: ""
+  }
+
+  dimension_group: employee_sign_ea_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.employee_sign_ea_at ;;
+    description: ""
+  }
+
+  dimension_group: deel_countersign_ea_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deel_countersign_ea_at ;;
+    description: ""
+  }
+
+  dimension_group: additional_information_reviewed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.additional_information_reviewed_at ;;
+    description: ""
+  }
+
+  dimension_group: health_insurance_update_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.health_insurance_update_at ;;
+    description: ""
+  }
+
+  dimension_group: health_insurance_last_ingest_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.health_insurance_last_ingest_at ;;
+    description: ""
+  }
+
+  dimension_group: ea_client_reviewed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ea_client_reviewed_at ;;
+    description: ""
+  }
+
+  dimension_group: registered_by_icp_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.registered_by_icp_at ;;
+    description: ""
+  }
+
+  dimension_group: sent_to_client_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sent_to_client_at ;;
+    description: ""
+  }
+
+  dimension_group: sent_to_employee_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sent_to_employee_at ;;
+    description: ""
+  }
+
+  dimension_group: salary_effective_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.salary_effective_at ;;
+    description: ""
+  }
+
+  dimension_group: msa_deel_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_deel_signed_at ;;
+    description: ""
+  }
+
+  dimension_group: msa_client_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_client_signed_at ;;
+    description: ""
+  }
+
+  dimension_group: step_signup_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.step_signup_at ;;
+    description: ""
+  }
+
+  dimension_group: first_deposit_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_deposit_created_at ;;
+    description: ""
+  }
+
+  dimension_group: first_deposit_due_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_deposit_due_at ;;
+    description: ""
+  }
+
+  dimension_group: first_deposit_paid_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_deposit_paid_at ;;
+    description: ""
+  }
+
+  dimension_group: bank_info_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.bank_info_updated_at ;;
+    description: ""
+  }
+
+  dimension_group: last_onhold_note_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_onhold_note_created_at ;;
+    description: ""
+  }
+
+  dimension_group: last_profile_note_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_profile_note_created_at ;;
+    description: ""
+  }
+
+  dimension_group: first_redline_requested_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_redline_requested_at ;;
+    description: ""
+  }
+
+  dimension: health_settings {
+    type: string
+    sql: ${TABLE}.health_settings ;;
+    description: ""
+  }
+
+  dimension: ending_additional_info {
+    type: string
+    sql: ${TABLE}.ending_additional_info ;;
+    description: ""
+  }
+
+  dimension: bank_info_payload {
+    type: string
+    sql: ${TABLE}.bank_info_payload ;;
+    description: ""
+  }
+
+  dimension: is_active_now {
+    type: yesno
+    sql: ${TABLE}.is_active_now ;;
+    description: ""
+  }
+
+  dimension: current_tags {
+    type: string
+    sql: ${TABLE}.current_tags ;;
+    description: ""
+  }
+
+  dimension: has_mobility_revenue {
+    type: yesno
+    sql: ${TABLE}.has_mobility_revenue ;;
+    description: ""
+  }
+
+  dimension: has_mobility_management_fee_revenue {
+    type: yesno
+    sql: ${TABLE}.has_mobility_management_fee_revenue ;;
+    description: ""
+  }
+
+  dimension: sow_eor_sow_id {
+    type: number
+    sql: ${TABLE}.sow_eor_sow_id ;;
+    description: ""
+  }
+
+  dimension: sow_eor_contract_id {
+    type: number
+    sql: ${TABLE}.sow_eor_contract_id ;;
+    description: ""
+  }
+
+  dimension: sow_employee_template_id {
+    type: number
+    sql: ${TABLE}.sow_employee_template_id ;;
+    description: ""
+  }
+
+  dimension: sow_client_template_id {
+    type: number
+    sql: ${TABLE}.sow_client_template_id ;;
+    description: ""
+  }
+
+  dimension: sow_seniority_id {
+    type: number
+    sql: ${TABLE}.sow_seniority_id ;;
+    description: ""
+  }
+
+  dimension: sow_actioned_by {
+    type: number
+    sql: ${TABLE}.sow_actioned_by ;;
+    description: ""
+  }
+
+  dimension: sow_requested_by {
+    type: number
+    sql: ${TABLE}.sow_requested_by ;;
+    description: ""
+  }
+
+  dimension: sow_previous_active_eorsow_id {
+    type: number
+    sql: ${TABLE}.sow_previous_active_eorsow_id ;;
+    description: ""
+  }
+
+  dimension: sow_eor_client_signature {
+    type: string
+    sql: ${TABLE}.sow_eor_client_signature ;;
+    description: ""
+  }
+
+  dimension: sow_eor_employee_signature {
+    type: string
+    sql: ${TABLE}.sow_eor_employee_signature ;;
+    description: ""
+  }
+
+  dimension: sow_employee_signature {
+    type: string
+    sql: ${TABLE}.sow_employee_signature ;;
+    description: ""
+  }
+
+  dimension: sow_client_signature {
+    type: string
+    sql: ${TABLE}.sow_client_signature ;;
+    description: ""
+  }
+
+  dimension: sow_notice_period_type {
+    type: string
+    sql: ${TABLE}.sow_notice_period_type ;;
+    description: ""
+  }
+
+  dimension: sow_document_type {
+    type: string
+    sql: ${TABLE}.sow_document_type ;;
+    description: ""
+  }
+
+  dimension: sow_actioner_email {
+    type: string
+    sql: ${TABLE}.sow_actioner_email ;;
+    description: ""
+  }
+
+  dimension: sow_requester_name {
+    type: string
+    sql: ${TABLE}.sow_requester_name ;;
+    description: ""
+  }
+
+  dimension: sow_requester_email {
+    type: string
+    sql: ${TABLE}.sow_requester_email ;;
+    description: ""
+  }
+
+  dimension: sow_holidays {
+    type: number
+    sql: ${TABLE}.sow_holidays ;;
+    description: ""
+  }
+
+  dimension: sow_sick_leave_days {
+    type: number
+    sql: ${TABLE}.sow_sick_leave_days ;;
+    description: ""
+  }
+
+  dimension: sow_eor_management_fee {
+    type: number
+    sql: ${TABLE}.sow_eor_management_fee ;;
+    description: ""
+  }
+
+  dimension: sow_eor_management_fee_usd {
+    type: number
+    sql: ${TABLE}.sow_eor_management_fee_usd ;;
+    description: ""
+  }
+
+  dimension: sow_notice_period_after_probation {
+    type: number
+    sql: ${TABLE}.sow_notice_period_after_probation ;;
+    description: ""
+  }
+
+  dimension: sow_notice_period_during_probation {
+    type: number
+    sql: ${TABLE}.sow_notice_period_during_probation ;;
+    description: ""
+  }
+
+  dimension: sow_is_created_by_admin {
+    type: yesno
+    sql: ${TABLE}.sow_is_created_by_admin ;;
+    description: ""
+  }
+
+  dimension: sow_is_legal_amendment {
+    type: yesno
+    sql: ${TABLE}.sow_is_legal_amendment ;;
+    description: ""
+  }
+
+  dimension_group: sow_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_created_at ;;
+    description: ""
+  }
+
+  dimension_group: sow_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_updated_at ;;
+    description: ""
+  }
+
+  dimension_group: sow_eor_client_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_eor_client_signed_at ;;
+    description: ""
+  }
+
+  dimension_group: sow_eor_employee_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_eor_employee_signed_at ;;
+    description: ""
+  }
+
+  dimension_group: sow_client_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_client_signed_at ;;
+    description: ""
+  }
+
+  dimension_group: sow_employee_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_employee_signed_at ;;
+    description: ""
+  }
+
+  dimension_group: sow_deel_countersign_ea_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_deel_countersign_ea_at ;;
+    description: ""
+  }
+
+  dimension: sow_amended_items {
+    type: string
+    sql: ${TABLE}.sow_amended_items ;;
+    description: ""
+  }
+
+  dimension: sow_work_schedule {
+    type: string
+    sql: ${TABLE}.sow_work_schedule ;;
+    description: ""
+  }
+
+  dimension: sow_amended_items_for_legal_review {
+    type: string
+    sql: ${TABLE}.sow_amended_items_for_legal_review ;;
+    description: ""
+  }
+
+  dimension: sow_amendments_order {
+    type: number
+    sql: ${TABLE}.sow_amendments_order ;;
+    description: ""
+  }
+
+  dimension: sow_is_last_amendment {
+    type: yesno
+    sql: ${TABLE}.sow_is_last_amendment ;;
+    description: ""
+  }
+
+  dimension: sow_created_date_category {
+    type: string
+    sql: ${TABLE}.sow_created_date_category ;;
+    description: ""
+  }
+
+  dimension: sow_amendment_admin_link {
+    type: string
+    sql: ${TABLE}.sow_amendment_admin_link ;;
+    description: ""
+  }
+
+  dimension: sow_hours_since_last_sow_update {
+    type: number
+    sql: ${TABLE}.sow_hours_since_last_sow_update ;;
+    description: ""
+  }
+
+  dimension: sow_days_since_last_sow_update {
+    type: number
+    sql: ${TABLE}.sow_days_since_last_sow_update ;;
+    description: ""
+  }
+
+  dimension: sow_business_hours_since_last_sow_update {
+    type: number
+    sql: ${TABLE}.sow_business_hours_since_last_sow_update ;;
+    description: ""
+  }
+
+  dimension: sow_business_days_since_last_sow_update {
+    type: number
+    sql: ${TABLE}.sow_business_days_since_last_sow_update ;;
+    description: ""
+  }
+
+  dimension_group: sow_countersinged_at_or_now {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sow_countersinged_at_or_now ;;
+    description: ""
+  }
+
+  dimension: sow_is_ea_countersigned {
+    type: yesno
+    sql: ${TABLE}.sow_is_ea_countersigned ;;
+    description: ""
+  }
+
+  dimension: sow_is_amendment_pre_ea_countersignature {
+    type: yesno
+    sql: ${TABLE}.sow_is_amendment_pre_ea_countersignature ;;
+    description: ""
+  }
+
+  dimension: sow_time_amendment_sent_to_client_to_signed_by_client_hours {
+    type: number
+    sql: ${TABLE}.sow_time_amendment_sent_to_client_to_signed_by_client_hours ;;
+    description: ""
+  }
+
+  dimension: sow_time_amendment_sent_to_employee_to_signed_by_employee_hours {
+    type: number
+    sql: ${TABLE}.sow_time_amendment_sent_to_employee_to_signed_by_employee_hours ;;
+    description: ""
+  }
+
+  dimension: sow_total_processing_time_hours {
+    type: number
+    sql: ${TABLE}.sow_total_processing_time_hours ;;
+    description: ""
+  }
+
+  dimension: sow_deel_processing_time_hours {
+    type: number
+    sql: ${TABLE}.sow_deel_processing_time_hours ;;
+    description: ""
+  }
+
+  dimension: sow_time_amendment_sent_to_client_to_signed_by_client_business_hours {
+    type: number
+    sql: ${TABLE}.sow_time_amendment_sent_to_client_to_signed_by_client_business_hours ;;
+    description: ""
+  }
+
+  dimension: sow_time_amendment_sent_to_employee_to_signed_by_employee_business_hours {
+    type: number
+    sql: ${TABLE}.sow_time_amendment_sent_to_employee_to_signed_by_employee_business_hours ;;
+    description: ""
+  }
+
+  dimension: sow_total_processing_time_business_hours {
+    type: number
+    sql: ${TABLE}.sow_total_processing_time_business_hours ;;
+    description: ""
+  }
+
+  dimension: sow_deel_processing_time_business_hours {
+    type: number
+    sql: ${TABLE}.sow_deel_processing_time_business_hours ;;
+    description: ""
+  }
+
+  dimension: has_onboarding_details {
+    type: yesno
+    sql: ${TABLE}.has_onboarding_details ;;
+    description: ""
+  }
+
+  dimension: onboarding_is_cancelled {
+    type: yesno
+    sql: ${TABLE}.onboarding_is_cancelled ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_id {
+    type: number
+    sql: ${TABLE}.onboarding_onboarding_id ;;
+    description: ""
+  }
+
+  dimension: onboarding_current_step {
+    type: string
+    sql: ${TABLE}.onboarding_current_step ;;
+    description: ""
+  }
+
+  dimension: onboarding_employee_manager_link {
+    type: string
+    sql: ${TABLE}.onboarding_employee_manager_link ;;
+    description: ""
+  }
+
+  dimension: onboarding_is_completed {
+    type: yesno
+    sql: ${TABLE}.onboarding_is_completed ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_compliance_docs_status {
+    type: string
+    sql: ${TABLE}.onboarding_onboarding_compliance_docs_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_payroll_and_compliance_details_status {
+    type: string
+    sql: ${TABLE}.onboarding_onboarding_payroll_and_compliance_details_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_work_eligibility_status {
+    type: string
+    sql: ${TABLE}.onboarding_onboarding_work_eligibility_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_ea_general_status {
+    type: string
+    sql: ${TABLE}.onboarding_onboarding_ea_general_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_ea_additional_details_status {
+    type: string
+    sql: ${TABLE}.onboarding_onboarding_ea_additional_details_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_ea_signing_status {
+    type: string
+    sql: ${TABLE}.onboarding_onboarding_ea_signing_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_awaiting_countersign_affiliate_status {
+    type: string
+    sql: ${TABLE}.onboarding_awaiting_countersign_affiliate_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_awaiting_countersign_bank_details_status {
+    type: string
+    sql: ${TABLE}.onboarding_awaiting_countersign_bank_details_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_awaiting_countersign_deposit_status {
+    type: string
+    sql: ${TABLE}.onboarding_awaiting_countersign_deposit_status ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_created_at ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_updated_at ;;
+    description: ""
+  }
+
+  dimension: onboarding_work_eligibility_data_issue_url {
+    type: string
+    sql: ${TABLE}.onboarding_work_eligibility_data_issue_url ;;
+    description: ""
+  }
+
+  dimension: onboarding_work_eligibility_data_issue_key {
+    type: string
+    sql: ${TABLE}.onboarding_work_eligibility_data_issue_key ;;
+    description: ""
+  }
+
+  dimension: onboarding_work_eligibility_data_onhold_description {
+    type: string
+    sql: ${TABLE}.onboarding_work_eligibility_data_onhold_description ;;
+    description: ""
+  }
+
+  dimension: onboarding_work_eligibility_data_onhold_eta_resume_date {
+    type: string
+    sql: ${TABLE}.onboarding_work_eligibility_data_onhold_eta_resume_date ;;
+    description: ""
+  }
+
+  dimension: onboarding_work_eligibility_data_onhold_reason {
+    type: string
+    sql: ${TABLE}.onboarding_work_eligibility_data_onhold_reason ;;
+    description: ""
+  }
+
+  dimension: onboarding_ea_signing_paused_reason {
+    type: string
+    sql: ${TABLE}.onboarding_ea_signing_paused_reason ;;
+    description: ""
+  }
+
+  dimension: onboarding_ea_signing_paused_estimated_resume_date {
+    type: date
+    sql: ${TABLE}.onboarding_ea_signing_paused_estimated_resume_date ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_compliance_docs_status {
+    type: string
+    sql: ${TABLE}.onboarding_active_compliance_docs_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_employment_info_update_status {
+    type: string
+    sql: ${TABLE}.onboarding_active_employment_info_update_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_payroll_info_update_status {
+    type: string
+    sql: ${TABLE}.onboarding_active_payroll_info_update_status ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_missing_onboarding_data_status {
+    type: string
+    sql: ${TABLE}.onboarding_active_missing_onboarding_data_status ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_clicked_activation_link_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_clicked_activation_link_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_additional_info_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_additional_info_timestamp_first_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_additional_info_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_additional_info_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_payroll_compliance_details_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_payroll_compliance_details_timestamp_first_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_payroll_compliance_details_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_payroll_compliance_details_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_work_eligibility_details_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_work_eligibility_details_timestamp_first_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_work_eligibility_details_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_work_eligibility_details_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_compliance_docs_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_compliance_docs_timestamp_first_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_compliance_docs_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_compliance_docs_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_bank_details_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_bank_details_timestamp_first_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_provided_bank_details_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_provided_bank_details_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_approved_additonal_info_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_approved_additonal_info_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_approved_payroll_compliance_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_approved_payroll_compliance_details_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_approved_compliance_docs_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_approved_compliance_docs_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_approved_work_eligibility_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_approved_work_eligibility_details_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_sent_ea_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_sent_ea_timestamp_first_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_sent_ea_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_sent_ea_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_signed_ea_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_signed_ea_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_deposit_marked_as_paid_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_deposit_marked_as_paid_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_all_docs_approved_waiting_for_ea_countersign_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_all_docs_approved_waiting_for_ea_countersign_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_employee_onboarded_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_employee_onboarded_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_deel_countersigned_ea_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_deel_countersigned_ea_timestamp ;;
+    description: ""
+  }
+
+  dimension: onboarding_number_of_employee_agreements_sent {
+    type: number
+    sql: ${TABLE}.onboarding_number_of_employee_agreements_sent ;;
+    description: ""
+  }
+
+  dimension: onboarding_number_of_total_rejections {
+    type: number
+    sql: ${TABLE}.onboarding_number_of_total_rejections ;;
+    description: ""
+  }
+
+  dimension: onboarding_number_of_additional_details_rejections {
+    type: number
+    sql: ${TABLE}.onboarding_number_of_additional_details_rejections ;;
+    description: ""
+  }
+
+  dimension: onboarding_number_of_compliance_docs_rejections {
+    type: number
+    sql: ${TABLE}.onboarding_number_of_compliance_docs_rejections ;;
+    description: ""
+  }
+
+  dimension: onboarding_number_of_work_eligibility_rejections {
+    type: number
+    sql: ${TABLE}.onboarding_number_of_work_eligibility_rejections ;;
+    description: ""
+  }
+
+  dimension: onboarding_number_of_payroll_details_rejections {
+    type: number
+    sql: ${TABLE}.onboarding_number_of_payroll_details_rejections ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_work_eligibility_put_onhold_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_work_eligibility_put_onhold_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ea_signing_paused_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ea_signing_paused_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_cancelled_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_cancelled_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_rejected_additonal_info_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_rejected_additonal_info_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_rejected_payroll_compliance_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_rejected_payroll_compliance_details_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_rejected_compliance_docs_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_rejected_compliance_docs_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_ex_rejected_work_eligibility_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_ex_rejected_work_eligibility_details_timestamp ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_employee_provided_compliance_docs_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_employee_provided_compliance_docs_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_employee_updated_employment_info_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_employee_updated_employment_info_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_employee_updated_payroll_info_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_employee_updated_payroll_info_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_employee_provided_mising_data_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_employee_provided_mising_data_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_ex_approved_compliance_docs_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_ex_approved_compliance_docs_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_ex_approved_employment_info_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_ex_approved_employment_info_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_ex_approved_payroll_info_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_ex_approved_payroll_info_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_active_ex_approved_mising_data_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_active_ex_approved_mising_data_timestamp_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_cancellation_actioner_email {
+    type: string
+    sql: ${TABLE}.onboarding_cancellation_actioner_email ;;
+    description: ""
+  }
+
+  dimension: onboarding_cancellation_actioner_type {
+    type: string
+    sql: ${TABLE}.onboarding_cancellation_actioner_type ;;
+    description: ""
+  }
+
+  dimension: onboarding_has_more_than_one_employee_agreement_sent {
+    type: yesno
+    sql: ${TABLE}.onboarding_has_more_than_one_employee_agreement_sent ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_checklist_items_done {
+    type: string
+    sql: ${TABLE}.onboarding_onboarding_checklist_items_done ;;
+    description: ""
+  }
+
+  dimension: onboarding_invited_employee_email {
+    type: string
+    sql: ${TABLE}.onboarding_invited_employee_email ;;
+    description: ""
+  }
+
+  dimension: onboarding_is_ea_signed_by_employee {
+    type: yesno
+    sql: ${TABLE}.onboarding_is_ea_signed_by_employee ;;
+    description: ""
+  }
+
+  dimension: onboarding_last_actioner_email {
+    type: string
+    sql: ${TABLE}.onboarding_last_actioner_email ;;
+    description: ""
+  }
+
+  dimension: onboarding_has_additional_info_provided {
+    type: yesno
+    sql: ${TABLE}.onboarding_has_additional_info_provided ;;
+    description: ""
+  }
+
+  dimension: onboarding_has_compliance_docs_provided {
+    type: yesno
+    sql: ${TABLE}.onboarding_has_compliance_docs_provided ;;
+    description: ""
+  }
+
+  dimension: onboarding_has_payroll_and_compliance_details_provided {
+    type: yesno
+    sql: ${TABLE}.onboarding_has_payroll_and_compliance_details_provided ;;
+    description: ""
+  }
+
+  dimension: onboarding_has_work_eligibility_provided {
+    type: yesno
+    sql: ${TABLE}.onboarding_has_work_eligibility_provided ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_duration_days {
+    type: number
+    sql: ${TABLE}.onboarding_onboarding_duration_days ;;
+    description: ""
+  }
+
+  dimension: onboarding_onboarding_duration_business_days {
+    type: number
+    sql: ${TABLE}.onboarding_onboarding_duration_business_days ;;
+    description: ""
+  }
+
+  dimension: onboarding_is_ea_countersigned {
+    type: yesno
+    sql: ${TABLE}.onboarding_is_ea_countersigned ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_employee_provided_additional_info_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_employee_provided_additional_info_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_business_hours_since_employee_provided_additional_info_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_business_hours_since_employee_provided_additional_info_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_employee_provided_compliance_docs_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_employee_provided_compliance_docs_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_business_hours_since_employee_provided_compliance_docs_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_business_hours_since_employee_provided_compliance_docs_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_employee_provided_payroll_compliance_details_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_employee_provided_payroll_compliance_details_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_employee_provided_work_eligibility_details_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_employee_provided_work_eligibility_details_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_awaiting_to_send_employee_agreement_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_awaiting_to_send_employee_agreement_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_business_hours_since_oldest_event_actionable_by_deel {
+    type: number
+    sql: ${TABLE}.onboarding_duration_business_hours_since_oldest_event_actionable_by_deel ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_hours_since_employee_provided_compliance_docs_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_hours_since_employee_provided_compliance_docs_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_hours_since_employee_updated_employment_info_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_hours_since_employee_updated_employment_info_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_business_hours_since_employee_updated_employment_info_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_updated_employment_info_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_hours_since_employee_updated_payroll_info_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_hours_since_employee_updated_payroll_info_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_business_hours_since_employee_updated_payroll_info_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_updated_payroll_info_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_hours_since_employee_provided_mising_data_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_hours_since_employee_provided_mising_data_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_business_hours_since_employee_provided_mising_data_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_provided_mising_data_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_hours_since_oldest_event_actionable_by_deel {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_hours_since_oldest_event_actionable_by_deel ;;
+    description: ""
+  }
+
+  dimension: onboarding_active_duration_business_hours_since_oldest_event_actionable_by_deel {
+    type: number
+    sql: ${TABLE}.onboarding_active_duration_business_hours_since_oldest_event_actionable_by_deel ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_welcome_email_sent {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_welcome_email_sent ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_ex_sent_ea_last_attempt {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_ex_sent_ea_last_attempt ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_awaiting_additional_info_submit {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_awaiting_additional_info_submit ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_awaiting_compliance_docs_submit {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_awaiting_compliance_docs_submit ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_awaiting_payroll_and_compliance_details_submit {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_awaiting_payroll_and_compliance_details_submit ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_awaiting_work_eligibility_submit {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_awaiting_work_eligibility_submit ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_additional_info_rejected {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_additional_info_rejected ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_compliance_docs_rejected {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_compliance_docs_rejected ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_payroll_and_compliance_details_rejected {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_payroll_and_compliance_details_rejected ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_work_eligibility_rejected {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_work_eligibility_rejected ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_work_eligibility_put_onhold {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_work_eligibility_put_onhold ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_ea_signing_paused {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_ea_signing_paused ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_hours_since_last_onboarding_update {
+    type: number
+    sql: ${TABLE}.onboarding_duration_hours_since_last_onboarding_update ;;
+    description: ""
+  }
+
+  dimension: onboarding_duration_business_hours_since_last_onboarding_update {
+    type: number
+    sql: ${TABLE}.onboarding_duration_business_hours_since_last_onboarding_update ;;
+    description: ""
+  }
+
+  dimension: onboarding_is_aged_or_expired {
+    type: yesno
+    sql: ${TABLE}.onboarding_is_aged_or_expired ;;
+    description: ""
+  }
+
+  dimension: onboarding_aged_or_expired_category {
+    type: string
+    sql: ${TABLE}.onboarding_aged_or_expired_category ;;
+    description: ""
+  }
+
+  dimension: onboarding_is_actionable_by_deel {
+    type: yesno
+    sql: ${TABLE}.onboarding_is_actionable_by_deel ;;
+    description: ""
+  }
+
+  dimension: onboarding_is_active_actionable_by_deel {
+    type: yesno
+    sql: ${TABLE}.onboarding_is_active_actionable_by_deel ;;
+    description: ""
+  }
+
+  dimension: has_termination_details {
+    type: yesno
+    sql: ${TABLE}.has_termination_details ;;
+    description: ""
+  }
+
+  dimension: termination_is_in_progress {
+    type: number
+    sql: ${TABLE}.termination_is_in_progress ;;
+    description: ""
+  }
+
+  dimension: termination_is_completed {
+    type: number
+    sql: ${TABLE}.termination_is_completed ;;
+    description: ""
+  }
+
+  dimension: termination_has_requested_during_probation_period {
+    type: yesno
+    sql: ${TABLE}.termination_has_requested_during_probation_period ;;
+    description: ""
+  }
+
+  dimension: termination_termination_id {
+    type: number
+    sql: ${TABLE}.termination_termination_id ;;
+    description: ""
+  }
+
+  dimension: termination_requester_id {
+    type: number
+    sql: ${TABLE}.termination_requester_id ;;
+    description: ""
+  }
+
+  dimension: termination_ex_assignee_id {
+    type: number
+    sql: ${TABLE}.termination_ex_assignee_id ;;
+    description: ""
+  }
+
+  dimension: termination_old_termination_id {
+    type: number
+    sql: ${TABLE}.termination_old_termination_id ;;
+    description: ""
+  }
+
+  dimension: termination_xstate_template_id {
+    type: string
+    sql: ${TABLE}.termination_xstate_template_id ;;
+    description: ""
+  }
+
+  dimension: termination_resignation_template_id {
+    type: number
+    sql: ${TABLE}.termination_resignation_template_id ;;
+    description: ""
+  }
+
+  dimension: termination_prm_status {
+    type: string
+    sql: ${TABLE}.termination_prm_status ;;
+    description: ""
+  }
+
+  dimension: termination_severance_state {
+    type: string
+    sql: ${TABLE}.termination_severance_state ;;
+    description: ""
+  }
+
+  dimension: termination_final_invoice_type {
+    type: string
+    sql: ${TABLE}.termination_final_invoice_type ;;
+    description: ""
+  }
+
+  dimension: termination_pto_state {
+    type: string
+    sql: ${TABLE}.termination_pto_state ;;
+    description: ""
+  }
+
+  dimension: termination_legal_fee_state {
+    type: string
+    sql: ${TABLE}.termination_legal_fee_state ;;
+    description: ""
+  }
+
+  dimension: termination_triggered_by {
+    type: string
+    sql: ${TABLE}.termination_triggered_by ;;
+    description: ""
+  }
+
+  dimension: termination_cancelled_by {
+    type: number
+    sql: ${TABLE}.termination_cancelled_by ;;
+    description: ""
+  }
+
+  dimension: termination_type {
+    type: string
+    sql: ${TABLE}.termination_type ;;
+    description: ""
+  }
+
+  dimension: termination_status {
+    type: string
+    sql: ${TABLE}.termination_status ;;
+    description: ""
+  }
+
+  dimension: termination_csm_review_step__status {
+    type: string
+    sql: ${TABLE}.termination_csm_review_step__status ;;
+    description: ""
+  }
+
+  dimension: termination_legal_review_step__status {
+    type: string
+    sql: ${TABLE}.termination_legal_review_step__status ;;
+    description: ""
+  }
+
+  dimension: termination_deposit_refund_step__status {
+    type: string
+    sql: ${TABLE}.termination_deposit_refund_step__status ;;
+    description: ""
+  }
+
+  dimension: termination_end_details_step__status {
+    type: string
+    sql: ${TABLE}.termination_end_details_step__status ;;
+    description: ""
+  }
+
+  dimension: termination_documents_step__status {
+    type: string
+    sql: ${TABLE}.termination_documents_step__status ;;
+    description: ""
+  }
+
+  dimension: termination_legal_review_step__severance_type {
+    type: string
+    sql: ${TABLE}.termination_legal_review_step__severance_type ;;
+    description: ""
+  }
+
+  dimension: termination_request_step__reason {
+    type: string
+    sql: ${TABLE}.termination_request_step__reason ;;
+    description: ""
+  }
+
+  dimension: termination_request_step__additional_reason {
+    type: string
+    sql: ${TABLE}.termination_request_step__additional_reason ;;
+    description: ""
+  }
+
+  dimension: termination_request_step__reason_detail {
+    type: string
+    sql: ${TABLE}.termination_request_step__reason_detail ;;
+    description: ""
+  }
+
+  dimension: termination_request_step__severance_type {
+    type: string
+    sql: ${TABLE}.termination_request_step__severance_type ;;
+    description: ""
+  }
+
+  dimension: termination_ex_assignee_email {
+    type: string
+    sql: ${TABLE}.termination_ex_assignee_email ;;
+    description: ""
+  }
+
+  dimension: termination_active_termination_step {
+    type: string
+    sql: ${TABLE}.termination_active_termination_step ;;
+    description: ""
+  }
+
+  dimension: termination_hrx_actionable_step {
+    type: string
+    sql: ${TABLE}.termination_hrx_actionable_step ;;
+    description: ""
+  }
+
+  dimension: termination_last_confirmed_step {
+    type: string
+    sql: ${TABLE}.termination_last_confirmed_step ;;
+    description: ""
+  }
+
+  dimension: termination_severance_amount {
+    type: number
+    sql: ${TABLE}.termination_severance_amount ;;
+    description: ""
+  }
+
+  dimension: termination_pto_amount {
+    type: number
+    sql: ${TABLE}.termination_pto_amount ;;
+    description: ""
+  }
+
+  dimension: termination_legal_fee_amount {
+    type: number
+    sql: ${TABLE}.termination_legal_fee_amount ;;
+    description: ""
+  }
+
+  dimension: termination_time_off_used_in_days {
+    type: string
+    sql: ${TABLE}.termination_time_off_used_in_days ;;
+    description: ""
+  }
+
+  dimension: termination_request_step__severance_amount {
+    type: number
+    sql: ${TABLE}.termination_request_step__severance_amount ;;
+    description: ""
+  }
+
+  dimension: termination_request_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_request_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_ex_review_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_ex_review_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_csm_review_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_csm_review_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_legal_review_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_legal_review_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_resignation_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_resignation_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_end_details_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_end_details_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_offboarding_payments_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_offboarding_payments_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_documents_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_documents_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_unenrollment_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_unenrollment_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_offcycle_invoice_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_offcycle_invoice_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_fee_and_adjustments_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_fee_and_adjustments_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_deposit_hours_to_confirmed {
+    type: number
+    sql: ${TABLE}.termination_deposit_hours_to_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_hours_from_request_to_unenrollment_confirmed {
+    type: number
+    sql: ${TABLE}.termination_hours_from_request_to_unenrollment_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_employee_experience_processing_time_hours {
+    type: number
+    sql: ${TABLE}.termination_employee_experience_processing_time_hours ;;
+    description: ""
+  }
+
+  dimension: termination_employee_experience_processing_time_business_hours {
+    type: number
+    sql: ${TABLE}.termination_employee_experience_processing_time_business_hours ;;
+    description: ""
+  }
+
+  dimension: termination_active_step_documents_duration_business_days {
+    type: number
+    sql: ${TABLE}.termination_active_step_documents_duration_business_days ;;
+    description: ""
+  }
+
+  dimension: termination_is_sensitive {
+    type: yesno
+    sql: ${TABLE}.termination_is_sensitive ;;
+    description: ""
+  }
+
+  dimension: termination_is_addressable {
+    type: yesno
+    sql: ${TABLE}.termination_is_addressable ;;
+    description: ""
+  }
+
+  dimension: termination_ex_review_step__is_csm_input_required {
+    type: yesno
+    sql: ${TABLE}.termination_ex_review_step__is_csm_input_required ;;
+    description: ""
+  }
+
+  dimension: termination_ex_review_step__is_legal_input_required {
+    type: yesno
+    sql: ${TABLE}.termination_ex_review_step__is_legal_input_required ;;
+    description: ""
+  }
+
+  dimension: termination_documents_step__is_employee_informed {
+    type: yesno
+    sql: ${TABLE}.termination_documents_step__is_employee_informed ;;
+    description: ""
+  }
+
+  dimension: termination_is_migrated {
+    type: yesno
+    sql: ${TABLE}.termination_is_migrated ;;
+    description: ""
+  }
+
+  dimension: termination_offboarding_payments_step__is_severance_confirmed {
+    type: yesno
+    sql: ${TABLE}.termination_offboarding_payments_step__is_severance_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_has_client_provided_consent_to_get_hired {
+    type: yesno
+    sql: ${TABLE}.termination_has_client_provided_consent_to_get_hired ;;
+    description: ""
+  }
+
+  dimension_group: termination_desired_end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_desired_end_date ;;
+    description: ""
+  }
+
+  dimension_group: termination_end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_end_date ;;
+    description: ""
+  }
+
+  dimension_group: termination_cancelled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_cancelled_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_created_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_updated_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_request_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_request_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_ex_review_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_ex_review_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_csm_review_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_csm_review_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_legal_review_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_legal_review_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_resignation_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_resignation_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_end_details_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_end_details_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_offboarding_payments_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_offboarding_payments_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_documents_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_documents_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_unenrollment_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_unenrollment_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_off_cycle_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_off_cycle_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_fee_and_adjustments_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_fee_and_adjustments_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_deposit_refund_step__confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_deposit_refund_step__confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_deposit_refund_step__sent_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_deposit_refund_step__sent_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_last_step_confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_last_step_confirmed_at ;;
+    description: ""
+  }
+
+  dimension: termination_request_step__time_off_used_in_days_by_year {
+    type: string
+    sql: ${TABLE}.termination_request_step__time_off_used_in_days_by_year ;;
+    description: ""
+  }
+
+  dimension: termination_current_statuses_array {
+    type: string
+    sql: ${TABLE}.termination_current_statuses_array ;;
+    description: ""
+  }
+
+  dimension_group: health_plan_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.health_plan_updated_at ;;
+    description: ""
+  }
+
+  dimension_group: health_plan_enrolled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.health_plan_enrolled_at ;;
+    description: ""
+  }
+
+  dimension_group: employee_selected_health_plan_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.employee_selected_health_plan_updated_at ;;
+    description: ""
+  }
+
+  dimension_group: employee_selected_health_plan_enrolled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.employee_selected_health_plan_enrolled_at ;;
+    description: ""
+  }
+
+  dimension_group: first_time_healthcare_offered {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_time_healthcare_offered ;;
+    description: ""
+  }
+
+  dimension_group: first_time_healthcare_enrolled {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_time_healthcare_enrolled ;;
+    description: ""
+  }
+
+  dimension: was_healthcare_ever_offered {
+    type: yesno
+    sql: ${TABLE}.was_healthcare_ever_offered ;;
+    description: ""
+  }
+
+  dimension: was_healthcare_ever_enrolled {
+    type: yesno
+    sql: ${TABLE}.was_healthcare_ever_enrolled ;;
+    description: ""
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: ""
+  }
+
+  dimension_group: start_end_date_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.start_end_date_updated_at ;;
+    description: ""
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

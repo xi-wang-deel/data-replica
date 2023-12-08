@@ -1,4 +1,4 @@
--- tax_form_1099.sql
+-- tax_form_1099
 
 {{ config(
     materialized = 'table',

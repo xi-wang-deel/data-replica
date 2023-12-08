@@ -1,8 +1,10 @@
+-- fact_jira_slas.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "jira",
-    tags = ["jira"],
+    schema = 'jira',
+    tags = ['jira'],
 ) }}
 
 select

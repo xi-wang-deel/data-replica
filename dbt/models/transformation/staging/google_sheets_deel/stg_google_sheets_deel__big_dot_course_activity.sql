@@ -20,6 +20,7 @@ with final as (
         course_name,
         course_enrollment_status,
         keyword,
+        product,
 
         -- Numbers
         training_material_time,

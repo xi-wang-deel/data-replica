@@ -22,7 +22,8 @@ view: +playvox_deel__questions {
 #{
 
   set: question_detail {
-    fields: [playvox_deel__evaluations.ZD_ticket_link, playvox_deel__evaluations.agent,
+    fields: [playvox_deel__evaluations.evaluation_link,
+            playvox_deel__evaluations.ZD_ticket_link, playvox_deel__evaluations.agent,
             playvox_deel__evaluations.workload_name, playvox_deel__evaluations.team_leader,
             playvox_deel__evaluations.team_name,
             question_name, question_score, question_feedback, question_comment

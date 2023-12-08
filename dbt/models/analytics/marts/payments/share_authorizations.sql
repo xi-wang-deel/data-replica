@@ -1,3 +1,5 @@
+-- share_authorizations.sql
+
 {{
   config(
     materialized = 'table',

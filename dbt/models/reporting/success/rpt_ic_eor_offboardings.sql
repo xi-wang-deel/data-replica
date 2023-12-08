@@ -1,0 +1,352 @@
+-- rpt_ic_eor_offboardings.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'success',
+    tags = ['daily'],
+    persist_docs={"relation": true, "columns": true}
+) }}
+
+
+-- Description:
+-- This report is ingested into looker as an explore
+-- This report is used to provide ic/eor data for offboardings along with org level, revenue, jira and vitally stats
+-- Each row represents a single completion month and contract for ic/eor + revenue data along with their org level jira and vitally stats
+-- Example output of table shown here: https://docs.google.com/spreadsheets/d/1obgXY7xejbkVUFF6pWmC8ZBXNmqbh66RjAU4CmeWhQY/edit?pli=1#gid=1864960187
+
+--- Org level data
+with organization_csm as ( -- grab all org data and join to user in order to grab the csm related stats
+    select
+        dim_org.organization_id,
+        dim_org.name as organization_name,
+        dim_org.account_csm_segment,
+        sales_u.user_name as csm,
+        sales_m.user_name as csm_manager,
+        sales_o.user_name as account_owner
+    from {{ ref('dim_organization') }} as dim_org
+        left join {{ ref('active_salesforce_users') }} as sales_u
+            on dim_org.csm_id = sales_u.user_id
+        left join {{ ref('active_salesforce_users') }} as sales_m
+            on sales_u.manager_id = sales_m.user_id
+        left join {{ ref('active_salesforce_users') }} as sales_o
+            on dim_org.owner_id = sales_o.user_id
+),
+
+-- revenue data
+latest_contract_revenue as ( -- grab saas revenue for latest completed month per contract
+    select
+        fact_r.contract_id,
+        sum(fact_r.revenue_in_usd) as latest_saas_revenue
+    from {{ ref('fact_revenues') }} as fact_r
+        left join {{ ref('dim_revenue_stream') }} as dim_rev
+            on dim_rev.revenue_stream_id = fact_r.revenue_stream_id
+    where
+        true
+        and dim_rev.is_saas = true
+        and date_trunc('month', fact_r.revenue_date) = date_trunc('month', current_date()) - interval '1 Months'
+    group by 1
+),
+
+rolling_6_month_contract_revenue as ( -- grab saas revenue from last 6 months (anchored on current month), calc avg saas revenue by sum/month present
+    select
+        fact_r.contract_id,
+        count(distinct date_trunc(month, fact_r.revenue_date)) as count_months,
+        sum(fact_r.revenue_in_usd) as saas_revenue,
+        saas_revenue / nullif(count_months, 0) as avg_6month_saas_revenue
+    from {{ ref('fact_revenues') }} as fact_r
+        left join {{ ref('dim_revenue_stream') }} as dim_rev
+            on dim_rev.revenue_stream_id = fact_r.revenue_stream_id
+    where
+        true
+        and dim_rev.is_saas = true
+        and fact_r.revenue_date >= date_trunc('month', current_date()) - interval '6 Months'
+        and fact_r.revenue_date < date_trunc('month', current_date())
+    group by 1
+),
+
+-- eor and ic contracts data
+
+eor_offboardings as ( -- grab all EOR contracts with an expected end_date for any given month. Join for information around terminations on those EOR contracts
+    select
+        date_trunc('month', fact_c.completion_date) as completion_month_date,
+        fact_c.organization_id,
+        eor_term.termination_id,
+        eor_term.termination_id is not null as is_terminated,
+        fact_c.contract_id,
+        fact_c.contract_oid,
+        fact_eor.eor_contract_id,
+        fact_c.contract_type,
+        eor_term.is_addressable,
+        fact_c.is_shielded,
+        eor_term.end_date,
+        eor_term.desired_end_date,
+        fact_c.completion_date,
+        eor_term.request_step__reason as request_step_reason,
+        fact_eor.employment_country,
+        fact_eor.management_fee_usd,
+        fact_eor.eor_management_commission
+    from {{ ref('fact_eor_contracts') }} as fact_eor
+        left join {{ ref('fact_contracts') }} as fact_c
+            on fact_eor.contract_id = fact_c.contract_id
+        left join {{ ref('eor_termination_flows') }} as eor_term
+            on
+                eor_term.eor_contract_id = fact_eor.eor_contract_id
+                and eor_term.status != 'CANCELLED'
+    where
+        true
+        and fact_eor.is_fully_countersigned = true
+        and date_trunc('month', fact_c.completion_date) is not null
+),
+
+
+ic_offboardings as ( -- grab all ic contracts with a completion date in any given month and group by month
+    select
+        date_trunc('month', fact_c.completion_date) as completion_month_date,
+        fact_c.organization_id,
+        c_term.contract_termination_id as termination_id,
+        c_term.contract_termination_id is not null as is_terminated,
+        fact_c.contract_id,
+        fact_c.contract_oid,
+        null as eor_contract_id,
+        fact_c.contract_type,
+        c_term.is_addressable,
+        fact_c.is_shielded,
+        null as end_date,
+        null as desired_end_date,
+        fact_c.completion_date,
+        c_term.termination_reason,
+        fact_c.country,
+        null as management_fee_usd,
+        null as eor_management_commission
+    from {{ ref('fact_contracts') }} as fact_c
+        left join {{ ref('contract_terminations') }} as c_term
+            on c_term.contract_id = fact_c.contract_id
+    where
+        fact_c.contract_type_main = 'ic' and date_trunc('month', fact_c.completion_date) is not null
+),
+
+unioned_offboardings as ( -- union ic and ic offboarding contract level data
+    select *
+    from eor_offboardings
+    union all
+    select *
+    from ic_offboardings
+),
+
+ic_eor_offboarding_org_revenue as ( -- join all offboarding contracts to corresponding revenue data. Each row will show latest completed month saas revenue and average 6 month revenue for latest completed month for that contract
+    select
+        unions.completion_month_date,
+        unions.organization_id,
+        unions.contract_id,
+        unions.eor_contract_id,
+        unions.contract_oid,
+        unions.contract_type,
+        unions.termination_id,
+        unions.is_terminated,
+        unions.is_addressable,
+        unions.is_shielded,
+        unions.end_date,
+        unions.desired_end_date,
+        unions.completion_date,
+        unions.request_step_reason,
+        unions.employment_country,
+        unions.management_fee_usd,
+        unions.eor_management_commission,
+        -- if contract is eor then saas_revenue and average saas_revenue = management_fee_usd
+        case when unions.contract_type = 'eor' then unions.management_fee_usd else latest.latest_saas_revenue end as saas_revenue,
+        case when unions.contract_type = 'eor' then unions.management_fee_usd else rolling.avg_6month_saas_revenue end as avg_6month_saas_revenue
+    from unioned_offboardings as unions
+        left join latest_contract_revenue as latest
+            on unions.contract_id = latest.contract_id
+        left join rolling_6_month_contract_revenue as rolling
+            on unions.contract_id = rolling.contract_id
+),
+
+jira_base as ( -- this is the base jira data for CS fields of interest. This retrieves every Jira ticket for client escalation and Success Ops Feedback per org. 1 row per org
+    select
+        opsf_org_id as organization_id,
+        status_name,
+        issue_id,
+        to_char(date_trunc('month', created_at), 'YYYY-MM-DD') as date_month,
+        issue_type,
+        issue_summary,
+        issue_description,
+        rr_team,
+        project_key
+    from {{ ref('fact_jira_issues') }}
+    where
+        project_key in ('POST', 'PF')
+        and issue_type in (
+            'Client Escalation', 'Scale Client Escalations',
+            'Success Ops Feedback', 'CS Product feedback', 'General Product feedback', 'Sales Product feedback'
+        )
+),
+
+jira_previous_3_months as ( -- for each org get previous 3 months worth of jira tickets data based on 1st day of current month
+    select
+        organization_id,
+        count(iff(issue_type in ('Client Escalation', 'Scale Client Escalations'), issue_id, null)) as count_3_month_jira_esc,
+        count(iff(issue_type in ('Success Ops Feedback'), issue_id, null)) as count_3_month_jira_feedback
+    from jira_base
+    where date_month between date_trunc('month', current_date()) - interval '3 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+jira_previous_4_months as ( -- for each org get previous 4 months worth of jira tickets data based on 1st day of current month
+    select
+        organization_id,
+        count(iff(issue_type in ('Client Escalation', 'Scale Client Escalations'), issue_id, null)) as count_4_month_jira_esc,
+        count(iff(issue_type in ('Success Ops Feedback'), issue_id, null)) as count_4_month_jira_feedback
+    from jira_base
+    where date_month between date_trunc('month', current_date()) - interval '4 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+jira_previous_5_months as ( -- for each org get previous 5 months worth of jira tickets data based on 1st day of current month
+    select
+        organization_id,
+        count(iff(issue_type in ('Client Escalation', 'Scale Client Escalations'), issue_id, null)) as count_5_month_jira_esc,
+        count(iff(issue_type in ('Success Ops Feedback'), issue_id, null)) as count_5_month_jira_feedback
+    from jira_base
+    where date_month between date_trunc('month', current_date()) - interval '5 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+jira_previous_6_months as ( -- for each org get previous 6 months worth of jira tickets data based on 1st day of current month
+    select
+        organization_id,
+        count(iff(issue_type in ('Client Escalation', 'Scale Client Escalations'), issue_id, null)) as count_6_month_jira_esc,
+        count(iff(issue_type in ('Success Ops Feedback'), issue_id, null)) as count_6_month_jira_feedback
+    from jira_base
+    where date_month between date_trunc('month', current_date()) - interval '6 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+vitally_notes as ( -- grab vitally notes data per org for each 90 days,120 days,150 days, 180 days interval. The types we care about are Moving to own entity| Contraction | Client Escalation.
+    select
+        organization_id,
+        note_created_at,
+        note_category_id,
+        note_category_name,
+        note_subject,
+        note_description
+    from {{ ref('vitally_notes_api') }}
+    -- category id represent Moving to own entity | Contraction | Client Escalation
+    where note_category_id in ('0a867b59-ed1f-439a-8d1b-86f262b380a4', 'bffe9043-761e-4ed6-bf84-37f63fd666df', 'e72cab9b-af9e-4f97-945d-81312001e299')
+),
+
+vitally_notes_previous_3_months as ( -- for each org get previous 3 months worth of vitally notes data based on 1st day of current month.
+    select
+        organization_id,
+        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_3_month_category_names,
+        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_3_month_subjects,
+        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_3_month_descriptions
+    from vitally_notes
+    where note_created_at between date_trunc('month', current_date()) - interval '3 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+vitally_notes_previous_4_months as (
+    select
+        organization_id,
+        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_4_month_category_names,
+        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_4_month_subjects,
+        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_4_month_descriptions
+    from vitally_notes
+    where note_created_at between date_trunc('month', current_date()) - interval '4 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+vitally_notes_previous_5_months as (
+    select
+        organization_id,
+        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_5_month_category_names,
+        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_5_month_subjects,
+        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_5_month_descriptions
+    from vitally_notes
+    where note_created_at between date_trunc('month', current_date()) - interval '5 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+vitally_notes_previous_6_months as ( -- for each org get previous 6 months worth of vitally notes data based on 1st day of current month
+    select
+        organization_id,
+        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_6_month_category_names,
+        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_6_month_subjects,
+        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_6_month_descriptions
+    from vitally_notes
+    where note_created_at between date_trunc('month', current_date()) - interval '6 Months' and date_trunc('month', current_date())
+    group by 1
+),
+
+final as (
+    select
+        offboard.completion_month_date,
+        offboard.organization_id,
+        org_csm.organization_name,
+        org_csm.csm,
+        org_csm.account_csm_segment,
+        org_csm.csm_manager,
+        org_csm.account_owner,
+        offboard.contract_id,
+        offboard.contract_oid,
+        offboard.contract_type,
+        offboard.eor_contract_id,
+        offboard.termination_id,
+        offboard.is_terminated,
+        offboard.is_addressable,
+        offboard.is_shielded,
+        offboard.end_date,
+        offboard.desired_end_date,
+        offboard.completion_date,
+        offboard.request_step_reason,
+        offboard.employment_country,
+        offboard.management_fee_usd,
+        offboard.eor_management_commission,
+        offboard.saas_revenue,
+        offboard.avg_6month_saas_revenue,
+        jira_3.count_3_month_jira_esc,
+        jira_3.count_3_month_jira_feedback,
+        jira_4.count_4_month_jira_esc,
+        jira_4.count_4_month_jira_feedback,
+        jira_5.count_5_month_jira_esc,
+        jira_5.count_5_month_jira_feedback,
+        jira_6.count_6_month_jira_esc,
+        jira_6.count_6_month_jira_feedback,
+        vitally_3.note_3_month_category_names,
+        vitally_3.note_3_month_subjects,
+        vitally_3.note_3_month_descriptions,
+        vitally_4.note_4_month_category_names,
+        vitally_4.note_4_month_subjects,
+        vitally_4.note_4_month_descriptions,
+        vitally_5.note_5_month_category_names,
+        vitally_5.note_5_month_subjects,
+        vitally_5.note_5_month_descriptions,
+        vitally_6.note_6_month_category_names,
+        vitally_6.note_6_month_subjects,
+        vitally_6.note_6_month_descriptions
+
+    from ic_eor_offboarding_org_revenue as offboard
+        left join organization_csm as org_csm
+            on offboard.organization_id = org_csm.organization_id
+        left join jira_previous_3_months as jira_3
+            on offboard.organization_id = jira_3.organization_id
+        left join jira_previous_4_months as jira_4
+            on offboard.organization_id = jira_4.organization_id
+        left join jira_previous_5_months as jira_5
+            on offboard.organization_id = jira_5.organization_id
+        left join jira_previous_6_months as jira_6
+            on offboard.organization_id = jira_6.organization_id
+        left join vitally_notes_previous_3_months as vitally_3
+            on offboard.organization_id = vitally_3.organization_id
+        left join vitally_notes_previous_4_months as vitally_4
+            on offboard.organization_id = vitally_4.organization_id
+        left join vitally_notes_previous_5_months as vitally_5
+            on offboard.organization_id = vitally_5.organization_id
+        left join vitally_notes_previous_6_months as vitally_6
+            on offboard.organization_id = vitally_6.organization_id
+)
+
+select *
+from final

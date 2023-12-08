@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__payment_cycle
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
 
@@ -13,7 +13,56 @@ models:
 
     columns:
       - name: payment_cycle_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__payment_cycle_id") }}
         tests:
           - unique
           - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__contract_id") }}
+
+      - name: is_reminder_sent
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__is_reminder_sent") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__status") }}
+
+      - name: disable_withholding_tax
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__disable_withholding_tax") }}
+
+      - name: completed_by_amendment
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__completed_by_amendment") }}
+
+      - name: start_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__start_at") }}
+
+      - name: end_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__end_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__due_at") }}
+
+      - name: issue_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__issue_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__created_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__payment_cycle___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__payment_cycle___fivetran_synced") }}

@@ -31,7 +31,7 @@ payroll_cycles as (
         ) as count_payslips_deleted_after_publishing,
         max(pot.count_payslips_published_on_time) as count_payslips_published_on_time
     from
-        {{ ref('fact_deel_employment_payroll_cycles') }} as pc
+        {{ ref('fact_payroll_cycles') }} as pc
         left join {{ ref('dim_legal_entity') }} as le
             on pc.payroll_legal_entity_id = le.legal_entity_id
         left join {{ ref('stg_deel_public__payslips') }} as payslips

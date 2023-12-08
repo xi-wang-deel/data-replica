@@ -12,7 +12,7 @@ models:
 
     columns:
 
-      - name: feedback_key
+      - name: section_key
         description: |
           {{ doc("stg_playvox_deel_evaluations__distinct_key_column") }}
 
@@ -40,38 +40,14 @@ models:
         description: |
           {{ doc("stg_playvox_deel_scorecards__max_score") }}
 
-      - name: question_id
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__question_id") }}
-
-      - name: answer_id
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__answer_id") }}
-
-      - name: question_name
-        description: |
-          {{ doc("stg_playvox_deel_scorecards_questions__description") }}
-
-      - name: question_max_score
-        description: |
-          {{ doc("stg_playvox_deel_scorecards__max_score") }}
-
-      - name: question_remediation_tip
-        description: |
-          {{ doc("stg_playvox_deel_scorecards_questions__tip") }}
-
-      - name: question_score
+      - name: section_overall_score
         description: |
           {{ doc("stg_playvox_deel_evaluations_answers__value") }}
 
-      - name: question_comment
+      - name: section_performance_percentage
         description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__comment") }}
+          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
 
-      - name: question_label
-        description: |
-          {{ doc("stg_playvox_deel__scorecards_answers__label") }}
-
-      - name: question_feedback
+      - name: section_aggregated_feedback
         description: |
           {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}

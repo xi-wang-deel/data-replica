@@ -1,11 +1,11 @@
 version: 2
 
 sources:
-  - name: gongio
-    database: RAW
+  - name: gong_data_cloud
+    database: gong
     tables:
-      - name: call
-      - name: call_context_object
+      - name: calls
       - name: users
-      - name: call_tracker
-      - name: call_tracker_phrase
+      - name: conversation_contexts
+      - name: conversation_trackers
+      - name: trackers

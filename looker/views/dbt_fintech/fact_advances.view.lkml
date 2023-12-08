@@ -13,6 +13,12 @@ view: fact_advances {
     primary_key: yes
   }
 
+  dimension: root_advance_id {
+    type: number
+    sql: ${TABLE}."ROOT_ADVANCE_ID" ;;
+    description: "Id of root advance in the advances chain"
+  }
+
   dimension: contract_id {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;

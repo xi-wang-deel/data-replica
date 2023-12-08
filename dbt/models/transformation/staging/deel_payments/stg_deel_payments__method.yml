@@ -3,7 +3,9 @@ version: 2
 models:
   - name: stg_deel_payments__method
     description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
       
       DEV Owner: Pay-out
       
@@ -12,71 +14,75 @@ models:
     columns:
       - name: payment_method_id
         description: |
-          {{ doc("deel_payments_method__id") }}
+          {{ doc("stg_deel_payments_method__payment_method_id") }}
         tests:
           - unique
           - not_null
 
       - name: payment_method_uuid
         description: |
-          {{ doc("deel_payments_method__uuid") }}
+          {{ doc("stg_deel_payments_method__payment_method_uuid") }}
 
       - name: payment_method_chain_id
         description: |
-          {{ doc("deel_payments_method__method_chain_id") }}
+          {{ doc("stg_deel_payments_method__payment_method_chain_id") }}
 
       - name: status
         description: |
-          {{ doc("deel_payments_method__status") }}
+          {{ doc("stg_deel_payments_method__status") }}
 
       - name: provider
         description: |
-          {{ doc("deel_payments_method__provider") }}
+          {{ doc("stg_deel_payments_method__provider") }}
 
       - name: client_ref
         description: |
-          {{ doc("deel_payments_method__client_ref") }}
+          {{ doc("stg_deel_payments_method__client_ref") }}
 
       - name: provider_ref
         description: |
-          {{ doc("deel_payments_method__provider_ref") }}
-
-      - name: is_default
-        description: |
-          {{ doc("deel_payments_method__default") }}
-
-      - name: is_active_version
-        description: |
-          {{ doc("deel_payments_method__is_active_version") }}
-
-      - name: data
-        description: |
-          {{ doc("deel_payments_method__data") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_payments_method__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_payments_method__updated_at") }}
-
-      - name: archived_at
-        description: |
-          {{ doc("deel_payments_method__archived_at") }}
+          {{ doc("stg_deel_payments_method__provider_ref") }}
 
       - name: method_name
         description: |
-          {{ doc("deel_payments_method__method_name") }}
+          {{ doc("stg_deel_payments_method__method_name") }}
 
       - name: client_type
         description: |
-          {{ doc("deel_payments_method__client_type") }}
-
-      - name: funds_distribution
-        description: |
-          {{ doc("deel_payments_method__funds_distribution") }}
+          {{ doc("stg_deel_payments_method__client_type") }}
 
       - name: country_code
         description: |
-          {{ doc("deel_payments_method__country_code") }}
+          {{ doc("stg_deel_payments_method__country_code") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("stg_deel_payments_method__funds_distribution") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_payments_method__is_default") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("stg_deel_payments_method__is_active_version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments_method__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments_method__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_payments_method__archived_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_payments_method__deleted_at") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments_method__data") }}

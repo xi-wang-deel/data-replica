@@ -37,3 +37,4 @@ select
 
 from
     {{ ref('playvox_api__scorecards_questions') }}
+qualify row_number() over (partition by question_id, section_id, scorecard_id order by db_updated_at desc) = 1

@@ -1,6 +1,8 @@
+import os
 import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 
@@ -35,4 +37,20 @@ project_evaluator_weekly = BashOperator(
     task_id="build_dbt_project_evaluator",
     bash_command=f"dbt --use-experimental-parser build -s package:dbt_project_evaluator {DBT_CONFIG}",
     on_failure_callback=send_dbt_failure_alert,
+)
+
+interest_rates = SnowflakeOperator(
+    dag=dag,
+    task_id="load_exchange_rates",
+    snowflake_conn_id="snowflake_load_conn",
+    database=os.getenv("SNOWFLAKE_RAW_DB"),
+    schema="api",
+    sql=f"""
+    CREATE OR REPLACE TABLE {os.getenv('SNOWFLAKE_RAW_DB')}.API.interest_rates
+    as
+    SELECT t.$1 as date, t.$2 as currency, t.$3 as credit_base_rate, t.$4 as debit_base_rate,
+           current_timestamp as updated_at
+    FROM @S3_STAGE/interest_rates (file_format => 'csv_skip_header', pattern=>'.*[.]CSV') t
+    group by 1,2,3,4;
+    """,
 )

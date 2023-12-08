@@ -37,6 +37,7 @@ final as (
         user_properties['utm_campaign']::varchar as utm_campaign,
         user_properties['utm_content']::varchar as utm_content,
         user_properties['utm_term']::varchar as utm_term,
+        user_properties['utm_place']::varchar as utm_place,
         user_properties['referrer']::varchar as referrer,
         user_properties['account']::varchar as account_type,
 

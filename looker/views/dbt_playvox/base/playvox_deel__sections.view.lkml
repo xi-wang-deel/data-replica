@@ -58,11 +58,11 @@ view: playvox_deel__sections {
     description: "Section Name"
   }
 
-  dimension: section_feedback {
+  dimension: section_aggregated_feedback {
     group_label: "Sections"
     type: string
-    sql: ${TABLE}.section_feedback ;;
-    description: "Answer feedback"
+    sql: ${TABLE}.section_aggregated_feedback ;;
+    description: "Section Aggregated feedback"
   }
 
   dimension: section_max_score {

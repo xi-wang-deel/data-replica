@@ -81,16 +81,64 @@ view: deposit_liabilities {
     description: "deposit of refund"
   }
 
-  dimension: currency {
+  dimension: deposit_currency {
     type: string
-    sql: ${TABLE}.currency ;;
+    sql: ${TABLE}.deposit_currency ;;
     description: "Payment currency of the contract"
   }
 
-  dimension: amount {
+  dimension: invoice_amount {
     type: string
-    sql: ${TABLE}.amount ;;
+    sql: ${TABLE}.invoice_amount ;;
     description: "transactional value"
+  }
+
+  dimension: organization_id  {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "organization id"
+  }
+
+  dimension: legal_entity_id {
+    type: string
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "legal entity id"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "organization name"
+  }
+
+  dimension: legal_entity_name  {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "legal entity name"
+  }
+
+  dimension: payment_currency {
+    type: string
+    sql: ${TABLE}.payment_currency ;;
+    description: "currency that the payment was made in"
+  }
+
+  dimension: payment_amount  {
+    type: string
+    sql: ${TABLE}.payment_amount ;;
+    description: "transactional amount of payment"
+  }
+
+  dimension: fx_rate {
+    type: string
+    sql: ${TABLE}.fx_rate ;;
+    description: "fx rate generated on a daily basis from int_forex model"
+  }
+
+  dimension: amount_usd {
+    type: string
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate ;;
+    description: "invoice amount converted to USD amount based current daily forex rates"
   }
 
   dimension_group: transacted {
@@ -114,29 +162,55 @@ view: deposit_liabilities {
     drill_fields: [detail*]
   }
 
-  measure: sum_amount {
+  measure: sum_amount_lc {
     type: sum
-    sql: ${TABLE}.amount;;
+    sql: ${TABLE}.invoice_amount;;
     description: "transactional value in local currency"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
   }
 
-  measure: sum_deposit_amount {
+  measure: sum_amount_usd {
     type: sum
-    filters: [transaction_type: "deposit"]
-    sql: ${TABLE}.amount;;
-    description: "sum_deposit_amount"
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
+    description: "transactional value in USD calculated with current daily fx rates"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
   }
 
-  measure: sum_refund_amount {
+  measure: sum_deposit_amount_lc {
+    type: sum
+    filters: [transaction_type: "deposit"]
+    sql: ${TABLE}.invoice_amount;;
+    description: "sum_deposit_amount in contract currency"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_refund_amount_lc {
     type: sum
     filters: [transaction_type: "refund"]
-    sql: ${TABLE}.amount;;
-    description: "sum_refund_amount"
+    sql: ${TABLE}.invoice_amount;;
+    description: "sum_refund_amount in contract currency"
     value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_deposit_amount_usd {
+    type: sum
+    filters: [transaction_type: "deposit"]
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
+    description: "sum_deposit_amount converted to USD with daily rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_refund_amount_usd {
+    type: sum
+    filters: [transaction_type: "refund"]
+    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
+    description: "sum_refund_amount converted to USD with daily rates"
+    value_format_name: negative_million_thousand_value_format
     drill_fields: [detail*]
   }
 

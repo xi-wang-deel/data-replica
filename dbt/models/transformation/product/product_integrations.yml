@@ -5,5 +5,3 @@ models:
       description: contracts activities details by dates
     - name: legal_entities_tax_1099_forms
       description: All information regarding US 1099 Tax Forms
-    - name: legal_entities_details_tax_1099
-      description: All information regarding the entities that must file the US 1099 Tax Form

@@ -1582,7 +1582,7 @@ with revenue_union as (
         null as payment_method,
         null as profile_id,
         team_id,
-        null as organization_id,
+        organization_id,
         false as is_card_transaction,
         revenue_date,
         sales_revenue_date,
@@ -1595,7 +1595,8 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ source('google_sheets', 'revenues_manual_input') }}
     where
-        revenue_date <= '{{ max_date }}'
+        _row != '617'
+        and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}

@@ -4,7 +4,7 @@ models:
 
   - name: stg_deel_payments__withdrawal_notification
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
@@ -15,77 +15,81 @@ models:
     columns:
       - name: withdrawal_notification_id
         description: |
-          {{ doc("deel_payments_withdrawal_notification__id") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__withdrawal_notification_id") }}
         tests:
           - unique
           - not_null
 
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_id") }}
+
+      - name: external_ref
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__external_ref") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider") }}
+
       - name: notification_type
         description: |
-          {{ doc("deel_payments_withdrawal_notification__notification_type") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
         tests:
           - accepted_values:
               values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
               config:
                 severity: warn
 
-      - name: notes
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__notes") }}
-
-      - name: data
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__data") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__created_at") }}
-
-      - name: deleted_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__deleted_at") }}
-
-      - name: completed_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__completed_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__updated_at") }}
-
       - name: ops_review_status
         description: |
-          {{ doc("deel_payments_withdrawal_notification__ops_review_status") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
         tests:
           - accepted_values:
               values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
               config:
                 severity: warn
 
-      - name: provider
+      - name: notes
         description: |
-          {{ doc("deel_payments_withdrawal_notification__provider") }}
-
-      - name: payment_id
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__payment_id") }}
-
-      - name: external_ref
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__external_ref") }}
-
-      - name: is_known_error
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__is_known_error") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__notes") }}
 
       - name: rfi_type
         description: |
-          {{ doc("deel_payments_withdrawal_notification__rfi_type") }}
-
-      - name: payment_type
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__payment_type") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__rfi_type") }}
 
       - name: payment_status
         description: |
-          {{ doc("deel_payments_withdrawal_notification__payment_status") }}
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_status") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_type") }}
+
+      - name: provider_delay_duration
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider_delay_duration") }}
+
+      - name: is_known_error
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__is_known_error") }}
+
+      - name: eta_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__eta_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__updated_at") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__data") }}

@@ -100,3 +100,378 @@ models:
       - name: payment_request_max_arrival_time
         description: |
           {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}
+
+  - name: fact_payroll_cycles
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        SOT fact table with payroll cycles data for GP, EOR and PEO payroll. 
+        Some dimensions are specific to each type of payroll and are explicitly identified by name. 
+        This table is at the payroll event ID granularity, so other tables can contain payroll cycle information at other granularity. 
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: icp_id
+        description: |
+          {{ doc("fact_payroll_cycles__icp_id") }}
+
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_calendar_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_legal_entity_id") }}
+
+      - name: payroll_schedule_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_schedule_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_settings_id") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_state") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_type") }}
+
+      - name: days_till_expected_payroll_approval
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payroll_approval") }}
+
+      - name: days_till_expected_payroll_publishing
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payroll_publishing") }}
+
+      - name: days_till_expected_payroll_submission
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payroll_submission") }}
+
+      - name: days_till_expected_payslip_published
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payslip_published") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("fact_payroll_cycles__experience_type") }}
+
+      - name: hours_between_prm_uploaded_to_published
+        description: |
+          {{ doc("fact_payroll_cycles__hours_between_prm_uploaded_to_published") }}
+
+      - name: hours_between_published_to_approved
+        description: |
+          {{ doc("fact_payroll_cycles__hours_between_published_to_approved") }}
+
+      - name: hours_between_submitted_to_prm_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__hours_between_submitted_to_prm_uploaded") }}
+
+      - name: is_g2n_report_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_g2n_report_uploaded") }}
+
+      - name: is_gl_report_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_gl_report_uploaded") }}
+
+      - name: is_liabilities_report_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_liabilities_report_uploaded") }}
+
+      - name: is_liability_payment_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_liability_payment_uploaded") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("fact_payroll_cycles__is_payroll_entity_setting_active") }}
+
+      - name: is_salary_payment_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_salary_payment_uploaded") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("fact_payroll_cycles__is_soft_gp_enabled") }}
+
+      - name: payroll_approval_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_approval_datediff") }}
+
+      - name: payroll_approval_status
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_approval_status") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_event_type") }}
+
+      - name: payroll_publishing_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_publishing_datediff") }}
+
+      - name: payroll_publishing_status
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_publishing_status") }}
+
+      - name: payroll_submission_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_submission_datediff") }}
+
+      - name: payroll_submission_status
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_submission_status") }}
+
+      - name: payslip_published_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payslip_published_datediff") }}
+
+      - name: payslip_publishing_status
+        description: |
+          {{ doc("fact_payroll_cycles__payslip_publishing_status") }}
+
+      - name: calendar_updated_at
+        description: |
+          {{ doc("fact_payroll_cycles__calendar_updated_at") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_start_date") }}
+
+      - name: expected_pay_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_pay_date") }}
+
+      - name: expected_payment_receipt_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payment_receipt_date") }}
+
+      - name: expected_payroll_approval_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_approval_date") }}
+
+      - name: expected_payroll_funding_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_funding_date") }}
+
+      - name: expected_payroll_publishing_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_publishing_date") }}
+
+      - name: expected_payroll_submission_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_submission_date") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payslips_published_date") }}
+
+      - name: first_payroll_approved_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_approved_at") }}
+
+      - name: first_payroll_prm_uploaded_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_prm_uploaded_at") }}
+
+      - name: first_payroll_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_published_at") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_submitted_at") }}
+
+      - name: first_payslip_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payslip_published_at") }}
+
+      - name: last_payroll_approved_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_approved_at") }}
+
+      - name: last_payroll_prm_uploaded_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_prm_uploaded_at") }}
+
+      - name: last_payroll_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_published_at") }}
+
+      - name: last_payroll_submitted_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_submitted_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payslip_published_at") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_event_created_at") }}
+
+  - name: payroll_packages
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        SOT table with information about payroll package for GP, EOR and PEO at payroll package ID granularity.
+        This table is at the payroll package ID granularity, so other tables can contain payroll package information at other granularity. 
+
+    columns:
+      - name: payroll_package_id
+        description: |
+          {{ doc("payroll_packages__payroll_package_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: gp_gl_template_id
+        description: |
+          {{ doc("payroll_packages__gp_gl_template_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("payroll_packages__icp_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("payroll_packages__legal_entity_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("payroll_packages__payroll_settings_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("payroll_packages__uploader_id") }}
+
+      - name: country
+        description: |
+          {{ doc("payroll_packages__country") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("payroll_packages__cycle_type") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("payroll_packages__experience_type") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("payroll_packages__has_embedded_payroll_enabled") }}
+
+      - name: is_correction
+        description: |
+          {{ doc("payroll_packages__is_correction") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("payroll_packages__is_payroll_entity_setting_active") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("payroll_packages__is_soft_gp_enabled") }}
+
+      - name: number_of_employees
+        description: |
+          {{ doc("payroll_packages__number_of_employees") }}
+
+      - name: number_of_payslips
+        description: |
+          {{ doc("payroll_packages__number_of_payslips") }}
+
+      - name: package_type
+        description: |
+          {{ doc("payroll_packages__package_type") }}
+
+      - name: payroll_event_external_reference
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_reference") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_type") }}
+
+      - name: upload_status
+        description: |
+          {{ doc("payroll_packages__upload_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("payroll_packages__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("payroll_packages__deleted_at") }}
+
+      - name: first_payroll_approved_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_approved_at") }}
+
+      - name: first_payroll_prm_uploaded_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_prm_uploaded_at") }}
+
+      - name: first_payroll_published_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_published_at") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_submitted_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("payroll_packages__published_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("payroll_packages__updated_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("payroll_packages__uploaded_at") }}
+
+      - name: work_cycle_end_date
+        description: |
+          {{ doc("payroll_packages__work_cycle_end_date") }}
+
+      - name: work_cycle_start_date
+        description: |
+          {{ doc("payroll_packages__work_cycle_start_date") }}
