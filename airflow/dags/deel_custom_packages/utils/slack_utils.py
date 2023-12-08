@@ -262,29 +262,53 @@ def send_dbt_failure_alert(context):
     """function to be used with the param on_call_failure on the dbt build tasks"""
     # TODO: Once we have the DBT_TARGET_PATH set, we must take the value from there.
     dbt_target = "/tmp/dbt_target"
+    ti = context["task_instance"]
+    log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
+    slack_channel = "C0514AZSN9Z"  # data_analytics_engineering
+    msg = (
+        f"The DAG *_{ti.dag_id}_* failed!\n"
+        f"Task: *_{ti.task_id}_*\n"
+        f"Check the <{log_url}|Log>.\n"
+        f"*{{reason}}*\n"
+        "```\n"
+        f"{{err}}\n"
+        "```\n"
+    )
+
     try:
         data = parse_dbt_run_log(dbt_target)
+
     except Exception as err:
-        ti = context["task_instance"]
-        log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
-        msg = (
-            f"The DAG *_{ti.dag_id}_* failed!\n"
-            f"Task: *_{ti.task_id}_*\n"
-            f"Check the <{log_url}|Log>.\n"
-            f"*Failure while parsing the dbt log.*\n"
-            "```\n"
-            f"{err}\n"
-            "```\n"
+        send_slack_message_api(
+            msg.format(reason="Failure while parsing the dbt log.", err=err),
+            context,
+            slack_channel,
         )
-        slack_channel = "C0514AZSN9Z"  # data_analytics_engineering
-        send_slack_message_api(msg, context, slack_channel)
     else:
         logging.info(data.head(10))
         try:
             write_dbt_build_log_parser_snowflake(data, context)
+
         except Exception as err:
-            logging.info(f"Write to Snowflake failed. See {err}")
+            logging.error(f"Write to Snowflake failed. See {err}")
+            send_slack_message_api(
+                msg.format(
+                    reason="Write to Snowflake failed.",
+                    err=data.to_markdown(tablefmt="grid", index=False),
+                ),
+                context,
+                slack_channel,
+            )
         try:
             slack_dbt_error(data, context)
+
         except Exception as err:
-            logging.info(f"Send Slack about DBT error failed. See {err}")
+            logging.error(f"Send Slack about DBT error failed. See {err}")
+            send_slack_message_api(
+                msg.format(
+                    reason="Send Slack about DBT error failed",
+                    err=data.to_markdown(tablefmt="grid", index=False),
+                ),
+                context,
+                slack_channel,
+            )
