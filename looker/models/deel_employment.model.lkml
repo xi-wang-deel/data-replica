@@ -113,7 +113,6 @@ explore: dim_deel_employment_employments {
     relationship: one_to_one
     sql_on: ${contract.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
   }
-
 }
 
 explore: dim_internal_employees {}
