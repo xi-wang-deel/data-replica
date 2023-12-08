@@ -235,6 +235,9 @@ Timestamp when the hourly report record was synced via Fivetran
 Accounting integrations data JSON
 {% enddocs %}
 
+{% docs stg_deel_public__hourly_report__deposit_accrual_type %}
+Defines accrual type; standard or severance
+{% enddocs %}
 
 # stg_deel_public__payment_cycle
 
