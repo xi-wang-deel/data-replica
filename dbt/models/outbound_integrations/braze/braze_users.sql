@@ -88,7 +88,7 @@ changed_users as (
 
 new_users_aggregated as (
     select
-        user_id as external_id,
+        user_id::varchar as external_id,
         email,
         to_json(
             object_construct(
@@ -104,7 +104,7 @@ new_users_aggregated as (
 
 changed_users_aggregated as (
     select
-        user_id as external_id,
+        user_id::varchar as external_id,
         email,
         to_json(
             object_construct(
