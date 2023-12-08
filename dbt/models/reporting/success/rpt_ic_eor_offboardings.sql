@@ -5,14 +5,15 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
     tags = ['daily'],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 
 -- Description:
 -- This report is ingested into looker as an explore
 -- This report is used to provide ic/eor data for offboardings along with org level, revenue, jira and vitally stats
--- Each row represents a single completion month and contract for ic/eor and revenue date along with there org level jira and vitally stats
--- Output shown here: https://docs.google.com/spreadsheets/d/1obgXY7xejbkVUFF6pWmC8ZBXNmqbh66RjAU4CmeWhQY/edit?pli=1#gid=1864960187
+-- Each row represents a single completion month and contract for ic/eor + revenue data along with their org level jira and vitally stats
+-- Example output of table shown here: https://docs.google.com/spreadsheets/d/1obgXY7xejbkVUFF6pWmC8ZBXNmqbh66RjAU4CmeWhQY/edit?pli=1#gid=1864960187
 
 --- Org level data
 with organization_csm as ( -- grab all org data and join to user in order to grab the csm related stats

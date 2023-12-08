@@ -198,6 +198,83 @@ models:
       - name: latest_saas_change
         description: "Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited."
 
+
+  - name: rpt_eor_termination_fact_jira
+    description: |
+      Data Owner: Dennis Luo, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      This model is for providing eor/ic terminations and associated revenue,jira,vitally and csm org data. Specifically, this model is designed to provide a monthly report in looker on ic & eor terminations to the customer success team for the board slide deck.
+      
+      A row in this model represents an ic or eor contract data + revenue data. The vitally and jira columns per row represent the contract's organization level jira tickets/vitally notes.
+
+    columns:
+
+      - name: completion_month_date
+        description: "End month of contract i.e. completion month"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: termination_id
+        description: |
+          {{ doc("deel_public_contract_terminations__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: is_terminated
+        description: 'Boolean to see if contract has been terminated - True | False'
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_terminations__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_eor_termination_upsell__contract_oid") }}
+        tests:
+          - unique
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_employment__entities__contract_type") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }} 
+
+      - name: is_shielded
+        description: |    
+          {{ doc("int_all_contracts_activity__is_shielded") }} 
+
+      - name: end_date
+        description: "End date for a terminated contracts."
+
+      - name: desired_end_date
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_desired_end_date") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__completion_date") }}
+
+      - name: request_step__reason
+        description: "Reason why termination was requested"
+
+      - name: employment_country
+        description: "Country of the employment"
+
+      - name: management_fee_usd
+        description: "Monthly management fee amount [USD]."
+
+      - name: eor_management_commission
+        description: "Management commission %."
+
   - name: rpt_big_dot_gtm_pipeline
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
