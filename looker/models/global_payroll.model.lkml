@@ -11,6 +11,7 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
+include: "../views/reporting/*.view.lkml"
 
 
 
@@ -256,4 +257,10 @@ explore: dim_gp_general_ledger {
 explore: gp_zendesk_tickets_per_gp_contract_in_onboarding {
   label: "GP Zendesk Ticket Inbound"
   description: "Global Payroll tickets created per contracts in onboarding by month"
+}
+
+explore: rpt_payroll_gp_scorecard {
+  label: "Global Payroll Executive Scorecard"
+  description: "Executive Scorecard for Global Payroll, featuring key business metrics tracked on a monthly basis"
+
 }
