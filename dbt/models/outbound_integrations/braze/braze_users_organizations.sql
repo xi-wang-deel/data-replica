@@ -232,6 +232,12 @@ with_keys as (
     from users_all_orgs
 ),
 
+-- Collect users that have already exist on Braze, possibly with other organizations
+existing_users as (
+    select distinct user_id
+    from {{ this }}
+),
+
 -- Compare all newly extracted values (in with_keys) to the last version of the table (old). For all properties X that
 -- have changed, we set a boolean value X_changed, to be used for building the JSON in the next step (in braze_users).
 -- We update the 'updated_at' field only for users whose properties have changed since the last sync
@@ -239,8 +245,11 @@ final as (
     {% if is_incremental() %}
         select
             with_keys.*,
-            old.properties_key is null as is_new,
-            with_keys.properties_key != old.properties_key as properties_changed,
+            case
+                when existing_users.user_id is null then 'New User'
+                when old.properties_key is null then 'New Organization'
+                when with_keys.properties_key != old.properties_key then 'New Property Values'
+            end as change_type,
             {% for property in properties %}
                 with_keys.{{ property }} != old.{{ property }} as {{ property }}_changed,
             {% endfor %}
@@ -248,20 +257,20 @@ final as (
                 when with_keys.properties_key != old.properties_key
                     then current_timestamp
                 else old.updated_at
-            end as updated_at,
-            old.properties_key as old_properties_key
+            end as updated_at
         from
             with_keys
             left join {{ this }} as old
                 on with_keys.user_profile_organization_key = old.user_profile_organization_key
+            left join existing_users
+                on with_keys.user_id = existing_users.user_id
 
     {% else %}
         select
             *,
-            True as properties_changed,
-            True as is_new,
+            'New User' as change_type,
             {% for property in properties %}
-                True as {{ property }}_changed,
+                False as {{ property }}_changed,
             {% endfor %}
             current_timestamp as updated_at
         from
