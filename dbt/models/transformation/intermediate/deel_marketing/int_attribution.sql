@@ -37,6 +37,7 @@ select
     prospects.salesforce_campaign_id,
 
     -- Strings
+    prospects.prospect_email,
     prospects.utm_medium,
     prospects.utm_source,
     prospects.utm_campaign,

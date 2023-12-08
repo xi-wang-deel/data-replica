@@ -19,6 +19,7 @@ prospects as (
         heap_id,
         amplitude_device_id,
         amplitude_session_id,
+        prospect_email,
         lead_source,
         lead_source_type,
         lead_source_details,
@@ -55,6 +56,7 @@ touchpoints_prospects as (
             prospects_contacts.amplitude_session_id,
             prospects_contacts.amplitude_session_id
         ) as amplitude_session_id,
+        coalesce(prospects_contacts.prospect_email, prospects_leads.prospect_email) as prospect_email,
         coalesce(prospects_contacts.lead_source, prospects_leads.lead_source) as lead_source,
         coalesce(prospects_contacts.lead_source_type, prospects_leads.lead_source_type) as lead_source_type,
         coalesce(prospects_contacts.lead_source_details, prospects_leads.lead_source_details) as lead_source_details,
@@ -194,6 +196,7 @@ final as (
         salesforce_campaign_id,
 
         -- Sources
+        prospect_email,
         lead_source,
         lead_source_type,
         lead_source_details,
