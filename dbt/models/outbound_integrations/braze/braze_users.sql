@@ -61,7 +61,7 @@ changed_users as (
         user_id,
         email,
         profile_id,
-        iff(change_type = 'New Property Values', '$update', '$add') as change_key,
+        change_type,
         case
             when is_main_poc
                 then organization_id
@@ -102,7 +102,7 @@ new_users_aggregated as (
     group by 1, 2
 ),
 
-changed_users_aggregated as (
+changed_orgs_aggregated as (
     select
         user_id::varchar as external_id,
         email,
@@ -111,21 +111,50 @@ changed_users_aggregated as (
                 '_merge_objects', 'true',
                 'profile_orgs',
                 object_construct(
-                    max(change_key),
+                    '$update',
                     array_agg(
-                        object_delete(object_construct(*), 'USER_ID', 'EMAIL')
+                        object_construct(
+                            '$identifier_key', 'profile_id',
+                            '$identifier_value', profile_id,
+                            '$new_object',
+                            object_delete(object_construct(*), 'CHANGE_TYPE', 'PROFILE_ID', 'USER_ID', 'EMAIL')
+                        )
                     )
                 )
             )
         ) as payload
     from changed_users
+    where change_type = 'New Property Values'
+    group by 1, 2
+),
+
+new_orgs_aggregated as (
+    select
+        user_id::varchar as external_id,
+        email,
+        to_json(
+            object_construct(
+                '_merge_objects', 'true',
+                'profile_orgs',
+                object_construct(
+                    '$add',
+                    array_agg(
+                        object_delete(object_construct(*), 'CHANGE_TYPE', 'USER_ID', 'EMAIL')
+                    )
+                )
+            )
+        ) as payload
+    from changed_users
+    where change_type = 'New Organization'
     group by 1, 2
 ),
 
 unioned as (
     select * from new_users_aggregated
     union
-    select * from changed_users_aggregated
+    select * from changed_orgs_aggregated
+    union
+    select * from new_orgs_aggregated
 ),
 
 final as (

@@ -251,10 +251,13 @@ final as (
                 when with_keys.properties_key != old.properties_key then 'New Property Values'
             end as change_type,
             {% for property in properties %}
-                with_keys.{{ property }} != old.{{ property }} as {{ property }}_changed,
+                with_keys.{{ property }} != old.{{ property }}
+                or old.{{ property }} is null as {{ property }}_changed,
             {% endfor %}
             case
-                when with_keys.properties_key != old.properties_key
+                when
+                    with_keys.properties_key != old.properties_key
+                    or old.properties_key is null
                     then current_timestamp
                 else old.updated_at
             end as updated_at
