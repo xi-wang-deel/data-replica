@@ -399,7 +399,7 @@ view: dim_gp_employments {
 
   measure: count {
     type: count
-    drill_fields: [employment_drill_fields*]
+    hidden: yes
   }
 
 #########################
@@ -407,7 +407,7 @@ view: dim_gp_employments {
 #########################
 
   set: employment_drill_fields {
-    fields: [dim_gp_entities.legal_entity_name, dim_gp_entities.country_code, name, contract_status, is_onboarded, onboarding_due_date_date, onboarding_completed_at_date]
+    fields: [dim_gp_entities.legal_entity_name, dim_gp_entities.country_code, name, contract_status, is_onboarded, onboarding_due_date_date, onboarding_completed_at_date, admin_link_to_contract]
   }
 
 
