@@ -360,6 +360,16 @@ view: salesforce_opportunities {
       is_won: "Yes"]
   }
 
+  measure: num_closed_lost_opportunities {
+    type: count
+    label: "# Closed Lost Opportunity"
+    description: "Count of Opportunities closed as Lost"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [opportunity_close_date: "-NULL",
+      is_won: "No"]
+  }
+
   measure: num_opportunities_mtd {
     type: count
     label: "# Opportunity MtD"
@@ -509,7 +519,7 @@ view: salesforce_opportunities {
     label: "Win Ratio %"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_closed_opportunities}, 0) ;;
+    sql: 1.0 * ${num_closed_won_opportunities} / ( nullif(${num_closed_won_opportunities}, 0) + nullif(${num_closed_lost_opportunities}, 0) ;;
     value_format_name: percent_1
   }
 
