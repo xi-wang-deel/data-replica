@@ -189,6 +189,13 @@ view: fact_invoices {
     sql: ${TABLE}."PO_NUMBER" ;;
   }
 
+  dimension: gp_one_off_invoice_reason {
+    label: "GP One Off Invoice Reason"
+    description: "The reason for the invoice being a GP one-off invoice, if the invoice is a GP one-off invoice"
+    type: string
+    sql: ${TABLE}."GP_ONE_OFF_INVOICE_REASON" ;;
+  }
+
   dimension_group: first_due {
     type: time
     timeframes: [
@@ -281,6 +288,13 @@ view: fact_invoices {
     description: "Boolean field to identify when the invoice type is One-Off (YES value)"
     type: yesno
     sql: ${TABLE}."IS_ONE_OFF_INVOICE" ;;
+  }
+
+  dimension: is_gp_one_off_invoice {
+    label: "Is GP One Off Invoice"
+    description: "Boolean field to identify if the invoice is a GP one-off invoice (YES value)"
+    type: yesno
+    sql: ${TABLE}."IS_GP_ONE_OFF_INVOICE" ;;
   }
 
   dimension: is_parent_invoice {
