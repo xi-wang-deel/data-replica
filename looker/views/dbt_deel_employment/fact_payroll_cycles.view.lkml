@@ -202,6 +202,18 @@ view: fact_payroll_cycles {
     description: "Number of hours between the publication date of the payroll and the payroll approval"
   }
 
+  dimension: is_first_regular_cycle {
+    type: yesno
+    sql: ${TABLE}.is_first_regular_cycle ;;
+    description: "YES if this is the first regular cycle for the entity"
+  }
+
+  dimension: is_first_parallel_cycle {
+    type: yesno
+    sql: ${TABLE}.is_first_parallel_cycle ;;
+    description: "YES if this is the first parallel cycle for the entity"
+  }
+
   dimension: is_payroll_entity_setting_active {
     type: yesno
     sql: ${TABLE}.is_payroll_entity_setting_active ;;

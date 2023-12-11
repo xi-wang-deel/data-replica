@@ -50,6 +50,24 @@ first_payroll_cycle_by_entity as (
     group by 1
 ),
 
+first_parallel_cycle_date_by_entity as (
+    select
+        payroll_legal_entity_id,
+        min(cycle_start_date) as first_parallel_payroll_cycle_generated_at
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where is_first_parallel_cycle = true
+    group by 1
+),
+
+first_regular_cycle_date_by_entity as (
+    select
+        payroll_legal_entity_id,
+        min(cycle_start_date) as first_regular_payroll_cycle_generated_at
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where is_first_regular_cycle = true
+    group by 1
+),
+
 payment_method_update as (
     select
         legal_entity_id,
@@ -117,6 +135,8 @@ final as (
         entities.created_at,
         entities.updated_at,
         settings.deactivated_at,
+        frce.first_regular_payroll_cycle_generated_at,
+        fpce.first_parallel_payroll_cycle_generated_at,
 
         -- p90 calculation
         row_number() over (order by time_to_onboard_entity_days) as row_num,
@@ -136,6 +156,10 @@ final as (
         left join count_entities as entity_count
         left join chart_accounts
             on settings.payroll_legal_entity_id = chart_accounts.payroll_legal_entity_id
+        left join first_parallel_cycle_date_by_entity as fpce
+            on settings.payroll_legal_entity_id = fpce.payroll_legal_entity_id
+        left join first_regular_cycle_date_by_entity as frce
+            on settings.payroll_legal_entity_id = frce.payroll_legal_entity_id
 )
 
 select * exclude row_num

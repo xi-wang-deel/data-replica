@@ -155,6 +155,9 @@ final as (
         calendar.is_liabilities_report_uploaded,
         calendar.is_g2n_report_uploaded,
         calendar.is_soft_gp_enabled,
+        calendar.is_first_parallel_cycle,
+        calendar.is_first_regular_cycle,
+
 
         -- Dates
         calendar.cycle_start_date,

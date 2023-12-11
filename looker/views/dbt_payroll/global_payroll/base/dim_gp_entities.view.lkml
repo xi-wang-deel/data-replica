@@ -219,6 +219,39 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."DEACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+
+  dimension_group: first_regular_payroll_cycle_generated {
+    group_label: "Date Fields"
+    description: "Timestamp for when first Regular payroll cycle was generated for the entity"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_GENERATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_parallel_payroll_cycle_generated {
+    group_label: "Date Fields"
+    description: "Timestamp for when first PARALLEL payroll cycle was generated for the entity"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PARALLEL_PAYROLL_CYCLE_GENERATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: gp_enabled_at {
     group_label: "Date Fields"
     description: "Date when entity payroll settings record was created"

@@ -76,6 +76,26 @@ final as (
         gp_packages.is_liabilities_report_uploaded,
         gp_packages.is_g2n_report_uploaded,
         payroll_events.is_soft_gp_enabled,
+        coalesce(
+            payroll_events.payroll_event_type = 'PARALLEL'
+            and row_number()
+                over (
+                    partition by payroll_events.payroll_legal_entity_id, payroll_events.payroll_event_type
+                    order by payroll_events.payroll_event_created_at asc
+                )
+            = 1,
+            false
+        ) as is_first_parallel_cycle,
+        coalesce(
+            payroll_events.payroll_event_type = 'REGULAR'
+            and row_number()
+                over (
+                    partition by payroll_events.payroll_legal_entity_id, payroll_events.payroll_event_type
+                    order by payroll_events.payroll_event_created_at asc
+                )
+            = 1,
+            false
+        ) as is_first_regular_cycle,
 
         -- Dates
         payroll_events.cycle_start_date,
