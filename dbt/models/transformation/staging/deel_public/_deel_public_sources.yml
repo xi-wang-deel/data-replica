@@ -79,6 +79,7 @@ sources:
       - name: ndas
       - name: off_cycles
       - name: organizations
+      - name: organization_eor_deposit_rules
       - name: organization_payment_terms
       - name: organizationcustomdomains
       - name: organizationprofiles
