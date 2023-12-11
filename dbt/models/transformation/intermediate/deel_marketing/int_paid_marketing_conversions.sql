@@ -43,6 +43,7 @@ aggregated as (
                 then null
             else dim_country.alpha_2
         end as iso_country_code_2,
+        count(attribution.touchpoint_id) as num_touchpoints,
         sum(attribution.prospect_multiplier) as num_prospects,
         sum(attribution.prospect_multiplier * attribution.marketing_qualified) as num_marketing_qualified,
         sum(attribution.prospect_multiplier * attribution.demo_occurred) as num_demo_occurred,
