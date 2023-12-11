@@ -236,3 +236,4 @@ sources:
       - name: admin_product_reviews
       - name: equity_enabled_profiles
       - name: scopes
+      - name: gp_one_off_invoices

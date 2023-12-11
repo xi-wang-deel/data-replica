@@ -19,6 +19,13 @@ one_off_invoice as (
     from {{ ref('stg_deel_public__off_cycles') }}
 ),
 
+gp_one_off_invoice as (
+    select
+        invoice_id,
+        reason
+    from {{ ref('stg_deel_public__gp_one_off_invoices') }}
+),
+
 conversion as (
     select
         conversion_date,
@@ -354,6 +361,7 @@ final as (
         i.type,
         i.status,
         i.shield_shielded_status,
+        gp_one_off_invoice.reason as gp_one_off_invoice_reason,
         i.amount,
         iac.conversion_rate as fx_rate,
         iac.payment_conversion_rate as fx_rate_payment,
@@ -375,6 +383,7 @@ final as (
         i.paid_at,
         i.is_paid,
         one_off_invoice.invoice_id is not null as is_one_off_invoice,
+        gp_one_off_invoice.invoice_id is not null as is_gp_one_off_invoice,
         i.released_by_date,
         i.beneficiary_details,
         i.processed_at,
@@ -522,6 +531,8 @@ final as (
             on i.root_invoice_id = root.invoice_id
         left join one_off_invoice as one_off_invoice
             on i.invoice_id = one_off_invoice.invoice_id
+        left join gp_one_off_invoice as gp_one_off_invoice
+            on i.invoice_id = gp_one_off_invoice.invoice_id
         left join base_team as t1
             on i.team_id = t1.team_id
         left join base_team_without_team_id as t2
