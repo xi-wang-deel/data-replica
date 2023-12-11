@@ -27,7 +27,7 @@ tickets as ( -- import zendesk tickets where organization id is present
         is_cx_escalated::boolean as is_cx_escalated,
         created_at::date as created_date
     from {{ ref('int_zendesk_support_deel__tickets') }}
-    where ticket_linked_organization_id is not null
+    where nullif(ticket_linked_organization_id, '') is not null -- nullif to check for blanks in zendesk data
 ),
 
 final as ( -- use spine to build table with a day per a ticket being created
