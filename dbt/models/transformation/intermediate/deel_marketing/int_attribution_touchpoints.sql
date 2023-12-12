@@ -41,7 +41,7 @@ website_sessions as (
 
 website_touchpoints as (
     select
-        prospects.lead_id,
+        prospects.prospect_id,
         prospects.contact_id,
         null as salesforce_campaign_id,
         website_sessions.session_source as touchpoint_source,
@@ -80,8 +80,8 @@ website_touchpoints as (
 
 campaign_touchpoints as (
     select
-        sf_touches.lead_id,
-        sf_touches.contact_id,
+        coalesce(prospects_contacts.prospect_id, prospects_leads.prospect_id) as prospect_id,
+        prospects_contacts.contact_id,
         sf_touches.campaign_id as salesforce_campaign_id,
         'salesforce' as touchpoint_source,
         sf_touches.utm_source,
@@ -99,6 +99,14 @@ campaign_touchpoints as (
         sf_touches
         inner join sf_campaigns
             on sf_touches.campaign_id = sf_campaigns.campaign_id
+        left join prospects as prospects_contacts
+            on
+                sf_touches.contact_id is not null
+                and sf_touches.contact_id = prospects_contacts.contact_id
+        left join prospects as prospects_leads
+            on
+                sf_touches.contact_id is null
+                and sf_touches.lead_id = prospects_leads.lead_id
     {{ dbt_utils.group_by(n=12) }}
 ),
 
@@ -106,25 +114,41 @@ unioned as (
     select * from campaign_touchpoints
     union
     select * from website_touchpoints
+),
+
+with_key as (
+    select
+        {{ dbt_utils.generate_surrogate_key([
+            'prospect_id',
+            'salesforce_campaign_id',
+            'touchpoint_source',
+            'touched_at',
+            'utm_source',
+            'utm_medium',
+            'utm_content',
+            'utm_term',
+            'utm_campaign'
+            ]
+        ) }} as touchpoint_id,
+        *,
+        lag(touchpoint_id) over (partition by prospect_id order by touched_at) as previous_touchpoint_id
+    from unioned
+),
+
+final as (
+    select
+        touchpoints.*,
+        datediff('days', previous_touchpoints.touched_at, touchpoints.touched_at) as days_since_last_touch
+    from with_key as touchpoints
+        left join with_key as previous_touchpoints
+            on touchpoints.previous_touchpoint_id = previous_touchpoints.touchpoint_id
+    where
+        previous_touchpoints.touchpoint_id is null
+        or not (
+            touchpoints.touchpoint_source = 'salesforce'
+            and previous_touchpoints.touchpoint_source = 'amplitude'
+            and datediff(minutes, previous_touchpoints.touched_at, touchpoints.touched_at) between 0 and 30
+        )
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['contact_id',
-                                'lead_id',
-                                'salesforce_campaign_id',
-                                'touchpoint_source',
-                                'touched_at',
-                                'utm_source',
-                                'utm_medium',
-                                'utm_content',
-                                'utm_term',
-                                'utm_campaign'
-                                ]
-                                ) }} as touchpoint_id,
-    *,
-    datediff(
-        'days',
-        lag(touched_at) over (partition by coalesce(contact_id, lead_id) order by touched_at),
-        touched_at
-    ) as days_since_last_touch
-from unioned
+select * from final

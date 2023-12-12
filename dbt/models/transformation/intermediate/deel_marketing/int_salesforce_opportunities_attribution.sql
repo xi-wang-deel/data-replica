@@ -73,34 +73,11 @@ touchpoints_opportunities as (
             on touchpoints.contact_id = contact_roles_distinct.contact_id
         left join opportunities
             on contact_roles_distinct.opportunity_id = opportunities.opportunity_id
-        left join prospects as prospects_contacts
-            on
-                touchpoints.contact_id is not null
-                and touchpoints.contact_id = prospects_contacts.contact_id
-        left join prospects as prospects_leads
-            on
-                touchpoints.contact_id is null
-                and touchpoints.lead_id = prospects_leads.lead_id
-
+        left join prospects
+            on touchpoints.prospect_id = prospects.prospect_id
     where
-        touchpoints.touched_at > dateadd(
-            'days',
-            -90,
-            coalesce(
-                prospects_contacts.prospect_created_at,
-                prospects_leads.prospect_created_at
-            )
-        )
-        and
-        touchpoints.touched_at < dateadd(
-            'day',
-            1,
-            coalesce(
-                prospects_contacts.first_demo_occurred_date,
-                prospects_leads.first_demo_occurred_date,
-                current_timestamp
-            )
-        )
+        touchpoints.touched_at > dateadd('days', -90, prospects.prospect_created_at)
+        and touchpoints.touched_at::date <= coalesce(prospects.first_demo_occurred_date, current_timestamp)
 ),
 
 
