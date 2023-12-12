@@ -109,8 +109,6 @@ gp_active_contracts as (
             on
                 dim_date.date >= contract_with_cycle.first_cycle_start_date_no_offcycle
                 and dim_date.date <= contract_with_cycle.last_payroll_end_date_no_offcycle
---         left join gp_contracts
---             on contract_with_cycle.contract_oid = gp_contracts.contract_oid
         left join gp_payroll_event
             on
                 contract_with_cycle.employment_id = gp_payroll_event.employment_id

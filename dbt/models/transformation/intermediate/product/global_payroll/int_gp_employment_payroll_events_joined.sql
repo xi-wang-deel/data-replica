@@ -11,8 +11,8 @@
 
 with gp_employment as (
     select employment.*
-    from {{ ref('stg_deel_employment__employments') }} employment
-        left join {{ ref('int_contracts') }} contracts
+    from {{ ref('stg_deel_employment__employments') }} as employment
+        left join {{ ref('int_contracts') }} as contracts
             on employment.contract_oid = contracts.contract_oid
     where contracts.contract_type_main = 'gp'
 ),
