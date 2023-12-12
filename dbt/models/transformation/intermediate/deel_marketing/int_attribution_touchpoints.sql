@@ -145,8 +145,8 @@ final as (
     where
         previous_touchpoints.touchpoint_id is null
         or not (
-            touchpoints.touchpoint_source = 'salesforce'
-            and previous_touchpoints.touchpoint_source = 'amplitude'
+            touchpoints.touchpoint_source in ('salesforce', 'amplitude')
+            and previous_touchpoints.touchpoint_source in ('salesforce', 'amplitude')
             and datediff(minutes, previous_touchpoints.touched_at, touchpoints.touched_at) between 0 and 30
         )
 )
