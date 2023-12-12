@@ -3,41 +3,216 @@ view: fact_treasury_transactions {
   sql_table_name: "DBT_TREASURY"."FACT_TREASURY_TRANSACTIONS"
     ;;
 
-  ################
-  #---  SETS  ---#
-  ################
+##################
+#---VIEW ADMIN---#
+##################
 
+#{
+
+## Owner:'HENRIQUE_MIYAMOTO' ;;
+## Created date:12/11/23;;
+## Updated date:12/11/23;;
+## Description:'Table with all TMS transactions';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
   set: detail {
     fields: [creator_type, provider, creator_type, creator_email,reconciliation_id, is_reconciled_within_window]
   }
 
-  ######################
-  #---  dimensions  ---#
-  ######################
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: financial_transaction_id {
     type: number
-    sql: ${TABLE}."FINANCIAL_TRANSACTION_ID" ;;
+    primary_key: yes
+    sql: ${TABLE}.financial_transaction_id ;;
+    description: "PK"
+    group_label: " IDs"
+  }
+
+  dimension: financial_account_id {
+    type: number
+    sql: ${TABLE}.financial_account_id ;;
+    description: "Unique identifier of each TMS financial account"
+    group_label: " IDs"
+  }
+
+  dimension: reconciliation_id {
+    type: number
+    sql: ${TABLE}.reconciliation_id ;;
+    description: "Unique identifier of each TMS Reconciliation"
+    group_label: " IDs"
+  }
+
+  dimension: provider_ref {
+    type: string
+    sql: ${TABLE}.provider_ref ;;
+    description: "Unique reference to each provider"
   }
 
   dimension: account_no {
     type: string
-    sql: ${TABLE}."ACCOUNT_NO" ;;
+    sql: ${TABLE}.account_no ;;
+    description: "Shows the account number"
   }
 
-  dimension: amount {
-    type: number
-    sql: ${TABLE}."AMOUNT" ;;
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: "Shows the transaction currency"
   }
 
-  dimension: counter_party_amount {
-    type: number
-    sql: ${TABLE}."COUNTER_PARTY_AMOUNT" ;;
+  dimension: creator_type {
+    type: string
+    sql: ${TABLE}.creator_type ;;
+    description: "Describes if the balance was created by system or manually"
+  }
+
+  dimension: creator_email {
+    type: string
+    sql: ${TABLE}.creator_email ;;
+    description: "Shows the transaction creator email"
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}.description ;;
+    description: "Gives more details about the transaction"
+  }
+
+  dimension: provider {
+    type: string
+    sql: ${TABLE}.provider ;;
+    description: "Shows the provider name"
+  }
+
+  dimension: direction {
+    type: string
+    sql: ${TABLE}.direction ;;
+    description: "Describes the transaction movement (payin or payout):
+            1.INCOMING
+            2.OUTGOING"
   }
 
   dimension: counter_party_currency {
     type: string
-    sql: ${TABLE}."COUNTER_PARTY_CURRENCY" ;;
+    sql: ${TABLE}.counter_party_currency ;;
+    description: "Shows the counter party currency in the transaction"
+  }
+
+  dimension: provider_tax_fee_currency {
+    type: string
+    group_label: " LC"
+    sql: ${TABLE}.provider_tax_fee_currency ;;
+    description: ""
+  }
+
+  dimension: amount {
+    type: number
+    group_label: " LC"
+    sql: ${TABLE}.amount ;;
+    description: "Shows the transaction amount"
+  }
+
+  dimension: usd_amount {
+    type: number
+    group_label: " USD"
+    sql: round(${TABLE}."USD_AMOUNT",2);;
+    description: "Shows the transaction amount in USD"
+  }
+
+  dimension: fee {
+    type: string
+    group_label: " LC"
+    sql: ${TABLE}.fee ;;
+    description: "Shows the transaction fee"
+  }
+
+  dimension: tax_fee {
+    type: number
+    group_label: " LC"
+    sql: ${TABLE}.tax_fee ;;
+    description: ""
+  }
+
+  dimension: market_fx_rate {
+    type: number
+    group_label: " FX"
+    sql: ${TABLE}.market_fx_rate ;;
+    description: ""
+  }
+
+  dimension: provider_tax_fee {
+    type: number
+    group_label: " LC"
+    sql: ${TABLE}.provider_tax_fee ;;
+    description: ""
+  }
+
+  dimension: counter_party_amount {
+    type: number
+    group_label: " LC"
+    sql: ${TABLE}.counter_party_amount ;;
+    description: "Shows the counter party amount in the transaction"
+  }
+
+  dimension: provider_official_fx_rate {
+    type: number
+    group_label: " FX"
+    sql: ${TABLE}.provider_official_fx_rate ;;
+    description: ""
+  }
+
+  dimension: provider_fx_rate {
+    type: number
+    group_label: " FX"
+    sql: ${TABLE}.provider_fx_rate ;;
+    description: "Exchange rate of the transaction from provider"
+  }
+
+  dimension: provider_rate {
+    type: number
+    group_label: " FX"
+    sql: ${TABLE}.provider_rate ;;
+    description: ""
+  }
+
+  dimension: is_last_transaction_per_financial_account {
+    type: yesno
+    sql: ${TABLE}.is_last_transaction_per_financial_account ;;
+    description: ""
+  }
+
+  dimension: is_reconciled_within_window {
+    type: yesno
+    sql: ${TABLE}.is_reconciled_within_window ;;
+    description: "The is_reconciled status 7 days after the reconciliation_created_at"
+  }
+
+  dimension_group: reconciliation_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reconciliation_created_at ;;
+    description: "Reconciliation created_at date from 'deel_treasury.reconciliations'"
   }
 
   dimension_group: created {
@@ -51,9 +226,9 @@ view: fact_treasury_transactions {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.created_at ;;
+    description: "Timestamp for financial account creation"
   }
-
 
   dimension_group: deleted {
     type: time
@@ -66,98 +241,8 @@ view: fact_treasury_transactions {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: creator_email {
-    type: string
-    sql: ${TABLE}."CREATOR_EMAIL" ;;
-  }
-
-  dimension: creator_type {
-    type: string
-    sql: ${TABLE}."CREATOR_TYPE" ;;
-  }
-
-  dimension: currency {
-    type: string
-    sql: ${TABLE}."CURRENCY" ;;
-  }
-
-  dimension: description {
-    type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
-  }
-
-  dimension: direction {
-    type: string
-    sql: ${TABLE}."DIRECTION" ;;
-  }
-
-  dimension: fee {
-    type: number
-    sql: ${TABLE}."FEE" ;;
-  }
-
-  dimension: tax_fee {
-    type: number
-    sql: ${TABLE}."TAX_FEE"  ;;
-  }
-
-  dimension: financial_account_id {
-    type: number
-    sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
-  }
-
-  dimension: provider {
-    type: string
-    sql: ${TABLE}."PROVIDER" ;;
-  }
-
-  dimension: provider_ref {
-    type: string
-    sql: ${TABLE}."PROVIDER_REF" ;;
-  }
-
-  dimension: reconciliation_id {
-    type: number
-    sql: ${TABLE}."RECONCILIATION_ID" ;;
-  }
-
-  dimension: usd_amount {
-    type: number
-    sql: round(${TABLE}."USD_AMOUNT",2) ;;
-  }
-
-  dimension: provider_fx_rate {
-    type: number
-    sql: ${TABLE}."PROVIDER_FX_RATE" ;;
-  }
-
-  dimension: is_last_transaction_per_financial_account {
-    type: yesno
-    sql: ${TABLE}."IS_LAST_TRANSACTION_PER_FINANCIAL_ACCOUNT" ;;
-  }
-
-  dimension: is_reconciled_within_window {
-    type: yesno
-    description: "The is_reconciled status 7 days after the reconciliation_created_at"
-    sql: ${TABLE}.is_reconciled_within_window ;;
-  }
-
-  dimension_group: reconciliation_created_at {
-    type: time
-    description: "Reconciliation created_at date from 'deel_treasury.reconciliations'"
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}.reconciliation_created_at AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.deleted_at ;;
+    description: "Timestamp for financial account deletion"
   }
 
   dimension_group: uploaded_at {
@@ -171,42 +256,23 @@ view: fact_treasury_transactions {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."UPLOADED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.uploaded_at ;;
+    description: ""
   }
 
-  ####### MEASURES ######################################
+#}
 
+##################
+#----MEASURES----#
+##################
+
+#{
   measure: count {
+    hidden: yes
     type: count
     drill_fields: [detail*]
   }
 
-  measure: count_reconciled_transactions {
-    type: sum
-    description: "Count of reconciled transactions (is_reconciled_within_window = true)"
-    sql: iff(${is_reconciled_within_window} = 'Yes',1,0) ;;
-    drill_fields: [detail*]
-  }
+#}
 
-  measure: percentage_reconciled_transactions {
-    type: number
-    value_format_name: percent_1
-    description: "Percentage of reconciled transactions (count_reconciled_transactions / Total)"
-    sql: ${count_reconciled_transactions}/${count} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: count_unreconciled_transactions {
-    type: sum
-    description: "Count of unreconciled transactions (is_reconciled_within_window = false)"
-    sql: iff(${is_reconciled_within_window} = 'No',1,0) ;;
-    drill_fields: [detail*]
-  }
-
-  measure: percentage_unreconciled_transactions {
-    type: number
-    value_format_name: percent_1
-    description: "Percentage of unreconciled transactions (count_unreconciled_transactions / Total)"
-    sql: ${count_unreconciled_transactions}/${count} ;;
-    drill_fields: [detail*]
-}}
+}
