@@ -235,6 +235,9 @@ Timestamp when the hourly report record was synced via Fivetran
 Accounting integrations data JSON
 {% enddocs %}
 
+{% docs stg_deel_public__hourly_report__deposit_accrual_type %}
+Defines accrual type; standard or severance
+{% enddocs %}
 
 # stg_deel_public__payment_cycle
 
@@ -822,6 +825,11 @@ json with company info (legal name, address etc)
 extra data not requiring indexing
 {% enddocs %}
 
+# stg_deel_public__organization_profiles
+
+{% docs deel_public__organization_profiles__role %}
+Dimension that identifies if an user is a organization admin or not (both 'Normal' and 'Organization_Admin' items)
+{% enddocs %}
 
 # stg_deel_public_tax_form_summaries
 
@@ -3883,6 +3891,10 @@ JSON blob of details of latest eligibility check
 Primary key
 {% enddocs %}
 
+{% docs stg_deel_public_advances__root_advance_id %}
+id of root advance in the advances chain (e.g. when user has multiple active advances)
+{% enddocs %}
+
 {% docs stg_deel_public__advances__profile_id %}
 References public.profile.id where profile_type = 'contractor'
 {% enddocs %}
@@ -3969,6 +3981,21 @@ Whether or not the record has been deleted via Fivetran
 
 {% docs stg_deel_public__advances___fivetran_synced %}
 Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_public__gp_one_off_invoices
+
+{% docs stg_deel_public_gp_one_off_invoices__gp_one_off_invoice_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public_gp_one_off_invoices__invoice_id %}
+Invoice id related to the event, references public.invoice.id
+{% enddocs %}
+
+{% docs stg_deel_public_gp_one_off_invoices__reason %}
+Reason for creating a GP one-off invoice
 {% enddocs %}
 
 
@@ -6359,4 +6386,105 @@ Date when the sow was created
 {% docs stg_deel_public__scopes__updated_at %}
 Date when the sow was updated
 {% enddocs %}
+
+# stg_deel_public__organization_eor_deposit_rules
+
+{% docs stg_deel_public__organization_eor_deposit_rules__eor_deposit_rule_id %}
+Unique technical ID referring to the exception specific to the organization and country
+{% enddocs %}
+
+{% docs stg_deel_public__organization_eor_deposit_rules__organization_id %}
+Organization ID
+{% enddocs %}
+
+{% docs stg_deel_public__organization_eor_deposit_rules__country %}
+Country where the Deposit exception applies
+{% enddocs %}
+
+{% docs stg_deel_public__organization_eor_deposit_rules__months %}
+Number of deposit months of the exception. This is an exception from the default number of months, deposit_months, found
+in EOR Contracts data.
+{% enddocs %}
+
+# stg_deel_public__worker_misclassification_assessments
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_id %}
+PK of the table
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__public_id %}
+The public id of the assessment
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__hris_profile_id %}
+Reference to the HRIS Profile whom the assessment is for
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__organization_id %}
+Reference to the Organization of the worker
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id %}
+Reference to the questionnaire used to assess the worker
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_result %}
+The result of the misclassification assessment, the type of worker suggested
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_status %}
+The status of the assessment
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_version %}
+The version of the questionnaire used to assess the worker
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_created_at %}
+Timestamp of when assessment was created
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_updated_at %}
+Timestamp of when assessment was updated
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__misclassification_assessment_deleted_at %}
+Timestamp of when assessment was deleted
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__ai_server_response %}
+The response from the AI server
+{% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__questionnaire_answers %}
+The answers submitted by the client
+{% enddocs %}
+
+
+# stg_deel_public__misclassification_signals
+
+{% docs stg_deel_public__misclassification_signals__signal_id %}
+PK of the table
+{% enddocs %}
+
+{% docs stg_deel_public__misclassification_signals__contract_id %}
+Contract ID that the signal is related to 
+{% enddocs %}
+
+{% docs stg_deel_public__misclassification_signals__data_point %}
+Data point that the signal is related to
+{% enddocs %}
+
+{% docs stg_deel_public__misclassification_signals__status %}
+Status of the signal
+{% enddocs %}
+
+{% docs stg_deel_public__misclassification_signals__created_at %}
+Timestamp of when signal was created
+{% enddocs %}
+
+{% docs stg_deel_public__misclassification_signals__updated_at %}
+Timestamp of when signal was updated
+{% enddocs %}
+
 

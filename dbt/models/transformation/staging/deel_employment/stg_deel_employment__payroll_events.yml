@@ -18,34 +18,58 @@ models:
           - unique
           - not_null
 
-      - name: payroll_settings_id
+      - name: payroll_calendar_id
         description: |
-          {{ doc("deel_employment_payroll_events__payroll_settings_id") }}
-
-      - name: payroll_cycle_reference
-        description: |
-          {{ doc("deel_employment_payroll_events__reference") }}
+          {{ doc("stg_deel_employment__payroll_events__payroll_calendar_id") }}
 
       - name: payroll_schedule_id
         description: |
-          {{ doc("deel_employment_payroll_events__schedule_id") }}
+          {{ doc("stg_deel_employment__payroll_events__payroll_schedule_id") }}
 
-      - name: state
+      - name: payroll_settings_id
         description: |
-          {{ doc("deel_employment_payroll_events__state") }}
+          {{ doc("stg_deel_employment__payroll_events__payroll_settings_id") }}
 
       - name: action_state
         description: |
-          {{ doc("deel_employment_payroll_events__action_state") }}
+          {{ doc("stg_deel_employment__payroll_events__action_state") }}
 
-      - name: cycle_start_date
+      - name: is_created_by_admin
         description: |
-          {{ doc("deel_employment_payroll_events__start") }}
+          {{ doc("stg_deel_employment__payroll_events__is_created_by_admin") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__payroll_event_type") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__state") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__created_at") }}
 
       - name: cycle_end_date
         description: |
-          {{ doc("deel_employment_payroll_events__end") }}
+          {{ doc("stg_deel_employment__payroll_events__cycle_end_date") }}
 
       - name: cycle_lock_at
         description: |
-          {{ doc("deel_employment_payroll_events__lock") }}
+          {{ doc("stg_deel_employment__payroll_events__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__cycle_start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___fivetran_synced") }}

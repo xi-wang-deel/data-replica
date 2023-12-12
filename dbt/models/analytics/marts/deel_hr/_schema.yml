@@ -107,9 +107,8 @@ models:
 
   - name: deel_hr_hris_change_requests
     description: |
-      Data Owner: Data Owner: Isin Pesch, Contractor Data Team
-      
-      Slack Channel ID: C0609TD9C6N
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
       
       DEV Owner: Nick Papirniy | Contracts
       

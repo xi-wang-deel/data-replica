@@ -1,34 +1,3 @@
-# fact_payment_requests
-
-{% docs fact_payment_requests__amount_usd %}
-amount in USD
-{% enddocs %}
-
-{% docs fact_payment_requests__number_of_retries %}
-Number of payment request retries
-{% enddocs %}
-
-{% docs fact_payment_requests__is_payment_retried %}
-Whether or not the payment request has been retried at least once
-{% enddocs %}
-
-{% docs fact_payment_requests__is_payment_executed_via_api %}
-Business logic to indicate whether or not the payment was paid via api. Here we check if the external_id in payment requests or payment request parts is not null.
-{% enddocs %}
-
-{% docs fact_payment_requests__is_package_executed_via_api %}
-Business logic to indicate whether or not the payment package was executed via api. Here we check if the external_id in payment request parts is not null.
-{% enddocs %}
-
-{% docs fact_payment_requests__request_first_retried_at %}
-Timestamp when the request was first retried
-{% enddocs %}
-
-{% docs fact_payment_requests__request_last_retried_at %}
-Timestamp when the request was last retried
-{% enddocs %}
-
-
 # fact_payment_rfis
 
 {% docs fact_payment_rfis__rfi_id %}

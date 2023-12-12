@@ -247,6 +247,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_documents_step__confirmed_at") }}
 
+      - name: employee_sign_off__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_employee_sign_off__confirmed_at") }}
+
       - name: unenrollment_step__confirmed_at
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_unenrollment_step__confirmed_at") }}

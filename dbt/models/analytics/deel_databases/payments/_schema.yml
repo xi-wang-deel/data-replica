@@ -189,11 +189,11 @@ models:
 
       - name: amount_usd
         description: |
-          {{ doc("fact_payment_requests__amount_usd") }}
+          {{ doc("int_payment_requests__amount_usd") }}
 
       - name: number_of_retries
         description: |
-          {{ doc("fact_payment_requests__number_of_retries") }}
+          {{ doc("int_payment_requests__number_of_retries") }}
 
       - name: payroll_is_offcycle
         description: |
@@ -205,15 +205,15 @@ models:
 
       - name: is_payment_retried
         description: |
-          {{ doc("fact_payment_requests__is_payment_retried") }}
+          {{ doc("int_payment_requests__is_payment_retried") }}
 
       - name: is_payment_executed_via_api
         description: |
-          {{ doc("fact_payment_requests__is_payment_executed_via_api") }}
+          {{ doc("int_payment_requests__is_payment_executed_via_api") }}
 
       - name: is_package_executed_via_api
         description: |
-          {{ doc("fact_payment_requests__is_package_executed_via_api") }}
+          {{ doc("int_payment_requests__is_package_executed_via_api") }}
 
       - name: payroll_cycle_start
         description: |
@@ -261,11 +261,11 @@ models:
 
       - name: request_first_retried_at
         description: |
-          {{ doc("fact_payment_requests__request_first_retried_at") }}
+          {{ doc("int_payment_requests__request_first_retried_at") }}
 
       - name: request_last_retried_at
         description: |
-          {{ doc("fact_payment_requests__request_last_retried_at") }}
+          {{ doc("int_payment_requests__request_last_retried_at") }}
 
       - name: execution_date
         description: |

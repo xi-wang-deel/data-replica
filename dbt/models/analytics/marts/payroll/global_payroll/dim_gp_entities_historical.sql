@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    unique_key = 'unique_key',
     schema = 'payroll',
     tags = ['hourly']
 ) }}
@@ -33,8 +34,10 @@ entities_w_active_payroll_event as (
     select
         payroll_legal_entity_id,
         count(distinct payroll_event_id) as open_payroll_events
-    from {{ ref('fact_gp_payroll_cycles') }}
-    where cycle_state in ('LOCKED', 'OPEN')
+    from {{ ref('fact_payroll_cycles') }}
+    where
+        cycle_state in ('LOCKED', 'OPEN')
+        and experience_type = 'GP'
     group by 1
 ),
 
@@ -44,6 +47,24 @@ first_payroll_cycle_by_entity as (
         min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at,
         min(first_cycle_generated_end_date) as first_payroll_cycle_completed_at
     from {{ ref('dim_gp_employments') }}
+    group by 1
+),
+
+first_parallel_cycle_date_by_entity as (
+    select
+        payroll_legal_entity_id,
+        min(cycle_start_date) as first_parallel_payroll_cycle_generated_at
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where is_first_parallel_cycle = true
+    group by 1
+),
+
+first_regular_cycle_date_by_entity as (
+    select
+        payroll_legal_entity_id,
+        min(cycle_start_date) as first_regular_payroll_cycle_generated_at
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where is_first_regular_cycle = true
     group by 1
 ),
 
@@ -66,25 +87,26 @@ chart_accounts as (
 final as (
     select
         -- IDs
-        gp_entity_settings.payroll_legal_entity_id,
-        gp_entity_settings.icp_id,
+        {{ dbt_utils.generate_surrogate_key(['settings.payroll_legal_entity_id', 'settings.is_payroll_entity_setting_active']) }} as unique_key,
+        settings.payroll_legal_entity_id,
+        settings.icp_id,
         entities.organization_id,
 
         -- Strings
-        gp_entity_settings.cycle_type,
+        settings.cycle_type,
         entities.legal_entity_name,
         entities.country_code,
         entities.payment_method,
 
         -- Booleans
-        gp_entity_settings.is_payroll_entity_setting_active,
-        gp_entity_settings.has_embedded_payroll_enabled,
-        gp_entity_settings.is_soft_gp_enabled,
+        settings.is_payroll_entity_setting_active,
+        settings.has_embedded_payroll_enabled,
+        settings.is_soft_gp_enabled,
         entities.was_onboarded_with_existing_payroll_provider,
         entities.has_allowed_gp_employee_app_access,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         active_payroll_event.payroll_legal_entity_id is not null as has_active_payroll_events,
-        gp_entity_settings.deactivated_at is not null as is_deactivated_entity,
+        settings.deactivated_at is not null as is_deactivated_entity,
         coalesce(
             row_number() over (partition by entities.organization_id order by first_cycle.first_payroll_cycle_generated_at asc) = 1,
             false
@@ -96,14 +118,14 @@ final as (
 
         -- Timestamps
         payment_method_update.switched_to_deel_payment_at,
-        gp_entity_settings.created_at as gp_enabled_at,
+        settings.created_at as gp_enabled_at,
         first_cycle.first_payroll_cycle_generated_at,
         first_cycle.first_payroll_cycle_completed_at,
         case
             when first_cycle.first_payroll_cycle_completed_at is not null
-                then timestampdiff(hour, gp_entity_settings.created_at, first_cycle.first_payroll_cycle_completed_at)
+                then timestampdiff(hour, settings.created_at, first_cycle.first_payroll_cycle_completed_at)
             when first_cycle.first_payroll_cycle_completed_at is null
-                then timestampdiff(hour, gp_entity_settings.created_at, current_timestamp())
+                then timestampdiff(hour, settings.created_at, current_timestamp())
         end as time_to_onboard_entity_hours_raw,
         round(case
             when time_to_onboard_entity_hours_raw >= 0
@@ -112,26 +134,32 @@ final as (
         end, 2) as time_to_onboard_entity_days,
         entities.created_at,
         entities.updated_at,
-        gp_entity_settings.deactivated_at,
+        settings.deactivated_at,
+        frce.first_regular_payroll_cycle_generated_at,
+        fpce.first_parallel_payroll_cycle_generated_at,
 
         -- p90 calculation
         row_number() over (order by time_to_onboard_entity_days) as row_num,
         coalesce(row_num >= round(0.9 * entity_count.total_entities, 0), false) as is_p90
 
-    from gp_entity_settings
+    from gp_entity_settings as settings
         left join entities
-            on gp_entity_settings.payroll_legal_entity_id = entities.legal_entity_id
+            on settings.payroll_legal_entity_id = entities.legal_entity_id
         left join active_entities
-            on gp_entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
+            on settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
         left join payment_method_update
-            on gp_entity_settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
+            on settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
         left join first_payroll_cycle_by_entity as first_cycle
-            on gp_entity_settings.payroll_legal_entity_id = first_cycle.payroll_legal_entity_id
+            on settings.payroll_legal_entity_id = first_cycle.payroll_legal_entity_id
         left join entities_w_active_payroll_event as active_payroll_event
-            on gp_entity_settings.payroll_legal_entity_id = active_payroll_event.payroll_legal_entity_id
+            on settings.payroll_legal_entity_id = active_payroll_event.payroll_legal_entity_id
         left join count_entities as entity_count
         left join chart_accounts
-            on gp_entity_settings.payroll_legal_entity_id = chart_accounts.payroll_legal_entity_id
+            on settings.payroll_legal_entity_id = chart_accounts.payroll_legal_entity_id
+        left join first_parallel_cycle_date_by_entity as fpce
+            on settings.payroll_legal_entity_id = fpce.payroll_legal_entity_id
+        left join first_regular_cycle_date_by_entity as frce
+            on settings.payroll_legal_entity_id = frce.payroll_legal_entity_id
 )
 
 select * exclude row_num

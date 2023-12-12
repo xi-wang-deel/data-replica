@@ -46,3 +46,4 @@ sources:
       - name: speedcurve
       - name: stripe_charges_api_data
       - name: stripe_disputes_api_data
+      - name: interest_rates

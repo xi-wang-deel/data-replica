@@ -155,3 +155,7 @@ models:
       - name: accounting_integrations_data
         description: |
           {{ doc("stg_deel_public__hourly_report__accounting_integrations_data") }}
+
+      - name: deposit_accrual_type
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deposit_accrual_type") }}

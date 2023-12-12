@@ -7,6 +7,8 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
+include: "../views/dbt_payroll/payroll/base/*.view.lkml"
+include: "../views/dbt_payroll/payroll/refined/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/reporting/*.view.lkml"
@@ -36,17 +38,30 @@ explore: dim_deel_employment_employments {
     sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
-  join: fact_deel_employment_payroll_cycles {
+  join: fact_payroll_cycles {
     type: left_outer
     relationship: one_to_many
-    sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_deel_employment_payroll_cycles.payroll_legal_entity_id} ;;
+    sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
+  }
+
+  join: payroll_packages {
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${payroll_packages.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Uploader Profile"
+    relationship: many_to_many
+    sql_on: ${payroll_packages.uploader_id} = ${dim_profile.profile_id} ;;
   }
 
   join: rpt_payroll_cycle_quality  {
     view_label: "Payroll Cycle Quality Indicators - v0"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${rpt_payroll_cycle_quality.payroll_event_id} = ${fact_deel_employment_payroll_cycles.payroll_event_id} ;;
+    sql_on: ${rpt_payroll_cycle_quality.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
   join: contract {

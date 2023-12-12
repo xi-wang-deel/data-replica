@@ -10,19 +10,25 @@
 
 with final as (
     select
+
+        -- IDs
         id as contract_id,
+        oid as contract_oid,
+        client_legal_entity_id,
         client_id as client_profile_id,
         contractor_id as contractor_profile_id,
-        hris_profile_id,
-        client_legal_entity_id,
         creator_id as creator_profile_id,
-        team_id,
         eor_team_id,
+        hris_profile_id,
+        team_id,
         template_id,
         job_title_id,
         seniority_id,
-        oid as contract_oid,
+        document_template_id as custom_template_id,
+
+        -- Strings
         'https://admin.deel.network/contracts/' || contract_oid as admin_dash_link,
+        status,
         name,
         state,
         job_title_name,
@@ -43,17 +49,7 @@ with final as (
             when contract_type = 'global_payroll' then 'gp'
             when contract_type = 'peo' then 'peo'
         end as contract_type_main,
-        to_timestamp_ntz(case
-            when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null
-            else completed_at
-        end) as completed_at,
-        to_timestamp_ntz(completion_date) as completion_date,
-        effective_date,
-        initial_effective_date,
-        to_timestamp_ntz(client_signed_at) as client_signed_at,
-        to_timestamp_ntz(contractor_signed_at) as contractor_signed_at,
         first_sign,
-        status,
         currency,
         country,
         case timezone
@@ -68,42 +64,34 @@ with final as (
             when 'America/Punta_Arenas' then 'America/Santiago'
             else timezone
         end as timezone,
-        termination_notice_days,
-        withholding_tax_percentage,
         invited_client_email,
         note,
         who_reports,
-        approves,
         invited_contractor_email,
-        invited_contractor_email is not null as is_contractor_invited,
-        may_have_equity,
         description,
         special_clause,
         client_signature,
         pdf,
         attachment,
-        additional_information_reviewed_at,
-        signed_completion_date,
         contractor_signature,
-        is_main_income,
-        country_specific_check_items_done,
-        coalesce(data['docsAreMandatory']::string, 'true') as has_required_docs,
         data['additionalInfo']['gender']::string as gender,
         data['additionalInfo']['nrn']::string as national_register_number,
-        data,
-        to_timestamp_ntz(created_at) as created_at,
-        to_timestamp_ntz(updated_at) as updated_at,
         case
             when termination_notice_days = 0 then '1. 0'
             when termination_notice_days <= 9 then '2. 1-9'
             when termination_notice_days >= 10 then '3. 10+'
         end as termination_notice_days_group,
+        iff(datediff('day', current_timestamp(), effective_date) >= 0, datediff('day', current_timestamp(), effective_date), null) as days_to_start,
+
+        -- Numbers
+        termination_notice_days,
+        withholding_tax_percentage,
+        approves,
         iff(
             client_signed_at is not null and contractor_signed_at is not null,
             datediff('day', created_at, greatest(client_signed_at, contractor_signed_at)),
             null
         ) as time_to_countersign,
-        iff(datediff('day', current_timestamp(), effective_date) >= 0, datediff('day', current_timestamp(), effective_date), null) as days_to_start,
         case
             when datediff('day', current_timestamp(), effective_date) between 0 and 1 then 'a) Starting in 1 day'
             when datediff('day', current_timestamp(), effective_date) between 2 and 3 then 'b) Starting in 3 days'
@@ -111,7 +99,33 @@ with final as (
             when datediff('day', current_timestamp(), effective_date) between 6 and 10 then 'd) Starting in 10 days'
             when datediff('day', current_timestamp(), effective_date) > 10 then 'e) Starting after 10 days'
         end as days_to_start_bucket,
-        document_template_id as custom_template_id
+
+        -- Booleans
+        invited_contractor_email is not null as is_contractor_invited,
+        may_have_equity,
+        is_main_income,
+        country_specific_check_items_done,
+        coalesce(data['docsAreMandatory']::string, 'true') as has_required_docs,
+
+        -- Dates
+        to_timestamp_ntz(case
+            when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null
+            else completed_at
+        end) as completed_at,
+        to_timestamp_ntz(completion_date) as completion_date,
+        effective_date,
+        initial_effective_date,
+        signed_completion_date,
+
+        -- Timestamps
+        to_timestamp_ntz(client_signed_at) as client_signed_at,
+        to_timestamp_ntz(contractor_signed_at) as contractor_signed_at,
+        additional_information_reviewed_at,
+        to_timestamp_ntz(created_at) as created_at,
+        to_timestamp_ntz(updated_at) as updated_at,
+
+        -- Variant
+        data
 
     from {{ source('deel_public', 'contract') }}
     where

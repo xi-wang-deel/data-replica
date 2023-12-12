@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_public__misclassification_signals
+    description: |
+      Data Owner: Luiza Milene, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Billi Ramirez
+
+      This model is for staging the records from the deel_public.misclassification_signals source which stores the views of misclassification 
+      signals, which is stored at signal_id and contract level .
+
+    columns:
+      - name: signal_id
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__signal_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__contract_id") }}
+
+      - name: data_point
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__data_point") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
+
+     

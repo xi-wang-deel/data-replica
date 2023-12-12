@@ -37,7 +37,7 @@ utm_events as (
         utm_medium is not null
         and utm_source is not null
     qualify row_number() over (
-        partition by event_at, session_id, device_id
+        partition by session_id, device_id
         order by event_at
     ) = 1
 ),

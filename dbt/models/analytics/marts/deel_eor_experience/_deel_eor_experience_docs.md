@@ -1980,3 +1980,9 @@ Date when the termination was last updated
 {% docs dim_eor_contracts__updated_at %}
 Contract update date
 {% enddocs %}
+
+## Organization EOR Deposit Rules
+
+{% docs organization_eor_deposit_rules__num_contracts %}
+Number of EOR contracts for which the deposit exception applies
+{% enddocs %}

@@ -151,6 +151,9 @@ with final as (
         documents_data[
             'confirmedAt'
         ]::timestamp as documents_step__confirmed_at,
+        employee_sign_off_data[
+            'confirmedAt'
+        ]::timestamp as employee_sign_off__confirmed_at,
         unenrollment_data[
             'confirmedAt'
         ]::timestamp as unenrollment_step__confirmed_at,
@@ -185,6 +188,7 @@ with final as (
         end_details_data,
         offboarding_payments_data,
         documents_data,
+        employee_sign_off_data,
         unenrollment_data,
         off_cycle_data,
         fee_and_adjustments_data,

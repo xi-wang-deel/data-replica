@@ -2,6 +2,10 @@ view: paid_marketing_performance {
   sql_table_name: "DBT_MARKETING"."PAID_MARKETING_PERFORMANCE"
     ;;
 
+  #################
+  #--DIMENSIONS--#
+  #################
+#{
   dimension_group: traffic {
     type: time
     timeframes: [
@@ -16,6 +20,7 @@ view: paid_marketing_performance {
     sql: ${TABLE}."TRAFFIC_DATE" ;;
   }
 
+#utm_parameters{
   dimension: utm_medium {
     group_label: "UTM Parameters"
     type: string
@@ -72,8 +77,9 @@ view: paid_marketing_performance {
             when ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - TestChannels'
         end ;;
   }
+#}
 
-#{
+#marketing_contents{
   dimension: stage_of_ad {
     view_label: "Marketing Contents"
     type: string
@@ -139,6 +145,7 @@ view: paid_marketing_performance {
         end ;;
   }
 
+#flags_parameters_dynamic_dimensions{
   dimension: mtd_flag  {
     type: yesno
     hidden: yes
@@ -150,10 +157,6 @@ view: paid_marketing_performance {
     hidden: yes
     sql: iff(${marketing_campaigns.campaign_group} = 'acq', true, false)  ;;
   }
-
-  #####################################
-  #--PARAMETERS & DYNAMIC DIMENSIONS--#
-  #####################################
 
   parameter: metric_aggregation_level {
     group_label: "Parameter"
@@ -204,346 +207,38 @@ view: paid_marketing_performance {
         when {% parameter utm_component %} = 'source' then ${utm_source}
       end ;;
   }
+#}
+#}
 
   ##############
   #--MEASURES--#
   ##############
-
+#{
   measure: count {
     type: count
   }
 
-  measure: clicks {
-    label: "# Clicks"
-    description: "Sum of Clicks"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_CLICKS" ;;
-  }
-
-  measure: clicks_mtd {
-    label: "# Clicks MtD"
-    description: "Sum of Clicks - Month to Date"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_CLICKS" ;;
-    filters: [mtd_flag: "yes"]
-  }
-
+#impression{
   measure: impressions {
-    label: "# Impressions"
+    hidden: yes
     description: "Sum of Impressions"
-    group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."NUM_IMPRESSIONS" ;;
   }
 
   measure: impressions_mtd {
-    label: "# Impressions MtD"
+    hidden: yes
     description: "Sum of Impressions - Month to Date"
-    group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."NUM_IMPRESSIONS" ;;
     filters: [mtd_flag: "yes"]
   }
 
-  measure: amound_spend_usd {
-    label: "$ Cost"
-    description: "Sum of Amount Spend"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."COST" ;;
-    value_format: "$###,###.00"
-  }
-
-  measure: amound_spend_usd_mtd {
-    label: "$ Cost MtD"
-    description: "Sum of Amount Spent - Month to Date"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."COST" ;;
-    value_format: "$###,###.00"
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: amound_spend_usd_acq {
-    label: "$ Cost Acq"
-    description: "Sum of Amount Spend of Acq camps"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."COST" ;;
-    value_format: "$###,###.00"
-    filters: [acq_camp_flag: "yes"]
-  }
-
-  measure: amound_spend_usd_acq_mtd {
-    label: "$ Cost Acq MtD"
-    description: "Sum of Amount Spend of Acq camps - Month to Date"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."COST" ;;
-    value_format: "$###,###.00"
-    filters: [acq_camp_flag: "yes", mtd_flag: "yes"]
-  }
-
-  measure: downloads {
-    label: "# Downloads"
-    description: "Sum of Downloads"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_DOWNLOADS" ;;
-  }
-
-  measure: downloads_mtd {
-    label: "# Downloads MtD"
-    description: "Sum of Downloads - Month to Date"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_DOWNLOADS" ;;
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_platform_engagements {
-    label: "# Platform Engagements"
-    description: "Number of engagements with our ads on ad platform pages"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
-  }
-
-  measure: num_platform_engagements_mtd {
-    label: "# Platform Engagements MtD"
-    description: "Number of engagements with our ads on ad platform pages - Month to Date"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_platform_form_submissions {
-    label: "# Platform Form Submissions"
-    description: "Number of times a user submitted a Deel owned form on an ad platform"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
-  }
-
-  measure: num_platform_form_submissions_mtd {
-    label: "# Platform Form Submissions MtD"
-    description: "Number of times a user submitted a Deel owned form on an ad platform - Month to Date"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_platform_video_views {
-    label: "# Platform Video Views"
-    description: "Number of times a video is viewed"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
-  }
-
-  measure: num_platform_video_views_mtd {
-    label: "# Platform Video Views MtD"
-    description: "Number of times a video is viewed - Month to Date"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_platform_video_views_75 {
-    label: "# Platform 75% Video Views"
-    description: "Number of times a video is 75% viewed"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS_75" ;;
-  }
-
-  measure: num_platform_video_views_75_mtd {
-    label: "# Platform 75% Video Views MtD"
-    description: "Number of times a video is 75% viewed - Month to Date"
-    group_label: "Platform Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS_75" ;;
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_prospects {
-    label: "# Prospect"
-    description: "Count of Prospect created"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PROSPECTS" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_prospects_mtd {
-    label: "# Prospect MtD"
-    description: "Count of Prospect created - Month to Date"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_PROSPECTS" ;;
-    value_format_name: decimal_1
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_marketing_qualified {
-    label: "# MQL"
-    description: "Count of Marketing Qualified Leads"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_marketing_qualified_mtd {
-    label: "# MQL MtD"
-    description: "Count of Marketing Qualified Leads - Month to Date"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
-    value_format_name: decimal_1
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_demo_occurred {
-    label: "# Demo Occurred"
-    description: "Count of Demos Occurred"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_DEMO_OCCURRED" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_demo_occurred_mtd {
-    label: "# Demo Occurred MtD"
-    description: "Count of Demos Occurred - Month to Date"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_DEMO_OCCURRED" ;;
-    value_format_name: decimal_1
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_sales_working {
-    label: "# SWL"
-    description: "Count of Sales Working Leads"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_SALES_WORKING" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_sales_working_mtd {
-    label: "# SWL MtD"
-    description: "Count of Sales Working Leads - Month to Date"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_SALES_WORKING" ;;
-    value_format_name: decimal_1
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_sales_qualified {
-    label: "# SQO"
-    description: "Count of Sales Qualified Opportunities"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_sales_qualified_mtd {
-    label: "# SQO MtD"
-    description: "Count of Sales Qualified Opportunities - Month to Date"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
-    value_format_name: decimal_1
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: num_closed_won {
-    label: "# Closed Won"
-    description: "Count of Closed Won Opportunities"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_CLOSED_WON" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_closed_won_mtd {
-    label: "# Closed Won MtD"
-    description: "Count of Closed Won Opportunities - Month to Date"
-    group_label: "Attribution Metrics"
-    type: sum
-    sql: ${TABLE}."NUM_CLOSED_WON" ;;
-    value_format_name: decimal_1
-    filters: [mtd_flag: "yes"]
-  }
-
-  measure: pipeline_arr_generated {
-    label: "$ Pipeline ARR Generated"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
-    group_label: "Revenues"
-    type: sum
-    sql:${TABLE}."PIPELINE_ARR_GENERATED" ;;
-    value_format_name: usd_0
-  }
-
-  measure: pipeline_arr_open {
-    label: "$ Pipeline ARR Open"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
-    group_label: "Revenues"
-    type: sum
-    sql:${TABLE}."PIPELINE_ARR_OPEN";;
-    value_format_name: usd_0
-  }
-
-  measure: closed_won_arr_forecast {
-    label: "$ Forecasted Closed Won ARR"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
-    group_label: "Revenues"
-    type: sum
-    sql:${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
-    value_format_name: usd_0
-  }
-
-  measure: estimated_sqo_arr_forecast {
-    label: "$ Estimated ARR Forecast"
-    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
-    group_label: "Revenues"
-    type: sum
-    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
-    value_format_name: usd_0
-  }
-
-  ######################
-  #--DYNAMIC MEASURES--#
-  ######################
-
-  measure: d_clicks {
-    label: "# D Clicks"
-    type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of clicks. This measure is updated by Period Component parameter."
-    label_from_parameter: metric_aggregation_level
-    sql:
-      {% if metric_aggregation_level._parameter_value == 'MTD' %}
-        ${clicks_mtd}
-      {% else %}
-        ${clicks}
-      {% endif %};;
-  }
-
   measure: d_impressions {
-    label: "# D Impressions"
+    label: "# Impression"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of impressions. This measure is updated by Period Component parameter."
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of impressions. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -552,12 +247,60 @@ view: paid_marketing_performance {
         ${impressions}
       {% endif %};;
   }
+#}
+
+#click{
+  measure: clicks {
+    hidden: yes
+    description: "Sum of Clicks"
+    type: sum
+    sql: ${TABLE}."NUM_CLICKS" ;;
+  }
+
+  measure: clicks_mtd {
+    hidden: yes
+    description: "Sum of Clicks - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_CLICKS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_clicks {
+    label: "# Click"
+    type: number
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of clicks. This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${clicks_mtd}
+      {% else %}
+        ${clicks}
+      {% endif %};;
+  }
+#}
+
+#amound_spend{
+  measure: amound_spend_usd {
+    hidden: yes
+    description: "Sum of Amount Spent"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+  }
+
+  measure: amound_spend_usd_mtd {
+    hidden: yes
+    description: "Sum of Amount Spent - Month to Date"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_amount_spend_usd {
-    label: "$ D Cost"
+    label: "$ Cost"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of amount spent. This measure is updated by Period Component parameter."
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of amount spent. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -565,14 +308,32 @@ view: paid_marketing_performance {
       {% else %}
         ${amound_spend_usd}
       {% endif %};;
-    value_format: "$###,###.00"
+    value_format_name: usd_0
+  }
+#}
+
+#amound_spend_acq{
+  measure: amound_spend_usd_acq {
+    hidden: yes
+    description: "Sum of Amount Spend of Acq camps"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    filters: [acq_camp_flag: "yes"]
+  }
+
+  measure: amound_spend_usd_acq_mtd {
+    hidden: yes
+    description: "Sum of Amount Spend of Acq camps - Month to Date"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    filters: [acq_camp_flag: "yes", mtd_flag: "yes"]
   }
 
   measure: d_amount_spend_usd_acq {
-    label: "$ D Cost Acq"
+    label: "$ Cost Acq"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of amount spent of Acquisition campaigns. This measure is updated by Period Component parameter."
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of amount spent of Acquisition campaigns. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -580,14 +341,31 @@ view: paid_marketing_performance {
       {% else %}
         ${amound_spend_usd_acq}
       {% endif %};;
-    value_format: "$###,###.00"
+    value_format_name: usd_0
+  }
+#}
+
+#engagement{
+  measure: num_platform_engagements {
+    hidden: yes
+    description: "Number of engagements with our ads on ad platform pages"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+  }
+
+  measure: num_platform_engagements_mtd {
+    hidden: yes
+    description: "Number of engagements with our ads on ad platform pages - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+    filters: [mtd_flag: "yes"]
   }
 
   measure: d_platform_engagements {
-    label: "# D Platform Engagements"
+    label: "# Engagement"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of platform engagements. This measure is updated by Period Component parameter."
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of platform engagements. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -596,12 +374,29 @@ view: paid_marketing_performance {
         ${num_platform_engagements}
       {% endif %};;
   }
+#}
+
+#platform_form_submission{
+  measure: num_platform_form_submissions {
+    hidden: yes
+    description: "Number of times a user submitted a Deel owned form on an ad platform"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
+  }
+
+  measure: num_platform_form_submissions_mtd {
+    hidden: yes
+    description: "Number of times a user submitted a Deel owned form on an ad platform - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_platform_form_submissions {
-    label: "# D Platform Form Submissions"
+    label: "# Platform Form Submission"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of platform form submissions. This measure is updated by Period Component parameter."
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of platform form submissions. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -610,12 +405,29 @@ view: paid_marketing_performance {
         ${num_platform_form_submissions}
       {% endif %};;
   }
+#}
+
+#video_view{
+  measure: num_platform_video_views {
+    hidden: yes
+    description: "Number of times a video is viewed"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+  }
+
+  measure: num_platform_video_views_mtd {
+    hidden: yes
+    description: "Number of times a video is viewed - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_platform_video_views {
-    label: "# D Platform Video Views"
+    label: "# Video View"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of platform video views. This measure is updated by Period Component parameter."
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of platform video views. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -624,12 +436,29 @@ view: paid_marketing_performance {
         ${num_platform_video_views}
       {% endif %};;
   }
+#}
+
+#video_view_75{
+  measure: num_platform_video_views_75 {
+    hidden: yes
+    description: "Number of times a video is 75% viewed"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS_75" ;;
+  }
+
+  measure: num_platform_video_views_75_mtd {
+    hidden: yes
+    description: "Number of times a video is 75% viewed - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS_75" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_platform_video_views_75 {
-    label: "# D Platform 75% Video Views"
+    label: "# 75% Video View"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic sum of platform 75% video views. This measure is updated by Period Component parameter."
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of platform 75% video views. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -638,12 +467,61 @@ view: paid_marketing_performance {
         ${num_platform_video_views_75}
       {% endif %};;
   }
+#}
+
+#touchpoint{
+  measure: touchpoints {
+    hidden: yes
+    description: "Sum of Touchpoints"
+    type: sum
+    sql: ${TABLE}."NUM_TOUCHPOINTS" ;;
+  }
+
+  measure: touchpoints_mtd {
+    hidden: yes
+    description: "Sum of Touchpoints - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_TOUCHPOINTS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_touchpoints {
+    label: "# Touchpoint"
+    type: number
+    group_label: "Conversions"
+    description: "Dynamic sum of touchpoints. This measure is updated by Metric Aggregation Level parameter.
+    This metric can be used to define webinar or event registrants."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${touchpoints_mtd}
+      {% else %}
+        ${touchpoints}
+      {% endif %};;
+  }
+#}
+
+#download{
+  measure: downloads {
+    hidden: yes
+    description: "Sum of Downloads"
+    type: sum
+    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+  }
+
+  measure: downloads_mtd {
+    hidden: yes
+    description: "Sum of Downloads - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_downloads {
-    label: "# D Download"
+    label: "# Download"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of download. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Dynamic count of download. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -651,14 +529,30 @@ view: paid_marketing_performance {
       {% else %}
         ${downloads}
       {% endif %};;
-    value_format_name: decimal_1
+  }
+#}
+
+#prospect{
+  measure: num_prospects {
+    hidden: yes
+    description: "Count of Prospect created"
+    type: sum
+    sql: ${TABLE}."NUM_PROSPECTS" ;;
+  }
+
+  measure: num_prospects_mtd {
+    hidden: yes
+    description: "Count of Prospect created - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_PROSPECTS" ;;
+    filters: [mtd_flag: "yes"]
   }
 
   measure: d_num_prospects {
-    label: "# D Prospect"
+    label: "# Prospect"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of prospect created. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Dynamic count of prospect created. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -668,12 +562,29 @@ view: paid_marketing_performance {
       {% endif %};;
     value_format_name: decimal_1
   }
+#}
+
+#mql{
+  measure: num_marketing_qualified {
+    hidden: yes
+    description: "Count of Marketing Qualified Leads"
+    type: sum
+    sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
+  }
+
+  measure: num_marketing_qualified_mtd {
+    hidden: yes
+    description: "Count of Marketing Qualified Leads - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_num_marketing_qualified {
-    label: "# D MQL"
+    label: "# MQL"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of marketing qualified leads. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Dynamic count of marketing qualified leads. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -683,12 +594,29 @@ view: paid_marketing_performance {
       {% endif %};;
     value_format_name: decimal_1
   }
+#}
+
+#demo{
+  measure: num_demo_occurred {
+    hidden: yes
+    description: "Count of Demos Occurred"
+    type: sum
+    sql: ${TABLE}."NUM_DEMO_OCCURRED" ;;
+  }
+
+  measure: num_demo_occurred_mtd {
+    hidden: yes
+    description: "Count of Demos Occurred - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_DEMO_OCCURRED" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_num_demo_occurred {
-    label: "# D Demo Occurred"
+    label: "# Demo"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of demos Occurred. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Dynamic count of demos Occurred. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -698,12 +626,29 @@ view: paid_marketing_performance {
       {% endif %};;
     value_format_name: decimal_1
   }
+#}
+
+#swl{
+  measure: num_sales_working {
+    hidden: yes
+    description: "Count of Sales Working Leads"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_WORKING" ;;
+  }
+
+  measure: num_sales_working_mtd {
+    hidden: yes
+    description: "Count of Sales Working Leads - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_WORKING" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_num_sales_working {
-    label: "# D SWL"
+    label: "# SWL"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of sales working leads. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Dynamic count of sales working leads. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -713,12 +658,29 @@ view: paid_marketing_performance {
       {% endif %};;
     value_format_name: decimal_1
   }
+#}
+
+#sqo{
+  measure: num_sales_qualified {
+    hidden: yes
+    description: "Count of Sales Qualified Opportunities"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
+  }
+
+  measure: num_sales_qualified_mtd {
+    hidden: yes
+    description: "Count of Sales Qualified Opportunities - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_num_sales_qualified {
-    label: "# D SQO"
+    label: "# SQO"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of sales qualified opportunities. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Dynamic count of sales qualified opportunities. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -728,12 +690,29 @@ view: paid_marketing_performance {
       {% endif %};;
     value_format_name: decimal_1
   }
+#}
+
+#closed_won{
+  measure: num_closed_won {
+    hidden: yes
+    description: "Count of Closed Won Opportunities"
+    type: sum
+    sql: ${TABLE}."NUM_CLOSED_WON" ;;
+  }
+
+  measure: num_closed_won_mtd {
+    hidden: yes
+    description: "Count of Closed Won Opportunities - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_CLOSED_WON" ;;
+    filters: [mtd_flag: "yes"]
+  }
 
   measure: d_num_closed_won {
-    label: "# D Closed Won"
+    label: "# Closed Won"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of closed won opportunities. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Dynamic count of closed won opportunities. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -743,65 +722,192 @@ view: paid_marketing_performance {
       {% endif %};;
     value_format_name: decimal_1
   }
+#}
 
-  #####################
-  #--COST PER METRIC--#
-  #####################
+#pipeline_arr_generated{
+  measure: pipeline_arr_generated {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
+    type: sum
+    sql:${TABLE}."PIPELINE_ARR_GENERATED" ;;
+  }
 
+  measure: pipeline_arr_generated_mtd {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
+    type: sum
+    sql:${TABLE}."PIPELINE_ARR_GENERATED" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_pipeline_arr_generated {
+    label: "$ Pipeline ARR Generated"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual. This measure is updated by Metric Aggregation Level parameter."
+    group_label: "Revenues"
+    type: number
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${pipeline_arr_generated_mtd}
+      {% else %}
+        ${pipeline_arr_generated}
+      {% endif %};;
+    value_format_name: usd_0
+  }
+#}
+
+#pipeline_arr_open{
+  measure: pipeline_arr_open {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    type: sum
+    sql:${TABLE}."PIPELINE_ARR_OPEN" ;;
+  }
+
+  measure: pipeline_arr_open_mtd {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    type: sum
+    sql:${TABLE}."PIPELINE_ARR_OPEN" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_pipeline_arr_open {
+    label: "$ Pipeline ARR Open"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual). This measure is updated by Metric Aggregation Level parameter."
+    group_label: "Revenues"
+    type: number
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${pipeline_arr_open_mtd}
+      {% else %}
+        ${pipeline_arr_open}
+      {% endif %};;
+    value_format_name: usd_0
+  }
+#}
+
+#closed_won_arr_forecast{
+  measure: closed_won_arr_forecast {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    type: sum
+    sql:${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
+  }
+
+  measure: closed_won_arr_forecast_mtd {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    type: sum
+    sql:${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_closed_won_arr_forecast {
+    label: "$ Forecasted Closed Won ARR"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities This measure is updated by Metric Aggregation Level parameter."
+    group_label: "Revenues"
+    type: number
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${closed_won_arr_forecast_mtd}
+      {% else %}
+        ${closed_won_arr_forecast}
+      {% endif %};;
+    value_format_name: usd_0
+  }
+#}
+
+#estimated_sqo_arr_forecast{
+  measure: estimated_sqo_arr_forecast {
+    hidden: yes
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    type: sum
+    sql:${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
+  }
+
+  measure: estimated_sqo_arr_forecast_mtd {
+    hidden: yes
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    type: sum
+    sql:${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_estimated_sqo_arr_forecast {
+    label: "$ Estimated ARR Forecast"
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won. This measure is updated by Metric Aggregation Level parameter."
+    group_label: "Revenues"
+    type: number
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${estimated_sqo_arr_forecast_mtd}
+      {% else %}
+        ${estimated_sqo_arr_forecast}
+      {% endif %};;
+    value_format_name: usd_0
+  }
+#}
+
+#cost_per_metrics{
   measure: CPC {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_clicks},0) ;;
-    value_format: "$###,###.00"
+    value_format_name: usd
   }
 
   measure: CPM {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF((${d_impressions}/1000),0) ;;
-    value_format: "$###,###.00"
+    value_format_name: usd
   }
 
-  measure: cost_per_platform_engagement {
+  measure: cost_per_engagement {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_platform_engagements},0) ;;
-    value_format: "$###,###.00"
+    value_format_name: usd
   }
 
   measure: cost_per_platform_form_submission {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_platform_form_submissions},0) ;;
-    value_format: "$###,###.00"
+    value_format_name: usd
   }
 
-  measure: cost_per_platform_video_view {
+  measure: cost_per_video_view {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_platform_video_views},0) ;;
-    value_format: "$###,###.00"
+    value_format_name: usd
   }
 
-  measure: cost_per_platform_video_view_75 {
+  measure: cost_per_video_view_75 {
+    label: "Cost per 75% Video View"
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_platform_video_views_75},0) ;;
-    value_format: "$###,###.00"
+    value_format_name: usd
   }
 
   measure: cost_per_download {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_downloads},0) ;;
-    value_format: "$###,###.00"
+    value_format: "$#,##0.0"
   }
 
   measure: cost_per_prospect {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_prospects},0) ;;
-    value_format: "$###,###.00"
+    value_format: "$#,##0.0"
   }
 
   measure: cost_per_mql {
@@ -809,15 +915,14 @@ view: paid_marketing_performance {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_marketing_qualified},0) ;;
-    value_format: "$###,###.00"
+    value_format: "$#,##0.0"
   }
 
-  measure: cost_per_demo_occurred {
-    label: "Cost per Demo Occurred"
+  measure: cost_per_demo {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_demo_occurred},0) ;;
-    value_format: "$###,###.00"
+    value_format: "$#,##0.0"
   }
 
   measure: cost_per_swl {
@@ -825,7 +930,7 @@ view: paid_marketing_performance {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_working},0) ;;
-    value_format: "$###,###.00"
+    value_format: "$#,##0.0"
   }
 
   measure: cost_per_sqo {
@@ -833,53 +938,52 @@ view: paid_marketing_performance {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_qualified},0) ;;
-    value_format: "$###,###.00"
+    value_format: "$#,##0.0"
   }
 
   measure: cost_per_closed_won {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_closed_won},0) ;;
-    value_format: "$###,###.00"
+    value_format: "$#,##0.0"
   }
+#}
 
-  ############
-  #--RATIOS--#
-  ############
-
+#ratios{
   measure: CTR {
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_2
+    value_format_name: percent_1
     sql: ${d_clicks}/NULLIF(${d_impressions},0) ;;
   }
 
   measure: engagement_rate {
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_2
+    value_format_name: percent_1
     sql: ${d_platform_engagements}/NULLIF(${d_impressions},0) ;;
   }
 
   measure: video_view_rate {
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_2
+    value_format_name: percent_1
     sql: ${d_platform_video_views}/NULLIF(${d_impressions},0) ;;
   }
   measure: 75_video_view_rate {
+    label: "75% Video View Rate"
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_2
+    value_format_name: percent_1
     sql: ${d_platform_video_views_75}/NULLIF(${d_impressions},0) ;;
   }
 
   measure: click_to_prospect {
-    label: "% Click to Prospects Created"
+    label: "% Click to Prospect"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_prospects} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: click_to_mql {
@@ -887,15 +991,15 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: click_to_demo_occurred {
-    label: "% Click to Demo Occurred"
+    label: "% Click to Demo"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: click_to_swl {
@@ -903,7 +1007,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: click_to_sqo {
@@ -911,7 +1015,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: click_to_closed_won {
@@ -919,15 +1023,15 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: prospect_created_to_mql {
-    label: "% Prospects Created to MQL"
+    label: "% Prospect to MQL"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_num_prospects}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: mql_to_swl {
@@ -935,15 +1039,15 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: mql_to_demo_occurred {
-    label: "% MQL to Demo Occurred"
+    label: "% MQL to Demo"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: sqo_to_closed_won {
@@ -951,7 +1055,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: mql_to_sqo {
@@ -959,15 +1063,15 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: demo_occurred_to_sqo {
-    label: "% Demo Occurred to SQO"
+    label: "% Demo to SQO"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo_occurred}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: swl_to_sqo {
@@ -975,7 +1079,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_working}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: mql_to_closed_won {
@@ -983,14 +1087,32 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: demo_occurred_to_closed_won {
-    label: "% Demo Occurred to Closed Won"
+    label: "% Demo to Closed Won"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_demo_occurred}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
+
+  measure: touchpoint_to_swl {
+    label: "% Touchpoint to SWL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_working} / nullif(${d_touchpoints}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: download_to_swl {
+    label: "% Download to SWL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_working} / nullif(${d_downloads}, 0) ;;
+    value_format_name: percent_1
+  }
+#}
+#}
 }
