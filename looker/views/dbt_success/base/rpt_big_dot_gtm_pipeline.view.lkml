@@ -394,7 +394,7 @@ view: rpt_big_dot_gtm_pipeline {
     group_label: "Opportunity Measures"
     description: "Sum of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
     type: sum
-    sql: ${TABLE}.count_opportunities_total_with_call_tracker ;;
+    sql: ${TABLE}.count_opportunities_with_product_match ;;
     drill_fields: [detail*]
   }
 
@@ -402,7 +402,7 @@ view: rpt_big_dot_gtm_pipeline {
     group_label: "Opportunity Measures"
     description: "Sum of associated opportunities with an is_won value of TRUE; only for opps with line items match a Product Code to the course"
     type: sum
-    sql: ${TABLE}.count_opportunities_won_with_call_tracker ;;
+    sql: ${TABLE}.count_opportunities_won_with_product_match ;;
     drill_fields: [detail*]
   }
 
