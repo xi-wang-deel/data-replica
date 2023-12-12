@@ -21,6 +21,7 @@ with final as (
         -- Strings
         organization_name,
         csm,
+        credit_owner,
         actor_email,
         granted_reason,
 

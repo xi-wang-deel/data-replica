@@ -21,6 +21,7 @@ with final as (
         -- Strings
         orgs.name as organization_name,
         orgs.csm,
+        chart.name as credit_owner,
         users.email as actor_email,
         events.payload['reason']::text as granted_reason,
         events.type,
@@ -39,6 +40,8 @@ with final as (
             on events.actor_id = users.user_id
         left join {{ ref('dim_organization') }} as orgs
             on events.payload['organizationId'] = orgs.organization_id
+        left join {{ ref('int_deel_engage_deel_org_chart')}} as chart
+            on users.email = chart.deel_work_email
     where events.type = 'deel_credits.granted'
 )
 
