@@ -27,9 +27,8 @@ with final as (
         -- Numerics
         credit_amount,
 
-        -- Dates
-        created_month,
-        created_date
+        -- Timestamps
+        created_at
 
     from {{ ref('int_deel_billing_credits_in') }}
 )

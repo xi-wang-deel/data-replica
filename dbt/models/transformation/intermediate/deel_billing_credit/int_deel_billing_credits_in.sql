@@ -28,9 +28,8 @@ with final as (
         -- Numerics
         events.payload['amount'] as credit_amount,
 
-        -- Dates
-        date_trunc('month', events.created_at)::date as created_month,
-        events.created_at::date as created_date,
+        -- Timestamps
+        events.created_at as created_at,
 
         -- Semi-structured data
         events.payload as detailed_payload
@@ -40,9 +39,7 @@ with final as (
             on events.actor_id = users.user_id
         left join {{ ref('dim_organization') }} as orgs
             on events.payload['organizationId'] = orgs.organization_id
-    where
-        true
-        and events.type = 'deel_credits.granted'
+    where events.type = 'deel_credits.granted'
 )
 
 select *
