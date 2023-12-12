@@ -13,7 +13,7 @@ with final as (
         currency,
         credit_base_rate,
         debit_base_rate,
-        date,
+        to_date(date, 'DD-MON-YY') as date,
         updated_at
     from {{ source('api', 'interest_rates') }}
 )
