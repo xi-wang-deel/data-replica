@@ -251,11 +251,11 @@ models:
 
   - name: fact_hris_termination_steps
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-      
-      Slack Channel ID: C0609TD9C6N      
+      Data Owner: Orest Tokovenko, Platform & HR
 
-      DEV Owner: 
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: N/A
 
       Fact model with information on each termination step
 
