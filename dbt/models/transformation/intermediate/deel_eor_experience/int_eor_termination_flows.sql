@@ -167,7 +167,7 @@ base_termination_flows as (
         termination_flows.resignation_step__confirmed_at,
         termination_flows.end_details_step__confirmed_at,
         termination_flows.offboarding_payments_step__confirmed_at,
-        termination_flows.documents_step__confirmed_at,
+        coalesce(termination_flows.documents_step__confirmed_at, termination_flows.employee_sign_off__confirmed_at) as documents_step__confirmed_at,
         termination_flows.unenrollment_step__confirmed_at,
         termination_flows.off_cycle_step__confirmed_at,
         termination_flows.fee_and_adjustments_step__confirmed_at,
