@@ -38,6 +38,11 @@ view: deel_hr_workflow_executions {
     sql: ${TABLE}."NAME" ;;
   }
 
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
   dimension: oid {
     type: string
     sql: ${TABLE}."OID" ;;
