@@ -111,12 +111,6 @@ view: time_off_activity {
     drill_fields: [detail*]
   }
 
-  measure: count_organizations {
-    type: count_distinct
-    sql: ${organization_id} ;;
-    drill_fields: [organization_id]
-  }
-
 #}
 
 }
