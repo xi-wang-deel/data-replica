@@ -367,7 +367,7 @@ view: salesforce_opportunities {
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
-      is_won: "No"]
+      stage_name: "Closed Lost"]
   }
 
   measure: num_opportunities_mtd {
