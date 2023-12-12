@@ -157,7 +157,11 @@ The amount of Deel Billing Credits issued to client
 {% enddocs %}
 
 {% docs int_deel_billing_credits_in__csm %}
-"User name of the CSM agent/team"
+User name of the CSM agent/team
+{% enddocs %}
+
+{% docs int_deel_billing_credits_in__credit_owner %}
+Person responsible for selected Deel Billing Credits issued to client 
 {% enddocs %}
 
 {% docs int_deel_billing_credits_in__detailed_payload %}

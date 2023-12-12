@@ -1084,6 +1084,10 @@ models:
         description: |
           {{ doc("int_deel_billing_credits_in__csm") }}
 
+      - name: credit_owner
+        description: |
+          {{ doc("int_deel_billing_credits_in__credit_owner") }}
+
       - name: detailed_payload
         description: |
           {{ doc("int_deel_billing_credits_in__detailed_payload") }}
