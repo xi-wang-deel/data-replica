@@ -36,7 +36,6 @@ closed_won as (
     from {{ ref('salesforce_opportunities') }}
     where
         gp_quantity is not null
-        and product_code_list not like '%|%'
         and closed_won_date >= '2023-06-01'
     group by 1
 ),
