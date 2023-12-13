@@ -1,0 +1,1117 @@
+version: 2
+
+models:
+
+  - name: dim_gp_countries
+    description: |
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Country level dimension table for GP
+    columns:
+      - name: alpha_2
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_employee_payroll_cycles
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Active employees in each payroll cycle and whether they have their payment request completed 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_employee_payroll_cycles__unique_key") }}
+        test: 
+         - unique
+         - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_employee_payroll_cycles__contract_oid") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payroll_legal_entity_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_employee_payroll_cycles__contract_type_main") }}
+
+      - name: has_payment_request_completed
+        description: |
+          {{ doc("fact_employee_payroll_cycles__has_payment_request_completed") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__cycle_start_date") }}
+
+      - name: pay_cycle_due_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__pay_cycle_due_date") }}
+
+      - name: payment_request_completed_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_completed_at") }}
+      
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__first_payroll_submitted_at") }}
+
+      - name: payment_request_created_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_created_at") }}
+
+      - name: payment_request_initiated_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_initiated_at") }}
+
+      - name: payment_request_execution_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_execution_date") }}
+
+      - name: payment_request_max_arrival_time
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}
+
+  - name: fact_payroll_cycles
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        SOT fact table with payroll cycles data for GP, EOR and PEO payroll. 
+        Some dimensions are specific to each type of payroll and are explicitly identified by name. 
+        This table is at the payroll event ID granularity, so other tables can contain payroll cycle information at other granularity. 
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: icp_id
+        description: |
+          {{ doc("fact_payroll_cycles__icp_id") }}
+
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_calendar_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_legal_entity_id") }}
+
+      - name: payroll_schedule_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_schedule_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_settings_id") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_state") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_type") }}
+
+      - name: days_till_expected_payroll_approval
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payroll_approval") }}
+
+      - name: days_till_expected_payroll_publishing
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payroll_publishing") }}
+
+      - name: days_till_expected_payroll_submission
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payroll_submission") }}
+
+      - name: days_till_expected_payslip_published
+        description: |
+          {{ doc("fact_payroll_cycles__days_till_expected_payslip_published") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("fact_payroll_cycles__experience_type") }}
+
+      - name: hours_between_prm_uploaded_to_published
+        description: |
+          {{ doc("fact_payroll_cycles__hours_between_prm_uploaded_to_published") }}
+
+      - name: hours_between_published_to_approved
+        description: |
+          {{ doc("fact_payroll_cycles__hours_between_published_to_approved") }}
+
+      - name: hours_between_submitted_to_prm_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__hours_between_submitted_to_prm_uploaded") }}
+
+      - name: is_g2n_report_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_g2n_report_uploaded") }}
+
+      - name: is_gl_report_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_gl_report_uploaded") }}
+
+      - name: is_liabilities_report_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_liabilities_report_uploaded") }}
+
+      - name: is_liability_payment_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_liability_payment_uploaded") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("fact_payroll_cycles__is_payroll_entity_setting_active") }}
+
+      - name: is_salary_payment_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_salary_payment_uploaded") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("fact_payroll_cycles__is_soft_gp_enabled") }}
+
+      - name: payroll_approval_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_approval_datediff") }}
+
+      - name: payroll_approval_status
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_approval_status") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_event_type") }}
+
+      - name: payroll_publishing_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_publishing_datediff") }}
+
+      - name: payroll_publishing_status
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_publishing_status") }}
+
+      - name: payroll_submission_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_submission_datediff") }}
+
+      - name: payroll_submission_status
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_submission_status") }}
+
+      - name: payslip_published_datediff
+        description: |
+          {{ doc("fact_payroll_cycles__payslip_published_datediff") }}
+
+      - name: payslip_publishing_status
+        description: |
+          {{ doc("fact_payroll_cycles__payslip_publishing_status") }}
+
+      - name: calendar_updated_at
+        description: |
+          {{ doc("fact_payroll_cycles__calendar_updated_at") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_payroll_cycles__cycle_start_date") }}
+
+      - name: expected_pay_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_pay_date") }}
+
+      - name: expected_payment_receipt_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payment_receipt_date") }}
+
+      - name: expected_payroll_approval_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_approval_date") }}
+
+      - name: expected_payroll_funding_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_funding_date") }}
+
+      - name: expected_payroll_publishing_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_publishing_date") }}
+
+      - name: expected_payroll_submission_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payroll_submission_date") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_payslips_published_date") }}
+
+      - name: first_payroll_approved_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_approved_at") }}
+
+      - name: first_payroll_prm_uploaded_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_prm_uploaded_at") }}
+
+      - name: first_payroll_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_published_at") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_submitted_at") }}
+
+      - name: first_payslip_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payslip_published_at") }}
+
+      - name: last_payroll_approved_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_approved_at") }}
+
+      - name: last_payroll_prm_uploaded_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_prm_uploaded_at") }}
+
+      - name: last_payroll_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_published_at") }}
+
+      - name: last_payroll_submitted_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_submitted_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payslip_published_at") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_event_created_at") }}
+
+  - name: payroll_packages
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        SOT table with information about payroll package for GP, EOR and PEO at payroll package ID granularity.
+        This table is at the payroll package ID granularity, so other tables can contain payroll package information at other granularity. 
+
+    columns:
+      - name: payroll_package_id
+        description: |
+          {{ doc("payroll_packages__payroll_package_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: gp_gl_template_id
+        description: |
+          {{ doc("payroll_packages__gp_gl_template_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("payroll_packages__icp_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("payroll_packages__legal_entity_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("payroll_packages__payroll_settings_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("payroll_packages__uploader_id") }}
+
+      - name: country
+        description: |
+          {{ doc("payroll_packages__country") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("payroll_packages__cycle_type") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("payroll_packages__experience_type") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("payroll_packages__has_embedded_payroll_enabled") }}
+
+      - name: is_correction
+        description: |
+          {{ doc("payroll_packages__is_correction") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("payroll_packages__is_payroll_entity_setting_active") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("payroll_packages__is_soft_gp_enabled") }}
+
+      - name: number_of_employees
+        description: |
+          {{ doc("payroll_packages__number_of_employees") }}
+
+      - name: number_of_payslips
+        description: |
+          {{ doc("payroll_packages__number_of_payslips") }}
+
+      - name: package_type
+        description: |
+          {{ doc("payroll_packages__package_type") }}
+
+      - name: payroll_event_external_reference
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_reference") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_type") }}
+
+      - name: upload_status
+        description: |
+          {{ doc("payroll_packages__upload_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("payroll_packages__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("payroll_packages__deleted_at") }}
+
+      - name: first_payroll_approved_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_approved_at") }}
+
+      - name: first_payroll_prm_uploaded_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_prm_uploaded_at") }}
+
+      - name: first_payroll_published_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_published_at") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_submitted_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("payroll_packages__published_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("payroll_packages__updated_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("payroll_packages__uploaded_at") }}
+
+      - name: work_cycle_end_date
+        description: |
+          {{ doc("payroll_packages__work_cycle_end_date") }}
+
+      - name: work_cycle_start_date
+        description: |
+          {{ doc("payroll_packages__work_cycle_start_date") }}
+
+  - name: gross_to_net_payroll_report_items
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+      
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the Gross to Net Payroll Report Items in the Analytics database.
+
+    columns:
+      - name: g2n_report_item_id
+        description: 'Unique key for each row'
+        tests:
+          - unique
+          - not_null
+
+  - name: gross_to_net_payroll_reports
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+      
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the Gross to Net Payroll Report data in the Analytics database.
+
+    columns:
+      - name: g2n_report_id
+        description: 'Unique key for each row'
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_payslips
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing payslips for EOR, GP, PEO and HRIS contracts in the Analytics database.
+
+    columns:
+      - name: payslip_id
+        description: |
+          {{ doc("deel_public__payslips_payslip_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: 'Foreign key for multiple models. It is the contract OID'
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("deel_public__payslips_payroll_package_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public__payslips_eor_contract_id") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("deel_public__payslips_employee_profile_id") }}
+
+      - name: global_payroll_details_id
+        description: |
+          {{ doc("deel_public__payslips_global_payroll_details_id") }}
+
+      - name: global_payroll_contract_id
+        description: |
+          {{ doc("deel_public__payslips_global_payroll_contract_id") }}
+
+      - name: rejected_by_user_id
+        description: |
+          {{ doc("deel_public__payslips_rejected_by_user_id") }}
+
+      - name: uploader_user_id
+        description: |
+          {{ doc("deel_public__payslips_uploader_user_id") }}
+
+      - name: published_by
+        description: |
+          {{ doc("deel_public__payslips_published_by") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("deel_public__payslips_from_date") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("deel_public__payslips_to_date") }}
+
+      - name: filename
+        description: |
+          {{ doc("deel_public__payslips_filename") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__payslips_status") }}
+
+      - name: rejected_reason
+        description: |
+          {{ doc("deel_public__payslips_rejected_reason") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public__payslips_rejected_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("deel_public__payslips_uploaded_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("deel_public__payslips_published_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__payslips_created_at") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("deel_public__payslips_payroll_event_external_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("deel_public__payslips_peo_contract_id") }}
+
+      - name: hris_contract_id
+        description: |
+          {{ doc("deel_public__payslips_hris_contract_id") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("deel_public__payslips_payroll_event_external_type") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payslips_published_date") }}
+
+      - name: payslip_type
+        description: |
+          {{ doc("fact_payslips__payslip_type") }}
+
+      - name: payslip_publishing_status
+        description: |
+          {{ doc("fact_payslips__payslip_publishing_status") }}
+
+      - name: bot_approved_at
+        description: |
+          {{ doc("fact_payslips__bot_approved_at") }}
+
+      - name: manual_approved_at
+        description: |
+          {{ doc("fact_payslips__manual_approved_at") }}
+
+      - name: last_published_payslip_uploaded_at
+        description: |
+          {{ doc("fact_payslips__last_published_payslip_uploaded_at") }}
+
+      - name: payslip_publishing_datediff
+        description: |
+          {{ doc("fact_payslips__payslip_publishing_datediff") }}
+
+      - name: days_till_expected_payslip_publishing
+        description: |
+          {{ doc("fact_payslips__days_till_expected_payslip_publishing") }}
+
+  - name: data_changes_management_logs
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+      
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the data change management data in the Analytics database. This dataset is used to power the Looker data change management explore.
+
+    columns:
+      - name: change_log_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__change_log_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: employment_country_code
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__employment_country_code") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__legal_entity_name") }}
+
+      - name: employee_contract_oid
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__employee_contract_oid") }}
+
+      - name: data_point_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__data_point_id") }}
+
+      - name: sync_user_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__sync_user_id") }}
+
+      - name: is_checked_by_prm
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_checked_by_prm") }}
+
+      - name: is_important
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_important") }}
+
+      - name: is_integrated_api
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_integrated_api") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__created_at") }}
+
+      - name: audit_clk_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__audit_clk_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__updated_at") }}
+
+      - name: last_checked_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__last_checked_at") }}
+
+      - name: data_changed_in_table
+        description: |
+          {{ doc("data_changes_management_logs__data_changed_in_table") }}
+
+  - name: payroll_qa_flags
+    description: |
+      Data Owner: Joao Ducatti, Payroll and GP Team
+      
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Dev Owner: TBD
+
+      This model is for storing the source records for the deel_payroll_qa flags database
+
+    columns:
+
+      - name: unique_key
+        description: |
+          Unique Key generated using dbt_utils.generate_surrogate_key macro with fields calendar_date and flag_id
+        tests:
+          - unique
+          - not_null
+
+      - name: flag_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__public_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__legal_entity_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__payroll_event_id") }}
+
+      - name: runs_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__runs_id") }}
+
+      - name: eor_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__eor_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__icp_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_payroll_qa_flags__contract_oid") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_payroll_qa_flags__country") }}
+
+      - name: flag_description
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_description") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_payroll_qa_flags__contract_type") }}
+
+      - name: flag_type
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_type") }}
+
+      - name: qa_type
+        description: |
+          {{ doc("deel_payroll_qa_flags__qa_type") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("deel_payroll_qa_flags__employee_name") }}
+
+      - name: target
+        description: |
+          {{ doc("deel_payroll_qa_flags__target") }}
+
+      - name: aggregator_alias
+        description: |
+          {{ doc("deel_payroll_qa_flags__aggregator_alias") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("deel_payroll_qa_flags__legal_entity_name") }}
+
+      - name: flag_status
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_status") }}
+
+      - name: count_daily_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_daily_active_gp_contracts") }}
+
+      - name: count_daily_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_daily_active_eor_contracts") }}
+
+      - name: count_weekly_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_weekly_active_gp_contracts") }}
+
+      - name: count_weekly_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_weekly_active_eor_contracts") }}
+
+      - name: count_monthly_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_monthly_active_gp_contracts") }}
+
+      - name: count_monthly_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_monthly_active_eor_contracts") }}
+
+      - name: lock_date
+        description: |
+          {{ doc("deel_payroll_qa_flags__lock_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__deleted_at") }}
+
+  - name: dim_integration_steps_logs
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: 
+
+      Dim model of integration steps logs. Shows the integration steps of onboarding process
+
+    columns:
+      - name: integration_steps_logs_id
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_steps_logs_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: entity_id
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__entity_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__contract_oid") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_name") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__entity_name") }}
+
+      - name: response
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__response") }}
+
+      - name: integration_step
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_step") }}
+
+      - name: integration_status
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_status") }}
+
+      - name: message
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__message") }}
+
+      - name: integration_at
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_at") }}
+
+      - name: checked_at
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__checked_at") }}
+
+  - name: payroll_support_messages
+    description: |
+      Data Owner: Elijah Evans, Payroll Data
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the Payroll Communication Center support message data from PCC in the Analytics database. 
+      It joins together messages and support requests.
+
+    columns:
+      - name: payroll_support_request_message_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_deel_employment_employments
+    description: |
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Dev Owner: GP & EOR
+      
+      Employment level table storing current state of all gp employees
+
+    columns:
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        tests:
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__contract_status") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("deel_employment_payroll_settings__is_active") }}
+
+      - name: is_registered_by_icp
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__is_registered_by_icp") }}
+
+      - name: is_onboarding_integrated_api
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__is_onboarding_integrated_api") }}
+
+      - name: eor_expected_pay_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__eor_expected_pay_date") }}
+
+      - name: eor_pay_day
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__eor_pay_day") }}          
+
+      - name: starter_cycle_start_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__starter_cycle_start_date") }}
+
+      - name: leaver_cycle_start_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__leaver_cycle_start_date") }}
+
+      - name: first_cycle_generated_start_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__first_cycle_generated_start_date") }}
+
+      - name: last_cycle_generated_start_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__last_cycle_generated_start_date") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__last_payment_at") }}          
+
+      - name: registered_by_icp_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__registered_by_icp_date") }}    
+
+  - name: dim_deel_employment_entities
+    description: |
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
+    
+      Dev Owner: GP & EOR
+
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment__entities__payroll_legal_entity_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment__entities__payroll_legal_entity_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment__entities__icp_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_employment__entities__organization_id") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("deel_employment__entities__cycle_type") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("deel_employment__entities__legal_entity_name") }}
+
+      - name: country_code
+        description: |
+          {{ doc("deel_employment__entities__country_code") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("deel_employment__entities__payment_method") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("deel_employment__entities__is_payroll_entity_setting_active") }}
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("deel_employment__entities__is_payroll_entity_active") }}
+
+      - name: switched_to_deel_payment_at
+        description: |
+          {{ doc("deel_employment__entities__switched_to_deel_payment_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment__entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment__entities__updated_at") }}
+
+  - name: payroll_settings_and_schedules
+    description: |
+      Data Owner: Maciej Szturo
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dev Owner: GP & EOR
+
+      Table contains information about payroll settings and schedules per each ICP.
+
+    columns:
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment__payroll_settings__payroll_settings_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment__payroll_settings__icp_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment__payroll_settings__payroll_legal_entity_id") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("deel_employment__payroll_settings__experience_type") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("deel_employment__payroll_settings__cycle_type") }}
+
+      - name: lock_days_in_month
+        description: |
+          {{ doc("deel_employment__payroll_settings__lock_days_in_month") }}
+
+      - name: pay_days_in_month
+        description: |
+          {{ doc("deel_employment__payroll_settings__pay_days_in_month") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("deel_employment__payroll_settings__has_embedded_payroll_enabled") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("deel_employment__payroll_settings__is_payroll_entity_setting_active") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment__payroll_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment__payroll_settings__updated_at") }}
