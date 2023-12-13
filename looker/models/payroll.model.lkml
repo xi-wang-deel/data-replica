@@ -332,6 +332,20 @@ explore: dim_gp_employments {
     sql_where:  ${fact_hris_termination_details.type} = 'GLOBAL_PAYROLL' ;;
   }
 
+  join: gross_to_net_payroll_reports {
+    view_label: "G2N"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${gross_to_net_payroll_reports.client_legal_entity_id} ;;
+  }
+
+  join: gross_to_net_payroll_report_items {
+    view_label: "G2N Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gross_to_net_payroll_reports.g2n_report_id} = ${gross_to_net_payroll_report_items.g2n_report_id} ;;
+  }
+
 }
 
 explore: fact_gp_employments_activity {
