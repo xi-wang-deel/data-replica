@@ -17,7 +17,8 @@ with withdrawals_revenues as (
         sum(iff(revenue_stream_id = 26, revenue_local_currency, 0)) as provider_variable_revenue,
         sum(iff(revenue_stream_id = 26, revenue_usd, 0)) as provider_variable_revenue_usd,
         sum(revenue_local_currency) as revenue_in_local_currency,
-        sum(revenue_usd) as revenue_in_usd
+        sum(revenue_usd) as revenue_in_usd,
+        div0(revenue_in_usd, revenue_in_local_currency) as fx_ratio
     from
         {{ ref('transactional_revenue') }}
     where
@@ -119,10 +120,11 @@ final as (
         t.financial_transaction_id as tms_financial_transaction_id,
         t.financial_account_id as tms_financial_account_id,
         p.payment_id as payment_id,
+        trx.card_transaction_id as card_transaction_id,
 
         -- Strings
         w.payment_method,
-        w.type,
+        iff(w.is_deel_card, cards.type, w.type) as type,
         w.withdrawal_custom_payment_method,
         iff(w.is_deel_card, trx.transaction_country, w.country) as withdrawal_country,
         iff(w.is_deel_card, cards.status, p.status) as status,
@@ -141,10 +143,10 @@ final as (
         iff(w.is_deel_card, 0, p.fees_exchange_fixed) as payment_exchange_fixed_revenue,
         iff(w.is_deel_card, 0, r.provider_variable_revenue) as provider_variable_revenue,
         iff(w.is_deel_card, 0, r.provider_variable_revenue_usd) as provider_variable_revenue_usd,
-        iff(r.revenue_in_local_currency > 0, p.fees_exchange_fixed * (r.revenue_in_usd / r.revenue_in_local_currency), 0)
+        iff(r.revenue_in_local_currency > 0, p.fees_exchange_fixed * r.fx_ratio, 0)
             as payment_exchange_fixed_revenue_usd,
         iff(w.is_deel_card, 0, p.fees_exchange_variable) as payment_exchange_variable_revenue,
-        iff(r.revenue_in_local_currency > 0, payment_exchange_variable_revenue * (r.revenue_in_usd / r.revenue_in_local_currency), 0)
+        iff(r.revenue_in_local_currency > 0, payment_exchange_variable_revenue * r.fx_ratio, 0)
             as payment_exchange_variable_revenue_usd,
         round(payment_exchange_variable_revenue / w.initial_withdrawal_amount, 4) as calculated_exchanged_variable_pct,
         --------------------------------------------------
@@ -152,7 +154,7 @@ final as (
         iff(
             w.is_deel_card, rcard.fx_deel_cards_revenue_usd,
             iff(
-                r.revenue_in_local_currency > 0, payment_fx_spread_revenue * (r.revenue_in_usd / r.revenue_in_local_currency),
+                r.revenue_in_local_currency > 0, payment_fx_spread_revenue * r.fx_ratio,
                 0
             )
         ) as payment_fx_spread_revenue_usd,
@@ -183,9 +185,6 @@ final as (
             when t.currency = 'USD' then (p.amount / (t.amount - t.fee))
             else t.provider_fx_rate
         end as provider_applied_rate,
-        case
-            when t.provider in ('dlocal') then t.provider_official_fx_rate
-        end as provider_live_rate,
         t.amount as total_cashout_lc,
         t.usd_amount as total_cashout_usd,
         case
@@ -193,6 +192,10 @@ final as (
             when p.currency != t.currency then payment_platform_conversion_live_rate
             else 1
         end as tms_conversion_live_rate,
+        case
+            when t.provider in ('dlocal') and t.provider_official_fx_rate is not null then t.provider_official_fx_rate
+            when t.provider in ('dlocal') then tms_conversion_live_rate
+        end as provider_live_rate,
         case
             when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_lc
             when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_lc, 6)
@@ -209,7 +212,7 @@ final as (
         iff(final_withdrawal_currency = t.currency, false, true) as is_provider_running_fx_conversion,
         case
             when p.currency = t.currency then 0
-            when t.provider = 'dlocal' then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0))
+            when t.provider = 'dlocal' then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
             when
                 t.provider in ('jpmorgan', 'revolut', 'paysend', 'payoneer')
                 then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
@@ -225,7 +228,7 @@ final as (
         end as calculated_provider_variable_fx_spread_pct,
         case
             when p.currency = t.currency then 0
-            when t.provider = 'dlocal' then p.amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+            when t.provider = 'dlocal' then p.amount * (1 / nullif(provider_live_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             when t.provider in ('wise', 'revolut') then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             else 0
         end as provider_fx_fee_diff_live_rate,
@@ -235,7 +238,11 @@ final as (
             when t.provider in ('wise', 'revolut') then p.amount * ((t.usd_amount / t.amount) - (1 / payment_platform_conversion_live_rate))
             else 0
         end as impact_diff_rate_platform_vs_tms,
-        iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) + rcard.revenue_in_usd as fintech_revenue_usd,
+        iff(
+            w.is_deel_card,
+            rcard.revenue_in_usd,
+            iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0)
+        ) as fintech_revenue_usd,
         (
             tms_provider_fixed_fee_usd
             + tms_provider_tax_fee_usd
