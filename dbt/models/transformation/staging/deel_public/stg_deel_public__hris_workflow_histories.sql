@@ -18,6 +18,7 @@ with final as (
 
         -- Strings
         name,
+        status,
 
         -- Timestamps
         execution_date,
