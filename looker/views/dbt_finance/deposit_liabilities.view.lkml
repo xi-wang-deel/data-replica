@@ -141,6 +141,18 @@ view: deposit_liabilities {
     description: "invoice amount converted to USD amount based current daily forex rates"
   }
 
+  dimension: contract_name {
+    type: string
+    sql: ${TABLE}.contract_name ;;
+    description: "Name of individual on the contract"
+  }
+
+  dimension: contract_status {
+    type: string
+    sql: ${TABLE}.contract_status ;;
+    description: "status of contract"
+  }
+
   dimension_group: transacted {
     type: time
     description: "transacted date"
