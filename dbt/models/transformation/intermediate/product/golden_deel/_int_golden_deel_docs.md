@@ -63,7 +63,7 @@ Usage level of travel insurance feature - % of active contracts with travel insu
 {% enddocs %}
 
 {% docs int_golden_deel__background_check_usage_level %}
-Usage level of background check feature - number of active contracts with performed background check; no_adoption = 0; adopted >0
+Usage level of background check feature - number of active contracts with performed background check in last 6 months; no_adoption = 0; adopted >0
 {% enddocs %}
 
 {% docs int_golden_deel__expenses_usage_level %}
@@ -80,6 +80,14 @@ Usage level of time off feature - % of active contracts (all except IC) with tim
 
 {% docs int_golden_deel__custom_field_usage_level %}
 Usage level of custom fields feature - % of active workers with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%
+{% enddocs %}
+
+{% docs int_golden_deel__benefits_usage_level %}
+Usage level of benefits feature - % of active contracts (EOR) with active benefits enrollment; no_adoption 0 contracts; early_adoption less than 3 contracts enrolled when active EOR contracts >= 5; adopted (at least 1 or 3) contracts enrolled when active EOR contracts (< 5 or >=5)
+{% enddocs %}
+
+{% docs int_golden_deel__misclassification_assessment_usage_level %}
+Usage level of misclassification assessment feature - % of active contracts (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
 {% enddocs %}
 
 {% docs int_golden_deel__workflows_threshold_definition %}
@@ -132,6 +140,14 @@ Definition of time_off threshold. Useful for reading historical data and checkin
 
 {% docs int_golden_deel__custom_field_threshold_definition %}
 Definition of custom_field threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__benefits_threshold_definition %}
+Definition of benefits threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__misclassification_assessment_threshold_definition %}
+Definition of misclassification_assessment threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
 {% docs int_golden_deel__active_ic_contracts %}
@@ -239,7 +255,7 @@ Number of active contracts with travel insurance
 {% enddocs %}
 
 {% docs int_golden_deel__active_contracts_with_background_check %}
-Number of active contracts that have background check done
+Number of active contracts that have background check done in the last 6 months
 {% enddocs %}
 
 {% docs int_golden_deel__active_contracts_with_expenses %}
@@ -252,6 +268,14 @@ Number of active contracts that have equity tracked
 
 {% docs int_golden_deel__active_contracts_with_time_off %}
 Number of active contracts that have time off request submitted
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_benefits %}
+Number of active contracts enrolled to any benefit
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_misclassification_assessment %}
+Number of active contracts with misclassification assessment in the last 12 months
 {% enddocs %}
 
 {% docs int_golden_deel__profiles_with_org_admin_role %}
@@ -302,8 +326,140 @@ Ratio of active contracts that have time off requests submitted out of all activ
 Ratio of active workers with at least one custom field value applied out of all active workers.
 {% enddocs %}
 
+{% docs int_golden_deel__pct_active_contracts_with_benefits %}
+Ratio of active EOR employees enrolled to at least one benefit out of all active EOR workers.
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_contracts_with_misclassification_assessment %}
+Ratio of active IC workers with misclassification assessment of all active IC workers.
+{% enddocs %}
+
 {% docs int_golden_deel__feature_points %}
 Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all tracked features
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_workflows %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_org_chart %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_deel_hr %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_roles %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_equipment %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_autopay %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_documents %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_travel_insurance %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_background_check %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_expenses %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_equity %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_time_off %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_custom_field %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_benefits %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_misclassification_assessment %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_gp %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_eor %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_peo %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_ic %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_ic_shielded %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_eor_with_mobility %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_hourly_eor %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_product_org_entities %}
+Points granted for CSMs due to product adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_ats %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_bookkeeping %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_calendar %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_company_communications %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_expense_management %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_hris %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_deel_engage %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_sso %}
+Points granted for CSMs due to integration adoption.
 {% enddocs %}
 
 {% docs int_golden_deel__product_points %}
