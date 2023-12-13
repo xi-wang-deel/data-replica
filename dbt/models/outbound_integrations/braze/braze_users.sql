@@ -114,7 +114,7 @@ changed_orgs_aggregated as (
                     '$update',
                     array_agg(
                         object_construct(
-                            '$identifier_key', 'profile_id',
+                            '$identifier_key', 'PROFILE_ID',
                             '$identifier_value', profile_id,
                             '$new_object',
                             object_delete(object_construct(*), 'CHANGE_TYPE', 'PROFILE_ID', 'USER_ID', 'EMAIL')
