@@ -251,12 +251,6 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."PAYMENT_PLATFORM_CONVERSION_LIVE_RATE" ;;
   }
 
-  dimension: payment_status {
-    type: string
-    description: "Status of the transaction"
-    sql: ${TABLE}."PAYMENT_STATUS" ;;
-  }
-
   dimension: provider_fixed_revenue {
     type: number
     group_label: " Local Currency"
@@ -426,12 +420,6 @@ view: contractor_withdrawals_fintech_margin {
     group_label: "IDs"
     description: "Withdrawal ID"
     sql: ${TABLE}."WITHDRAWAL_ID" ;;
-  }
-
-  dimension: withdrawal_status {
-    type: string
-    description: "Status of the withdrawal"
-    sql: ${TABLE}."WITHDRAWAL_STATUS" ;;
   }
 
   dimension: withdrawal_custom_payment_method {
