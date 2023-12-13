@@ -1122,9 +1122,6 @@ models:
       DEV Owner: Pay-out
 
       This table is for payments from payments.payment that are treasury transfer payments
-      
-      Note, at the current time there are two payment ids (3394105 and 3392151) that have numeric client_ref, but are TMS transfers. 
-      ENG is working on correcting this and given these records alphanumeric client_ref.
 
     columns:
       - name: payment_id
