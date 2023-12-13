@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'employment_payroll_event_id',
-    schema = 'deel_employment',
+    schema = 'payroll',
     tags = ['hourly']
   )
 }}

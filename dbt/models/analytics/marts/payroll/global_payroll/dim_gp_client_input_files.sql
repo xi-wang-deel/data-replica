@@ -5,8 +5,7 @@
     unique_key = 'client_payroll_input_file_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
-    tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
+    tags = ['hourly']
 ) }}
 
 with final as (
