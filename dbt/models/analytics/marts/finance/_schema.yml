@@ -4,7 +4,8 @@ version: 2
 models:
   - name: contractor_balances
     description: |
-      Data Owner: Daniel Horvath, Finance Team
+      Data Owner: Matt Chequers, Connectivity & Fintech Team
+      
       Slack Channel ID: C05BE04PLTF
 
       Description: Mart table for tracking contractor balances. Each row is either a pay-in or pay-out transaction.
@@ -20,6 +21,14 @@ models:
       - name: profile_id
         description: |
           {{ doc("contractor_balances__profile_id") }}
+
+      - name: email
+        description: |
+          {{ doc("contractor_balances__email") }}
+
+      - name: admin_link_to_profile
+        description: |
+          {{ doc("contractor_balances__admin_link_to_profile") }}
 
       - name: transaction_type
         description: |
@@ -56,6 +65,10 @@ models:
         description: |
           {{ doc("contractor_balances__consecutively_negative_balance_in_days") }}
 
+      - name: blocked_for_days
+        description: |
+          {{ doc("contractor_balances__blocked_for_days") }}
+
       - name: is_current_balance
         description: |
           {{ doc("contractor_balances__is_current_balance") }}
@@ -64,9 +77,21 @@ models:
         description: |
           {{ doc("contractor_balances__is_contractor_blocked") }}
 
+      - name: has_currently_active_contract
+        description: |
+          {{ doc("contractor_balances__has_currently_active_contract") }}
+
+      - name: currently_active_contract_oids
+        description: |
+          {{ doc("contractor_balances__currently_active_contract_oids") }}
+
       - name: created_at
         description: |
           {{ doc("contractor_balances__created_at") }}
+
+      - name: profile_blocked_at
+        description: |
+          {{ doc("contractor_balances__profile_blocked_at") }}
 
   - name: fintech__margin_payin
     description: |
@@ -744,6 +769,10 @@ models:
         description: |
           {{ doc("monthly_fintech_margin__type") }}
 
+      - name: fx_final_usd_amount
+        description: |
+          {{ doc("monthly_fintech_margin__fx_final_usd_amount") }}                    
+
       - name: payment_exchange_fixed_revenue_usd
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
@@ -904,3 +933,11 @@ models:
       - name: payment_amount
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: invoice_amount_usd_todays_fx_rate
+        description: |
+          {{ doc("int_shield_deposit_liabilities__invoice_amount_usd_todays_fx_rate") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_shield_deposit_liabilities__fx_rate") }}

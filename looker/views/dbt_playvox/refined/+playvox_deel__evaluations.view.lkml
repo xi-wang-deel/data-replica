@@ -22,12 +22,12 @@ view: +playvox_deel__evaluations {
 #{
 
   set: detail {
-    fields: [ZD_ticket_link, jira_issue_link, agent, workload_name, team_leader, team_name, points, qa_score, is_goal_achieved, evaluator, evaluation_date_date, ]
+    fields: [evaluation_link, ZD_ticket_link, jira_issue_link, agent, workload_name, team_leader, team_name, points, qa_score, is_goal_achieved, evaluator, evaluation_date_date, ]
 
   }
 
   set: risk_score_detail {
-    fields: [ZD_ticket_link, jira_issue_link, category_prioritization, evaluation_date_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
+    fields: [evaluation_link, ZD_ticket_link, jira_issue_link, category_prioritization, evaluation_date_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
 
   }
 
@@ -115,8 +115,8 @@ view: +playvox_deel__evaluations {
   dimension: did_agent_use_improper_language {
     type: yesno
     group_label: "Evaluations"
-    sql: iff(${playvox_deel_questions.question_name} = 'Did the agent use appropriate language and tone of voice?'
-      and ${playvox_deel_questions.question_score} in ('0'), true, false);;
+    sql: iff(${questions.question_name} = 'Did the agent use appropriate language and tone of voice?'
+      and ${questions.question_score} in ('0'), true, false);;
     description: "Score 1 or 2 to question: Did the agent use appropriate language and tone of voice?"
   }
 

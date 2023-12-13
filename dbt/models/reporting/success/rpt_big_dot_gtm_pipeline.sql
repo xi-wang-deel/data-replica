@@ -1,10 +1,10 @@
--- rpt_big_dot_gtm_pipeline.sql
+-- rpt_big_dot_gtm_pipeline_old.sql
 
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
-    tags = ['bi_daily'],
+    tags = ['daily']
 ) }}
 
 ------------------------------
@@ -16,66 +16,21 @@ with big_dot_courses as (
     from {{ ref('stg_google_sheets_deel__big_dot_course_activity') }}
 ),
 
-gong_calls as (
+big_dot_course_product_mapping as (
     select *
-    from {{ ref('stg_gong_deel__call') }}
+    from {{ ref('int_big_dot_course_product_mapping') }}
 ),
 
-gong_users as (
+gong_call_opp_conversion as (
     select *
-    from {{ ref('stg_gong_deel__users') }}
+    from {{ ref('int_gong_call_opp_conversion') }}
 ),
 
-gong_call_context_object as (
-    select *
-    from {{ ref('stg_gong_deel__call_context_object') }}
-    where object_type = 'Opportunity' -- filter for only opportunity objects
-),
-
-gong_call_tracker as (
-    select ct.*
-    from
-        {{ ref('stg_gong_deel__call_tracker') }} as ct
-        inner join big_dot_courses as bd -- filter out records where we do not reference the phrase/keyword in a course
-            on ct.call_tracker_name = bd.keyword
-),
-
-------------------
+------------------------------
 -- Transformations
+------------------------------
 
--- Gong
-
-call_transformed as ( -- join call data to objects to get opp id, bring in tracker and phrase info per call, max aggregation used to remove duplicates due to multiple opps tied to a call
-    select
-        gc.call_id,
-        gcco.object_id as opportunity_id,
-        gu.email_address,
-        gct.call_tracker_type,
-        gct.call_tracker_name,
-        gc.call_started_date,
-        max(gct.count_call_tracker) as count_call_tracker -- use max aggregation as its more efficient than avg
-    from
-        gong_calls as gc
-        inner join gong_users as gu
-            on gc.user_id = gu.user_id
-        left join gong_call_context_object as gcco
-            on gc.call_id = gcco.call_id
-        left join gong_call_tracker as gct
-            on gc.call_id = gct.call_id
-    group by 1, 2, 3, 4, 5, 6
-),
-
-call_with_opportunity as ( -- use the parsed opp id to bring opp results to call level data
-    select
-        ct.*,
-        o.is_won as is_opportunity_won
-    from
-        call_transformed as ct
-        left join {{ ref('stg_salesforce_deel__opportunities') }} as o
-            on ct.opportunity_id = o.opportunity_id
-),
-
-base_granularity as ( -- create base layer for courses, calls, keywords, and opps
+course_call_opp_base as ( -- create base layer for courses, calls, keywords, and opps
     select
         -- courses
         bdc.unique_course_id,
@@ -102,19 +57,22 @@ base_granularity as ( -- create base layer for courses, calls, keywords, and opp
         cwo.call_tracker_name,
         cwo.call_tracker_type,
         cwo.count_call_tracker,
-        cwo.count_call_tracker > 0 as is_call_tracker_used,
+        cwo.call_tracker_name = bdc.keyword and cwo.count_call_tracker > 0 as is_call_tracker_used,
         cwo.call_started_date,
 
         -- opps
         cwo.opportunity_id,
-        cwo.is_opportunity_won
+        cwo.is_opportunity_won,
+        cwo.product_code,
+        cwo.product_code = bdcpm.product_parsed as is_product_code_match
 
     from
         big_dot_courses as bdc
-        left join call_with_opportunity as cwo
+        left join big_dot_course_product_mapping as bdcpm
+            on bdc.unique_course_id = bdcpm.unique_course_id
+        left join gong_call_opp_conversion as cwo
             on
                 bdc.user_email_address = cwo.email_address
-                and bdc.keyword = cwo.call_tracker_name
                 and bdc.enrollment_date <= cwo.call_started_date -- only include calls/opps where the call started after the class was enrolled
 ),
 
@@ -128,7 +86,7 @@ call_aggregation as ( -- aggregate by call to avg the count call tracker -- remo
         call_id,
         is_call_tracker_used,
         max(count_call_tracker) as count_call_tracker
-    from base_granularity
+    from course_call_opp_base
     group by 1, 2, 3, 4
 ),
 
@@ -137,11 +95,11 @@ course_call_aggregation as ( -- aggregate call level to course level
         unique_course_id,
         user_email_address,
         count(distinct call_id) as count_calls,
-        count(distinct iff(is_call_tracker_used = true, call_id, null)) as count_calls_with_call_tracker,
-        sum(count_call_tracker)::int as count_call_tracker
+        count(distinct iff(is_call_tracker_used = true, call_id, null)) as count_calls_with_call_tracker
     from call_aggregation
     group by 1, 2
 ),
+
 
 course_opp_aggregation as ( -- aggregate oppurtunities to course level
     select
@@ -154,8 +112,14 @@ course_opp_aggregation as ( -- aggregate oppurtunities to course level
             is_opportunity_won = true
             and is_call_tracker_used = true,
             opportunity_id, null
-        )) as count_opportunities_won_with_call_tracker
-    from base_granularity
+        )) as count_opportunities_won_with_call_tracker,
+        count(distinct iff(is_product_code_match = true, opportunity_id, null)) as count_opportunities_with_product_match,
+        count(distinct iff(
+            is_opportunity_won = true
+            and is_product_code_match = true,
+            opportunity_id, null
+        )) as count_opportunities_won_with_product_match
+    from course_call_opp_base
     group by 1, 2
 ),
 
@@ -172,16 +136,18 @@ final as ( -- join courses, opps stats, and call states at course level
         bdc.course_name,
         bdc.course_enrollment_status,
         bdc.keyword,
+        bdc.product,
         bdc.final_score,
         bdc.course_progress,
         bdc.training_material_time,
         cca.count_calls,
-        cca.count_call_tracker,
         cca.count_calls_with_call_tracker,
         coa.count_opportunities_total,
         coa.count_opportunities_won,
         coa.count_opportunities_total_with_call_tracker,
         coa.count_opportunities_won_with_call_tracker,
+        coa.count_opportunities_with_product_match,
+        coa.count_opportunities_won_with_product_match,
         bdc.is_course_required,
         bdc.is_course_completed,
         bdc.enrollment_date,

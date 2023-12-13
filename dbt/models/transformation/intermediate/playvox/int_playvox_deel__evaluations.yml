@@ -140,6 +140,10 @@ models:
         description: |
           {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
 
+      - name: evaluation_link
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
+
       - name: deel_department
         description: |
           {{ doc("stg_playvox_deel_assignment_interactions__platform") }}

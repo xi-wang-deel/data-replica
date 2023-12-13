@@ -7,65 +7,161 @@
     tags = ['daily']
 ) }}
 
-{% set properties = [
-    'profile_type', 'is_eligible_for_advance', 'role', 'poc_last_name', 'salesforce_account_name',
-    'company_size',  'company_segment', 'cs_customer_tier', 'owned_entities', 'max_stage_name',
-    'main_poc_contact_email', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request',
-    'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date',
-    'first_shield_contractor_start_date', 'num_active_contracts'] %}
+{% set profile_properties = [
+    'first_name', 'last_name', 'role', 'profile_type', 'is_eligible_for_advance',
+    'num_active_contracts'] %}
+
+{% set organization_properties = [
+    'salesforce_account_name', 'company_size',  'company_segment', 'cs_customer_tier', 'owned_entities',
+    'max_stage_name', 'main_poc_contact_email', 'max_num_eors_by_country', 'num_eors_last_30_days',
+    'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date',
+    'first_shield_contractor_start_date'] %}
 
 -- Get all rows for the last updated_at timestamp; those are the updated user+org combos we should send to Braze
 with users_organizations as (
     select *
     from {{ ref('braze_users_organizations') }}
-    {% if is_incremental() %}
-        where updated_at > (select max(this.internally_updated_at) from {{ this }} as this)
-    {% endif %}
+    where
+        updated_at is not null
+        and user_id is not null
+        and email not like '%_archived'
+    qualify rank() over (order by updated_at desc) = 1
 ),
 
--- For all changed users, we loop through all their properties, and add their new values for any that have changed
--- (unchanged properties will have NULL values, which means they will not be included in the 'properties' object in the
--- final step)
-changed_columns as (
+new_users as (
     select
         user_id,
         email,
-        first_name,
         profile_id,
-        organization_id,
-        {% for property in properties %}
+        case
+            when is_main_poc
+                then organization_id
+        end as organization_id,
+        {% for property in profile_properties %}
+            {{ property }},
+        {% endfor %}
+        {% for property in organization_properties %}
             case
-                when {{ property }}_changed
+                when is_main_poc
                     then {{ property }}
             end as {{ property }}
             {% if not loop.last %}
                 ,
             {% endif %}
-        {% endfor %},
-        updated_at as internally_updated_at
+        {% endfor %}
     from users_organizations
-    where properties_changed
+    where change_type = 'New User'
 ),
 
-properties_aggregated as (
+-- For all changed users, we loop through all their properties, and add their new values for any that have changed
+-- (unchanged properties will have NULL values, which means they will not be included in the 'properties' object in the
+-- final step)
+changed_users as (
     select
         user_id,
         email,
-        first_name,
-        array_agg(
-            object_delete(object_construct(*), 'USER_ID', 'EMAIL', 'FIRST_NAME', 'INTERNALLY_UPDATED_AT')
-        )::varchar as payload,
-        internally_updated_at
-    from changed_columns
-    group by 1, 2, 3, 5
+        profile_id,
+        change_type,
+        case
+            when is_main_poc
+                then organization_id
+        end as organization_id,
+        {% for property in profile_properties %}
+            case
+                when {{ property }}_changed
+                    then {{ property }}
+            end as {{ property }},
+        {% endfor %}
+        {% for property in organization_properties %}
+            case
+                when
+                    {{ property }}_changed and is_main_poc
+                    then {{ property }}
+            end as {{ property }}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
+    from users_organizations
+    where change_type in ('New Organization', 'New Property Values')
+),
+
+new_users_aggregated as (
+    select
+        user_id::varchar as external_id,
+        email,
+        to_json(
+            object_construct(
+                'profile_orgs',
+                array_agg(
+                    object_delete(object_construct(*), 'USER_ID', 'EMAIL')
+                )
+            )
+        ) as payload
+    from new_users
+    group by 1, 2
+),
+
+changed_orgs_aggregated as (
+    select
+        user_id::varchar as external_id,
+        email,
+        to_json(
+            object_construct(
+                '_merge_objects', 'true',
+                'profile_orgs',
+                object_construct(
+                    '$update',
+                    array_agg(
+                        object_construct(
+                            '$identifier_key', 'PROFILE_ID',
+                            '$identifier_value', profile_id,
+                            '$new_object',
+                            object_delete(object_construct(*), 'CHANGE_TYPE', 'PROFILE_ID', 'USER_ID', 'EMAIL')
+                        )
+                    )
+                )
+            )
+        ) as payload
+    from changed_users
+    where change_type = 'New Property Values'
+    group by 1, 2
+),
+
+new_orgs_aggregated as (
+    select
+        user_id::varchar as external_id,
+        email,
+        to_json(
+            object_construct(
+                '_merge_objects', 'true',
+                'profile_orgs',
+                object_construct(
+                    '$add',
+                    array_agg(
+                        object_delete(object_construct(*), 'CHANGE_TYPE', 'USER_ID', 'EMAIL')
+                    )
+                )
+            )
+        ) as payload
+    from changed_users
+    where change_type = 'New Organization'
+    group by 1, 2
+),
+
+unioned as (
+    select * from new_users_aggregated
+    union
+    select * from changed_orgs_aggregated
+    union
+    select * from new_orgs_aggregated
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['user_id', 'email', 'first_name']) }} as user_email_name_id,
         *,
         current_timestamp as updated_at
-    from properties_aggregated
+    from unioned
 )
 
 select * from final

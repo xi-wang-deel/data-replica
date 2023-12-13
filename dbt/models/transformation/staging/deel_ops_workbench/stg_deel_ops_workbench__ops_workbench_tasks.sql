@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as task_id,
+        task_configuration_id,
         assignee_id,
         source_id,
 
@@ -19,10 +20,8 @@ with final as (
         name,
         description,
         status,
-        source_type,
 
         -- Numerics
-        sla_time as sla_time_seconds,
         -- Booleans
         -- Dates
 

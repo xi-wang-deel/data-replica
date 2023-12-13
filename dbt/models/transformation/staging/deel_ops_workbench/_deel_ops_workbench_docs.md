@@ -4,6 +4,10 @@
 Primary key
 {% enddocs %}
 
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__task_configuration_id %}
+Task configuration attached to this task. Reference to ops_workbench.task_configurations.id
+{% enddocs %}
+
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__assignee_id %}
 The user that is assigned to the case, null if not assigned. Reference to ops_workbench.ops_users.id
 {% enddocs %}
@@ -22,14 +26,6 @@ Task description, kind of the same as Jira ticket description
 
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__status %}
 Task status
-{% enddocs %}
-
-{% docs stg_deel_ops_workbench__ops_workbench_tasks__source_type %}
-Model type of the associated entity based on sourceId
-{% enddocs %}
-
-{% docs stg_deel_ops_workbench__ops_workbench_tasks__sla_time_seconds %}
-SLA time in seconds
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__created_at %}
@@ -107,5 +103,32 @@ Timestamp from the last time the OPS user was updated
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__ops_users___fivetran_synced %}
-Current state of the task property which was changed
+When the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_ops_workbench__task_configurations
+
+{% docs stg_deel_ops_workbench__task_configurations__task_configuration_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__source_type %}
+Type of task
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__sla_time_seconds %}
+SLA time in seconds
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__created_at %}
+Timestamp from when the task configuration was created.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__updated_at %}
+Timestamp from the last time the task configuration was updated.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations___fivetran_synced %}
+When the record was synced via Fivetran
 {% enddocs %}

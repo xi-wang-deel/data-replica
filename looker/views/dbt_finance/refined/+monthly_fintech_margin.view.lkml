@@ -77,6 +77,13 @@ view: +monthly_fintech_margin {
     description: "fintech revenue - fintech costs for each payout"
     value_format_name: currency_value_format
   }
+
+  measure: sum_fx_final_usd_amount {
+    type: sum
+    sql: ${TABLE}.fx_final_usd_amount ;;
+    description: "Total USD amount (final_withdrawal_amount_usd and receiver_amount_usd) for transactions with FX applied."
+    value_format_name: currency_value_format
+  }
 #}
 
 #########################################

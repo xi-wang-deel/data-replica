@@ -1,4 +1,4 @@
-{% snapshot user_snapshot %}
+{% snapshot user_snapshot %} -- noqa: PRS
 
 {{ config(
     tags = ['bi_daily', 'deel_snapshot', 'snapshot'],
@@ -36,6 +36,10 @@ select
     can_fallback_to_email_otp,
     password_changed_at,
     lastlogindata,
+    backup_email,
+    is_backup_email_verified,
+    backup_email_verified_at,
+    is_backup_email_enabled,
     _fivetran_deleted,
     _fivetran_synced
 from

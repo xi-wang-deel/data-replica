@@ -1,6 +1,12 @@
 view: deel_engage_plugin_connection_activity {
   sql_table_name: "DBT_DEEL_ENGAGE"."DEEL_ENGAGE_PLUGIN_CONNECTION_ACTIVITY" ;;
 
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
+
   dimension_group: date {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
@@ -20,10 +26,19 @@ view: deel_engage_plugin_connection_activity {
     type: number
     sql: ${TABLE}."PLUGIN_INSTALLATION_ID" ;;
   }
-  dimension: unique_key {
+
+  dimension: status {
     type: string
-    sql: ${TABLE}."UNIQUE_KEY" ;;
+    description: "Status of the plugin (active, trial, expired, uninstalled)"
+    sql: ${TABLE}."STATUS" ;;
   }
+
+  dimension: app_name {
+    type: string
+    description: "Plugin name (time off, kudos, etc.)"
+    sql: ${TABLE}."APP_NAME" ;;
+  }
+
   measure: count {
     type: count
   }

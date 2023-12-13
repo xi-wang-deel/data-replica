@@ -412,7 +412,7 @@ view: fact_ba_change_report {
       quarter,
       year
     ]
-    sql: ${TABLE}."enrolled_at" ;;
+    sql: ${TABLE}.enrolled_at ;;
   }
 
 #}

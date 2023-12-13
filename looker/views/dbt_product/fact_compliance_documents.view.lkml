@@ -55,6 +55,30 @@ view: fact_compliance_documents {
     description: "ID of the compliance docs requirement that needs to be fufilled by employee"
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: "ID of contract connected to compliance file"
+  }
+
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}.contract_type ;;
+    description: "Type of contract connected to compliance file"
+  }
+
+  dimension: contract_type_main {
+    type: string
+    sql: ${TABLE}.contract_type_main ;;
+    description: "Main type of contract connected to compliance file"
+  }
+
+  dimension: contract_type_group {
+    type: string
+    sql: ${TABLE}.contract_type_group ;;
+    description: "Group type of contract connected to compliance file"
+  }
+
   dimension: contractor_profile_id {
     type: number
     sql: ${TABLE}.contractor_profile_id ;;
@@ -92,6 +116,12 @@ view: fact_compliance_documents {
     type: yesno
     sql: ${TABLE}.deel_fillable ;;
     description: "Flag to whether the document is able to be filled on platform"
+  }
+
+  dimension: deel_fillable_test_mode_enabled {
+    type: yesno
+    sql: ${TABLE}.deel_fillable_test_mode_enabled ;;
+    description: "Flag to whether we are testing the ability of document to be filled on platform"
   }
 
   dimension: can_submit_on_platform {

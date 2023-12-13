@@ -1,0 +1,33 @@
+-- stg_gong_data_cloud__users.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'gong_deel',
+    tags = ['daily']
+) }}
+
+with final as (
+    select
+        -- IDs
+        user_id,
+        manager_id,
+
+        -- Strings
+        first_name,
+        last_name,
+        title,
+        email_address,
+
+        -- Booleans
+        active as is_active,
+
+        -- Timestamps
+        etl_modified_datetime as updated_at
+    from {{ source('gong_data_cloud', 'users') }}
+    where
+        dbt_valid_to is null
+        and is_deleted = false
+)
+
+select *
+from final

@@ -239,6 +239,11 @@ explore: rpt_eor_termination_fact_jira {
   view_label: "EOR Termination Fact Jira"
 }
 
+explore: rpt_ic_eor_offboardings {
+  label: "EOR IC Offboardings"
+  view_label: "EOR IC Offboardings"
+}
+
 explore: fact_ops_workbench_tasks {
   label: "Ops Workbench Tasks"
   view_label: "Ops Workbench Tasks"

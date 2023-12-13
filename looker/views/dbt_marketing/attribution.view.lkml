@@ -2,7 +2,11 @@ view: attribution {
   sql_table_name: "DBT_MARKETING"."ATTRIBUTION"
     ;;
 
+  #################
+  #--DIMENSIONS--#
+  #################
 #{
+#utm_parameters{
   dimension: utm_medium {
     group_label: "UTM Parameters"
     type: string
@@ -19,21 +23,21 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_medium} in ('article','free-company-profile','contributed-content','display','email-sequence','email','event-sponsored-ad','intent-data','native-ads','ooh','social','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','print-ad','sponsored-newsletter','sponsored-post','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
+    sql: ${utm_medium} in ('article','free-company-profile','contributed-content','display','email-sequence','email','event-sponsored-ad','intent-data','native-ads','ooh','social','mm-content-synd','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','print-ad','sponsored-newsletter','sponsored-post','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
   }
 
   dimension: is_acceptable_source {
     group_label: "UTM Parameters"
     description: "Filter to check if source is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_source} in ('quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','producthunt','outreach','hs_automation','hs_email','sendgrid','sales_gmail','braze','zigzaghr','mtsprout','hrpraktijk','chronl','paperjam','thenextweb','g2','clearbit','outbrain','taboola','yahoo-ads','ooh','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','quora','threads','capterra','g2','sourceforge','trustpilot','madison-logic','demand-works','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','selecthub','techno-advice','selecthub','peoplemanagingpeople','prospectpath','techno-advice','mvf-global','bing','google','blind-ads','facebook','linkedin','quora','reddit','tiktok','twitter','youtube','gated_assets','external_invoice','raconteur','20vc','thestartuppodcast','hemispheres','accountingtoday','build-raise-scale','caliberhr','caotrends','cashnut','ceotrends','cfotrends','cfobrew','cooupdate','future-of-work-essentials','dch','digitalworkplacetrends','eemagazine','employeeexperiencepro','entbusinessnews','enterprisewebpro','ere','failory','hitechedge','houcks','hrci','hrdive','hr-morning','hr-nz','hr-brew','hr-grapevine','hrm','hrpronews','hrreview','human-times','inside.com','insideoffice','internalcommspro','owler','paved','personnel-today','pitch-club','pitchwall','remoteworkingtrends','sifted','slidebean','smartbriefcfos','techround','trendsvc','eemagazine','entrepreneur','fintechnext','founderspass','hrcom','nedonboard','planetcompliance','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','slack') ;;
+    sql: ${utm_source} in ('quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','sales_gmail','braze','zigzaghr','mtsprout','hrpraktijk','chronl','paperjam','thenextweb','clearbit','outbrain','taboola','yahoo-ads','ooh','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','infuse-media','sourceforge','madison-logic','demand-works','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','selecthub','techno-advice','prospectpath','bing','blind-ads','gated_assets','external_invoice','raconteur','20vc','thestartuppodcast','hemispheres','accountingtoday','build-raise-scale','caliberhr','caotrends','cashnut','ceotrends','cfotrends','cfobrew','cooupdate','dch','digitalworkplacetrends','eemagazine','employeeexperiencepro','entbusinessnews','enterprisewebpro','ere','failory','franchisemagazine','future-of-work-essentials','hitechedge','houcks','hrci','hrdive','hr-morning','hr-nz','hr-brew','hr-grapevine','hrm','hrpronews','hrreview','human-times','inside.com','insideoffice','internalcommspro','owler','paved','personnel-today','pitch-club','pitchwall','remoteworkingtrends','sifted','slidebean','smartbriefcfos','talentinsights','techround','trendsvc','entrepreneur','fintechnext','founderspass','hrcom','nedonboard','planetcompliance','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','partnership','hosted-deel-event','partner','in-app','self-signup','slack') ;;
   }
 
   dimension: is_paid_medium_source {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
     type: yesno
-    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter','sponsored-post') ;;
+    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') ;;
   }
 
   dimension: utm_medium_group {
@@ -55,7 +59,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" in ('cpc','cpm','email-newsletter','ppc','company_profile','paidsocial','paid','paid social') then 'paid'
         when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid'
         --nonpaid properly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('free-company-profile','contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','social','pdf','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','in-app','self-signup','organic-community') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('organic','direct','free-company-profile','contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','social','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') then 'nonpaid'
         --nonpaid old or wrongly stamped mediums
         when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','social','content','banner') then 'nonpaid'
         --else
@@ -130,9 +134,15 @@ view: attribution {
     type: string
     sql: ${TABLE}."UTM_TERM" ;;
   }
+
+  dimension: utm_place {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_PLACE" ;;
+  }
 #}
 
-#{
+#marketing_contents{
   dimension: stage_of_ad {
     view_label: "Marketing Contents"
     type: string
@@ -245,7 +255,7 @@ view: attribution {
     group_label: "Prospect Company Details"
     type: string
     sql: case when ${TABLE}."PROSPECT_COMPANY_SIZE" in ('1-50', '51-200', '201-2000', '2000+') then ${TABLE}."PROSPECT_COMPANY_SIZE"
-         else 'wrongly-populated' end;;
+      else 'wrongly-populated' end;;
   }
 
   dimension: prospect_company_size_segment {
@@ -276,15 +286,187 @@ view: attribution {
     sql: ${TABLE}."OPPORTUNITY_MULTIPLIER" ;;
   }
 
-  ###############
-  #--MTD Flags--#
-  ###############
+  dimension: opportunity_name {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_NAME" ;;
+  }
 
+  dimension: opportunity_type {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
+  dimension: opportunity_stage_name {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."STAGE_NAME" ;;
+  }
+
+  dimension: product_code_list {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
+  }
+
+  dimension: is_multiple_product {
+    group_label: "Opportunity Details"
+    description: "True if the opportunity has more than one product code (e.g. EOR + GP)."
+    type: yesno
+    sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
+  }
+
+  dimension: salesforce_campaign_name {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: LOWER(${TABLE}."SALESFORCE_CAMPAIGN_NAME") ;;
+  }
+
+  dimension: salesforce_campaign_group {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: case when split_part(lower(${TABLE}."SALESFORCE_CAMPAIGN_NAME"), '_', 3) = 'global' then 'Global Webinar'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tss' escape '^' then 'Tradeshow - Sponsorship'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tsa' escape '^' then 'Tradeshow - Attendee'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_dhe' escape '^' then 'Hosted Deel Event'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_pse' escape '^' then 'Partner Sponsored Event'
+        end ;;
+  }
+
+  dimension: gated_content_name {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: SPLIT_PART(${salesforce_campaign_name}, '_', 3) ;;
+    description: "Gated content name is extracted from salesforce campaign name. Third element of campaign name by underscore indicates content name."
+  }
+
+#ids{
+  dimension: touchpoint_id {
+    primary_key: yes
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."TOUCHPOINT_ID" ;;
+  }
+
+  dimension: prospect_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."PROSPECT_ID" ;;
+  }
+
+  dimension: lead_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."LEAD_ID" ;;
+  }
+
+  dimension: contact_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."CONTACT_ID" ;;
+  }
+
+  dimension: heap_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."HEAP_ID" ;;
+  }
+
+  dimension: hubspot_id {
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}."HUBSPOT_ID" ;;
+  }
+
+  dimension: opportunity_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_ID" ;;
+  }
+
+  dimension: salesforce_campaign_id {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: ${TABLE}."SALESFORCE_CAMPAIGN_ID" ;;
+  }
+#}
+
+#timestamps{
+  dimension_group: prospect_created {
+    view_label: "Milestones"
+    type: time
+    timeframes: [raw, time, hour_of_day, date, day_of_week, day_of_month, week, month, quarter, year]
+    sql: ${TABLE}."PROSPECT_CREATED_AT" ;;
+  }
+
+  dimension_group: marketing_qualified {
+    view_label: "Milestones"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: sales_working {
+    view_label: "Milestones"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: demo_occurred {
+    view_label: "Milestones"
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
+  }
+
+  dimension_group: opportunity_created {
+    view_label: "Milestones"
+    type: time
+    timeframes: [raw, time, hour_of_day, date, day_of_week, day_of_month, week, month, quarter, year]
+    sql: ${TABLE}."OPPORTUNITY_CREATED_AT" ;;
+  }
+
+  dimension_group: sales_qualified {
+    view_label: "Milestones"
+    description: "The date the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SALES_QUALIFIED_DATE";;
+  }
+
+  dimension_group: opportunity_close {
+    view_label: "Milestones"
+    description: "The date when the prospect's furthest advanced opportunity was closed"
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
+  }
+
+  dimension_group: touched {
+    view_label: "Milestones"
+    description: "The time when the prospect is exposed to marketing activity"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."TOUCHED_AT";;
+  }
+#}
+
+#mtd_flags{
   dimension: mtd_prospect_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort', 'funnel') then ${TABLE}."PROSPECT_CREATED_AT"
-                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
+      else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
   dimension: mtd_mql_flag  {
@@ -334,11 +516,9 @@ view: attribution {
                                                                       when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."TOUCHED_AT" end )  ;;
   }
+#}
 
-  ##################
-  #--Cohort Flags--#
-  ##################
-
+#cohort_flags{
   dimension: cohort_mql_flag  {
     type: number
     hidden: yes
@@ -374,233 +554,9 @@ view: attribution {
     hidden: yes
     sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."OPPORTUNITY_CLOSE_DATE") then 1 end  ;;
   }
+#}
 
-  #########
-  #--IDS--#
-  #########
-
-  dimension: touchpoint_id {
-    primary_key: yes
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."TOUCHPOINT_ID" ;;
-  }
-
-  dimension: prospect_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."PROSPECT_ID" ;;
-  }
-
-  dimension: lead_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."LEAD_ID" ;;
-  }
-
-  dimension: contact_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."CONTACT_ID" ;;
-  }
-
-  dimension: heap_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."HEAP_ID" ;;
-  }
-
-  dimension: hubspot_id {
-    group_label: "IDs"
-    type: number
-    sql: ${TABLE}."HUBSPOT_ID" ;;
-  }
-
-  dimension: opportunity_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_ID" ;;
-  }
-
-  dimension: opportunity_name {
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_NAME" ;;
-  }
-
-  dimension: opportunity_type {
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
-  }
-
-  dimension: salesforce_campaign_id {
-    group_label: "Salesforce Campaign Details"
-    type: string
-    sql: ${TABLE}."SALESFORCE_CAMPAIGN_ID" ;;
-  }
-
-  dimension: salesforce_campaign_name {
-    group_label: "Salesforce Campaign Details"
-    type: string
-    sql: LOWER(${TABLE}."SALESFORCE_CAMPAIGN_NAME") ;;
-  }
-
-  dimension: salesforce_campaign_group {
-    group_label: "Salesforce Campaign Details"
-    type: string
-    sql: case when split_part(lower(${TABLE}."SALESFORCE_CAMPAIGN_NAME"), '_', 3) = 'global' then 'Global Webinar'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tss' escape '^' then 'Tradeshow - Sponsorship'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tsa' escape '^' then 'Tradeshow - Attendee'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_dhe' escape '^' then 'Hosted Deel Event'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_pse' escape '^' then 'Partner Sponsored Event'
-        end ;;
-  }
-
-  dimension: gated_content_name {
-    group_label: "Salesforce Campaign Details"
-    type: string
-    sql: SPLIT_PART(${salesforce_campaign_name}, '_', 3) ;;
-    description: "Gated content name is extracted from salesforce campaign name. Third element of campaign name by underscore indicates content name."
-  }
-
-  ################
-  #--TIMESTAMPS--#
-  ################
-
-  dimension_group: prospect_created {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      hour_of_day,
-      date,
-      day_of_week,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."PROSPECT_CREATED_AT" ;;
-  }
-
-  dimension_group: marketing_qualified {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: sales_working {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: demo_occurred {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
-  }
-
-  dimension_group: opportunity_created {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      hour_of_day,
-      date,
-      day_of_week,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."OPPORTUNITY_CREATED_AT" ;;
-  }
-
-  dimension_group: sales_qualified {
-    view_label: "Milestones"
-    description: "The date the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."SALES_QUALIFIED_DATE";;
-  }
-
-  dimension_group: opportunity_close {
-    view_label: "Milestones"
-    description: "The date when the prospect's furthest advanced opportunity was closed"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
-  }
-
-  dimension_group: touched {
-    view_label: "Milestones"
-    description: "The time when the prospect is exposed to marketing activity"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."TOUCHED_AT";;
-  }
-
-  ################
-  #--PARAMETERS--#
-  ################
-
+#parameters{
   parameter: metric_aggregation_level {
     group_label: "Parameters"
     description: "Selection of aggregation level between full month and month to date"
@@ -641,11 +597,9 @@ view: attribution {
     allowed_value: {label: "Funnel Date" value: "funnel"}
     allowed_value: {label: "Cohort Date" value: "cohort"}
   }
+#}
 
-  ########################
-  #--DYNAMIC DIMENSIONS--#
-  ########################
-
+#dynamic_dimensions{
   dimension: d_utm_medium_source {
     group_label: "Dynamic Dimension"
     description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
@@ -756,273 +710,86 @@ view: attribution {
         when {% parameter period_component %} = 'Quarter' then to_char(${touched_quarter})
       end ;;
   }
+#}
+#}
+
+  ##########
+  #--SETS--#
+  ##########
+#{
+  set: drill_set {
+    fields: [contact_id, lead_id, opportunity_id, lead_source, lead_source_details, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
+      touched_date,  prospect_created_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date,
+      num_downloads, num_marketing_qualified, num_demo, num_sales_qualified]
+  }
+#}
 
   ##############
   #--MEASURES--#
   ##############
-
-  set: drill_set {
-    fields: [touchpoint_id, prospect_id, contact_id, lead_id, opportunity_id, utm_medium, utm_source, marketing_campaigns.campaign_name, lead_source, lead_source_details, prospect_country_name, prospect_company_size,
-      prospect_multiplier, opportunity_multiplier, touched_date,  prospect_created_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date]
-  }
-
+#{
+#conversions{
   measure: count {
     type: count
     drill_fields: [drill_set*]
   }
 
-  measure: num_dowloads {
-    label: "# Downloads"
+#download{
+  measure: num_downloads {
+    hidden: yes
+    label: "# Download"
     description: "Count of Gated Asset Downloads"
-    group_label: "Prospect Conversions"
     type: sum
     sql: ${TABLE}."DOWNLOADS" ;;
-    drill_fields: [drill_set*]
   }
 
+  measure: num_downloads_mtd {
+    hidden: yes
+    description: "Count of Gated Asset Downloads - Month to Date"
+    type: sum
+    sql: ${TABLE}."DOWNLOADS" ;;
+    filters: [mtd_prospect_flag: "yes"]
+  }
+
+  measure: d_num_downloads {
+    label: "# Download"
+    type: number
+    group_label: "Conversions"
+    description: "Full month or Month to Date count of gated asset downloads. This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_downloads_mtd}
+      {% else %}
+        ${num_downloads}
+      {% endif %};;
+    drill_fields: [drill_set*]
+  }
+#}
+
+#prospect{
   measure: num_prospects {
-    label: "# Prospect"
+    hidden: yes
     description: "Count of Prospect created"
-    group_label: "Prospect Conversions"
     type: sum
     sql: ${prospect_multiplier} ;;
     value_format_name: decimal_1
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_marketing_qualified {
-    label: "# MQL"
-    description: "Count of Marketing Qualified Leads"
-    group_label: "Prospect Conversions"
-    type: sum
-    sql:
-      case
-          when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier} * ${cohort_mql_flag}
-          else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    drill_fields: [drill_set*]
-    }
-
-  measure: num_sales_working {
-    label: "# SWL"
-    description: "Count of Sales Working Leads"
-    group_label: "Prospect Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_multiplier} * ${cohort_swl_flag}
-        else ${TABLE}."SALES_WORKING" * ${prospect_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_demo_occurred {
-    label: "# Demo Occurred"
-    description: "Count of Demos Occurred"
-    group_label: "Prospect Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier} * ${cohort_demo_occurred_flag}
-        else ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_opp_created {
-    label: "# Opp Created"
-    description: "Count of Opportunities Created"
-    group_label: "Opportunity Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${opportunity_multiplier} * ${cohort_opp_created_flag}
-        else ${opportunity_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_sales_qualified {
-    label: "# SQO"
-    description: "Count of Sales Qualified Opportunities"
-    group_label: "Opportunity Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
-        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_closed_won {
-    label: "# Closed Won"
-    description: "Count of Closed Won Opportunities"
-    group_label: "Opportunity Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_multiplier} * ${cohort_closed_flag}
-        else ${TABLE}."CLOSED_WON" * ${opportunity_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    drill_fields: [drill_set*]
-  }
-
-  measure: pipeline_arr_generated {
-    label: "$ Pipeline ARR Generated"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
-    group_label: "Revenues"
-    type: sum
-    sql:${TABLE}."PIPELINE_ARR_GENERATED" * ${opportunity_multiplier} ;;
-    value_format_name: usd_0
-    drill_fields: [drill_set*]
-  }
-
-  measure: pipeline_arr_open {
-    label: "$ Pipeline ARR Open"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
-    group_label: "Revenues"
-    type: sum
-    sql:${TABLE}."PIPELINE_ARR_OPEN" * ${opportunity_multiplier} ;;
-    value_format_name: usd_0
-    drill_fields: [drill_set*]
-  }
-
-  measure: closed_won_arr_forecast {
-    label: "$ Forecasted Closed Won ARR"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
-    group_label: "Revenues"
-    type: sum
-    sql:${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier} ;;
-    value_format_name: usd_0
-    drill_fields: [drill_set*]
-  }
-
-  measure: estimated_sqo_arr_forecast {
-    label: "$ Estimated ARR Forecast"
-    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
-    group_label: "Revenues"
-    type: sum
-    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" * ${opportunity_multiplier} ;;
-    value_format_name: usd_0
   }
 
   measure: num_prospects_mtd {
-    label: "# Prospect MtD"
+    hidden: yes
     description: "Count of Prospect created - Month to Date"
-    group_label: "Prospect Conversions"
     type: sum
     sql: ${prospect_multiplier} ;;
     value_format_name: decimal_1
     filters: [mtd_prospect_flag: "yes"]
-    drill_fields: [drill_set*]
   }
-
-  measure: num_marketing_qualified_mtd {
-    label: "# MQL MtD"
-    description: "Count of Marketing Qualified Leads - Month to Date"
-    group_label: "Prospect Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier} * ${cohort_mql_flag}
-        else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    filters: [mtd_mql_flag: "yes"]
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_sales_working_mtd {
-    label: "# SWL MtD"
-    description: "Count of Sales Working Leads - Month to Date"
-    group_label: "Prospect Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_multiplier} * ${cohort_swl_flag}
-        else ${TABLE}."SALES_WORKING" * ${prospect_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    filters: [mtd_swl_flag: "yes"]
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_demo_occurred_mtd {
-    label: "# Demo Occurred MtD"
-    description: "Count of Demos Occurred - Month to Date"
-    group_label: "Prospect Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier} * ${cohort_demo_occurred_flag}
-        else ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    filters: [mtd_demo_occurred_flag: "yes"]
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_opp_created_mtd {
-    label: "# Opp Created MtD"
-    description: "Count of Opportunities Created - Month to Date"
-    group_label: "Opportunity Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${opportunity_multiplier} * ${cohort_opp_created_flag}
-        else ${opportunity_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    filters: [mtd_opp_created_flag: "yes"]
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_sales_qualified_mtd {
-    label: "# SQO MtD"
-    description: "Count of Sales Qualified Opportunities - Month to Date"
-    group_label: "Opportunity Conversions"
-    type: sum
-    sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
-        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier}
-      end ;;
-    value_format_name: decimal_1
-    filters: [mtd_sqo_flag: "yes"]
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_closed_won_mtd {
-    label: "# Closed Won MtD"
-    description: "Count of Closed Won Opportunities - Month to Date"
-    group_label: "Opportunity Conversions"
-    type: sum
-    sql:
-    case
-      when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_multiplier} * ${cohort_closed_flag}
-      else ${TABLE}."CLOSED_WON" * ${opportunity_multiplier}
-    end ;;
-    value_format_name: decimal_1
-    filters: [mtd_closed_won_flag: "yes"]
-    drill_fields: [drill_set*]
-  }
-
-  ######################
-  #--DYNAMIC MEASURES--#
-  ######################
 
   measure: d_num_prospects {
-    label: "# D Prospect"
+    label: "# Prospect"
     type: number
-    group_label: "Dynamic Measures"
-    description: "Dynamic count of prospect created. This measure is updated by Period Component parameter."
+    group_label: "Conversions"
+    description: "Full month or Month to Date count of prospect created. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -1033,12 +800,40 @@ view: attribution {
     value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
+#}
+
+#mql{
+  measure: num_marketing_qualified {
+    hidden: yes
+    label: "# MQL"
+    description: "Count of Marketing Qualified Leads"
+    type: sum
+    sql:
+      case
+          when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier} * ${cohort_mql_flag}
+          else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_marketing_qualified_mtd {
+    hidden: yes
+    description: "Count of Marketing Qualified Leads - Month to Date"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier} * ${cohort_mql_flag}
+        else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    filters: [mtd_mql_flag: "yes"]
+  }
 
   measure: d_num_marketing_qualified {
-    label: "# D MQL"
+    label: "# MQL"
     type: number
-    description: "Dynamic count of marketing qualified leads. This measure is updated by Period Component parameter."
-    group_label: "Dynamic Measures"
+    group_label: "Conversions"
+    description: "Full month or Month to date count of marketing qualified leads. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -1050,11 +845,39 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
+#}
+
+#swl{
+  measure: num_sales_working {
+    hidden: yes
+    description: "Count of Sales Working Leads"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_multiplier} * ${cohort_swl_flag}
+        else ${TABLE}."SALES_WORKING" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_sales_working_mtd {
+    hidden: yes
+    description: "Count of Sales Working Leads - Month to Date"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_multiplier} * ${cohort_swl_flag}
+        else ${TABLE}."SALES_WORKING" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    filters: [mtd_swl_flag: "yes"]
+  }
+
   measure: d_num_sales_working {
-    label: "# D SWL"
+    label: "# SWL"
     type: number
-    description: "Dynamic count of sales working leads. This measure is updated by Period Component parameter."
-    group_label: "Dynamic Measures"
+    group_label: "Conversions"
+    description: "Full month or Month to date count of sales working leads. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -1066,43 +889,129 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
-  measure: d_num_demo_occurred {
-    label: "# D Demo Occurred"
+#}
+
+#demo{
+  measure: num_demo {
+    hidden: yes
+    label: "# Demo"
+    description: "Count of Demos Occurred"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier} * ${cohort_demo_occurred_flag}
+        else ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_demo_mtd {
+    hidden: yes
+    description: "Count of Demos Occurred - Month to Date"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier} * ${cohort_demo_occurred_flag}
+        else ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    filters: [mtd_demo_occurred_flag: "yes"]
+  }
+
+  measure: d_num_demo {
+    label: "# Demo"
     type: number
-    description: "Dynamic Count of Demos Occurred. This measure is updated by Period Component parameter."
-    group_label: "Dynamic Measures"
+    group_label: "Conversions"
+    description: "Full month or Month to date count of Demos Occurred. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
-        ${num_demo_occurred_mtd}
+        ${num_demo_mtd}
       {% else %}
-        ${num_demo_occurred}
+        ${num_demo}
       {% endif %};;
     value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
 
-  measure: d_num_opp_created {
-    label: "# D Opp Created"
+#}
+
+#opportunity{
+  measure: num_opportunity {
+    hidden: yes
+    description: "Count of Opportunities Created"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${opportunity_multiplier} * ${cohort_opp_created_flag}
+        else ${opportunity_multiplier}
+      end ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_opportunity_mtd {
+    hidden: yes
+    description: "Count of Opportunities Created - Month to Date"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${opportunity_multiplier} * ${cohort_opp_created_flag}
+        else ${opportunity_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    filters: [mtd_opp_created_flag: "yes"]
+  }
+
+  measure: d_num_opportunity {
+    label: "# Opportunity"
     type: number
-    description: "Dynamic count of opportunities created. This measure is updated by Period Component parameter."
-    group_label: "Dynamic Measures"
+    group_label: "Conversions"
+    description: "Full month or Month to date count of opportunities created. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
-        ${num_opp_created_mtd}
+        ${num_opportunity_mtd}
       {% else %}
-        ${num_opp_created}
+        ${num_opportunity}
       {% endif %};;
     value_format_name: decimal_1
     drill_fields: [drill_set*]
+  }
+
+#}
+
+#sqo{
+  measure: num_sales_qualified {
+    hidden: yes
+    label: "# SQO"
+    description: "Count of Sales Qualified Opportunities"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier}
+      end ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_sales_qualified_mtd {
+    hidden: yes
+    description: "Count of Sales Qualified Opportunities - Month to Date"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    filters: [mtd_sqo_flag: "yes"]
   }
 
   measure: d_num_sales_qualified {
-    label: "# D SQO"
+    label: "# SQO"
     type: number
-    description: "Dynamic count of sales qualified opportunities. This measure is updated by Period Component parameter."
-    group_label: "Dynamic Measures"
+    group_label: "Conversions"
+    description: "Full month or Month to date count of sales qualified opportunities. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -1114,11 +1023,39 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
+#}
+
+#closed_won{
+  measure: num_closed_won {
+    hidden: yes
+    description: "Count of Closed Won Opportunities"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_multiplier} * ${cohort_closed_flag}
+        else ${TABLE}."CLOSED_WON" * ${opportunity_multiplier}
+      end ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_closed_won_mtd {
+    hidden: yes
+    description: "Count of Closed Won Opportunities - Month to Date"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_multiplier} * ${cohort_closed_flag}
+      else ${TABLE}."CLOSED_WON" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: decimal_1
+    filters: [mtd_closed_won_flag: "yes"]
+  }
+
   measure: d_num_closed_won {
-    label: "# D Closed Won"
+    label: "# Closed Won"
     type: number
-    description: "Dynamic count of closed won opportunities. This measure is updated by Period Component parameter."
-    group_label: "Dynamic Measures"
+    group_label: "Conversions"
+    description: "Full month or Month to date count of closed won opportunities. This measure is updated by Metric Aggregation Level parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -1129,17 +1066,186 @@ view: attribution {
     value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
+#}
+#}
 
-  ############
-  #--RATIOS--#
-  ############
+#revenues{
+#pipeline_arr_generated{
+  measure: pipeline_arr_generated {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."PIPELINE_ARR_GENERATED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+      else ${TABLE}."PIPELINE_ARR_GENERATED" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+  }
 
-  measure: prospect_created_to_mql {
-    label: "% Prospects Created to MQL"
+  measure: pipeline_arr_generated_mtd {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."PIPELINE_ARR_GENERATED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+      else ${TABLE}."PIPELINE_ARR_GENERATED" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+    filters: [mtd_sqo_flag: "yes"]
+  }
+
+  measure: d_pipeline_arr_generated {
+    label: "$ Pipeline ARR Generated"
+    description: "Full month or Month to date forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
+    group_label: "Revenues"
+    type: number
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${pipeline_arr_generated_mtd}
+      {% else %}
+        ${pipeline_arr_generated}
+      {% endif %};;
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+#}
+
+#pipeline_arr_open{
+  measure: pipeline_arr_open {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."PIPELINE_ARR_OPEN" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+      else ${TABLE}."PIPELINE_ARR_OPEN" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+  }
+
+  measure: pipeline_arr_open_mtd {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."PIPELINE_ARR_OPEN" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+      else ${TABLE}."PIPELINE_ARR_OPEN" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+    filters: [mtd_sqo_flag: "yes"]
+  }
+
+  measure: d_pipeline_arr_open {
+    label: "$ Pipeline ARR Open"
+    description: "Full month or Month to date forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    group_label: "Revenues"
+    type: number
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${pipeline_arr_open_mtd}
+      {% else %}
+        ${pipeline_arr_open}
+      {% endif %};;
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+#}
+
+#closed_won_arr_forecast{
+  measure: closed_won_arr_forecast {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+      else ${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+  }
+
+  measure: closed_won_arr_forecast_mtd {
+    hidden: yes
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier} * ${cohort_closed_flag}
+      else ${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+    filters: [mtd_closed_won_flag: "yes"]
+  }
+
+  measure: d_closed_won_arr_forecast {
+    label: "$ Forecasted Closed Won ARR"
+    description: "Full month or Month to date forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    group_label: "Revenues"
+    type: number
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${closed_won_arr_forecast_mtd}
+      {% else %}
+        ${closed_won_arr_forecast}
+      {% endif %};;
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+#}
+
+#pipeline_arr_generated{
+  measure: estimated_sqo_arr_forecast {
+    hidden: yes
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+      else ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+  }
+
+  measure: estimated_sqo_arr_forecast_mtd {
+    hidden: yes
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    type: sum
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+      else ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" * ${opportunity_multiplier}
+    end ;;
+    value_format_name: usd_0
+    filters: [mtd_sqo_flag: "yes"]
+  }
+
+  measure: d_estimated_sqo_arr_forecast {
+    label: "$ Estimated ARR Forecast"
+    description: "Full month or Month to date - An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    group_label: "Revenues"
+    type: number
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${estimated_sqo_arr_forecast_mtd}
+      {% else %}
+        ${estimated_sqo_arr_forecast}
+      {% endif %};;
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+#}
+#}
+
+#ratios{
+  measure: prospect_to_mql {
+    label: "% Prospect to MQL"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_num_prospects}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: mql_to_swl {
@@ -1147,31 +1253,31 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
-  measure: mql_to_demo_occurred {
-    label: "% MQL to Demo Occurred"
+  measure: mql_to_demo {
+    label: "% MQL to Demo"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    sql: 1.0 * ${d_num_demo} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
   }
 
-  measure: swl_to_demo_occurred {
-    label: "% SWL to Demo Occurred"
+  measure: swl_to_demo {
+    label: "% SWL to Demo"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_sales_working}, 0) ;;
-    value_format_name: percent_2
+    sql: 1.0 * ${d_num_demo} / nullif(${d_num_sales_working}, 0) ;;
+    value_format_name: percent_1
   }
 
-  measure: demo_occurred_to_sqo {
-    label: "% Demo Occurred to SQO"
+  measure: demo_to_sqo {
+    label: "% Demo to SQO"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo_occurred}, 0) ;;
-    value_format_name: percent_2
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo}, 0) ;;
+    value_format_name: percent_1
   }
 
   measure: sqo_to_closed_won {
@@ -1179,7 +1285,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: mql_to_sqo {
@@ -1187,7 +1293,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: swl_to_sqo {
@@ -1195,7 +1301,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_working}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: mql_to_closed_won {
@@ -1203,99 +1309,99 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
-  measure: demo_occurred_to_closed_won {
-    label: "% Demo Occurred to Closed Won"
+  measure: demo_to_closed_won {
+    label: "% Demo to Closed Won"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_demo_occurred}, 0) ;;
-    value_format_name: percent_2
+    sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_demo}, 0) ;;
+    value_format_name: percent_1
   }
+#}
 
-  ##############
-  #--AVERAGES--#
-  ##############
-
+#sales_cycle{
   measure: prospect_to_mql_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "Prospect to MQL day diff"
-    description: "Average Number of days between Prospect Created Date and Marketing Qualified Date."
+    description: "Average number of days between Prospect Created Date and Marketing Qualified Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${marketing_qualified_date}) ;;
   }
 
   measure: mql_to_swl_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "MQL to SWL day diff"
-    description: "Average Number of days between Marketing Qualified Date and Sales Working Date."
+    description: "Average number of days between Marketing Qualified Date and Sales Working Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_working_date}) ;;
   }
 
   measure: swl_to_demo_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "SWL to First Demo day diff"
-    description: "Average Number of days between Sales Working Date and First Demo Date."
+    description: "Average number of days between Sales Working Date and First Demo Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_working_date}, ${demo_occurred_date}) ;;
   }
 
   measure: demo_to_sqo_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "First Demo to SQO day diff"
-    description: "Average Number of days between First Demo Date and Sales Qualified Opp Date."
+    description: "Average number of days between First Demo Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${demo_occurred_date}, ${sales_qualified_date}) ;;
   }
 
   measure: sqo_to_closed_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "SQL to Opp Closed day diff"
-    description: "Average Number of days between Sales Qualified Opportunity Date and Opp Closed Date."
+    description: "Average number of days between Sales Qualified Opportunity Date and Opp Closed Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
   }
 
   measure: prospect_to_swl_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "Prospect to SWL day diff"
-    description: "Average Number of days between Prospect Created Date and Sales Working Date."
+    description: "Average number of days between Prospect Created Date and Sales Working Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${sales_working_date}) ;;
   }
 
   measure: prospect_to_sqo_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "Prospect to SQO day diff"
-    description: "Average Number of days between Prospect Created Date and Sales Qualified Opp Date."
+    description: "Average number of days between Prospect Created Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${sales_qualified_date}) ;;
   }
 
   measure: mql_to_sqo_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "MQL to SQO day diff"
-    description: "Average Number of days between Marketing Qualified Date and Sales Qualified Opp Date."
+    description: "Average number of days between Marketing Qualified Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_qualified_date}) ;;
   }
 
   measure: swl_to_sqo_day_diff {
-    group_label: "Funnel Steps Day Diff"
+    group_label: "Sales Cycle (duration)"
     label: "SWL to SQO day diff"
-    description: "Average Number of days between Sales Working Date and Sales Qualified Opp Date."
+    description: "Average number of days between Sales Working Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_working_date}, ${sales_qualified_date}) ;;
   }
+#}
+#}
 }

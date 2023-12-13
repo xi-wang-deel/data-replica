@@ -33,6 +33,8 @@ models:
       -Equity
       -Custom fields
       -Time off
+      -Benefits
+      -Misclassification assessment
 
       Cross product:
       -EOR
@@ -132,6 +134,14 @@ models:
         description: |
           {{ doc("int_golden_deel__custom_field_usage_level") }}
 
+      - name: benefits_usage_level
+        description: |
+          {{ doc("int_golden_deel__benefits_usage_level") }}
+
+      - name: misclassification_assessment_usage_level
+        description: |
+          {{ doc("int_golden_deel__misclassification_assessment_usage_level") }}
+
       - name: workflows_threshold_definition
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
@@ -183,6 +193,14 @@ models:
       - name: custom_field_threshold_definition
         description: |
           {{ doc("int_golden_deel__custom_field_threshold_definition") }}
+
+      - name: benefits_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__benefits_threshold_definition") }}
+
+      - name: misclassification_assessment_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__misclassification_assessment_threshold_definition") }}
 
       - name: active_ic_contracts
         description: |
@@ -304,6 +322,14 @@ models:
         description: |
           {{ doc("int_golden_deel__active_contracts_with_time_off") }}
 
+      - name: active_contracts_with_benefits
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_benefits") }}
+
+      - name: active_contracts_with_misclassification_assessment
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_misclassification_assessment") }}
+
       - name: profiles_with_org_admin_role
         description: |
           {{ doc("int_golden_deel__profiles_with_org_admin_role") }}
@@ -351,6 +377,138 @@ models:
       - name: pct_active_workers_with_custom_field_value
         description: |
           {{ doc("int_golden_deel__pct_active_workers_with_custom_field_value") }}
+
+      - name: pct_active_contracts_with_benefits
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_benefits") }}
+
+      - name: pct_active_contracts_with_misclassification_assessment
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_misclassification_assessment") }}
+
+      - name: points_feature_workflows
+        description: |
+          {{ doc("int_golden_deel__points_feature_workflows") }}
+
+      - name: points_feature_org_chart
+        description: |
+          {{ doc("int_golden_deel__points_feature_org_chart") }}
+
+      - name: points_feature_deel_hr
+        description: |
+          {{ doc("int_golden_deel__points_feature_deel_hr") }}
+
+      - name: points_feature_roles
+        description: |
+          {{ doc("int_golden_deel__points_feature_roles") }}
+
+      - name: points_feature_equipment
+        description: |
+          {{ doc("int_golden_deel__points_feature_equipment") }}
+
+      - name: points_feature_autopay
+        description: |
+          {{ doc("int_golden_deel__points_feature_autopay") }}
+
+      - name: points_feature_documents
+        description: |
+          {{ doc("int_golden_deel__points_feature_documents") }}
+
+      - name: points_feature_travel_insurance
+        description: |
+          {{ doc("int_golden_deel__points_feature_travel_insurance") }}
+
+      - name: points_feature_background_check
+        description: |
+          {{ doc("int_golden_deel__points_feature_background_check") }}
+
+      - name: points_feature_expenses
+        description: |
+          {{ doc("int_golden_deel__points_feature_expenses") }}
+
+      - name: points_feature_equity
+        description: |
+          {{ doc("int_golden_deel__points_feature_equity") }}
+
+      - name: points_feature_time_off
+        description: |
+          {{ doc("int_golden_deel__points_feature_time_off") }}
+
+      - name: points_feature_custom_field
+        description: |
+          {{ doc("int_golden_deel__points_feature_custom_field") }}
+
+      - name: points_feature_benefits
+        description: |
+          {{ doc("int_golden_deel__points_feature_benefits") }}
+
+      - name: points_feature_misclassification_assessment
+        description: |
+          {{ doc("int_golden_deel__points_feature_misclassification_assessment") }}
+
+      - name: points_product_gp
+        description: |
+          {{ doc("int_golden_deel__points_product_gp") }}
+
+      - name: points_product_eor
+        description: |
+          {{ doc("int_golden_deel__points_product_eor") }}
+
+      - name: points_product_peo
+        description: |
+          {{ doc("int_golden_deel__points_product_peo") }}
+
+      - name: points_product_ic
+        description: |
+          {{ doc("int_golden_deel__points_product_ic") }}
+
+      - name: points_product_ic_shielded
+        description: |
+          {{ doc("int_golden_deel__points_product_ic_shielded") }}
+
+      - name: points_product_eor_with_mobility
+        description: |
+          {{ doc("int_golden_deel__points_product_eor_with_mobility") }}
+
+      - name: points_product_hourly_eor
+        description: |
+          {{ doc("int_golden_deel__points_product_hourly_eor") }}
+
+      - name: points_product_org_entities
+        description: |
+          {{ doc("int_golden_deel__points_product_org_entities") }}
+
+      - name: points_integration_ats
+        description: |
+          {{ doc("int_golden_deel__points_integration_ats") }}
+
+      - name: points_integration_bookkeepin
+        description: |
+          {{ doc("int_golden_deel__points_integration_bookkeeping") }}
+
+      - name: points_integration_calendar
+        description: |
+          {{ doc("int_golden_deel__points_integration_calendar") }}
+
+      - name: points_integration_company_communications
+        description: |
+          {{ doc("int_golden_deel__points_integration_company_communications") }}
+
+      - name: points_integration_expense_management
+        description: |
+          {{ doc("int_golden_deel__points_integration_expense_management") }}
+
+      - name: points_integration_hris
+        description: |
+          {{ doc("int_golden_deel__points_integration_hris") }}
+
+      - name: points_integration_deel_engage
+        description: |
+          {{ doc("int_golden_deel__points_integration_deel_engage") }}
+
+      - name: points_integration_sso
+        description: |
+          {{ doc("int_golden_deel__points_integration_sso") }}
 
       - name: feature_points
         description: |

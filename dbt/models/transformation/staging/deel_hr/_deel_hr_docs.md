@@ -93,3 +93,19 @@ Creation timestamp of the hris profile
 {% docs deel_hr__hris_profiles__updated_at %}
 Last update timestamp of the hris profile
 {% enddocs %}
+
+# stg_deel_hr__integrations
+
+{% docs stg_deel_hr__integrations__is_enabled_notification_plugin %}
+Flag whether a notification plugin was enabled.
+{% enddocs %}
+
+{% docs stg_deel_hr__integrations__category %}
+The category of integration in HR integrations table.
+{% enddocs %}
+
+# stg_deel_hr__resources
+
+{% docs stg_deel_hr__resources__is_slack_notification_synced %}
+Flag whether a Slack notification resource was synced.
+{% enddocs %}

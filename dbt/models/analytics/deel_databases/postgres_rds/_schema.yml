@@ -321,6 +321,7 @@ models:
       DEV Owner: TBD
 
       This model is for storing contract data. A row represent a single contract.
+
     columns:
       - name: contract_id
         description: |
@@ -349,6 +350,14 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__hris_profile_id") }}
 
+      - name: employee_profile_id
+        description: |
+          {{ doc("dim_eor_contracts__employee_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
       - name: client_legal_entity_id
         description: |
           {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
@@ -356,6 +365,14 @@ models:
       - name: eor_team_id
         description: |
           {{ doc("stg_deel_public__contract__eor_team_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__contract__team_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
 
       - name: job_title_id
         description: |
@@ -373,15 +390,13 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__custom_template_id") }}
 
+      - name: shield_msa_contract_id
+        description: |
+          {{ doc("deel_public_shield_agreements__msa_contract_id") }}
+
       - name: national_register_number
         description: |
           {{ doc("stg_deel_public__contract__national_register_number") }}
-
-      - name: organization_id
-        description: "Organization ID"
-
-      - name: owner_id
-        description: "Owner ID"
 
       - name: admin_dash_link
         description: |
@@ -391,12 +406,16 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__name") }}
 
+      - name: employee_or_contractor_name
+        description: |
+
       - name: job_title_name
         description: |
           {{ doc("stg_deel_public__contract__job_title_name") }}
 
       - name: seniority_name
-        description: "Job seniority name"
+        description: |
+          {{ doc("int_contracts__seniority_name") }}
 
       - name: contract_type_main
         description: |
@@ -413,6 +432,10 @@ models:
       - name: status
         description: |
           {{ doc("stg_deel_public__contract__status") }}
+
+      - name: people_list_status
+        description: |
+          {{ doc("int_contracts__people_list_status") }}
 
       - name: currency
         description: |
@@ -442,6 +465,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__invited_contractor_email") }}
 
+      - name: invited_employee_or_contractor_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
+
       - name: note
         description: |
           {{ doc("stg_deel_public__contract__note") }}
@@ -462,9 +489,37 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__attachment") }}
 
-      - name: additional_information_reviewed_at
+      - name: current_tags
         description: |
-          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
+          {{ doc("int_contracts__current_tags") }}
+
+      - name: confidence
+        description: |
+          {{ doc("int_contracts__confidence") }}
+
+      - name: i9_sections_1_status
+        description: |
+          {{ doc("int_contracts__i9_sections_1_status") }}
+
+      - name: i9_sections_2_status
+        description: |
+          {{ doc("int_contracts__i9_sections_2_status") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("int_contracts__new_or_renewal_payment") }}
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("int_contracts__payment_cycle_scale") }}
+
+      - name: payment_cycle_status
+        description: |
+          {{ doc("int_contracts__payment_cycle_status") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("int_contracts__created_date_category") }}
 
       - name: client_signature
         description: |
@@ -473,10 +528,6 @@ models:
       - name: contractor_signature
         description: |
           {{ doc("stg_deel_public__contract__contractor_signature") }}
-
-      - name: new_or_renewal_payment
-        description: |
-          {{ doc("new_or_renewal_payment") }}
 
       - name: days_to_start_bucket
         description: |
@@ -490,21 +541,9 @@ models:
         description: |
           {{ doc("int_contracts__contract_po_number") }}
 
-      - name: confidence
-        description: ""
-
-      - name: i9_sections_1_status
-        description: "I9 section 2 status"
-
-      - name: i9_sections_2_status
-        description: "I9 section 2 status"
-
       - name: seniority_level
-        description: "Job seniority level"
-
-      - name: approves
         description: |
-          {{ doc("stg_deel_public__contract__approves") }}
+          {{ doc("int_contracts__seniority_level") }}
 
       - name: time_to_countersign
         description: |
@@ -514,9 +553,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__days_to_start") }}
 
-      - name: month_scaling
-        description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
-
       - name: termination_notice_days
         description: |
           {{ doc("stg_deel_public__contract__termination_notice_days") }}
@@ -525,91 +561,161 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
 
-      - name: salary_histogram_bucket
-        description: "Salary distribution bucket for which the contract's salary fits into"
-
-      - name: country_specific_check_items_done
+      - name: approves
         description: |
-          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
+          {{ doc("stg_deel_public__contract__approves") }}
+
+      - name: rate
+        description: |
+          {{ doc("int_contracts__rate") }}
+
+      - name: month_scaling
+        description: |
+          {{ doc("int_contracts__month_scaling") }}
+
+      - name: salary_histogram_bucket
+        description: |
+          {{ doc("int_contracts__salary_histogram_bucket") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 
       - name: is_main_income
         description: |
           {{ doc("stg_deel_public__contract__is_main_income") }}
-
-      - name: is_latest_contract_for_contractor
-        description: 'Boolean flag (true/false) to identify if contract is latest contract'
-
-      - name: may_have_equity
-        description: |
-          {{ doc("stg_deel_public__contract__may_have_equity") }}
 
       - name: is_contractor_invited
         description: |
           {{ doc("stg_deel_public__contract__is_contractor_invited") }}
 
       - name: is_shielded
-        description: "Boolean flag to identify if contract is shielded"
-
-      - name: is_salary_insight_match
-        description: "Boolean flag to identify if contract is match for salary insights product"
-
-      - name: is_only_missing_country
-        description: "Boolean flag to identify if contract is missing country data"
-
-      - name: is_only_missing_seniority
-        description: "Boolean flag to identify if contract is missing seniority data"
-
-      - name: is_only_missing_jobtitle
-        description: "Boolean flag to identify if contract is missing job title data"
-
-      - name: has_pending_ws
-        description: "Boolean flag to identify if the contract has pending work statement"
-
-      - name: is_active_now
         description: |
-          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+          {{ doc("int_contracts__is_shielded") }}
 
-      - name: is_eligible_for_advance
-        description: "True if contractor is eligible for deel advance"
+      - name: is_premium
+        description: |
+          {{ doc("int_contracts__is_premium") }}
+
+      - name: is_latest_contract_for_contractor
+        description: |
+          {{ doc("int_contracts__is_latest_contract_for_contractor") }}
+
+      - name: may_have_equity
+        description: |
+          {{ doc("stg_deel_public__contract__may_have_equity") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("int_contracts__has_work_visa") }}
+
+      - name: has_mobility_management_fee_subscription
+        description: |
+          {{ doc("int_contracts__has_mobility_management_fee_subscription") }}
+
+      - name: has_benefits
+        description: |
+          {{ doc("int_contracts__has_benefits") }}
 
       - name: was_in_mass_upload
-        description: "True if the contract was created using the mass upload tool from the add people page"
+        description: |
+          {{ doc("int_contracts__was_in_mass_upload") }}
 
       - name: has_background_check
-        description: "True if the contract is associated with a background check"
+        description: |
+          {{ doc("int_contracts__has_background_check") }}
 
-      - name: is_background_check_eligible_at_creation
-        description: "True if the contract meets the conditions for background check eligibility at creation, this logic changed on the 1st of October 2023"
+      - name: has_pending_ws
+        description: |
+           {{ doc("int_contracts__has_pending_ws") }}
 
-      - name: eor_start_date_buffer
-        description: ""
+      - name: is_eligible_for_advance
+        description: |
+            {{ doc("int_contracts__is_eligible_for_advance") }}
+
+      - name: has_work_submitted_payg
+        description: |
+          {{ doc("int_contracts__has_work_submitted_payg") }}
+
+      - name: is_salary_insight_match
+        description: |
+            {{ doc("int_contracts__is_salary_insight_match") }}
+
+      - name: is_w9_tax_form_required
+        description: |
+            {{ doc("int_contracts__is_w9_tax_form_required") }}
+
+      - name: has_w9_tax_form_uploaded
+        description: |
+            {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
+
+      - name: has_start_date_on_creation
+        description: |
+          { { doc("int_contracts__has_start_date_on_creation") } }
+
+      - name: has_end_date_on_creation
+        description: |
+          { { doc("int_contracts__has_end_date_on_creation") } }
+
+      - name: is_only_missing_country
+        description: |
+            {{ doc("int_contracts__is_only_missing_country") }}
+
+      - name: is_only_missing_seniority
+        description: |
+            {{ doc("int_contracts__is_only_missing_seniority") }}
+
+      - name: is_only_missing_jobtitle
+        description: |
+            {{ doc("int_contracts__is_only_missing_jobtitle") }}
+
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
+
+      - name: contractor_signed_at_updated_date
+        description: |
+          {{ doc("int_contracts__contractor_signed_at_updated_date") }} 
 
       - name: signed_completion_date
         description: |
           {{ doc("stg_deel_public__contract__signed_completion_date") }}
+
+      - name: initial_effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__initial_effective_date") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
+
+      - name: gp_start_date
+        description: |
+          {{ doc("int_contracts__gp_start_date") }}
 
       - name: completion_date
         description: |
           {{ doc("stg_deel_public__contract__completion_date") }}
 
       - name: eor_expected_pay_date
-        description: "expected pay date for eor entity"
-
-      - name: effective_date
         description: |
-          {{ doc("stg_deel_public__contract__effective_date") }}
+          {{ doc("deel_employment__dim_deel_employment_employments__eor_expected_pay_date") }}
 
-      - name: initial_effective_date
+      - name: ic_paid_work_last_complete_month
         description: |
-          {{ doc("stg_deel_public__contract__initial_effective_date") }}
+          {{ doc("int_contracts__ic_paid_work_last_complete_month") }}
+
+      - name: contractor_invited_at
+        description: |
+          {{ doc("int_contracts__contractor_invited_at") }}
+
+      - name: client_invited_at
+        description: |
+          {{ doc("int_contracts__client_invited_at") }}
 
       - name: first_sign
         description: |
           {{ doc("stg_deel_public__contract__first_sign") }}
-
-      - name: completed_at
-        description: |
-          {{ doc("stg_deel_public__contract__completed_at") }}
 
       - name: contractor_signed_at
         description: |
@@ -618,6 +724,22 @@ models:
       - name: client_signed_at
         description: |
           {{ doc("stg_deel_public__contract__client_signed_at") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__contract__completed_at") }}
 
       - name: created_at
         description: |
@@ -628,33 +750,25 @@ models:
           {{ doc("stg_deel_public__contract__updated_at") }}
 
       - name: first_payment_at
-        description: "Contract's first payment date"
+        description: |
+          {{ doc("int_contracts__first_payment_at") }}
 
       - name: last_payment_at
-        description: "Last payment date for the contract"
+        description: |
+          {{ doc("int_contracts__last_payment_at") }}
 
       - name: next_payment_due_at
-        description: "Contract's next payment due date"
-
-      - name: payment_cycle_status
-        description: "Contract's payment cycle status"
-
-      - name: created_date_category
-        description: "Category for contract creation date (created in the last 30 days or +30 days ago)"
-
-      - name: contractor_signed_at_updated_date
-        description: "Updated contractor signature date"
+        description: |
+          {{ doc("int_contracts__next_payment_due_at") }}
 
       - name: last_status_updated_at
-        description: "Contract's last status update date"
-
-      - name: activated_at
         description: |
-          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+          {{ doc("fact_contracts__last_status_updated_at") }}         
 
-      - name: deactivated_at
+      - name: eor_start_date_buffer
         description: |
-          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+          {{ doc("fact_contracts__eor_start_date_buffer") }}
+  
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"
@@ -795,90 +909,125 @@ models:
 
   - name: fact_payment_cycle
     description: |
-      Owner: Anthony Li
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
       Table of payment cycles when each payment is due which are based on the contract terms.
-        Most common are montly and bimonthly (2 weekly) payment cycles.
+      Most common are monthly and bimonthly (2 weekly) payment cycles.
+
     columns:
       - name: payment_cycle_id
-        description: "Primary key"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__payment_cycle_id") }}
         tests:
           - unique
           - not_null
 
       - name: contract_id
-        description: "Link to contract table"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__contract_id") }}
 
       - name: is_reminder_sent
-        description: "True/False, is payment reminder sent"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__is_reminder_sent") }}
 
       - name: status
-        description: "'active', 'awaiting_payment', 'completed', 'deleted', 'overdue', 'upcoming'"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__status") }}
 
       - name: disable_withholding_tax
-        description: "True/False, withhold tax from payment"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__disable_withholding_tax") }}
 
       - name: completed_by_amendment
-        description: "True/False"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__completed_by_amendment") }}
 
       - name: start_at
-        description: "Payment cycle start date"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__start_at") }}
 
       - name: end_at
-        description: "Payment cycle end date"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__end_at") }}
 
       - name: due_at
-        description: "Payment cycle due date"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__due_at") }}
 
       - name: issue_at
-        description: "Payment cycle payment issue date"
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__issue_at") }}
 
       - name: created_at
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__created_at") }}
 
 
   - name: fact_payment_methods
     description: |
-      Owner: Anthony Li
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
       Table of all payment methods added by a client.
+
     columns:
       - name: method_id
-        description: "Primary key"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__method_id") }}
         tests:
           - unique
           - not_null
 
       - name: profile_id
-        description: "Link to profile table"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__profile_id") }}
 
       - name: organization_id
-        description: "Link to organization table"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__organization_id") }}
 
       - name: verify_attempts
-        description: "Number of attempts taken to verify the method"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__verify_attempts") }}
 
       - name: payment_method
-        description: "All payin methods e.g. 'bank_transfer', 'mercury', 'stripe', and other psps."
+        description: |
+          {{ doc("stg_deel_public__payment_methods__payment_method") }}
 
       - name: is_active
-        description: "True/False"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_active") }}
 
       - name: is_default
-        description: "True/False"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_default") }}
 
       - name: is_cross_border
-        description: "True if the payment method is a cross border method"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_cross_border") }}
 
       - name: verification_status
-        description: "'completed', 'new', 'verified', 'verification_failed'"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__verification_status") }}
 
       - name: refreshed_at
-        description: "Date the method expiry was refreshed"
+        description: |
+          {{ doc("stg_deel_public__payment_methods__refreshed_at") }}
 
       - name: created_at
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__payment_methods__created_at") }}
 
       - name: updated_at
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__payment_methods__updated_at") }}
 
 
   - name: fact_profile_events
@@ -913,71 +1062,107 @@ models:
 
   - name: fact_transactions
     description: |
-      Owner: Anthony Li
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: TBD
+      
       Table of all Deel transactions, both incoming and outgoing.
+
     columns:
       - name: transaction_id
-        description: "Primary key"
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_id") }}
         tests:
           - unique
           - not_null
 
       - name: profile_id
-        description: "Link to profile table"
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
 
       - name: contract_id
-        description: "Link to contract table"
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
 
       - name: invoice_id
-        description: "Link to invoice table, transaction_type = 'pay_in' only"
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
 
       - name: advance_id
-        description: "Link to advances table"
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}
 
       - name: item_id
-        description: "Interal Deel item id, can be used to link to invoices"
+        description: |
+          {{ doc("stg_deel_public__transactions__item_id") }}
 
       - name: card_transaction_id
-        description: "Link to card transactions (fact cards) table"
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}
 
       - name: repayment_id
-        description: "Link to repayments table for Deel advances"
-
-      - name: transaction_type
-        description: "'pay_in' (into the profile) or 'pay_out' (out of the profile)"
-
-      - name: pending
-        description: "True/False"
+        description: |
+          {{ doc("stg_deel_public__transactions__repayment_id") }}
 
       - name: team_id
-        description: "Link to teams table"
+        description: |
+          {{ doc("int_transactions__team_id") }}
 
-      - name: created_at
-        description: ""
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
 
-      - name: updated_at
-        description: ""
-
-      - name: completed_at
-        description: "Date the transaction completed"
-
-      - name: amount_local_currency
-        description: "Transaction amount"
-
-      - name: transaction_currency
-        description: "Transaction currency"
-
-      - name: currency_fx_rate
-        description: "Conversion rate for transaction currency to USD (divide)"
-
-      - name: amount_usd
-        description: "Transaction amount in USD"
-
-      - name: transaction_country
-        description: "Transaction country"
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
 
       - name: used_psp
-        description: "Transaction PSP if used"
+        description: |
+          {{ doc("fact_transactions__used_psp") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: transaction_country
+        description: |
+          {{ doc("fact_transactions__transaction_country") }}
+
+      - name: amount_local_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: currency_fx_rate
+        description: |
+          {{ doc("fact_transactions__currency_fx_rate") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("fact_transactions__amount_usd") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__transactions__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__transactions__updated_at") }}
+
+
+
+
+
+
+
+
+
+
 
   - name: dim_custom_data_reports
     description: |
@@ -1183,6 +1368,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
+      - name: csm_journey
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_journey") }}
+
       - name: industry
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_industry") }}
@@ -1360,6 +1549,10 @@ models:
 
       - name: count_total_contracts_active_w_work_visa
         description: ''
+
+      - name: count_total_contracts_active_w_premium
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active_w_premium") }}
 
       - name: eor_contracts_count
         description: "Total number of EOR contracts for the organization"
@@ -1777,6 +1970,10 @@ models:
         tests:
           - accepted_values:
               values: [ 'org_member', 'org_owner', 'no_org' ]
+
+      - name: role
+        description: |
+          {{ doc("deel_public__organization_profiles__role") }}
 
       - name: last_login
         description: "Last login of the profile in Deel's app"
@@ -2213,7 +2410,7 @@ models:
 
       - name: invoice_id
         description: |
-          {{ doc("deel_public__invoice_id") }}
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
 
       - name: bill_to_legal_entity_name
         description: |
@@ -2535,10 +2732,148 @@ models:
           {{ doc("dim_organization_settings___fivetran_synced") }}
 
   - name: fact_hourly_report
-    description: ""
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      Analytics layer model for hourly report data.
+      These records are line items for invoices
+
     columns:
       - name: hourly_report_id
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__hourly_report__hourly_report_id") }}
         tests:
           - unique
           - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__invoice_id") }}
+
+      - name: shield_source_invoice_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__shield_source_invoice_id") }}
+
+      - name: shield_source_contract_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__shield_source_contract_id") }}
+
+      - name: reporter_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reporter_profile_id") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reviewer_profile_id") }}
+
+      - name: remover_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__remover_profile_id") }}
+
+      - name: deposit_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deposit_id") }}
+
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__payment_cycle_id") }}
+
+      - name: recurring_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__recurring_report_id") }}
+
+      - name: invoice_report_category_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__invoice_report_category_id") }}
+
+      - name: service_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__service_report_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__hourly_report__description") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__hourly_report__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__hourly_report__currency") }}
+
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public__hourly_report__filename") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_public__hourly_report__title") }}
+
+      - name: review_reason
+        description: |
+          {{ doc("stg_deel_public__hourly_report__review_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__hourly_report__type") }}
+
+      - name: delete_reason
+        description: |
+          {{ doc("stg_deel_public__hourly_report__delete_reason") }}
+
+      - name: bonus_amount
+        description: |
+          {{ doc("stg_deel_public__hourly_report__bonus_amount") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__hourly_report__amount") }}
+
+      - name: total
+        description: |
+          {{ doc("stg_deel_public__hourly_report__total") }}
+
+      - name: deel_commission
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deel_commission") }}
+
+      - name: is_confirmed
+        description: |
+          {{ doc("stg_deel_public__hourly_report__is_confirmed") }}
+
+      - name: was_amount_edited
+        description: |
+          {{ doc("stg_deel_public__hourly_report__was_amount_edited") }}
+
+      - name: reported_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reported_at") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reviewed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deleted_at") }}
+
+      - name: total_usd
+        description: |
+          {{ doc("int_hourly_report__total_usd") }}
+
+      - name: is_custom_category
+        description: |
+          {{ doc("int_hourly_report__is_custom_category") }}

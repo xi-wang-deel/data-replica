@@ -1,0 +1,15 @@
+version: 2
+
+snapshots:
+  - name: users_snapshot
+    description: |
+      this model is a test to see if we can use the check all columns configuration in a snapshot for the users table
+
+      Temporary Data Owner: Orest Tokovenko, Platform & HR
+
+    columns:
+      - name: id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

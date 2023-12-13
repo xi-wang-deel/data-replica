@@ -40,6 +40,7 @@ with final as (
             when team_size_segment_c = '2000+' then 'ENT'
         end as account_company_size_segment,
         client_segment_c as account_csm_segment,
+        csm_journey_gs_c as csm_journey,
         industry as account_industry,
         owned_entities_c as owned_entities,
         account_source,

@@ -32,6 +32,10 @@ total volume payments made out in usd
 overall type of payout
 {% enddocs %}
 
+{% docs monthly_fintech_margin__fx_final_usd_amount %}
+Total USD amount (final_withdrawal_amount_usd and receiver_amount_usd) for transactions with FX applied.
+{% enddocs %}
+
 {% docs monthly_fintech_margin__monthly_fintech_margin_id %}
 Surrogate key for fintech margins. Uses type, revenue_usd and month
 {% enddocs %}
@@ -425,6 +429,14 @@ Unique key for model
 Contractor profile ID
 {% enddocs %}
 
+{% docs contractor_balances__email %}
+Contractor email
+{% enddocs %}
+
+{% docs contractor_balances__admin_link_to_profile %}
+Admin url link to contractor profile
+{% enddocs %}
+
 {% docs contractor_balances__transaction_type %}
 Type of the transaction, either pay-in or pay-out
 {% enddocs %}
@@ -457,6 +469,10 @@ Counter of the occurrences of a negative balance within a local currency so far
 Number of consecutive days for which the local currency balance was uninterruptedly negative
 {% enddocs %}
 
+{% docs contractor_balances__blocked_for_days %}
+How many days since the contractor profile has been blocked
+{% enddocs %}
+
 {% docs contractor_balances__is_current_balance %}
 Boolean flag that is true if it's the latest cumulative sum of the balance of the contractor for a particular local currency
 {% enddocs %}
@@ -465,8 +481,20 @@ Boolean flag that is true if it's the latest cumulative sum of the balance of th
 Blocked contractors can't access their accounts, sign contracts, add withdrawal methods etc., and they can't withdraw their funds
 {% enddocs %}
 
-{% docs contractor_balances__created_at %}
+{% docs contractor_balances__has_currently_active_contract %}
+Whether or not the contractor profile currently has an active contract
+{% enddocs %}
 
+{% docs contractor_balances__currently_active_contract_oids %}
+List of contract oids pertaining to currently active contracts connected to the contractor
+{% enddocs %}
+
+{% docs contractor_balances__created_at %}
+Timestamp when the transaction was created
+{% enddocs %}
+
+{% docs contractor_balances__profile_blocked_at %}
+Timestamp when the contractor profile was blocked
 {% enddocs %}
 
 ## fintech_margin_failed_payin
@@ -581,3 +609,10 @@ date timestamp of transaction payout
 "Surrogate key generated from contract_id and invoice_id"
 {% enddocs %}
 
+{% docs int_shield_deposit_liabilities__invoice_amount_usd_todays_fx_rate %}
+this field converts invoice amount to a USD amount by dividing todays USD rate for that specific currency
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__fx_rate %}
+daily fx rate which is generated from int_forex model
+{% enddocs %}

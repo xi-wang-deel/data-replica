@@ -408,8 +408,13 @@ Timestamp when step Offboarding payments was confirmed (finished)
 Timestamp when step Documents was confirmed (finished)
 {% enddocs %}
 
+{% docs stg_deel_eor_experience__termination_flows_employee_sign_off__confirmed_at %}
+Timestamp when termination docs were signed by employee. Pertains to Employee Sign-off feature.  
+In the intermediate layer, this column is coalesced with as a fallback when documents_step__confirmed_at is not available.
+{% enddocs %}
+
 {% docs stg_deel_eor_experience__termination_flows_unenrollment_step__confirmed_at %}
-Timestamp when step Unenrollment was confirmed (finished)
+Timestamp when step Unenrollment was confirmed (finished) 
 {% enddocs %}
 
 {% docs stg_deel_eor_experience__termination_flows_off_cycle_step__confirmed_at %}

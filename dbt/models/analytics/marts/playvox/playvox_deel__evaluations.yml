@@ -52,6 +52,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__name") }} 
 
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: evaluation_link
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
+
       - name: workload_name
         description: |
           {{ doc("stg_playvox_deel_workloads__name") }}

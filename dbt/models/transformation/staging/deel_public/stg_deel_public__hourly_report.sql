@@ -28,6 +28,7 @@ with final as (
         -- Strings
         description,
         status,
+        deposit_accrual_type,
         currency,
         filename,
         title,

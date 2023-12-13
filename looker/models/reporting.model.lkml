@@ -35,6 +35,11 @@ explore: rpt_pending_revenue_forecast {
   label: "Revenue paid vs Predicted to be paid"
 }
 
+explore: rpt_avg_us_salaries_by_state {
+  label: "Average US Salaries by State"
+  description: "Average and Median salaries by US State"
+}
+
 explore: rpt_deel_user_conversations {
   label: "Deel IQ User Conversations"
   view_label: "Deel IQ User Conversations"

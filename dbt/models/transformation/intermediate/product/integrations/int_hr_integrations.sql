@@ -79,5 +79,4 @@ final as (
     select * from old_integrations
 )
 
-select *
-from final
+select * from final

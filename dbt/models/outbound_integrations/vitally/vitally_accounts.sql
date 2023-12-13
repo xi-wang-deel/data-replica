@@ -76,6 +76,7 @@ select
     count_fixed_contracts_active,
     count_payg_contracts_active,
     count_shielded_contracts_active,
+    count_total_contracts_active_w_premium,
     count_new_contracts,
     count_waiting_for_client_sign_contracts,
     count_waiting_for_contractor_sign_contracts,

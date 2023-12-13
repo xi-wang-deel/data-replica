@@ -1,3 +1,9 @@
+# dim_jira_issues_labels
+{% docs dim_jira_issue_labels__label_value %}
+Records each Label added to the 'Label' field in each JIRA Issue.
+{% enddocs %}
+
+
 # dim_jira_status_duration
 
 
@@ -66,7 +72,7 @@ Hours a ticket was in Pending Requestor Status
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_until_final_solved_without_inbetween_temporary_solved %}
-Hours until a ticket was in Final Solved Status
+Total hs since created until solved (Excludes the time spent in inbetween Solved)
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_as_in_review %}
@@ -137,12 +143,28 @@ Hours a ticket was in Parked Status
 Hours a ticket was in Archive Status
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_hours_as_clarification_needed %}
+Hours a ticket was in Clarification Needed Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_doc_check_in_progress %}
+Hours a ticket was in Doc Check In Progress Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_sent_to_vensure %}
+Hours a ticket was in Sent to Vensure Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_rebranding_in_progress %}
+Hours a ticket was in Rebranding In Progress Status
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_business_hours_as_new %}
-Hours a ticket was in New Status
+Business Hours a ticket was in New Status
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_business_hours_as_backlog %}
-Hours a ticket was in Backlog Status
+Business Hours a ticket was in Backlog Status
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_business_hours_as_blocked %}
@@ -273,20 +295,36 @@ Business Hours a ticket was in Parked Status
 Business Hours a ticket was in Archived Status
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_business_hours_as_clarification_needed %}
+Business Hours a ticket was in Clarification Needed Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_doc_check_in_progress %}
+Business Hours a ticket was in Doc Check In Progress Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_sent_to_vensure %}
+Business Hours a ticket was in Sent to Vensure Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_rebranding_in_progress %}
+Business Hours a ticket was in Rebranding In Progress Status
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_hours_as_new_in_sprint %}
-Hours a ticket was in New status in sprint 
+Hours a ticket was in New status only after the issue is added to a sprint
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_as_backlog_in_sprint %}
-Hours a ticket was in Backlog status in sprint 
+Hours a ticket was in Backlog status only after the issue is added to a sprint
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_as_blocked_in_sprint %}
-Hours a ticket was in Blocked status in sprint 
+Hours a ticket was in Blocked status only after the issue is added to a sprint 
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_as_in_progress_in_sprint %}
-Hours a ticket was in In Progress status in sprint 
+Hours a ticket was in In Progress status only after the issue is added to a sprint
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_times_as_new %}
@@ -305,8 +343,33 @@ Total Times a ticket was in Pending Requestor status
 Total Times a ticket was in Pending Customer status 
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_times_as_open %}
+Total Times a ticket was in 'Open' status 
+{% enddocs %}
 
+{% docs dim_jira_status_duration__total_times_as_reopened %}
+Total Times a ticket was in 'Reopened' status 
+{% enddocs %}
 
+{% docs dim_jira_status_duration__total_times_as_cancel %}
+Total Times a ticket was in 'Cancel' status 
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_times_as_clarification_needed %}
+Total Times a ticket was in 'Clarification Needed' status 
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_times_as_doc_check_in_progress %}
+Total Times a ticket was in 'Doc Check In Progress' status 
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_times_as_sent_to_vensure %}
+Total Times a ticket was in 'Sent to Vensure' status 
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_times_as_rebranding_in_progress %}
+Total Times a ticket was in 'Rebranding In Progress' status 
+{% enddocs %}
 
 # fact_jira_agg_daily_backlog
 

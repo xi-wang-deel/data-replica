@@ -6,6 +6,7 @@
     unique_key = 'financial_transaction_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
 

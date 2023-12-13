@@ -17,7 +17,6 @@ with active_contracts as (
         contract.team_id,
         contract.organization_id,
         contract.is_shielded,
-        contract.has_background_check,
         eor_contract.eor_contract_id
     from {{ ref('int_contracts') }} as contract
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract
@@ -221,6 +220,33 @@ time_off_per_contract as (
     group by 1
 ),
 
+-- BACKGROUND CHECK
+background_checks_per_contract as (
+    select contract_oid
+    from {{ ref('stg_deel_public__background_checks') }}
+    where created_at >= current_date() - interval '6 months'
+    group by 1
+
+),
+
+-- BENEFITS
+enrolled_benefits_per_contract as (
+    select contract_id
+    from {{ ref('int_ba_benefits') }}
+    where
+        status = 'ENROLLED'
+        and deleted_at is null
+    group by 1
+),
+
+-- MISCLASSIFICATION ASSESSMENTS
+misclassification_assessments_per_profile as (
+    select hris_profile_id
+    from {{ ref('stg_deel_public__worker_misclassification_assessments') }}
+    where assessment_created_at >= current_date() - interval '12 months'
+    group by 1
+),
+
 
 -----------------------------------------
 -- INTEGRATIONS
@@ -265,7 +291,7 @@ aggregates_contract_level as (
         count(case when tipp.count_travel_insurances > 0 then ac.contract_id end) as active_contracts_with_travel_insurance,
 
         -- background checks - all contract types
-        count(case when ac.has_background_check = true then ac.contract_id end) as active_contracts_with_background_check,
+        count(case when bcpc.contract_oid is not null then ac.contract_id end) as active_contracts_with_background_check,
 
         -- expenses - only EOR contracts
         count(case when expc.count_expenses > 0 then ac.contract_id end) as active_contracts_with_expenses,
@@ -274,7 +300,13 @@ aggregates_contract_level as (
         count(case when eqpc.count_equities > 0 then ac.contract_id end) as active_contracts_with_equity,
 
         -- time off - all contract types
-        count(case when topc.count_time_off_requests > 0 then ac.contract_id end) as active_contracts_with_time_off
+        count(case when topc.count_time_off_requests > 0 then ac.contract_id end) as active_contracts_with_time_off,
+
+        -- benefits - only EOR contracts
+        count(case when ebpc.contract_id is not null then ac.contract_id end) as active_contracts_with_benefits,
+
+        -- misclassification assessment - only IC contracts
+        count(case when mapp.hris_profile_id is not null then ac.contract_id end) as active_contracts_with_misclassification_assessment
 
     from active_contracts as ac
         left join equipments_per_contract as epc
@@ -293,6 +325,12 @@ aggregates_contract_level as (
             on ac.contract_id = eqpc.contract_id
         left join time_off_per_contract as topc
             on ac.contract_id = topc.contract_id and ac.contract_type_main != 'ic' -- All except IC
+        left join background_checks_per_contract as bcpc
+            on ac.contract_oid = bcpc.contract_oid
+        left join enrolled_benefits_per_contract as ebpc
+            on ac.contract_id = ebpc.contract_id and ac.contract_type_main = 'eor' -- Only EOR
+        left join misclassification_assessments_per_profile as mapp
+            on ac.hris_profile_id = mapp.hris_profile_id and ac.contract_type_main = 'ic' -- Only IC
     group by 1
 ),
 
@@ -431,7 +469,8 @@ aggregates as (
 
         -- background checks - all contract types
         acl.active_contracts_with_background_check,
-        'number of active contracts with performed background check; no_adoption = 0; adopted >0' as background_check_threshold_definition,
+        'number of active contracts with performed background check in the last 6 months; no_adoption = 0; adopted >0'
+            as background_check_threshold_definition,
         case
             when acl.active_contracts_with_background_check > 0 then 'adopted'
             else 'no_adoption'
@@ -470,39 +509,101 @@ aggregates as (
             when pct_active_contracts_with_time_off >= 0.2 then 'adopted'
         end as time_off_usage_level,
 
+        -- benefits - EOR
+        acl.active_contracts_with_benefits,
+        coalesce(acl.active_contracts_with_benefits / nullif(active_eor_contracts, 0), 0) as pct_active_contracts_with_benefits,
+        '% of active contracts (EOR) with active benefits enrollment; no_adoption 0 contracts; early_adoption less than 3 contracts '
+        || 'enrolled when active EOR contracts >= 5; adopted (at least 1 or 3) contracts enrolled when active EOR contracts (< 5 or >=5)'
+            as benefits_threshold_definition,
+        case
+            when acl.active_contracts_with_benefits = 0 then 'no_adoption'
+            when active_eor_contracts >= 5 and acl.active_contracts_with_benefits < 3 then 'early_adoption'
+            when active_eor_contracts >= 5 and acl.active_contracts_with_benefits >= 3 then 'adopted'
+            when active_eor_contracts < 5 and acl.active_contracts_with_benefits >= 1 then 'adopted'
+        end as benefits_usage_level,
+
+        -- misclassification assessment - IC
+        acl.active_contracts_with_misclassification_assessment,
+        coalesce(acl.active_contracts_with_misclassification_assessment / nullif(active_ic_contracts, 0), 0)
+            as pct_active_contracts_with_misclassification_assessment,
+        '% of active contracts (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%'
+            as misclassification_assessment_threshold_definition,
+        case
+            when pct_active_contracts_with_misclassification_assessment = 0 then 'no_adoption'
+            when pct_active_contracts_with_misclassification_assessment < 0.1 then 'early_adoption'
+            when pct_active_contracts_with_misclassification_assessment >= 0.1 then 'adopted'
+        end as misclassification_assessment_usage_level,
+
 
         -- SCORING
-        iff(workflows_usage_level = 'adopted', 1, 0)
-        + iff(org_chart_usage_level = 'adopted', 1, 0)
-        + iff(deel_hr_usage_level = 'adopted', 1, 0)
-        + iff(roles_usage_level = 'adopted', 1, 0)
-        + iff(equipment_usage_level = 'adopted', 1, 0)
-        + iff(autopay_usage_level = 'adopted', 1, 0)
-        + iff(documents_usage_level = 'adopted', 1, 0)
-        + iff(travel_insurance_usage_level = 'adopted', 1, 0)
-        + iff(background_check_usage_level = 'adopted', 1, 0)
-        + iff(expenses_usage_level = 'adopted', 1, 0)
-        + iff(equity_usage_level = 'adopted', 1, 0)
-        + iff(time_off_usage_level = 'adopted', 1, 0)
-        + iff(custom_field_usage_level = 'adopted', 1, 0) as feature_points,
 
-        iff(active_gp_contracts > 0, 1, 0)
-        + iff(active_eor_contracts > 0, 1, 0)
-        + iff(active_peo_contracts > 0, 1, 0)
-        + iff(active_ic_contracts > 0, 1, 0)
-        + iff(active_ic_shielded_contracts > 0, 1, 0)
-        + iff(active_eor_contracts_with_mobility > 0, 1, 0)
-        + iff(active_hourly_eor_contracts > 0, 1, 0)
-        + iff(org.count_entities >= 2, 1, 0) as product_points,
+        iff(workflows_usage_level = 'adopted', 1, 0) as points_feature_workflows,
+        iff(org_chart_usage_level = 'adopted', 1, 0) as points_feature_org_chart,
+        iff(deel_hr_usage_level = 'adopted', 1, 0) as points_feature_deel_hr,
+        iff(roles_usage_level = 'adopted', 1, 0) as points_feature_roles,
+        iff(equipment_usage_level = 'adopted', 1, 0) as points_feature_equipment,
+        iff(autopay_usage_level = 'adopted', 1, 0) as points_feature_autopay,
+        iff(documents_usage_level = 'adopted', 1, 0) as points_feature_documents,
+        iff(travel_insurance_usage_level = 'adopted', 1, 0) as points_feature_travel_insurance,
+        iff(background_check_usage_level = 'adopted', 1, 0) as points_feature_background_check,
+        iff(expenses_usage_level = 'adopted', 1, 0) as points_feature_expenses,
+        iff(equity_usage_level = 'adopted', 1, 0) as points_feature_equity,
+        iff(time_off_usage_level = 'adopted', 1, 0) as points_feature_time_off,
+        iff(custom_field_usage_level = 'adopted', 1, 0) as points_feature_custom_field,
+        iff(benefits_usage_level = 'adopted', 1, 0) as points_feature_benefits,
+        iff(misclassification_assessment_usage_level = 'adopted', 1, 0) as points_feature_misclassification_assessment,
 
-        iff(ipo.count_active_ats_integrations > 0, 1, 0)
-        + iff(ipo.count_active_bookkeeping_integrations > 0, 1, 0)
-        + iff(ipo.count_active_calendar_integrations > 0, 1, 0)
-        + iff(ipo.count_active_company_communications_integrations > 0, 1, 0)
-        + iff(ipo.count_active_expense_management_integrations > 0, 1, 0)
-        + iff(ipo.count_active_hris_integrations > 0, 1, 0)
-        + iff(org.is_deel_engage_enabled = true, 1, 0)
-        + iff(ipo.count_active_sso_integrations > 0, 1, 0) as integration_points,
+        iff(active_gp_contracts > 0, 1, 0) as points_product_gp,
+        iff(active_eor_contracts > 0, 1, 0) as points_product_eor,
+        iff(active_peo_contracts > 0, 1, 0) as points_product_peo,
+        iff(active_ic_contracts > 0, 1, 0) as points_product_ic,
+        iff(active_ic_shielded_contracts > 0, 1, 0) as points_product_ic_shielded,
+        iff(active_eor_contracts_with_mobility > 0, 1, 0) as points_product_eor_with_mobility,
+        iff(active_hourly_eor_contracts > 0, 1, 0) as points_product_hourly_eor,
+        iff(org.count_entities >= 2, 1, 0) as points_product_org_entities,
+
+        iff(ipo.count_active_ats_integrations > 0, 1, 0) as points_integration_ats,
+        iff(ipo.count_active_bookkeeping_integrations > 0, 1, 0) as points_integration_bookkeeping,
+        iff(ipo.count_active_calendar_integrations > 0, 1, 0) as points_integration_calendar,
+        iff(ipo.count_active_company_communications_integrations > 0, 1, 0) as points_integration_company_communications,
+        iff(ipo.count_active_expense_management_integrations > 0, 1, 0) as points_integration_expense_management,
+        iff(ipo.count_active_hris_integrations > 0, 1, 0) as points_integration_hris,
+        iff(org.is_deel_engage_enabled = true, 1, 0) as points_integration_deel_engage,
+        iff(ipo.count_active_sso_integrations > 0, 1, 0) as points_integration_sso,
+
+        points_feature_workflows
+        + points_feature_org_chart
+        + points_feature_deel_hr
+        + points_feature_roles
+        + points_feature_equipment
+        + points_feature_autopay
+        + points_feature_documents
+        + points_feature_travel_insurance
+        + points_feature_background_check
+        + points_feature_expenses
+        + points_feature_equity
+        + points_feature_time_off
+        + points_feature_custom_field
+        + points_feature_benefits
+        + points_feature_misclassification_assessment as feature_points,
+
+        points_product_gp
+        + points_product_eor
+        + points_product_peo
+        + points_product_ic
+        + points_product_ic_shielded
+        + points_product_eor_with_mobility
+        + points_product_hourly_eor
+        + points_product_org_entities as product_points,
+
+        points_integration_ats
+        + points_integration_bookkeeping
+        + points_integration_calendar
+        + points_integration_company_communications
+        + points_integration_expense_management
+        + points_integration_hris
+        + points_integration_deel_engage
+        + points_integration_sso as integration_points,
 
         feature_points + product_points + integration_points as total_points,
 
@@ -562,6 +663,8 @@ final as (
         equity_usage_level,
         time_off_usage_level,
         custom_field_usage_level,
+        benefits_usage_level,
+        misclassification_assessment_usage_level,
 
         workflows_threshold_definition,
         org_chart_threshold_definition,
@@ -576,6 +679,8 @@ final as (
         equity_threshold_definition,
         time_off_threshold_definition,
         custom_field_threshold_definition,
+        benefits_threshold_definition,
+        misclassification_assessment_threshold_definition,
 
         -- Numerics
         active_ic_contracts,
@@ -614,6 +719,8 @@ final as (
         profiles_with_team_admin_role,
         profiles_with_non_admin_role,
         active_workers_using_custom_fields_with_value,
+        active_contracts_with_benefits,
+        active_contracts_with_misclassification_assessment,
 
         pct_active_contracts_with_equipment,
         pct_active_contracts_with_autopay,
@@ -623,6 +730,42 @@ final as (
         pct_active_contracts_with_equity,
         pct_active_contracts_with_time_off,
         pct_active_workers_with_custom_field_value,
+        pct_active_contracts_with_benefits,
+        pct_active_contracts_with_misclassification_assessment,
+
+        points_feature_workflows,
+        points_feature_org_chart,
+        points_feature_deel_hr,
+        points_feature_roles,
+        points_feature_equipment,
+        points_feature_autopay,
+        points_feature_documents,
+        points_feature_travel_insurance,
+        points_feature_background_check,
+        points_feature_expenses,
+        points_feature_equity,
+        points_feature_time_off,
+        points_feature_custom_field,
+        points_feature_benefits,
+        points_feature_misclassification_assessment,
+
+        points_product_gp,
+        points_product_eor,
+        points_product_peo,
+        points_product_ic,
+        points_product_ic_shielded,
+        points_product_eor_with_mobility,
+        points_product_hourly_eor,
+        points_product_org_entities,
+
+        points_integration_ats,
+        points_integration_bookkeeping,
+        points_integration_calendar,
+        points_integration_company_communications,
+        points_integration_expense_management,
+        points_integration_hris,
+        points_integration_deel_engage,
+        points_integration_sso,
 
         feature_points,
         product_points,

@@ -726,7 +726,7 @@ view: +tickets {
     description: "Avg Minutes to complete 'Agent Work Time' SLA."
   }
 
-  measure: average_minutes_first_reply_time {
+  measure: average_minutes_requester_wait_time {
     group_label: "CX measures"
     type: average
     value_format: "0.00"
@@ -780,7 +780,7 @@ view: +tickets {
     description: "Median Minutes to complete 'Agent Work Time' SLA."
   }
 
-  measure: median_minutes_first_reply_time {
+  measure: median_minutes_requester_wait_time {
     group_label: "CX measures"
     type: median
     value_format: "0.00"

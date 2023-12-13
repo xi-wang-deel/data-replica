@@ -101,18 +101,18 @@ view: +contractor_withdrawals_fintech_margin {
   measure: total_withdrawal_status_paid {
     type:  count_distinct
     group_label: "Count of IDs"
-    label: "Total withdrawal - Status Paid"
-    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED'"
+    label: "Count withdrawals"
+    description: "All withdrawals have withdrawal_status = paid"
     value_format_name: decimal_0
-    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' then ${transaction_id} end;;
+    sql: ${transaction_id};;
   }
   measure: total_withdrawal_status_paid_without_tms_transaction {
     type:  count_distinct
     group_label: "Count of IDs"
-    label: "Total withdrawal - Status Paid without tms transaction"
-    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED' AND tms_financial_transaction_id is null"
+    label: "Count withdrawals - without tms transaction"
+    description: "tms_financial_transaction_id is null"
     value_format_name: decimal_0
-    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' and ${tms_financial_transaction_id} is null then ${transaction_id} end;;
+    sql: case when ${tms_financial_transaction_id} is null then ${transaction_id} end;;
   }
 
   #}

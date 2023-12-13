@@ -19,3 +19,12 @@ snapshots:
 
       - name: password_changed_at
         description: the timestamp of which the password was last changed.
+
+      - name: password_changed_at
+        description: the timestamp of which the password was last changed.
+
+      - name: password_changed_at
+        description: the timestamp of which the password was last changed.
+
+      - name: password_changed_at
+        description: the timestamp of which the password was last changed.

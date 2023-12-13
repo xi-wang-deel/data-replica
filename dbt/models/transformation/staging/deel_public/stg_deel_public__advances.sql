@@ -11,6 +11,7 @@
 with final as (
     select
         id as advance_id,
+        root_advance_id,
         profileid as profile_id,
         contractid as contract_id,
         automationruleid as automation_rule_id,

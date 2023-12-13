@@ -85,13 +85,6 @@ view: playvox_deel__questions {
     description: "Scorecards answers label"
   }
 
-  dimension: feedback {
-    group_label: "Feedbacks"
-    type: string
-    sql: ${TABLE}.feedback ;;
-    description: "Answer Value"
-  }
-
   dimension: question_score {
     group_label: "Questions"
     type: string

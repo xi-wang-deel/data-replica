@@ -11,3 +11,9 @@ Application id as it appears in the submissions table. Reference to `deel_integr
 {% docs int_augmented_application_survey_submissions__submission_application_name %}
 Application name as filled out in the survey submission
 {% enddocs %}
+
+# int_integration_schemas_mapped
+
+{% docs int_integration_schemas_mapped__is_ms_teams_integration_activated %}
+Flag indicating whether MS Teams integration was activated. (a notification plugin enabled and data synced)
+{% enddocs %}

@@ -13,10 +13,15 @@ models:
 
     columns:
       - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
         tests:
           - unique
 
       - name: category
+        description: '{{ doc("stg_deel_hr__integrations__category") }}'
         tests:
           - accepted_values:
               values: [ 'hris', 'ats', 'expense management', 'company communications', 'roots', 'sso' ]
+
+      - name: is_enabled_notification_plugin
+        description: '{{ doc("stg_deel_hr__integrations__is_enabled_notification_plugin") }}'

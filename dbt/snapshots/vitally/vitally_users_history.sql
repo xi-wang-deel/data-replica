@@ -29,7 +29,7 @@
             count(distinct case when contract_type_group = 'fixed' then contract_oid end) as count_fixed_contracts_active,
             count(distinct case when contract_type_group = 'payg' then contract_oid end) as count_payg_contracts_active,
             count(distinct case when contract_type_main = 'ic' and is_shielded then contract_oid end) as count_shielded_contracts_active
-        from {{ ref('all_contracts_activity') }}
+        from {{ ref('int_all_contracts_activity') }}
         where
             to_char(date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
             and is_month_last_day_or_now = 1

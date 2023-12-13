@@ -270,6 +270,11 @@ final as (
         aopt.organization_payment_terms_id,
         va.poc_profile_id,
         gc.gs_company_id,
+        salesforce_accounts.account_id,
+        salesforce_accounts.owner_id,
+        salesforce_accounts.csm_id,
+        salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
+        salesforce_accounts.sf_main_poc_id,
 
         -- Strings
         org.name,
@@ -297,7 +302,29 @@ final as (
         aopt.netx_description,
         aopt.netx_type,
         aopt.netx_status,
+        salesforce_accounts.account_name,
+        salesforce_accounts.account_type,
+        salesforce_accounts.website,
+        salesforce_accounts.billing_country_code,
+        salesforce_accounts.source,
+        salesforce_accounts.company_segment,
+        coalesce(salesforce_accounts.company_size_segment, 'No SF Data') as company_size_segment,
+        salesforce_accounts.account_csm_segment, -- this is a segmenting specific to cs team
+        salesforce_accounts.industry as industry,
+        salesforce_accounts.account_owner,
+        salesforce_accounts.account_owner_email,
+        salesforce_accounts.sf_onboarding_manager_name,
+        salesforce_accounts.csm,
+        salesforce_accounts.csm_email,
+        salesforce_accounts.alliance_account_name,
+        salesforce_accounts.alliance_manager,
         aopt.netx_days_until_payment_due,
+        salesforce_accounts.partner_ref_code,
+        salesforce_accounts.credit_control_email,
+        salesforce_accounts.cs_customer_tier,
+        salesforce_accounts.main_poc_territory,
+        salesforce_accounts.sf_onboarding_status,
+        salesforce_accounts.sf_stage,
 
         -- Numbers
         lepo.count_entities,
@@ -305,12 +332,14 @@ final as (
         ocp.churn_predicted_probability,
         equity.count_equities,
         equity.count_profiles_w_equity,
+        salesforce_accounts.account_initial_mrr,
 
         -- Booleans
         org.has_early_invoice_processing,
         org.is_ea_redlining_allowed,
         org.is_ea_review_allowed,
         org.ea_review_default_value,
+        org.is_eor_amendments_v2_enabled,
         org.deel_hr_enabled,
         org.has_api_enabled,
         org.engage_billing_status,
@@ -358,6 +387,7 @@ final as (
         falpipo.first_due_date,
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
+        salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
         org.created_at,
         -- Timestamps - Product Activation
         pa.deel_hr_last_enabled_at,
@@ -369,6 +399,8 @@ final as (
 
     from
         {{ ref('stg_deel_public__organizations') }} as org
+        left join {{ ref('int_organization_salesforce') }} as salesforce_accounts
+            on org.organization_id = salesforce_accounts.organization_id
         left join first_and_last_paid_invoice_per_org as falpipo
             on org.organization_id = falpipo.organization_id
         left join ea_redlining_enabled_date as ered

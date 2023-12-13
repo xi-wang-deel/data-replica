@@ -11,7 +11,7 @@
 
 -- All user and organization level properties we want to export to Braze
 {% set properties = [
-    'profile_type', 'is_eligible_for_advance', 'role', 'poc_last_name', 'salesforce_account_name',
+    'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
     'company_size',  'company_segment', 'cs_customer_tier', 'owned_entities', 'max_stage_name',
     'main_poc_contact_email', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request',
     'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date',
@@ -123,8 +123,6 @@ organization_properties as (
         organizations.organization_id,
         organizations.poc_profile_id,
         organizations.poc_email,
-        organizations.poc_first_name,
-        organizations.poc_last_name,
         salesforce.salesforce_account_name,
         split_part(organizations.company_size_segment, ': ', 2) as company_size,
         split_part(organizations.company_size_segment, ': ', 1) as company_segment,
@@ -167,6 +165,7 @@ profiles as (
         user_id,
         email,
         first_name,
+        last_name,
         profile_id,
         profile_type,
         is_eligible_for_advance
@@ -186,11 +185,11 @@ users_all_orgs as (
         profiles.profile_id,
         roles.organization_id,
         profiles.email,
-        profiles.first_name,
+        coalesce(profiles.first_name, '') as first_name,
+        coalesce(profiles.last_name, '') as last_name,
         coalesce(roles.role, '') as role,
         coalesce(profiles.profile_type, '') as profile_type,
         coalesce(profiles.is_eligible_for_advance, false) as is_eligible_for_advance,
-        coalesce(organization_properties.poc_last_name, '') as poc_last_name,
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
         coalesce(organization_properties.company_size, '') as company_size,
         coalesce(organization_properties.company_segment, '') as company_segment,
@@ -206,7 +205,8 @@ users_all_orgs as (
         coalesce(organization_properties.deel_hr_enabled, false) as deel_hr_enabled,
         coalesce(organization_properties.has_active_eor, false) as has_active_eor,
         organization_properties.first_contractor_start_date as first_contractor_start_date,
-        organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date
+        organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
+        organization_properties.poc_profile_id is not null as is_main_poc
     from
         profiles
         left join roles
@@ -232,6 +232,12 @@ with_keys as (
     from users_all_orgs
 ),
 
+-- Collect users that have already exist on Braze, possibly with other organizations
+existing_users as (
+    select distinct user_id
+    from {{ this }}
+),
+
 -- Compare all newly extracted values (in with_keys) to the last version of the table (old). For all properties X that
 -- have changed, we set a boolean value X_changed, to be used for building the JSON in the next step (in braze_users).
 -- We update the 'updated_at' field only for users whose properties have changed since the last sync
@@ -239,27 +245,35 @@ final as (
     {% if is_incremental() %}
         select
             with_keys.*,
-            with_keys.properties_key != old.properties_key as properties_changed,
+            case
+                when existing_users.user_id is null then 'New User'
+                when old.properties_key is null then 'New Organization'
+                when with_keys.properties_key != old.properties_key then 'New Property Values'
+            end as change_type,
             {% for property in properties %}
-                with_keys.{{ property }} != old.{{ property }} as {{ property }}_changed,
+                with_keys.{{ property }} != old.{{ property }}
+                or old.{{ property }} is null as {{ property }}_changed,
             {% endfor %}
             case
-                when with_keys.properties_key != old.properties_key
+                when
+                    with_keys.properties_key != old.properties_key
+                    or old.properties_key is null
                     then current_timestamp
                 else old.updated_at
-            end as updated_at,
-            old.properties_key as old_properties_key
+            end as updated_at
         from
             with_keys
             left join {{ this }} as old
                 on with_keys.user_profile_organization_key = old.user_profile_organization_key
+            left join existing_users
+                on with_keys.user_id = existing_users.user_id
 
     {% else %}
         select
             *,
-            True as properties_changed,
+            'New User' as change_type,
             {% for property in properties %}
-                True as {{ property }}_changed,
+                False as {{ property }}_changed,
             {% endfor %}
             current_timestamp as updated_at
         from

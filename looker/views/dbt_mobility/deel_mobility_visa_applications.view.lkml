@@ -1,14 +1,19 @@
 view: deel_mobility_visa_applications {
   sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_VISA_APPLICATIONS"
     ;;
-  drill_fields: [id]
 
-  dimension: id {
+  dimension: unique_key {
     primary_key: yes
     type: string
-    sql: ${TABLE}."ID" ;;
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
+
+  dimension: visa_application_id {
+    type: string
+    sql: ${TABLE}."VISA_APPLICATION_ID" ;;
     label: "Visa Application ID"
   }
+
 
   dimension: applicant_id {
     type: string
@@ -93,21 +98,146 @@ view: deel_mobility_visa_applications {
     description: "Number of hours from visa created date to visa completed date"
   }
 
+  dimension: hours_to_first_response {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_TO_FIRST_RESPONSE" ;;
+  }
+
+  dimension: hours_in_application_preparation {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_APPLICATION_PREPARATION" ;;
+  }
+
+  dimension: hours_in_backlog {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_BACKLOG" ;;
+  }
+
+  dimension: hours_in_done {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_DONE" ;;
+  }
+
+  dimension: hours_in_awaiting_applicant {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_AWAITING_APPLICANT" ;;
+  }
+
+  dimension: hours_in_with_authorities {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_WITH_AUTHORITIES" ;;
+  }
+
+  dimension: hours_in_document_review {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_DOCUMENT_REVIEW" ;;
+  }
+
+  dimension: hours_in_local_procedures {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_LOCAL_PROCEDURES" ;;
+  }
+
+  dimension: hours_in_cancelled {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_CANCELLED" ;;
+  }
+
+
 ############### MEASURES ####################
 
   measure: count {
     type: count
-    drill_fields: [visa_application_drill*]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed {
+    type: count
+    filters: [status: "DONE, CANCELLED"]
+    drill_fields: [detail*]
+    description: "Number of Visa Applications marked as done or cancelled"
   }
 
   measure: avg_hours_to_process_visa_application {
     type: average
     sql: ${hours_to_process_visa_application} ;;
-    drill_fields: [visa_application_drill*]
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_first_response {
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_to_first_response} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_backlog{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_backlog} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_application_preparation{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_application_preparation} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_done{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_done} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_awaiting_applicant{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_awaiting_applicant} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_with_authorities{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_with_authorities} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_document_review{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_document_review} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_local_procedures{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_local_procedures} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_in_cancelled{
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_in_cancelled} ;;
+    drill_fields: [detail*]
   }
 
   ############### SETS ####################
-  set: visa_application_drill {
-    fields: [id, company_name, status, deel_mobility_visa_applicants.first_name, deel_mobility_visa_applicants.last_name, created_date, hours_to_process_visa_application]
+  set: detail {
+    fields: [visa_application_id, company_name, status, deel_mobility_visa_applicants.first_name, deel_mobility_visa_applicants.last_name, created_date, hours_to_process_visa_application]
   }
 }

@@ -17,7 +17,7 @@ include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_product/core_payroll/*/*.view.lkml"
+include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
@@ -39,6 +39,12 @@ explore: eor_contracts_base {
   view_name: eor_contracts_base
   view_label: "EOR Contracts"
 
+  join: dim_eor_contracts {
+    view_label: "EOR Contracts Consolidated"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts_base.contract_id} = ${dim_eor_contracts.contract_id} ;;
+  }
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
@@ -459,6 +465,12 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_employee_onboarding_escalations.resolution_event_id} = ${eor_employee_onboarding_logs.unique_key} ;;
+  }
+  join: eor_onboarding_obstacle_flags {
+    from: eor_onboarding_obstacle_flags
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_onboarding_obstacle_flags.eor_contract_id} ;;
   }
   join: organization_country {
     from: dim_country

@@ -47,6 +47,14 @@ models:
         description: |
           {{ doc("common_fields__is_fivetran_deleted") }}
 
+      - name: is_notification_plugin_enabled
+        description: |
+          {{ doc("stg_deel_integrations__integrations__is_notification_plugin_enabled") }}
+
+      - name: is_ms_teams_integration_activated
+        description: |
+          {{ doc("int_integration_schemas_mapped__is_ms_teams_integration_activated") }}
+
       - name: integration_activated_at
         description: |
           {{ doc("stg_deel_integrations__integrations__activated_at") }}

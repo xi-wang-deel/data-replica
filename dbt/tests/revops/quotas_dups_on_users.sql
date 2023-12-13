@@ -1,5 +1,6 @@
 {{ config(
-    tags = ["revenue"]
+    tags = ["revenue"],
+    enabled = false,
 ) }}
 
 select

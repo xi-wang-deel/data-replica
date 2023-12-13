@@ -25,14 +25,24 @@ with invoices as ( -- this cte filters invoices to set of records that should be
         currency::varchar as currency,
         recipient_legal_entity_id::varchar as recipient_legal_entity_id,
         sender_legal_entity_id::varchar as sender_legal_entity_id,
-        due_date::varchar as due_date,
-        issued_at::varchar as issued_at,
+        to_date(due_date)::varchar as due_date,
+        to_date(issued_at)::varchar as issued_at,
+        issued_at as issued_at_timestamp,
         dbt_valid_from as snapshot_at,
         coalesce(dbt_valid_to, to_timestamp_ntz('9999-12-31 00:00:00')) as dbt_valid_to
     from {{ ref('deel_public__invoice_snapshot') }}
     where
         status in ('pending', 'processing', 'paid')
         and deleted_at is null
+),
+
+invoice_issuance as (
+    select
+        invoice_id,
+        max(issued_at_timestamp) as issuance_at
+    from invoices
+    group by invoice_id
+    having issuance_at is not null
 ),
 
 legal_entities as (
@@ -90,8 +100,9 @@ line_items as (
         hr.dbt_valid_from::timestamp_ntz as snapshot_at
     from
         {{ ref('hourly_report_snapshot') }} as hr
-        inner join invoices as i
+        inner join invoice_issuance as i
             on hr.invoice_id = i.invoice_id
+    where coalesce(hr.dbt_valid_to, to_timestamp_ntz('9999-12-31 00:00:00')) >= i.issuance_at
 ),
 
 generate_invoice_events as ( -- this cte generates invoice events from the filtered invoice cte

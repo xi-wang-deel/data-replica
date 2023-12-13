@@ -60,7 +60,7 @@ with ba_contract_benefits as (
 
     from {{ ref('stg_deel_public__ba_contract_benefits') }} as ba_contract_benefit
         left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as client_selection_mapping
-            on client_selection_mapping.ba_contract_benefit_id = ba_contract_benefit.ba_contract_benefit_id
+            on ba_contract_benefit.ba_contract_benefit_id = client_selection_mapping.ba_contract_benefit_id
 ),
 
 ba_benefit_providers as (
@@ -140,9 +140,9 @@ contract_start_end_date as (
         left join {{ ref('base_eor_contracts') }} as eor_contract
             on contract.contract_id = eor_contract.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow_contract
-            on sow_contract.eor_contract_id = eor_contract.eor_contract_id and sow_contract.status = 'active'
+            on eor_contract.eor_contract_id = sow_contract.eor_contract_id and sow_contract.status = 'active'
         left join {{ ref('stg_deel_eor_experience__termination_flows') }} as termination
-            on termination.eor_contract_id = eor_contract.eor_contract_id and termination.status != 'CANCELLED'
+            on eor_contract.eor_contract_id = termination.eor_contract_id and termination.status != 'CANCELLED'
 ),
 
 final as (
@@ -150,7 +150,7 @@ final as (
     select
         ba_contract_benefits.ba_contract_benefit_id,
         ba_contract_benefits.contract_id,
-        ba_contract_benefits.contract_type,
+        iff(contract_start_end_date.eor_contract_id is not null, 'EOR', ba_contract_benefits.contract_type) as contract_type,
         ba_contract_benefits.rejection_reason,
         ba_contract_benefits.status,
         ba_contract_benefits.client_selected_provider_id,
@@ -207,7 +207,7 @@ final as (
         ba_contract_benefits.enrolled_at,
         ba_contract_benefits.deleted_at,
         iff(
-            ba_contract_benefits.contract_type = 'EOR',
+            ba_contract_benefits.contract_type = 'EOR' or contract_start_end_date.eor_contract_id is not null,
             case
                 when
                     row_number() over (

@@ -1,4 +1,4 @@
--- eor_deposits.sql
+-- deposit_liabilities.sql
 
 {{
   config(
@@ -9,7 +9,24 @@
   )
 }}
 
-with eor as (
+with forex as (
+    select
+        fx_rate,
+        conversion_date,
+        to_currency
+    from {{ ref('int_forex') }}
+    where date_trunc(day, conversion_date) = current_date()
+),
+
+contracts as (
+    select
+        contract_id,
+        name as contract_name,
+        status as contract_status
+    from {{ ref('fact_contracts') }}
+),
+
+eor as (
     select
         contract_id,
         contract_oid,
@@ -69,7 +86,7 @@ gp as (
     from {{ ref('int_gp_deposit_liabilities') }}
 ),
 
-final as (
+unioned as (
     select *
     from eor
 
@@ -82,8 +99,44 @@ final as (
 
     select *
     from gp
+),
+
+final as (
+    select
+    -- IDs
+        {{ dbt_utils.generate_surrogate_key(['u.contract_id' , 'u.invoice_id','u.invoice_amount', 'u.hourly_report_id']) }} as deposits_liability_key,
+        u.contract_id,
+        u.contract_oid,
+        u.invoice_id,
+        u.organization_id,
+        u.legal_entity_id,
+        -- Strings
+        u.organization_name,
+        u.legal_entity_name,
+        c.contract_name,
+        c.contract_status,
+        u.type,
+        u.payment_currency,
+        u.deposit_currency,
+        u.transaction_type,
+
+        -- Numerics
+        u.payment_amount,
+        u.invoice_amount,
+        round((u.invoice_amount / fx.fx_rate), 2) as invoice_amount_usd_todays_fx_rate,
+        fx.fx_rate,
+        -- Booleans
+
+        -- Dates
+        u.transacted_date
+    -- Timestamps
+
+    from unioned as u
+        inner join forex as fx
+            on u.deposit_currency = fx.to_currency
+        inner join contracts as c
+            on u.contract_id = c.contract_id
 )
-select
-    {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'hourly_report_id']) }} as deposits_liability_key,
-    *
+
+select *
 from final

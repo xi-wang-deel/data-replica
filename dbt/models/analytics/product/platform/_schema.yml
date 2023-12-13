@@ -94,6 +94,10 @@ models:
         description: |
             {{ doc("historical_users_2fa__is_personal_email") }}
 
+      - name: is_backup_email_verified
+        description: |
+            {{ doc("historical_users_2fa__is_backup_email_verified") }}
+
   - name: fact_compliance_documents
     description: |
       Data Owner: Elijah Evans, Analytics Engineering
@@ -119,6 +123,22 @@ models:
         description: |
           {{ doc("int_compliance_documents__contractor_profile_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("int_compliance_documents__contract_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_compliance_documents__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_compliance_documents__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("int_compliance_documents__contract_type_group") }}
+
       - name: file_created_at
         description: |
           {{ doc("int_compliance_documents__file_created_at") }}
@@ -134,6 +154,10 @@ models:
       - name: deel_fillable
         description: |
           {{ doc("int_compliance_documents__deel_fillable") }}
+
+      - name: deel_fillable_test_mode_enabled
+        description: |
+          {{ doc("int_compliance_documents__deel_fillable_test_mode_enabled") }}
 
       - name: can_submit_on_platform
         description: |

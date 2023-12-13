@@ -10,9 +10,11 @@
 }}
 
 with gp_employment as (
-    select *
-    from {{ ref('stg_deel_employment__employments') }}
-    where gp_contract_id is not null
+    select employment.*
+    from {{ ref('stg_deel_employment__employments') }} as employment
+        left join {{ ref('int_contracts') }} as contracts
+            on employment.contract_oid = contracts.contract_oid
+    where contracts.contract_type_main = 'gp'
 ),
 
 employment_payroll_events as (

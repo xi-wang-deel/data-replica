@@ -19,6 +19,13 @@ one_off_invoice as (
     from {{ ref('stg_deel_public__off_cycles') }}
 ),
 
+gp_one_off_invoice as (
+    select
+        invoice_id,
+        reason
+    from {{ ref('stg_deel_public__gp_one_off_invoices') }}
+),
+
 conversion as (
     select
         conversion_date,
@@ -51,10 +58,20 @@ invoice_amt_conversion as (
                 and coalesce(i.paid_at, i.updated_at)::date = c2.conversion_date
 ),
 
+-- importing CTE for shield contracts
+shield_contracts as (
+    select contract_id
+    from {{ ref('stg_deel_public__shield_contracts') }}
+),
+
 -- importing CTE for contract stg file
 contracts as (
-    select *
-    from {{ ref('stg_deel_public__contract') }}
+    select
+        c.*,
+        coalesce(scs.contract_id is not null, false) as is_contract_shielded
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join shield_contracts as scs
+            on c.contract_id = scs.contract_id
 ),
 
 -- cte gets invoice id's for EOR contracts
@@ -311,6 +328,7 @@ final as (
         i.transaction_id,
         i.contractor_tx_id,
         coalesce(i.team_id, root.team_id) as team_id, -- use the team id from the root invoice when null
+        cs.team_id as contract_team_id,
         coalesce(i.organization_id, root.organization_id, t1.organization_id, t2.organization_id) as organization_id, -- use the root invoice team to get org when null, use org id field when team when null
         i.eor_team_id,
         i.payment_method_id,
@@ -343,6 +361,7 @@ final as (
         i.type,
         i.status,
         i.shield_shielded_status,
+        gp_one_off_invoice.reason as gp_one_off_invoice_reason,
         i.amount,
         iac.conversion_rate as fx_rate,
         iac.payment_conversion_rate as fx_rate_payment,
@@ -364,6 +383,7 @@ final as (
         i.paid_at,
         i.is_paid,
         one_off_invoice.invoice_id is not null as is_one_off_invoice,
+        gp_one_off_invoice.invoice_id is not null as is_gp_one_off_invoice,
         i.released_by_date,
         i.beneficiary_details,
         i.processed_at,
@@ -373,6 +393,7 @@ final as (
         i.period_start,
         i.is_early_paid,
         i.is_paid_to_contractor,
+        i.is_written_off,
         i.adjustment,
         i.filename,
         i.ref,
@@ -510,6 +531,8 @@ final as (
             on i.root_invoice_id = root.invoice_id
         left join one_off_invoice as one_off_invoice
             on i.invoice_id = one_off_invoice.invoice_id
+        left join gp_one_off_invoice as gp_one_off_invoice
+            on i.invoice_id = gp_one_off_invoice.invoice_id
         left join base_team as t1
             on i.team_id = t1.team_id
         left join base_team_without_team_id as t2
@@ -584,6 +607,12 @@ final as (
         -- Pro Rata
         left join pro_rata_calculation as prc
             on i.invoice_id = prc.invoice_id
+
+        -- EOR Type
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
+            on eorc.contract_id = cs.contract_id
+        left join {{ ref('int_eors') }} as ieors
+            on eorc.eor_id = ieors.eor_id
 
         -- Eor legal entity id
         left join eor_contracts_to_eors_legal_entity_ids as eorsleids

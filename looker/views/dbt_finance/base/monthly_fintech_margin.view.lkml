@@ -58,11 +58,17 @@ view: monthly_fintech_margin {
     description: "financial provider"
   }
 
-  dimension: month {
-  type: string
-  sql: ${TABLE}.month ;;
-  description: "month date"
-}
+  dimension_group: ref_ {
+    type: time
+    description: "Month Date"
+    timeframes: [
+      raw,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.month AS TIMESTAMP_NTZ) ;;
+  }
 
 #}
 

@@ -547,7 +547,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("all_contracts_activity__organization_id") }}
+          {{ doc("int_all_contracts_activity__organization_id") }}
 
       - name: contract_id
         description: |
@@ -563,7 +563,7 @@ models:
 
       - name: is_shielded
         description: |    
-          {{ doc("all_contracts_activity__is_shielded") }} 
+          {{ doc("int_all_contracts_activity__is_shielded") }} 
 
       - name: is_premium
         description: |

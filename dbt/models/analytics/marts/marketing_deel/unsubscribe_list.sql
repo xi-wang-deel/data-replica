@@ -5,6 +5,8 @@
     tags = ["daily"]
 ) }}
 
+{% set hubspot_contact_columns = dbt_utils.get_filtered_columns_in_relation(from=source('hubspot','contact')) %}
+
 with raw_union as (
     select
         email,
@@ -22,12 +24,13 @@ with raw_union as (
     from --raw.hubspot.contact
         {{ source('hubspot','contact') }}
     where
-        property_hs_email_optout = true
-        or property_hs_email_optout_12069887 = true
-        or property_hs_email_optout_26592387 = true
-        or property_hs_email_optout_29808666 = true
-        or property_hs_email_optout_48988883 = true
-        or property_hs_email_optout_55120038 = true
+        false
+        {% for column in hubspot_contact_columns %}
+            {% if column.startswith('PROPERTY_HS_EMAIL_OPTOUT') %}
+                or {{ column }} = true
+            {% endif %}
+        {% endfor %}
+
     group by 1
     union
     select

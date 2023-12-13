@@ -59,7 +59,7 @@ models:
         description: |
           {{ doc("deel_public__work_statements__scope") }}
 
-      - name: cycle_scale
+      - name: cyclescale
         description: |
           {{ doc("deel_public__work_statements__cyclescale") }}
 

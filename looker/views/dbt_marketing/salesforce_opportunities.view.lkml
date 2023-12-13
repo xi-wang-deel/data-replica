@@ -360,6 +360,16 @@ view: salesforce_opportunities {
       is_won: "Yes"]
   }
 
+  measure: num_closed_lost_opportunities {
+    type: count
+    label: "# Closed Lost Opportunity"
+    description: "Count of Opportunities closed as Lost"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [opportunity_close_date: "-NULL",
+      is_won: "No"]
+  }
+
   measure: num_opportunities_mtd {
     type: count
     label: "# Opportunity MtD"

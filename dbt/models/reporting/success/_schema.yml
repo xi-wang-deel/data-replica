@@ -198,6 +198,148 @@ models:
       - name: latest_saas_change
         description: "Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited."
 
+
+  - name: rpt_ic_eor_offboardings
+    description: |
+      Data Owner: Dennis Luo, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      This model is for providing eor/ic terminations and associated revenue,jira,vitally and csm org data. Specifically, this model is designed to provide a monthly report in looker on ic & eor terminations to the customer success team for the board slide deck.
+      
+      A row in this model represents an ic or eor contract data + revenue data. The vitally and jira columns per row represent the contract's organization level jira tickets/vitally notes.
+      This report is ingested into looker as an explore
+      Example output of table shown here: https://docs.google.com/spreadsheets/d/1obgXY7xejbkVUFF6pWmC8ZBXNmqbh66RjAU4CmeWhQY/edit?pli=1#gid=1864960187
+
+    columns:
+
+      - name: completion_month_date
+        description: "End month of contract i.e. completion month"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: termination_id
+        description: |
+          {{ doc("deel_public_contract_terminations__id") }}
+
+      - name: is_terminated
+        description: 'Boolean to see if contract has been terminated - True | False'
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_terminations__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_eor_termination_upsell__contract_oid") }}
+        tests:
+          - unique
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_employment__entities__contract_type") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }} 
+
+      - name: is_shielded
+        description: |    
+          {{ doc("int_all_contracts_activity__is_shielded") }} 
+
+      - name: end_date
+        description: "End date for a terminated contracts."
+
+      - name: desired_end_date
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_desired_end_date") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__completion_date") }}
+
+      - name: request_step__reason
+        description: "Reason why termination was requested"
+
+      - name: employment_country
+        description: "Country of the employment"
+
+      - name: management_fee_usd
+        description: "Monthly management fee amount [USD]."
+
+      - name: eor_management_commission
+        description: "Management commission %."
+
+      - name: saas_revenue
+        description: "The amount of saas revenue generated in the latest completed month"
+
+      - name: avg_6month_saas_revenue
+        description: "The average saas revenue generated in the last 6 completed months"
+
+      - name: count_3_month_jira_esc
+        description: "The number of Jira escalation tickets raised by that organisation in the past 3 completed months"
+
+      - name: count_3_month_jira_feedback
+        description: "The number of Jira feedback tickets raised by that organisation in the past 3 completed months"
+
+      - name: count_4_month_jira_esc
+        description: "The number of Jira escalation tickets raised by that organisation in the past 4 completed months"
+
+      - name: count_4_month_jira_feedback
+        description: "The number of Jira feedback tickets raised by that organisation in the past 4 completed months"
+
+      - name: count_5_month_jira_esc
+        description: "The number of Jira escalation tickets raised by that organisation in the past 5 completed months"
+
+      - name: count_5_month_jira_feedback
+        description: "The number of Jira feedback tickets raised by that organisation in the past 5 completed months"
+
+      - name: count_6_month_jira_esc
+        description: "The number of Jira escalation tickets raised by that organisation in the past 6 completed months"
+
+      - name: count_6_month_jira_feedback
+        description: "The number of Jira feedback tickets raised by that organisation in the past 6 completed months"
+
+      - name: note_3_month_category_names
+        description: "The number of category types for vitally notes raised by that organisation in the past 3 completed months e.g. Client Escalation | Contraction | Moving to own entity"
+
+      - name: note_3_month_subjects
+        description: "The detail within the vitally notes raised by that organisation in the past 3 completed months explaining the org's requested termination"
+
+      - name: note_3_month_descriptions
+        description: "Further detail within the vitally note raised by that organisation in the past 3 completed months explaining the org's  requested termination"
+
+      - name: note_4_month_category_names
+        description: "The number of category types for vitally notes raised by that organisation in the past 4 completed months e.g. Client Escalation | Contraction | Moving to own entity"
+
+      - name: note_4_month_subjects
+        description: "The detail within the vitally notes raised by that organisation in the past 4 completed months explaining the org's requested termination"
+
+      - name: note_4_month_descriptions
+        description: "Further detail within the vitally note raised by that organisation in the past 4 completed months explaining the org's requested termination"
+
+      - name: note_5_month_category_names
+        description: "The number of category types for vitally notes raised by that organisation in the past 5 completed months e.g. Client Escalation | Contraction | Moving to own entity"
+
+      - name: note_5_month_subjects
+        description: "The detail within the vitally notes raised by that organisation in the past 5 completed months explaining the org's requested termination"
+
+      - name: note_5_month_descriptions
+        description: "Further detail within the vitally note raised by that organisation in the past 5 completed months explaining the org's requested termination"
+
+      - name: note_6_month_category_names
+        description: "The number of category types for vitally notes raised by that organisation in the past 6 completed months e.g. Client Escalation | Contraction | Moving to own entity"
+
+      - name: note_6_month_subjects
+        description: "The detail within the vitally notes raised by that organisation in the past 6 completed months explaining the org's requested termination"
+
+      - name: note_6_month_descriptions
+        description: "Further detail within the vitally note raised by that organisation in the past 6 completed months explaining the org's requested termination"
+
   - name: rpt_big_dot_gtm_pipeline
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
@@ -210,43 +352,59 @@ models:
 
     columns:
       - name: unique_course_id
-        description: "Unique identifier for the BigDot course, representing a row in the source googlesheet"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__unique_course_id") }}
         tests:
           - unique
           - not_null
 
       - name: user_email_address
-        description: 'Email address for the Deel employee attending the course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__user_email_address") }}
 
       - name: user_segment
-        description: "User's segment entered in BigDOT dataset"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__user_segment") }}
 
       - name: region
-        description: "User's region entered in BigDOT dataset"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__region") }}
 
       - name: direct_manager
-        description: "Name of the user's manager"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__direct_manager") }}
 
       - name: manager_email
-        description: "Email of the user's manager"
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__manager_email") }}
 
       - name: course_name
-        description: 'Name of BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_name") }}
 
       - name: course_enrollment_status
-        description: 'Status of the course, ex. completed, enrolled, suspended, in progress'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_enrollment_status") }}
 
       - name: keyword
-        description: 'Keyword from the BigDot course topic'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__keyword") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__product") }}
 
       - name: final_score
-        description: 'Final score recorded for BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__final_score") }}
 
       - name: course_progress
-        description: 'Progress recorded for BigDot course, 0 - 100'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_progress") }}
 
       - name: training_material_time
-        description: 'Time spent on the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__training_material_time") }}
 
       - name: count_calls
         description: 'Number of calls started AFTER the course enrollment date'
@@ -269,20 +427,32 @@ models:
       - name: count_opportunities_won_with_call_tracker
         description: 'Count of WON opportunities associated with a call record that has a call tracker count above 0'
 
+      - name: count_opportunities_with_product_match
+        description: 'Count of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item'
+
+      - name: count_opportunities_won_with_product_match
+        description: 'Count of WON opportunities associated with a BigDOT course Product Code - pulled from the opp line item'
+
       - name: is_course_required
-        description: 'True/ False: Is this course required for this user’s segment?'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__is_course_required") }}
 
       - name: is_course_completed
-        description: 'True/ False: Does the course have a completion date present?'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__is_course_completed") }}
 
       - name: enrollment_date
-        description: 'Date that the user enrolled in the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__enrollment_date") }}
 
       - name: completion_date
-        description: 'Date that the user completed in the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__completion_date") }}
 
       - name: course_first_access_date
-        description: 'Date that the user first accessed the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_first_access_date") }}
 
       - name: course_last_access_date
-        description: 'Date that the user last accessed the BigDot course'
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_last_access_date") }}

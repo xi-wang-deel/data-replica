@@ -100,7 +100,10 @@ select
     p.fees_exchange_variable,
     p.fees_exchange_total,
     p.fees_fx_spread,
+    p.fees_provider_fixed,
+    p.fees_provider_variable,
     p.fees_provider_cost_transaction,
+    p.fees_provider_cross_border,
     p.fees_user_rate,
 
     -- Booleans

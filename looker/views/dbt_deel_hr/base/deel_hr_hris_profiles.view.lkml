@@ -1,0 +1,225 @@
+view: deel_hr_hris_profiles {
+  sql_table_name: dbt_deel_hr.deel_hr_hris_profiles ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'ISIN_PESCH' ;;
+## Created date:11/30/23;;
+## Updated date:11/30/23;;
+## Description:'View for main hris profiles table';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+# Hidden fields contain PII. Ask to a data lead before surfacing any of the hidden fields to users
+
+#{
+
+  dimension: hris_profile_id {
+    type: number
+    primary_key: yes
+    group_label: "Profile information"
+    sql: ${TABLE}.hris_profile_id ;;
+    description: "Primary key for each record"
+  }
+
+  dimension: organization_id {
+    type: number
+    group_label: "Profile information"
+    sql: ${TABLE}.organization_id ;;
+    description: "Related id to organization table"
+  }
+
+  dimension: oid {
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.oid ;;
+    description: "Oid for each profile"
+  }
+
+  dimension: user_id {
+    type: number
+    group_label: "Profile information"
+    sql: ${TABLE}.user_id ;;
+    description: "User id to profile table"
+  }
+
+  dimension: address_id {
+    hidden: yes
+    type: number
+    group_label: "Profile information"
+    sql: ${TABLE}.address_id ;;
+    description: ""
+  }
+
+  dimension: slack_user_id {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.slack_user_id ;;
+    description: "User slack id"
+  }
+
+  dimension: first_name {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.first_name ;;
+    description: "First name of user"
+  }
+
+  dimension: middle_name {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.middle_name ;;
+    description: "Middle name of user"
+  }
+
+  dimension: last_name {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.last_name ;;
+    description: "Last name of user"
+  }
+
+  dimension: country {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.country ;;
+    description: "Country of user"
+  }
+
+  dimension: state {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.state ;;
+    description: "User state"
+  }
+
+  dimension: email {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.email ;;
+    description: "User email"
+  }
+
+  dimension: work_email {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.work_email ;;
+    description: "User work email"
+  }
+
+  dimension: nationality {
+    hidden: yes
+    type: string
+    group_label: "Profile information"
+    sql: ${TABLE}.nationality ;;
+    description: "User nationality"
+  }
+
+  dimension: is_hris_profile_active {
+    type: yesno
+    group_label: "Profile contract information"
+    sql: ${TABLE}.is_hris_profile_active ;;
+    description: "Boolean retuns true if hris profile has at least 1 active contract attach to it"
+  }
+
+  dimension: is_hris_profile_equity_eligible {
+    type: yesno
+    group_label: "Profile equity information"
+    sql: ${TABLE}.is_hris_profile_equity_eligible ;;
+    description: "Boolean returns true if hris profile has at least 1 active contract attach to it (any type)
+    that is not only a shield contract or not only an eor contract that is not equity enabled profile"
+  }
+
+  dimension: date_of_birth {
+    hidden: yes
+    type: date
+    group_label: "Profile information"
+    sql: ${TABLE}.date_of_birth ;;
+    description: ""
+  }
+
+  dimension: start_date {
+    type: date
+    group_label: "Profile information"
+    sql: ${TABLE}.start_date ;;
+    description: "Date of employee start"
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    group_label: "Profile information"
+    description: "Timestamp when record was created"
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    group_label: "Profile information"
+    description: "Timestamp when record was last updated"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

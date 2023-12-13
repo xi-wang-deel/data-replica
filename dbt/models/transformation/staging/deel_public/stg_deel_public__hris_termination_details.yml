@@ -4,9 +4,9 @@ models:
 
   - name: stg_deel_public__hris_termination_details
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-      
-      Slack Channel ID: C0609TD9C6N
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
       
       DEV Owner: Gadi Maizler
 

@@ -50,6 +50,7 @@ final as (
         platform_stats.num_platform_form_submissions,
         platform_stats.num_platform_video_views,
         platform_stats.num_platform_video_views_75,
+        conversions.num_touchpoints,
         conversions.num_prospects,
         conversions.num_marketing_qualified,
         conversions.num_demo_occurred,

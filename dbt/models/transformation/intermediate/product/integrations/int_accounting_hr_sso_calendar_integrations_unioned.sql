@@ -24,18 +24,21 @@ integrations_from_integrations_service as (
     select
         integration_uuid,
         organization_id,
-        lower(integration_name) as type,
+        integration_name as type,
         case
-            when integration_name = 'Microsoft Teams' then 'company communications'
-            when integration_name = 'JIRA' then 'sso'
+            when integration_name = 'microsoft teams' then 'company communications'
+            when integration_name = 'jira' then 'sso'
         end as category,
         is_fivetran_deleted,
         integration_created_at,
         integration_updated_at,
-        integration_activated_at,
+        case
+            when integration_name = 'microsoft teams' and is_notification_plugin_enabled = true then integration_activated_at
+            when integration_name != 'microsoft teams' then integration_activated_at
+        end as activated_at,
         integration_deleted_at
     from {{ ref('int_integration_schemas_mapped') }}
-    where integration_name in ('Microsoft Teams', 'JIRA')
+    where integration_name in ('microsoft teams', 'jira')
 ),
 
 profile_organization as (
@@ -86,7 +89,10 @@ int_union as (
         created_at,
         updated_at,
         deleted_at,
-        activated_at
+        case
+            when type = 'slack' and is_enabled_notification_plugin = true then activated_at
+            when type != 'slack' then activated_at
+        end as activated_at
     from hr_int_history
     union all
     select
@@ -165,7 +171,7 @@ int_union as (
         integration_created_at as created_at,
         integration_updated_at as updated_at,
         integration_deleted_at as deleted_at,
-        integration_activated_at as activated_at
+        activated_at
     from integrations_from_integrations_service
 
 ),

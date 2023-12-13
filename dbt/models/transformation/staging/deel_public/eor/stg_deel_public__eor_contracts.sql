@@ -80,6 +80,7 @@ with final as (
         healthinsuranceamountrealized as health_insurance_amount_realized,
         healthinsurancelastingestat as health_insurance_last_ingest_at,
 
+        iff(was_migrated_to_gp = true, coalesce(migrated_at, updatedat), null) as migrated_to_gp_at,
         createdat as created_at,
         updatedat as updated_at
 

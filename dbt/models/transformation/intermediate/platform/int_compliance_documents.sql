@@ -12,6 +12,9 @@ with contract_files as (
     select
         cf.contract_file_id as file_id,
         cf.contract_id,
+        contracts.contract_type,
+        contracts.contract_type_main,
+        contracts.contract_type_group,
         null as owner_profile_id,
         cr.contract_requirement_id as requirement_id,
         cr.deel_fillable_template_id,
@@ -36,6 +39,7 @@ with contract_files as (
         cr.type,
         cr.is_optional,
         cr.deel_fillable,
+        cr.deel_fillable_test_mode_enabled,
         cr.template,
         cr.state,
         cr.is_required_for_payroll,
@@ -51,12 +55,28 @@ with contract_files as (
     from {{ ref('stg_deel_public__contract_requirements') }} as cr
         left join {{ ref('stg_deel_public__contract_files') }} as cf
             on cr.contract_requirement_id = cf.contract_requirement_id
+        left join {{ ref('int_contracts') }} as contracts
+            on cf.contract_id = contracts.contract_id
+),
+
+latest_created_contract_per_contractor as (
+    select
+        employee_profile_id,
+        contract_id,
+        contract_type,
+        contract_type_group,
+        contract_type_main,
+        rank() over (partition by employee_profile_id order by created_at desc) as latest_created
+    from {{ ref('int_contracts') }}
 ),
 
 contractor_files as (
     select
         ctf.file_id::string as file_id,
-        null as contract_id,
+        c.contract_id,
+        c.contract_type,
+        c.contract_type_main,
+        c.contract_type_group,
         null as owner_profile_id,
         ctf.requirement_id,
         cr.deel_fillable_template_id,
@@ -81,6 +101,7 @@ contractor_files as (
         cr.type,
         cr.is_optional,
         cr.deel_fillable,
+        cr.deel_fillable_test_mode_enabled,
         cr.template,
         cr.state,
         cr.is_required_for_payroll,
@@ -96,6 +117,9 @@ contractor_files as (
     from {{ ref('stg_deel_public__contract_requirements') }} as cr
         left join {{ ref('stg_deel_public__contractor_files') }} as ctf
             on cr.contract_requirement_id = ctf.requirement_id
+        left join latest_created_contract_per_contractor as c
+            on ctf.profile_id = c.employee_profile_id
+    where c.latest_created = 1
 ),
 
 union_data as (
@@ -137,6 +161,9 @@ final as (
     select
         u.file_id,
         u.contract_id,
+        u.contract_type,
+        u.contract_type_main,
+        u.contract_type_group,
         u.owner_profile_id,
         u.requirement_id,
         u.deel_fillable_template_id,
@@ -170,6 +197,7 @@ final as (
         u.type,
         u.is_optional,
         u.deel_fillable,
+        u.deel_fillable_test_mode_enabled,
         u.template,
         u.state,
         u.is_required_for_payroll,

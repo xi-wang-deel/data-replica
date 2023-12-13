@@ -99,7 +99,9 @@ final as (
         gp_employments.email_type,
         gp_employments.employment_country,
         gp_employments.employment_state,
+        gpeo.onboarding_method,
         gpeo.integration_type,
+        'https://admin.deel.network/contracts/' || gp_employments.contract_oid as admin_link_to_contract,
 
         -- Numerics
         gp_employments.registration_lead_time,
@@ -117,7 +119,8 @@ final as (
             false
         ) as is_profiles_first_gp_contract, -- first gp contract logic for onboarding filtering
 
-        -- Dates
+        -- Timestamps
+        gpeo.user_created_at,
         gp_contracts.created_at as contract_created_at,
         gp_employments.starter_cycle_start_date,
         gp_employments.leaver_cycle_start_date,

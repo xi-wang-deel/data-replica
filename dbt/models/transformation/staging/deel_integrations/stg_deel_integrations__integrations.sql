@@ -20,6 +20,7 @@ with final as (
         -- Booleans
         is_active,
         is_test,
+        settings:notificationsPlugin:events is not null and settings:notificationsPlugin:events != '{}' as is_notification_plugin_enabled,
         _fivetran_deleted as is_fivetran_deleted,
 
         -- Timestamps

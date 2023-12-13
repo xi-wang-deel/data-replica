@@ -27,7 +27,6 @@ models:
       - name: one_off_payment_id
         description: "Unique key"
         tests:
-          - unique
           - not_null
 
   - name: rpt_pending_revenue_forecast

@@ -214,6 +214,10 @@ Total number of active contracts, only for Global Payroll contracts
 Total number of active contracts, only for PEO contracts
 {% enddocs %}
 
+{% docs dim_organization__count_total_contracts_active_w_premium %}
+Total number of active contracts, only for premium contracts
+{% enddocs %}
+
 {% docs dim_organization__count_hris_contracts_active %}
 Total number of active contracts, only for HRIS contracts
 {% enddocs %}
@@ -316,6 +320,26 @@ Json with billing data
 Column for back-office cleanliness dashboard
 {% enddocs %}
 
+
+# fact_transactions
+
+{% docs fact_transactions__used_psp %}
+Transaction PSP if used
+{% enddocs %}
+
+{% docs fact_transactions__transaction_country %}
+Transaction country
+{% enddocs %}
+
+{% docs fact_transactions__currency_fx_rate %}
+Conversion rate for transaction currency to USD (divide)
+{% enddocs %}
+
+{% docs fact_transactions__amount_usd %}
+Transaction amount in USD
+{% enddocs %}
+
+
 # dim_organization_settings
 
 {% docs dim_organization_settings__organization_id %}
@@ -344,4 +368,15 @@ Column for back-office cleanliness dashboard
 
 {% docs dim_organization_settings___fivetran_synced %}
 ""
+{% enddocs %}
+
+
+# fact_contracts
+
+{% docs fact_contracts__eor_start_date_buffer %}
+Buffer for start date of eor employee
+{% enddocs %}
+
+{% docs fact_contracts__last_status_updated_at %}
+Timestamp of last update of status field
 {% enddocs %}

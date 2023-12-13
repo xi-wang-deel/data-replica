@@ -23,7 +23,7 @@ view: +playvox_deel__sections {
 
 
   set: section_detail {
-    fields: [playvox_deel__evaluations.ZD_ticket_link, playvox_deel__evaluations.agent,
+    fields: [playvox_deel__evaluations.evaluation_link, playvox_deel__evaluations.ZD_ticket_link, playvox_deel__evaluations.agent,
       playvox_deel__evaluations.workload_name, playvox_deel__evaluations.team_leader,
       playvox_deel__evaluations.team_name,
       section_name, section_overall_score, section_performance_percentage ]

@@ -126,6 +126,7 @@ active_contracts as (
         -- EOR Fields
         ec.employment_country,
         ec.employment_state,
+        eor.eor_id,
         eor.eor_name,
         eor.eor_legal_name,
         eor.eor_type,
@@ -209,6 +210,7 @@ select
     organization_id,
     team_id,
     client_last_organization_id,
+    eor_id,
 
     -- Strings
     admin_dash_link,
@@ -226,6 +228,7 @@ select
     job_title,
     job_title_group,
     hiring_country,
+
     -- EOR Fields
     employment_country,
     employment_state,

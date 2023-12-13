@@ -1,15 +1,15 @@
 # stg_jira_deel__board
 
 {% docs jira_deel_board__id %}
-The Unique Identifier of the board.
+Is the Database Unique Identifier for each JIRA Board.
 {% enddocs %}
 
 {% docs jira_deel_board__name %}
-The name of the board assigned by the Board Creator.
+Is the Display Name assigned to each JIRA Board by the Creator
 {% enddocs %}
 
 {% docs jira_deel_board__type %}
-The type of the board. Can be either scrum, simple or kanban.
+Is the type or style of the board. Can be either scrum, simple or kanban.
 {% enddocs %}
 
 {% docs jira_deel_board___fivetran_synced %}
@@ -173,7 +173,7 @@ Fivetran deleted timestamp.
 # stg_jira_deel__issue
 
 {% docs jira_deel_issue__id %}
-Issue unique identifier.
+Is the Database Unique Identifier for each JIRA Issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__key %}
