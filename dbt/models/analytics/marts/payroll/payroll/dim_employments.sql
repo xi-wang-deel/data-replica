@@ -1,4 +1,4 @@
--- dim_deel_employment_employments.sql
+-- dim_employments.sql
 
 {{ config(
     materialized = 'table',
