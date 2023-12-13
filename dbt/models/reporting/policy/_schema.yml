@@ -1,0 +1,16 @@
+version: 2
+
+models:
+
+  - name: rpt_avg_us_salaries_by_state
+    description: |
+      Data Owner: TBD
+      
+      Description: TBD
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
