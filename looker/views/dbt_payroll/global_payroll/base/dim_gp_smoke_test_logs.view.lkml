@@ -1,5 +1,5 @@
 view: dim_gp_smoke_test_logs {
-  sql_table_name: dbt_payroll.dim_gp_smoke_test_logs ;;
+  sql_table_name: dbt_product.dim_gp_smoke_test_logs ;;
 
 ##################
 #---VIEW ADMIN---#
