@@ -1,5 +1,5 @@
 view: dim_deel_employment_employments {
-  sql_table_name: "DBT_DEEL_EMPLOYMENT"."DIM_PAYROLL_EMPLOYMENTS" ;;
+  sql_table_name: "DBT_PAYROLL"."DIM_PAYROLL_EMPLOYMENTS" ;;
 
   dimension: is_active_now {
     type: string

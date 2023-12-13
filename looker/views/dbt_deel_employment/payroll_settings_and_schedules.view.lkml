@@ -1,5 +1,5 @@
 view: payroll_settings_and_schedules {
-  sql_table_name: "DBT_DEEL_EMPLOYMENT"."PAYROLL_SETTINGS_AND_SCHEDULES" ;;
+  sql_table_name: "DBT_PAYROLL"."PAYROLL_SETTINGS_AND_SCHEDULES" ;;
 
 ## Owner: Maciej Szturo
 ## Created date: 2023-09-12
