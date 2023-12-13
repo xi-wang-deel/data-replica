@@ -43,92 +43,120 @@ navigation:
 <h2 id="explore-tables">2 - Tables & Views:</h2>
 <p><H3><u><strong>Main Table:</strong></u> Golden Deel</H3>
 <p><H4><u><strong>FEATURES</strong></u></H4>
-<br><strong>Equipment:</strong> Feature tracked on contract level. Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts.
+
+<br><br><strong>Key:</strong>
+  <li>No adoption: Your client is not using the feature at all</li>
+  <li>Early Adoption: No points, but your client is close!</li>
+  <li>Adopted: Points!</li>
+
+<br><br><strong>Autopay:</strong>
+<br>Explanation: Tracks automated invoice payments per contract. Measures the percentage of active contracts with at least one invoice paid with automation out of all active contracts.
+<br>Relevant contract types: IC (Independent Contractor)
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: Less than 30% of contracts</li>
+  <li>adopted: 30% or more contracts</li>
+
+<br><br><strong>Background Checks:</strong>
+<br>Explanation: Tracks background checks per contract. Measures the number of active contracts of the relevant type with at least one background check performed in the last 6 months.
+<br>Relevant contract types: IC & EOR contracts
+<br>Thresholds:
+  <li>adopted: at least one background check performed in the last 6 months</li>
+  <li>no_adoption: no background checks performed</li>
+
+<br><br><strong>Benefits:</strong>
+<br>Explanation: Tracks EOR contract enrollment to benefits.
+<br>Relevant contract types: EOR
+<br>Thresholds:
+  <li>no_adoption: 0 contracts enrolled</li>
+  <li>early_adoption: When there are 5 more more active EOR contracts - Less than 3 contracts enrolled</li>
+  <li>adopted: When there are 5 more more active EOR contracts - 3 or more contracts enrolled</li>
+  <li>adopted: When there are less than 5 active EOR contracts - 1 or more contracts enrolled</li>
+
+<br><br><strong>Custom Fields:</strong>
+<br>Explanation: Tracks usage of Custom fields to store employee information. Measures the percentage of workers who have a custom field value applied to them.
+<br>Relevant contract types: All (Deel HR needs to be activated)
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: less than 10% of contracts</li>
+  <li>adopted: 10% of contracts or more</li>
+
+<br><br><strong>Documents:</strong>
+<br>Explanation: Tracks document engagement per contract. Measures the percentage of active workers who engaged with at least 1 document type (sign, acknowledge, upload) in the last 180 days.
+<br>Relevant contract types: All (Deel HR needs to be activated)
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: Less than 2% of contracts</li>
+  <li>adopted: 2% or more contracts</li>
+
+<br><br><strong>Deel HR:</strong>
+<br>Explanation: Tracks adoption of Deel HR. Consider an organization adopted when Deel HR is enabled, and at least 50% of the declared workforce size has been added to Deel.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>no_adoption: Less than 50% workers added to Deel HR</li>
+  <li>adopted: 50% or more workers added to Deel HR</li>
+
+<br><strong>Equipment:</strong>
+<br>Explanation: Tracks equipment usage per contract. Measures the percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This includes HOFY or equipment tracked through Deel.
 <br>Relevant contract types: All
 <br>Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: <10% contracts</li>
-  <li>adopted: >= 10% contracts</li>
+  <li>early_adoption:  Less than 10% of contracts</li>
+  <li>adopted: 10% or more contracts</li>
 
-<br><br><strong>Workflows:</strong> Feature tracked on organization level. Number of organizations with at least one worfklow.
-<br>Relevant contract types: All
-<br>Thresholds:
-  <li>no_adoption: 0 workflows</li>
-  <li>early_adoption: < 2 workflows</li>
-  <li>adopted: >= 2 workflows</li>
-
-<br><br><strong>Autopay:</strong> Feature tracked on contract level. Percentage of active contracts with at least one invoice paid with automation out of all relevant contracts.
-<br>Relevant contract types: IC
+<br><br><strong>Equity:</strong>
+<br>Explanation: Tracks equity tracking per contract. Measures the percentage of workers with Equity grant tracked on Deel (both synced through an external equity system and manually added)
+<br>Relevant contract types: All (To start using Deel Equity management for EOR contracts, a call with the equity services team is required)
 <br>Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: <30% contracts</li>
-  <li>adopted: >= 30% contracts</li>
+  <li>early_adoption: less than 5% of contracts</li>
+  <li>adopted: 5% or more contracts</li>
 
-<br><br><strong>Documents:</strong> Feature tracked on contract level. Percentage of active workers who engaged with at least 1 doc type (sign, aknowledge, upload) in last 180 days.
-<br>Relevant contract types: All
+<br><br><strong>Expenses:</strong>
+<br>Explanation: Tracks expense submissions per contract. Measures the percentage of active workers who submitted an expense in the last 3 months.
+<br>Relevant contract types: EOR
 <br>Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: <2% contracts</li>
-  <li>adopted: >=2% contracts</li>
+  <li>early_adoption: Less than 30% of contracts</li>
+  <li>adopted: 30% or more contracts</li>
 
-<br><br><strong>Org Chart:</strong> Feature tracked on organization level. Thresholds set by product in backend based on % workers with direct manager assigned.
-<br>Relevant contract types: All
+<br><br><strong>Org Chart:</strong>
+<br>Explanation: Tracks organizational structure. Measures the percentage of workers with a direct manager assigned.
+<br>Relevant contract types: All (Deel HR needs to be activated)
 <br>Thresholds:
-  <li>no_adoption: <85%</li>
-  <li>adopted: >=85% of workers with a direct manager assigned</li>
+  <li>no_adoption: Less than 85%</li>
+  <li>adopted: 85% or more workers with a direct manager assigned</li>
 
-<br><br><strong>Deel HR:</strong> Feature tracked on organization level. An organization is considered to have adopted Deel HR when they have Deel HR enabled and at least 50% of their declared workforce size has been added to Deel.
-<br>Relevant contract types: All
-<br>Thresholds:
-  <li>no_adoption: < 50% workers added to Deel HR</li>
-  <li>adopted: > 50% workers added to Deel HR</li>
-
-<br><br><strong>Roles:</strong> Feature tracked on organization level. An organization is considered to have adopted Roles when they have 1 or 2 profiles with org admin role, at least 2 profiles with team admin role and at least 3 profiles with non-admin role (any other role than org or team admin). If one profile has multiple roles assigned, we just consider the one with the highest permissions.
+<br><br><strong>Roles:</strong>
+<br>Explanation: Feature tracked on organization level. An organization is considered to have adopted Roles when they have 1 or 2 profiles with org admin role AND at least 2 profiles with team admin role AND at least 3 profiles with non-admin role (any other role than org or team admin). If one profile has multiple roles assigned, we just consider the one with the highest permissions.
 <br>Relevant contract types: All
 <br>Thresholds:
   <li>adopted: 1 or 2 org admins / minimum 2 team admins / minimum 3 other roles</li>
   <li>no_adoption: all other setups</li>
 
-<br><br><strong>Expenses:</strong> Feature tracked on contract level. Percentage of active workers who submitted an expense in the last 3 months.
-<br>Relevant contract types: EOR
-<br>Thresholds:
-  <li>no_adoption: 0%</li>
-  <li>early_adoption: <30% contracts</li>
-  <li>adopted: >=30% contracts</li>
-
-<br><br><strong>Travel Insurance:</strong> Feature tracked on contract level. Percentage of active workers with travel insurance active.
-<br>Relevant contract types: EOR / IC shield
-<br>Thresholds:
-  <li>no_adoption: 0%</li>
-  <li>early_adoption: <5% contracts</li>
-  <li>adopted: >5% contracts</li>
-
-<br><br><strong>Background Checks:</strong> Feature tracked on contract level. Number of active contracts of the relevant type with background check performed.
-<br>Relevant contract types: All
-<br>Thresholds:
-  <li>adopted: at least one background check performed</li>
-  <li>no_adoption: no background checks</li>
-
-<br><br><strong>Equity:</strong> Feature tracked on contract level. Number of active contracts of the relevant type with equity tracked.
-<br>Relevant contract types: All
-<br>Thresholds:
-  <li>no_adoption: 0%</li>
-  <li>early_adoption: <5% contracts</li>
-  <li>adopted: >5% contracts</li>
-
-<br><br><strong>Time Off:</strong> Feature tracked on contract level. Number of active contracts of the relevant type with time off submitted.
+<br><br><strong>Time Off:</strong>
+<br>Explanation: Tracks Time-off requests submitted on Deel HR. Measures the total number of time off requests submitted out of total active workers on Deel HR.
 <br>Relevant contract types: All except IC
 <br>Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: <20% contracts</li>
-  <li>adopted: >20% contracts</li>
+  <li>early_adoption: less than 20% of contracts</li>
+  <li>adopted: 20% of contracts or more</li>
 
-<br><br><strong>Custom Fields:</strong> Feature tracked on contract level. Number of active workers of the relevant type with customfields filled in with a value.
-<br>Relevant contract types: All
+<br><br><strong>Travel Insurance:</strong>
+<br>Explanation: Tracks active travel insurance per contract. Measures the percentage of active workers with travel insurance.
+<br>Relevant contract types: EOR / IC shield
 <br>Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: <10% contracts</li>
-  <li>adopted: >10% contracts</li>
+  <li>early_adoption: less than 5% of contracts</li>
+  <li>adopted: 5% of contracts or more</li>
+
+<br><br><strong>Workflows:</strong>
+<br>Explanation: Tracks organizational workflows. Measures the number of organizations with at least one workflow.
+<br>Relevant contract types: All (Deel HR needs to be activated)
+<br>Thresholds:
+  <li>no_adoption: 0 workflows</li>
+  <li>early_adoption: less than 2 workflows</li>
+  <li>adopted: 2 workflows or more</li>
 
 
 <p><H4><u><strong>CONTRACTS</strong></u></H4>
