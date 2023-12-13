@@ -16,6 +16,7 @@ with integrations as (
         integration_schema_id,
         organization_id,
         is_active,
+        is_notification_plugin_enabled,
         is_fivetran_deleted,
         integration_created_at,
         integration_updated_at,
@@ -38,15 +39,16 @@ schemas as (
 
 ),
 
-joined as (
+final as (
 
     select
         integrations.*,
         schemas.integration_name,
         schemas.integration_type
+
     from integrations
         inner join schemas on integrations.integration_schema_id = schemas.integration_schema_id
 
 )
 
-select * from joined
+select * from final

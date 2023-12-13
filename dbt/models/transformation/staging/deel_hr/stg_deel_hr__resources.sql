@@ -32,6 +32,7 @@ with final as (
 
         -- Booleans
         is_synced,
+        iff(is_synced = true and lower(type) in ('scheduled_slack_notification', 'slack_notification'), true, false) as is_slack_notification_synced,
         _fivetran_deleted,
         -- Dates
 

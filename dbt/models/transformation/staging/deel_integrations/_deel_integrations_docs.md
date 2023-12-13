@@ -103,6 +103,11 @@ Flag indicating whether the integration a test integration.
 The timestamp when the integration was activated.
 {% enddocs %}
 
+{% docs stg_deel_integrations__integrations__is_notification_plugin_enabled %}
+Flag indicating whether a notification plugin was enabled.
+{% enddocs %}
+
+
 # stg_deel_integrations__integration_schemas
 
 {% docs stg_deel_integrations__integration_schemas__daily_num_active_integrations %}

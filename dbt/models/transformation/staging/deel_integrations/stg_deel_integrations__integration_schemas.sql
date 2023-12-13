@@ -17,7 +17,7 @@ with final as (
         organization_id,
 
         -- Strings
-        name as integration_name,
+        lower(name) as integration_name,
         lower(type) as integration_type,
 
         -- Numerics
