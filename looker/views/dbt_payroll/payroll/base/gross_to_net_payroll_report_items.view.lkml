@@ -107,4 +107,5 @@ view: gross_to_net_payroll_report_items {
     type: count
     drill_fields: [employee_name]
   }
+
 }
