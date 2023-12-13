@@ -443,4 +443,5 @@ def write_dbt_build_log_parser_snowflake(data, context):
             schema=schema,
             table_name=table_name,
             auto_create_table=True,
+            use_logical_type=True,
         )

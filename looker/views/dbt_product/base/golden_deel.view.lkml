@@ -9,7 +9,7 @@ view: golden_deel {
 
 ## Owner:'MACIEJ_SZTURO' ;;
 ## Created date:10/20/23;;
-## Updated date:11/28/23;;
+## Updated date:12/13/23;;
 ## Description: This model aims to track usage of all Deel features, integrations and products.
 
 #}
@@ -274,6 +274,36 @@ view: golden_deel {
           ;;
   }
 
+  dimension: benefits_usage_level {
+    type: string
+    group_label: "Feature: Benefits"
+    sql: ${TABLE}.benefits_usage_level ;;
+    description: "Usage level of benefits feature - % of active contracts (EOR) with active benefits enrollment; no_adoption 0 contracts; early_adoption less than 3 contracts enrolled when active EOR contracts >= 5; adopted (at least 1 or 3) contracts enrolled when active EOR contracts (< 5 or >=5)"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
+  dimension: misclassification_assessment_usage_level {
+    type: string
+    group_label: "Feature: Misclassification Assessment"
+    sql: ${TABLE}.misclassification_assessment_usage_level ;;
+    description: "Usage level of misclassification assessment feature - % of active contracts (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
   dimension: workflows_threshold_definition {
     type: string
     group_label: "Feature: Workflows"
@@ -363,6 +393,20 @@ view: golden_deel {
     group_label: "Feature: Custom Field"
     sql: ${TABLE}.custom_field_threshold_definition ;;
     description: "Definition of custom field threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: benefits_threshold_definition {
+    type: string
+    group_label: "Feature: Benefits"
+    sql: ${TABLE}.benefits_threshold_definition ;;
+    description: "Definition of benefits threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: misclassification_assessment_threshold_definition {
+    type: string
+    group_label: "Feature: Misclassification Assessment"
+    sql: ${TABLE}.misclassification_assessment_threshold_definition ;;
+    description: "Definition of misclassification threshold threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: active_ic_contracts {
@@ -628,6 +672,20 @@ view: golden_deel {
     description: "Number of active workers using custom field with value"
   }
 
+  dimension: active_contracts_with_benefits {
+    type: number
+    group_label: "Feature: Benefits"
+    sql: ${TABLE}.active_contracts_with_benefits ;;
+    description: "Number of active contracts enrolled to any benefit"
+  }
+
+  dimension: active_contracts_with_misclassification_assessment {
+    type: number
+    group_label: "Feature: Misclassification Assessment"
+    sql: ${TABLE}.active_contracts_with_misclassification_assessment ;;
+    description: "Number of active contracts with misclassification assessment in the last 12 months"
+  }
+
   dimension: pct_active_contracts_with_equipment {
     type: number
     label: "% Active contracts with equipment"
@@ -700,6 +758,250 @@ view: golden_deel {
     description: "Ratio of active workers with at least one custom field value applied out of all active workers."
   }
 
+  dimension: pct_active_contracts_with_benefits {
+    type: number
+    label: "% Active contracts with benefits"
+    group_label: "Feature: Benefits"
+    sql: ${TABLE}.pct_active_contracts_with_benefits ;;
+    value_format_name: percent_2
+    description: "Ratio of active EOR employees enrolled to at least one benefit out of all active EOR workers."
+  }
+
+  dimension: pct_active_contracts_with_misclassification_assessment {
+    type: number
+    label: "% Active workers with misclassification assessment"
+    group_label: "Feature: Misclassification Assessment"
+    sql: ${TABLE}.pct_active_contracts_with_misclassification_assessment ;;
+    value_format_name: percent_2
+    description: "Ratio of active IC workers with misclassification assessment of all active IC workers."
+  }
+
+#INTEGRATION POINTS
+  dimension: points_integration_ats {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_ats ;;
+    description: "1 point per Org if ATS integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_bookkeeping {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_bookkeeping ;;
+    description: "1 point per Org if BOOKKEEPING integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_calendar {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_calendar ;;
+    description: "1 point per Org if CALENDAR integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_company_communications {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_company_communications ;;
+    description: "1 point per Org if COMPANY COMMUNICATIONS integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_expense_management {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_expense_management ;;
+    description: "1 point per Org if EXPENSE MANAGEMENT integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_hris {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_hris ;;
+    description: "1 point per Org if HRIS integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_sso {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_sso ;;
+    description: "1 point per Org if SSO integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_deel_engage {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_deel_engage ;;
+    description: "1 point per Org if DEEL ENGAGE integration is active (no matter how many unique integrations)."
+  }
+
+
+  #FEATURE POINTS
+
+  dimension: points_feature_autopay {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_autopay ;;
+    description: "1 point per Org if AUTOPAY feature is adopted."
+  }
+
+  dimension: points_feature_workflows {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_workflows ;;
+    description: "1 point per Org if WORKFLOWS feature is adopted."
+  }
+
+  dimension: points_feature_equipment {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_equipment ;;
+    description: "1 point per Org if EQUIPMENT feature is adopted."
+  }
+
+  dimension: points_feature_documents {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_documents ;;
+    description: "1 point per Org if DOCUMENTS feature is adopted."
+  }
+
+  dimension: points_feature_org_chart {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_org_chart ;;
+    description: "1 point per Org if ORG CHART feature is adopted."
+  }
+
+  dimension: points_feature_expenses {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_expenses ;;
+    description: "1 point per Org if EXPENSES feature is adopted."
+  }
+
+  dimension: points_feature_background_check {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_background_check ;;
+    description: "1 point per Org if BACKGROUND CHECK feature is adopted."
+  }
+
+  dimension: points_feature_roles {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_roles ;;
+    description: "1 point per Org if ROLES feature is adopted."
+  }
+
+  dimension: points_feature_travel_insurance {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_travel_insurance ;;
+    description: "1 point per Org if TRAVEL INSURANCE feature is adopted."
+  }
+
+  dimension: points_feature_deel_hr {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_deel_hr ;;
+    description: "1 point per Org if DEEL HR feature is adopted."
+  }
+
+  dimension: points_feature_equity {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_equity ;;
+    description: "1 point per Org if EQUITY feature is adopted."
+  }
+
+  dimension: points_feature_time_off {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_time_off ;;
+    description: "1 point per Org if TIME OFF feature is adopted."
+  }
+
+  dimension: points_feature_custom_field {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_custom_field ;;
+    description: "1 point per Org if CUSTOM FIELD feature is adopted."
+  }
+
+  dimension: points_feature_benefits {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_benefits ;;
+    description: "1 point per Org if BENEFITS feature is adopted."
+  }
+
+  dimension: points_feature_misclassification_assessment {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_misclassification_assessment ;;
+    description: "1 point per Org if MISCLASSIFICATION ASSESSMENT feature is adopted."
+  }
+
+
+  #PRODUCT POINTS
+
+  dimension: points_product_eor {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_eor ;;
+    description: "1 point per Org if there is at least one active EOR contract."
+  }
+
+  dimension: points_product_gp {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_gp ;;
+    description: "1 point per Org if there is at least one active GP contract."
+  }
+
+  dimension: points_product_peo {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_peo ;;
+    description: "1 point per Org if there is at least one active PEO contract."
+  }
+
+  dimension: points_product_ic_shielded {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_ic_shielded ;;
+    description: "1 point per Org if there is at least one active IC shielded contract."
+  }
+
+  dimension: points_product_ic {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_ic ;;
+    description: "1 point per Org if there is at least one active IC contract (Premium, Fixed, Payg, Milestone)."
+  }
+
+  dimension: points_product_eor_with_mobility {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_eor_with_mobility ;;
+    description: "1 point per Org if there is at least one active EOR contract with mobility."
+  }
+
+  dimension: points_product_hourly_eor {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_hourly_eor ;;
+    description: "1 point per Org if there is at least one active EOR hourly contract."
+  }
+
+  dimension: points_product_org_entities {
+    type: number
+    group_label: "Points - products"
+    sql:  ${TABLE}.points_product_org_entities ;;
+    description: "1 point per Org if organization has at least 2 entities."
+  }
+
+  #TOTAL POINTS
+
   dimension: feature_points {
     type: number
     group_label: "Points - aggregated"
@@ -760,7 +1062,7 @@ view: golden_deel {
   dimension: is_golden_organization {
     type: yesno
     sql: ${TABLE}.is_golden_organization ;;
-    description: "Flag (T/F) indicating if an organization is Golden organization. Golden organization has at least 10 points collected from features, products and integratios"
+    description: "Flag (T/F) indicating if an organization is Golden organization. Golden organization has at least 8/10/12 points collected for Scale/L2/L1 from features, products and integratios"
     html: {% if value == 'No' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'Yes' %}
