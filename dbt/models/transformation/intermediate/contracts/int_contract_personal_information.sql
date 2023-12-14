@@ -10,7 +10,8 @@
 
 select
 
-    c.contract_id as contract_id,
+    coalesce(contract_eor.contract_id, c.contract_id) as contract_id,
+    c.contract_id as employee_contract_id,
     us_employee_profile.profile_id as employee_id,
     c.contract_oid as employee_oid,
     IFF(contract_eor.contract_id is not null, 'eor', c.contract_type) as contract_type,
