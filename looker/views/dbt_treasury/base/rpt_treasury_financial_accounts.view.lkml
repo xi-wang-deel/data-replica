@@ -138,6 +138,31 @@ view: rpt_treasury_financial_accounts {
     value_format_name: decimal_1
   }
 
+
+  dimension: balance_diff_op_202307 {
+    type: number
+    sql: ${TABLE}.balance_diff_op_202307 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff between account opening date and balance_at < '2023-07-01'"
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_op_202310 {
+    type: number
+    sql: ${TABLE}.balance_diff_op_202310 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff between account opening date and balance_at < '2023-10-01'"
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_op_202401 {
+    type: number
+    sql: ${TABLE}.balance_diff_op_202401 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff between account opening date and balance_at < '2024-01-01'"
+    value_format_name: decimal_1
+  }
+
   dimension: balances_after_closing_date {
     type: number
     sql: ${TABLE}.balances_after_closing_date ;;
@@ -236,6 +261,21 @@ view: rpt_treasury_financial_accounts {
     sql: ${TABLE}.closing_date ;;
     hidden: yes
     description: "from financial_account"
+  }
+
+  dimension_group: first_missing_balance_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_missing_balance_at ;;
+    description: "First date where the financial account closing_balance is null"
   }
 
   dimension_group: min_unlocked {

@@ -81,6 +81,15 @@ view: fact_treasury_reconciliations {
     description: "Describes the transaction"
   }
 
+  dimension: reconciliation_method {
+    type: string
+    sql: ${TABLE}.reconciliation_method ;;
+    description: "Describes the method of the reconciliation:
+                    1. Attachment: automatic by the system with attachment
+                    2. Internal: automatic by the system could have attachment or not
+                    3. Explanation: manual reconciliation"
+  }
+
   dimension: type {
     type: string
     sql: ${TABLE}.type ;;
