@@ -104,6 +104,12 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
         sum(case when tg.tag in ('escalated_to_mobility', 'l2_escalated_to_mobility') then 1 else 0 end) as tag_cx_escalated_to_mobility,
         sum(case when tg.tag = 'l2_slack_consult' then 1 else 0 end) as tag_cx_escalated_to_slack_consult,
+        sum(case
+            when
+                tg.tag  in ('l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')
+                then 1
+            else 0
+        end) as tag_l2_escalated_to,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
         sum(case when tg.tag = 'client_pod_1' then 1 else 0 end) as tag_client_pod_1,
@@ -801,7 +807,7 @@ select
         when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
     end as incorrect_level_raise_reason,
     iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
-    iff(tg.tag_cx_escalated_to_slack_consult = 0, false, true) as has_tag_l2_slack_consult,
+    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_l2_escalated_to != 0, false, true) as has_tag_l2_slack_consult,
     case
         when
             tg.tags_auto_closed = 0

@@ -149,7 +149,7 @@ models:
 
       - name: status_category
         description: |
-          {{ doc("jira_deel_status__status_category_id") }}
+          {{ doc("jira_deel_status_category__name") }}
 
       - name: status_name
         description: |
@@ -209,19 +209,19 @@ models:
 
       - name: release_status
         description: |
-          { doc("int_jira_deel_issues__release_status") }
+          {{ doc("int_jira_deel_issues__release_status") }}
 
       - name: release_pm
         description: |
-          { doc("int_jira_deel_issues__release_pm") }
+          {{ doc("int_jira_deel_issues__release_pm") }}
 
       - name: product_ops
         description: |
-          { doc("int_jira_deel_issues__product_ops") }
+          {{ doc("int_jira_deel_issues__product_ops") }}
 
       - name: release_tier
         description: |
-          { doc("int_jira_deel_issues__release_tier") }
+          {{ doc("int_jira_deel_issues__release_tier") }}
 
       - name: gtm_item
         description: |
@@ -997,7 +997,7 @@ models:
 
       - name: oshd_request_type2
         description: |
-          { doc("int_jira_deel_issues__oshd_request_type2") }}
+          {{ doc("int_jira_deel_issues__oshd_request_type2") }}
 
       - name: withdrawal_currency
         description: |
@@ -1005,7 +1005,7 @@ models:
 
       - name: eor_main_category
         description: |
-          { doc("int_jira_deel_issues__eor_main_category") }}
+          {{ doc("int_jira_deel_issues__eor_main_category") }}
 
       - name: what_is_lacking_escalation_reason
         description: |
@@ -1093,7 +1093,7 @@ models:
 
       - name: contractor_email
         description: |
-          { doc("int_jira_deel_issues__contractor_email") }}
+          {{ doc("int_jira_deel_issues__contractor_email") }}
 
       - name: withdrawal_provider
         description: |
@@ -1261,11 +1261,11 @@ models:
 
       - name: label_was_declined
         description: |
-          { doc("int_jira_deel_issues__label_was_declined") }}
+          {{ doc("int_jira_deel_issues__label_was_declined") }}
 
       - name: label_was_reopened
         description: |
-          { doc("int_jira_deel_issues__label_was_reopened") }}
+          {{ doc("int_jira_deel_issues__label_was_reopened") }}
 
       - name: caused_by_issue_financial_implications
         description: |

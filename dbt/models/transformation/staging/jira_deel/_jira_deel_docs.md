@@ -205,7 +205,7 @@ ID of the user marked as reporter to the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__issue_type %}
-Issue type assigned to the issue.
+Issue type assigned to the issue. Issue Types are defined in each project (i.e: Task, Epic, Story, Bug, Others.)
 {% enddocs %}
 
 {% docs jira_deel_issue__project %}
@@ -245,7 +245,7 @@ Timestamp for last status category change.
 {% enddocs %}
 
 {% docs jira_deel_issue__priority %}
-Issue priority type.
+Issue priority type. It can be Urgent, high, medium, low or no priority
 {% enddocs %}
 
 {% docs jira_deel_issue__remaining_estimate %}
@@ -333,11 +333,11 @@ The ID of the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue_link__related_issue_id %}
-The ID of the related issue.
+ID of the Issue that's related to the primary Issue
 {% enddocs %}
 
 {% docs jira_deel_issue_link__relationship %}
-The type of link between the issues.
+Relationship between the primary issue and the related issue.
 {% enddocs %}
 
 {% docs jira_deel_issue_link___fivetran_synced %}
@@ -424,7 +424,7 @@ The name of the issue priority.
 {% enddocs %}
 
 {% docs jira_deel_priority__priority_order %}
-Custom Order given to issue priority.
+Custom Numerical Order given to issue priority. 1) Urgent, 2) High, 3) Medium, 4) Low, 5) No priority
 {% enddocs %}
 
 {% docs jira_deel_priority__description %}
@@ -546,7 +546,7 @@ The ID of the service desk linked to the request type.
 {% enddocs %}
 
 {% docs jira_deel_request_type__name %}
-The name of the request type.
+'Form Type' or 'Request Type' filled in when creating the Request.
 {% enddocs %}
 
 {% docs jira_deel_request_type__description %}
@@ -737,7 +737,7 @@ The description of the status.
 {% enddocs %}
 
 {% docs jira_deel_status__name %}
-The name of the status.
+The name of the status. Status are created & defined in each project (i.e: Open, Escalated, Backlog, To Do, In Progress, Others.)
 {% enddocs %}
 
 {% docs jira_deel_status__status_category_id %}
@@ -762,7 +762,7 @@ The ID of the status category.
 {% enddocs %}
 
 {% docs jira_deel_status_category__name %}
-The name of the status category.
+The name of the status category. Categories are To Do, In Progress, Done.
 {% enddocs %}
 
 {% docs jira_deel_status_category___fivetran_synced %}
@@ -819,7 +819,7 @@ User identifier.
 {% enddocs %}
 
 {% docs jira_deel_user_group__group_name %}
-The name of the user group.
+All Groups the user Belongs To.
 {% enddocs %}
 
 {% docs jira_deel_user_group___fivetran_synced %}
