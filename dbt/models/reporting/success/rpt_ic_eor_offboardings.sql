@@ -254,7 +254,7 @@ vitally_notes_previous_4_months as (
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_4_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_4_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '4 Months' and date_trunc('month', current_date())
+    where note_created_at between date_trunc('month', current_date()) - interval '4 Months' and  current_date()
     group by 1
 ),
 
@@ -265,7 +265,7 @@ vitally_notes_previous_5_months as (
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_5_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_5_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '5 Months' and date_trunc('month', current_date())
+    where note_created_at between date_trunc('month', current_date()) - interval '5 Months' and  current_date()
     group by 1
 ),
 
@@ -276,7 +276,7 @@ vitally_notes_previous_6_months as ( -- for each org get previous 6 months worth
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_6_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_6_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '6 Months' and date_trunc('month', current_date())
+    where note_created_at between date_trunc('month', current_date()) - interval '6 Months' and  current_date()
     group by 1
 ),
 
