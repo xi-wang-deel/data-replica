@@ -581,6 +581,11 @@ view: eor_termination_flows {
     description: "True if the eor termination is addressable. Defined by a combination of Reason and Additional Reasons."
   }
 
+  dimension: is_employee_staying_with_deel {
+    type: yesno
+    sql: ${TABLE}."IS_EMPLOYEE_STAYING_WITH_DEEL" ;;
+    description: "User selected TRUE when asked if employee is staying with Deel."
+  }
 
 #########################
 #---CUSTOM DIMENSIONS---#
