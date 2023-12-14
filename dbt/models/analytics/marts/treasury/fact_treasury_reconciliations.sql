@@ -1,3 +1,5 @@
+-- fact_treasury_reconciliations.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -17,6 +19,7 @@ select
     r.explanation,
     r.type,
     r.deel_platform_type,
+    r.reconciliation_method,
     -- Numerics
     get(get(r.attachments, 0), 'counterPartyAmount')::float as attachment_counter_party_amount,
     get(get(r.attachments, 0), 'counterPartyCurrency')::string as attachment_counter_party_currency,

@@ -26,6 +26,7 @@ with final as (
         attachments[0]['fxRate']::float as attachment_fx_rate,
         attachments[0]['currency']::string as attachment_currency,
         deelplatformtype as deel_platform_type,
+        reconciliationmethod as reconciliation_method,
         -- Numerics
         -- Booleans
         isreconciled as is_reconciled,
