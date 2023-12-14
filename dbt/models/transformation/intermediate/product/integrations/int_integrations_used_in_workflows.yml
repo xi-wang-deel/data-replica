@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_integrations_used_in_workflows
+    description:  |
+        Data Owner: Kadir Senkaya, Connectivity & Fintech
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: tba
+        
+        This table returns orgs that are using HR workflow actions as an integration (for Slack and Jira).
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - organization_id
+            - integration_name
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: is_org_using_workflow
+        description: |
+          {{ doc("int_integrations_used_in_workflows__is_org_using_workflow") }}
+
+      - name: workflow_created_at
+        description: |
+          {{ doc("int_integrations_used_in_workflows__workflow_created_at") }}
+
+      - name: workflow_deactivated_at
+        description: |
+          {{ doc("int_integrations_used_in_workflows__workflow_deactivated_at") }}
