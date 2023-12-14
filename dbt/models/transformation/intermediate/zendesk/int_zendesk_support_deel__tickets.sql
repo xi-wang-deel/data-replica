@@ -53,7 +53,11 @@ norah_spam_tagged_or_csm as (
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
-                        'l2_slack_consult'
+                        'l2_slack_consult',
+                        'l2_escalated_to_payroll',
+                        'l2_escalated_to_mobility',
+                        'l2_escalated_to_hrx'
+
                     )
                     then 1
                 else 0
@@ -69,7 +73,7 @@ norah_spam_tagged_or_csm as (
                         'sent_to_exp',
                         'escalated_to_employee_exp',
                         'escalate_to_employee_experience_l1',
-                        'escalated_to_mobility'
+                        'l2_escalated_to_hrx'
                     )
                     then 1
                 else 0
@@ -84,7 +88,10 @@ norah_spam_tagged_or_csm as (
                         'jira_escalated',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
-                        'l2_slack_consult'
+                        'l2_slack_consult',
+                        'l2_escalated_to_payroll',
+                        'l2_escalated_to_mobility',
+                        'l2_escalated_to_hrx'
                     )
                     then 1
                 else 0
@@ -92,10 +99,10 @@ norah_spam_tagged_or_csm as (
         ) as tag_cx_escalated_to_l3,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
-        sum(case when tg.tag = 'escalated_to_payroll' then 1 else 0 end) as tag_cx_escalated_to_payroll,
+        sum(case when tg.tag in ('escalated_to_payroll', 'l2_escalated_to_payroll') then 1 else 0 end) as tag_cx_escalated_to_payroll,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
-        sum(case when tg.tag = 'escalated_to_mobility' then 1 else 0 end) as tag_cx_escalated_to_mobility,
+        sum(case when tg.tag in ('escalated_to_mobility', 'l2_escalated_to_mobility') then 1 else 0 end) as tag_cx_escalated_to_mobility,
         sum(case when tg.tag = 'l2_slack_consult' then 1 else 0 end) as tag_cx_escalated_to_slack_consult,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
@@ -596,6 +603,8 @@ select
     t.custom_how_easy_difficult_was_this_to_handle,
     t.custom_agent_feedback,
     t.custom_is_there_a_relevant_open_deel_article,
+    t.custom_is_the_relevant_information_available_in_open_deel,
+    t.custom_would_you_suggest_adding_it_in_open_deel,
     t.custom_link_to_open_deel_article_used,
     t.custom_was_screen_sharing_used,
     t.custom_destination_country,

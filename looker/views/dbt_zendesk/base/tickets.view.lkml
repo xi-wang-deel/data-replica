@@ -719,11 +719,11 @@ view: tickets{
   }
 
   dimension: custom_agent_feedback {
-    label: "Why was difficult to handle - Agent Feedback"
+    label: "Agent Feedback"
     group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_agent_feedback ;;
-    description: "Agent explains why ticket was difficult"
+    description: "Agents input on an internal process question"
   }
 
   dimension: custom_is_there_a_relevant_open_deel_article {
@@ -732,6 +732,22 @@ view: tickets{
     type: string
     sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
     description: "Agent confirms if there is an open deel article related to the ticket issue"
+  }
+
+  dimension: custom_is_the_relevant_information_available_in_open_deel {
+    label: "Is the relevant information available in OpenDeel?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_is_the_relevant_information_available_in_open_deel ;;
+    description: "Agent confirms if there is an open deel article with relevant information related to the ticket issue"
+  }
+
+  dimension: custom_would_you_suggest_adding_it_in_open_deel {
+    label: "Would you suggest adding it in OpenDeel?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_would_you_suggest_adding_it_in_open_deel ;;
+    description: "If Agent confirms there is no open deel article with relevant information related to the ticket issue, he can reply yes to this questions & add his feedback"
   }
 
   dimension: custom_link_to_open_deel_article_used {
