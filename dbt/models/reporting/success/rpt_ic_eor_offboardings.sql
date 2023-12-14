@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
-    tags = ['daily'],
+    tags = ['hourly'],
     persist_docs={"relation": true, "columns": true}
 ) }}
 
@@ -243,7 +243,7 @@ vitally_notes_previous_3_months as ( -- for each org get previous 3 months worth
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_3_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_3_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '3 Months' and date_trunc('month', current_date())
+    where note_created_at between date_trunc('month', current_date()) - interval '3 Months' and  current_date()
     group by 1
 ),
 
