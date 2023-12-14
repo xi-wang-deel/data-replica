@@ -83,6 +83,7 @@ with final as (
         is_migrated,
         offboarding_payments_step__is_severance_confirmed,
         has_client_provided_consent_to_get_hired,
+        is_employee_staying_with_deel,
 
         --dates
         desired_end_date,

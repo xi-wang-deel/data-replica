@@ -151,6 +151,7 @@ base_termination_flows as (
         termination_flows.is_migrated,
         termination_flows.offboarding_payments_step__is_severance_confirmed,
         termination_flows.has_client_provided_consent_to_get_hired,
+        termination_flows.is_employee_staying_with_deel,
 
         --dates
         termination_flows.desired_end_date,
@@ -743,6 +744,7 @@ final as (
         base_termination_flows.is_migrated,
         base_termination_flows.offboarding_payments_step__is_severance_confirmed,
         base_termination_flows.has_client_provided_consent_to_get_hired,
+        base_termination_flows.is_employee_staying_with_deel,
 
         --dates
         base_termination_flows.desired_end_date,
