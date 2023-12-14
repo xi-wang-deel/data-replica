@@ -1,5 +1,5 @@
 view: dim_deel_employment_entities {
-  sql_table_name: "DBT_DEEL_EMPLOYMENT"."DIM_DEEL_EMPLOYMENT_ENTITIES" ;;
+  sql_table_name: "DBT_PAYROLL"."DIM_PAYROLL_ENTITIES" ;;
 
   dimension: country_code {
     type: string

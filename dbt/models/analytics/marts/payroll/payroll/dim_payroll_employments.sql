@@ -1,9 +1,9 @@
--- dim_deel_employment_employments.sql
+-- dim_payroll_employments.sql
 
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_employment',
+    schema = 'payroll',
     tags = ['hourly']
 ) }}
 

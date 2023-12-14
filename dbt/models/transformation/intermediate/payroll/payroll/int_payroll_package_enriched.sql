@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'table',
     unique_key = 'payroll_package_id',
-    schema = 'core_payroll',
-    tags = ['hourly'],
+    schema = 'payroll',
+    tags = ['hourly']
 ) }}
 
 with packages as (

@@ -1,10 +1,10 @@
--- dim_deel_employment_entities.sql
+-- dim_payroll_entities.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "deel_employment",
-    tags = ["hourly", "product"]
+    schema = 'payroll',
+    tags = ['hourly']
 ) }}
 
 with entity_settings as (

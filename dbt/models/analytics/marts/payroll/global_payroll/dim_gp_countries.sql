@@ -5,8 +5,7 @@
     unique_key = 'alpha_2',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
-    tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
+    tags = ['hourly']
 ) }}
 
 with gp_country_activation as (
