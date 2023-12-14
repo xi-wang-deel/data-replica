@@ -11,6 +11,7 @@ with final as (
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['id', 'partition_date']) }} as user_date_id,
         id as user_id,
+        manager_id,
 
         -- Strings
         name,

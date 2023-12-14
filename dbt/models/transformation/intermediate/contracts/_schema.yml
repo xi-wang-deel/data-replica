@@ -451,6 +451,265 @@ models:
         description: |
           {{ doc("int_contracts__next_payment_due_at") }}
 
+      - name: last_status_updated_at
+        description: |
+          {{ doc("int_contracts__last_status_updated_at") }}         
+
+      - name: eor_start_date_buffer
+        description: |
+          {{ doc("int_contracts__eor_start_date_buffer") }}
+
+      - name: company_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("int_golden_deel__legal_company_name_clean") }}          
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_golden_deel__company_size_segment") }}          
+
+      - name: company_segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}  
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: legal_entity_country_code
+        description: |
+          {{ doc("base_organization__legal_entity_country_code") }}          
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_owner
+        description: |
+          {{ doc("int_salesforce_users_daily__name") }}          
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}          
+
+      - name: csm
+        description: |
+          {{ doc("vitally_accounts_history__sf_csm") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}          
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("base_organization__cs_customer_tier") }}          
+
+      - name: deel_hr_access_status_changed_at
+        description: |
+          {{ doc("base_organization__deel_hr_access_status_changed_at") }}          
+
+      - name: first_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}          
+
+      - name: contractor_user_id
+        description: |
+          {{ doc("deel_public_profile__user_id") }}
+
+      - name: contractor_profile_type
+        description: |
+          {{ doc("deel_public_profile__profile_type") }}
+
+      - name: contractor_name
+        description: |
+          {{ doc("deel_public_profile__name") }}
+          
+      - name: contractor_job_title
+        description: |
+          {{ doc("deel_public_profile__job_title") }}          
+          
+      - name: contractor_email
+        description: |
+          {{ doc("deel_public_profile__email") }}          
+          
+      - name: contractor_country
+        description: |
+          {{ doc("deel_public_profile__country") }}          
+
+      - name: contractor_legal_company_name
+        description: |
+          {{ doc("deel_public_profile__legal_company_name") }}
+
+      - name: contractor_company_country
+        description: |
+          {{ doc("deel_public_profile__company_country") }}
+
+      - name: contractor_domain
+        description: |
+          {{ doc("deel_public_profile__domain") }} 
+
+      - name: contractor_kyc
+        description: |
+          {{ doc("deel_public_profile__kyc") }} 
+
+      - name: contractor_created_at
+        description: |
+          {{ doc("deel_public_profile__created_at") }} 
+
+      - name: contractor_last_login
+        description: |
+          {{ doc("deel_public_profile__last_login") }} 
+
+      - name: contractor_email_onboarded_at
+        description: |
+          {{ doc("int_contracts__email_onboarded_at") }}
+
+      - name: contractor_first_client_invoice_at
+        description: |
+          {{ doc("int_contracts__first_client_invoice_at") }}
+
+      - name: contractor_last_paid_invoice
+        description: |
+          {{ doc("int_contracts__last_paid_invoice") }}
+
+      - name: contractor_profile_blocked_at
+        description: |
+          {{ doc("contractor_balances__profile_blocked_at") }}
+
+      - name: client_user_id
+        description: |
+          {{ doc("deel_public_profile__user_id") }}
+
+      - name: client_profile_type
+        description: |
+          {{ doc("deel_public_profile__profile_type") }}
+
+      - name: client_name
+        description: |
+          {{ doc("deel_public_profile__name") }}
+
+      - name: client_job_title
+        description: |
+          {{ doc("deel_public_profile__job_title") }}          
+
+      - name: client_email
+        description: |
+          {{ doc("deel_public_profile__email") }}          
+
+      - name: client_country
+        description: |
+          {{ doc("deel_public_profile__country") }}          
+
+      - name: client_legal_company_name
+        description: |
+          {{ doc("deel_public_profile__legal_company_name") }}
+
+      - name: client_company_country
+        description: |
+          {{ doc("deel_public_profile__company_country") }}
+
+      - name: client_domain
+        description: |
+          {{ doc("deel_public_profile__domain") }} 
+
+      - name: client_kyc
+        description: |
+          {{ doc("deel_public_profile__kyc") }} 
+
+      - name: client_created_at
+        description: |
+          {{ doc("deel_public_profile__created_at") }} 
+
+      - name: client_last_login
+        description: |
+          {{ doc("deel_public_profile__last_login") }} 
+
+      - name: client_email_onboarded_at
+        description: |
+          {{ doc("int_contracts__email_onboarded_at") }}
+
+      - name: client_first_client_invoice_at
+        description: |
+          {{ doc("int_contracts__first_client_invoice_at") }}
+
+      - name: client_last_paid_invoice
+        description: |
+          {{ doc("int_contracts__last_paid_invoice") }}
+
+      - name: client_profile_blocked_at
+        description: |
+          {{ doc("contractor_balances__profile_blocked_at") }} 
+
+      - name: is_contract_terminated
+        description: |
+          {{ doc("int_contracts__is_contract_terminated") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("deel_public_termination_reasons__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_contract_terminations__description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_terminations__created_at") }} 
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_terminations__updated_at") }} 
+
+      - name: account_owner_user_name
+        description: | 
+          {{ doc("int_salesforce_users_daily__name") }}
+
+      - name: account_owner_manager_name
+        description: | 
+          {{ doc("int_salesforce_users_daily__name") }} 
+
+      - name: latest_hourly_report_type
+        description: |
+          {{ doc("int_contracts__hourly_report_type") }}
+
+      - name: latest_hourly_report_status
+        description: |
+          {{ doc("int_contracts__hourly_report_status") }}
+
+      - name: latest_hourly_report_reported_at
+        description: |
+          {{ doc("int_contracts__latest_hourly_report_reported_at") }}
+
+      - name: latest_edd1_status
+        description: |
+          {{ doc("int_contracts__latest_edd1_status") }}
+
+      - name: latest_edd1_created_at
+        description: |
+          {{ doc("int_contracts__latest_edd1_created_at") }}
+
+      - name: latest_edd1_updated_at
+        description: |
+          {{ doc("int_contracts__latest_edd1_updated_at") }}
+
+      - name: latest_edd2_status
+        description: |
+          {{ doc("int_contracts__latest_edd2_status") }}
+
+      - name: latest_edd2_created_at
+        description: |
+          {{ doc("int_contracts__latest_edd2_created_at") }}
+
+      - name: latest_edd2_updated_at
+        description: |
+          {{ doc("int_contracts__latest_edd2_updated_at") }}
 
   - name: int_contract_terminations
     description: |
