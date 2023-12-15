@@ -42,7 +42,7 @@ view: fact_jira_slas {
 
   dimension: sla_goal_duration_hs {
     type: number
-    sql: ${TABLE}..sla_goal_duration_hs ;;
+    sql: ${TABLE}.sla_goal_duration_hs ;;
     description: "Indicates SLA completion target in hours"
   }
 
@@ -50,8 +50,8 @@ view: fact_jira_slas {
     type: number
     sql:
         case
-            when ${TABLE}..sla_remaining_time_hs > 0
-            then ${TABLE}..sla_remaining_time_hs
+            when ${TABLE}.sla_remaining_time_hs > 0
+            then ${TABLE}.sla_remaining_time_hs
             else 0
         end ;;
     description: "Indicates remaining hours until the SLA is breached"
@@ -70,20 +70,20 @@ view: fact_jira_slas {
 
   dimension: elapsed_time_business_hs_open {
     type: number
-    sql: ${TABLE}..elapsed_time_business_hs_open ;;
+    sql: ${TABLE}.elapsed_time_business_hs_open ;;
     description: "Spent business hours until the SLA clock was stopped"
   }
 
 
   dimension: elapsed_time_calendar_hs_open {
     type: number
-    sql: ${TABLE}..elapsed_time_calendar_hs_open ;;
+    sql: ${TABLE}.elapsed_time_calendar_hs_open ;;
     description: "Spent hours until the SLA clock was stopped"
   }
 
   dimension: is_sla_breached {
     type: yesno
-    sql: ${TABLE}..is_sla_breached ;;
+    sql: ${TABLE}.is_sla_breached ;;
     description: "Indicates if SLA was breached"
   }
 
@@ -105,7 +105,7 @@ view: fact_jira_slas {
       quarter,
       year
     ]
-    sql: ${TABLE}..sla_start_time ;;
+    sql: ${TABLE}.sla_start_time ;;
     description: "Timestamp thatConsiders latest Creation/Reopening Date to start timing SLA Calculation"
   }
 
@@ -120,7 +120,7 @@ view: fact_jira_slas {
       quarter,
       year
     ]
-    sql: ${TABLE}..sla_stop_time ;;
+    sql: ${TABLE}.sla_stop_time ;;
     description: "Stops timing for SLA Calculation"
   }
 
@@ -137,7 +137,7 @@ view: fact_jira_slas {
       quarter,
       year
     ]
-    sql: ${TABLE}..sla_breached_at ;;
+    sql: ${TABLE}.sla_breached_at ;;
     description: "SLA breach time, Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time"
   }
 
