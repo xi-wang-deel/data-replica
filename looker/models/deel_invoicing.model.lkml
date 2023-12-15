@@ -85,7 +85,7 @@ explore: deel_invoicing_line_item {
       -- excluding prospects that might be clients
       AND ${salesforce_prospects.is_won} = false
       -- including any marketing contact
-      AND ${salesforce_prospects.lead_source_type} = 'Inbound'
+      AND ${salesforce_prospects.lead_source_category} = 'Inbound-Marketing'
       -- the falw is that it includes companies that might already qualify as accounts
       ;;
   }

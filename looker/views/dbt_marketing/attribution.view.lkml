@@ -40,15 +40,6 @@ view: attribution {
     sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') ;;
   }
 
-  dimension: utm_medium_group {
-    group_label: "UTM Parameters"
-    type: string
-    sql:case when ${utm_medium} is null then 'not-stamped'
-             when not ${is_acceptable_medium} then 'wrongly-stamped'
-             else ${utm_medium}
-        end ;;
-  }
-
   dimension: utm_medium_paid_nonpaid_group {
     group_label: "UTM Parameters"
     description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-lead-buy, paid-search, paid-social and paid-video, sponsored-newsletter."
@@ -64,15 +55,6 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','social','content','banner') then 'nonpaid'
         --else
         else 'other' end;;
-  }
-
-  dimension: utm_medium_source_group {
-    group_label: "UTM Parameters"
-    type: string
-    sql:case when ${utm_medium} is null and ${utm_source} is null then 'not-stamped'
-             when not ${is_acceptable_medium} or not ${is_acceptable_source} then 'wrongly-stamped'
-             else CONCAT(${utm_medium}, ' / ', ${utm_source})
-        end ;;
   }
 
   dimension: utm_medium_source {
@@ -140,6 +122,12 @@ view: attribution {
     type: string
     sql: ${TABLE}."UTM_PLACE" ;;
   }
+
+  dimension: referrer {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."REFERRER" ;;
+  }
 #}
 
 #marketing_contents{
@@ -192,10 +180,10 @@ view: attribution {
   }
 #}
 
-  dimension: lead_source_type {
+  dimension: lead_source_category {
     group_label: "Prospect Lead Source"
     type: string
-    sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
+    sql: ${TABLE}."LEAD_SOURCE_CATEGORY" ;;
   }
 
   dimension: lead_source {
@@ -580,9 +568,7 @@ view: attribution {
     description: "Selection of granularity of utm parameters"
     type: string
     allowed_value: {label: "Medium Paid-Nonpaid Grouping" value: "medium-paid"}
-    allowed_value: {label: "Medium Group" value: "medium-group"}
     allowed_value: {label: "Medium" value: "medium"}
-    allowed_value: {label: "Medium & Source Group" value: "medium-source-group"}
     allowed_value: {label: "Medium & Source" value: "medium-source"}
     allowed_value: {label: "Source P&L Group" value: "source-pl-group"}
     allowed_value: {label: "Source" value: "source"}
@@ -606,9 +592,7 @@ view: attribution {
     sql:
       case
         when {% parameter utm_component %} = 'medium-paid' then  ${utm_medium_paid_nonpaid_group}
-        when {% parameter utm_component %} = 'medium-group' then  ${utm_medium_group}
         when {% parameter utm_component %} = 'medium' then ${utm_medium}
-        when {% parameter utm_component %} = 'medium-source-group' then ${utm_medium_source_group}
         when {% parameter utm_component %} = 'medium-source' then ${utm_medium_source}
         when {% parameter utm_component %} = 'source-pl-group' then ${utm_source_pl_group}
         when {% parameter utm_component %} = 'source' then ${utm_source}
