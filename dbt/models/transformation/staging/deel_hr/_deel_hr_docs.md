@@ -109,3 +109,12 @@ The category of integration in HR integrations table.
 {% docs stg_deel_hr__resources__is_slack_notification_synced %}
 Flag whether a Slack notification resource was synced.
 {% enddocs %}
+
+{% docs stg_deel_hr__resources__provisioning_status %}
+The status of the user provisioning associated with an HR resource.  
+Can be one of `account_created`, `failed`, `pending`, `NULL`.
+{% enddocs %}
+
+{% docs stg_deel_hr__resources__is_provisioning_enabled %}
+Flag whether a user provisioning was was enabled.
+{% enddocs %}

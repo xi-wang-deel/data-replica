@@ -433,6 +433,65 @@ Timestamp of the last invitation sent by the creator of the contract (client) to
 Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)
 {% enddocs %}
 
+{% docs int_contracts__eor_start_date_buffer %}
+Buffer for start date of eor employee
+{% enddocs %}
+
+{% docs int_contracts__last_status_updated_at %}
+Timestamp of last update of status field
+{% enddocs %}
+
+{% docs int_contracts__email_onboarded_at %} 
+ Date when an email started to use the platform or was deemed Onboarded
+{% enddocs %}
+
+{% docs int_contracts__first_client_invoice_at %}
+The first instance when the user pays or gets paid through Deel
+{% enddocs %}
+
+{% docs int_contracts__last_paid_invoice %}
+Timestamp of the last paid invoice (only consider type PAYMENT)
+{% enddocs %}
+
+{% docs int_contracts__is_contract_terminated %}
+Boolean showing whether the contract is terminated or not
+{% enddocs %}
+
+{% docs int_contracts__hourly_report_type %}
+Type of the last line item
+{% enddocs %}
+
+{% docs int_contracts__hourly_report_status %}
+Status of the last line item
+{% enddocs %}
+
+{% docs int_contracts__latest_hourly_report_reported_at %}
+When the last line item was reported
+{% enddocs %}
+
+{% docs int_contracts__latest_edd1_status %}
+Status of the last edd1 screening
+{% enddocs %}
+
+{% docs int_contracts__latest_edd1_created_at %}
+Timestamp of creation of the last edd1 screening
+{% enddocs %}
+
+{% docs int_contracts__latest_edd1_updated_at %}
+Timestamp of update of the last edd1 screening
+{% enddocs %}
+
+{% docs int_contracts__latest_edd2_status %}
+Status of the last edd1 screening
+{% enddocs %}
+
+{% docs int_contracts__latest_edd2_created_at %}
+Timestamp of creation of the last edd1 screening
+{% enddocs %}
+
+{% docs int_contracts__latest_edd2_updated_at %}
+Timestamp of update of the last edd1 screening
+{% enddocs %}
 
 # int_all_contracts_activity
 

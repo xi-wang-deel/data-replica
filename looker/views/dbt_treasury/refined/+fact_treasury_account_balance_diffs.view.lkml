@@ -1,0 +1,262 @@
+include: "/looker/views/dbt_treasury/base/fact_treasury_account_balance_diffs.view.lkml"
+
+view: +fact_treasury_account_balance_diffs {
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+
+#}
+
+############
+#---SETS---#
+############
+
+#{
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+  dimension: percentage_of_total {
+    type: number
+    group_label: "Custom Dimensions"
+    value_format_name: percent_0
+    description: "closing_balance_local_currency minus opening_balance_local_currency"
+    sql: DIV0(${balance_diff},${close_open_diff}) ;;
+  }
+
+  dimension: diff_balance_at_and_current_date{
+    type: number
+    group_label: "Custom Dimensions"
+    label: "Diff: Balance Date - Current Date"
+    description: "difference between the Balance date and the current date"
+    sql: datediff(day, ${balance_at_date}, current_date()) ;;
+  }
+
+  dimension: total_is_not_reconciled {
+    type: number
+    group_label: "Aggregation"
+    description: "aggregated count of both incoming and outgoing transactions that have been not reconciled"
+    sql: ${total_transactions} - ${total_is_reconciled};;
+  }
+
+  dimension: percentage_of_is_reconciled {
+    type: number
+    group_label: "Aggregation"
+    value_format_name: percent_0
+    description: "Total is reconceiled / Total Transactions"
+    sql:DIV0(${total_is_reconciled},${total_transactions});;
+  }
+
+  dimension: is_end_of_month {
+    type: yesno
+    group_label: "Boolean"
+    description: "Bool if the balance_at is the last day of month"
+    sql: LAST_DAY(${balance_at_raw}) = ${balance_at_raw};;
+  }
+
+  dimension: is_balance_current_month {
+    type: yesno
+    group_label: "Boolean"
+    description: "Bool if the balance_at is in current month"
+    sql: date_trunc(month, ${balance_at_raw}) = date_trunc(month, current_date());;
+  }
+
+  dimension: day_balance_at {
+    type: number
+    group_label: "Custom Dimensions"
+    description: "EXTRACT(day FROM ${balance_at_date})"
+    sql: EXTRACT(day FROM ${balance_at_raw});;
+  }
+
+  dimension: same_day_filter {
+    type: yesno
+    group_label: "Boolean"
+    description: "EXTRACT(day FROM ${balance_at_date}) <= EXTRACT(day FROM current_date())"
+    sql: EXTRACT(day FROM ${balance_at_raw}) <= EXTRACT(day FROM current_date());;
+  }
+
+  dimension: currency_bucket {
+    type: string
+    description: "Buckets for USD, GBP, EUR and SEK currencies"
+    sql: iff(${currency_code} in ('USD', 'GBP', 'EUR','SEK'), ${currency_code}, ' Others');;
+  }
+
+  dimension: is_autofill {
+    type: yesno
+    group_label: "Boolean"
+    description: "Checks if it's autofill balance"
+    sql: not(${closing_balance_usd_autofill} = ${closing_balance_usd});;
+  }
+
+
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+  measure: count_not_reconceiled {
+    type: sum
+    group_label: "Count"
+    description: "Sum of not reconciled transactions"
+    sql:${total_is_not_reconciled} ;;
+  }
+
+  measure: sum_opening_balance_local_currency {
+    type: sum
+    group_label: "Local Currency"
+    value_format_name: decimal_0
+    description: "Sum of opening balance in local currency"
+    sql: ${opening_balance_local_currency} ;;
+  }
+
+  measure: sum_closing_balance_local_currency {
+    type: sum
+    group_label: "Local Currency"
+    value_format_name: decimal_0
+    description: "Sum of closing balance in local currency"
+    sql: ${closing_balance_local_currency} ;;
+  }
+
+  measure: sum_closing_balance_usd_autofill {
+    type: sum
+    group_label: "USD"
+    value_format_name: currency_value_format
+    description: "Sum of closing balance in USD (autofill)"
+    sql: ${closing_balance_usd_autofill} ;;
+  }
+
+  measure: count_not_null_opening_balance_local_currency {
+    type: sum
+    group_label: "Count"
+    description: "Count of not null opening balances"
+    value_format_name: decimal_0
+    sql: iff(${opening_balance_local_currency} is not null, 1, 0) ;;
+  }
+
+  measure: count_not_null_closing_balance_local_currency {
+    type: sum
+    group_label: "Local Currency"
+    description: "Count of not null closing balances"
+    value_format_name: decimal_0
+    sql: iff(${closing_balance_local_currency} is not null, 1, 0) ;;
+  }
+
+  measure: sum_notional_pool_interest_usd {
+    type: sum
+    group_label: "USD"
+    description: "sum of notional_pool_interest_usd"
+    value_format_name: currency_value_format
+    sql: ${notional_pool_interest_usd};;
+  }
+
+  measure: sum_credit_notional_pool_interest_usd {
+    type: sum
+    group_label: "USD"
+    description: "sum of notional_pool_interest_usd > 0"
+    value_format_name: currency_value_format
+    sql: iff(${notional_pool_interest_usd}>0, ${notional_pool_interest_usd}, 0);;
+  }
+
+  measure: sum_debit_notional_pool_interest_usd {
+    type: sum
+    group_label: "USD"
+    description: "EXTRACT(day FROM ${balance_at_date})"
+    sql: EXTRACT(day FROM ${balance_at_raw});;
+  }
+
+  dimension: same_day_filter {
+    type: yesno
+    description: "EXTRACT(day FROM ${balance_at_date}) <= EXTRACT(day FROM current_date())"
+    sql: EXTRACT(day FROM ${balance_at_raw}) <= EXTRACT(day FROM current_date());;
+  }
+
+
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+  measure: count_not_reconceiled {
+    type: sum
+    description: "Sum of not reconciled transactions"
+    sql:${total_is_not_reconciled} ;;
+  }
+
+  measure: sum_opening_balance_local_currency {
+    type: sum
+    value_format_name: decimal_0
+    description: "Sum of opening balance in local currency"
+    sql: ${opening_balance_local_currency} ;;
+  }
+
+  measure: sum_closing_balance_local_currency {
+    type: sum
+    value_format_name: decimal_0
+    description: "Sum of closing balance in local currency"
+    sql: ${closing_balance_local_currency} ;;
+  }
+
+  measure: count_not_null_opening_balance_local_currency {
+    type: sum
+    description: "Count of not null opening balances"
+    value_format_name: decimal_0
+    sql: iff(${opening_balance_local_currency} is not null, 1, 0) ;;
+  }
+
+  measure: count_not_null_closing_balance_local_currency {
+    type: sum
+    description: "Count of not null closing balances"
+    value_format_name: decimal_0
+    sql: iff(${closing_balance_local_currency} is not null, 1, 0) ;;
+  }
+
+  measure: sum_notional_pool_interest_usd {
+    type: sum
+    description: "sum of notional_pool_interest_usd"
+    value_format_name: currency_value_format
+    sql: ${notional_pool_interest_usd};;
+  }
+
+  measure: sum_credit_notional_pool_interest_usd {
+    type: sum
+    description: "sum of notional_pool_interest_usd > 0"
+    value_format_name: currency_value_format
+    sql: iff(${notional_pool_interest_usd}>0, ${notional_pool_interest_usd}, 0);;
+  }
+
+  measure: sum_debit_notional_pool_interest_usd {
+    type: sum
+    description: "sum of notional_pool_interest_usd < 0"
+    value_format_name: currency_value_format
+    sql: iff(${notional_pool_interest_usd}<0, ${notional_pool_interest_usd}, 0);;
+  }
+
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+
+#}
+
+}

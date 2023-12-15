@@ -72,11 +72,88 @@ old_integrations as (
         and try_to_number(i.integration_id) is not null --only keep integrations that have an integer id
 ),
 
-final as (
+unioned as (
     select *
     from new_integrations
     union all
     select * from old_integrations
+),
+
+-- resources with provisioning enabled
+latest_resources as (
+
+    select
+        resource_id,
+        integration_id,
+        type as resource_type,
+        is_provisioning_enabled
+    from {{ ref('stg_deel_hr__resources') }}
+    where
+        is_provisioning_enabled = true
+        and resource_type = 'person' -- at the moment, it is the only type required
+    qualify row_number() over (partition by integration_id order by created_at desc) = 1
+
+),
+
+-- organizations with workflows
+workflows as (
+
+    select
+        organization_id,
+        integration_name,
+        is_org_using_workflow,
+        workflow_created_at,
+        workflow_deactivated_at
+    from {{ ref('int_integrations_used_in_workflows') }}
+    where integration_name = 'slack'  -- at the moment Slack is available
+
+),
+
+-- resources and workflows joined to integrations
+joined as (
+
+    select
+        unioned.*,
+        coalesce(latest_resources.is_provisioning_enabled, false) as is_provisioning_enabled,
+        coalesce(workflows.is_org_using_workflow, false) as is_org_using_workflow
+
+    from unioned
+        left join latest_resources
+            on unioned.integration_id = latest_resources.integration_id
+        left join workflows            -- joins on the two fields below, since workflows have no integration_id    
+            on unioned.organization_id = workflows.organization_id and unioned.type = workflows.integration_name
+
+),
+
+final as (
+
+    select
+        integration_id,
+        organization_id,
+        creator_profile_id,
+
+        type,
+        status,
+        sync_status,
+        category,
+
+        is_time_off_plugin_enabled,
+        is_enabled_notification_plugin,
+        is_adjustment_pending_for_approval_enabled,
+        is_contract_amendment_ready_to_sign_enabled,
+        is_adjustment_contract_ready_to_sign_enabled,
+        is_provisioning_enabled,
+        is_org_using_workflow,
+
+        created_at,
+        updated_at,
+        deleted_at,
+        activated_at,
+
+        settings
+
+    from joined
+
 )
 
 select * from final

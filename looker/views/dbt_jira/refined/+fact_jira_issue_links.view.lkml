@@ -1,5 +1,22 @@
 include: "/looker/views/dbt_jira/base/fact_jira_issue_links.view.lkml"
+
 view: +fact_jira_issue_links {
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/23;;
+## Updated date:12/14/23;;
+
+#}
+
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
 
   measure: count_related_issues {
     type: count_distinct
@@ -18,5 +35,6 @@ view: +fact_jira_issue_links {
     description: "Sum of related Global Mobility issues (Project_key = GM)"
 
   }
+#}
 
 }

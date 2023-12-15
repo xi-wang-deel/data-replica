@@ -1381,11 +1381,19 @@ Indicate agent input of ticket difficulty
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__custom_agent_feedback %} 
-Agent input of why the ticket is considered difficult
+Agents input on an internal process question
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__custom_is_there_a_relevant_open_deel_article_ %} 
 Agent input if there is any OpenDeel article related to the request 
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_is_the_relevant_information_available_in_open_deel %} 
+Agent input if there is any OpenDeel article with the relevant information related to the request 
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_would_you_suggest_adding_it_in_open_deel %} 
+Agent input if there is any OpenDeel article with the relevant information related to the request 
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__custom_link_to_open_deel_article_used %} 

@@ -148,6 +148,18 @@ view: help_support_fast_lane {
     description: "ZD ticket Root Cause"
   }
 
+  dimension: zd_domain {
+    type: string
+    sql: ${TABLE}.zd_domain ;;
+    description: "ZD ticket Domain"
+  }
+
+  dimension: zd_domain_product_team_mapping {
+    type: string
+    sql: ${TABLE}.zd_domain_product_team_mapping ;;
+    description: "ZD ticket Product Team Mapped to the domain"
+  }
+
   dimension: zd_country {
     type: string
     sql: ${TABLE}.zd_country  ;;

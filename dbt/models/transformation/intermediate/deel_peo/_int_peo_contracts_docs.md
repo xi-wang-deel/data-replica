@@ -50,7 +50,11 @@ Flag (T/F) if one of PEO documents - communication consent is completed. Data co
 Flag (T/F) if i9 section 1 is submitted.
 {% enddocs %}
 
-{% docs int_peo_contracts__has_i9_section2_reviewed_by_representative %}
+{% docs int_peo_contracts__has_i9_section2_representative_elected %}
+Flag (T/F) if a representative was elected for i9 section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__has_i9_section2_submitted_by_representative %}
 Flag (T/F) if i9 section 2 is submitted and reviewed by representative
 {% enddocs %}
 

@@ -30,6 +30,7 @@ integrations_from_integrations_service as (
             when integration_name = 'jira' then 'sso'
         end as category,
         is_fivetran_deleted,
+        is_notification_plugin_enabled,
         integration_created_at,
         integration_updated_at,
         case
@@ -90,7 +91,9 @@ int_union as (
         updated_at,
         deleted_at,
         case
-            when type = 'slack' and is_enabled_notification_plugin = true then activated_at
+            when
+                type = 'slack' and (is_enabled_notification_plugin = true or is_provisioning_enabled = true or is_org_using_workflow = true)
+                then activated_at
             when type != 'slack' then activated_at
         end as activated_at
     from hr_int_history
@@ -164,7 +167,7 @@ int_union as (
         null as sync_status,
         category,
         null as is_time_off_plugin_enabled,
-        null as is_enabled_notification_plugin,
+        is_notification_plugin_enabled as is_enabled_notification_plugin,
         null as is_adjustment_pending_for_approval_enabled,
         null as is_contract_amendment_ready_to_sign_enabled,
         null as is_adjustment_contract_ready_to_sign_enabled,

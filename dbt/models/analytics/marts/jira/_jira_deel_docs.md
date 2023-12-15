@@ -373,6 +373,30 @@ Total Times a ticket was in 'Rebranding In Progress' status
 
 # fact_jira_agg_daily_backlog
 
+{% docs fact_jira_agg_daily_backlog__status %}
+Status of the Issue at end of day (EOD). Statuses Values are defined internally by each project.
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__status_category %}
+Status Category of the Issue at end of day (EOD). Allowed Values are common to all projects: To Do, In Progress, Done
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__team_assigned %}
+Team Assigned to the Issue at end of day (EOD) - Team Owning the request
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__ops_sd_subcategory %}
+Service Desk Custom Category Assigned to the ticket at end of day (EOD)
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__assignee %}
+Agent assigned to the Issue at end of day (EOD)
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__assignee_email %}
+Email of the Agent assigned to the Issue at end of day (EOD)
+{% enddocs %}
+
 
 {% docs fact_jira_agg_daily_backlog__is_tpt_sla_breached %}
 True if Total Processing Time SLA was breach already Breached at that point in Time.
@@ -409,15 +433,15 @@ Assignee Deel Engange direct Manager Name
 {% enddocs %}
 
 {% docs fact_jira_issues__reporter_department %}
-Reporter Deel Engange Department
+Reporter Department defined in the Deel platform
 {% enddocs %}
 
 {% docs fact_jira_issues__reporter_direct_manager_emaill %}
-Reporter Deel Engange direct Manager Email
+Reporter Direct Manager email defined in the Deel platform
 {% enddocs %}
 
 {% docs fact_jira_issues__reporter_direct_manager_name %}
-Reporter Deel Engange direct Manager Name
+Reporter Direct Manager Name defined in the Deel platform
 {% enddocs %}
 
 {% docs fact_jira_issues__assignees %}
@@ -437,7 +461,7 @@ Custom logic to calculate if an OSHD subtaks escalated(escalated from another te
 {% enddocs %}
 
 {% docs fact_jira_issues__oshd_duration_min_of_escalated_tickets %}
-Custom logic to calculate the handling duration an OSHD subtaks escalated(escalated from another team)
+Custom logic to calculate the handling duration an OSHD subtaks escalated(escalated from another team).How much time did it take to resolve escalated issues (in minutes)?
 {% enddocs %}
 
 {% docs fact_jira_issues__is_coreops_sla_response_breached %}

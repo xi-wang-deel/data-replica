@@ -719,11 +719,11 @@ view: tickets{
   }
 
   dimension: custom_agent_feedback {
-    label: "Why was difficult to handle - Agent Feedback"
+    label: "Agent Feedback"
     group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_agent_feedback ;;
-    description: "Agent explains why ticket was difficult"
+    description: "Agents input on an internal process question"
   }
 
   dimension: custom_is_there_a_relevant_open_deel_article {
@@ -732,6 +732,22 @@ view: tickets{
     type: string
     sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
     description: "Agent confirms if there is an open deel article related to the ticket issue"
+  }
+
+  dimension: custom_is_the_relevant_information_available_in_open_deel {
+    label: "Is the relevant information available in OpenDeel?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_is_the_relevant_information_available_in_open_deel ;;
+    description: "Agent confirms if there is an open deel article with relevant information related to the ticket issue"
+  }
+
+  dimension: custom_would_you_suggest_adding_it_in_open_deel {
+    label: "Would you suggest adding it in OpenDeel?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_would_you_suggest_adding_it_in_open_deel ;;
+    description: "If Agent confirms there is no open deel article with relevant information related to the ticket issue, he can reply yes to this questions & add his feedback"
   }
 
   dimension: custom_link_to_open_deel_article_used {
@@ -1731,7 +1747,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${first_escalated_date} is not null ;;
-    description: "Tickets Escalated by CX to any L3 team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult'"
+    description: "Tickets Escalated by CX to any L3 team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', l2_escalated_to_hrx'"
   }
 
   dimension: is_cx_escalated_to_fincrime {
@@ -1752,7 +1768,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_EX" >= 1 ;;
-    description: "Tickets Escalated by CX to Employee Experience. These tags are considered as a CX Escalation to EX/HRX: 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility'"
+    description: "Tickets Escalated by CX to Employee Experience. These tags are considered as a CX Escalation to EX/HRX: 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', l2_escalated_to_hrx'"
   }
 
   dimension: is_cx_escalated_to_sales {
@@ -1773,7 +1789,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_PAYROLL" >= 1 ;;
-    description: "Tickets Escalated by CX to Payroll Managers. These tags are considered as a CX Escalation to Payroll: 'escalated_to_payroll'"
+    description: "Tickets Escalated by CX to Payroll Managers. These tags are considered as a CX Escalation to Payroll: 'escalated_to_payroll', 'l2_escalated_to_payroll'"
   }
 
   dimension: is_cx_escalated_to_jira {
@@ -1794,14 +1810,14 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_MOBILITY" >= 1 ;;
-    description: "Tickets Escalated by CX to Mobility. These tags are considered as a CX Escalation to mobility: 'escalated_to_mobility'"
+    description: "Tickets Escalated by CX to Mobility. These tags are considered as a CX Escalation to mobility: 'escalated_to_mobility', 'l2_escalated_to_mobility'"
   }
 
   dimension: is_cx_escalated_to_slack {
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}.has_tag_l2_slack_consult ;;
-    description: "Tickets Escalated by CX to Slack (HRX/PRM). These tags are considered as a CX Escalation to Slack(HRX/PRM): 'l2_slack_consult'"
+    description: "Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any of these: 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', l2_escalated_to_hrx'"
   }
 
 
@@ -1817,7 +1833,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_L3" >= 1 ;;
-    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility'"
+    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
   dimension: is_norah {
@@ -2533,6 +2549,14 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.has_smb_tag ;;
     description: "Is true if ticket has these tags ('smb')."
+  }
+
+  dimension: has_l1_voice_mail_tag {
+    group_label: "Tags"
+    label: "Has Voicemail Tag?"
+    type: yesno
+    sql: ${TABLE}.has_l1_voice_mail_tag ;;
+    description: "Is true if ticket has these tags ('l1_voice_mail')."
   }
 
   dimension: requester_previous_ticket_id {

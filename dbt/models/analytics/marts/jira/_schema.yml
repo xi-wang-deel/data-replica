@@ -445,7 +445,7 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring.
+        Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
 
       columns:
         - name: issue_id
@@ -458,27 +458,27 @@ models:
 
         - name: status
           description: |
-            {{ doc("jira_deel_status__name") }}
+            {{ doc("fact_jira_agg_daily_backlog__status") }}
 
         - name: status_category
           description: |
-            {{ doc("jira_deel_status__status_category_id") }}
+            {{ doc("fact_jira_agg_daily_backlog__status_category") }}
 
         - name: team_assigned
           description: |
-            {{ doc("int_jira_deel_issues__team_owning_the_request") }}
+            {{ doc("fact_jira_agg_daily_backlog__team_assigned") }}
 
         - name: ops_sd_subcategory
           description: |
-            {{ doc("int_jira_deel_issues__ops_service_help_desk_subgroup") }}
+            {{ doc("fact_jira_agg_daily_backlog__ops_sd_subcategory") }}
 
         - name: assignee
           description: |
-            {{ doc("jira_deel_user__username") }}
+            {{ doc("fact_jira_agg_daily_backlog__assignee") }}
 
         - name: assignee_email
           description: |
-            {{ doc("jira_deel_user__email") }}
+            {{ doc("fact_jira_agg_daily_backlog__assignee_email") }}
 
         - name: d_day_number
           description: "Month Day number"
@@ -504,8 +504,7 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: This model is for storing the active records for the JIRA's issue_link table from Deel's instance.
-                          This resource represents links between issues. Use it to get, create, and delete links between issues.
+        Model Description: This model stores the relationship between different JIRA ISSUES. Issues can be linked through several type of relationships (i.e; blocks , relates to, is cloned by, split from, must be completed after, clones, is implemented by, must be completed with, implements, reviews). Linked Issues can belong to different Projects or Boards.
 
       columns:
         - name: issue_id
@@ -540,7 +539,7 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: Table with all JIRA issues current details.
+        Model Description: Table stores all JIRA issues current details. Only Requested Projects are synced in Looker - If you need to sync a new project reach out through #deel-data. Deleted Issues are filtered out and wont be visible in this table.
 
       columns:
         - name: issue_id
@@ -2075,7 +2074,7 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: This model stores all SLAs with their metrics.
+        Model Description: This model stores all SLAs(service level agreements) with their most important metrics (i.e: breached time, remaining time, goal, etc). Teams can track how well they're meeting the level of service expected by their customers. Project admins can create SLA goals that specify the types of requests you want to track and the time it should take to resolve them. Only Service Desk Project SLAs are displayed in this table, team projects SLAs are not synced into Looker..
 
       columns:
         - name: issue_id
@@ -2145,7 +2144,7 @@ models:
         Data Owner: Elijah Evans, Platform Team
         Slack Channel ID: C05B5SLE8CX
         
-        Model Description: Table showing status updates for each issue and sprint combination for every day start and end. The table only shows records since 2022-12-01.
+        Model Description: Table showing status updates for each issue and sprint combination by calendar date. The table only shows records since 2022-12-01.
 
       columns:
         - name: jira_sprint_issue_status_history_id
@@ -2189,7 +2188,7 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: This model stores all Sprints History with their metrics.
+        Model Description: This model stores all Sprints History with the issues assigned to them with their respective statuses. Table built for Engineering to monitor team performance and burn rate by sprint.
 
       columns:
         - name: sprint_history_pk_id
@@ -2291,7 +2290,7 @@ models:
         Data Owner: Elijah Evans, Platform Team
         Slack Channel ID: C05B5SLE8CX
         
-        Model Description: Table showing status updates for each issue and sprint combination for every day start and end. The table only shows records since 2022-12-01.
+        Model Description: Custom Table for Product team showing JIRA Issues containing a Product Roadmap label (i.e: q4_2023) with their EPICs. The table only shows records since 2022-12-01.
 
       columns:
         - name: issue_id

@@ -42,6 +42,7 @@ tms_base_table as (
     select
         t.financial_transaction_id,
         t.provider,
+        t.provider = 'dlocal' as is_provider_dlocal,
         t.created_at,
         t.provider_rate,
         t.provider_fx_rate,
@@ -61,6 +62,7 @@ tms_base_table as (
         reconc.attachment_counter_party_currency,
         reconc.attachment_counter_party_amount,
         reconc.deel_platform_id
+
 
     from
         {{ ref('fact_treasury_transactions') }} as t -- to be referenced to transformation when treasury is refactored
@@ -180,7 +182,7 @@ final as (
 
         case
             when final_withdrawal_currency = t.currency then 1
-            when t.provider = 'dlocal' then t.provider_fx_rate
+            when t.is_provider_dlocal then t.provider_fx_rate
             when t.provider = 'paysend' then (p.amount / t.amount)
             when t.currency = 'USD' then (p.amount / (t.amount - t.fee))
             else t.provider_fx_rate
@@ -212,7 +214,7 @@ final as (
         iff(final_withdrawal_currency = t.currency, false, true) as is_provider_running_fx_conversion,
         case
             when p.currency = t.currency then 0
-            when t.provider = 'dlocal' then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
+            when t.is_provider_dlocal then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
             when
                 t.provider in ('jpmorgan', 'revolut', 'paysend', 'payoneer')
                 then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
@@ -221,14 +223,14 @@ final as (
         case
             when p.currency = t.currency then 0
             when
-                t.provider = 'dlocal' and t.provider_official_fx_rate is not null
+                t.is_provider_dlocal and t.provider_official_fx_rate is not null
                 then round(1 - (nullif(t.provider_fx_rate, 0) / nullif(t.provider_official_fx_rate, 0)), 4)
-            when t.provider = 'dlocal' then round(1 - (nullif(t.provider_fx_rate, 0) / nullif(tms_conversion_live_rate, 0)), 4)
+            when t.is_provider_dlocal then round(1 - (nullif(t.provider_fx_rate, 0) / nullif(tms_conversion_live_rate, 0)), 4)
             else 0
         end as calculated_provider_variable_fx_spread_pct,
         case
             when p.currency = t.currency then 0
-            when t.provider = 'dlocal' then p.amount * (1 / nullif(provider_live_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+            when t.is_provider_dlocal then p.amount * (1 / nullif(provider_live_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             when t.provider in ('wise', 'revolut') then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             else 0
         end as provider_fx_fee_diff_live_rate,

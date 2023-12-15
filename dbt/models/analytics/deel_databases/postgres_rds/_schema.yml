@@ -763,11 +763,11 @@ models:
 
       - name: last_status_updated_at
         description: |
-          {{ doc("fact_contracts__last_status_updated_at") }}         
+          {{ doc("int_contracts__last_status_updated_at") }}         
 
       - name: eor_start_date_buffer
         description: |
-          {{ doc("fact_contracts__eor_start_date_buffer") }}
+          {{ doc("int_contracts__eor_start_date_buffer") }}
   
 
   - name: fact_draft_contracts
@@ -1282,7 +1282,7 @@ models:
 
       - name: sf_onboarding_manager_id
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
+          sf_onboarding_manager_id
 
       - name: sf_main_poc_id
         description: |
@@ -1305,7 +1305,7 @@ models:
 
       - name: legal_company_name_clean
         description: |
-          {{ doc("base_organization__legal_company_name_clean") }}
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
 
       - name: domain
         description: |

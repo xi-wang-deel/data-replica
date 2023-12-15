@@ -58,6 +58,7 @@ with base_contracts as (
         contract.job_title_name as job_title,
         b_team.organization_id,
         emp_profile.email as employee_email,
+        contract.invited_client_email as invited_email,
         emp_profile.created_at as employee_profile_created_at,
         contract.contractor_profile_id is not null as is_employee_profile_created,
         peo_contracts.prism_employee_id is not null as is_prism_employee_profile_created,
@@ -251,6 +252,7 @@ final as (
         base_contracts.admin_contract_status,
         base_contracts.job_title,
         base_contracts.employee_email,
+        base_contracts.invited_email,
 
         peo_employees.employee_emergency_contact_phone,
         peo_employees.employee_emergency_contact_name,
@@ -263,8 +265,7 @@ final as (
 
         i9sec1.i9_section1_status,
         i9sec2.i9_section2_status,
-        i9sec2.i9_representative_first_name,
-        i9sec2.i9_representative_last_name,
+        coalesce(i9sec2.i9_representative_first_name || ' ' || i9sec2.i9_representative_last_name, i9ri.name) as i9_representative_name,
         i9sec2.i9_representative_business_name,
 
         onboarding_steps.additional_details_status,
@@ -289,7 +290,7 @@ final as (
         peo_employees.has_accepted_electronic_consent_fill,
         peo_employees.is_waiting_for_ssn,
 
-        iff(email_invitation.email_address is not null, true, false) as is_employee_invited_to_deel,
+        iff(coalesce(email_invitation.email_address, email_invitation2.email_address) is not null, true, false) as is_employee_invited_to_deel,
         iff(onboarding_steps.additional_details_status = 'done', true, false) as has_additional_details_submitted,
         iff(onboarding_steps.bank_details_status = 'done', true, false) as has_bank_details_submitted,
 
@@ -297,7 +298,8 @@ final as (
         compliance_documents_agg.has_w4_submitted,
 
         iff(i9sec1.i9_section1_status = 'submitted', true, false) as has_i9_section1_submitted,
-        iff(i9sec2.i9_section2_status = 'submitted', true, false) as has_i9_section2_reviewed_by_representative,
+        iff(i9ri.representative_invitation_id is not null, true, false) as has_i9_section2_representative_elected,
+        iff(i9sec2.i9_section2_status in ('submitted', 'approved'), true, false) as has_i9_section2_submitted_by_representative,
 
         iff(peo_employees.employee_acknowledged_wse_notice_at is not null, true, false) as has_wse_notice_of_peo_relationship,
         peo_documents.has_arbitration_agreement_completed,
@@ -333,6 +335,8 @@ final as (
             on base_contracts.deel_contract_id = i9sec2.contract_id
         left join email_invitation
             on base_contracts.employee_email = email_invitation.email_address
+        left join email_invitation as email_invitation2
+            on base_contracts.invited_email = email_invitation2.email_address
         left join compliance_documents_agg
             on base_contracts.deel_contract_id = compliance_documents_agg.deel_contract_id
         left join peo_documents
@@ -343,6 +347,8 @@ final as (
             on organization.organization_id = vitally_accounts.organization_id
         left join onboarding_steps
             on base_contracts.deel_contract_id = onboarding_steps.deel_contract_id
+        left join {{ ref('stg_deel_public__i9_representative_invitations') }} as i9ri
+            on base_contracts.deel_contract_id = i9ri.contract_id
 )
 
 select *

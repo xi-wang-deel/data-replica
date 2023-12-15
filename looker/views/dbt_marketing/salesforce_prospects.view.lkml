@@ -80,10 +80,10 @@ view: salesforce_prospects {
     sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
   }
 
-  dimension: lead_source_type {
+  dimension: lead_source_category {
     group_label: "Lead Source"
     type: string
-    sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
+    sql: ${TABLE}."LEAD_SOURCE_CATEGORY" ;;
   }
 
   dimension: prospect_owner_id {

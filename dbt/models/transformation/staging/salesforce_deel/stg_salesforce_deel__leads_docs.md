@@ -112,8 +112,13 @@ User Identifier in Heap (our old events tracking platform, before Amplitude)
 Used for identifying inbound vs outbound leads, with some detail
 {% enddocs %}
 
-{% docs stg_salesforce_deel_leads__lead_source_type %}
-Higher level lead source info; Inbound/Outbound/Partner
+{% docs stg_salesforce_deel_leads__lead_source_category %}
+Higher level lead source info, e.g. Inbound-Marketing
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__organic_lead_source %}
+We use lead source information to detect specific sources that can be used to fill in null touchpoints coming from 
+Salesforce; organic, self-signup, in-app
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__partner_lead_source %}

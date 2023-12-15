@@ -14,7 +14,11 @@ with date_spine as (
     select
         a.financial_account_id as financial_account_id,
         to_timestamp_tz(d.date) as date,
-        a.opening_date
+        a.opening_date,
+        a.closing_date,
+        a.currency_code,
+        a.account_use
+
     from {{ ref('dim_date') }} as d
         cross join {{ ref('dim_treasury_account') }} as a
     where
@@ -28,12 +32,26 @@ last_treasury_balance as (
         d.financial_account_id,
         d.date as date,
         ltb.balance,
+        ltb.usd_balance,
         ltb.created_at,
-        lag(ltb.balance) over(partition by d.financial_account_id order by d.date asc) as opening_balance_local_currency
+        d.currency_code,
+        d.account_use,
+        min(d.date) over (partition by ltb.financial_account_id) as first_balance_date,
+        lag(ltb.balance) over (partition by d.financial_account_id order by d.date asc) as opening_balance_local_currency,
+        lag(ltb.balance) over (partition by d.financial_account_id order by d.date asc) as opening_balance_usd,
+        lag(ltb.usd_balance) ignore nulls over (partition by d.financial_account_id order by d.date asc) as lag_usd_balance,
+        case
+            when ltb.balance is not null then ltb.usd_balance
+            when d.date < first_balance_date then null
+            when d.date > d.closing_date then null
+            else lag_usd_balance
+        end as closing_balance_usd_autofill
+
     from date_spine as d
         left join {{ ref('fact_last_treasury_balance_per_day') }} as ltb
-            on ltb.date = d.date
-            and d.financial_account_id = ltb.financial_account_id
+            on
+                d.date = ltb.date
+                and d.financial_account_id = ltb.financial_account_id
     qualify
         d.date >= date_trunc(day, d.opening_date)
         and d.date >= '2021-01-01'
@@ -44,9 +62,23 @@ financial_transactions_diffs as (
     select
         financial_account_id,
         transactions_sum,
-        balance_diff,
+        balance_diff as tms_balance_diff,
         calculation_day
     from {{ ref('stg_deel_treasury__financial_account_balances_transaction_diffs') }}
+),
+
+notional_interest_daily_rates as (
+    select
+        currency,
+        case
+            when currency in ('GBP', 'HKD', 'ILS', 'ZAR') then 365
+            else 360
+        end as days_currency,
+        credit_base_rate,
+        debit_base_rate,
+        date,
+        max(date) over (partition by currency) = date as is_last_rate
+    from {{ ref('stg_api__notional_interest_rates') }}
 ),
 
 transactions_table as (
@@ -54,23 +86,24 @@ transactions_table as (
         ftt.financial_account_id,
         date_trunc(day, ftt.created_at) as tr_day,
         sum(ftt.amount) as total_trs_lc,
-        sum(iff(ftr.is_reconciled,1,0)) as total_is_reconciled,
+        sum(iff(ftr.is_reconciled, 1, 0)) as total_is_reconciled,
         count(ftt.financial_transaction_id) as total_transactions,
         sum(case when ftt.direction = 'INCOMING' then ftt.amount else 0 end) as incoming_amount,
         sum(case when ftt.direction = 'OUTGOING' then ftt.amount else 0 end) as outgoing_amount,
-        sum(iff(ftt.direction = 'INCOMING',1,0)) as total_incoming_transactions,
-        sum(iff(ftt.direction = 'OUTGOING',1,0)) as total_outgoing_transactions,
-        sum(iff(ftt.direction = 'INCOMING' and ftr.is_reconciled = TRUE, 1,0)) as total_incoming_is_reconciled,
-        sum(iff(ftt.direction = 'OUTGOING' and ftr.is_reconciled = TRUE, 1,0)) as total_outgoing_is_reconciled,
+        sum(iff(ftt.direction = 'INCOMING', 1, 0)) as total_incoming_transactions,
+        sum(iff(ftt.direction = 'OUTGOING', 1, 0)) as total_outgoing_transactions,
+        sum(iff(ftt.direction = 'INCOMING' and ftr.is_reconciled = true, 1, 0)) as total_incoming_is_reconciled,
+        sum(iff(ftt.direction = 'OUTGOING' and ftr.is_reconciled = true, 1, 0)) as total_outgoing_is_reconciled,
         sum(case when ftt.direction = 'INCOMING' then ftt.amount end) as incoming_total_trs_lc,
         sum(case when ftt.direction = 'OUTGOING' then ftt.amount end) as outgoing_total_trs_lc,
         (incoming_amount - outgoing_amount) as trs_lc,
         max(ftt.uploaded_at) as time_last_uploaded_transaction
     from {{ ref('fact_treasury_transactions') }} as ftt
         left join {{ ref('fact_treasury_reconciliations') }} as ftr
-        on ftt.reconciliation_id = ftr.reconciliation_id
-        and ftt.deleted_at is null
-    group by 1,2
+            on
+                ftt.reconciliation_id = ftr.reconciliation_id
+                and ftt.deleted_at is null
+    group by 1, 2
 ),
 
 final as (
@@ -80,26 +113,43 @@ final as (
         ltb.financial_account_id,
 
         -- Strings
+        ltb.currency_code,
 
         -- Numerics
-        ltb.balance as closing_balance_local_currency,
         ltb.opening_balance_local_currency as opening_balance_local_currency,
+        ltb.opening_balance_usd as opening_balance_usd,
+        ltb.balance as closing_balance_local_currency,
+        ltb.usd_balance as closing_balance_usd,
+        ltb.closing_balance_usd_autofill,
+        coalesce(ni.credit_base_rate, nim.credit_base_rate) / 100 as interest_credit_rate,
+        coalesce(ni.debit_base_rate, nim.debit_base_rate) / 100 as interest_debit_rate,
+        coalesce(ni.days_currency, nim.days_currency) as days_interest_currency,
+        case
+            when
+                ltb.account_use = 'Cash Pooling - Deel Inc' and ltb.closing_balance_usd_autofill > 0
+                then interest_credit_rate * ltb.closing_balance_usd_autofill / nullif(days_interest_currency, 0)
+            when
+                ltb.account_use = 'Cash Pooling - Deel Inc' and ltb.closing_balance_usd_autofill < 0
+                then interest_debit_rate * ltb.closing_balance_usd_autofill * -1 / nullif(days_interest_currency, 0)
+            else 0
+        end as notional_pool_interest_usd,
         (ltb.balance - ltb.opening_balance_local_currency) as close_open_diff,
         coalesce(t.incoming_amount, 0) as incoming_amount,
         coalesce(t.outgoing_amount, 0) as outgoing_amount,
-        coalesce(t.total_incoming_transactions,0) as total_incoming_transactions,
-        coalesce(t.total_outgoing_transactions,0) as total_outgoing_transactions,
+        coalesce(t.total_incoming_transactions, 0) as total_incoming_transactions,
+        coalesce(t.total_outgoing_transactions, 0) as total_outgoing_transactions,
         coalesce(t.total_transactions, 0) as total_transactions,
         t.total_incoming_is_reconciled,
         t.total_outgoing_is_reconciled,
-        coalesce(t.total_is_reconciled,0) as total_is_reconciled,
-        coalesce(t.trs_lc,0) as net_amount,
+        coalesce(t.total_is_reconciled, 0) as total_is_reconciled,
+        coalesce(t.trs_lc, 0) as net_amount,
         case
-            when close_open_diff is null then NULL
-            else (coalesce(close_open_diff,0) - coalesce(net_amount,0))
+            when close_open_diff is null then null
+            else (coalesce(close_open_diff, 0) - coalesce(net_amount, 0))
         end as balance_diff,
+        balance_diff * closing_balance_usd / nullif(closing_balance_local_currency, 0) as balance_diff_usd,
         ftd.transactions_sum as tms_transactions_sum,
-        ftd.balance_diff as tms_balance_diff,
+        ftd.tms_balance_diff,
 
         -- Booleans
 
@@ -111,12 +161,23 @@ final as (
         t.time_last_uploaded_transaction
 
     from last_treasury_balance as ltb
-    left join financial_transactions_diffs as ftd
-        on ltb.financial_account_id = ftd.financial_account_id
-        and date_trunc(day, ltb.date) = date_trunc(day, ftd.calculation_day)
-    left join transactions_table as t
-        on ltb.financial_account_id = t.financial_account_id
-    and date_trunc(day, ltb.date) = date_trunc(day, t.tr_day)
+        left join financial_transactions_diffs as ftd
+            on
+                ltb.financial_account_id = ftd.financial_account_id
+                and date_trunc(day, ltb.date) = date_trunc(day, ftd.calculation_day)
+        left join transactions_table as t
+            on
+                ltb.financial_account_id = t.financial_account_id
+                and date_trunc(day, ltb.date) = date_trunc(day, t.tr_day)
+        left join notional_interest_daily_rates as ni
+            on
+                ltb.currency_code = ni.currency
+                and ni.date::date = ltb.date::date
+        left join notional_interest_daily_rates as nim
+            on
+                ltb.currency_code = nim.currency
+                and nim.date::date < ltb.date::date
+                and nim.is_last_rate = true
 )
 
 select *

@@ -189,6 +189,7 @@ sources:
       - name: ba_benefit_providers
       - name: i9_sections_1
       - name: i9_sections_2
+      - name: i9_representative_invitations
       - name: ba_contract_benefit_offerings
       - name: advance_eligibility_intervals
       - name: prepaid_billing_client_contracts

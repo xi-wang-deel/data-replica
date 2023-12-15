@@ -9,8 +9,6 @@
   )
 }}
 
--- Note, at the current time there are two payment ids (3394105 and 3392151) that have numeric client_ref, but are TMS transfers.
--- ENG is working on correcting this and given these records alphanumeric client_ref.
 with final as (
     select
         -- IDs
@@ -68,7 +66,10 @@ with final as (
         data,
         exceeded_limits
     from {{ ref('base_deel_payments__payment') }}
-    where is_treasury_transfer_payment
+    where
+        is_treasury_transfer_payment
+        -- there are early "test" cases of TMS transfers that have a numeric string for client_ref that we want to filter out
+        and try_to_number(client_ref) is null
 )
 
 select *

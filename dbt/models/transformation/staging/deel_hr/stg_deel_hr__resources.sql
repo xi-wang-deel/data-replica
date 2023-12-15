@@ -27,6 +27,8 @@ with final as (
             data:message,
             data:msg
         )::string as message,
+        lower(data:provisioning:status::string) as provisioning_status,
+        iff(provisioning_status = 'account_created', true, false) as is_provisioning_enabled,
 
         -- Numerics
 

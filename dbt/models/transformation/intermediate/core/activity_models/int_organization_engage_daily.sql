@@ -29,13 +29,15 @@ final as (
         d.date,
         d.is_month_last_day_or_now,
         pc.organization_id,
+        'benefits' as business_unit,
+--         'n/a' as product_type,
         count(distinct pc.plugin_installation_id) as engage_plugins_active
 
     from
         date_base as d
         left join plugin_connections as pc
             on d.date between pc.created_at and coalesce(pc.plugin_end_date, current_date)
-    group by 1, 2, 3, 4
+    group by 1, 2, 3, 4, 5
 )
 
 select *

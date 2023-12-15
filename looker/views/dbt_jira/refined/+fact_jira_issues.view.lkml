@@ -1,9 +1,177 @@
 include: "/looker/views/dbt_jira/base/fact_jira_issues.view.lkml"
+
 view: +fact_jira_issues {
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/23;;
+## Updated date:12/14/23;;
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: csdev_detail {
+    fields: [jira_issue_link, created_day_date, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+
+  }
+
+
+  set: reopen_detail {
+    fields: [jira_issue_link, created_day_date,issue_reopened, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+
+  }
+
+
+  set: issue_detail {
+    fields: [jira_issue_link, issue_summary, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, created_day_time, first_assigned_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response_excl_escalations, avg_hours_to_resolve_from_new_excl_escalations, oshd_number_of_escalated_tickets, oshd_duration_hours_of_escalated_tickets, avg_number_of_comments]
+  }
+
+  set: ea_redlining_detail {
+    fields: [jira_issue_link, issue_summary, OPS_SD_SubCategory, issue_type, status_name, assignee, project_name, reporter, reporter_groups, created_day_time, contract_organization.company_name, contract_organization.csm]
+  }
+
+  set: hrx_daily_tasks_details {
+    fields: [
+      fact_jira_issues.issue_key,
+      fact_jira_issues.jira_issue_link,
+      fact_jira_issues.assignee,
+      fact_jira_issues.standardised_employment_country,
+      fact_jira_issues.issue_type,
+      fact_jira_issues.sla_start_timer_raw,
+      fact_jira_issues.resolution_day_raw,
+      fact_jira_issues.sla_start_timer_raw,
+      fact_jira_issues.days_since_last_update,
+      fact_jira_issues.number_of_comments,
+      jira_status_duration.total_hours_processing_by_ex,
+      jira_status_duration.total_business_hours_processing_by_ex
+    ]
+  }
+
+  set: issues_view_pure_set {
+    fields: [created_day_raw, sla_start_timer_raw, first_response_time_raw , first_assigned_raw , resolution_day_raw , due_date_raw , issue_project_key, jira_issue_link , jira_epic_link, issue_key, team_name, label_tag, priority, priority_order, project_category, status_category, status_sop_category, epic_name, epic_key, top_epic_name, top_epic_key, top_epic_issue_id, epic_issue_id, team_handling, team_handling_group, status_name, issue_type, resolution_comment, assignee, assignee_email, team_lead, project_name, issue_type_is_task, issue_type_is_bug, issue_type_is_task_subtask, issue_category, issue_description, issue_summary, bug_discovered_on, has_code_changes, was_escalated, story_points, times_reopened, is_reopened, issue_reopened, is_cs_dev_bug, hs_to_resolution, client_name_requester, legal_request_type, days_open, region_legal, created_date_category, sla_start_timer_category, contractor_email, OPS_SD_SubCategory, team_owning_the_request, number_of_assignees, number_of_comments , oshd_main_or_escalated_type , oshd_number_of_escalated_tickets, oshd_duration_min_of_escalated_tickets , oshd_duration_hours_of_escalated_tickets, last_comment_date_raw, last_field_update_date_raw, oshd_tier, oshd_subcategory, oshd_subcategory_2, oshd_request_type, oshd_gap_type, oshd_is_bug, fintech_and_connectivity_team, fintech_and_connectivity_oshd_tier, incorrectly_requested_where_should_have_been_created_instead, is_incorrectly_requested, corresponding_type_of_this_request, decline_reason, assignees, reporter, reporter_groups, employment_country, standardised_employment_country, withdrawal_provider, eor_main_category, withdrawal_currency, what_is_lacking_escalation_reason, what_is_lacking_author_name, what_type_of_access_is_required, what_type_of_access_is_required_author_name, reasons_for_handover, reasons_for_handover_author_name, payroll_product_area, global_payroll_area, main_category_global_payroll, does_the_fix_require_deployment, was_escalated_to_enginnering, was_escalated_to_fintechops, was_escalated_to_techops, contractor_name, amount_to_be_refunded, deel_user_profile_id, admin_link_to_the_profile, product_line_assignment, payroll_month, was_this_false_alarm, zd_escalator,zd_escalator_team, zd_escalator_pod, zd_escalator_age, release_date, release_pm, product_ops, release_tier, release_product_area, release_type, gtm_item, financial_implications, caused_by_issue_financial_implications, gtm_stakeholders, caused_by_issue_ids, caused_by_issue_keys, caused_by_issue_statuses, ea_redlines, customer_tier, redlining_type, ea_redlining_organization_id, ea_redlining_contract_oid,admin_contract_link, contract_oid, issue_domain, is_l3_escalated, gtm_issue_link, all_countries, is_customer_request, is_coreops_sla_response_breached,is_coreops_sla_resolution_breached,is_any_coreops_sla_breached, is_this_for_eor_or_gp, escalation_onhold_on_other_team, target_end_raw,is_resolved_before_target_end, on_hold_on_other_team,was_ever_onhold_on_3rd_party,was_ever_on_3rd_party_enquiry_status, form_name, size, manual_redlines_ea_change_required, off_platform_redlining_level,l2_and_l3_main_or_sub_category, team, escalate_to,cxaa_request_type, cxaa_root_cause, cxaa_root_cause_comment,count_linked_hoesd_issues, has_linked_hoesd_issues
+      ,gm_contract_id, gm_country, gm_visa_type_array, gm_internal_visa,gm_visa_issuance_date_raw, gm_visa_expiration_date_raw,gm_primary_applicant_fee_invoice_issued_date_raw,gm_dependent_fee_invoice_issued_date_raw, gm_documentation_fee_invoice_issued_date_raw,gm_cancellation_fee_invoice_issued_date_raw,days_gm_days_until_visa_expiration, rr_department, rr_what_kind_of_op_risk, rr_data_breach_has_occured , rr_kind_of_third_party_risk, rr_kind_of_tech_risk, rr_kind_of_data_risk,rr_kind_of_regulotaroy_risk, rr_kind_of_data_breach,rr_description_of_impact, rr_usd_amount_financial_impact,rr_number_of_users_affected, rr_impact_type, rr_risk_severity , rr_risk_probability, rr_actions_taken_to_remedy, rr_describe_actions_taken,rr_describe_planned_actions, rr_final_risk_event_score,rr_risk_manager_name, rr_risk_owner_name, rr_mass_terminations, rr_risk_type, rr_product_area, rr_team, rr_slack_channel, rr_due_date, pf_client,pf_client_admin_link, pf_client_tier, pf_client_arr, pf_churn_risk_score,pf_churn_risk_justification, pf_description, pf_desired_solution,pf_csm_priority_score, pf_csm_priority_justification, pf_product_vertical, pf_business_unit, pf_feature_location, pf_possible_disadvantages, pf_jira_zd_link,pf_growth_opp, pf_due_date_raw, pf_timestamp_raw, pf_product_category, pf_reporter_team, pf_status_grouping, opsf_business_unit, opsf_churn_risk_score, opsf_type_of_issue, opsf_issue_manager, opsf_issue_owner, opsf_program, opsf_simplesat_id , opsf_nps_issue_type, opsf_nps_score, opsf_nps_status, opsf_nps_user_comment,psd_payroll_root_cause, psd_initial_ticket_quality,psd_quality_label_reason, days_time_since_created ,custom_cx_level_category, days_time_since_assigned, status_category_modified,created_month_half, is_resolved_before_due_date, is_resolved_before_or_on_due_date, hrx_daily_tasks_category, total_story_points, count_is_any_coreops_sla_breached,count_is_coreops_sla_response_breached, count_is_coreops_sla_resolution_breached, count_and_percentage_hovering, number_of_open_issues, number_of_closed_issues, distinct_issues , count_l3_escalated,count
+    ]
+  }
+
+#}
+
+
+#######################
+#------PARAMETERS-----#
+#######################
+
+#{
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "Parameter to use in the dynamic timeframes which lets you have different date aggregations (Date, Week, Month, etc)"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the moment the SLA timer was triggered ( Considers latest Creation/Reopening Date)"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_timer_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_timer_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_timer_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_timer_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_resolved {
+    type: string
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the moment the issue was resolved"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${resolution_day_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${resolution_day_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${resolution_day_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${resolution_day_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_firt_assigned {
+    type: string
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the first time the issue was ever assigned"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${first_assigned_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${first_assigned_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${first_assigned_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${first_assigned_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_ticket_created {
+    type: string
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the issue created date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_day_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_day_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_day_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_day_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_gtm_released {
+    type: string
+    group_label: "GTM"
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the GTM Release date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${latest_release_date_group_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${latest_release_date_group_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${latest_release_date_group_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${latest_release_date_group_quarter})
+    END ;;
+  }
+
+#}
 
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
+
+#{
+
+  # Dummy fields added so that a single dashboard can be used to filter by 3 different user types
+  dimension: reporter_dummy1 {
+    type: string
+    hidden:  yes
+    sql: ${reporter} ;;
+  }
+
+  dimension: reporter_dummy2 {
+    type: string
+    hidden:  yes
+    sql: ${reporter} ;;
+  }
+
+  dimension: sample_trigger {
+    sql: random()
+      ;;
+  }
+
+  # ----------------------------------------
+  # ----------------------------------------
+
 
   dimension: jira_issue_link {
     type: string
@@ -24,7 +192,7 @@ view: +fact_jira_issues {
   dimension: label_tag {
     type: string
     sql: array_to_string(${TABLE}."LABELS_ARRAY", ', ') ;;
-    description: "Label tag"
+    description: "Labels/Tags inserted into the Issue"
   }
 
   dimension: label_it_issue_type {
@@ -50,19 +218,19 @@ view: +fact_jira_issues {
   dimension: issue_type_is_task {
     type: yesno
     sql: ${TABLE}."ISSUE_TYPE" = 'Task' ;;
-    description: "Filter Tasks Issue Type."
+    description: "Filters Issue of Type equal to Task."
   }
 
   dimension: issue_type_is_bug {
     type: yesno
     sql: ${TABLE}."ISSUE_TYPE" = 'Bug' ;;
-    description: "Filter Bug Issue Type."
+    description: "Filters Issue of Type equal to Bug"
   }
 
   dimension: issue_type_is_task_subtask {
     type: yesno
     sql: ${TABLE}."ISSUE_TYPE" in ('Task', 'Subtask');;
-    description: "Filter Tasks&Subtasks Issue Type."
+    description: "Filters Issue of Type equal to Task/Subtask."
   }
 
   dimension: has_code_changes {
@@ -80,7 +248,7 @@ view: +fact_jira_issues {
   dimension: is_reopened {
     type: yesno
     sql: ${TABLE}."TIMES_REOPENED" > 0  ;;
-    description: "Yes if issues were reopened"
+    description: "Is true if issues were reopened"
   }
 
   dimension: issue_reopened {
@@ -92,13 +260,13 @@ view: +fact_jira_issues {
   dimension: is_cs_dev_bug {
     type: yesno
     sql: ${TABLE}."PRODUCTION_BUG" in ('CS Production Bug')   ;;
-    description: "Yes for issues_type = 'Bug', with Code Changes/PR in Github and assigned to CS-Dev"
+    description: "Is true for issues_type = 'Bug', with Code Changes/PR in Github and assigned to CS-Dev"
   }
 
   dimension: user_is_dev {
     type: yesno
     sql: ${TABLE}."USER_GROUP_DEV" in ('dev')  ;;
-    description: "Yes if user is from dev group"
+    description: "Is true if user is from dev group"
   }
 
   dimension: oshd_duration_hours_of_escalated_tickets {
@@ -112,21 +280,6 @@ view: +fact_jira_issues {
     type: yesno
     sql: ${corresponding_type_of_this_request} in ('Incorrectly Requested')   ;;
     description: "When ticket is declined, and should have been requested to another team is True"
-  }
-
-  measure: max_priority_order {
-    type: string
-    sql: min(${TABLE}."PRIORITY_ORDER");;
-    group_label: "Priority metrics"
-    description: "Higher Priority Order"
-  }
-
-  measure: avg_priority_order {
-    type: average
-    value_format: "0.0"
-    sql: split_part(${TABLE}."PRIORITY_ORDER", ')', 1)::number;;
-    group_label: "Priority metrics"
-    description: "Average Priority Order"
   }
 
   dimension: team_handling {
@@ -165,7 +318,7 @@ view: +fact_jira_issues {
     label: "Was Declined?"
     type: yesno
     sql: ${TABLE}."RESOLUTION" = 'Declined';;
-    description: "Yes When ticket labeled as declined"
+    description: "Is true When ticket labeled as declined"
   }
 
   dimension: release_date_change {
@@ -205,14 +358,14 @@ view: +fact_jira_issues {
     sql: array_to_string(${TABLE}."CAUSED_BY_ISSUE_KEYS", ', ')  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "View GTM project issue in Jira"
-    description: "View GTM project issue in Jir"
+    description: "View GTM project issue in Jira"
   }
 
   dimension: is_resolved_before_target_end  {
     type: yesno
     sql:  case
       when ${resolution_day_raw} < (${target_end_raw} + interval '1 day') then true end;;
-    description: " Yes if Issue is resolved before SLA Target End Customfield"
+    description: " Is true if Issue is resolved before SLA Target End Customfield"
   }
 
   dimension_group: gm_days_until_visa_expiration {
@@ -234,12 +387,7 @@ view: +fact_jira_issues {
             when ${TABLE}.rr_final_risk_event_score = 'Significant' then '2.Significant'
             when ${TABLE}.rr_final_risk_event_score = 'Minor' then '3.Minor'
         end;;
-    description: "Risk Reporting Project Risk Event Score (customfield_12408)"
-  }
-
-  dimension: sample_trigger {
-    sql: random()
-      ;;
+    description: "Custom Risk Reporting Project Risk ordered Event Score (customfield_12408)"
   }
 
   dimension: status_sop_category {
@@ -250,7 +398,7 @@ view: +fact_jira_issues {
             when ${status_name} in ('Pending Another Team', 'Pending External Party') then 'Another Team'
             when ${status_name} in ('Pending Requestor', 'Pending Customer') then 'Pending Requestor/Client'
             end ;;
-    description: "In Progress (New + In progress), Another Team (Pending Another Team + Pending External Party), Pending Requestor/Client ( Pending Requestor + Pending Customer) ."
+    description: "Custom Categorues for SOP: In Progress (New + In progress), Another Team (Pending Another Team + Pending External Party), Pending Requestor/Client ( Pending Requestor + Pending Customer) ."
   }
 
   dimension: pf_status_grouping {
@@ -281,20 +429,12 @@ view: +fact_jira_issues {
     description: "CXAA Project Custom Workload Mapping (XS = 1, S = 2, M = 4, L = 8)"
   }
 
-  measure: sum_size_workload {
-    type: sum
-    label: "Sum Workload"
-    group_label: "Automations Team"
-    sql: ${cxaa_size_workload};;
-    description: "Total Workload"
-  }
-
   dimension_group: time_from_created_to_escalated {
     type: duration
     intervals: [minute,hour,day]
     sql_start: ${created_day_raw} ;;
     sql_end: ${was_escalated_at_raw};;
-    description: "Time from ticket was created to escalated"
+    description: "Total Time from ticket was created to escalated"
   }
 
   dimension_group: time_since_created {
@@ -302,7 +442,7 @@ view: +fact_jira_issues {
     intervals: [minute,hour,day]
     sql_start: ${created_day_raw} ;;
     sql_end: CURRENT_TIMESTAMP::TIMESTAMP;;
-    description: "Time since ticket was created"
+    description: "Total Time since ticket was created until now"
   }
 
   dimension: custom_cx_level_category {
@@ -313,7 +453,7 @@ view: +fact_jira_issues {
           else 'L3'
         end
     ;;
-    description: "CX Current SOP Level for JIRA issues"
+    description: "Custom CX Current SOP Level for JIRA issues"
   }
 
   dimension_group: time_since_assigned {
@@ -470,72 +610,6 @@ view: +fact_jira_issues {
     description: "Specify if issue was created in 1st or 2nd half of the month."
   }
 
-  parameter: timeframe_picker {
-    label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
-    default_value: "Date"
-  }
-
-  dimension: dynamic_timeframe_created {
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_timer_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_timer_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_timer_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_timer_quarter})
-    END ;;
-  }
-
-  dimension: dynamic_timeframe_resolved {
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${resolution_day_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${resolution_day_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${resolution_day_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${resolution_day_quarter})
-    END ;;
-  }
-
-  dimension: dynamic_timeframe_firt_assigned {
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${first_assigned_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${first_assigned_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${first_assigned_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${first_assigned_quarter})
-    END ;;
-  }
-
-  dimension: dynamic_timeframe_ticket_created {
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_day_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_day_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_day_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_day_quarter})
-    END ;;
-  }
-
-  dimension: dynamic_timeframe_gtm_released {
-    type: string
-    group_label: "GTM"
-    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the GTM Release date"
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${latest_release_date_group_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${latest_release_date_group_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${latest_release_date_group_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${latest_release_date_group_quarter})
-    END ;;
-  }
 
   dimension: is_resolved_before_due_date  {
     type: yesno
@@ -558,6 +632,7 @@ view: +fact_jira_issues {
 
   dimension: hrx_daily_tasks_category {
     type: string
+    description: "Custom Categorization for HRX daily tasks"
     group_label: "HRX dimensions"
     sql: case
           -- verif letter
@@ -606,6 +681,7 @@ view: +fact_jira_issues {
     group_label: "HRX dimensions"
     label: "Is aged or expired - created over 14d ago"
     sql: datediff('minute', ${created_day_time}, current_timestamp()) / 60 / 24 > 14 ;;
+    description: "Custom field for HRX to flag if ticket is aged (created over 14 days ago)"
   }
 
   dimension: gtm_stakeholder_label {
@@ -616,44 +692,26 @@ view: +fact_jira_issues {
     description: "The tickets stakeholder category - only relates to GTM project."
   }
 
-# dimension: is_created_day_between_5_days_end_of_month {
-#   type: yesno
-#   sql: case
-#             when ${created_day_date} > last_day(${created_day_date}::date) - interval '5 days'
-#             or ${created_day_date} < last_day(dateadd(month, -1,${created_day_date})::date) + interval '6 days'
-#           then true
-#         end ;;
-# }
+#}
 
 #######################
 #      MEASURES       #
 #######################
 
-  measure: avg_minutes_from_created_to_escalated {
-    type: average
-    label: "Avg minutes from created to escalated"
-    group_label: "Time since created"
-    value_format: "0.0"
-    sql: datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw}) ;;
-    description: "Average Minutes from ticket was created to escalated"
-    drill_fields: [issue_detail*]
-  }
+#{
 
-  measure: median_minutes_from_created_to_escalated {
-    type: number
-    label: "Median minutes from created to escalated"
-    group_label: "Time since created"
-    value_format: "0.0"
-    sql: median(datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw})) ;;
-    description: "Median Minutes from ticket was created to escalated"
-    drill_fields: [issue_detail*]
-  }
+#{
 
+#######################
+#  General Measures.  #
+#######################
+
+#{
   measure: count_incorrectly_requested {
     type: count_distinct
     sql: case when ${is_incorrectly_requested} = 'Yes' then ${id} end ;;
     drill_fields: [issue_detail*]
-    description: "Total Incorretly Escalated"
+    description: "Total Issues Incorretly Escalated"
   }
 
   measure: incorrectly_requested_percentage {
@@ -661,7 +719,7 @@ view: +fact_jira_issues {
     value_format: "0.0%"
     sql: ${count_incorrectly_requested}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [issue_detail*]
-    description: "% Incorretly Requested"
+    description: "% Issues Incorretly Requested"
   }
 
  measure: bug_percentage {
@@ -676,7 +734,7 @@ view: +fact_jira_issues {
   measure: count_cs_dev_bug {
     type: count_distinct
     sql: case when ${is_cs_dev_bug} = 'Yes' then ${id} end ;;
-    description: "Total CS-DEV & issue type = 'bug'"
+    description: "Total Issues for CS-DEV & issue type = 'bug'"
   }
 
 measure: count_cs_dev_tickets {
@@ -686,7 +744,7 @@ measure: count_cs_dev_tickets {
           when ${OPS_SD_SubCategory} = 'TechOps - Product Bug Reporting & Technical Operations Request' then ${id}
       end ;;
     drill_fields: [csdev_detail*]
-  description: "Total CS-DEV"
+  description: "Total CS-DEV Issues "
   }
 
    measure: cs_dev_tickets_rate {
@@ -694,7 +752,7 @@ measure: count_cs_dev_tickets {
      value_format: "0.0%"
      sql: ${count_cs_dev_tickets}* 1.0 /NULLIF(${count},0) ;;
      drill_fields: [csdev_detail*]
-    description: "% CS-DEV Over total"
+    description: "% Issues for CS-DEV Over total"
    }
 
    measure: cs_dev_production_bug_rate {
@@ -702,21 +760,21 @@ measure: count_cs_dev_tickets {
      value_format: "0.0%"
      sql: ${count_cs_dev_bug}* 1.0 /NULLIF(${count},0) ;;
      drill_fields: [csdev_detail*]
-    description: "% production bug Over total"
+    description: "% Issues with a production bug Over total"
    }
 
    measure: count_bugs {
      type: count_distinct
      sql: case when ${issue_type_is_bug} = 'Yes' then ${id} end ;;
      drill_fields: [issue_detail*]
-    description: "Total with issue type = 'bug'"
+    description: "Total Issues with issue type = 'bug'"
    }
 
     measure: reopen_rate {
       type: number
       value_format: "0.0%"
       sql: ${count_reopened}* 1.0 /NULLIF(${count},0) ;;
-      description: "% Reopened Over total"
+      description: "% Issues Reopened Over total"
 
     }
 
@@ -725,7 +783,7 @@ measure: count_cs_dev_tickets {
       type: count_distinct
       sql: ${created_day_date} ;;
       drill_fields: [issue_detail* ]
-      description: "Count Distinct Dates"
+      description: "Count Distinct Dates for the aggregated JIRA Issues"
     }
 
     measure: count {
@@ -759,7 +817,7 @@ measure: count_cs_dev_tickets {
     measure: total_story_points {
       type: sum
       sql: ${TABLE}."STORY_POINTS" ;;
-      description: "Total Story Points"
+      description: "Total Story Points assigned to the Issue"
     }
 
     measure: count_outside_sla {
@@ -773,7 +831,7 @@ measure: count_cs_dev_tickets {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
-      description: "Total TTR SLA Breached"
+      description: "Total issues with TTR(Time to Resolution) SLA Breached"
     }
 
     measure: count_outside_sla_frt {
@@ -787,7 +845,7 @@ measure: count_cs_dev_tickets {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
-      description: "Total FRT SLA Breached"
+      description: "Total issues with FRT(First Response Time) SLA Breached"
     }
 
     measure: count_outside_sla_frt_ttr {
@@ -801,7 +859,7 @@ measure: count_cs_dev_tickets {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
-      description: "Total FRT & TTR SLA Breached"
+      description: "Total Issues with either FRT(First Response Time) & TTR(Time to Resolution) SLA Breached"
 
     }
 
@@ -816,6 +874,7 @@ measure: count_cs_dev_tickets {
        value: "Outside SLA"
      }
      drill_fields: [issue_detail*]
+    description: "temporary calculation for OSHD Customer Requested until SLAs are productized"
    }
 
     measure: count_outside_sla_total_processing_time {
@@ -829,7 +888,7 @@ measure: count_cs_dev_tickets {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
-      description: "Total TPT SLA Breached"
+      description: "Total Issues with TPT(Total Processing Time) SLA Breached"
     }
 
     measure: count_outside_sla_total_resolution_time {
@@ -843,7 +902,7 @@ measure: count_cs_dev_tickets {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
-      description: "Total with Total Resolution Time SLA Breached"
+      description: "Total Issues with TRT(Total Resolution Time) SLA Breached"
     }
 
     measure: count_outside_sla_pending_requestor_sla {
@@ -857,7 +916,7 @@ measure: count_cs_dev_tickets {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
-      description: "Total Pending Requestor SLA Breached"
+      description: "Total Issues with Pending Requestor SLA Breached"
     }
 
     measure: count_outside_l3_processing_time {
@@ -871,7 +930,7 @@ measure: count_cs_dev_tickets {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
-      description: "Total L3 Processing Time SLA Breached"
+      description: "Total Issues with  L3 Processing Time SLA Breached"
     }
 
     measure: count_is_any_coreops_sla_breached {
@@ -886,7 +945,7 @@ measure: count_cs_dev_tickets {
         value: "Yes"
       }
       drill_fields: [issue_detail*]
-      description: "Total Any CoreOps SLA Breached"
+      description: "Total Issues with at least 1 CoreOps SLA Breached"
     }
 
     measure: count_is_coreops_sla_response_breached {
@@ -901,7 +960,7 @@ measure: count_cs_dev_tickets {
         value: "Yes"
       }
       drill_fields: [issue_detail*]
-      description: "Total CoreOps SLA Response Breached"
+      description: "Total Issues with CoreOps SLA Response Breached"
     }
 
     measure: count_is_coreops_sla_resolution_breached {
@@ -916,14 +975,14 @@ measure: count_cs_dev_tickets {
         value: "Yes"
       }
       drill_fields: [issue_detail*]
-      description: "Total CoreOps SLA Resolution Breached"
+      description: "Total Issues with CoreOps SLA Resolution Breached"
     }
 
     measure: count_and_percentage_hovering {
       type: count
       drill_fields: [issue_detail*]
       html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
-      description: "Total & shows % when hovering"
+      description: "DIsplays Total Issues & shows % over total when hovering"
     }
 
     measure: number_of_open_issues {
@@ -933,7 +992,7 @@ measure: count_cs_dev_tickets {
         field: status_category
         value: "-Done"
       }
-      description: "Total not in closed category"
+      description: "Total Issues that are not in closed category"
       drill_fields: [issue_detail*]
     }
 
@@ -944,14 +1003,14 @@ measure: count_cs_dev_tickets {
         field: status_category
         value: "Done"
       }
-      description: "Total in closed category"
+      description: "Total Issues that are  in closed category"
       drill_fields: [issue_detail*]
     }
 
     measure: distinct_issues {
       type: count_distinct
       sql: ${id} ;;
-      description: "Counts distinct"
+      description: "Counts distinct Issues"
       drill_fields: [issue_detail*]
     }
 
@@ -962,7 +1021,7 @@ measure: count_cs_dev_tickets {
         field: is_l3_escalated
         value: "yes"
       }
-      description: "Counts tickets with tag l3_escalated"
+      description: "Counts Issues  with tag l3_escalated"
       drill_fields: [issue_detail*]
     }
 
@@ -973,7 +1032,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0%"
       sql: ${count_l3_escalated}* 1.0 /NULLIF(${count},0) ;;
       drill_fields: [issue_detail*]
-      description: "% with L3_escalated tag Over total"
+      description: "% of Issues with L3_escalated tag Over total"
     }
 
   measure: count_declined {
@@ -982,7 +1041,7 @@ measure: count_cs_dev_tickets {
     sql: case
           when ${was_declined} = true then ${id}
     end;;
-    description: "Counts when ticket labeled as declined"
+    description: "Counts when Issues are labeled as declined"
     filters: {
       field: was_declined
       value: "Yes"
@@ -994,7 +1053,7 @@ measure: count_cs_dev_tickets {
     label: "% Declined"
     type: number
     value_format: "0.0%"
-    description: "% of tickets labeled as declined over total"
+    description: "% of issues labeled as declined over total"
     sql: ${count_declined}* 1.0 /NULLIF(${count},0);;
     drill_fields: [issue_detail*]
   }
@@ -1011,7 +1070,7 @@ measure: count_cs_dev_tickets {
       field: was_reopened
       value: "Yes"
     }
-    description: "Counts tickets labeled as re-opened"
+    description: "Counts issues labeled as re-opened"
     drill_fields: [issue_detail*]
   }
 
@@ -1020,11 +1079,290 @@ measure: count_cs_dev_tickets {
     type: number
     value_format: "0.0%"
     sql: ${count_reopened}* 1.0 /NULLIF(${count},0);;
-    description: "% of tickets labeled as re-opened Over total"
+    description: "% of issues labeled as re-opened Over total"
     drill_fields: [issue_detail*]
   }
 
+  measure: handled_by_service_ops {
+    type: sum
+    sql: case
+          when ${team_handling} = 'Service Ops' then 1
+          else 0
+        end;;
+    drill_fields: [issue_detail*]
+    description: "Total Issues where team_handling = 'Service OPS'"
+  }
+
+  measure: count_escalated {
+    type: sum
+    sql: case
+          when ${was_escalated} = true then 1
+          else 0
+        end;;
+    drill_fields: [issue_detail*]
+    description: "Total Issues that where ever in escalated status"
+  }
+
+  measure: escalated_pct {
+    label: "Escalated %"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_escalated}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [issue_detail*]
+    description: "% Issues that were ever in Escalated Status"
+  }
+
+  measure: count_escalated_to_payments_team {
+    type: sum
+    sql: case
+          when ${was_escalated} = true and ${team_handling} = 'Payments Team' then 1
+          else 0
+        end;;
+    drill_fields: [issue_detail*]
+    description: "Total Issues where team_handling = 'Payments team'"
+  }
+
+  measure: number_of_tasks {
+    type: count_distinct
+    sql:
+      CASE WHEN ${issue_type} = 'Task'
+      THEN ${id}
+      END ;;
+    drill_fields: [issue_detail*]
+    description: "Total Issues with issue_type = 'Task'"
+  }
+
+  measure: done_vs_total_issues {
+    type: number
+    value_format: "0.0%"
+    sql:${number_of_closed_issues}/NULLIF(${distinct_issues},0);;
+    drill_fields: [issue_detail*]
+    description: "% Closed Over Total Issues"
+  }
+
+  measure: count_percent {
+    type: percent_of_total
+    sql: ${count} ;;
+    drill_fields: [issue_detail*]
+    description: "Displays % over Total Issues"
+  }
+
+  measure: avg_number_of_assignees {
+    type: average
+    precision: 2
+    value_format: "0.0"
+    sql: ${number_of_assignees} ;;
+    drill_fields: [issue_detail*]
+    description: "Average Number of assignees for the aggregated JIRA Issues"
+  }
+
+  measure: avg_number_of_comments {
+    type: average
+    precision: 2
+    value_format: "0.0"
+    sql: ${number_of_comments} ;;
+    drill_fields: [issue_detail*]
+    description: "Average Number of Comments for the aggregated JIRA Issues"
+  }
+
+  measure: avg_number_of_escalated_issues_oshd {
+    type: average
+    precision: 2
+    value_format: "0.0"
+    sql: ${oshd_number_of_escalated_tickets} ;;
+    drill_fields: [issue_detail*]
+    description: "Average Number of OSHD Issues Escalated"
+  }
+
+  measure: count_resolved_before_target_end {
+    label: "Count Resolved before Target End"
+    type: count_distinct
+    sql: case
+          when ${is_resolved_before_target_end} = true then ${id}
+    end;;
+    filters: {
+      field: is_resolved_before_target_end
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+    description: "Total Issues resolved before target end date"
+  }
+
+  measure: count_perc_resolved_before_target_end {
+    label: "% Resolved before Target End (Inside Custom SLA)"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_resolved_before_target_end}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+    description: "% of Issues resolved before target end date"
+  }
+
+  measure: total_goisd_pto_days_requested {
+    label: "Total number of days requested"
+    type: sum
+    sql: ${goisd_pto_days_requested};;
+    drill_fields: [issue_detail*]
+    description: "GOISD Service Desk: Total number of days requested -
+    label: GOISD - Total number of days requested -
+    Source: JIRA  - customfield_14028 -
+    Business Owner: marta.zyla@deel.com."
+  }
+
+  measure: count_created_mtd {
+    type: count_distinct
+    label: "Count Created MTD"
+    sql: CASE WHEN
+              date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_day_raw})
+              THEN ${id} ELSE NULL END ;;
+    drill_fields: [issue_detail*]
+    description: "Counts the aggregated Jira Issues for the current month to date"
+  }
+
+  measure: sum_size_workload {
+    type: sum
+    label: "Sum Workload"
+    group_label: "Automations Team"
+    sql: ${cxaa_size_workload};;
+    description: "Displays the Total Workload for the aggregated JIRA Issues"
+  }
+
+  measure: max_priority_order {
+    type: string
+    sql: min(${TABLE}."PRIORITY_ORDER");;
+    group_label: "Priority metrics"
+    description: "Displays the Highest Priority Order for the aggregated JIRA Issues"
+  }
+
+  measure: avg_priority_order {
+    type: average
+    value_format: "0.0"
+    sql: split_part(${TABLE}."PRIORITY_ORDER", ')', 1)::number;;
+    group_label: "Priority metrics"
+    description: "Average Priority Order for the aggregated JIRA Issues"
+  }
+
+
+#}
+
+#######################
+#  TIME to X Measures #
+#######################
+
+#{
+
+  measure: avg_minutes_from_created_to_escalated {
+    type: average
+    label: "Avg minutes from created to escalated"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw}) ;;
+    description: "Average Minutes from issue was created to escalated"
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_from_created_to_escalated {
+    type: number
+    label: "Median minutes from created to escalated"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw})) ;;
+    description: "Median Minutes from issue was created to escalated"
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hs_to_resolution {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${hs_to_resolution} ;;
+    drill_fields: [issue_detail*]
+    description: "Average Hours spent until the Issue was resolved"
+  }
+
+  measure: median_hs_to_resolution {
+    type: number
+    value_format: "0.00"
+    sql: median(${hs_to_resolution}) ;;
+    drill_fields: [issue_detail*]
+    description: "Median Hours spent until the Issue was resolved"
+  }
+
+  measure: hours_to_resolution_p90 {
+    type: percentile
+    percentile: 90
+    label: "Hours to Solve p90"
+    group_label: "Time to Solve"
+    value_format: "[hh]:mm:ss"
+    sql: ${hs_to_resolution}/24;;
+    filters: [status_category: "Done"]
+    drill_fields: [issue_detail*]
+    description: "90 percentile hours from created to solved for the aggregated Issues"
+  }
+
+  measure: days_to_resolution_p90 {
+    type: percentile
+    percentile: 90
+    label: "Time to Solve p90"
+    group_label: "Time to Solve"
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${hs_to_resolution}/24;;
+    filters: [status_category: "Done"]
+    drill_fields: [issue_detail*]
+    description: "90 percentile time from created to solved for the aggregated Issues"
+  }
+
+  measure: days_to_resolution_p95 {
+    type: percentile
+    percentile: 95
+    label: "Hours to Solve p95"
+    group_label: "Time to Solve"
+    value_format: "[hh]:mm:ss"
+    sql: ${hs_to_resolution}/24;;
+    filters: [status_category: "Done"]
+    drill_fields: [issue_detail*]
+    description: "95 percentile time from created to solved for the aggregated Issues"
+  }
+
+  measure: days_to_resolution_p95 {
+    type: percentile
+    percentile: 95
+    label: "Time to Solve p95"
+    group_label: "Time to Solve"
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${hs_to_resolution}/24;;
+    filters: [status_category: "Done"]
+    drill_fields: [issue_detail*]
+    description: "95 percentile time from created to solved for the aggregated Issues"
+  }
+
+  measure: avg_hs_to_epic_completion {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${epic_completion_time} ;;
+    drill_fields: [issue_detail*]
+    description: "Average Hours spent until the epic was completed"
+  }
+
+  measure: median_hs_to_epic_completion {
+    type: number
+    value_format: "0.00"
+    sql: median(${epic_completion_time}) ;;
+    drill_fields: [issue_detail*]
+    description: "Median Hours spent until the epic was completed"
+  }
+
+  measure: total_hs_to_epic_completion {
+    type: number
+    value_format: "0.00"
+    sql: sum(${epic_completion_time}) ;;
+    drill_fields: [issue_detail*]
+    description: "Total Hours spent until the epic was completed"
+  }
+
 ### TIME FROM NEW TO RESOLUTION (excluding escalated tickets) - TEAM PERFORMANCE MEASURE ###
+
+#{
     measure: avg_minutes_to_resolve_from_new_excl_escalations {
       type: average
       label: "Avg minutes to resolve (escalations excluded)"
@@ -1032,6 +1370,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
       drill_fields: [issue_detail*]
+      description: "Average Minutes elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
 
     measure: median_minutes_to_resolve_from_new_excl_escalations {
@@ -1041,6 +1380,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
       drill_fields: [issue_detail*]
+      description: "Median minutes elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
 
     measure: avg_hours_to_resolve_from_new_excl_escalations {
@@ -1050,6 +1390,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
       drill_fields: [issue_detail*]
+      description: "Average Hours elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
 
     measure: median_hours_to_resolve_from_new_excl_escalations {
@@ -1059,15 +1400,20 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
       drill_fields: [issue_detail*]
+      description: "Median Hours elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
 
     measure: count_fincrime_accounts {
       type: sum
       sql: ${fincrime_accounts_count} ;;
-      description: "Numerical field which indicates the number of accounts being reviewed in the ticket"
+      description: "Fincrime Numerical field which indicates the number of accounts being reviewed in the ticket"
     }
 
+  #}
+
 ### TIME FROM NEW TO RESOLUTION (including escalated tickets) - GENERAL MEASURE ###
+
+#{
     measure: avg_minutes_to_resolve_from_new_incl_escalations {
       type: average
       label: "Avg minutes to resolve"
@@ -1075,6 +1421,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw});;
       drill_fields: [issue_detail*]
+      description: "Average Minutes elapsed from the Issue SLA started until it was resolved including escalation time"
     }
 
     measure: median_minutes_to_resolve_from_new_incl_escalations {
@@ -1084,6 +1431,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})) ;;
       drill_fields: [issue_detail*]
+      description: "Median minutes elapsed from the Issue SLA started until it was resolved including escalation time"
     }
 
     measure: avg_hours_to_resolve_from_new_incl_escalations {
@@ -1093,6 +1441,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60 ;;
       drill_fields: [issue_detail*]
+      description: "Average Hours elapsed from the Issue SLA started until it was resolved including escalation time"
     }
 
     measure: avg_days_to_resolve_from_new_incl_escalations {
@@ -1102,6 +1451,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('day', ${sla_start_timer_raw}, ${resolution_day_raw}) ;;
       drill_fields: [issue_detail*]
+      description: "Average days elapsed from the Issue SLA started until it was resolved including escalation time"
     }
 
     measure: median_hours_to_resolve_from_new_incl_escalations {
@@ -1111,9 +1461,14 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60) ;;
       drill_fields: [issue_detail*]
+      description: "Median Hours elapsed from the Issue SLA started until it was resolved including escalation time"
     }
 
+#}
+
 ### TIME FROM NEW TO FIRST RESPONSE ###
+
+#{
     measure: avg_minutes_to_response_from_new {
       type: average
       label: "Avg minutes to first response"
@@ -1121,6 +1476,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw}) ;;
       drill_fields: [issue_detail*]
+      description: "Average minutes elapsed from the Issue SLA started until the 1st response time"
     }
 
     measure: median_minutes_to_response_from_new {
@@ -1130,6 +1486,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw})) ;;
       drill_fields: [issue_detail*]
+      description: "Median minutes elapsed from the Issue SLA started until the 1st response time"
     }
 
     measure: avg_hours_to_response_from_new {
@@ -1139,6 +1496,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw})/60 ;;
       drill_fields: [issue_detail*]
+      description: "Average hours elapsed from the Issue SLA started until the 1st response time"
     }
 
     measure: median_hours_to_response_from_new {
@@ -1148,9 +1506,15 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw})/60) ;;
       drill_fields: [issue_detail*]
+      description: "Median hours elapsed from the Issue SLA started until the 1st response time"
     }
 
+#}
+
 ### TIME FROM FIRST RESPONSE TO RESOLUTION (excluding escalated tickets) - TEAM PERFORMANCE MEASURE ###
+
+#{
+
     measure: avg_minutes_to_resolve_from_first_response_excl_escalations {
       type: average
       label: "Avg minutes to resolve"
@@ -1158,6 +1522,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
       drill_fields: [issue_detail*]
+      description: "Average minutes elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
 
     measure: median_minutes_to_resolve_from_first_response_excl_escalations {
@@ -1167,6 +1532,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
       drill_fields: [issue_detail*]
+      description: "Median minutes elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
 
     measure: avg_hours_to_resolve_from_first_response_excl_escalations {
@@ -1176,6 +1542,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
       drill_fields: [issue_detail*]
+      description: "Average hours elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
 
     measure: median_hours_to_resolve_from_first_response_excl_escalations {
@@ -1185,9 +1552,15 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
       drill_fields: [issue_detail*]
+      description: "Median hours elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
 
+#}
+
 ### TIME FROM FIRST RESPONSE TO RESOLUTION (including escalated tickets) - GENERAL MEASURE ###
+
+#{
+
     measure: avg_minutes_to_resolve_from_first_response_incl_escalations {
       type: average
       label: "Avg minutes to resolve"
@@ -1195,6 +1568,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw}) ;;
       drill_fields: [issue_detail*]
+      description: "Average minutes elapsed from the Issue had it first response until it was resolved"
     }
 
     measure: median_minutes_to_resolve_from_first_response_incl_escalations {
@@ -1204,6 +1578,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})) ;;
       drill_fields: [issue_detail*]
+      description: "Median minutes elapsed from the Issue had it first response until it was resolved"
     }
 
     measure: avg_hours_to_resolve_from_first_response_incl_escalations {
@@ -1213,6 +1588,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 ;;
       drill_fields: [issue_detail*]
+      description: "Average hours elapsed from the Issue had it first response until it was resolved"
     }
 
     measure: median_hours_to_resolve_from_first_response_incl_escalations {
@@ -1222,9 +1598,15 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60)  ;;
       drill_fields: [issue_detail*]
+      description: "Median hours elapsed from the Issue had it first response until it was resolved"
     }
 
+#}
+
 ### TIME FROM NEW TO FIRST ASSIGNED ###
+
+#{
+
     measure: avg_minutes_to_assign {
       type: average
       label: "Avg minutes to assign"
@@ -1232,6 +1614,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${created_day_raw}, ${first_assigned_time}) ;;
       drill_fields: [issue_detail*]
+      description: "Average mintues elapsed from the Issue was created until it was first assigned"
     }
 
     measure: median_minutes_to_assign {
@@ -1241,6 +1624,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${created_day_raw}, ${first_assigned_time})) ;;
       drill_fields: [issue_detail*]
+      description: "Median minutes elapsed from the Issue was created until it was first assigned"
     }
 
     measure: avg_hours_to_assign {
@@ -1250,6 +1634,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: datediff('minute', ${created_day_raw}, ${first_assigned_time})/60 ;;
       drill_fields: [issue_detail*]
+      description: "Average hours elapsed from the Issue was created until it was first assigned"
     }
 
     measure: median_hours_to_assign {
@@ -1259,9 +1644,15 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(datediff('minute', ${created_day_raw}, ${first_assigned_time})/60) ;;
       drill_fields: [issue_detail*]
+      description: "Median hours elapsed from the Issue was created until it was first assigned"
     }
 
+#}
+
 ### TIME FROM NEW TO NOW (FOR UNRESOLVED TICKETS) ###
+
+#{
+
     measure: avg_minutes_from_created_to_now {
       type: average
       label: "Avg minutes since created"
@@ -1269,6 +1660,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end ;;
       drill_fields: [issue_detail*]
+      description: "Average minutes elapsed since the Jira Issues was created until now"
     }
 
     measure: median_minutes_from_created_to_now {
@@ -1278,6 +1670,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end) ;;
       drill_fields: [issue_detail*]
+      description: "Median minutes elapsed since the Jira Issues was created until now"
     }
 
     measure: avg_hours_from_created_to_now {
@@ -1287,6 +1680,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: (case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end)/60 ;;
       drill_fields: [issue_detail*]
+      description: "Average hours elapsed since the Jira Issues was created until now"
     }
 
     measure: median_hours_from_created_to_now {
@@ -1296,7 +1690,10 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median((case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end)/60)  ;;
       drill_fields: [issue_detail*]
+      description: "Median hours elapsed since the Jira Issues was created until now"
     }
+
+#}
 
     ### TIME FROM LAST UPDATE TO NOW OR RESOLVED ###
 
@@ -1327,6 +1724,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: ${hours_since_last_update} ;;
       drill_fields: [issue_detail*]
+      description: "Average hours elapsed since the last update in Issue(last field update or comment)"
     }
 
     measure: median_hours_since_last_update {
@@ -1336,6 +1734,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(${hours_since_last_update}) ;;
       drill_fields: [issue_detail*]
+      description: "Median hours elapsed since the last update in Issue(last field update or comment)"
     }
 
     measure: avg_days_since_last_update {
@@ -1345,6 +1744,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: ${days_since_last_update} ;;
       drill_fields: [issue_detail*]
+      description: "Average days elapsed since the last update in Issue(last field update or comment)"
     }
 
     measure: median_days_since_last_update {
@@ -1354,254 +1754,40 @@ measure: count_cs_dev_tickets {
       value_format: "0.0"
       sql: median(${days_since_last_update}) ;;
       drill_fields: [issue_detail*]
+      description: "Median days elapsed since the last update in Issue(last field update or comment)"
     }
 
-    measure: handled_by_service_ops {
-      type: sum
-      sql: case
-          when ${team_handling} = 'Service Ops' then 1
-          else 0
-        end;;
-      drill_fields: [issue_detail*]
-      description: "Total where team_handling = 'Service OPS'"
-    }
+#}
 
-    measure: count_escalated {
-      type: sum
-      sql: case
-          when ${was_escalated} = true then 1
-          else 0
-        end;;
-      drill_fields: [issue_detail*]
-      description: "Total that where ever in escalated status"
-    }
+#}
 
-    measure: escalated_pct {
-      label: "Escalated %"
-      type: number
-      value_format: "0.0%"
-      sql: ${count_escalated}* 1.0 /NULLIF(${count},0) ;;
-      drill_fields: [issue_detail*]
-      description: "% tickets that were ever in Escalated Status"
-    }
 
-    measure: count_escalated_to_payments_team {
-      type: sum
-      sql: case
-          when ${was_escalated} = true and ${team_handling} = 'Payments Team' then 1
-          else 0
-        end;;
-      drill_fields: [issue_detail*]
-      description: "Total where team_handling = 'Payments team'"
-    }
 
-    measure: number_of_tasks {
-      type: count_distinct
-      sql:
-      CASE WHEN ${issue_type} = 'Task'
-      THEN ${id}
-      END ;;
-      drill_fields: [issue_detail*]
-      description: "Total with issue_type = 'Task'"
-    }
+################################
+# DUMMY MEASURES FOR DRILL DOWN #
+################################
 
-    measure: done_vs_total_issues {
-      type: number
-      value_format: "0.0%"
-      sql:${number_of_closed_issues}/NULLIF(${distinct_issues},0);;
-      drill_fields: [issue_detail*]
-      description: "% Closed Over Total"
-    }
+#{
 
-   # measure: closed_vs_open_rate {
-   #   type: number
-#
-   # }
-
-    measure: count_percent {
-      type: percent_of_total
-      sql: ${count} ;;
-      drill_fields: [issue_detail*]
-      description: "Displays % over Total"
-    }
-
-    measure: avg_hs_to_resolution {
-      type: average
-      precision: 2
-      value_format: "0.00"
-      sql: ${hs_to_resolution} ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: median_hs_to_resolution {
-      type: number
-      value_format: "0.00"
-      sql: median(${hs_to_resolution}) ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: hours_to_resolution_p90 {
-      type: percentile
-      percentile: 90
-      label: "Hours to Solve p90"
-      group_label: "Time to Solve"
-      value_format: "[hh]:mm:ss"
-      sql: ${hs_to_resolution}/24;;
-      filters: [status_category: "Done"]
-      drill_fields: [issue_detail*]
-      description: "90 percentile hours from created to solved"
-    }
-
-    measure: days_to_resolution_p90 {
-      type: percentile
-      percentile: 90
-      label: "Time to Solve p90"
-      group_label: "Time to Solve"
-      value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
-      sql: ${hs_to_resolution}/24;;
-      filters: [status_category: "Done"]
-      drill_fields: [issue_detail*]
-      description: "90 percentile time from created to solved"
-    }
-
-  measure: days_to_resolution_p95 {
-    type: percentile
-    percentile: 95
-    label: "Hours to Solve p95"
-    group_label: "Time to Solve"
-    value_format: "[hh]:mm:ss"
-    sql: ${hs_to_resolution}/24;;
-    filters: [status_category: "Done"]
-    drill_fields: [issue_detail*]
-    description: "95 percentile time from created to solved"
+  measure: ea_redlining_drill_down {
+    drill_fields: [ea_redlining_detail*]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
-    measure: days_to_resolution_p95 {
-      type: percentile
-      percentile: 95
-      label: "Time to Solve p95"
-      group_label: "Time to Solve"
-      value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
-      sql: ${hs_to_resolution}/24;;
-      filters: [status_category: "Done"]
-      drill_fields: [issue_detail*]
-      description: "95 percentile time from created to solved"
-    }
-
-    measure: avg_hs_to_epic_completion {
-      type: average
-      precision: 2
-      value_format: "0.00"
-      sql: ${epic_completion_time} ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: median_hs_to_epic_completion {
-      type: number
-      value_format: "0.00"
-      sql: median(${epic_completion_time}) ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: total_hs_to_epic_completion {
-      type: number
-      value_format: "0.00"
-      sql: sum(${epic_completion_time}) ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: avg_number_of_assignees {
-      type: average
-      precision: 2
-      value_format: "0.0"
-      sql: ${number_of_assignees} ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: avg_number_of_comments {
-      type: average
-      precision: 2
-      value_format: "0.0"
-      sql: ${number_of_comments} ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: avg_number_of_escalated_issues_oshd {
-      type: average
-      precision: 2
-      value_format: "0.0"
-      sql: ${oshd_number_of_escalated_tickets} ;;
-      drill_fields: [issue_detail*]
-    }
-
-    measure: count_resolved_before_target_end {
-      label: "Count Resolved before Target End"
-      type: count_distinct
-      sql: case
-          when ${is_resolved_before_target_end} = true then ${id}
-    end;;
-      filters: {
-        field: is_resolved_before_target_end
-        value: "Yes"
-      }
-      drill_fields: [issue_detail*]
-      description: "Total resolved before target end date"
-    }
-
-    measure: count_perc_resolved_before_target_end {
-      label: "% Resolved before Target End (Inside Custom SLA)"
-      type: number
-      value_format: "0.0%"
-      sql: ${count_resolved_before_target_end}* 1.0 /NULLIF(${count},0);;
-      drill_fields: [issue_detail*]
-      description: "% resolved before target end date"
-    }
-
-  measure: total_goisd_pto_days_requested {
-    label: "Total number of days requested"
-    type: sum
-    sql: ${goisd_pto_days_requested};;
-    drill_fields: [issue_detail*]
-    description: "GOISD Service Desk: Total number of days requested -
-                  label: GOISD - Total number of days requested -
-                  Source: JIRA  - customfield_14028 -
-                  Business Owner: marta.zyla@deel.com."
+  measure: HRX_daily_tasks {
+    drill_fields: [hrx_daily_tasks_details*]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
- #  measure: count_created_near_eom {
- #    type: count_distinct
- #    label: "Count Created near EOM (±5 days)"
- #    sql: case when ${is_created_day_between_5_days_end_of_month} = true then ${id} end ;;
- #    filters: [is_created_day_between_5_days_end_of_month: "Yes"]
- #    drill_fields: [issue_detail*]
- #  }
+#}
 
-    measure: count_created_mtd {
-      type: count_distinct
-      label: "Count Created MTD"
-      sql: CASE WHEN
-              date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_day_raw})
-              THEN ${id} ELSE NULL END ;;
-      drill_fields: [issue_detail*]
-    }
+################################
+#  GTM Compliance MEASURES    #
+################################
 
-    # DUMMY MEASURES FOR DRILL DOWN
-
-    measure: ea_redlining_drill_down {
-      drill_fields: [ea_redlining_detail*]
-      hidden:yes
-      sql: 1=1 ;;
-    }
-
-    measure: HRX_daily_tasks {
-      drill_fields: [hrx_daily_tasks_details*]
-      hidden:yes
-      sql: 1=1 ;;
-    }
-
-# GTM Metrics
-
-## Total GTM Compliance
+#{
 
   measure: count_gtm_successful_releases{
     type: count_distinct
@@ -1657,7 +1843,13 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
-## GTM SLA Compliance & Breaches
+#}
+
+########################
+#  GTM SLAs MEASURES   #
+########################
+
+#{
 
   measure: count_gtm_product_sla_compliant{
     type: count_distinct
@@ -1705,7 +1897,13 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
-## GTM Stakeholders JIRA Governance
+#}
+
+#####################################
+#  GTM Product Governance MEASURES   #
+####################################
+
+#{
 
   measure: count_gtm_stakeholder_governance_compliant{
     type: count_distinct
@@ -1753,8 +1951,6 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
-## GTM Stakeholders JIRA Governance - ticket level per team metrics
-
   measure: count_gtm_stakeholder_governance_team_level_compliant{
     type: count_distinct
     label: "Stakeholder Governance Team level - Compliant"
@@ -1801,7 +1997,6 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
-## GTM Product JIRA Governance
 
   measure: count_gtm_product_jira_governance_compliant{
     type: count_distinct
@@ -1849,24 +2044,30 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
-# OSHD L3 breaches - Metrics
+
+#}
+
+################################
+#  OSHD L3  MEASURES           #
+################################
+
+#{
 
   measure: count_oshd_l3_processing_time_sla_breached{
     type: count_distinct
     label: "OSHD - L3 Processing time SLA breached"
-    sql: CASE WHEN ${jira_slas.sla_name} = 'L3 Processing Time' and ${jira_slas.is_sla_breached} = 'Yes' then ${issue_key} end;;
-    description: "Count the distinct OSHD tickets for which the L3 processing time was breached"
-    filters: [jira_slas.sla_name: "L3 Processing Time", jira_slas.is_sla_breached: "Yes"]
+    sql: CASE WHEN ${jira_slas.sla_name} = 'L3 Processing Time' and ${jira_slas.is_sla_breached} = 'Yes' then ${issue_key} end;;    filters: [jira_slas.sla_name: "L3 Processing Time", jira_slas.is_sla_breached: "Yes"]
     drill_fields: [issue_detail*]
+    description: "Count the distinct OSHD tickets for which the L3 processing time was breached"
   }
 
   measure: count_oshd_l3_processing_time_sla_not_breached{
     type: count_distinct
     label: "OSHD - L3 Processing time SLA NOT breached"
     sql: CASE WHEN ${jira_slas.sla_name} = 'L3 Processing Time' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
-    description: "Count the distinct OSHD tickets for which the L3 processing time was NOT breached"
     filters: [jira_slas.sla_name: "L3 Processing Time", jira_slas.is_sla_breached: "No"]
     drill_fields: [issue_detail*]
+    description: "Count the distinct OSHD tickets for which the L3 processing time was NOT breached"
   }
 
   measure: l3_processing_time_sla_breached_ratio{
@@ -1874,28 +2075,34 @@ measure: count_cs_dev_tickets {
     value_format: "0.0%"
     label: "OSHD - L3 Processing time SLA breached - Ratio %"
     sql: ${count_oshd_l3_processing_time_sla_breached} / ${count};;
-    description: "Ratio between the OSHD L3 processing time SLA breached and total L3 ticket"
     drill_fields: [issue_detail*]
+    description: "Ratio between the OSHD L3 processing time SLA breached and total L3 ticket"
   }
 
-# Product Feedback Program - Metrics
 
+#}
+
+################################
+#  Product Feedback MEASURES   #
+################################
+
+#{
   measure: count_product_feedback_initial_product_review_breached{
     type: count_distinct
     label: "Product Feedback - Initial Product Review - SLA breached"
     sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'Yes' then ${issue_key} end;;
-    description: "Count the distinct Product feedback tickets for which the initial product review was breached"
     filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "Yes"]
     drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the initial product review was breached"
   }
 
   measure: count_product_feedback_initial_product_review_not_breached{
     type: count_distinct
     label: "Product Feedback - Initial Product Review - SLA NOT breached"
     sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
-    description: "Count the distinct Product feedback tickets for which the initial product review was NOT breached"
     filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "No"]
     drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the initial product review was NOT breached"
   }
 
   measure: product_feedback_initial_product_review_sla_not_breached_ratio{
@@ -1903,8 +2110,8 @@ measure: count_cs_dev_tickets {
     value_format: "0.0%"
     label: "Product Feedback - Initial Product Review SLA NOT breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_not_breached} / ${count};;
-    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total ticket"
     drill_fields: [issue_detail*]
+    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total ticket"
   }
 
   measure: product_feedback_initial_product_review_sla_breached_ratio{
@@ -1912,13 +2119,17 @@ measure: count_cs_dev_tickets {
     value_format: "0.0%"
     label: "Product Feedback - Initial Product Review SLA breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_breached} / ${count};;
-    description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
     drill_fields: [issue_detail*]
+    description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
   }
+
+#}
 
 ################################
 #  GLOBAL MOBILITY MEASURES    #
 ################################
+
+#{
 
   measure: count_qualified_leads {
     group_label: "GM Measures"
@@ -1933,9 +2144,13 @@ measure: count_cs_dev_tickets {
   }
 
 
+#}
+
 ################################
 #  EOR COMPLIANCE CUSTOM      #
 ################################
+
+#{
 
   dimension: ec_due_dates_combined {
     group_label: "EOR Compliance Team"
@@ -2130,51 +2345,10 @@ measure: count_cs_dev_tickets {
         end;;
     description: "Indicates what team has breached SLA breach (“Due date” set in Jira)"
   }
+#}
 
-    # SETS
+#}
 
-   set: csdev_detail {
-     fields: [jira_issue_link, created_day_date, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
-
-   }
-
-
-    set: reopen_detail {
-      fields: [jira_issue_link, created_day_date,issue_reopened, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
-
-    }
-
-
-    set: issue_detail {
-      fields: [jira_issue_link, issue_summary, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, created_day_time, first_assigned_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response_excl_escalations, avg_hours_to_resolve_from_new_excl_escalations, oshd_number_of_escalated_tickets, oshd_duration_hours_of_escalated_tickets, avg_number_of_comments]
-    }
-
-    set: ea_redlining_detail {
-      fields: [jira_issue_link, issue_summary, OPS_SD_SubCategory, issue_type, status_name, assignee, project_name, reporter, reporter_groups, created_day_time, contract_organization.company_name, contract_organization.csm]
-    }
-
-    set: hrx_daily_tasks_details {
-      fields: [
-        fact_jira_issues.issue_key,
-        fact_jira_issues.jira_issue_link,
-        fact_jira_issues.assignee,
-        fact_jira_issues.standardised_employment_country,
-        fact_jira_issues.issue_type,
-        fact_jira_issues.sla_start_timer_raw,
-        fact_jira_issues.resolution_day_raw,
-        fact_jira_issues.sla_start_timer_raw,
-        fact_jira_issues.days_since_last_update,
-        fact_jira_issues.number_of_comments,
-        jira_status_duration.total_hours_processing_by_ex,
-        jira_status_duration.total_business_hours_processing_by_ex
-      ]
-    }
-
-    set: issues_view_pure_set {
-      fields: [created_day_raw, sla_start_timer_raw, first_response_time_raw , first_assigned_raw , resolution_day_raw , due_date_raw , issue_project_key, jira_issue_link , jira_epic_link, issue_key, team_name, label_tag, priority, priority_order, project_category, status_category, status_sop_category, epic_name, epic_key, top_epic_name, top_epic_key, top_epic_issue_id, epic_issue_id, team_handling, team_handling_group, status_name, issue_type, resolution_comment, assignee, assignee_email, team_lead, project_name, issue_type_is_task, issue_type_is_bug, issue_type_is_task_subtask, issue_category, issue_description, issue_summary, bug_discovered_on, has_code_changes, was_escalated, story_points, times_reopened, is_reopened, issue_reopened, is_cs_dev_bug, hs_to_resolution, client_name_requester, legal_request_type, days_open, region_legal, created_date_category, sla_start_timer_category, contractor_email, OPS_SD_SubCategory, team_owning_the_request, number_of_assignees, number_of_comments , oshd_main_or_escalated_type , oshd_number_of_escalated_tickets, oshd_duration_min_of_escalated_tickets , oshd_duration_hours_of_escalated_tickets, last_comment_date_raw, last_field_update_date_raw, oshd_tier, oshd_subcategory, oshd_subcategory_2, oshd_request_type, oshd_gap_type, oshd_is_bug, fintech_and_connectivity_team, fintech_and_connectivity_oshd_tier, incorrectly_requested_where_should_have_been_created_instead, is_incorrectly_requested, corresponding_type_of_this_request, decline_reason, assignees, reporter, reporter_groups, employment_country, standardised_employment_country, withdrawal_provider, eor_main_category, withdrawal_currency, what_is_lacking_escalation_reason, what_is_lacking_author_name, what_type_of_access_is_required, what_type_of_access_is_required_author_name, reasons_for_handover, reasons_for_handover_author_name, payroll_product_area, global_payroll_area, main_category_global_payroll, does_the_fix_require_deployment, was_escalated_to_enginnering, was_escalated_to_fintechops, was_escalated_to_techops, contractor_name, amount_to_be_refunded, deel_user_profile_id, admin_link_to_the_profile, product_line_assignment, payroll_month, was_this_false_alarm, zd_escalator,zd_escalator_team, zd_escalator_pod, zd_escalator_age, release_date, release_pm, product_ops, release_tier, release_product_area, release_type, gtm_item, financial_implications, caused_by_issue_financial_implications, gtm_stakeholders, caused_by_issue_ids, caused_by_issue_keys, caused_by_issue_statuses, ea_redlines, customer_tier, redlining_type, ea_redlining_organization_id, ea_redlining_contract_oid,admin_contract_link, contract_oid, issue_domain, is_l3_escalated, gtm_issue_link, all_countries, is_customer_request, is_coreops_sla_response_breached,is_coreops_sla_resolution_breached,is_any_coreops_sla_breached, is_this_for_eor_or_gp, escalation_onhold_on_other_team, target_end_raw,is_resolved_before_target_end, on_hold_on_other_team,was_ever_onhold_on_3rd_party,was_ever_on_3rd_party_enquiry_status, form_name, size, manual_redlines_ea_change_required, off_platform_redlining_level,l2_and_l3_main_or_sub_category, team, escalate_to,cxaa_request_type, cxaa_root_cause, cxaa_root_cause_comment,count_linked_hoesd_issues, has_linked_hoesd_issues
-        ,gm_contract_id, gm_country, gm_visa_type_array, gm_internal_visa,gm_visa_issuance_date_raw, gm_visa_expiration_date_raw,gm_primary_applicant_fee_invoice_issued_date_raw,gm_dependent_fee_invoice_issued_date_raw, gm_documentation_fee_invoice_issued_date_raw,gm_cancellation_fee_invoice_issued_date_raw,days_gm_days_until_visa_expiration, rr_department, rr_what_kind_of_op_risk, rr_data_breach_has_occured , rr_kind_of_third_party_risk, rr_kind_of_tech_risk, rr_kind_of_data_risk,rr_kind_of_regulotaroy_risk, rr_kind_of_data_breach,rr_description_of_impact, rr_usd_amount_financial_impact,rr_number_of_users_affected, rr_impact_type, rr_risk_severity , rr_risk_probability, rr_actions_taken_to_remedy, rr_describe_actions_taken,rr_describe_planned_actions, rr_final_risk_event_score,rr_risk_manager_name, rr_risk_owner_name, rr_mass_terminations, rr_risk_type, rr_product_area, rr_team, rr_slack_channel, rr_due_date, pf_client,pf_client_admin_link, pf_client_tier, pf_client_arr, pf_churn_risk_score,pf_churn_risk_justification, pf_description, pf_desired_solution,pf_csm_priority_score, pf_csm_priority_justification, pf_product_vertical, pf_business_unit, pf_feature_location, pf_possible_disadvantages, pf_jira_zd_link,pf_growth_opp, pf_due_date_raw, pf_timestamp_raw, pf_product_category, pf_reporter_team, pf_status_grouping, opsf_business_unit, opsf_churn_risk_score, opsf_type_of_issue, opsf_issue_manager, opsf_issue_owner, opsf_program, opsf_simplesat_id , opsf_nps_issue_type, opsf_nps_score, opsf_nps_status, opsf_nps_user_comment,psd_payroll_root_cause, psd_initial_ticket_quality,psd_quality_label_reason, days_time_since_created ,custom_cx_level_category, days_time_since_assigned, status_category_modified,created_month_half, is_resolved_before_due_date, is_resolved_before_or_on_due_date, hrx_daily_tasks_category, total_story_points, count_is_any_coreops_sla_breached,count_is_coreops_sla_response_breached, count_is_coreops_sla_resolution_breached, count_and_percentage_hovering, number_of_open_issues, number_of_closed_issues, distinct_issues , count_l3_escalated,count
-      ]
-    }
-
+#}
 
    }

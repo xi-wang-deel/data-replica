@@ -1236,7 +1236,7 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__is_this_for_eor_or_gp %}
-OSHD Service Desk: Is this for EOR or GP? -
+OSHD Service Desk: Is this for EOR or GP? Output: null, gp or eor-
 label: OSHD Is this for EOR or GP? - 
 Source: JIRA  -customfield_12469 - 
 Business Owner: .
@@ -1558,24 +1558,24 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__fincrime_type_of_review_requested %}
-Service Desk: Categorical field which indicates the type of fincrime review requested on a ticket -
+FNCRM Desk: Categorical field which indicates the type of fincrime review requested on a ticket -
 label: Fincrime Type of Review Requested - 
 Source: JIRA  -customfield_10652 or customfield_11055- 
-Business Owner: .
+Business Owner: raunaq.sawhney@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__fincrime_type_of_fraud_incident %}
-Service Desk: Categorical field which indicates the type of fincrime fraud incident on a ticket -
+FNCRM Desk: Categorical field which indicates the type of fincrime fraud incident on a ticket -
 label: Fincrime Account Count - 
 Source: JIRA  -customfield_11167- 
-Business Owner: .
+Business Owner: raunaq.sawhney@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__fincrime_accounts_count %}
-Service Desk: Numerical field which indicates the number of accounts being reviewed in the ticket -
+FNCRM Desk: Numerical field which indicates the number of accounts being reviewed in the ticket -
 label: Fincrime Account Count - 
 Source: JIRA  -customfield_10667- 
-Business Owner: .
+Business Owner: raunaq.sawhney@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__decline_reason %}
@@ -1593,8 +1593,8 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__oshd_country %}
-Service Desk: OSHD Country -
-label: OSHD Country - 
+Service Desk: Merged Country field for all OPS SD (COHD, OSHD) -
+label: OPS SD Country - 
 Source: JIRA  -customfield_10167- 
 Business Owner: .
 {% enddocs %}
@@ -1607,7 +1607,7 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__ec_team %}
-Service Desk: EOR COmpliance Team -
+Service Desk: EOR Compliance Team for EC project -
 label: EOR COmpliance Team - 
 Source: JIRA  -customfield_13780- 
 Business Owner: Karl Hellström.
@@ -1784,6 +1784,12 @@ Source: JIRA  - label Declined in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__label_was_reopened %}
+Service Desk:  Yes if is Reopened inside JIRA (Issue has tag Reopened) -
+Source: JIRA  - label reopened in issue_multiselect_history - 
+Business Owner: .
+{% enddocs %}
+
 {% docs int_jira_deel_issues__caused_by_issue_financial_implications %}
 Service Desk:  GTM Financial Implications -
 Source: JIRA  - minimum customfield_11181 of linked issues - 
@@ -1809,7 +1815,7 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__count_linked_hoesd_issues %}
-Service Desk:  How many HOESD tickets ae linked to the issue? -
+Service Desk:  How many HOESD tickets are linked to the issue? -
 Source: JIRA  - count aggregated of  project key = 'HOESD' in linked issues - 
 Business Owner: .
 {% enddocs %}
@@ -1834,13 +1840,13 @@ Business Owner: .
 
 {% docs int_jira_deel_issues__epic_child_earliest_start_date %}
 Service Desk:  Minimum Start Date in Child Issues for Parent Epic -
-Source: JIRA  - min aggregated of child epic issues in parent issues - 
+Source: JIRA  - minimum time a child issue from the epic started - 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__epic_child_latest_end_date %}
 Service Desk:  Maximum End Date in Child Issues for Parent Epic -
-Source: JIRA  - max End aggregated of child epic issues in parent issues - 
+Source: JIRA  - maximum time a child issue from the epic was closed - 
 Business Owner: .
 {% enddocs %}
 
@@ -1851,7 +1857,7 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__sla_starting_timer_category %}
-Service Desk:  Category when the SLA (Service Level Agreement) calculation for an issue started. Date for the last 30 Days or +30days -
+Service Desk:  Defines categories to classify the starting point for Service Level Agreement (SLA). It consider as categories the events that have occurred within the past 30 days  or a separate category for events older than 30 days + -
 Source: JIRA  - coalesce(rs.last_reopening, ji.created_at) - 
 Business Owner: .
 {% enddocs %}
@@ -1953,7 +1959,7 @@ Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__off_platform_redlining_level %}
-Service Desk:  Custom Categorization for Off Platform Redlining Level -
+Service Desk:  Custom Hardcoded Field to indicate Redliling level (1 - Manual redline request, 2 - EA change required, 3 - Escalated to HRX) -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
@@ -2151,7 +2157,7 @@ Is true if issue was created in sprint.
 {% enddocs %}
 
 {% docs int_jira_deel_sprints_history__first_sprint_added_time %}
-Timestamp an issue was added to a sprint for the 1st time.
+Timestamp for The first time an issue was added to a sprint
 {% enddocs %}
 
 {% docs int_jira_deel_sprints_history__issue_added_during_sprint %}

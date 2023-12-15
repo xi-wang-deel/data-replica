@@ -84,6 +84,11 @@ One of:
 Third level details of lead source
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__organic_lead_source %}
+We use lead source information to detect specific sources that can be used to fill in null touchpoints coming from 
+Salesforce; direct, organic, self-signup, in-app
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__inbound_product_interest %}
 Product that the contact has shown interest in
 {% enddocs %}
@@ -104,8 +109,8 @@ The owner of a contact in Salesforce
 Used for identifying inbound vs outbound leads, with some detail
 {% enddocs %}
 
-{% docs stg_salesforce_deel_contacts__lead_source_type %}
-Higher level lead source info; Inbound/Outbound/Partner
+{% docs stg_salesforce_deel_contacts__lead_source_category %}
+Higher level lead source info, e.g. Inbound-Marketing
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__partner_lead_source %}

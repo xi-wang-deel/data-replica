@@ -299,6 +299,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_is_there_a_relevant_open_deel_article_") }}
 
+      - name: custom_is_the_relevant_information_available_in_open_deel
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_is_the_relevant_information_available_in_open_deel") }}
+
+      - name: custom_would_you_suggest_adding_it_in_open_deel
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_would_you_suggest_adding_it_in_open_deel") }}
+
       - name: custom_was_screen_sharing_used_
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_was_screen_sharing_used_") }}

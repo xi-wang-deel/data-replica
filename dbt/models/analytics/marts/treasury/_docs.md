@@ -440,6 +440,13 @@ Unique identifier to link to an admin event
 Describes the admin event type
 {% enddocs %}
 
+{% docs treasury_fact_treasury_reconciliations__reconciliation_method %}
+Describes the method of the reconciliation:
+        1. Attachment: automatic by the system with attachment
+        2. Internal: automatic by the system could have attachment or not
+        3. Explanation: manual reconciliation
+{% enddocs %}
+
 {% docs treasury_fact_treasury_reconciliations__netsuite_journal_entry_id %}
 Unique identifier to link to an Netsuite Migration ID
 {% enddocs %}
@@ -704,6 +711,30 @@ closing balance in local currency
 opening balance in local currency
 {% enddocs %}
 
+{% docs treasury_fact_treasury_account_balance_diffs__opening_balance_usd %}
+closing balance in USD
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__closing_balance_usd %}
+opening balance in USD
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__closing_balance_usd_autofill %}
+opening balance in USD, in case of missing balances, it autofill with the previous balance 
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__interest_credit_rate %}
+ Annual interest used to calculate credits in notional pool accounts
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__interest_debit_rate %}
+ Annual interest used to calculate debits in notional pool accounts
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__notional_pool_interest_usd %}
+ Net daily notional pool interest earned 
+{% enddocs %}
+
 {% docs treasury_fact_treasury_account_balance_diffs__close_open_diff %}
 closing_balance_local_currency minus opening_balance_local_currency
 {% enddocs %}
@@ -746,6 +777,10 @@ total amount transacted and can be incoming or outgoing. Amount in local currenc
 
 {% docs treasury_fact_treasury_account_balance_diffs__balance_diff %}
 open_close_diff minus the total amount transacted for the record
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__balance_diff_usd %}
+Balance diff converted to usd
 {% enddocs %}
 
 {% docs treasury_fact_treasury_account_balance_diffs__tms_transactions_sum %}

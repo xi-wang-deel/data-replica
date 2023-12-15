@@ -15,6 +15,13 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
+business_unit_contract_mapping as ( -- get all revenues records
+    select distinct
+        contract_type_main,
+        business_unit
+    from {{ ref('business_unit_contract_mapping') }}
+),
+
 contract_activation_details as ( -- import contract details for activation and deactivation date range
     select
         ad.contract_oid,
@@ -55,14 +62,17 @@ final as ( -- use date spine to build out table that contains a record per day a
         c.organization_id,
         c.is_shielded,
         c.is_internal,
-        c.contract_type_main,
         c.contract_type_group,
+        c.contract_type_main as product_type,
+        bucm.business_unit,
         c.activated_at,
         c.deactivated_at
     from date_base as d
         left join contract_activation_details as c
             on d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date())
             -- use both activation and deactivation date so that we have a record for each day active
+        left join business_unit_contract_mapping as bucm
+            on c.contract_type_main = bucm.contract_type_main
 )
 
 select *

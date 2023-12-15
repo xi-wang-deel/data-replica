@@ -24,6 +24,18 @@ Sum of balance_diff in 2023
 Sum of balance_diff in the first semester of 2023 
 {% enddocs %}
 
+{% docs rpt_treasury_financial_accounts__balance_diff_op_202307 %}
+Sum of balance_diff between account opening date and balance_at < '2023-07-01' 
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__balance_diff_op_202310 %}
+Sum of balance_diff between account opening date and balance_at < '2023-10-01'
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__balance_diff_op_202401 %}
+Sum of balance_diff between account opening date and balance_at < '2024-01-01'
+{% enddocs %}
+
 {% docs rpt_treasury_financial_accounts__balance_diff_total %}
 Sum of balance_diff from fact_treasury_account_balance_diffs. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'.
 {% enddocs %}
@@ -100,8 +112,12 @@ Count of days that the account is/was open. This is used to compare with the num
 from financial_account
 {% enddocs %}
 
-{% docs rpt_treasury_financial_accounts__start_balance_diff_at %}
+{% docs rpt_treasury_financial_accounts__first_missing_balance_at %}
+First date where the financial account closing_balance is null
+{% enddocs %}
 
+{% docs rpt_treasury_financial_accounts__start_balance_diff_at %}
+First balance date where the balance_diff is higher than 1. For financial accounts created before 2023 it counts 20 balance_diff (More flexible) and after 2023 it counts 7 balances_diff.  
 {% enddocs %}
 
 {% docs rpt_treasury_financial_accounts__total_balances_before_opening_date %}

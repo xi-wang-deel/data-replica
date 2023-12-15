@@ -183,7 +183,8 @@ models:
             {{ doc("stg_salesforce_deel_contacts__company_size") }}
 
         - name: prospect_created_at
-          description: Whichever is earliest of lead_created_at and contact_created_at
+          description: |
+            {{ doc("deel_marketing_int_salesforce_prospects__prospect_created_at") }}
           tests:
             - not_null
 
@@ -197,10 +198,12 @@ models:
 
         - name: closed_won_date
           description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }} if the opportunity is in stage Closed Won, null if not
+            {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
 
-        - name: lead_source_type
-          description: Inbound / Outbound / Referral based on first part of lead_source, Other if none of those applies
+        - name: lead_source_category
+          description: |
+            {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
+            
 
     - name: int_salesforce_opportunities
       description: |
@@ -301,8 +304,7 @@ models:
 
         - name: closed_won_date
           description: |
-            For Closed Won opportunities: {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}, null 
-            for others
+            {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
 
         - name: sales_qualified_date
           description: |

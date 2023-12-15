@@ -2000,8 +2000,19 @@ view: +tickets {
     sql: case when ${is_cx_escalated_to_slack} = 'Yes' then ${id} end ;;
     filters: [is_cx_escalated_to_slack: "Yes"]
     drill_fields: [ticket_escalated_detail*]
-    description: "Count tickets that have the tag l2_slack_consult
+    description: "Count tickets Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any of these: 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', l2_escalated_to_hrx'
                   Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_voicemail_tickets {
+    type: count_distinct
+    label: "Count Voicemail Tickets"
+    group_label: "CX measures"
+    sql: case when ${has_l1_voice_mail_tag} = 'Yes' then ${id} end ;;
+    filters: [has_l1_voice_mail_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with the following voicemail tags: 'l1_voice_mail'
+                  Business Owner: Eyal Zur."
   }
 
 
@@ -2424,7 +2435,7 @@ view: +tickets {
     type: count
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [ticket_detail*]
-    description: "Count tickets in 'solved' status that have any of the CX Escalated tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Count tickets in 'solved' status that have any of the CX Escalated tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', , 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
   measure: count_solved_not_escalated_tickets {
@@ -2432,7 +2443,7 @@ view: +tickets {
     type: count
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [ticket_detail*]
-    description: "Count tickets in 'solved' status that don't have any of the CX Escalated tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Count tickets in 'solved' status that don't have any of the CX Escalated tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', , 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
   measure: count_not_solved_tickets {
@@ -2449,7 +2460,7 @@ view: +tickets {
     value_format: "0.00%"
     sql: ${count_solved_not_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
     drill_fields: [ticket_detail*]
-    description: "Percentage of tickets in 'solved' status with no Escalated by CX tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility' and"
+    description: "Percentage of tickets in 'solved' status with no Escalated by CX tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', , 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
   measure: count_created_escalated_same_day_tickets {
@@ -2648,7 +2659,7 @@ view: +tickets {
     value_format: "0.00%"
     sql: ${count_cx_escalated_tickets} / nullif(${count},0);;
     drill_fields: [ticket_detail*]
-    description: "Percentage of Ticket with a CX escalation tag: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult'"
+    description: "Percentage of Ticket with a CX escalation tag: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
   measure: escalation_rate_l1_to_l2_or_l3 {
@@ -2658,7 +2669,7 @@ view: +tickets {
     value_format: "0.00%"
     sql: ${count_cx_escalated_to_l2_or_l3} / nullif(${count},0);;
     drill_fields: [ticket_detail*]
-    description: "Percentage of Ticket with a CX escalation tag: 'escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult'"
+    description: "Percentage of Ticket with a CX escalation tag: 'escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
   measure: escalation_rate {

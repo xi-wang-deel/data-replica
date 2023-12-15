@@ -20,63 +20,7 @@ view: +fact_organization_daily {
       type: sum
       sql: ${TABLE}.contracts_active ;;
       description: "Count of contracts active for an organization on a given day"
-      drill_fields: [detail*, count_contracts_active, count_eor_contracts_active, count_milestone_contracts_active, count_fixed_contracts_active, count_payg_contracts_active, count_shielded_contracts_active, count_eor_contracts_active, count_gp_contracts_active, count_hris_contracts_active, count_peo_contracts_active]
-    }
-
-    measure: count_eor_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.eor_contracts_active ;;
-      description: "Count of EOR contracts active for an organization on a given day"
-    }
-
-    measure: count_milestone_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.milestone_contracts_active ;;
-      description: "Count of Milestone contracts active for an organization on a given day"
-    }
-
-    measure: count_fixed_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.fixed_contracts_active ;;
-      description: "Count of Fixed IC contracts active for an organization on a given day"
-    }
-
-    measure: count_payg_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.payg_contracts_active ;;
-      description: "Count of Payg contracts active for an organization on a given day"
-    }
-
-    measure: count_shielded_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.shielded_contracts_active ;;
-      description: "Count of Shielded contracts active for an organization on a given day"
-    }
-
-    measure: count_hris_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.hris_contracts_active ;;
-      description: "Count of HRIS contracts active for an organization on a given day"
-    }
-
-    measure: count_gp_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.gp_contracts_active ;;
-      description: "Count of GP contracts active for an organization on a given day"
-    }
-
-    measure: count_peo_contracts_active {
-      group_label: "Contract Measures"
-      type: sum
-      sql: ${TABLE}.peo_contracts_active ;;
-      description: "Count of PEO contracts active for an organization on a given day"
+      drill_fields: [detail*, count_contracts_active]
     }
 
     measure: count_engage_plugins_active {
@@ -100,48 +44,12 @@ view: +fact_organization_daily {
       description: "Count of API calls made by an organization on a given day"
     }
 
-    measure: count_benefits_active {
+    measure: count_addons_active {
       group_label: "Contract Add-on Measures"
       type: sum
-      sql: ${TABLE}.benefits_active ;;
-      description: "Count of contracts with an active Benefits Add-on for an organization on a given day"
+      sql: ${TABLE}.addons_active ;;
+      description: "Count of contracts with an active Add-on for an organization on a given day"
     }
-
-    measure: count_shield_active {
-      group_label: "Contract Add-on Measures"
-      type: sum
-      sql: ${TABLE}.shield_active ;;
-      description: "Count of contracts with an active Shield Add-on for an organization on a given day"
-    }
-
-    measure: count_hofy_active {
-      group_label: "Contract Add-on Measures"
-      type: sum
-      sql: ${TABLE}.hofy_active ;;
-      description: "Count of contracts with an active Hofy Add-on for an organization on a given day"
-    }
-
-    measure: count_wework_active {
-      group_label: "Contract Add-on Measures"
-      type: sum
-      sql: ${TABLE}.wework_active ;;
-      description: "Count of contracts with an active WeWork Add-on for an organization on a given day"
-    }
-
-    measure: count_nda_active {
-      group_label: "Contract Add-on Measures"
-      type: sum
-      sql: ${TABLE}.nda_active ;;
-      description: "Count of contracts with an active NDA Add-on for an organization on a given day"
-    }
-
-    measure: count_background_check_active {
-      group_label: "Contract Add-on Measures"
-      type: sum
-      sql: ${TABLE}.background_check_active ;;
-      description: "Count of contracts with an active Background Checks Add-on for an organization on a given day"
-    }
-
 
     measure: count_reviews_submitted {
       group_label: "CSAT Measures"
@@ -207,12 +115,12 @@ view: +fact_organization_daily {
       description: ""
     }
 
-    measure: count_tickets_created {
+    measure: count_zd_tickets_created {
       group_label: "ZD Ticket Measures"
       type: sum
-      sql: ${TABLE}.tickets_created ;;
+      sql: ${TABLE}.zd_tickets_created ;;
       description: "Count of Zendesk tickets created for an organization on a given day"
-      drill_fields: [detail*, count_tickets_created]
+      drill_fields: [detail*, count_zd_tickets_created]
     }
 
     measure: count_invoices_paid {
@@ -220,97 +128,15 @@ view: +fact_organization_daily {
       type: sum
       sql: ${TABLE}.invoices_paid ;;
       description: "Count of invoices paid for an organization on a given day"
-      drill_fields: [detail*, count_invoices_paid, count_contractor_invoices_paid, count_contractor_fx_invoices_paid, count_deel_invoices_paid, count_deel_fx_invoices_paid, count_mass_pay_invoices_paid, count_mass_pay_fx_invoices_paid]
+      drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
     }
 
-    measure: count_contractor_invoices_paid {
+    measure: sum_amount_usd_paid {
       group_label: "Invoice Measures"
       type: sum
-      sql: ${TABLE}.contractor_invoices_paid ;;
-      description: "Count of Contractor invoices paid for an organization on a given day"
-    }
-
-    measure: sum_contractor_amount_usd_paid {
-      group_label: "Invoice Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.contractor_amount_usd_paid ;;
-      description: "Sum of the amount paid on Contractor invoices for an organization on a given day (in usd)"
-    }
-
-    measure: count_contractor_fx_invoices_paid {
-      group_label: "Invoice Measures"
-      type: sum
-      sql: ${TABLE}.contractor_fx_invoices_paid ;;
-      description: "Count of Contractor FX invoices paid for an organization on a given day"
-    }
-
-    measure: sum_contractor_fx_amount_usd_paid {
-      group_label: "Invoice Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.contractor_fx_amount_usd_paid ;;
-      description: "Sum of the amount paid on Contractor FX invoices for an organization on a given day (in usd)"
-    }
-
-    measure: count_deel_invoices_paid {
-      group_label: "Invoice Measures"
-      type: sum
-      sql: ${TABLE}.deel_invoices_paid ;;
-      description: "Count of Deel invoices paid for an organization on a given day"
-    }
-
-    measure: sum_deel_amount_usd_paid {
-      group_label: "Invoice Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.deel_amount_usd_paid ;;
-      description: "Sum of the amount paid on Deel invoices for an organization on a given day (in usd)"
-    }
-
-    measure: count_deel_fx_invoices_paid {
-      group_label: "Invoice Measures"
-      type: sum
-      sql: ${TABLE}.deel_fx_invoices_paid ;;
-      description: "Count of Deel FX invoices paid for an organization on a given day"
-    }
-
-    measure: sum_deel_fx_amount_usd_paid {
-      group_label: "Invoice Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.deel_fx_amount_usd_paid ;;
-      description: "Sum of the amount paid on Deel FX invoices for an organization on a given day (in usd)"
-    }
-
-    measure: count_mass_pay_invoices_paid {
-      group_label: "Invoice Measures"
-      type: sum
-      sql: ${TABLE}.mass_pay_invoices_paid ;;
-      description: "Count of Mass Pay invoices paid for an organization on a given day"
-    }
-
-    measure: sum_mass_pay_amount_usd_paid {
-      group_label: "Invoice Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.mass_pay_amount_usd_paid ;;
-      description: "Sum of the amount paid on Mass Pay invoices for an organization on a given day (in usd)"
-    }
-
-    measure: count_mass_pay_fx_invoices_paid {
-      group_label: "Invoice Measures"
-      type: sum
-      sql: ${TABLE}.mass_pay_fx_invoices_paid ;;
-      description: "Count of Mass Pay FX invoices paid for an organization on a given day"
-    }
-
-    measure: sum_mass_pay_fx_amount_usd_paid {
-      group_label: "Invoice Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.mass_pay_fx_amount_usd_paid ;;
-      description: "Sum of the amount paid on Mass Pay FX invoices for an organization on a given day (in usd)"
+      sql: ${TABLE}.amount_usd_paid ;;
+      description: "Count of invoices paid for an organization on a given day"
+      drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
     }
 
     measure: sum_gmv_amount_usd {
@@ -359,7 +185,7 @@ view: +fact_organization_daily {
       type: sum
       sql: ${TABLE}.revenue_usd ;;
       description: "Sum of total revenue recognized for an organization on a given day"
-      drill_fields: [detail*, sum_revenue_usd, sum_contractor_revenue_usd, sum_eor_revenue_usd, sum_shield_revenue_usd, sum_premium_revenue_usd, sum_equipment_revenue_usd, sum_dpa_revenue_usd, sum_other_revenue_usd]
+      drill_fields: [detail*, sum_revenue_usd]
     }
 
     measure: sum_mrr_usd {
@@ -376,125 +202,6 @@ view: +fact_organization_daily {
       type: sum
       sql: ${TABLE}.arr_usd ;;
       description: "Sum of total ARR recognized for an organization on a given day, revenue where is_arr = true and multiplied by 12"
-    }
-
-    measure: sum_eor_revenue_usd {
-      group_label: "Revenue Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.eor_revenue_usd ;;
-      description: "Sum of revenue recognized under revenue category 'EOR' for an organization on a given day"
-    }
-
-    measure: sum_contractor_revenue_usd {
-      group_label: "Revenue Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.contractor_revenue_usd ;;
-      description: "Sum of revenue recognized under revenue category 'Contractor fees' for an organization on a given day"
-    }
-
-    measure: sum_shield_revenue_usd {
-      group_label: "Revenue Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.shield_revenue_usd ;;
-      description: "Sum of revenue recognized under revenue category 'Deel shield' for an organization on a given day"
-    }
-
-    measure: sum_equipment_revenue_usd {
-      group_label: "Revenue Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.equipment_revenue_usd ;;
-      description: "Sum of revenue recognized under revenue category 'Equipment' for an organization on a given day"
-    }
-
-    measure: sum_dpa_revenue_usd {
-      group_label: "Revenue Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.dpa_revenue_usd ;;
-      description: "Som of revenue recognized under revenue category 'DPA Agreement' for an organization on a given day"
-    }
-
-    measure: sum_premium_revenue_usd {
-      group_label: "Revenue Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.premium_revenue_usd ;;
-      description: "Sum of revenue recognized under revenue category 'Premium' for an organization on a given day"
-    }
-
-    measure: sum_other_revenue_usd {
-      group_label: "Revenue Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.other_revenue_usd ;;
-      description: "Sum of revenue recognized, outside of the following categories ('EOR', 'Contractor fees', 'Deel shield', 'Equipment', 'DPA Agreement', 'Premium'), for an organization on a given day"
-    }
-
-    measure: sum_eor_mrr_usd {
-      group_label: "MRR Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.eor_mrr_usd ;;
-      description: "Sum of MRR recognized under revenue category 'EOR' for an organization on a given day"
-    }
-
-    measure: sum_contractor_mrr_usd {
-      group_label: "MRR Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.contractor_mrr_usd ;;
-      description: "Sum of MRR recognized under revenue category 'Contractor fees' for an organization on a given day"
-    }
-
-    measure: sum_shield_mrr_usd {
-      group_label: "MRR Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.shield_mrr_usd ;;
-      description: "Sum of MRR recognized under revenue category 'Deel shield' for an organization on a given day"
-    }
-
-    measure: sum_other_mrr_usd {
-      group_label: "MRR Measures"
-      type: sum
-      sql: ${TABLE}.other_mrr_usd ;;
-      description: "Sum of MRR recognized, outside of the following categories ('EOR', 'Contractor fees', 'Deel shield'), for an organization on a given day"
-    }
-
-    measure: sum_eor_arr_usd {
-      group_label: "ARR Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.eor_arr_usd ;;
-      description: "Sum of ARR recognized under revenue category 'EOR' for an organization on a given day"
-    }
-
-    measure: sum_contractor_arr_usd {
-      group_label: "ARR Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.contractor_arr_usd ;;
-      description: "Sum of ARR recognized under revenue category 'Contractor fees' for an organization on a given day"
-    }
-
-    measure: sum_shield_arr_usd {
-      group_label: "ARR Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.shield_arr_usd ;;
-      description: "Sum of ARR recognized under revenue category 'Deel shield' for an organization on a given day"
-    }
-
-    measure: sum_other_arr_usd {
-      group_label: "ARR Measures"
-      value_format_name: currency_value_format
-      type: sum
-      sql: ${TABLE}.other_arr_usd ;;
-      description: "Sum of ARR recognized, outside of the following categories ('EOR', 'Contractor fees', 'Deel shield'), for an organization on a given day"
     }
 
 #}
@@ -734,7 +441,7 @@ view: +fact_organization_daily {
     description: "Dynamic KPI field to switch between different KPI metrics"
     sql:
       {% if fact_organization_kpi_selector._parameter_value == "zendesk_tickets" %}
-        ${count_tickets_created}
+        ${count_zd_tickets_created}
       {% elsif fact_organization_kpi_selector._parameter_value == "revenue_usd" %}
         ${sum_revenue_usd}
       {% elsif fact_organization_kpi_selector._parameter_value == "reviews_submitted" %}

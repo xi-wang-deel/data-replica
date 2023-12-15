@@ -169,9 +169,13 @@ models:
         description: |
           {{ doc("int_peo_contracts__has_i9_section1_submitted") }}
 
-      - name: has_i9_section2_reviewed_by_representative
+      - name: has_i9_section2_representative_elected
         description: |
-          {{ doc("int_peo_contracts__has_i9_section2_reviewed_by_representative") }}
+          {{ doc("int_peo_contracts__has_i9_section2_representative_elected") }}
+
+      - name: has_i9_section2_submitted_by_representative
+        description: |
+          {{ doc("int_peo_contracts__has_i9_section2_submitted_by_representative") }}
 
       - name: has_w4_submitted
         description: |
@@ -208,11 +212,8 @@ models:
       - name: i9_representative_business_name
         description: "I9 section 2 representative business name"
 
-      - name: i9_representative_first_name
-        description: "I9 section 2 representative first name"
-
-      - name: i9_representative_last_name
-        description: "I9 section 2 representative last name"
+      - name: i9_representative_name
+        description: "I9 section 2 representative name"
 
       - name: i9_section1_status
         description: "I9 section 1 status"

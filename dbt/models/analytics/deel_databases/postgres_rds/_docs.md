@@ -371,12 +371,4 @@ Transaction amount in USD
 {% enddocs %}
 
 
-# fact_contracts
 
-{% docs fact_contracts__eor_start_date_buffer %}
-Buffer for start date of eor employee
-{% enddocs %}
-
-{% docs fact_contracts__last_status_updated_at %}
-Timestamp of last update of status field
-{% enddocs %}

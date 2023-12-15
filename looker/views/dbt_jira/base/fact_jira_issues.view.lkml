@@ -1,7 +1,789 @@
 view: fact_jira_issues {
-    sql_table_name: "DBT_JIRA"."FACT_JIRA_ISSUES"
+  sql_table_name: dbt_jira.fact_jira_issues ;;
 
-      ;;
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/23;;
+## Updated date:12/14/23;;
+## Description:' Table stores all JIRA issues current details. Only Requested Projects are synced in Looker - If you need to sync a new project reach out through #deel-data. Deleted Issues are filtered out and wont be visible in this table. ';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}.issue_id ;;
+    description: "Is the Database Unique Identifier for each JIRA Issue."
+  }
+
+  dimension: parent_id {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.parent_id ;;
+    description: "Parent ID for child issues."
+  }
+
+  dimension: epic_issue_id {
+    type: string
+    sql: ${TABLE}.epic_issue_id ;;
+    description: "Service Desk:  Combination of Epic Issue ID + Customization to retrieve gaps in JIRA proper usage -
+    Source: JIRA  - Many -
+    Business Owner: ."
+  }
+
+  dimension: top_epic_issue_id {
+    type: string
+    sql: ${TABLE}.top_epic_issue_id ;;
+    description: "Service Desk:  Combination of Epic IDs + Customization to retrieve gaps in JIRA proper usage -
+    Source: JIRA  - Many -
+    Business Owner: ."
+
+  }
+
+  dimension: deel_user_profile_id {
+    type: string
+    sql: ${TABLE}.deel_user_profile_id ;;
+    description: "Service Desk: Deel User Profile ID coming from vitally -
+    label: Deel User Profile ID (Vitally) -
+    Source: JIRA  -customfield_10645-
+    Business Owner: ."
+
+  }
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}.contract_oid;;
+    description: "Service Desk: Contract OID -
+    label: Contract OID -
+    Source: JIRA  -customfield_10384-
+    Business Owner: ."
+
+  }
+
+  dimension: ea_redlining_organization_id {
+    type: string
+    sql: ${TABLE}.ea_redlining_organization_id;;
+    description: "Service Desk:  Custom Categorization for EA redlining organization_id -
+    Source: JIRA  - Many -
+    Business Owner: ."
+  }
+
+  dimension: ea_redlining_contract_oid {
+    type: string
+    sql: ${TABLE}.ea_redlining_contract_oid;;
+    description: "Service Desk:  Custom Categorization for EA redlining contract_oid -
+    Source: JIRA  - Many -
+    Business Owner: ."
+
+  }
+
+  dimension: issue_key {
+    label: "Issue Key"
+    type: string
+    sql: ${TABLE}.issue_key  ;;
+    description: "Issue key as display name inside JIRA UI."
+  }
+
+  dimension: issue_summary {
+    type: string
+    sql: ${TABLE}.issue_summary;;
+    description: "Issue Summary description."
+  }
+
+  dimension: issue_description {
+    type: string
+    sql: ${TABLE}."ISSUE_DESCRIPTION";;
+    description: "Issue summary describing the problem."
+  }
+
+  dimension: resolution_comment {
+    type: string
+    sql: ${TABLE}.resolution ;;
+    description: "Resolution type when closing the issue."
+  }
+
+  dimension: issue_project_key {
+    label: "Project Key"
+    type: string
+    sql: ${TABLE}.project_key ;;
+    description: "JIRA Project Key Identifier"
+  }
+
+  dimension: project_name {
+    type: string
+    sql: ${TABLE}.project_name ;;
+    description: "Project Name defined in JIRA."
+  }
+
+  dimension: project_category {
+    label: "Project Category"
+    type: string
+    sql: ${TABLE}.project_category ;;
+    description: "The name of the project category. Required on create, optional on update.."
+  }
+
+  dimension: assignee {
+    type: string
+    sql: ${TABLE}.assignee_name ;;
+    description: "User Name assigned in JIRA."
+  }
+
+  dimension: reporter {
+    type: string
+    sql: ${TABLE}.reporter_name ;;
+    description: "User Name assigned in JIRA."
+  }
+
+  dimension: reporter_email {
+    type: string
+    sql: ${TABLE}.reporter_email ;;
+    description: "The email address of the user. Depending on the user’s privacy setting, this may be returned as null."
+  }
+
+  dimension: reporter_groups {
+    type: string
+    sql: ${TABLE}.reporter_groups ;;
+    description: "All Groups the user Belongs To"
+  }
+
+  dimension: form_name {
+    type: string
+    sql: ${TABLE}.form_name ;;
+    description: "'Form Type' or 'Request Type' filled in when creating the Request."
+  }
+
+  dimension: team_lead {
+    type: string
+    sql: ${TABLE}.lead_name ;;
+    description: "User Name assigned in JIRA."
+  }
+
+  dimension: priority {
+    label: "Priority"
+    type: string
+    sql: ${TABLE}.priority ;;
+    description: "Issue priority type. It can be Urgent, high, medium, low or no priority"
+    group_label: "Priority dimensions"
+  }
+
+  dimension: priority_order {
+    label: "Priority Order"
+    type: string
+    sql: ${TABLE}.priority_order ;;
+    description: "Custom Numerical Order given to issue priority. 1) Urgent, 2) High, 3) Medium, 4) Low, 5) No priority"
+    group_label: "Priority dimensions"
+  }
+
+  dimension: status_category {
+    label: "Status Category"
+    type: string
+    sql: ${TABLE}.status_category ;;
+    description: "The name of the status category. Categories are To Do, In Progress, Done."
+  }
+
+  dimension: status_name {
+    type: string
+    sql: ${TABLE}.status_name ;;
+    description: "The name of the status. Status are created & defined in each project (i.e: Open, Escalated, Backlog, To Do, In Progress, Others.)"
+  }
+
+  dimension: issue_type {
+    type: string
+    sql: ${TABLE}.issue_type ;;
+    description: "Issue type assigned to the issue. Issue Types are defined in each project (i.e: Task, Epic, Story, Bug, Others.)"
+  }
+
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}.created_date_category ;;
+    description: "Custom category that classifies an issue by: Creation Date for the last 30days or 30 days +."
+  }
+
+  dimension: bug_discovered_on {
+    type: string
+    sql: ${TABLE}.bug_discovered_on;;
+    description: "Service Desk: Bug Discovered On -
+    label: Bug Discovered On: Indicates the environment where the bug was found -
+    Source: JIRA  -customfield_10079 -
+    Business Owner: ."
+
+  }
+
+  dimension: epic_name {
+    label: "Epic Name"
+    type: string
+    sql: ${TABLE}.epic_name ;;
+    description: "Service Desk:  Combination of Epic Issue Name + Customization to retrieve gaps in JIRA proper usage -
+    Source: JIRA  - Many -
+    Business Owner: ."
+
+  }
+
+  dimension: epic_key {
+    label: "Epic Key"
+    type: string
+    sql: ${TABLE}.epic_key ;;
+    description: "Service Desk:  Combination of Epic Issue Key + Customization to retrieve gaps in JIRA proper usage -
+    Source: JIRA  - Many -
+    Business Owner: ."
+
+  }
+
+  dimension: top_epic_name {
+    label: "Top Epic Name"
+    type: string
+    sql: ${TABLE}.top_epic_name ;;
+    description: "Service Desk:  Combination of Epic Names + Customization to retrieve gaps in JIRA proper usage -
+    Source: JIRA  - Many -
+    Business Owner: ."
+
+  }
+
+  dimension: top_epic_key {
+    label: "Top Epic Key"
+    type: string
+    sql: ${TABLE}.top_epic_key ;;
+    description: "Service Desk:  Combination of Epic Key + Customization to retrieve gaps in JIRA proper usage -
+    Source: JIRA  - Many -
+    Business Owner: ."
+
+  }
+
+  dimension: issue_category {
+    type: string
+    sql: ${TABLE}.issue_category;;
+    description: "Service Desk: Issue Category -
+    label: Issue Category -
+    Source: JIRA  -customfield_10080-
+    Business Owner: ."
+
+  }
+
+  dimension: size {
+    type: string
+    sql: ${TABLE}.ticket_size ;;
+    description: "Service Desk: Ticket Size -
+    label: Ticket Size -
+    Source: JIRA  -customfield_10390 -
+    Business Owner: ."
+
+  }
+
+  dimension: client_name_requester {
+    type: string
+    sql: ${TABLE}.client_name_requester  ;;
+    description: "Service Desk: Client Name Requester -
+    label: Client Name Requester -
+    Source: JIRA  -customfield_10172 -
+    Business Owner: ."
+  }
+
+  dimension: legal_request_type {
+    type: string
+    sql: ${TABLE}.legal_request_type  ;;
+    description: "Service Desk: Legal Request Type -
+    label: Legal Request Type -
+    Source: JIRA  -customfield_10203 or  customfield_10412-
+    Business Owner: ."
+
+  }
+
+  dimension: incorrectly_requested_where_should_have_been_created_instead {
+    label: "Incorrectly Requested - Which Team should have received it instead"
+    type: string
+    sql: ${TABLE}.incorrectly_requested ;;
+    description: "Service Desk: When ticket is declined, indicates to which team should have been requested instead -
+    label: Incorrectly Requested - Which Team should have received it instead -
+    Source: JIRA  -customfield_10413-
+    Business Owner: ."
+
+  }
+
+  dimension: corresponding_type_of_this_request {
+    type: string
+    sql: ${TABLE}.corresponding_type_of_this_request ;;
+    description: "Service Desk: Type of Request defined in Issue -
+    label: Corresponding Type of Request -
+    Source: JIRA  -customfield_10411-
+    Business Owner: ."
+
+  }
+
+  dimension: decline_reason {
+    type: string
+    sql: ${TABLE}.decline_reason ;;
+    description: "Service Desk: Reason for Declining the Issue -
+    label: Reason for Declining the Issue -
+    Source: JIRA  -customfield_10403 or customfield_10405-
+    Business Owner: ."
+
+  }
+
+  dimension: region_legal {
+    type: string
+    sql: ${TABLE}.assigned_region_legal  ;;
+    description: "Service Desk: Region assigned by Legal Team-
+    label: Region Legal -
+    Source: JIRA  -customfield_10316 -
+    Business Owner: ."
+
+  }
+
+  dimension: contractor_email {
+    type: string
+    sql: ${TABLE}.contractor_email ;;
+    description: "The email address of the user. Depending on the user’s privacy setting, this may be returned as null."
+  }
+
+  dimension: sla_start_timer_category {
+    type: string
+    label: "SLA Started at Category"
+    sql: ${TABLE}.sla_starting_timer_category ;;
+    description: "Service Desk:  Defines categories to classify the starting point for Service Level Agreement (SLA). It consider as categories the events that have occurred within the past 30 days  or a separate category for events older than 30 days + -
+    Source: JIRA  - coalesce(rs.last_reopening, ji.created_at) -
+    Business Owner: ."
+  }
+
+  dimension: team_owning_the_request {
+    type: string
+    sql: ${TABLE}.team_owning_the_request ;;
+    description: "Service Desk: Team Owner defined inside Issue -
+    label: Team Owning the request -
+    Source: JIRA  -customfield_10416-
+    Business Owner: ."
+
+  }
+
+
+  dimension: oshd_tier {
+    type: string
+    sql: ${TABLE}.oshd_tier ;;
+    description: "OSHD Service Desk: OSHD Tier -
+    label: OSHD Tier -
+    Source: JIRA  -customfield_11048 -
+    Business Owner: ."
+
+  }
+
+  dimension: oshd_subcategory {
+    type: string
+    sql: ${TABLE}.oshd_subcategory ;;
+    description: "Indicates the type of request from OSHD subcategory customfield."
+  }
+
+  dimension: oshd_subcategory_2 {
+    type: string
+    sql: ${TABLE}.oshd_subcategory_2 ;;
+    description: "Indicates the type of request from OSHD subcategory 2 customfield - level below subcategory."
+  }
+
+  dimension: oshd_gap_type {
+    type: string
+    sql: ${TABLE}.oshd_gap_type ;;
+    description: "Service Desk: Indicates the type of gap - product, ops, knowledge or none that keeps agent from resolving the ticket -
+    label: OSHD Gap Type -
+    Source: JIRA  -customfield_10411-
+    Business Owner: ."
+    }
+
+  dimension: oshd_is_bug {
+    type: string
+    sql: ${TABLE}.oshd_is_bug ;;
+    description: "Service Desk: Field in OSHD to determine if issue is a Bug -
+    label: OSHD is Bug? -
+    Source: JIRA  -customfield_10437-
+    Business Owner: ."
+
+  }
+
+  dimension: first_status_update {
+    type: string
+    sql: ${TABLE}.first_status_update ;;
+    description: "Service Desk:  First Status Update -
+    Source: JIRA  -First Status update in int_jira_deel_changelogs -
+    Business Owner: ."
+  }
+
+  dimension: first_status_updated_by_user {
+    type: string
+    sql: ${TABLE}.first_status_updated_by_user ;;
+    description: "Service Desk:  User who selected the first Status -
+    Source: JIRA  -User who selected the first Status in int_jira_deel_changelogs -
+    Business Owner: ."
+
+  }
+
+  dimension: last_status_updated_by_user {
+    type: string
+    sql: ${TABLE}.last_status_updated_by_user ;;
+    description: "Service Desk:  User who selected the last Status -
+    Source: JIRA  -User who selected the last Status in int_jira_deel_changelogs -
+    Business Owner: ."
+
+  }
+
+  dimension: employment_country {
+    type: string
+    sql: ${TABLE}.employment_country ;;
+    description: "Service Desk: Employment Country -
+    label: Employment Country -
+    Source: JIRA  -customfield_10494 or customfield_10808-
+    Business Owner: ."
+
+  }
+
+  dimension: ops_sd_country {
+    type: string
+    sql: ${TABLE}.oshd_country ;;
+    description: "Service Desk: Merged Country field for all OPS SD (COHD, OSHD) -
+    label: OPS SD Country -
+    Source: JIRA  -customfield_10167-
+    Business Owner: ."
+  }
+
+  dimension: customer_size {
+    type: string
+    sql: ${TABLE}.customer_size ;;
+    description: "Service Desk: Customer Size -
+    label: Customer Size -
+    Source: JIRA  -customfield_11306-
+    Business Owner: ."
+
+  }
+
+  dimension: high_value {
+    type: string
+    sql: ${TABLE}.high_value ;;
+    description: "Service Desk:  Value of the Issue: Internal or External -
+    Source: JIRA  -High Value field -
+    Business Owner: ."
+
+  }
+
+  dimension: admin_link_to_the_profile {
+    type: string
+    sql: ${TABLE}.admin_link_to_the_profile ;;
+    description: "Service Desk: Admin Link to the profile ID -
+    label: Admin Link to the profile ID -
+    Source: JIRA  -customfield_10645-
+    Business Owner: ."
+    link: {
+      label: "Go to admin"
+      url: "{{ value }}"
+    }
+
+  }
+
+  dimension: oshd_request_type {
+    type: string
+    sql: ${TABLE}.oshd_request_type2 ;;
+    description: "Service Desk: Indicates the request type of Jira ticket. -
+    label: OSHD Request Type -
+    Source: JIRA  -customfield_10010-
+    Business Owner: ."
+  }
+
+  dimension: withdrawal_provider {
+    type: string
+    sql: ${TABLE}.withdrawal_provider ;;
+    description: "Service Desk: Withdrawal Provider -
+    label: Withdrawal Provider -
+    Source: JIRA  -customfield_10459-
+    Business Owner: ."
+
+  }
+
+  dimension: withdrawal_currency {
+    type: string
+    sql: ${TABLE}.withdrawal_currency ;;
+    description: "Service Desk: Withdrawal Currency. -
+    label: Withdrawal Currency -
+    Source: JIRA  -customfield_10685-
+    Business Owner: ."
+
+  }
+
+  dimension: eor_main_category {
+    type: string
+    sql: ${TABLE}.eor_main_category ;;
+    description: "Service Desk: EOR Main Category. -
+    label: EOR Main Category -
+    Source: JIRA  -customfield_10627-
+    Business Owner: ."
+  }
+
+  dimension: what_is_lacking_escalation_reason {
+    type: string
+    sql: ${TABLE}.what_is_lacking_escalation_reason ;;
+    description: "Service Desk: What is Lacking Escalation Reason. -
+    label: What is Lacking Escalation Reason -
+    Source: JIRA  -customfield_10702-
+    Business Owner: ."
+
+  }
+
+  dimension: what_is_lacking_author_name {
+    type: string
+    sql: ${TABLE}.what_is_lacking_author_name ;;
+    description: "Service Desk: User Completing the field What is Lacking Escalation Reason. -
+    label: What is Lacking Author Name -
+    Source: JIRA  -customfield_10702-
+    Business Owner: ."
+
+  }
+
+  dimension: what_type_of_access_is_required {
+    type: string
+    sql: ${TABLE}.what_type_of_access_is_required ;;
+    description: "Service Desk: What Type of Access is Required. -
+    label: What Type of Access is Required -
+    Source: JIRA  -customfield_10736-
+    Business Owner: ."
+
+  }
+
+  dimension: what_type_of_access_is_required_author_name {
+    type: string
+    sql: ${TABLE}.what_type_of_access_is_required_author_name ;;
+    description: "Service Desk: User that Completed the field What Type of Access is Required. -
+    label: What Type of Access is Required Author Name -
+    Source: JIRA  -customfield_10736-
+    Business Owner: ."
+
+  }
+
+  dimension: reasons_for_handover {
+    type: string
+    sql: ${TABLE}.reasons_for_handover ;;
+    description: "Service Desk: Reasons for Handover -
+    label: Reasons for Handover -
+    Source: JIRA  -customfield_10910-
+    Business Owner: ."
+
+
+  }
+
+  dimension: reasons_for_handover_author_name {
+    type: string
+    sql: ${TABLE}.reasons_for_handover_author_name ;;
+    description: "Service Desk: Reasons for Handover Author Name -
+    label: Reasons for Handover Author Name-
+    Source: JIRA  -customfield_10910-
+    Business Owner: ."
+
+  }
+
+  dimension: contractor_name {
+    type: string
+    sql: ${TABLE}.contractor_name ;;
+    description: "Service Desk: Contractor Name -
+    label: Contractor Name -
+    Source: JIRA  -customfield_10213-
+    Business Owner: ."
+
+  }
+
+  dimension: product_line_assignment {
+    type: string
+    sql: ${TABLE}.product_line_assignment;;
+    description: "Service Desk: Product Line Assignement -
+    label: Product Line Assignement  -
+    Source: JIRA  -customfield_10410-
+    Business Owner: ."
+
+
+  }
+
+  dimension: was_this_false_alarm {
+    type: string
+    sql: ${TABLE}.was_this_false_alarm;;
+    description: "Service Desk: True is it was a false alarm -
+    label: Was this a False Alarm?  -
+    Source: JIRA  -customfield_10835-
+    Business Owner: ."
+
+  }
+
+  dimension: zd_escalator {
+    type: string
+    sql: ${TABLE}.zd_escalator;;
+    description: "Service Desk: User who Escalated Zendesk Ticket -
+    label: Zendesk Ticket Escalator Name -
+    Source: JIRA  -customfield_10879-
+    Business Owner: ."
+
+  }
+
+  dimension: zd_escalator_team {
+    type: string
+    sql: ${TABLE}.zd_escalator_team;;
+    description: "Service Desk: Team of the User who Escalated Zendesk Ticket -
+    label: Zendesk Ticket Escalator Team -
+    Source: JIRA  -customfield_10879-
+    Business Owner: ."
+
+  }
+
+  dimension: zd_escalator_pod {
+    type: string
+    sql: ${TABLE}.zd_escalator_pod;;
+    description: "Service Desk: POD of the User who Escalated Zendesk Ticket -
+    label: Zendesk Ticket Escalator POD -
+    Source: JIRA  -customfield_10879-
+    Business Owner: ."
+
+  }
+
+  dimension: zd_escalator_age {
+    type: string
+    sql: ${TABLE}.zd_escalator_age;;
+    description: "Service Desk: Deel Age of the User who Escalated Zendesk Ticket -
+    label: Zendesk Ticket Escalator Deel Age -
+    Source: JIRA  -customfield_10879-
+    Business Owner: ."
+  }
+
+  dimension: all_countries {
+    type: string
+    sql: ${TABLE}.all_countries;;
+    description: "Service Desk: All Countries Multiselect -
+    label: All Countries -
+    Source: JIRA  -customfield_10808 -
+    Business Owner: Mateus Meneghini."
+
+  }
+
+  dimension: ea_redlines {
+    type: string
+    sql: ${TABLE}.ea_redlines;;
+    description: "Service Desk: EA Redlines -
+    label: EA Redlines -
+    Source: JIRA  -customfield_11154 -
+    Business Owner: ."
+
+  }
+
+  dimension: redlining_type {
+    type: string
+    sql: ${TABLE}.redlining_type;;
+    description: "Service Desk:  Custom Categorization for Redlining Type -
+    Source: JIRA  - Many -
+    Business Owner: ."
+
+  }
+
+  dimension: manual_redlines_ea_change_required {
+    type: string
+    sql: ${TABLE}.manual_redlines_ea_change_required ;;
+    description: "Service Desk: Manual Redlines EA Change Required -
+    label: Manual Redlines EA Change Required -
+    Source: JIRA  -customfield_12411 -
+    Business Owner: ."
+
+  }
+
+  dimension: off_platform_redlining_level {
+    type: string
+    sql: ${TABLE}.off_platform_redlining_level ;;
+    description: "Service Desk:  Custom Hardcoded Field to indicate Redliling level (1 - Manual redline request, 2 - EA change required, 3 - Escalated to HRX) -
+    Source: JIRA  - Many -
+    Business Owner: ."
+  }
+
+  dimension: l2_and_l3_main_or_sub_category {
+    type: string
+    sql: ${TABLE}.l2_and_l3_main_or_sub_category ;;
+    description: "Earliest Active SubCategory field inserted within ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611')"
+  }
+
+  dimension: admin_contract_link {
+    type: string
+    sql: ${TABLE}.admin_contract_link;;
+    description: "Service Desk: Admin Contract Link -
+    label: Admin Contract Link -
+    Source: JIRA  -customfield_10678-
+    Business Owner: ."
+
+  }
+
+  dimension: issue_domain {
+    type: string
+    sql: ${TABLE}.issue_domain;;
+    description: " Issue Domain - Inherited from Zendesk escalated Ticket or Manual Input"
+  }
+
+  dimension: customer_tier {
+    type: string
+    sql: ${TABLE}.customer_tier;;
+    description: "Service Desk: Customer Tier -
+    label: Customer Tier -
+    Source: JIRA  -customfield_11253-
+    Business Owner: ."
+
+  }
+
+  dimension: on_hold_on_other_team {
+    type: string
+    sql: ${TABLE}.onhold_on_other_team ;;
+    description: "Service Desk: On Hold on Other team -
+    label: On Hold on Other team -
+    Source: JIRA  -customfield_11025-
+    Business Owner: ."
+
+  }
+
+  dimension: team {
+    type: string
+    sql: ${TABLE}.sop_team ;;
+    description: "Service Desk: SOP Team -
+    label: SOP Team -
+    Source: JIRA  -customfield_12657 -
+    Business Owner: ."
+
+  }
+
+  dimension: escalate_to {
+    type: string
+    sql: ${TABLE}.sop_escalate_to ;;
+    description: "Service Desk: SOP Escalate To -
+    label: SOP Escalate To -
+    Source: JIRA  -customfield_12656 -
+    Business Owner: ."
+
+  }
+
+  dimension: is_this_for_eor_or_gp {
+    type: string
+    sql: ${TABLE}.is_this_for_eor_or_gp;;
+    description: "OSHD Service Desk: Is this for EOR or GP? Output: null, gp or eor-
+    label: OSHD Is this for EOR or GP? -
+    Source: JIRA  -customfield_12469 -
+    Business Owner: ."
+  }
+
+
+
 
   dimension_group: created_day{
     type: time
@@ -20,7 +802,7 @@ view: fact_jira_issues {
     ]
     #convert_tz: no
     #datatype: date
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: ${TABLE}.created_at ;;
     description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends over time."
   }
 
@@ -40,16 +822,9 @@ dimension_group: sla_start_timer{
   ]
   #convert_tz: no
   #datatype: date
-  sql: ${TABLE}."SLA_STARTING_TIMER" ;;
+  sql: ${TABLE}.sla_starting_timer ;;
   description: "Timestamp when the SLA (Service Level Agreement) calculation for an issue started. The field considers the issue creation or latest reopening as the SLA starting timestamp. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue sla starting time over different time intervals and identifying any patterns or trends over time."
 }
-
-  dimension: sla_start_timer_category {
-    type: string
-    label: "SLA Started at Category"
-    sql: ${TABLE}."SLA_STARTING_TIMER_CATEGORY" ;;
-    description: "Defines categories to classify the starting point for Service Level Agreement (SLA). It consider as categories the events that have occurred within the past 30 days  or a separate category for events older than 30 days +"
-  }
 
 
  dimension_group: first_response_time{
@@ -66,8 +841,10 @@ dimension_group: sla_start_timer{
    ]
    #convert_tz: no
    #datatype: date
-   sql: ${TABLE}."FIRST_RESPONSE_TIME" ;;
-   description: "First Response in Ticket used for FRT SLA Calculation"
+   sql: ${TABLE}.first_response_time ;;
+   description: "Service Desk:  1st Comment after SLA_start_timer field started -
+    Source: JIRA  - 1st Comment after coalesce(rs.last_reopening, ji.created_at) -
+    Business Owner: ."
  }
 
   dimension_group: first_assigned {
@@ -84,8 +861,10 @@ dimension_group: sla_start_timer{
     ]
     #convert_tz: no
     #datatype: date
-    sql: ${TABLE}."FIRST_ASSIGNED_AT" ;;
-    description: "Issue First time Assigned Timestamp"
+    sql: ${TABLE}.first_assigned_at ;;
+    description: "Service Desk: First event where field_id = 'Assignee' -
+    Source: JIRA  -assignee field first update from issue_field_history_fields -
+    Business Owner: ."
   }
 
   dimension_group: resolution_day{
@@ -102,7 +881,7 @@ dimension_group: sla_start_timer{
     ]
     #convert_tz: no
     #datatype: date
-    sql: ${TABLE}."RESOLVED_AT" ;;
+    sql: ${TABLE}.resolved_at ;;
     description: "Issue Resolution Timestamp"
   }
 
@@ -120,165 +899,364 @@ dimension_group: sla_start_timer{
     ]
     #convert_tz: no
     #datatype: date
-    sql: ${TABLE}."DUE_DATE" ;;
+    sql: ${TABLE}.due_date ;;
     description: "Issue Due Date Timestamp"
   }
 
-    dimension: id {
-      type: number
-      primary_key: yes
-      sql: ${TABLE}."ISSUE_ID" ;;
-      description: "JIRA Issue Identifier"
-    }
-
-  dimension: parent_id {
-    type: number
-    hidden: yes
-    sql: ${TABLE}."PARENT_ID" ;;
-    description: "JIRA Issue Parent Issue Identifier"
-  }
-
- dimension: issue_project_key {
-   label: "Project Key"
-   type: string
-   sql: ${TABLE}."PROJECT_KEY" ;;
-  description: "JIRA Project Key Identifier"
- }
-
-  dimension: issue_key {
-    label: "Issue Key"
-    type: string
-    sql: ${TABLE}."ISSUE_KEY"  ;;
-    description: "Issue Key identifier in Jira"
-  }
-
-  dimension: fincrime_type_of_review_requested {
-    label: "Fincrime Type of Review Requested"
-    type: string
-    sql: ${TABLE}."FINCRIME_TYPE_OF_REVIEW_REQUESTED"  ;;
-    description: "Categorical field which indicates the type of fincrime review requested on a ticket"
-  }
-
-    dimension: fincrime_type_of_fraud_incident {
-    type: string
-      label: "Fincrime Type of Fraud Incident"
-    sql: ${TABLE}."FINCRIME_TYPE_OF_FRAUD_INCIDENT"  ;;
-    description: "Categorical field which indicates the type of fincrime fraud incident on a ticket"
-  }
-
-  dimension: fincrime_accounts_count {
-    label: "Fincrime Account Count"
-    type: number
-    sql: ${TABLE}."FINCRIME_ACCOUNTS_COUNT"  ;;
-    description: "Numerical field which indicates the number of accounts being reviewed in the ticket"
-  }
 
   dimension: team_name {
       label: "Team Name"
       type: string
-      sql: ${TABLE}."PROJECT_NAME" ;;
+      sql: ${TABLE}.project_name ;;
       description: "Indicates Team/Project Name"
     }
 
-  dimension: priority {
-      label: "Priority"
-      type: string
-      sql: ${TABLE}."PRIORITY" ;;
-      description: "Urgent, high, medium, low or no priority"
-      group_label: "Priority dimensions"
+  dimension_group: was_escalated_at{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.was_escalated_at ;;
+    description: "Escalation timestamp"
   }
 
-  dimension: priority_order {
-      label: "Priority Order"
-      type: string
-      sql: ${TABLE}."PRIORITY_ORDER" ;;
-      description: "1) Urgent, 2) High, 3) Medium, 4) Low, 5) No priority"
-      group_label: "Priority dimensions"
+  dimension_group: epic_start_date_issues{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.epic_child_earliest_start_date ;;
+    description: "Service Desk:  Minimum Start Date in Child Issues for Parent Epic -
+    Source: JIRA  - minimum time a child issue from the epic started  -
+    Business Owner: ."
   }
 
-  dimension: project_category {
-    label: "Priority Category"
+  dimension_group: epic_end_date_issues{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.epic_child_latest_end_date ;;
+    description: "Service Desk:  Maximum End Date in Child Issues for Parent Epic -
+    Source: JIRA  - maximum time a child issue from the epic was closed -
+    Business Owner: ."
+  }
+
+  dimension_group: first_sprint_added_time{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_sprint_added_time ;;
+    description: "Timestamp for The first time an issue was added to a sprint"
+  }
+
+  dimension: story_points {
+    type: number
+    sql: ${TABLE}.story_points ;;
+    description: "Service Desk: Issue Story Points -
+    label: Issue Story Points -
+    Source: JIRA  -customfield_10026-
+    Business Owner: ."
+  }
+
+  dimension: times_reopened {
+    type: number
+    sql: ${TABLE}.times_reopened ;;
+    description: "Service Desk:  Indicates the number of times an Issue was  in Status Reopened -
+    Source: JIRA  -int_jira_deel_changelogs_fields -
+    Business Owner: ."
+  }
+
+  dimension: hs_to_resolution {
+    type: number
+    sql: ${TABLE}.hours_to_resolution ;;
+    description: "Custom calculation for resolved issues: hours between creation until resolved."
+  }
+
+  dimension: days_open {
+    type: number
+    sql: ${TABLE}.days_open  ;;
+    description: "Custom calculation for unresolved issues: days between creation until now."
+  }
+
+  dimension: OPS_SD_SubCategory {
     type: string
-    sql: ${TABLE}."PROJECT_CATEGORY" ;;
-    description: "If project is related to product."
+    sql: ${TABLE}.ops_service_help_desk_subgroup ;;
+  description: "Categorized based on Issue Type"
   }
 
-  dimension: status_category {
-    label: "Status Category"
-    type: string
-    sql: ${TABLE}."STATUS_CATEGORY" ;;
-    description: "To Do, In Progress, Done."
+  dimension: number_of_assignees {
+    type: number
+    sql: ${TABLE}.number_of_assignees  ;;
+    description: "Service Desk:  # of users that have been assigned to the issue -
+    Source: JIRA  -int_jira_deel_changelogs_fields -
+    Business Owner: ."
   }
 
-  dimension: epic_name {
-    label: "Epic Name"
-    type: string
-    sql: ${TABLE}."EPIC_NAME" ;;
-    description: "Epic Issue name"
+  dimension: number_of_comments {
+    type: number
+    sql: ${TABLE}.number_of_comments  ;;
+    description: "Service Desk:  Count Comments after SLA_start_timer field started -
+    Source: JIRA  - Count Comments after coalesce(rs.last_reopening, ji.created_at) -
+    Business Owner: ."
   }
 
-  dimension: epic_key {
-    label: "Epic Key"
+  dimension: oshd_main_or_escalated_type {
     type: string
-    sql: ${TABLE}."EPIC_KEY" ;;
-    description: "Epic key"
+    sql: ${TABLE}.oshd_main_or_escalated_type  ;;
+    description: "Is OSHD main issue or escalated one"
   }
 
-  dimension: top_epic_name {
-    label: "Top Epic Name"
-    type: string
-    sql: ${TABLE}."TOP_EPIC_NAME" ;;
-    description: "Top epic name"
+  dimension: oshd_number_of_escalated_tickets {
+    type: number
+    sql: ${TABLE}.oshd_number_of_escalated_tickets  ;;
+    description: "Custom logic to calculate if an OSHD subtaks escalated(escalated from another team). Number of tickets that has been escalated to other teams"
   }
 
-   dimension: top_epic_key {
-    label: "Top Epic Key"
-    type: string
-    sql: ${TABLE}."TOP_EPIC_KEY" ;;
-    description: "Top epic key"
+  dimension: oshd_duration_min_of_escalated_tickets {
+    type: number
+    sql: ${TABLE}.oshd_duration_min_of_escalated_tickets  ;;
+    description: "Custom logic to calculate the handling duration an OSHD subtaks escalated(escalated from another team).How much time did it take to resolve escalated issues (in minutes)?"
   }
 
-   dimension: top_epic_issue_id {
-    type: string
-    sql: ${TABLE}."TOP_EPIC_ISSUE_ID" ;;
-    description: "Top epic issue id"
+  dimension_group: last_comment_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}.last_comment_date ;;
+    description: "Last Comment Timestamp"
   }
 
-  dimension: epic_issue_id {
-    type: string
-    sql: ${TABLE}."EPIC_ISSUE_ID" ;;
-    description: "Epic / task issue id"
+  dimension_group: last_field_update_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}.last_field_update_date ;;
+    description: "Last Field Update Timestamp"
   }
 
-  dimension: status_name {
+  dimension: fintech_and_connectivity_team {
     type: string
-    sql: ${TABLE}."STATUS_NAME" ;;
-    description: "Open, Escalated, Backlog, To Do, In Progress, Others."
+    sql: ${TABLE}.fintech_and_connectivity_team;;
+    description: "Fintech & Connectivity Teams"
   }
 
-  dimension: issue_type {
+  dimension: fintech_and_connectivity_oshd_tier {
     type: string
-    sql: ${TABLE}."ISSUE_TYPE" ;;
-    description: "Task, Epic, Story, Bug, Others."
+    sql: ${TABLE}.fintech_and_connectivity_oshd_tier;;
+    description: "Fintech & Connectivity OSHD Tier"
   }
 
-  dimension: resolution_comment {
+  dimension: assignees {
     type: string
-    sql: ${TABLE}."RESOLUTION" ;;
-    description: "Comment on resolution"
+    sql: ${TABLE}.assignees ;;
+    description: "Array containing all ever users assigned to the issue at any point in time"
   }
 
-  dimension: assignee {
-    type: string
-    sql: ${TABLE}."ASSIGNEE_NAME" ;;
-    description: "Person Assigned."
+  dimension_group: first_status_update_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week
+    ]
+    sql: ${TABLE}.first_status_update_at ;;
+    description: "Service Desk:  First Status Update Timestamp -
+    Source: JIRA  -First Status update timestamps in int_jira_deel_changelogs -
+    Business Owner: ."
   }
 
-  dimension: team_lead {
+
+  dimension: does_the_fix_require_deployment {
     type: string
-    sql: ${TABLE}."LEAD_NAME" ;;
-    description: "Assignee Lead."
+    sql: ${TABLE}.does_the_fix_require_deployment ;;
+  description: "OSHD Service Desk: Does this Fix the required deployment -
+  label: Does this Fix the required deployment -
+  Source: JIRA  -customfield_11226 -
+  Business Owner: ."
   }
+
+  dimension: was_escalated_to_enginnering {
+    label: "Was Escalated to Engineering"
+    type: yesno
+    sql: ${TABLE}.label_was_escalated_to_engineering;;
+    description: "Service Desk:  Yes if is escalated-engineering inside JIRA (Issue has tag escalated-engineering) -
+    Source: JIRA  - label escalated-engineering in issue_multiselect_history -
+    Business Owner: ."
+  }
+
+  dimension: was_escalated_to_fintechops {
+    label: "Was Escalated to Fintechops"
+    type: yesno
+    sql: ${TABLE}.label_was_escalated_to_fintechops;;
+    description: "Service Desk:  Yes if is escalated-fintech-ops inside JIRA (Issue has tag escalated-fintech-ops) -
+    Source: JIRA  - label escalated-fintech-ops in issue_multiselect_history -
+    Business Owner: ."
+  }
+
+  dimension: was_escalated_to_techops {
+    label: "Was Escalated to Techops"
+    type: yesno
+    sql: ${TABLE}.label_was_escalated_to_techops;;
+    description: "Service Desk:  Yes if is escalated-tech-ops inside JIRA (Issue has tag escalated-tech-ops) -
+    Source: JIRA  - label escalated-tech-ops in issue_multiselect_history -
+    Business Owner: ."
+  }
+
+  dimension: was_reopened {
+    label: "Was Reopened"
+    type: yesno
+    sql: ${TABLE}.label_was_reopened;;
+    description: "Service Desk:  Yes if is Reopened inside JIRA (Issue has tag Reopened) -
+    Source: JIRA  - label reopened in issue_multiselect_history -
+    Business Owner: ."
+  }
+
+  dimension: is_oshd_related_to_gp_onboarding_hris {
+    label: "Is it related to GP Onboarding Integration (HRIS)?"
+    type: yesno
+    sql: ${TABLE}.is_oshd_related_to_gp_onboarding_hris = 'Yes';;
+    description: "Service Desk: Value inserted in OSHD form to flag issues related to GP Onboarding -
+    label: Is this request related to GP Onboarding Integration (HRIS)? -
+    Source: JIRA  -customfield_13819-
+    Business Owner: ."
+  }
+
+  dimension: is_oshd_request_related_to_zd_ticket {
+    label: "Is this request related to Zendesk ticket?"
+    type: yesno
+    sql: ${TABLE}.is_oshd_request_related_to_zd_ticket = 'Yes';;
+    description: "Service Desk: Value inserted in OSHD form to flag issues related to a Zendesk Ticket -
+    label: Is this request related to Zendesk ticket? -
+    Source: JIRA  -customfield_10429-
+    Business Owner: ."
+  }
+
+  dimension: oshd_select_type_of_ticket {
+    label: "Select type of ticket:(Bug or Product Request)"
+    type: string
+    sql: ${TABLE}.oshd_select_type_of_ticket;;
+    description: "Service Desk: Select Ticket Type: Bug or Product Request -
+                  label: Please select type of ticket -
+                  Source: JIRA  -customfield_13923-
+                  Business Owner: Eugene Shulitskyi."
+  }
+
+
+  dimension: amount_to_be_refunded {
+    type: string
+    sql: ${TABLE}.amount_to_be_refunded ;;
+    description: "Service Desk: Amount to be Refunded -
+    label: Amount to be Refunded -
+    Source: JIRA  -customfield_10745-
+    Business Owner: ."
+  }
+
+
+  dimension: is_l3_escalated {
+    type: yesno
+    sql: ${TABLE}.is_l3_escalated;;
+    description: " Service Desk:  Yes if is escalated-l3 inside JIRA (Issue has tag escalated-l3) -
+    Source: JIRA  - label escalated-l3 in issue_multiselect_history -
+    Business Owner: ."
+  }
+
+  dimension: is_customer_request {
+    type: yesno
+    sql: ${TABLE}.is_customer_request;;
+    description: "Service Desk: True if it is a Customer Request -
+    label: Is Customer Request? -
+    Source: JIRA  -customfield_10732 -
+    Business Owner: ."
+  }
+
+  dimension: escalation_onhold_on_other_team {
+    type: string
+    group_label: "L3 Escalations"
+    sql: ${TABLE}.escalation_onhold_on_other_team ;;
+    description: "Service Desk: Escalation On Hold on Other team -
+    label: Escalation On Hold on Other team  -
+    Source: JIRA  -customfield_11145-
+    Business Owner: ."
+  }
+
+  dimension: was_ever_onhold_on_3rd_party  {
+    type: yesno
+    sql:  ${TABLE}.was_ever_onhold_on_3rd_party;;
+    description: "Service Desk: Yes if issue was ever on-hold on 3rd party (Escalated to NIUM) = (when customfield_11025 = 3rd Party) -
+    Source: JIRA  -customfield_11025 from issue_field_history_fields -
+    Business Owner: ."
+  }
+
+  dimension: was_ever_on_3rd_party_enquiry_status  {
+    type: yesno
+    sql:  ${TABLE}.was_ever_on_3rd_party_enquiry_status;;
+    description: "Service Desk:  Yes if issue was ever on 'Enquiry' Status (Escalated to PSP) -
+    Source: JIRA  -int_jira_deel_changelogs_fields -
+    Business Owner: .."
+  }
+
+  dimension: count_linked_hoesd_issues {
+    type: number
+    sql: ${TABLE}.count_linked_hoesd_issues ;;
+    description: "Service Desk:  How many HOESD tickets are linked to the issue? -
+    Source: JIRA  - count aggregated of  project key = 'HOESD' in linked issues -
+    Business Owner: ."
+  }
+
+  dimension: has_linked_hoesd_issues {
+    type: yesno
+    sql: ${TABLE}.has_linked_hoesd_issues ;;
+    description: "Service Desk:  Flag (Y/N) - are there any linked HOESD issues? -
+    Source: JIRA  - Flag if any of  project key = 'HOESD' in linked issues -
+    Business Owner: ."
+  }
+
+  dimension: is_reporter_team_employee_experience {
+    type: yesno
+    sql: ${TABLE}.is_reporter_team_employee_experience ;;
+    description: "True if Reporter is from EX group"
+}
+
+########################
+#---   DEEL ORg Chart--#
+########################
 
   dimension: assignee_department {
     label: "Assignee Department"
@@ -302,339 +1280,6 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.assignee_direct_manager_name ;;
     description: "Direct Manager Name defined in the Deel platform"
-  }
-
-  dimension: project_name {
-    type: string
-    sql: ${TABLE}."PROJECT_NAME" ;;
-    description: "Project Name defined in JIRA."
-  }
-
-  dimension: issue_category {
-    type: string
-    sql: ${TABLE}."ISSUE_CATEGORY";;
-    description: "Issue Category defined in JIRA."
-  }
-
-  dimension: issue_description {
-    type: string
-    sql: ${TABLE}."ISSUE_DESCRIPTION";;
-    description: "Issue description"
-  }
-
-  dimension: issue_summary {
-    type: string
-    sql: ${TABLE}."ISSUE_SUMMARY";;
-    description: "Issue Summary"
-  }
-
-  dimension: bug_discovered_on {
-    type: string
-    sql: ${TABLE}."BUG_DISCOVERED_ON";;
-    description: "Indicates the environment where the bug was found"
-  }
-
-  dimension_group: was_escalated_at{
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."WAS_ESCALATED_AT" ;;
-    description: "Escalation timestamp"
-  }
-
-  dimension_group: epic_start_date_issues{
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."EPIC_CHILD_EARLIEST_START_DATE" ;;
-    description: "The first time an epic issue was picked up"
-  }
-
-  dimension_group: epic_end_date_issues{
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."EPIC_CHILD_LATEST_END_DATE" ;;
-    description: "The last time an epic issue was closed"
-  }
-
-  dimension_group: first_sprint_added_time{
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_SPRINT_ADDED_TIME" ;;
-    description: "The first time an issue was added to a sprint"
-  }
-
-  dimension: story_points {
-    type: number
-    sql: ${TABLE}."STORY_POINTS" ;;
-    description: "Story Points assigned to the Issue"
-  }
-
-  dimension: times_reopened {
-    type: number
-    sql: ${TABLE}."TIMES_REOPENED" ;;
-    description: "Indicates the number of times an Issue was Reoponed"
-  }
-
-  dimension: hs_to_resolution {
-    type: number
-    sql: ${TABLE}."HOURS_TO_RESOLUTION" ;;
-    description: "Hours from ticket creation to resolution"
-  }
-
-  dimension: client_name_requester {
-    type: string
-    sql: ${TABLE}."CLIENT_NAME_REQUESTER"  ;;
-    description: "Client name of the requester from Legal Customfield"
-  }
-
-  dimension: legal_request_type {
-    type: string
-    sql: ${TABLE}."LEGAL_REQUEST_TYPE"  ;;
-    description: "Type of request from Legal Customfield"
-  }
-
-  dimension: days_open {
-    type: number
-    sql: ${TABLE}."DAYS_OPEN"  ;;
-    description: "# of days since ticket was created"
-  }
-
-  dimension: region_legal {
-    type: string
-    sql: ${TABLE}."ASSIGNED_REGION_LEGAL"  ;;
-    description: "Ticket Region from Legal Customfield"
-  }
-
-  dimension: created_date_category {
-    type: string
-    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
-    description: "Creation Date for the last 30days or 30 days +"
-  }
-
-    dimension: contractor_email {
-    type: string
-    sql: ${TABLE}."CONTRACTOR_EMAIL" ;;
-    description: "Contractor email defined inside the Issue"
-  }
-
-  dimension: OPS_SD_SubCategory {
-    type: string
-    sql: ${TABLE}."OPS_SERVICE_HELP_DESK_SUBGROUP" ;;
-  description: "Categorized based on Issue Type"
-  }
-
-  dimension: team_owning_the_request {
-    type: string
-    sql: ${TABLE}."TEAM_OWNING_THE_REQUEST" ;;
-    description: "Team Owner defined inside Issue"
-  }
-
-  dimension: number_of_assignees {
-    type: number
-    sql: ${TABLE}."NUMBER_OF_ASSIGNEES"  ;;
-    description: "# of users that have been assigned to the issue"
-  }
-
-  dimension: number_of_comments {
-    type: number
-    sql: ${TABLE}."NUMBER_OF_COMMENTS"  ;;
-    description: "# of comments on jira issue"
-  }
-
-  dimension: oshd_main_or_escalated_type {
-    type: string
-    sql: ${TABLE}."OSHD_MAIN_OR_ESCALATED"  ;;
-    description: "Is OSHD main issue or escalated one"
-  }
-
-  dimension: oshd_number_of_escalated_tickets {
-    type: number
-    sql: ${TABLE}."OSHD_NUMBER_OF_ESCALATED_TICKETS"  ;;
-    description: "Number of tickets that has been escalated to other teams"
-  }
-
-  dimension: oshd_duration_min_of_escalated_tickets {
-    type: number
-    sql: ${TABLE}."OSHD_DURATION_MIN_OF_ESCALATED_TICKETS"  ;;
-    description: "How much time did it take to resolve escalated issues (in minutes)?"
-  }
-
-  dimension_group: last_comment_date {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date
-    ]
-    #convert_tz: no
-    #datatype: date
-    sql: ${TABLE}."LAST_COMMENT_DATE" ;;
-    description: "Last Comment Timestamp"
-  }
-
-  dimension_group: last_field_update_date {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date
-    ]
-    #convert_tz: no
-    #datatype: date
-    sql: ${TABLE}."LAST_FIELD_UPDATE_DATE" ;;
-    description: "Last Field Update Timestamp"
-  }
-
-  dimension: oshd_tier {
-    type: string
-    sql: ${TABLE}."OSHD_TIER" ;;
-    description: "Indicates the tier of an OSHD ticket."
-  }
-
-  dimension: oshd_subcategory {
-    type: string
-    sql: ${TABLE}."OSHD_SUBCATEGORY" ;;
-    description: "Indicates the type of request from OSHD subcategory customfield."
-  }
-
-  dimension: oshd_subcategory_2 {
-    type: string
-    sql: ${TABLE}."OSHD_SUBCATEGORY_2" ;;
-    description: "Indicates the type of request from OSHD subcategory 2 customfield - level below subcategory."
-  }
-
-  dimension: oshd_request_type {
-    type: string
-    sql: ${TABLE}."OSHD_REQUEST_TYPE2" ;;
-    description: "Indicates the request type of Jira ticket."
-  }
-
-  dimension: oshd_gap_type {
-    type: string
-    sql: ${TABLE}."OSHD_GAP_TYPE" ;;
-    description: "Indicates the type of gap - product, ops, knowledge or none that keeps agent from resolving the ticket."
-  }
-
-  dimension: oshd_is_bug {
-    type: string
-    sql: ${TABLE}."OSHD_IS_BUG" ;;
-  description: "Field in OSHD to determine if issue is a Bug"
-  }
-
-  dimension: fintech_and_connectivity_team {
-    type: string
-    sql: ${TABLE}."FINTECH_AND_CONNECTIVITY_TEAM";;
-    description: "Fintech & Connectivity Teams"
-  }
-
-  dimension: fintech_and_connectivity_oshd_tier {
-    type: string
-    sql: ${TABLE}."FINTECH_AND_CONNECTIVITY_OSHD_TIER";;
-    description: "Fintech & Connectivity OSHD Tier"
-  }
-
-  dimension: incorrectly_requested_where_should_have_been_created_instead {
-    label: "Incorrectly Requested - Which Team should have received it instead"
-    type: string
-    sql: ${TABLE}."INCORRECTLY_REQUESTED" ;;
-    description: "When ticket is declined, indicates to which team should have been requested instead"
-  }
-
-  dimension: corresponding_type_of_this_request {
-    type: string
-    sql: ${TABLE}."CORRESPONDING_TYPE_OF_THIS_REQUEST" ;;
-    description: "Type of Request defined in Issue"
-  }
-
-  dimension: decline_reason {
-    type: string
-    sql: ${TABLE}."DECLINE_REASON" ;;
-  description: "Reason for Declining the issue"
-  }
-
-  dimension: high_value {
-    type: string
-    sql: ${TABLE}."HIGH_VALUE" ;;
-  description: "Value: Internal or External"
-  }
-
-  dimension: assignees {
-    type: string
-    sql: ${TABLE}."ASSIGNEES" ;;
-    description: "List of all assignees the Issue Had"
-  }
-
-  dimension_group: first_status_update_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week
-    ]
-    sql: ${TABLE}."FIRST_STATUS_UPDATE_AT" ;;
-    description: "First Status Update Timestamp"
-  }
-
-  dimension: first_status_update {
-    type: string
-    sql: ${TABLE}."FIRST_STATUS_UPDATE" ;;
-    description: "First Status selected"
-  }
-
-  dimension: first_status_updated_by_user {
-    type: string
-    sql: ${TABLE}."FIRST_STATUS_UPDATED_BY_USER" ;;
-    description: "User who selected the first Status"
-  }
-
-  dimension: last_status_updated_by_user {
-    type: string
-    sql: ${TABLE}."LAST_STATUS_UPDATED_BY_USER" ;;
-    description: "User who selected the Last Status"
-  }
-
-  dimension: reporter {
-    type: string
-    sql: ${TABLE}."REPORTER_NAME" ;;
-    description: "Reporter Name"
-  }
-
-  dimension: reporter_email {
-    type: string
-    sql: ${TABLE}."REPORTER_EMAIL" ;;
-    description: "Reporter Email"
   }
 
   dimension: reporter_department {
@@ -661,51 +1306,95 @@ dimension_group: sla_start_timer{
     description: "Reporter Direct Manager Name defined in the Deel platform"
   }
 
-  # Dummy fields added so that a single dashboard can be used to filter by 3 different user types
-  dimension: reporter_dummy1 {
-    type: string
-    hidden:  yes
-    sql: ${TABLE}."REPORTER_NAME" ;;
-  }
+######################
+#---   SLAs       --#
+######################
 
-  dimension: reporter_dummy2 {
-    type: string
-    hidden:  yes
-    sql: ${TABLE}."REPORTER_NAME" ;;
-  }
-  # ----------------------------------------
-  # ----------------------------------------
-
-  dimension: reporter_groups {
-    type: string
-    sql: ${TABLE}."REPORTER_GROUPS" ;;
-    description: "All Groups Reporter Belongs To"
-  }
-
-  dimension:   is_reporter_team_employee_experience {
+  dimension: is_coreops_sla_response_breached {
     type: yesno
-    sql: ${TABLE}."IS_REPORTER_EMPLOYEE_EXPERIENCE" ;;
-    description: "Yes if Reporter is from EX group"
+    label: "SLA CoreOps - Is time to response breached?"
+    group_label: "SLAs - Core OPS"
+    sql: ${TABLE}.is_coreops_sla_response_breached;;
+    description: "Calculate if ticket first response SLA is breached."
   }
 
-  dimension: ops_sd_country {
-    type: string
-    sql: ${TABLE}."OSHD_COUNTRY" ;;
-    description: "Merged Country field for all OPS SD (COHD, OSHD)"
+  dimension: is_coreops_sla_resolution_breached {
+    type: yesno
+    label: "SLA CoreOps - Is time to resolution breached?"
+    group_label: "SLAs - Core OPS"
+    sql: ${TABLE}.is_coreops_sla_resolution_breached;;
+    description: "Calculate if ticket time to resolution SLA is breached."
   }
 
-  dimension: customer_size {
-    type: string
-    sql: ${TABLE}.customer_size ;;
-    description: "Customer_size, JIRA customfield customfield_11306"
+  dimension: is_any_coreops_sla_breached {
+    type: yesno
+    label: "SLA CoreOps - Is any SLA breached?"
+    group_label: "SLAs - Core OPS"
+    sql: ${TABLE}.is_any_coreops_sla_breached;;
+    description: "Calculate if any CoreOps SLA is breached."
   }
+
+  dimension_group: target_end {
+    type: time
+    timeframes: [
+      raw,
+      date
+    ]
+    sql: ${TABLE}.sla_target_end ;;
+    description: "Service Desk: SLA Target End -
+    label: SLA Target End -
+    Source: JIRA  -customfield_10023-
+    Business Owner: ."
+  }
+
+######################
+#---   FinCrime SD --#
+######################
+
+
+  dimension: fincrime_type_of_review_requested {
+    label: "Fincrime Type of Review Requested"
+    type: string
+    sql: ${TABLE}.fincrime_type_of_review_requested  ;;
+    description: "FNCRM Desk: Categorical field which indicates the type of fincrime review requested on a ticket -
+    label: Fincrime Type of Review Requested -
+    Source: JIRA  -customfield_10652 or customfield_11055-
+    Business Owner: raunaq.sawhney@deel.com."
+  }
+
+  dimension: fincrime_type_of_fraud_incident {
+    type: string
+    label: "Fincrime Type of Fraud Incident"
+    sql: ${TABLE}.fincrime_type_of_review_requested  ;;
+    description: "FNCRM Desk: Categorical field which indicates the type of fincrime fraud incident on a ticket -
+    label: Fincrime Account Count -
+    Source: JIRA  -customfield_11167-
+    Business Owner: raunaq.sawhney@deel.com."
+  }
+
+  dimension: fincrime_accounts_count {
+    label: "Fincrime Account Count"
+    type: number
+    sql: ${TABLE}.fincrime_accounts_count  ;;
+    description: "FNCRM Desk: Numerical field which indicates the number of accounts being reviewed in the ticket -
+    label: Fincrime Account Count -
+    Source: JIRA  -customfield_10667-
+    Business Owner: raunaq.sawhney@deel.com."
+  }
+
+######################
+#---EOR Compliance---#
+######################
 
   dimension: eor_compliance_team {
     group_label: "EOR Compliance Team"
     label: "EC Team"
     type: string
     sql: ${TABLE}.ec_team ;;
-    description: "EC Team for EC Project, JIRA customfield customfield_13780. Owner: Karl Hellström"
+    description: "Service Desk: EOR Compliance Team for EC project-
+    label: EOR COmpliance Team -
+    Source: JIRA  -customfield_13780-
+    Business Owner: Karl Hellström."
   }
 
   dimension: ec_legal_watch_team {
@@ -714,9 +1403,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_legal_watch_team ;;
     description: "EC Project: Legal Watch - Team -
-                  label: Legal Watch - Team -
-                  Source: JIRA  - customfield_13790 -
-                  Business Owner: tiago@deel.com."
+    label: Legal Watch - Team -
+    Source: JIRA  - customfield_13790 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_kt_due_date {
@@ -725,9 +1414,9 @@ dimension_group: sla_start_timer{
     type: date
     sql: ${TABLE}.ec_kt_due_date ;;
     description: "EC Project: Due Date for Knowledge Team -
-                  label: Due Date for Knowledge Team -
-                  Source: JIRA  - customfield_13977 -
-                  Business Owner: tiago@deel.com."
+    label: Due Date for Knowledge Team -
+    Source: JIRA  - customfield_13977 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_cfm_due_date {
@@ -736,9 +1425,9 @@ dimension_group: sla_start_timer{
     type: date
     sql: ${TABLE}.ec_cfm_due_date ;;
     description: "EC Project: Due Date for CFM -
-                  label: Due Date for CFM -
-                  Source: JIRA  - customfield_13976 -
-                  Business Owner: tiago@deel.com."
+    label: Due Date for CFM -
+    Source: JIRA  - customfield_13976 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_prm_due_date {
@@ -747,9 +1436,9 @@ dimension_group: sla_start_timer{
     type: date
     sql: ${TABLE}.ec_prm_due_date ;;
     description: "EC Project: Due Date for Payroll Review -
-                  label: Due Date for Payroll Review -
-                  Source: JIRA  - customfield_13974 -
-                  Business Owner: tiago@deel.com."
+    label: Due Date for Payroll Review -
+    Source: JIRA  - customfield_13974 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_legal_due_date {
@@ -758,9 +1447,9 @@ dimension_group: sla_start_timer{
     type: date
     sql: ${TABLE}.ec_legal_due_date ;;
     description: "EC Project: Due Date for Legal -
-                  label: Due Date for Legal -
-                  Source: JIRA  - customfield_13975 -
-                  Business Owner: tiago@deel.com."
+    label: Due Date for Legal -
+    Source: JIRA  - customfield_13975 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_hrx_due_date {
@@ -769,9 +1458,9 @@ dimension_group: sla_start_timer{
     type: date
     sql: ${TABLE}.ec_hrx_due_date ;;
     description: "EC Project: Due Date for HRX -
-                  label: Due Date for HRX -
-                  Source: JIRA  - customfield_13973 -
-                  Business Owner: tiago@deel.com."
+    label: Due Date for HRX -
+    Source: JIRA  - customfield_13973 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_effective_date {
@@ -780,9 +1469,9 @@ dimension_group: sla_start_timer{
     type: date
     sql: ${TABLE}.ec_effective_date ;;
     description: "EC Project: Effective Date -
-                  label: Effective Date -
-                  Source: JIRA  - customfield_13805 -
-                  Business Owner: tiago@deel.com."
+    label: Effective Date -
+    Source: JIRA  - customfield_13805 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_what_is_the_update {
@@ -791,9 +1480,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_what_is_the_update ;;
     description: "EC Project: Legal Watch - What is the update? -
-                  label: Legal Watch - What is the update? -
-                  Source: JIRA  - customfield_13800 -
-                  Business Owner: tiago@deel.com."
+    label: Legal Watch - What is the update? -
+    Source: JIRA  - customfield_13800 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_what_should_we_do {
@@ -802,9 +1491,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_what_should_we_do ;;
     description: "EC Project: Legal Watch - What should we do about this? -
-                  label: Legal Watch - What should we do about this? -
-                  Source: JIRA  - customfield_13803 -
-                  Business Owner: tiago@deel.com."
+    label: Legal Watch - What should we do about this? -
+    Source: JIRA  - customfield_13803 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_what_is_the_source {
@@ -813,9 +1502,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_what_is_the_source ;;
     description: "EC Project: Legal Watch - What is the source? -
-                  label: Legal Watch - What is the source? -
-                  Source: JIRA  - customfield_13801 -
-                  Business Owner: tiago@deel.com."
+    label: Legal Watch - What is the source? -
+    Source: JIRA  - customfield_13801 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_checklist {
@@ -824,9 +1513,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_checklist ;;
     description: "EC Project: Checklist -
-                  label: Checklist -
-                  Source: JIRA  - customfield_10496-
-                  Business Owner: tiago@deel.com."
+    label: Checklist -
+    Source: JIRA  - customfield_10496-
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_product_line_affected {
@@ -835,9 +1524,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_product_line_affected ;;
     description: "EC Project: Legal Watch - What Product Lines does this affect? -
-                  label: Legal Watch - What Product Lines does this affect? -
-                  Source: JIRA  - customfield_13802 -
-                  Business Owner: tiago@deel.com."
+    label: Legal Watch - What Product Lines does this affect? -
+    Source: JIRA  - customfield_13802 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_legal_responsible {
@@ -846,9 +1535,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_legal_responsible ;;
     description: "EC Project: Legal Responsible -
-                  label: Legal Responsible -
-                  Source: JIRA  - customfield_13318 -
-                  Business Owner: tiago@deel.com."
+    label: Legal Responsible -
+    Source: JIRA  - customfield_13318 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_hrx_responsible {
@@ -857,9 +1546,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_hrx_responsible ;;
     description: "EC Project: HRX Responsible -
-                  label: HRX Responsible -
-                  Source: JIRA  - customfield_12524 -
-                  Business Owner: tiago@deel.com."
+    label: HRX Responsible -
+    Source: JIRA  - customfield_12524 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_prm_responsible {
@@ -868,9 +1557,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_prm_responsible ;;
     description: "EC Project: PRM Responsible -
-                  label: PRM Responsible -
-                  Source: JIRA  - customfield_11189 -
-                  Business Owner: tiago@deel.com."
+    label: PRM Responsible -
+    Source: JIRA  - customfield_11189 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_cfm_responsible {
@@ -879,9 +1568,9 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_cfm_responsible ;;
     description: "EC Project: CFM Responsible -
-                  label: CFM Responsible -
-                  Source: JIRA  - customfield_11188 -
-                  Business Owner: tiago@deel.com."
+    label: CFM Responsible -
+    Source: JIRA  - customfield_11188 -
+    Business Owner: tiago@deel.com."
   }
 
   dimension: ec_kt_responsible {
@@ -890,268 +1579,17 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.ec_kt_responsible ;;
     description: "EC Project: Knowledge Team Responsible -
-                  label: Knowledge Team Responsible -
-                  Source: JIRA  - customfield_13984 -
-                  Business Owner: tiago@deel.com."
-  }
-
-  dimension: goisd_additional_score_1 {
-    group_label: "GOISD"
-    label: "Additional Score 1"
-    type: number
-    value_format: "0.00\%"
-    sql: ${TABLE}.goisd_additional_score_1 ;;
-    description: "GSC Service Desk: Additional Score 1 -
-                  label: Additional Score 1 -
-                  Source: JIRA  - customfield_14092 -
-                  Business Owner: abdur.siddiqui@deel.com."
-  }
-
-  dimension: goisd_additional_score_2{
-    group_label: "GOISD"
-    label: "Additional Score 2"
-    type: number
-    value_format: "0.00\%"
-    sql: ${TABLE}.goisd_additional_score_2 ;;
-    description: "GSC Service Desk: Additional Score 2 -
-                  label: Additional Score 2 -
-                  Source: JIRA  - customfield_14095 -
-                  Business Owner: abdur.siddiqui@deel.com."
-  }
-
-  dimension: goisd_pto_start_date{
-    group_label: "GOISD"
-    label: "PTO Start Date"
-    type: date
-    sql: ${TABLE}.goisd_pto_start_date ;;
-    description: "GOISD Service Desk: PTO Start Date -
-                  label: GOISD - PTO Start Date -
-                  Source: JIRA  - customfield_14025 -
-                  Business Owner: marta.zyla@deel.com."
-  }
-
-  dimension: goisd_pto_end_date{
-    group_label: "GOISD"
-    label: "PTO End Date"
-    type: date
-    sql: ${TABLE}.goisd_pto_end_date ;;
-    description: "GOISD Service Desk: PTO End Date -
-                  label: GOISD - PTO End Date -
-                  Source: JIRA  - customfield_14026 -
-                  Business Owner: marta.zyla@deel.com."
-  }
-
-  dimension: goisd_pto_days_requested{
-    group_label: "GOISD"
-    label: "Number of days requested"
-    type: number
-    sql: ${TABLE}.goisd_pto_days_requested ;;
-    description: "GOISD Service Desk: Total number of days requested -
-                  label: GOISD - Total number of days requested -
-                  Source: JIRA  - customfield_14028 -
-                  Business Owner: marta.zyla@deel.com."
-  }
-
-  dimension: goisd_pto_category{
-    group_label: "GOISD"
-    label: "PTO Category"
-    type: string
-    sql: ${TABLE}.goisd_pto_category ;;
-    description: "GOISD Service Desk: PTO Category -
-                  label: GOISD - PTO Category -
-                  Source: JIRA  - customfield_14027 -
-                  Business Owner: marta.zyla@deel.com."
+    label: Knowledge Team Responsible -
+    Source: JIRA  - customfield_13984 -
+    Business Owner: tiago@deel.com."
   }
 
 
-  dimension: employment_country {
-    type: string
-    sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
-    description: "Employment Country Customfield"
-  }
+  ###########################
+  #---Global Service DESK---#
+  ###########################
 
-  dimension: withdrawal_provider {
-    type: string
-    sql: ${TABLE}."WITHDRAWAL_PROVIDER" ;;
-    description: "Withdrawal Provider - JIRA Project Customfield"
-  }
-
-  dimension: eor_main_category {
-    type: string
-    sql: ${TABLE}."EOR_MAIN_CATEGORY" ;;
-    description: "EOR Main Category - JIRA Project Customfield"
-  }
-
-  dimension: withdrawal_currency {
-    type: string
-    sql: ${TABLE}."WITHDRAWAL_CURRENCY" ;;
-    description: "Withdrawal Currency - JIRA Project Customfield"
-  }
-
-  dimension: what_is_lacking_escalation_reason {
-    type: string
-    sql: ${TABLE}."WHAT_IS_LACKING_ESCALATION_REASON" ;;
-  description: "What is Lacking Escalation Reason - JIRA Project Customfield"
-  }
-
-  dimension: what_is_lacking_author_name {
-    type: string
-    sql: ${TABLE}."WHAT_IS_LACKING_AUTHOR_NAME" ;;
-    description: "User who completed What is Lacking - JIRA Project Customfield"
-  }
-
-  dimension: what_type_of_access_is_required {
-    type: string
-    sql: ${TABLE}."WHAT_TYPE_OF_ACCESS_IS_REQUIRED" ;;
-    description: "What Type of Access is Required - JIRA Project Customfield"
-  }
-
-  dimension: what_type_of_access_is_required_author_name {
-    type: string
-    sql: ${TABLE}."WHAT_TYPE_OF_ACCESS_IS_REQUIRED_AUTHOR_NAME" ;;
-    description: "User who Compelted What Type of Access is Required - JIRA Project Customfield"
-  }
-
-  dimension: reasons_for_handover {
-    type: string
-    sql: ${TABLE}."REASONS_FOR_HANDOVER" ;;
-  description: "Reasons for Handover - JIRA Project Customfield"
-
-  }
-
-  dimension: reasons_for_handover_author_name {
-    type: string
-    sql: ${TABLE}."REASONS_FOR_HANDOVER_AUTHOR_NAME" ;;
-  description: "User who completed Reasons for Handover - JIRA Project Customfield"
-  }
-
-  dimension: payroll_product_area {
-    type: string
-    sql: ${TABLE}."PAYROLL_PRODUCT_AREA" ;;
-  description: "Payroll Product Area - JIRA Project Customfield"
-  }
-
-  dimension: global_payroll_area {
-    type: string
-    sql: ${TABLE}."GLOBAL_PAYROLL_AREA" ;;
-    description: "Global Payroll Area - JIRA Project Customfield"
-  }
-
-  dimension: main_category_global_payroll {
-    type: string
-    sql: ${TABLE}."MAIN_CATEGORY_GLOBAL_PAYROLL" ;;
-  description: "Main Category Global Payroll - JIRA Project Customfield"
-  }
-
-  dimension: does_the_fix_require_deployment {
-    type: string
-    sql: ${TABLE}."DOES_THE_FIX_REQUIRE_DEPLOYMENT" ;;
-  description: "Main Category Global Payroll - JIRA Project Customfield"
-  }
-
-  dimension: was_escalated_to_enginnering {
-    label: "Was Escalated to Engineering"
-    type: yesno
-    sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_ENGINEERING";;
-    description: "Yes When ticket labeled as escalated to Engineering Team"
-  }
-
-  dimension: was_escalated_to_fintechops {
-    label: "Was Escalated to Fintechops"
-    type: yesno
-    sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_FINTECHOPS";;
-    description: "Yes When ticket labeled as escalated to Fintechops"
-  }
-
-  dimension: was_escalated_to_techops {
-    label: "Was Escalated to Techops"
-    type: yesno
-    sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_TECHOPS";;
-    description: "Yes When ticket labeled as escalated to Techops"
-  }
-
-  dimension: was_reopened {
-    label: "Was Reopened"
-    type: yesno
-    sql: ${TABLE}."LABEL_WAS_REOPENED";;
-    description: "Yes when ticket labeled as re-opened"
-  }
-
-  dimension: is_oshd_related_to_gp_onboarding_hris {
-    label: "Is it related to GP Onboarding Integration (HRIS)?"
-    type: yesno
-    sql: ${TABLE}."IS_OSHD_RELATED_TO_GP_ONBOARDING_HRIS" = 'Yes';;
-    description: "Value inserted in OSHD form to flag issues related to GP Onboarding- JIRA customfield_13819"
-  }
-
-  dimension: is_oshd_request_related_to_zd_ticket {
-    label: "Is this request related to Zendesk ticket?"
-    type: yesno
-    sql: ${TABLE}."IS_OSHD_REQUEST_RELATED_TO_ZD_TICKET" = 'Yes';;
-    description: "Value inserted in OSHD form to flag issues related to a Zendesk Ticket- JIRA customfield_10429"
-  }
-
-  dimension: oshd_select_type_of_ticket {
-    label: "Select type of ticket:(Bug or Product Request)"
-    type: string
-    sql: ${TABLE}.oshd_select_type_of_ticket;;
-    description: "Service Desk: Select Ticket Type: Bug or Product Request -
-                  label: Please select type of ticket -
-                  Source: JIRA  -customfield_13923-
-                  Business Owner: Eugene Shulitskyi."
-  }
-
-
-
-  dimension: contractor_name {
-    type: string
-    sql: ${TABLE}."CONTRACTOR_NAME" ;;
-    description: "Contractor Name - JIRA Project Customfield"
-  }
-
-  dimension: amount_to_be_refunded {
-    type: string
-    sql: ${TABLE}."AMOUNT_TO_BE_REFUNDED" ;;
-    description: "Amount to be Refunded - JIRA Project Customfield"
-  }
-
-  dimension: deel_user_profile_id {
-    type: string
-    sql: ${TABLE}."DEEL_USER_PROFILE_ID" ;;
-    description: "Deel User Profile ID - JIRA Project Customfield"
-  }
-
-  dimension: admin_link_to_the_profile {
-    type: string
-    sql: ${TABLE}."ADMIN_LINK_TO_THE_PROFILE" ;;
-    description: "Admin Link to the profile ID - JIRA Project Customfield"
-    link: {
-      label: "Go to admin"
-      url: "{{ value }}"
-    }
-
-  }
-
-  dimension: product_line_assignment {
-    type: string
-    sql: ${TABLE}."PRODUCT_LINE_ASSIGNMENT";;
-    description: "Product Line Assignement - JIRA Project Customfield"
-
-  }
-
-  dimension: payroll_month {
-    type: string
-    sql: ${TABLE}."PAYROLL_MONTH";;
-  description: "Payroll Month - JIRA Project Customfield"
-  }
-
-  dimension: payroll_year {
-    type: string
-    sql: ${TABLE}."PAYROLL_YEAR";;
-  description: "Payroll Year - JIRA Project Customfield"
-  }
-
-   dimension: gsc_okr_type {
+  dimension: gsc_okr_type {
     type: string
     label: "OKR Type"
     group_label: "GSC"
@@ -1333,36 +1771,132 @@ dimension_group: sla_start_timer{
   }
 
 
-
-  dimension: was_this_false_alarm {
-    type: string
-    sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;
-    description: "Was this False Alarm - JIRA Project Customfield"
+  dimension: goisd_additional_score_1 {
+    group_label: "GOISD"
+    label: "Additional Score 1"
+    type: number
+    value_format: "0.00\%"
+    sql: ${TABLE}.goisd_additional_score_1 ;;
+    description: "GSC Service Desk: Additional Score 1 -
+    label: Additional Score 1 -
+    Source: JIRA  - customfield_14092 -
+    Business Owner: abdur.siddiqui@deel.com."
   }
 
-  dimension: zd_escalator {
-    type: string
-    sql: ${TABLE}."ZD_ESCALATOR";;
-    description: "User who Escalated Zendesk Ticket - JIRA Project Customfield"
+  dimension: goisd_additional_score_2{
+    group_label: "GOISD"
+    label: "Additional Score 2"
+    type: number
+    value_format: "0.00\%"
+    sql: ${TABLE}.goisd_additional_score_2 ;;
+    description: "GSC Service Desk: Additional Score 2 -
+    label: Additional Score 2 -
+    Source: JIRA  - customfield_14095 -
+    Business Owner: abdur.siddiqui@deel.com."
   }
 
-  dimension: zd_escalator_team {
-    type: string
-    sql: ${TABLE}."ZD_ESCALATOR_TEAM";;
-    description: "Team of user who Escalated Zendesk Ticket - JIRA Project Customfield"
+  dimension: goisd_pto_start_date{
+    group_label: "GOISD"
+    label: "PTO Start Date"
+    type: date
+    sql: ${TABLE}.goisd_pto_start_date ;;
+    description: "GOISD Service Desk: PTO Start Date -
+    label: GOISD - PTO Start Date -
+    Source: JIRA  - customfield_14025 -
+    Business Owner: marta.zyla@deel.com."
   }
 
-  dimension: zd_escalator_pod {
-    type: string
-    sql: ${TABLE}."ZD_ESCALATOR_POD";;
-    description: "POD of user who Escalated Zendesk Ticket - JIRA Project Customfield"
+  dimension: goisd_pto_end_date{
+    group_label: "GOISD"
+    label: "PTO End Date"
+    type: date
+    sql: ${TABLE}.goisd_pto_end_date ;;
+    description: "GOISD Service Desk: PTO End Date -
+    label: GOISD - PTO End Date -
+    Source: JIRA  - customfield_14026 -
+    Business Owner: marta.zyla@deel.com."
   }
 
-  dimension: zd_escalator_age {
-    type: string
-    sql: ${TABLE}."ZD_ESCALATOR_AGE";;
-    description: "Months working at deel of the user who Escalated Zendesk Ticket - JIRA Project Customfield"
+  dimension: goisd_pto_days_requested{
+    group_label: "GOISD"
+    label: "Number of days requested"
+    type: number
+    sql: ${TABLE}.goisd_pto_days_requested ;;
+    description: "GOISD Service Desk: Total number of days requested -
+    label: GOISD - Total number of days requested -
+    Source: JIRA  - customfield_14028 -
+    Business Owner: marta.zyla@deel.com."
   }
+
+  dimension: goisd_pto_category{
+    group_label: "GOISD"
+    label: "PTO Category"
+    type: string
+    sql: ${TABLE}.goisd_pto_category ;;
+    description: "GOISD Service Desk: PTO Category -
+    label: GOISD - PTO Category -
+    Source: JIRA  - customfield_14027 -
+    Business Owner: marta.zyla@deel.com."
+  }
+
+  ############################
+  #---Payroll        OSHD---#
+  ############################
+
+
+  dimension: payroll_product_area {
+    type: string
+    sql: ${TABLE}.payroll_product_area ;;
+    description: "OSHD Service Desk: Payroll Product Area -
+    label: Payroll Product Area -
+    Source: JIRA  -customfield_10938 -
+    Business Owner: ."
+
+  }
+
+  dimension: global_payroll_area {
+    type: string
+    sql: ${TABLE}.global_payroll_area ;;
+    description: "OSHD Service Desk: Global Payroll Area -
+    label: Global Payroll Area -
+    Source: JIRA  -customfield_11225 -
+    Business Owner: ."
+
+  }
+
+  dimension: main_category_global_payroll {
+    type: string
+    sql: ${TABLE}.main_category_global_payroll ;;
+    description: "OSHD Service Desk: Main Category Global Payroll -
+    label: Main Category Global Payroll -
+    Source: JIRA  -customfield_10777 -
+    Business Owner: ."
+
+  }
+
+  dimension: payroll_month {
+    type: string
+    sql: ${TABLE}.payroll_month;;
+    description: "OSHD Service Desk: Payroll Month -
+    label: Payroll Month -
+    Source: JIRA  -customfield_10310 -
+    Business Owner: ."
+  }
+
+  dimension: payroll_year {
+    type: string
+    sql: ${TABLE}payroll_year;;
+    description: "OSHD Service Desk: Payroll Year -
+    label: Payroll Year -
+    Source: JIRA  -customfield_10903 -
+    Business Owner: ."
+  }
+
+
+
+  ###################
+  #---Product GTM---#
+  ###################
 
   dimension: release_date {
     label: "Release Date"
@@ -1699,186 +2233,20 @@ dimension_group: sla_start_timer{
     description: "GTM Cause by Issue Statuses"
   }
 
-  dimension: ea_redlines {
-    type: string
-    sql: ${TABLE}."EA_REDLINES";;
-  description: " EA Redlines"
-  }
-
-  dimension: customer_tier {
-    type: string
-    sql: ${TABLE}."CUSTOMER_TIER";;
-  description: "Customer Tier"
-  }
-
-  dimension: redlining_type {
-    type: string
-    sql: ${TABLE}."REDLINING_TYPE";;
-    description: " Redlining Type"
-  }
-
-  dimension: ea_redlining_organization_id {
-    type: string
-    sql: ${TABLE}."EA_REDLINING_ORGANIZATION_ID";;
-    description: " Redlining Organization ID"
-  }
-
-  dimension: ea_redlining_contract_oid {
-    type: string
-    sql: ${TABLE}."EA_REDLINING_CONTRACT_OID";;
-    description: " Redlining Contract OID"
-  }
-
-  dimension: admin_contract_link {
-    type: string
-    sql: ${TABLE}."ADMIN_CONTRACT_LINK";;
-  description: " Admin Contract Link"
-  }
-
-  dimension: contract_oid {
-    type: string
-    sql: ${TABLE}."CONTRACT_OID";;
-  description: "Contract OID"
-  }
-
-  dimension: issue_domain {
-    type: string
-    sql: ${TABLE}."ISSUE_DOMAIN";;
-    description: " Issue Domain - Inherited from Zendesk escalated Ticket or Manual Input"
-  }
-
-  dimension: is_l3_escalated {
-    type: yesno
-    sql: ${TABLE}."IS_L3_ESCALATED";;
-  description: " Yes if is L3 escalated inside JIRA"
-  }
-
-  dimension: all_countries {
-    type: string
-    sql: ${TABLE}."ALL_COUNTRIES";;
-  description: "All Countries Field"
-  }
-
-  dimension: is_customer_request {
-    type: yesno
-    sql: ${TABLE}."IS_CUSTOMER_REQUEST";;
-    description: "Yes if is a Customer Request"
-  }
-
-  dimension: is_coreops_sla_response_breached {
-    type: yesno
-    label: "SLA CoreOps - Is time to response breached?"
-    group_label: "SLAs - Core OPS"
-    sql: ${TABLE}."IS_COREOPS_SLA_RESPONSE_BREACHED";;
-    description: "Calculate if ticket first response SLA is breached."
-  }
-
-  dimension: is_coreops_sla_resolution_breached {
-    type: yesno
-    label: "SLA CoreOps - Is time to resolution breached?"
-    group_label: "SLAs - Core OPS"
-    sql: ${TABLE}."IS_COREOPS_SLA_RESOLUTION_BREACHED";;
-    description: "Calculate if ticket time to resolution SLA is breached."
-  }
-
-  dimension: is_any_coreops_sla_breached {
-    type: yesno
-    label: "SLA CoreOps - Is any SLA breached?"
-    group_label: "SLAs - Core OPS"
-    sql: ${TABLE}."IS_ANY_COREOPS_SLA_BREACHED";;
-    description: "Calculate if any CoreOps SLA is breached."
-  }
-
-  dimension: is_this_for_eor_or_gp {
-    type: string
-    sql: ${TABLE}."IS_THIS_FOR_EOR_OR_GP";;
-    description: "Output: null, gp or eor"
-  }
-
-  dimension: escalation_onhold_on_other_team {
-    type: string
-    label: "Risk Probability"
-    group_label: "L3 Escalations"
-    sql: ${TABLE}.escalation_onhold_on_other_team ;;
-    description: "All Countries Field"
-  }
-
-  dimension_group: target_end {
-    type: time
-    timeframes: [
-      raw,
-      date
-    ]
-    sql: ${TABLE}.sla_target_end ;;
-    description: "SLA Target End Customfield"
-  }
-
-  dimension: on_hold_on_other_team {
-    type: string
-    sql: ${TABLE}.onhold_on_other_team ;;
-    description: "Team where the issue was escalated to (customfield_11025)"
-  }
-
-  dimension: was_ever_onhold_on_3rd_party  {
-    type: yesno
-    sql:  ${TABLE}.was_ever_onhold_on_3rd_party;;
-  description: "Yes if issue was ever on-hold on 3rd party (Escalated to NIUM) = (when customfield_11025 = 3rd Party)"
-  }
-
-  dimension: was_ever_on_3rd_party_enquiry_status  {
-    type: yesno
-    sql:  ${TABLE}.was_ever_on_3rd_party_enquiry_status;;
-    description: "Yes if issue was ever on 'Enquiry' Status (Escalated to PSP)."
-  }
-
-  dimension: form_name {
-    type: string
-    sql: ${TABLE}.form_name ;;
-  description: "'Form Type' or 'Request Type' filled in when creating the Request."
-  }
-
-  dimension: size {
-    type: string
-    sql: ${TABLE}.ticket_size ;;
-  description: "Ticket size (customfield_10390)"
-  }
-
-  dimension: manual_redlines_ea_change_required {
-    type: string
-    sql: ${TABLE}.manual_redlines_ea_change_required ;;
-  description: "Manual Redlines EA Change Required (customfield_12411)"
-  }
-
-  dimension: off_platform_redlining_level {
-    type: string
-    sql: ${TABLE}.off_platform_redlining_level ;;
-  description: "Hardcoded Field to indicate Redliling level (1 - Manual redline request, 2 - EA change required, 3 - Escalated to HRX)"
-  }
-
-  dimension: l2_and_l3_main_or_sub_category {
-    type: string
-    sql: ${TABLE}.l2_and_l3_main_or_sub_category ;;
-  description: "Earliest Active SubCategory field inserted within ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611')"
-  }
-
-  dimension: team {
-    type: string
-    sql: ${TABLE}.sop_team ;;
-  description: "Team Field (customfield_12657)"
-  }
-
-  dimension: escalate_to {
-    type: string
-    sql: ${TABLE}.sop_escalate_to ;;
-    description: "Escalate to Field (customfield_12656)"
-  }
+  ##################
+  #       CXAA    -#
+  ##################
 
   dimension: cxaa_request_type {
     type: string
     label: "Automations Request Type"
     group_label: "Automations Team"
     sql: ${TABLE}.cxaa_request_type ;;
-    description: "CXAA Project Request Type (customfield_12692)"
+    description: "CXAA Project: Request Type -
+    label: Automations Request Type -
+    Source: JIRA  -customfield_12692 -
+    Business Owner: Juraj Podgajski."
+
   }
 
   dimension: cxaa_root_cause {
@@ -1886,7 +2254,11 @@ dimension_group: sla_start_timer{
     label: "Automations Root Cause"
     group_label: "Automations Team"
     sql: ${TABLE}.cxaa_root_cause ;;
-    description: "CXAA Project Root Cause (customfield_12704)"
+    description: "CXAA Project: Root Cause -
+    label: Automations Root Cause -
+    Source: JIRA  -customfield_12704 -
+    Business Owner: Juraj Podgajski."
+
   }
 
   dimension: cxaa_root_cause_comment {
@@ -1894,19 +2266,11 @@ dimension_group: sla_start_timer{
     label: "Automations Root Cause Comment"
     group_label: "Automations Team"
     sql: ${TABLE}.cxaa_root_cause_comment ;;
-    description: "CXAA Project Root Cause Comment (customfield_12705)"
-  }
+    description: "CXAA Project: Root Cause Comment-
+    label: Automations Root Cause Comment -
+    Source: JIRA  -customfield_12705 -
+    Business Owner: Juraj Podgajski."
 
-  dimension: count_linked_hoesd_issues {
-    type: number
-    sql: ${TABLE}.count_linked_hoesd_issues ;;
-    description: "How many HOESD tickets ae linked to the issue?"
-  }
-
-  dimension: has_linked_hoesd_issues {
-    type: yesno
-    sql: ${TABLE}.has_linked_hoesd_issues ;;
-    description: "Flag (Y/N) - are there any linked HOESD issues?"
   }
 
 

@@ -68,8 +68,7 @@ with final as (
 
         i9_section1_status,
         i9_section2_status,
-        i9_representative_first_name,
-        i9_representative_last_name,
+        i9_representative_name,
         i9_representative_business_name,
 
         additional_details_status,
@@ -102,7 +101,8 @@ with final as (
         has_w4_submitted,
 
         has_i9_section1_submitted,
-        has_i9_section2_reviewed_by_representative,
+        has_i9_section2_representative_elected,
+        has_i9_section2_submitted_by_representative,
 
         has_wse_notice_of_peo_relationship,
         has_arbitration_agreement_completed,

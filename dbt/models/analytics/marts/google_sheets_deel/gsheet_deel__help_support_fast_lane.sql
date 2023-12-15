@@ -44,6 +44,8 @@ select
     t.sf_tier as zd_customer_tier,
     t.all_tags_aggregated as zd_admin_tags,
     t.priority as zd_priority,
+    iff(rci.root_cause_domain_mapping = 'Payroll Calulations', 'Payroll Calculations', rci.root_cause_domain_mapping) as zd_domain,
+    rci.domain_product_team_mapping as zd_domain_product_team_mapping,
     gr.name as zd_group_name,
     ji.status_category as ji_status_category,
     ji.oshd_subcategory,
@@ -68,14 +70,16 @@ select
 
 
 from
-     {{ ref('stg_zendesk_support_deel__help_support_fast_lane') }} as fl
-left join {{ ref('int_zendesk_support_deel__tickets') }} as t
-    on fl.zendesk_ticket_link::string = t.ticket_id::string
-left join {{ ref('fact_jira_issues') }} as ji
-    on ji.issue_key = fl.jira_issue_link
-left join zd_solved_at as zt
-    on fl.zendesk_ticket_link::string = zt.ticket_id::string
-left join {{ ref('int_zendesk_support_deel__users') }} as zdu
-    on t.assignee_id = zdu.user_id
-left join {{ ref('stg_zendesk_support_deel__groups') }} as gr
-    on t.group_id = gr.group_id
+    {{ ref('stg_zendesk_support_deel__help_support_fast_lane') }} as fl
+    left join {{ ref('int_zendesk_support_deel__tickets') }} as t
+        on fl.zendesk_ticket_link::string = t.ticket_id::string
+    left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as rci
+        on t.ticket_id = rci.ticket_id
+    left join {{ ref('fact_jira_issues') }} as ji
+        on fl.jira_issue_link = ji.issue_key
+    left join zd_solved_at as zt
+        on fl.zendesk_ticket_link::string = zt.ticket_id::string
+    left join {{ ref('int_zendesk_support_deel__users') }} as zdu
+        on t.assignee_id = zdu.user_id
+    left join {{ ref('stg_zendesk_support_deel__groups') }} as gr
+        on t.group_id = gr.group_id

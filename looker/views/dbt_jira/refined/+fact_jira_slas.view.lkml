@@ -2,7 +2,79 @@ include: "/looker/views/dbt_jira/base/fact_jira_slas.view.lkml"
 
 view: +fact_jira_slas {
 
-### custom dimensions ###
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/23;;
+## Updated date:12/14/23;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+  set: sla_detail {
+    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open, sla_goal_duration_hs, avg_hs_between_sla_breached_and_sla_resolved ]
+  }
+
+  set: sla_breach_detail {
+    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, sla_name, sla_breached_at_time, first_status_update_after_breach_at_time, hours_between_ticket_breached_and_following_status_update ]
+  }
+#}
+
+############################
+#------DYNAMIC FIELDS------#
+############################
+
+#{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter"}
+    default_value: "Date"
+  }
+
+
+  dimension: dynamic_timeframe_breached {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_breached_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_breached_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_breached_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_breached_at_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_sla_start_time {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_time_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_time_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_time_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_time_quarter})
+    END ;;
+  }
+#}
+
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
   dimension: surrogate_key {
     type: string
     sql: concat(${issue_id}, ${sla_name});;
@@ -44,7 +116,14 @@ view: +fact_jira_slas {
     description: "True if less than 24hs between ticket breached and following Comment."
   }
 
-######## MEASURES ##########
+#}
+
+##################
+#---MEASURES---#
+##################
+
+#{
+
   measure: count {
     label: "Count SLA"
     type: count
@@ -64,7 +143,7 @@ view: +fact_jira_slas {
     sql: case
             when ${is_sla_breached} = 'Yes' then ${issue_id}
          end ;;
-    description: "Count SLAs breached"
+    description: "Count distinct SLAs breached"
     drill_fields: [sla_detail*]
   }
 
@@ -73,7 +152,7 @@ view: +fact_jira_slas {
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_sla_breached}/nullif(${count},0) * 100 ;;
-    description: "Percentage of SLAs breached"
+    description: "Percentage of SLAs that were breached"
     drill_fields: [sla_detail*]
   }
 
@@ -85,7 +164,7 @@ view: +fact_jira_slas {
     sql: case
             when ${sla_name} = 'Department Processing Time' then ${elapsed_time_business_hs_open}
          end;;
-    description: "Average hours DPT SLA was open"
+    description: "Average hours DPT(Department Processing Time) SLA was open"
     drill_fields: [sla_detail*]
   }
 
@@ -97,7 +176,7 @@ view: +fact_jira_slas {
     sql: case
             when ${sla_name} = 'Department Processing Time' then ${elapsed_time_business_hs_open}
          end;;
-    description: "Median hours DPT SLA was open"
+    description: "Median hours DPT(Department Processing Time) SLA was open"
     drill_fields: [sla_detail*]
   }
 
@@ -109,7 +188,7 @@ view: +fact_jira_slas {
     sql: case
             when ${sla_name} = 'Department Processing Time' then ${issue_id}
          end ;;
-    description: "Count Department Processing Time SLAs"
+    description: "Count total DPT(Department Processing Time) SLAs"
     drill_fields: [sla_detail*]
   }
 
@@ -120,7 +199,7 @@ view: +fact_jira_slas {
     sql: case
             when ${is_sla_breached} = 'Yes' and ${sla_name} = 'Department Processing Time' then ${issue_id}
          end ;;
-    description: "Count Department Processing Time SLAs breached"
+    description: "Count total DPT(Department Processing Time) SLAs that were breached"
     drill_fields: [sla_detail*]
   }
 
@@ -130,7 +209,7 @@ view: +fact_jira_slas {
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_dpt_sla_breached}/nullif(${count_dpt_sla},0) * 100 ;;
-    description: "Percentage of Department Processing Time SLAs breached"
+    description: "Percentage of DPT(Department Processing Time) SLAs  that were breached over total DPT SLAs applied"
     drill_fields: [sla_detail*]
   }
 
@@ -142,7 +221,7 @@ view: +fact_jira_slas {
     sql: case
             when ${sla_name} = 'Total Processing Time' then ${issue_id}
          end ;;
-    description: "Count Total Processing Time SLAs"
+    description: "Count total TPT(Total Processing Time) SLAs"
     drill_fields: [sla_detail*]
   }
 
@@ -153,7 +232,7 @@ view: +fact_jira_slas {
     sql: case
             when ${is_sla_breached} = 'Yes' and ${sla_name} = 'Total Processing Time' then ${issue_id}
          end ;;
-    description: "Count Total Processing Time SLAs breached"
+    description: "Count total TPT(Total Processing Time) SLAs that were breached"
     drill_fields: [sla_detail*]
   }
 
@@ -163,7 +242,7 @@ view: +fact_jira_slas {
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_tpt_sla_breached}/nullif(${count_tpt_sla},0) * 100 ;;
-    description: "Percentage of Total Processing Time SLAs breached"
+    description: "Percentage of TPT(Total Processing Time) SLAs that were breached"
     drill_fields: [sla_detail*]
   }
 
@@ -209,7 +288,7 @@ view: +fact_jira_slas {
     label: "Average Time Between SLA Breached & SLA Resolved in Business Hs"
     group_label: "Time Between SLA Breached & SLA Resolved in Business Hs"
     sql: (${elapsed_time_business_hs_open} - ${sla_goal_duration_hs}) ;;
-    description: "Average Time Between SLA Breached & SLA Resolved in Business Hs"
+    description: "Average Time Between the SLA was Breached & the SLA was Resolved in Business Hs"
     drill_fields: [sla_detail*]
   }
 
@@ -219,7 +298,7 @@ view: +fact_jira_slas {
     label: "Median Time Between SLA Breached & SLA Resolved in Business Hs"
     group_label: "Time Between SLA Breached & SLA Resolved in Business Hs"
     sql: median(${elapsed_time_business_hs_open} - ${sla_goal_duration_hs}) ;;
-    description: "Median Time Between SLA Breached & SLA Resolved in Business Hs"
+    description: "Median Time Between the SLA was Breached & SLA was Resolved in Business Hs"
     drill_fields: [sla_detail*]
   }
 
@@ -229,18 +308,18 @@ view: +fact_jira_slas {
     label: "Max Time Between SLA Breached & SLA Resolved in Business Hs"
     group_label: "Time Between SLA Breached & SLA Resolved in Business Hs"
     sql: (${elapsed_time_business_hs_open} - ${sla_goal_duration_hs}) ;;
-    description: "Max Time Between SLA Breached & SLA Resolved in Business Hs"
+    description: "Max Time Between the SLA was Breached & the SLA was Resolved in Business Hs"
     drill_fields: [sla_detail*]
   }
 
   measure: average_hours_between_ticket_breached_and_following_status_update {
     group_label: "Status Update after Breach"
-    label: "Average Hs between Ticket Breached & Following Status Update"
+    label: "Average Hs between SLA Breached & Following Status Update"
     type: average
     sql: ${hours_between_ticket_breached_and_following_status_update} ;;
     value_format_name: duration_hours
     drill_fields: [sla_breach_detail*]
-    description: "Total hs between ticket breached and following status update."
+    description: "Total hs between the SLA was breached and the following status update took place."
   }
 
   measure: count_status_updated_after_breach_within_24hs {
@@ -252,7 +331,7 @@ view: +fact_jira_slas {
          end ;;
     filters: [are_hours_between_ticket_breached_and_following_status_update_less_24: "Yes"]
     drill_fields: [sla_breach_detail*]
-    description: "Count SLAs with status Update after breach within 24hs"
+    description: "Count SLAs that had an status Update in the following 24hs after a breach took place"
   }
 
   measure: pct_status_updated_after_breach_within_24hs {
@@ -262,7 +341,7 @@ view: +fact_jira_slas {
     sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
     drill_fields: [sla_breach_detail*]
     value_format_name: percent_1
-    description: "Percentage SLAs with status Update after breach within 24hs"
+    description: "Percentage SLAs that had an status Update in the following 24hs after a breach took place over total"
   }
 
   measure: average_hours_between_ticket_breached_and_following_comment {
@@ -272,7 +351,7 @@ view: +fact_jira_slas {
     sql: ${hours_between_ticket_breached_and_following_comment} ;;
     value_format_name: duration_hours
     drill_fields: [sla_breach_detail*]
-    description: "Total hs between ticket breached and following Comment."
+    description: "Total hs between an SLA was breached and the following Comment took place."
   }
 
   measure: count_comment_after_breach_within_24hs {
@@ -284,7 +363,7 @@ view: +fact_jira_slas {
          end ;;
     filters: [are_hours_between_ticket_breached_and_following_comment_less_24: "Yes"]
     drill_fields: [sla_breach_detail*]
-    description: "Count SLAs with Comment after breach within 24hs"
+    description: "Count SLAs that had a Comment in the following 24hs after the breach took place"
   }
 
   measure: pct_comment_after_breach_within_24hs {
@@ -294,56 +373,10 @@ view: +fact_jira_slas {
     sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
     drill_fields: [sla_breach_detail*]
     value_format_name: percent_1
-    description: "Percentage SLAs with Comment after breach within 24hs"
+    description: "Percentage SLAs that had a Comment in the following 24hs after the breach took place over total"
   }
 
+#}
 
 
-
-####### SETS
-
-  set: sla_detail {
-    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open, sla_goal_duration_hs, avg_hs_between_sla_breached_and_sla_resolved ]
-  }
-
-  set: sla_breach_detail {
-    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, sla_name, sla_breached_at_time, first_status_update_after_breach_at_time, hours_between_ticket_breached_and_following_status_update ]
-  }
-
-##############Dynamic Fields ####################
-
-  parameter: timeframe_picker {
-    label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter"}
-    default_value: "Date"
-  }
-
-
-  dimension: dynamic_timeframe_breached {
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_breached_at_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_breached_at_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_breached_at_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_breached_at_quarter})
-    END ;;
-  }
-
-  dimension: dynamic_timeframe_sla_start_time {
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_time_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_time_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_time_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_time_quarter})
-    END ;;
-  }
-
-
-   }
+}

@@ -37,15 +37,19 @@ with final as (
         status,
         unqualified_sub_reason_c as sub_status,
         lead_status_details_c as status_details,
-        lead_source,
+        lead_source_category_v_2_c as lead_source_category,
         case
-            when lead_source like 'Inbound%' then 'Inbound'
-            when lead_source like 'Outbound%' then 'Outbound'
-            when lead_source like 'Referral%' then 'Referral'
-            else 'Other'
-        end as lead_source_type,
-        lead_source_detail_c as lead_source_details,
-        lead_source_asset_c as lead_source_assets,
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c != 'Inbound-Deel-Website'
+                then 'Marketing'
+            else lead_source_v_2_c
+        end as lead_source,
+        iff(lead_source_category_v_2_c = 'Inbound-Marketing', null, lead_source_asset_v_2_c) as lead_source_assets,
+        iff(lead_source_category_v_2_c = 'Inbound-Marketing', null, lead_source_detail_v_2_c) as lead_source_details,
+        case
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' then 'self-signup'
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' then 'in-app'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' then 'organic'
+        end as organic_lead_source,
         partner_lead_source_c as partner_lead_source,
         inbound_product_interest_c as inbound_product_interest,
         no_of_contractors_c as lead_company_size,

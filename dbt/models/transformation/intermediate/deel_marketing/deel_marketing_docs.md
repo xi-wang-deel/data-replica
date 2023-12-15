@@ -6,14 +6,6 @@ Hash of contact_id and lead_id, representing an individual who has connected wit
 The time a prospect was created, whichever one is earlier of the created_at timestamps on the associated lead/contact
 {% enddocs %}
 
-{% docs deel_marketing_int_salesforce_prospects__lead_source_type %}
-Category of lead sources:
-- Inbound 
-- Outbound
-- Partner
-- Other
-{% enddocs %}
-
 {% docs deel_marketing_sales_prospects__marketing_qualified_at %}
 The time the prospect was confirmed as marketing qualified (typically defined by a form-fill or other conversion
 on Salesforce)
@@ -56,6 +48,10 @@ Unique identifier for a user in Heap, based on browser cookies
 
 {% docs deel_marketing_int_attribution_opportunities__sales_qualified %}
 1 if the opportunity has become sales qualified, 0 if not
+{% enddocs %}
+
+{% docs deel_marketing_int_salesforce_opportunities__closed_won_date %}
+The date an opportunity was Closed Won
 {% enddocs %}
 
 {% docs deel_marketing_int_attribution_opportunities__closed_won %}

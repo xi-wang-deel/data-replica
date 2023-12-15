@@ -20,6 +20,11 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
+business_unit_contract_mapping as ( -- get all revenues records
+    select *
+    from {{ ref('business_unit_contract_mapping') }}
+),
+
 contract_terminations as ( -- union contract and EOR terminations into single CTE
     select
         c.organization_id,
@@ -28,6 +33,7 @@ contract_terminations as ( -- union contract and EOR terminations into single CT
         c.contract_oid,
         ec.eor_contract_id,
         c.contract_type,
+        c.contract_type_main,
         et.type,
         et.is_addressable,
         null as is_shielded,
@@ -52,6 +58,7 @@ contract_terminations as ( -- union contract and EOR terminations into single CT
         c.contract_oid,
         null as eor_contract_id,
         c.contract_type,
+        c.contract_type_main,
         'IC Termination' as type,
         ct.is_addressable,
         c.is_shielded,
@@ -69,12 +76,16 @@ final as ( -- use date spine to create a table with a record per termination on 
         {{ dbt_utils.generate_surrogate_key(['d.date', 'ct.contract_oid', 'ct.termination_id']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
-        ct.*
+        ct.*,
+        bucm.business_unit,
+        bucm.contract_type_main as product_type
     from
         date_base as d
         left join contract_terminations as ct
             on d.date = ct.end_date
             -- use end date as join key, a record represents a termination occurring on a given day for a given contract
+        left join business_unit_contract_mapping as bucm
+            on ct.contract_type = bucm.contract_type
 )
 
 select *

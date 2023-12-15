@@ -5,8 +5,7 @@
     on_schema_change = 'append_new_columns',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
-    tags = ['daily'],
-    persist_docs={"relation": true, "columns": true}
+    tags = ['daily']
 ) }}
 
 with employment_base as ( -- this cte creates the base employment table for smoke test cte's

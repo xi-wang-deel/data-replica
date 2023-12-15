@@ -19,11 +19,15 @@
 # All jira dbt model and looker changes require Javier approval
 /dbt/models/analytics/jira/ @javier-gamboa-deel 
 
-/dbt/models/transformation/jira/ @javier-gamboa-deel 
+/dbt/models/transformation/jira/ @javier-gamboa-deel
+
+/dbt/models/analytics/marts/jira/ @javier-gamboa-deel
 
 /looker/views/dbt_jira/ @javier-gamboa-deel 
 
-/dbt/models/transformation/intermediate/jira/ @javier-gamboa-deel 
+/dbt/models/transformation/intermediate/jira/ @javier-gamboa-deel
+
+/dbt/models/transformation/intermediate/jira_deel/ @javier-gamboa-deel
 
 # All zendesk dbt model and looker changes require Javier approval
 /dbt/models/analytics/zendesk/ @javier-gamboa-deel 

@@ -419,6 +419,38 @@ final as (
         rci.transformed_contract_oid,
         rci.outstanding_balance_payment_id,
 
+        -- Contract Type for Invoice
+        cs.contract_type_main,
+        case
+            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
+            when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'contractors'
+            when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp & us payroll'
+            when cs.contract_type in ('peo') then 'peo'
+            else 'others'
+        end as invoice_contract_type,
+        case
+            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
+            when cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'contractors'
+            when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp & us payroll'
+            when cs_internal.contract_type in ('peo') then 'peo'
+            else 'others'
+        end as internal_invoice_contract_type,
+        case
+            when invoice_contract_type = 'others' and internal_invoice_contract_type != 'others' then internal_invoice_contract_type
+            when internal_invoice_contract_type = 'others' and invoice_contract_type != 'others' then invoice_contract_type
+            else 'others'
+        end as final_invoice_contract_type,
+        case
+            when i.type in ('EOR_DEPOSIT', 'EOR_MANAGEMENT_FEE', 'EOR_TERMINATION_OFFCYCLE', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING')
+                or final_invoice_contract_type = 'eor' then 'eor'
+            when i.type = 'SHIELD_DEPOSIT' or final_invoice_contract_type = 'contractors' then 'contractors'
+            when i.type = 'PAYGROUP' then 'acquisitions'
+            when i.type in ('GP_DEPOSIT_STATEMENT', 'GP_FUNDING_STATEMENT', 'US_PAYROLL', 'US_PAYROLL_FUNDING_STATEMENT', 'GLOBAL_PAYROLL_FEES') or final_invoice_contract_type = 'gp & us payroll' then 'gp & us payroll'
+            when i.type = 'PEO' or final_invoice_contract_type = 'peo' then 'peo'
+            when i.type in ('LATE_PAYMENT_FEE', 'SIGNING_BONUS') then 'others'
+            else final_invoice_contract_type
+        end as business_unit,
+
         -- Transformed Profile IDs
         coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
         coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,

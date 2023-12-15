@@ -21,6 +21,8 @@ eor_gp_migrations as ( -- import eor contracts with migration info present
         eor_contract_id,
         contract_id,
         contract_oid,
+        'eor' as business_unit,
+        'eor' as product_type,
         'eor_to_gp' as migration_type,
         migrated_to_gp_at::date as migration_date
     from {{ ref('int_eor_contracts') }}

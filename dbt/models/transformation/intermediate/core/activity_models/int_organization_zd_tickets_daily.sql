@@ -31,7 +31,6 @@ ticket_org_ranges as ( -- get start and end date per org - used in date spine
 
 ticket_org_date_spine as ( -- create spine using start and end dates for each org
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'tor.organization_id']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
         tor.organization_id
@@ -43,25 +42,31 @@ ticket_org_date_spine as ( -- create spine using start and end dates for each or
 
 ticket_metrics_daily as ( -- group by day and create zendesk KPI
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id']) }} as unique_key,
         date,
         organization_id,
-        count(distinct ticket_id) as tickets_created
+        business_unit,
+--         product_type,
+        count(distinct ticket_id) as zd_tickets_created
     from zd_tickets_daily
     group by 1, 2, 3
 ),
 
 final as ( -- combine date spine and aggregate for a day per organization between first and latest zendesk activity
     select
-        rods.unique_key,
+        {{ dbt_utils.generate_surrogate_key(['rods.date', 'rods.organization_id', 'tmd.business_unit']) }} as unique_key,
         rods.date,
         rods.is_month_last_day_or_now,
         rods.organization_id,
-        tmd.tickets_created
+        tmd.business_unit,
+--         tmd.product_type,
+        tmd.zd_tickets_created
     from
         ticket_org_date_spine as rods
         left join ticket_metrics_daily as tmd
-            on rods.unique_key = tmd.unique_key
+            on
+                rods.organization_id = tmd.organization_id
+                and rods.date = tmd.date
+
 )
 
 select *
