@@ -17,6 +17,7 @@ with final as (
         contract_type,
         created_at,
         change_type,
+        change_event,
         employee_id,
         contract_oid,
         relation_type,
