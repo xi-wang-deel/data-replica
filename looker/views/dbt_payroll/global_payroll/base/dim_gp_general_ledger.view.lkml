@@ -42,14 +42,14 @@ view: dim_gp_general_ledger {
   }
 
   dimension: payroll_legal_entity_id {
-    type: number
+    type: string
     group_label: "ID"
     sql: ${TABLE}.payroll_legal_entity_id ;;
     description: "The payroll entity ID for each GP General Ledger report"
   }
 
   dimension: payroll_package_external_id {
-    type: number
+    type: string
     group_label: "ID"
     sql: ${TABLE}.payroll_package_external_id ;;
     description: "The payroll package ID for the GP General Ledger report. FK to connect to the PK of the payroll package models"
