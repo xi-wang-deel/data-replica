@@ -20,13 +20,24 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
+business_unit_zendesk_mapping as ( -- get all revenues records
+    select *
+    from {{ ref('business_unit_zendesk_mapping') }}
+),
+
 tickets as ( -- import zendesk tickets where organization id is present
     select
-        ticket_id,
-        ticket_linked_organization_id as organization_id,
-        is_cx_escalated::boolean as is_cx_escalated,
-        created_at::date as created_date
-    from {{ ref('int_zendesk_support_deel__tickets') }}
+        it.ticket_id,
+        it.ticket_linked_organization_id as organization_id,
+        buzm.business_unit,
+--         buzm.custom_product_team as product_type,
+        it.is_cx_escalated::boolean as is_cx_escalated,
+        it.created_at::date as created_date
+    from {{ ref('int_zendesk_support_deel__tickets') }} as it
+        left join {{ ref('stg_zendesk_support_deel__tickets') }} as st -- Todo: move mapping
+            on st.ticket_id = it.ticket_id
+        left join business_unit_zendesk_mapping as buzm
+            on st.custom_product_team = buzm.custom_product_team
     where nullif(ticket_linked_organization_id, '') is not null -- nullif to check for blanks in zendesk data
 ),
 

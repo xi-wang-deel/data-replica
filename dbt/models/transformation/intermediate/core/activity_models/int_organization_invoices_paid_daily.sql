@@ -35,19 +35,22 @@ invoice_metrics as ( -- define KPIs for invoices paid
     select
         i.paid_at::date as date, -- categorize paid_at as date field
         te.organization_id,
+        'n/a' as business_unit,
+--         i.custom_invoice_type as product_type,
         count(*) as invoices_paid,
-        count_if(i.custom_invoice_type = 'contractor_invoice') as contractor_invoices_paid,
-        round(sum(iff(i.custom_invoice_type = 'contractor_invoice', i.amount_usd, 0)), 2) as contractor_amount_usd_paid,
-        count_if(i.custom_invoice_type = 'contractor_fx_invoice') as contractor_fx_invoices_paid,
-        round(sum(iff(i.custom_invoice_type = 'contractor_fx_invoice', i.amount_usd, 0)), 2) as contractor_fx_amount_usd_paid,
-        count_if(i.custom_invoice_type = 'deel_invoice') as deel_invoices_paid,
-        round(sum(iff(i.custom_invoice_type = 'deel_invoice', i.amount_usd, 0)), 2) as deel_amount_usd_paid,
-        count_if(i.custom_invoice_type = 'deel_fx_invoice') as deel_fx_invoices_paid,
-        round(sum(iff(i.custom_invoice_type = 'deel_fx_invoice', i.amount_usd, 0)), 2) as deel_fx_amount_usd_paid,
-        count_if(i.custom_invoice_type = 'mass_pay_invoice') as mass_pay_invoices_paid,
-        round(sum(iff(i.custom_invoice_type = 'mass_pay_invoice', i.amount_usd, 0)), 2) as mass_pay_amount_usd_paid,
-        count_if(i.custom_invoice_type = 'mass_pay_fx_invoice') as mass_pay_fx_invoices_paid,
-        round(sum(iff(i.custom_invoice_type = 'mass_pay_fx_invoice', i.amount_usd, 0)), 2) as mass_pay_fx_amount_usd_paid
+        round(sum(i.amount_usd), 2) as amount_usd_paid
+--         count_if(i.custom_invoice_type = 'contractor_invoice') as contractor_invoices_paid,
+--         round(sum(iff(i.custom_invoice_type = 'contractor_invoice', i.amount_usd, 0)), 2) as contractor_amount_usd_paid,
+--         count_if(i.custom_invoice_type = 'contractor_fx_invoice') as contractor_fx_invoices_paid,
+--         round(sum(iff(i.custom_invoice_type = 'contractor_fx_invoice', i.amount_usd, 0)), 2) as contractor_fx_amount_usd_paid,
+--         count_if(i.custom_invoice_type = 'deel_invoice') as deel_invoices_paid,
+--         round(sum(iff(i.custom_invoice_type = 'deel_invoice', i.amount_usd, 0)), 2) as deel_amount_usd_paid,
+--         count_if(i.custom_invoice_type = 'deel_fx_invoice') as deel_fx_invoices_paid,
+--         round(sum(iff(i.custom_invoice_type = 'deel_fx_invoice', i.amount_usd, 0)), 2) as deel_fx_amount_usd_paid,
+--         count_if(i.custom_invoice_type = 'mass_pay_invoice') as mass_pay_invoices_paid,
+--         round(sum(iff(i.custom_invoice_type = 'mass_pay_invoice', i.amount_usd, 0)), 2) as mass_pay_amount_usd_paid,
+--         count_if(i.custom_invoice_type = 'mass_pay_fx_invoice') as mass_pay_fx_invoices_paid,
+--         round(sum(iff(i.custom_invoice_type = 'mass_pay_fx_invoice', i.amount_usd, 0)), 2) as mass_pay_fx_amount_usd_paid
     from
         invoices as i
         left join {{ ref('stg_deel_public__teams') }} as te
@@ -55,28 +58,31 @@ invoice_metrics as ( -- define KPIs for invoices paid
     where
         i.is_paid = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 final as ( -- combine invoice KPIs and date spine
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date' , 'im.organization_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date' , 'im.organization_id', 'im.business_unit']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
         im.organization_id,
+        im.business_unit,
+--         im.product_type,
         im.invoices_paid,
-        im.contractor_invoices_paid,
-        im.contractor_amount_usd_paid,
-        im.contractor_fx_invoices_paid,
-        im.contractor_fx_amount_usd_paid,
-        im.deel_invoices_paid,
-        im.deel_amount_usd_paid,
-        im.deel_fx_invoices_paid,
-        im.deel_fx_amount_usd_paid,
-        im.mass_pay_invoices_paid,
-        im.mass_pay_amount_usd_paid,
-        im.mass_pay_fx_invoices_paid,
-        im.mass_pay_fx_amount_usd_paid
+        im.amount_usd_paid
+--         im.contractor_invoices_paid,
+--         im.contractor_amount_usd_paid,
+--         im.contractor_fx_invoices_paid,
+--         im.contractor_fx_amount_usd_paid,
+--         im.deel_invoices_paid,
+--         im.deel_amount_usd_paid,
+--         im.deel_fx_invoices_paid,
+--         im.deel_fx_amount_usd_paid,
+--         im.mass_pay_invoices_paid,
+--         im.mass_pay_amount_usd_paid,
+--         im.mass_pay_fx_invoices_paid,
+--         im.mass_pay_fx_amount_usd_paid
     from
         date_base as d
         left join invoice_metrics as im

@@ -19,18 +19,22 @@ api_usage_by_org_by_day as ( -- define KPIs for api usage by day
     select
         requested_at::date as date,
         organization_id,
+        'connectivity' as business_unit,
+--         'n/a' as product_type,
         count(request_id) as api_calls_requested,
         listagg(distinct resource, ', ') as daily_api_resource_list
     from {{ ref('int_datadog_external_api_logs') }}
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 final as ( -- combine API KPIs and date spine
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date' , 'api.organization_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date' , 'api.organization_id', 'api.business_unit']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
         api.organization_id,
+        api.business_unit,
+--         api.product_type,
         api.api_calls_requested,
         api.daily_api_resource_list
     from
