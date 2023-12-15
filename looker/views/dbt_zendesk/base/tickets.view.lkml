@@ -2551,6 +2551,14 @@ view: tickets{
     description: "Is true if ticket has these tags ('smb')."
   }
 
+  dimension: has_l1_voice_mail_tag {
+    group_label: "Tags"
+    label: "Has Voicemail Tag?"
+    type: yesno
+    sql: ${TABLE}.has_l1_voice_mail_tag ;;
+    description: "Is true if ticket has these tags ('l1_voice_mail')."
+  }
+
   dimension: requester_previous_ticket_id {
     group_label: "Requester Previous Ticket"
     label: "Requester Previous Ticket ID"

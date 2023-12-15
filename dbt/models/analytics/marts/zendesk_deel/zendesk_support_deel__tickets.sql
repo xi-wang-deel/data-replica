@@ -517,6 +517,7 @@ select
     t.has_smb_pooled_scale_tag,
     t.has_pooled_scale_tx_to_support_tag,
     t.has_smb_tag,
+    t.has_l1_voice_mail_tag,
     rpt.requester_previous_ticket_has_autoclosed_tag,
 
     -- Dates

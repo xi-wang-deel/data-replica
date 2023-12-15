@@ -2004,6 +2004,17 @@ view: +tickets {
                   Business Owner: Hamdy Mohamed."
   }
 
+  measure: count_voicemail_tickets {
+    type: count_distinct
+    label: "Count Voicemail Tickets"
+    group_label: "CX measures"
+    sql: case when ${has_l1_voice_mail_tag} = 'Yes' then ${id} end ;;
+    filters: [has_l1_voice_mail_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with the following voicemail tags: 'l1_voice_mail'
+                  Business Owner: Eyal Zur."
+  }
+
 
   ###################
   #                 #
