@@ -205,6 +205,14 @@ explore: payroll_packages {
       ]
   }
 
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.legal_company_name, dim_organization.company_name]
+  }
+
 }
 
 explore: payroll_qa_flags {
