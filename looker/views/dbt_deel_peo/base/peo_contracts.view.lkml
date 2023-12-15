@@ -378,18 +378,11 @@ view: peo_contracts {
     description: "I9 section 2 status"
   }
 
-  dimension: i9_representative_first_name {
+  dimension: i9_representative_name {
     type: string
     group_label: "I9 details"
-    sql: ${TABLE}.i9_representative_first_name ;;
-    description: "I9 section 2 representative first name"
-  }
-
-  dimension: i9_representative_last_name {
-    type: string
-    group_label: "I9 details"
-    sql: ${TABLE}.i9_representative_last_name ;;
-    description: "I9 section 2 representative last name"
+    sql: ${TABLE}.i9_representative_name ;;
+    description: "I9 section 2 representative name"
   }
 
   dimension: i9_representative_business_name {
@@ -539,10 +532,17 @@ view: peo_contracts {
     description: "Flag (T/F) if i9 section 1 is submitted."
   }
 
-  dimension: has_i9_section2_reviewed_by_representative {
+  dimension: has_i9_section2_representative_elected {
     type: yesno
     group_label: "Flags"
-    sql: ${TABLE}.has_i9_section2_reviewed_by_representative ;;
+    sql: ${TABLE}.has_i9_section2_representative_elected ;;
+    description: "Flag (T/F) if a representative was elected for i9 section 2"
+  }
+
+  dimension: has_i9_section2_submitted_by_representative {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_i9_section2_submitted_by_representative ;;
     description: "Flag (T/F) if i9 section 2 is submitted and reviewed by representative"
   }
 
