@@ -67,7 +67,7 @@
                                'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
                               'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954', 'customfield_12985',
                               'customfield_12488', 'customfield_12986', 'customfield_11343', 'customfield_14167', 'customfield_14172',
-                              'customfield_14173', 'customfield_14174'
+                              'customfield_14173', 'customfield_14174', 'customfield_14114', 'customfield_14115', 'timespent'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -625,7 +625,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13780', field_opt.field_option_name, null)) as ec_team,
         min(iff(active_fh.field_id = 'customfield_10429', field_opt.field_option_name, null)) as is_oshd_request_related_to_zd_ticket,
         min(iff(active_fh.field_id = 'customfield_13819', field_opt.field_option_name, null)) as is_oshd_related_to_gp_onboarding_hris,
-        min(iff(active_fh.field_id = 'customfield_13923', field_opt.field_option_name, null)) as oshd_select_type_of_ticket
+        min(iff(active_fh.field_id = 'customfield_13923', field_opt.field_option_name, null)) as oshd_select_type_of_ticket,
+        min(iff(active_fh.field_id = 'timespent', active_fh.value, null)) as timespent_on_ticket
 
 
     from
@@ -665,8 +666,11 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         array_to_string(array_agg(iff(active_imh.field_id = 'customfield_12981', field_opt.field_option_name, null)), ', ')
             as psd_quality_label_reason,
         --eor_compliance_project
-        listagg(iff(active_imh.field_id = 'customfield_13802', field_opt.field_option_name, null), ', ') as ec_product_line_affected
-    --other_projects
+        listagg(iff(active_imh.field_id = 'customfield_13802', field_opt.field_option_name, null), ', ') as ec_product_line_affected,
+        --data_team_project
+        min(iff(active_imh.field_id = 'customfield_14114', active_imh.value, null)) as data_stakeholder_team,
+        min(iff(active_imh.field_id = 'customfield_14115', active_imh.value, null)) as data_action_taken
+        --other_projects
 
     from
         active_issue_multiselect_history as active_imh
@@ -678,7 +682,8 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
             'customfield_12541',--global_mobility_project
             'customfield_12729', --product_feedback_project
             'customfield_12981',--payroll_service_desk
-            'customfield_13802'--eor_compliance
+            'customfield_13802',--eor_compliance
+            'customfield_14114', 'customfield_14115' -- date_team_project
         )
     group by 1
 ),
@@ -783,8 +788,9 @@ linked_issues_fields as (--retrieve all issue_link fields
         array_agg(iff(issue_link.relationship = 'is caused by', issues_p.issue_key, null)) as caused_by_issue_keys,
         array_agg(iff(issue_link.relationship = 'is caused by', issues_p.status_name, null)) as caused_by_issue_statuses,
         count(iff(issues_p.project_key = 'HOESD', 1, null)) as count_linked_hoesd_issues,
-        count_linked_hoesd_issues > 0 as has_linked_hoesd_issues
-
+        count_linked_hoesd_issues > 0 as has_linked_hoesd_issues,
+        count(iff(issues_p.project_key = 'DR', 1, null)) as count_linked_dr_issues,
+        count_linked_dr_issues > 0 as has_linked_dr_issues
     from
         issue_link as issue_link
         left join active_issue_field_history_fields as aifhf
@@ -1247,6 +1253,11 @@ final as ( -- final to combine all CTEs
         aifhf.is_oshd_related_to_gp_onboarding_hris,
         aifhf.oshd_select_type_of_ticket,
 
+        -----data_team_project
+        aimfhf.data_action_taken,
+        aimfhf.data_stakeholder_team,
+        aifhf.timespent_on_ticket,
+
         -----issue_field_history_fields
         ifhfds.first_assigned_at,
         ifhfds.was_ever_onhold_on_3rd_party,
@@ -1282,6 +1293,7 @@ final as ( -- final to combine all CTEs
         iff(linked_if.caused_by_issue_statuses = [], null, linked_if.caused_by_issue_statuses) as caused_by_issue_statuses,
         linked_if.count_linked_hoesd_issues,
         linked_if.has_linked_hoesd_issues,
+        linked_if.has_linked_dr_issues,
         pcifs.ct_child_issues,
         pcifs.ct_closed_child_issues,
         pcifs.epic_child_earliest_start_date,

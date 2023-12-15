@@ -1391,6 +1391,22 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ea_redlining_contract_oid") }}
 
+      - name: data_action_taken
+        description: |
+          {{ doc("int_jira_deel_issues__data_action_taken") }}
+
+      - name: data_stakeholder_team
+        description: |
+          {{ doc("int_jira_deel_issues__data_stakeholder_team") }}
+
+      - name: timespent_on_ticket
+        description: |
+          {{ doc("int_jira_deel_issues__timespent_on_ticket") }}
+
+      - name: has_linked_dr_issues
+        description: |
+          {{ doc("int_jira_deel_issues__has_linked_dr_issues") }}
+
   - name: int_jira_deel__oshd_tier_mapping
     description: |
       Data Owner: Daniel Horvath

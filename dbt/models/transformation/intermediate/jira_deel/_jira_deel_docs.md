@@ -1634,6 +1634,27 @@ Source: JIRA  -customfield_13923-
 Business Owner: Eugene Shulitskyi.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__data_action_taken %}
+Service Desk: Data & Analytics  - 
+label: Actions Taken -
+Source: JIRA  -customfield_14115- 
+Business Owner: Penko Atanaschev.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__data_stakeholder_team %}
+Service Desk: Data & Analytics  - 
+label: Stakeholder Team
+Source: JIRA  -customfield_14114- 
+Business Owner: Penko Atanaschev.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__timespent_on_ticket %}
+Service Desk: Data & Analytics  - 
+label: Time tracking
+Source: JIRA  -timespent- 
+Business Owner: Penko Atanaschev.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
@@ -1824,6 +1845,12 @@ Business Owner: .
 Service Desk:  Flag (Y/N) - are there any linked HOESD issues? -
 Source: JIRA  - Flag if any of  project key = 'HOESD' in linked issues - 
 Business Owner: .
+{% enddocs %}
+
+{% docs int_jira_deel_issues__has_linked_dr_issues %}
+Service Desk:  Flag (Y/N) - are there any linked DR issues? -
+Source: JIRA  - Flag if any of  project key = 'DR' in linked issues - 
+Business Owner: Penko Atanaschev.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__ct_child_issues %}
