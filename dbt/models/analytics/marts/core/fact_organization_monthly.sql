@@ -19,14 +19,15 @@ with date_base as ( -- import date values for date spine
 distinct_bu as (
     select distinct business_unit from {{ ref('business_unit_revenue_mapping') }}
 ),
---
--- distinct_ctm_bu as (
---     select distinct contract_type_main, business_unit from {{ ref('business_unit_contract_mapping') }}
--- ),
 
 organization_daily_stats as (
     select *
     from {{ ref('fact_organization_daily') }}
+),
+
+org_rev_monthly as (
+    select *
+    from {{ ref('int_organization_revenue_monthly') }}
 ),
 
 active_org_ranges as ( -- Union all datasets with start and end date per object
@@ -58,18 +59,7 @@ active_org_date_spine as ( -- create spine using start and end dates for each or
             on d.date::date between date_trunc(month, cor.start_date::date) and date_trunc(month, cor.end_date::date)
             -- use start and end date so that we have a record for each day in between
         left join distinct_bu as burm -- todo: need to define a MASTER mapping file so we have all options on org spine
--- no join key
-),
-
-revenue_contributions as (
-    select
-        date_trunc(month, date) as date,
-        business_unit,
-        organization_id,
-        count(distinct contract_id) as revenue_contributing_contracts
-    from {{ ref('int_contract_revenue_daily') }}
-    where revenue_usd > 0
-    group by 1, 2, 3
+            -- no join key
 ),
 
 organization_monthly_agg as (
@@ -115,13 +105,13 @@ organization_monthly_agg as (
         -- revenue contributing contracts
         sum(rc.revenue_contributing_contracts) as revenue_contributing_contracts,
         -- revenues, MRR, & ARR
-        sum(odc.revenue_usd) as revenue_usd,
-        sum(odc.mrr_usd) as mrr_usd,
-        sum(odc.arr_usd) as arr_usd,
+        sum(rc.revenue_usd) as revenue_usd,
+        sum(rc.mrr_usd) as mrr_usd,
+        sum(rc.arr_usd) as arr_usd,
         -- boolean check
         boolor_agg(odc.is_organization_active) as is_organizations_active
     from organization_daily_stats as odc
-        left join revenue_contributions as rc
+        left join org_rev_monthly as rc
             on
                 odc.date = rc.date
                 and rc.organization_id::text = odc.organization_id::text
