@@ -65,8 +65,10 @@ lead_contact as (
         coalesce(contacts.title, leads.title) as prospect_title,
         coalesce(contacts.phone, leads.phone) as prospect_phone_number,
         coalesce(contacts.lead_source, leads.lead_source) as lead_source,
+        coalesce(contacts.lead_source_category, leads.lead_source_category) as lead_source_category,
         coalesce(contacts.lead_source_details, leads.lead_source_details) as lead_source_details,
         coalesce(contacts.lead_source_assets, leads.lead_source_assets) as lead_source_assets,
+        coalesce(contacts.organic_lead_source, leads.organic_lead_source) as organic_lead_source,
         coalesce(contacts.partner_lead_source, leads.partner_lead_source) as partner_lead_source,
         coalesce(contacts.inbound_product_interest, leads.inbound_product_interest) as inbound_product_interest,
         coalesce(contacts.status, leads.status) as prospect_status,
@@ -122,12 +124,7 @@ final as (
             coalesce(cast(lead_created_at as timestamp), current_timestamp),
             coalesce(cast(contact_created_at as timestamp), current_timestamp)
         ) as prospect_created_at,
-        case
-            when lead_source like 'Inbound%' then 'Inbound'
-            when lead_source like 'Outbound%' then 'Outbound'
-            when lead_source like 'Referral%' then 'Referral'
-            else 'Other'
-        end as lead_source_type
+        lead_source_category
     from lead_contact
     qualify row_number() over (
         partition by coalesce(contact_id, lead_id)

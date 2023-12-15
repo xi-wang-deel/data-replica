@@ -90,9 +90,9 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_leads__lead_source") }}
 
-        - name: lead_source_type
+        - name: lead_source_category
           description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_source_type") }}
+            {{ doc("stg_salesforce_deel_leads__lead_source_category") }}
 
         - name: lead_source_details
           description: | 
@@ -101,6 +101,10 @@ models:
         - name: lead_source_assets
           description: | 
             {{ doc("stg_salesforce_deel_leads__lead_source_assets") }}
+
+        - name: organic_lead_source
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__organic_lead_source") }}
 
         - name: partner_lead_source
           description: | 

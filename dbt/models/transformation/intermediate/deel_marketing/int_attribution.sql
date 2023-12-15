@@ -47,7 +47,7 @@ select
     prospects.referrer,
     prospects.salesforce_campaign_name,
     prospects.lead_source,
-    prospects.lead_source_type,
+    prospects.lead_source_category,
     prospects.lead_source_details,
     prospects.lead_source_assets,
     prospects.prospect_status,

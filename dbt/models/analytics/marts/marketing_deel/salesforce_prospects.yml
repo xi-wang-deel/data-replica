@@ -165,7 +165,8 @@ models:
 
         - name: closed_won_date
           description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }} if the opportunity is in stage Closed Won, null if not
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
 
-        - name: lead_source_type
-          description: Inbound / Outbound / Referral based on first part of lead_source, Other if none of those applies
+        - name: lead_source_category
+          description: |
+            {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}

@@ -38,7 +38,11 @@ with final as (
         loss_detail_c as loss_detail,
         competitor_detail_c as competitor_detail,
         closed_lost_competitor_list_c as competitor,
-        lead_source as opportunity_lead_source,
+        case
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c != 'Inbound-Deel-Website'
+                then 'Marketing'
+            else lead_source_v_2_c
+        end as opportunity_lead_source,
         potential_to_close_c as forecasting_category,
         onboarding_journey_types_c as onboarding_journey_types,
         partner_lead_source_c as partner_lead_source,

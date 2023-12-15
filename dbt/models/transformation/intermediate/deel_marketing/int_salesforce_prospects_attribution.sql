@@ -105,7 +105,7 @@ final as (
         -- Sources
         prospect_email,
         lead_source,
-        lead_source_type,
+        lead_source_category,
         lead_source_details,
         lead_source_assets,
         touchpoint_source,
@@ -113,7 +113,12 @@ final as (
         salesforce_campaign_name,
 
         -- UTMs
-        utm_medium,
+        -- If UTM Medium is null and touchpoint happens on the same date as lead creation, use organic lead source as
+        -- UTM Medium
+        coalesce(
+            utm_medium,
+            iff(touched_at::date = prospect_created_at::date, organic_lead_source, null)
+        ) as utm_medium,
         utm_source,
         utm_campaign,
         utm_content,
