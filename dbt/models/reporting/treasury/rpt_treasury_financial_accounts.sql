@@ -44,7 +44,9 @@ with balances as (
             false
         ) as diffs_1_2_3_less_than_1000, --this column checks if in the past 3 days the the account had at least 1 balance_diff smaller than 1k
         min(
-            iff(bd.closing_balance_local_currency is null and bd.balance_at < current_date() and bd.balance_at > ta.closing_date, bd.balance_at, null)
+            iff(bd.closing_balance_local_currency is null and bd.balance_at < current_date() and (bd.balance_at <= ta.closing_date or ta.closing_date is null) and bd.balance_at > ta.opening_date,
+                bd.balance_at,
+                null)
         ) as first_missing_balance_at
     from
         {{ ref('fact_treasury_account_balance_diffs') }} as bd
