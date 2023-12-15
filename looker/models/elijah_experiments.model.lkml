@@ -17,10 +17,10 @@ include: "../views/dbt_core/refined/*.view.lkml"
 explore: elijah_churn_and_retention {
   label: "Experimental Churn and Retention Model"
   join: dim_organization {
-      view_label: "Organization"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${elijah_churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${elijah_churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: account_owner {
     from: dim_salesforce_user
@@ -81,10 +81,35 @@ explore: fact_organization_daily {
   join: parameters {}
 }
 
+
+explore: fact_organization_monthly {
+  description: ""
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_organization_monthly.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: dim_salesforce_user {
+    view_label: "Account Owner"
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.owner_id} = ${dim_salesforce_user.user_id} ;;
+  }
+  join: dim_salesforce_user_csm {
+    from: dim_salesforce_user
+    view_label: "Customer Success Manager"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
+  }
+  join: parameters {}
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
 named_value_format: currency_value_format_2dec {
   value_format: "$0"
-  # strict_value_format: yes
 }
