@@ -822,7 +822,7 @@ dimension_group: sla_start_timer{
   ]
   #convert_tz: no
   #datatype: date
-  sql: ${TABLE}.sla_start_timer ;;
+  sql: ${TABLE}.sla_starting_timer ;;
   description: "Timestamp when the SLA (Service Level Agreement) calculation for an issue started. The field considers the issue creation or latest reopening as the SLA starting timestamp. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue sla starting time over different time intervals and identifying any patterns or trends over time."
 }
 

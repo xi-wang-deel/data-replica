@@ -1817,7 +1817,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}.has_tag_l2_slack_consult ;;
-    description: "Tickets Escalated by CX to Slack (HRX/PRM). These tags are considered as a CX Escalation to Slack(HRX/PRM): 'l2_slack_consult'"
+    description: "Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any of these: 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', l2_escalated_to_hrx'"
   }
 
 
