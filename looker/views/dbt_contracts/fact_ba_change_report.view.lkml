@@ -76,7 +76,13 @@ view: fact_ba_change_report {
   dimension: change_type {
     type: string
     sql: ${TABLE}.change_type ;;
-    description: "Change type dependent on enrollment status or open enrollment or qualifying life event"
+    description: "Change type dependent on enrollment status "
+  }
+
+  dimension: change_event {
+    type: string
+    sql: ${TABLE}.change_event ;;
+    description: "Change type dependent open enrollment or qualifying life event or new hire"
   }
 
   dimension: employee_id {
