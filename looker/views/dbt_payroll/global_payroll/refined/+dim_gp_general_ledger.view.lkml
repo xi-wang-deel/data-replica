@@ -28,7 +28,7 @@ view: +dim_gp_general_ledger {
     label: "Count of GL template active"
     description: "Number of GL template presents in a GL report"
     sql: ${gp_gl_template_id} ;;
-    filters: [report_created_at_date:"-NULL"]
+    filters: [report_created_at_date:"-NULL", template_deleted_at_date: "NULL"]
     drill_fields: [detail*]
   }
 
@@ -54,7 +54,7 @@ view: +dim_gp_general_ledger {
     label: "Count of entity with GL template active"
     description: "Number of entity with at least one GL template present in a GL report"
     sql: ${payroll_legal_entity_id} ;;
-    filters: [report_created_at_date: "-NULL"]
+    filters: [report_created_at_date: "-NULL", template_deleted_at_date: "NULL"]
     drill_fields: [detail*]
   }
 
