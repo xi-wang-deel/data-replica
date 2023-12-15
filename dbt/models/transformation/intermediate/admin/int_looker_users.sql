@@ -38,6 +38,7 @@ final as (
         u.saml_login_at,
         u.max_login_at,
         u._fivetran_synced
+
     from looker_users as u
         left join looker_user_credential_embed as luce
             on u.user_id = luce.user_id
