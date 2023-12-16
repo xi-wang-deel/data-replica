@@ -3,15 +3,31 @@ view: fact_gp_organization {
 
   dimension_group: first_payroll_cycle_generated {
     type: time
+    group_label: "GP Payroll Dimensions"
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT" ;;
   }
+  dimension_group: first_payroll_cycle_completed {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_PAYROLL_CYCLE_COMPLETED_AT" ;;
+  }
   dimension_group: gp_msa_uploaded {
     type: time
+    group_label: "GP Payroll Dimensions"
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."GP_MSA_UPLOADED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension_group: first_started_onboarding_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."FIRST_STARTED_ONBOARDING_AT" AS TIMESTAMP_NTZ) ;;
   }
   dimension: organization_id {
     type: number
@@ -20,7 +36,13 @@ view: fact_gp_organization {
   }
   dimension: time_to_onboard_client_days {
     type: number
+    group_label: "GP Payroll Dimensions"
     sql: ${TABLE}."TIME_TO_ONBOARD_CLIENT_DAYS" ;;
+  }
+  dimension: time_to_onboard_client_days_new {
+    type: number
+    group_label: "GP Payroll Dimensions"
+    sql: ${TABLE}."TIME_TO_ONBOARD_CLIENT_DAYS_NEW" ;;
   }
   measure: count {
     type: count
