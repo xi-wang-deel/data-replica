@@ -76,6 +76,17 @@ view: +peo_contracts {
     description: "Dynamic timeframe allowing date agregation in filters - PEO start date."
   }
 
+  dimension: start_date_in_past_or_future {
+    type: string
+    group_label: "Contract details"
+    sql:
+      case
+        when ${peo_start_date} > current_date() THEN 'future'
+        when ${peo_start_date} <= current_date() THEN 'past or today'
+      end ;;
+    description: "Dimension indicates if expected PEO start date is in the future or in the past or today."
+  }
+
 #}
 
 #################

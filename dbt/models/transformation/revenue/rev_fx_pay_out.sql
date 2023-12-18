@@ -32,11 +32,12 @@ payout as (
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
         p.provider,
-        p.fees['fxSpread']::numeric(38, 8) as fx_spread,
-        p.fees['exchangeFixed']::numeric(38, 8) as exchange_fixed,
-        p.fees['exchangeVariable']::numeric(38, 8) as exchange_variable,
-        p.fees['providerFixed']::numeric(38, 8) as provider_fixed,
-        p.fees['providerVariable']::numeric(38, 8) as provider_variable
+        p.fees_fx_spread as fx_spread,
+        p.fees_exchange_fixed as exchange_fixed,
+        p.fees_exchange_variable as exchange_variable,
+        p.fees_provider_fixed as provider_fixed,
+        p.fees_provider_variable as provider_variable,
+        p.fees_provider_cross_border as provider_crossborder
     from
         {{ ref('int_transactions') }} as tr
         inner join {{ ref('stg_deel_public__withdrawal') }} as w
@@ -59,9 +60,10 @@ payout as (
 'exchange_variable' -- 24
 'provider_fixed' -- 25
 'provider_variable' -- 26
+'provider_crossborder' -- 77
 **************************/
 
-{% set types = ['fx_spread', 'exchange_fixed', 'exchange_variable', 'provider_fixed', 'provider_variable'] %}
+{% set types = ['fx_spread', 'exchange_fixed', 'exchange_variable', 'provider_fixed', 'provider_variable', 'provider_crossborder'] %}
 
 {% for type in types %}
     select

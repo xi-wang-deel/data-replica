@@ -19,7 +19,7 @@ invoices as (
         updated_at,
         paid_at,
         root_invoice_id as parent_invoice_id,
-        coalesce(root_invoice_id is null, false) as is_parent_invoice,
+        is_parent_invoice,
         shield_msa_invoice_id,
         type,
         status,

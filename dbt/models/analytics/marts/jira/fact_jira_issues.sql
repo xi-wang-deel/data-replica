@@ -366,6 +366,8 @@ final as (
         issues.ec_what_is_the_source,
         issues.ec_checklist,
         issues.ec_product_line_affected,
+        issues.data_action_taken,
+        issues.data_stakeholder_team,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,
@@ -463,6 +465,7 @@ final as (
         case
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.duration_min_of_escalated_tickets
         end as oshd_duration_min_of_escalated_tickets,
+        issues.timespent_on_ticket,
 
         -- Booleans
         issues.was_escalated,
@@ -480,6 +483,7 @@ final as (
         issues.label_was_declined,
         issues.label_was_reopened,
         issues.has_linked_hoesd_issues,
+        issues.has_linked_dr_issues,
         issues.is_oshd_request_related_to_zd_ticket,
         issues.is_oshd_related_to_gp_onboarding_hris,
         issues.oshd_select_type_of_ticket,

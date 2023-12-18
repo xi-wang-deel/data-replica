@@ -1062,6 +1062,7 @@ with revenue_union as (
             when 'exchange_variable' then 24
             when 'provider_fixed' then 25
             when 'provider_variable' then 26
+            when 'provider_crossborder' then 77
         end as revenue_stream_id,
         payment_method,
         profile_id,

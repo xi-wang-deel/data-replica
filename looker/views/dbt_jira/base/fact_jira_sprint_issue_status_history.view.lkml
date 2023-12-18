@@ -34,7 +34,7 @@ view: fact_jira_sprint_issue_status_history {
     type: string
     hidden: yes
     primary_key:yes
-    sql: ${TABLE}..jira_sprint_issue_status_history_id ;;
+    sql: ${TABLE}.jira_sprint_issue_status_history_id ;;
     description: "Primary Key - Unique identifier for each record"
   }
 
@@ -90,7 +90,7 @@ view: fact_jira_sprint_issue_status_history {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}..sprint_start_date AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.sprint_start_date AS TIMESTAMP_NTZ) ;;
     description: "Timestamp for sprint start"
   }
 
@@ -105,7 +105,7 @@ view: fact_jira_sprint_issue_status_history {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}..sprint_end_date AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.sprint_end_date AS TIMESTAMP_NTZ) ;;
     description: "Timestamp for sprint end"
 
   }

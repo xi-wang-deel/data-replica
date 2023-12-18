@@ -147,9 +147,9 @@ ba_contract_benefit_base as (
         benefit_base.contract_type,
         benefit_base.created_at,
         case
-            when benefit_base.enrollment_status in ('ENROLLED', 'ENROLLED_PENDING_PROCESS',
-                                                    'AWAITING_CONTRACT_ACTIVATION', 'AWAITING_ENROLLMENT') then 'JOINER'
+            when benefit_base.enrollment_status in ('ENROLLED', 'ENROLLED_PENDING_PROCESS') then 'JOINER'
             when benefit_base.enrollment_status in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED') then 'LEAVER'
+            when benefit_base.enrollment_status in ('AWAITING_CONTRACT_ACTIVATION', 'AWAITING_ENROLLMENT') then 'PENDING'
         end as change_type,
         case
             when benefit_base.offered_through_qle_id is null and benefit_base.offered_through_oe_id is null then 'NEW_HIRE'
@@ -224,11 +224,7 @@ ba_benefit_dependent_base as (
         ba_contract_benefit_base.change_event,
         ba_contract_benefit_base.employee_id,
         ba_contract_benefit_base.contract_oid,
-        case
-            when dependent.beneficiary_type is null then 'DEPENDENT'
-            when dependent.relation_type is null then 'BENEFICIARY'
-            else dependent.relation_type
-        end as relation_type,
+        coalesce(dependent.relation_type, dependent.dependent_type) as relation_type, -- Possible values: SPOUSE, CHILD, BENEFICIARY
         dependent.first_name,
         dependent.last_name,
         dependent.gender,

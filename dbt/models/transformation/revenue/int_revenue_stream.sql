@@ -693,7 +693,7 @@ with base_stream_union as (
 
     select
         51 as revenue_stream_id,
-        'Contract for Employees' as revenue_stream,
+        'GP Implementation Fee' as revenue_stream,
         'Global payroll' as revenue_category,
         'Global Payroll' as bod_revenue_category,
         'Company' as revenue_type,
@@ -1050,6 +1050,20 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        77 as revenue_stream_id,
+        'payoutProviderCrossborder' as revenue_stream,
+        'Fintech withdrawal' as revenue_category,
+        'Payments' as bod_revenue_category,
+        'Individual' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-12-01' as valid_from,
         '2999-12-31' as valid_to
 )
 

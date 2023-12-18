@@ -369,7 +369,8 @@ Is termination record migrated from previous termination flow? (T/F)
 {% enddocs %}
 
 {% docs stg_deel_eor_experience__termination_flows_is_employee_staying_with_deel %}
-User selected TRUE when asked if employee is staying with Deel.
+User selected TRUE when asked if employee is staying with Deel. In the case that the user did not select any option,
+we assume that this is FALSE. 
 {% enddocs %}
 
 {% docs stg_deel_eor_experience__termination_flows_offboarding_payments_step__is_severance_confirmed %}

@@ -8,7 +8,25 @@
     tags = ['hourly']
 ) }}
 
-with organizations as (
+with sf_first_onboarding_timestamp as (
+    select
+        bo.organization_id,
+        min(opps.system_modstamp)::timestamp as first_started_onboarding_at
+    from
+        {{ ref('sf_opportunities_snapshot') }} as opps
+        inner join {{ ref('active_salesforce_opportunities_line_item') }} as r
+            on opps.opportunity_id = r.opportunity_id
+        inner join {{ ref('active_salesforce_opportunities') }} as o
+            on o.opportunity_id = opps.opportunity_id
+        inner join {{ ref('base_organization') }} as bo
+            on bo.account_id = o.account_id
+    where
+        opps.stage_name = 'Onboarding'
+        and r.product_code ilike '%GP%'
+    group by 1
+),
+
+organizations as (
     select
         organization_id,
         min(first_payroll_cycle_generated_at) as first_payroll_cycle_generated_at,
@@ -34,19 +52,30 @@ final as (
         org.organization_id,
 
         msa.gp_msa_uploaded_at,
+        sf.first_started_onboarding_at,
         org.first_payroll_cycle_generated_at,
+        org.first_payroll_cycle_completed_at,
 
         case
             when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_completed_at is not null
                 then timestampdiff(day, msa.gp_msa_uploaded_at, org.first_payroll_cycle_completed_at)
             when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_completed_at is null
                 then timestampdiff(day, msa.gp_msa_uploaded_at, current_timestamp())
-        end as time_to_onboard_client_days
+        end as time_to_onboard_client_days,
+
+        case
+            when sf.first_started_onboarding_at is not null and org.first_payroll_cycle_completed_at is not null
+                then timestampdiff(day, sf.first_started_onboarding_at, org.first_payroll_cycle_completed_at)
+            when sf.first_started_onboarding_at is not null and org.first_payroll_cycle_completed_at is null
+                then timestampdiff(day, sf.first_started_onboarding_at, current_timestamp())
+        end as time_to_onboard_client_days_new
 
     from
         organizations as org
         left join organization_msa_upload_timestamp as msa
             on org.organization_id = msa.organization_id
+        left join sf_first_onboarding_timestamp as sf
+            on sf.organization_id = org.organization_id
 )
 
 select *

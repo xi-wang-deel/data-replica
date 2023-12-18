@@ -21,7 +21,9 @@ with time_tracking_contracts as (
         pc.contract_id,
         pc.admin_dash_link,
         pc.invited_contractor_email,
-        sow.work_hours_per_week
+        pc.created_at as contract_created_at,
+        sow.work_hours_per_week,
+        emp.client_team_id
     from
         {{ ref('stg_deel_time_tracking__contracts') }} as c
         left join {{ ref('stg_deel_public__contract') }} as pc
@@ -30,7 +32,10 @@ with time_tracking_contracts as (
             on eorc.contract_id = pc.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow
             on eorc.eor_contract_id = sow.eor_contract_id
+        left join {{ ref('stg_deel_employment__employments') }} as emp
+            on c.contract_oid = emp.contract_oid
         where sow.status = 'active'
+
 ),
 
 shifts as (
@@ -78,6 +83,7 @@ final as (
         s.shift_id,
         s.time_sheet_id,
         pe.payroll_event_id,
+        ttc.client_team_id,
         --STRINGS
         ttc.contract_type,
         ttc.contract_country,
@@ -109,7 +115,8 @@ final as (
         s.shift_start_at,
         s.shift_end_at,
         pe.payroll_event_created_at,
-        pe.cycle_lock_at
+        pe.cycle_lock_at,
+        ttc.contract_created_at
     from time_tracking_contracts ttc
         left join shifts s
             on ttc.contract_oid = s.contract_oid

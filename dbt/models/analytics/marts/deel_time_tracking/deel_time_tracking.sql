@@ -20,6 +20,7 @@ with final as (
         employee_contract_id,
         client_profile_id,
         contract_id,
+        client_team_id,
         -- Strings
         shift_description,
         shift_type,
@@ -51,7 +52,8 @@ with final as (
         shift_start_at,
         shift_end_at,
         payroll_event_created_at,
-        cycle_lock_at
+        cycle_lock_at,
+        contract_created_at
     from {{ ref('int_deel_time_tracking') }}
 )
 

@@ -806,18 +806,27 @@ models:
 
   - name: fact_invoices
     description: >
-      Main invoices table, containts both child and parent invoices.
+      Main invoices table, contains both child and parent invoices.
 
-      - [parent_invoice_id=false] Child invoices have root_invoice_id = parent_invoice_id
+      - [parent_invoice_id=false] Child invoices have contract id != -200 or -223
 
-      - [parent_invoice_id=true]Parent invoices have root_invoice_id = null
+      - [parent_invoice_id=true] Parent invoices have contract id = -200 or -223
 
     columns:
       - name: invoice_id
-        description: Technical ID
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
         tests:
           - unique
           - not_null
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("stg_deel_public__invoice__is_parent_invoice") }}
 
       - name: payment_processed_at
         description: Timestamp when the invoice was moved to paid status (regardless if deel received the funds or not).

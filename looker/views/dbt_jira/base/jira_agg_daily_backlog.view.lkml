@@ -94,7 +94,7 @@ view: jira_agg_daily_backlog {
   dimension: date_day_number {
     type: number
     hidden: yes
-    sql: ${TABLE}..d_day_number ;;
+    sql: ${TABLE}.d_day_number ;;
     description: "Month Day number"
   }
 

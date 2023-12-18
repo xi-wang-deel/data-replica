@@ -1,5 +1,5 @@
 view: dim_jira_issue_labels {
-  sql_table_name: dbt_jira.dim_jira_issue_labels ;;
+  sql_table_name: dbt_jira.dim_jira_issues_labels ;;
 
 ##################
 #---VIEW ADMIN---#
