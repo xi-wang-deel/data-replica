@@ -5,8 +5,19 @@ models:
     description: Base invoice table
     columns:
       - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
         tests:
           - unique
+          - not_null
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("stg_deel_public__invoice__is_parent_invoice") }}
 
   - name: base_profile_organization_contract_mapping
     description: Profile to org mapping, including contracts

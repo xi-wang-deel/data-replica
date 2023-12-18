@@ -131,7 +131,8 @@ invoice_root_ids as (
         i.invoice_id
     from invoices as i
     where
-        i.root_invoice_id is not null
+        i.is_parent_invoice = false
+        and i.root_invoice_id is not null
 
     union all
     -- get parent id as root_invoice_id incase it has an associated payment_cycle
@@ -139,8 +140,7 @@ invoice_root_ids as (
         i.invoice_id as parent_invoice_id,
         i.invoice_id
     from invoices as i
-    where
-        i.root_invoice_id is null
+    where i.is_parent_invoice = true
 ),
 
 parent_invoice_due_dates as (
@@ -173,8 +173,7 @@ child_invoice_due_dates as (
             on ipc.payment_cycle_id = pc.payment_cycle_id
         left join one_off_invoice as oc
             on i.invoice_id = oc.invoice_id
-    where
-        i.root_invoice_id is not null
+    where i.is_parent_invoice = false
     group by 1
 ),
 
@@ -201,7 +200,7 @@ parent_paid_invoice_number_per_client as (
         min(i.paid_at) over (partition by i.profile_id order by i.invoice_id) as first_paid_date_per_client
     from invoices as i
     where
-        i.root_invoice_id is null
+        i.is_parent_invoice = true
         and i.status = 'paid'
 ),
 
@@ -322,7 +321,7 @@ final as (
         'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
         i.contract_id,
         i.root_invoice_id as parent_invoice_id,
-        iff(i.root_invoice_id is null, true, false) as is_parent_invoice,
+        i.is_parent_invoice,
         i.contractor_profile_id,
         i.profile_id as client_profile_id,
         i.transaction_id,
@@ -642,7 +641,7 @@ final as (
 
         -- EOR Type
         left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
-            on eorc.contract_id = cs.contract_id
+            on cs.contract_id = eorc.contract_id
         left join {{ ref('int_eors') }} as ieors
             on eorc.eor_id = ieors.eor_id
 

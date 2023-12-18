@@ -5765,7 +5765,10 @@ References public.profile.id
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__root_invoice_id %}
-when not null, this is the root invoice when part of a mass-payment invoice
+When not null, this is the root invoice when part of a mass-payment invoice.
+
+Typically (most of the time), the root invoice corresponds to what we define as a parent invoice (i.e. a wrapper invoice for mass payments).
+However, sometimes the root invoice is a refund statement invoice (contract id = -218)
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__transaction_id %}
@@ -5838,6 +5841,10 @@ References public.files.id
 
 {% docs stg_deel_public__invoice__user_rates %}
 exchange rates that will cover/hide exchange fees
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_parent_invoice %}
+Whether or not the invoice is considered a parent. A parent invoice is one whose contract ID is -223 or -200.
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__preserve %}
