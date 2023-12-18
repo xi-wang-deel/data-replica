@@ -1,0 +1,70 @@
+version: 2
+
+snapshots:
+  - name: deel_payments_admin__payment_requests_snapshot
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: ...
+
+      This snapshot is for tracking historical logs from our deel_payments_admin.paymentrequests data source in PostgreSQL.
+      
+      Currently, there is a business case to track payment requests data to fill a product gap where we don't track, in 
+      the product, when a payment request was cancelled, failed, approved, or completed. This snapshot helps fill that gap.
+      
+      In addition, we should track changes for columns that are mutable, e.g. amount, status, max arrival time, deleted at.
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__request_id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: beneficiary_id
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__beneficiary_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__currency") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__status") }}
+
+      - name: max_arrival_time
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__max_arrival_time") }}
+
+      - name: payroll_cycle_start
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__payroll_cycle_start") }}
+
+      - name: payroll_cycle_end
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__payroll_cycle_end") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_payments_admin_payment_requests__deleted_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_payments_admin_payment_requests___fivetran_deleted") }}
