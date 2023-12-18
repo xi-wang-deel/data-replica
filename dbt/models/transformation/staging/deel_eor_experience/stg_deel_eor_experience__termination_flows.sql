@@ -78,12 +78,16 @@ with final as (
 
         --booleans
         is_sensitive,
-        request_data[
+
+            -- For is_employee_staying_with_deel, NULL means the employee did not check any option upon offboarding.
+            -- In this case, we assume the worst-case scenario that the employee is leaving Deel.
+        coalesce(request_data[
             'isEmployeeStayingWithDeel'
-        ]::boolean as is_employee_staying_with_deel,
+        ]::boolean, false) as is_employee_staying_with_deel,
+
         case
             when
-                request_step__reason = 'EMPLOYEE_IS_MOVING_TO_ANOTHER_COUNTRY' and is_employee_staying_with_deel = false then true
+                request_step__reason = 'EMPLOYEE_IS_MOVING_TO_ANOTHER_COUNTRY' and not is_employee_staying_with_deel then true
             when
                 request_step__reason = 'EMPLOYEE_NOT_HAPPY_WITH_BENEFITS' then true
             when
