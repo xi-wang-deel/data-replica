@@ -67,7 +67,7 @@
                                'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
                               'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954', 'customfield_12985',
                               'customfield_12488', 'customfield_12986', 'customfield_11343', 'customfield_14167', 'customfield_14172',
-                              'customfield_14173', 'customfield_14174', 'customfield_14114', 'customfield_14115', 'timespent'
+                              'customfield_14173', 'customfield_14174', 'customfield_14114', 'customfield_14115', 'timespent', 'customfield_14202'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -375,6 +375,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13517', field_opt.field_option_name, null)) as global_mobility_quarter,
         min(iff(active_fh.field_id = 'customfield_13518', field_opt.field_option_name, null)) as global_mobility_work_type,
         min(iff(active_fh.field_id = 'customfield_13521', field_opt.field_option_name, null)) as global_mobility_bug_type,
+        min(iff(active_fh.field_id = 'customfield_14202', field_opt.field_option_name, null)) as global_mobility_ticket_category,
         --risk_reporting_project
         min(iff(active_fh.field_id = 'customfield_10125', field_opt.field_option_name, null)) as rr_department,
         min(iff(active_fh.field_id = 'customfield_10288', field_opt.field_option_name, null)) as rr_what_kind_of_op_risk,
@@ -1014,6 +1015,7 @@ final as ( -- final to combine all CTEs
         aifhf.global_mobility_quarter,
         aifhf.global_mobility_work_type,
         aifhf.global_mobility_bug_type,
+        aifhf.global_mobility_ticket_category,
 
         --risk_reporting_project
         aifhf.rr_department,

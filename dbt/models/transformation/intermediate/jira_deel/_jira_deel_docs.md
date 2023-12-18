@@ -1673,6 +1673,12 @@ Source: JIRA  -customfield_13518-
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__global_mobility_ticket_category %}
+Service Desk: Global Mobility Ticket Category -
+Source: JIRA  -customfield_14202- 
+Business Owner: rosa.scheepers@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_assigned_at %}
 Service Desk: First event where field_id = 'Assignee' -
 Source: JIRA  -assignee field first update from issue_field_history_fields - 

@@ -332,6 +332,7 @@ final as (
         issues.opsf_employee_full_name,
         issues.opsf_driver,
         issues.global_mobility_bug_type,
+        issues.global_mobility_ticket_category,
         issues.global_mobility_work_type,
         issues.global_mobility_quarter,
         issues.gsc_okr_type,

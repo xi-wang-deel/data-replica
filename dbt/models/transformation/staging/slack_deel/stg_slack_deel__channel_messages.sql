@@ -8,20 +8,38 @@
   )
 }}
 --this staging layer is used to get and classify messages sent through different slack channels. Messages have different formats & purposes so we can parse them in here, this is done in the intermediate layer for each different project
-with final as (
+with channel_messages as (
+    select *
+    from
+        {{ source('knime_slack', 'channel_messages') }}
+),
+
+emoji_reactions as (
+    select
+       channel_message_id::string as channel_message_id,
+       listagg(r.value['name'], ', ') as emoji_reactions
+    from
+        channel_messages,
+    lateral flatten(parse_json(message_analytics)['reactions']) as r
+    {{ dbt_utils.group_by(n=1) }}
+),
+
+final as (
     select
 
         -- IDs
-        channel_message_id::string as channel_message_id,
-        channel_name as slack_channel_id,
+        c.channel_message_id::string as channel_message_id,
+        c.channel_name as slack_channel_id,
 
         -- Strings
         case
-            when channel_name = 'C03EHCA0GM6' then 'onboarding'
-            when channel_name = 'C048CGP569Y' then 'gtm'
-            when channel_name = 'C048CGTJGG2' then 'support'
-            when channel_name = 'C047X16HSAU' then 'financial_doc'
+            when c.channel_name = 'C03EHCA0GM6' then 'onboarding'
+            when c.channel_name = 'C048CGP569Y' then 'gtm'
+            when c.channel_name = 'C048CGTJGG2' then 'support'
+            when c.channel_name = 'C047X16HSAU' then 'financial_doc'
+            when c.channel_name = 'C032M8YMEM6' then 'support-zendesk-issue-reporting'
         end as slack_channel_name,
+        e.emoji_reactions,
 
         -- Numerics
 
@@ -32,14 +50,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        c.created_at,
+        c.updated_at,
 
         -- JSON
-        parse_json(message_data) as message_data,
-        parse_json(message_analytics) as message_analytics
+        parse_json(c.message_data) as message_data,
+        parse_json(c.message_analytics) as message_analytics
 
-    from {{ source('knime_slack', 'channel_messages') }}
+    from channel_messages as c
+    left join emoji_reactions as e
+        on e.channel_message_id = c.channel_message_id
 )
 
 select *

@@ -13,6 +13,10 @@ Slack Channel Identifier
 Slack Channel Name
 {% enddocs %}
 
+{% docs stg_slack_deel__channel_messages__emoji_reactions %}
+All Emojis inserted to the thread main message
+{% enddocs %}
+
 {% docs stg_slack_deel__channel_messages__created_at %}
 Timestamp for message creation
 {% enddocs %}

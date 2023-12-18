@@ -1175,6 +1175,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__global_mobility_bug_type") }}
 
+      - name: global_mobility_ticket_category
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_ticket_category") }}
+
       - name: first_assigned_at
         description: |
           {{ doc("int_jira_deel_issues__first_assigned_at") }}
