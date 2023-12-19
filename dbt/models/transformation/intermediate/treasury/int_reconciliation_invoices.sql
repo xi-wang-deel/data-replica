@@ -9,16 +9,36 @@
   )
 }}
 
-with payment_transaction as (
+with payment_transaction_hardcoded as (
+    /*
+    The product team (payments) has yet to prioritize the development of the feature that will allow this relationship
+    The current application does not allow many currencies relationship with invoices, this is why it's been hardcoded
+    Youssef is the owner of this CTE in case of any issues
+     */
+select
+    a.value as invoice_id,
+    b.value as payment_transaction_id
+from
+    table(flatten(input => parse_json('[5813868, 6221099, 3335029, 4002033, 4337161, 4340463, 4437141, 4734450, 4734311, 4734335, 4734351, 5143107, 5814442, 4843536]'))) a
+left join
+    table(flatten(input => parse_json('[50033742, 50033742, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 31366418]'))) b
+on
+    a.index = b.index
+),
+
+payment_transaction as (
     select
-        payment_transactions.payment_transaction_id as payment_transaction_id,
-        base_invoices.invoice_id as invoice_id
+        invoice_id,
+        payments_transaction_id as payment_transaction_id
     from
-        {{ ref('base_payment_transactions') }} as payment_transactions
-        left join {{ ref('stg_deel_public__invoice_payments_transactions') }} as invoice_payments_transactions
-            on (invoice_payments_transactions.payments_transaction_id) = (payment_transactions.payment_transaction_id)
-        left join {{ ref('base_invoices') }} as base_invoices
-            on (invoice_payments_transactions.invoice_id) = (base_invoices.invoice_id)
+        {{ ref('stg_deel_public__invoice_payments_transactions') }}
+
+    union all
+
+    select
+        invoice_id,
+        payment_transaction_id
+    from payment_transaction_hardcoded
 ),
 
 final as (

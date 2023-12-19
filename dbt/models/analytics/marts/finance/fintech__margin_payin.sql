@@ -226,6 +226,7 @@ final as (
         end as fintech_cost_reconciliation,
         round(fintech_cost_reconciliation * (t.total_cashin_usd / t.total_cashin), 2) as fintech_cost_reconciliation_usd,
         -- Booleans
+        i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
@@ -244,7 +245,7 @@ final as (
         left join child_invoice_total_amount as ci
             on i.invoice_id = ci.invoice_id
     where
-        i.is_parent_invoice = true
+        (i.is_parent_invoice = true or (i.is_parent_invoice = false and i.parent_invoice_id is null))
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
         and i.status = 'paid'
         and i.payment_method not in ('internal', 'client_balance')
