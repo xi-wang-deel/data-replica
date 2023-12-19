@@ -15,7 +15,7 @@ with ic_contracts_by_user as (
 
     from
         {{ ref('stg_deel_public__profile') }} as dp
-        left join {{ ref('fact_contracts') }} as fc
+        left join {{ ref('int_contracts') }} as fc
             on fc.contractor_profile_id = dp.profile_id
     where true
         and fc.contract_id is not null
@@ -33,9 +33,9 @@ eor_contracts_by_user as (
         {{ ref('stg_deel_public__profile') }} as dp
         left join {{ ref('fact_eor_contracts') }} as ec
             on ec.employee_profile_id = dp.profile_id
-        left join {{ ref('fact_contracts') }} as fc
+        left join {{ ref('int_contracts') }} as fc
             on fc.contract_id = ec.contract_id
-        left join {{ ref('fact_contracts') }} as fce
+        left join {{ ref('int_contracts') }} as fce
             on fce.contract_id = ec.employee_contract_id
     where true
         and fc.contract_id is not null

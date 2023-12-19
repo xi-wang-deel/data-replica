@@ -23,7 +23,7 @@ fact_draft_contracts as (
 
 fact_contracts as (
     select *
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
 ),
 
 first_failed_sync as (

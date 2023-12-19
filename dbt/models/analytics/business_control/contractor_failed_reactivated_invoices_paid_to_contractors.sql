@@ -68,7 +68,7 @@ reactivated_invoices as (
            on (child_invoices.transformed_contractor_profile_id) = (child_contractor.profile_id)
         left join {{ ref('dim_automation_rule') }} as automation_rules
            on (parent_invoices.automation_rule_id) = (automation_rules.automation_rule_id)
-        left join {{ ref('fact_contracts') }} as fact_contracts
+        left join {{ ref('int_contracts') }} as fact_contracts
             on child_invoices.contract_id = fact_contracts.contract_id
     where
        (child_invoices.is_paid_to_contractor)
@@ -95,7 +95,7 @@ fact_contracts as (
         contract_id,
         organization_id
     from
-        {{ ref('fact_contracts') }}
+        {{ ref('int_contracts') }}
 ),
 
 dim_organization_contract as (

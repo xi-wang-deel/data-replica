@@ -31,7 +31,7 @@
             {{ ref('eor_termination_flows') }} as ft
             inner join {{ ref('fact_eor_contracts') }} as fec
                 on ft.eor_contract_id = fec.eor_contract_id
-            inner join {{ ref('fact_contracts') }} as fc
+            inner join {{ ref('int_contracts') }} as fc
                 on fec.contract_id = fc.contract_id
     ),
 
@@ -50,7 +50,7 @@
             ct.created_at
         from
             {{ ref('contract_terminations') }} as ct
-            inner join {{ ref('fact_contracts') }} as fc
+            inner join {{ ref('int_contracts') }} as fc
                 on ct.contract_id = fc.contract_id
     ),
 
@@ -73,7 +73,7 @@
             eor_sow.client_signed_at as eor_sow_client_signed_at
         from
             {{ ref('fact_eor_contracts') }} as eor
-            inner join {{ ref('fact_contracts') }} as fc
+            inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
             inner join {{ ref('fact_eor_sow') }} as eor_sow
                 on eor.eor_contract_id = eor_sow.eor_contract_id
@@ -102,7 +102,7 @@
             eor.first_deposit_paid_at
         from
             {{ ref('fact_eor_contracts') }} as eor
-            inner join {{ ref('fact_contracts') }} as fc
+            inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
             inner join {{ ref('dim_profile') }} as cli
                 on coalesce(fc.client_profile_id, fc.creator_profile_id) = cli.profile_id
@@ -122,7 +122,7 @@
             fc.contractor_signed_at
         from
             {{ ref('fact_eor_contracts') }} as eor
-            inner join {{ ref('fact_contracts') }} as fc
+            inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
     ),
 
@@ -144,7 +144,7 @@
             {{ ref('contract_snapshot') }} as cs
             inner join {{ ref('fact_eor_contracts') }} as eor
                 on cs.contract_id = eor.contract_id
-            inner join {{ ref('fact_contracts') }} as fc
+            inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),

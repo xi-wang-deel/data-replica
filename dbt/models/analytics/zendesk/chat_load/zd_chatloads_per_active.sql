@@ -124,7 +124,7 @@ active_contracts as (
             as count_eor_contracts_active_w_work_visa,
         count(distinct case when fc.has_benefits = true then aca.contract_oid end) as count_active_contracts_with_benefits
     from {{ ref('int_all_contracts_activity') }} as aca
-        inner join {{ ref('fact_contracts') }} as fc
+        inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
     where aca.is_month_last_day_or_now = 1
     group by 1

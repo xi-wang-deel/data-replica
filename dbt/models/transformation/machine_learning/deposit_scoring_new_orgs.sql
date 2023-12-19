@@ -104,7 +104,7 @@ first_contracts as (
         organization_id,
         min(created_at) as first_contract_at
     from
-        {{ ref('fact_contracts') }}
+        {{ ref('int_contracts') }}
     where
         contract_type_group = 'eor'
     group by 1
@@ -118,7 +118,7 @@ first_contracts_details as (
         datediff(day, fc.first_contract_at, c.contractor_signed_at) as days_contractor_signature
     from
         first_contracts as fc
-        inner join {{ ref('fact_contracts') }} as c
+        inner join {{ ref('int_contracts') }} as c
             on
                 c.organization_id = c.organization_id
                 and fc.first_contract_at = c.created_at

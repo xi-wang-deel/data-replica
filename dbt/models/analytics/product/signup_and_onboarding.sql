@@ -48,7 +48,7 @@ invoice_data_eor as (
     select
         p.profile_id as eor_profile_id,
         min(t.created_at) as first_paid_invoice_at
-    from {{ ref('fact_contracts') }} as fc
+    from {{ ref('int_contracts') }} as fc
         left join {{ ref('fact_eor_contracts') }} as eor on fc.contract_id = eor.contract_id
         left join {{ ref('dim_profile') }} as p on eor.employee_profile_id = p.profile_id
         left join {{ ref('fact_transactions') }} as t on fc.contract_id = t.contract_id
@@ -148,7 +148,7 @@ client_contracts as (
         fc.created_at as contract_created_at,
         fc.updated_at,
         fc.status
-    from {{ ref('fact_contracts') }} as fc
+    from {{ ref('int_contracts') }} as fc
     where fc.client_profile_id > 0
     qualify row_number() over (partition by fc.client_profile_id order by fc.created_at asc) = 1
 ),
@@ -163,7 +163,7 @@ contractor_contracts as (
         fc.created_at as contract_created_at,
         fc.updated_at,
         fc.status
-    from {{ ref('fact_contracts') }} as fc
+    from {{ ref('int_contracts') }} as fc
         inner join {{ ref('dim_profile') }} as dp on fc.contractor_profile_id = dp.profile_id and dp.is_employee = 'false'
     where fc.contractor_profile_id > 0
     qualify row_number() over (partition by fc.contractor_profile_id order by fc.created_at asc) = 1
@@ -179,7 +179,7 @@ eor_contracts as (
         fc.created_at as contract_created_at,
         fc.updated_at,
         fc.status
-    from {{ ref('fact_contracts') }} as fc
+    from {{ ref('int_contracts') }} as fc
         inner join {{ ref('dim_profile') }} as dp on fc.contractor_profile_id = dp.profile_id and dp.is_employee = 'true'
     where fc.contractor_profile_id > 0
     qualify row_number() over (partition by fc.contractor_profile_id order by fc.created_at asc) = 1

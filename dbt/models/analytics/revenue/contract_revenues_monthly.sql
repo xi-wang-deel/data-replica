@@ -41,7 +41,7 @@ with main_base as ( -- main table storing the logic to group revenues by contrac
     from {{ ref('fact_revenues') }} fr
         join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = fr.revenue_stream_id
-        left join {{ ref('fact_contracts') }} fc
+        left join {{ ref('int_contracts') }} fc
             on fc.contract_id = fr.contract_id
     group by 1, 2, 3, 4
 ),

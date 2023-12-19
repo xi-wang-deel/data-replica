@@ -30,7 +30,7 @@ with final as (
     from {{ ref('int_all_contracts_activity') }} as all_contracts_activity
         inner join {{ ref('int_all_contracts_activation_dates') }} as int_all_contracts_activation_dates
             on int_all_contracts_activation_dates.contract_oid = all_contracts_activity.contract_oid
-        inner join {{ ref('fact_contracts') }} as fact_contracts
+        inner join {{ ref('int_contracts') }} as fact_contracts
             on all_contracts_activity.contract_id = fact_contracts.contract_id
     group by
         all_contracts_activity.organization_id,

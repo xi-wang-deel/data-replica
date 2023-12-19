@@ -15,7 +15,7 @@ with contracts_data as (
         status,
         has_work_visa
     from
-        {{ ref('fact_contracts') }}
+        {{ ref('int_contracts') }}
 ),
 
 --Getting when Deel HR has been switched

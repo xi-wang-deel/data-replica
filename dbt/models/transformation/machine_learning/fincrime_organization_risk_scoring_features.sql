@@ -142,7 +142,7 @@ contract_info as (
         -- c.payment_cycle_scale
     from
         {{ ref('base_profile_organization_contract_mapping') }} mp
-    left join {{ ref('fact_contracts') }} c
+    left join {{ ref('int_contracts') }} c
         on mp.contract_id = c.contract_id
     group by mp.organization_id
 ),

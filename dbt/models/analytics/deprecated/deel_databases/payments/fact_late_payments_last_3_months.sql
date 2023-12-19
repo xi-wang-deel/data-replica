@@ -14,7 +14,7 @@ with base as (
     sum(case when fr.revenue_date::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' then fr.revenue_in_usd else 0 end) as amount_usd_month_1,
     sum(case when fr.revenue_date::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' then fr.revenue_in_usd else 0 end) as amount_usd_month_0
   from {{ ref('fact_revenues') }} fr
-  left join {{ ref('fact_contracts') }} fc on fc.contract_id = fr.contract_id
+  left join {{ ref('int_contracts') }} fc on fc.contract_id = fr.contract_id
   group by 1,2
 ),
 
@@ -62,7 +62,7 @@ teams as (
 
 from {{ ref('fact_invoices') }} inv
   left join {{ ref('fact_invoices') }} fir on fir.invoice_id = inv.parent_invoice_id
-  left join {{ ref('fact_contracts') }} fc on fc.contract_id = inv.contract_id
+  left join {{ ref('int_contracts') }} fc on fc.contract_id = inv.contract_id
   left join {{ ref('dim_team') }} te on te.team_id = inv.team_id
   left join {{ ref('dim_organization') }} org on org.organization_id = te.organization_id
   where inv.parent_invoice_id is not null

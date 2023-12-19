@@ -14,7 +14,7 @@ with employments as (
 
 contracts as (
     select *
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where contract_type in ('global_payroll', 'eor', 'peo')
 ),
 

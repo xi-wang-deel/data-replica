@@ -11,7 +11,7 @@ with invoice_split as (
         count(*) - eor as contractors
     from 
         {{ ref('base_invoices') }} i
-        left join {{ ref('fact_contracts') }} c 
+        left join {{ ref('int_contracts') }} c
             on i.contract_id = c.contract_id
     where i.is_parent_invoice = false
     group by 1
@@ -58,7 +58,7 @@ total_payin_usd as (
         sum(i.amount_usd) as total_payin_usd
     from 
         {{ ref('fact_invoices') }} i
-        left join {{ ref('fact_contracts') }} c
+        left join {{ ref('int_contracts') }} c
             on i.contract_id = c.contract_id
     where 
         i.is_paid = true

@@ -70,7 +70,7 @@ payslips_by_cycle_month as (
         count(distinct fp.payslip_id) as count_payslips
     from
         {{ ref('fact_payslips') }} as fp
-        left join {{ ref('fact_contracts') }} as c
+        left join {{ ref('int_contracts') }} as c
             on fp.contract_oid = c.contract_oid
     where fp.published_at is not null
     group by 1, 2

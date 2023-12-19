@@ -140,7 +140,7 @@ final as (
         fq.fx_rate,
         fq.previous_fx_rate
     from unioned_results fq
-        left join {{ ref('fact_contracts') }} fc
+        left join {{ ref('int_contracts') }} fc
             on fc.contract_id = fq.contract_id
         left join {{ ref('fact_eor_contracts') }} ec
             on ec.contract_id = fq.contract_id

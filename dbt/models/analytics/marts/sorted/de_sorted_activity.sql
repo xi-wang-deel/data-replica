@@ -29,7 +29,7 @@ de_ic_contracts as (
         c.contract_id,
         c.created_at as contract_created_at
 
-    from {{ ref('fact_contracts') }} as c
+    from {{ ref('int_contracts') }} as c
 
         left join {{ ref('dim_profile') }} as p
             on c.contractor_profile_id = p.profile_id

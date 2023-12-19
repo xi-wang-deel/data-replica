@@ -28,7 +28,7 @@ with onboarding_steps as (
                 and is_payment_method_setup = true, true, false) as has_all_onboarding_steps_completed
     from
         {{ ref('dim_signup_and_onboarding_steps_organizations') }} as o
-    left join {{ ref('fact_contracts') }} as ct
+    left join {{ ref('int_contracts') }} as ct
         on ct.organization_id = o.organization_id
         and ct.created_at is not null
     where o.profile_type = 'organization'

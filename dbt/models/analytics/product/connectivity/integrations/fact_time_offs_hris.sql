@@ -23,7 +23,7 @@ base_eor_contracts as (
 
 fact_contracts as (
     select *
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
 ),
 
 final as (

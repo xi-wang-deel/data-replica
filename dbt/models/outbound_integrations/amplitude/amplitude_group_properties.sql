@@ -14,7 +14,7 @@ with profiles as (
 
 contracts as (
     select *
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where is_active_now
 ),
 

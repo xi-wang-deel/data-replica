@@ -79,9 +79,9 @@ from
     {{ ref('fact_eor_contracts') }} as ec
     left join {{ ref('dim_eors') }} as eor
         on ec.eor_id = eor.eor_id
-    left join {{ ref('fact_contracts') }} as c
+    left join {{ ref('int_contracts') }} as c
         on ec.contract_id = c.contract_id
-    left join {{ ref('fact_contracts') }} as empc
+    left join {{ ref('int_contracts') }} as empc
         on ec.employee_contract_id = empc.contract_id
     left join {{ ref('dim_profile') }} as p
         on ec.employee_profile_id = p.profile_id

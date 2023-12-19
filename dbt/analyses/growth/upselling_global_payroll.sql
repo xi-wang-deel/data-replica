@@ -37,7 +37,7 @@ global_payroll_converted as (
             else 'more than 30 days'
         end as day_diff
     from events_banner_global_payroll as gp
-        left join {{ ref('fact_contracts') }} as fc
+        left join {{ ref('int_contracts') }} as fc
             on gp.global_parameter_profile_id = fc.client_profile_id and fc.contract_type in ('global_payroll', 'gp_client_agreement')
     where day_diff = '30 days' -- only the conversions within 30 days after a click
 ),

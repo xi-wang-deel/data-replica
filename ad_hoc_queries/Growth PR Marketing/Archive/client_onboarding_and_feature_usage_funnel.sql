@@ -45,7 +45,7 @@ select
     'signed_sow' as status,
     min(fc.client_signed_at) as created_at
 from --analytics.dbt_postgres_rds.fact_contracts fc
-     {{ ref('fact_contracts') }} fc
+     {{ ref('int_contracts') }} fc
 where fc.client_profile_id is not null
     and fc.contract_type = 'eor'
 group by 1
@@ -72,7 +72,7 @@ select
     'created_ic_contract' as status,
     min(created_at) as created_at
 from --analytics.dbt_postgres_rds.fact_contracts fc
-     {{ ref('fact_contracts') }}
+     {{ ref('int_contracts') }}
 where contract_type not in ('eor', 'employee')
 group by 1
 ),
@@ -97,7 +97,7 @@ select
 from --analytics.dbt_postgres_rds.fact_invoices i
      {{ ref('fact_invoices') }} i
 inner join --analytics.dbt_postgres_rds.fact_contracts c
-           {{ ref('fact_contracts') }} c
+           {{ ref('int_contracts') }} c
     on i.contract_id = c.contract_id
     and c.contract_type not in ('eor', 'employee')
     and c.client_signed_at is not null
@@ -118,7 +118,7 @@ left join --analytics.dbt_postgres_rds.fact_invoices ci
           {{ ref('fact_invoices') }} ci
     on i.invoice_id = ci.parent_invoice_id
 inner join --analytics.dbt_postgres_rds.fact_contracts c
-           {{ ref('fact_contracts') }} c
+           {{ ref('int_contracts') }} c
     on ci.contract_id = c.contract_id
     and c.contract_type not in ('eor', 'employee')
     and c.client_signed_at is not null

@@ -133,7 +133,7 @@ active_contractor_advances as (
         a.contractor_id,
         (
             select max(f.organization_id)
-            from {{ ref('fact_contracts') }} as f
+            from {{ ref('int_contracts') }} as f
             where f.contractor_profile_id = a.contractor_id and f.created_at <= d.date
         )
             as organization_id,

@@ -23,7 +23,7 @@ with enriched_contracts as (
         fc.effective_date,
         fc.admin_dash_link
     from
-        {{ ref('fact_contracts') }} as fc
+        {{ ref('int_contracts') }} as fc
         left join {{ ref('dim_organization') }} as do
             on do.organization_id = fc.organization_id
     where

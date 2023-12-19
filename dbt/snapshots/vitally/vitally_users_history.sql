@@ -61,7 +61,7 @@
             sum(iff(status = 'waiting_for_client_sign', 1, 0)) as count_waiting_for_client_sign_contracts,
             sum(iff(status = 'waiting_for_contractor_sign', 1, 0)) as count_waiting_for_contractor_sign_contracts,
             sum(iff(status = 'waiting_for_employee_sign', 1, 0)) as count_waiting_for_employee_sign_contracts
-        from {{ ref('fact_contracts') }}
+        from {{ ref('int_contracts') }}
         group by 1, 2
 
         union all
@@ -73,7 +73,7 @@
             sum(iff(status = 'waiting_for_client_sign', 1, 0)) as count_waiting_for_client_sign_contracts,
             sum(iff(status = 'waiting_for_contractor_sign', 1, 0)) as count_waiting_for_contractor_sign_contracts,
             sum(iff(status = 'waiting_for_employee_sign', 1, 0)) as count_waiting_for_employee_sign_contracts
-        from {{ ref('fact_contracts') }}
+        from {{ ref('int_contracts') }}
         group by 1, 2
     ),
 
@@ -144,7 +144,7 @@
                 iff(
                     exists (
                         select 1
-                        from {{ ref('fact_contracts') }} as contracts
+                        from {{ ref('int_contracts') }} as contracts
                         where
                             contracts.is_active_now = true
                             and contracts.contract_id = base_profile_organization_contract_mapping.contract_id
@@ -190,7 +190,7 @@
             boolor_agg(client.is_active_now) as is_active
         from
             {{ ref('fact_eor_contracts') }} as eor_contracts
-            inner join {{ ref('fact_contracts') }} as client
+            inner join {{ ref('int_contracts') }} as client
                 on eor_contracts.contract_id = client.contract_id
             inner join {{ ref('dim_profile') }} as profile
                 on

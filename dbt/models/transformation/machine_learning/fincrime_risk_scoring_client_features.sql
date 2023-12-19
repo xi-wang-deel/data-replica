@@ -48,7 +48,7 @@ profile_info as (
 --         client_profile_id,
 --         1 as has_rejected_contract
 --     from
---         {{ ref('fact_contracts') }}
+--         {{ ref('int_contracts') }}
 --     where
 --         client_profile_id is not null and status in ('canceled', 'rejected')
 --     group by
@@ -62,7 +62,7 @@ contracts_info as (
         sum(case when status = 'in_progress' then 1 else 0 end) as number_of_active_contracts,
         count(status) as total_number_of_contracts
     from
-        {{ ref('fact_contracts') }}
+        {{ ref('int_contracts') }}
     group by
         client_profile_id
 ),
