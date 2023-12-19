@@ -62,7 +62,7 @@ explore: fact_organization_daily {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_daily.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${fact_organization_daily.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
   join: dim_salesforce_user {
     view_label: "Account Owner"
@@ -84,11 +84,19 @@ explore: fact_organization_daily {
 
 explore: fact_organization_monthly {
   description: ""
+  join: fact_organization_daily {
+    view_label: "Fact Organization Daily"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_organization_monthly.organization_id} = ${fact_organization_daily.organization_id}
+    and ${fact_organization_monthly.business_unit} = ${fact_organization_daily.business_unit}
+    and ${fact_organization_monthly.date_month} = ${fact_organization_daily.date_month};;
+  }
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_monthly.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${fact_organization_monthly.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
   join: dim_salesforce_user {
     view_label: "Account Owner"
