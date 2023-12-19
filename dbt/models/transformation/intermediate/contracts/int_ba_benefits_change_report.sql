@@ -14,6 +14,7 @@ with benefit_base as (
         contract_id,
         contract_type,
         created_at,
+        updated_at,
         null as is_full_time_student,
         is_employee_tobacco_user,
         has_employee_disability,
@@ -146,6 +147,7 @@ ba_contract_benefit_base as (
         benefit_base.contract_id,
         benefit_base.contract_type,
         benefit_base.created_at,
+        benefit_base.updated_at,
         case
             when benefit_base.enrollment_status in ('ENROLLED', 'ENROLLED_PENDING_PROCESS') then 'JOINER'
             when benefit_base.enrollment_status in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED') then 'LEAVER'
@@ -220,6 +222,7 @@ ba_benefit_dependent_base as (
         ba_contract_benefit_base.contract_id,
         ba_contract_benefit_base.contract_type,
         contract_dependent.created_at,
+        contract_dependent.updated_at,
         ba_contract_benefit_base.change_type,
         ba_contract_benefit_base.change_event,
         ba_contract_benefit_base.employee_id,
@@ -280,12 +283,148 @@ ba_benefit_dependent_base as (
 
 final as (
 
-    select *
+    select
+
+        -- IDs
+        ba_contract_benefit_id,
+        contract_id,
+        contract_oid,
+        employee_id,
+
+        -- Strings
+        union_table,
+        contract_type,
+        change_type,
+        change_event,
+        relation_type,
+        first_name,
+        last_name,
+        gender,
+        social_security_number,
+        email,
+        address_line_1,
+        address_line_2,
+        city,
+        state,
+        zip,
+        home_phone,
+        work_phone,
+        job_title,
+        enrollment_status,
+        benefit_type,
+        employee_selected_provider_name,
+        employee_selected_plan_name,
+        employee_contribution_type,
+        client_employee_contribution_type,
+        client_dependent_contribution_type,
+        beneficiary_type,
+        qle_event,
+        qle_status,
+        salary_currency,
+
+        -- Numerics
+        salary,
+        employee_period_contribution,
+        employee_total_contribution,
+        employee_contribution_value,
+        contribution_period,
+        client_period_contribution,
+        total_period_contribution,
+        client_employee_contribution_value,
+        client_dependent_contribution_value,
+        beneficiary_amount,
+
+        -- Booleans
+        is_full_time_student,
+        is_tobacco_user,
+        has_disability,
+
+        -- Dates
+        birth_date,
+        benefit_effective_date,
+        benefit_end_date,
+        qle_date,
+
+        -- Timestamps
+        start_at,
+        end_at,
+        created_at,
+        updated_at,
+        enrolled_at
+
     from ba_contract_benefit_base
 
     union all
 
-    select *
+    select
+
+        -- IDs
+        ba_contract_benefit_id,
+        contract_id,
+        contract_oid,
+        employee_id,
+
+        -- Strings
+        union_table,
+        contract_type,
+        change_type,
+        change_event,
+        relation_type,
+        first_name,
+        last_name,
+        gender,
+        social_security_number,
+        email,
+        address_line_1,
+        address_line_2,
+        city,
+        state,
+        zip,
+        home_phone,
+        work_phone,
+        job_title,
+        enrollment_status,
+        benefit_type,
+        employee_selected_provider_name,
+        employee_selected_plan_name,
+        employee_contribution_type,
+        client_employee_contribution_type,
+        client_dependent_contribution_type,
+        beneficiary_type,
+        qle_event,
+        qle_status,
+        salary_currency,
+
+        -- Numerics
+        salary,
+        employee_period_contribution,
+        employee_total_contribution,
+        employee_contribution_value,
+        contribution_period,
+        client_period_contribution,
+        total_period_contribution,
+        client_employee_contribution_value,
+        client_dependent_contribution_value,
+        beneficiary_amount,
+
+        -- Booleans
+        is_full_time_student,
+        is_tobacco_user,
+        has_disability,
+
+        -- Dates
+        birth_date,
+        benefit_effective_date,
+        benefit_end_date,
+        qle_date,
+
+        -- Timestamps
+        start_at,
+        end_at,
+        created_at,
+        updated_at,
+        enrolled_at
+
     from ba_benefit_dependent_base
 
 )
