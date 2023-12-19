@@ -1,4 +1,6 @@
-  view: fact_contracts_activity {
+view: fact_contracts_activity {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACTS_ACTIVITY"
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -13,10 +15,10 @@
 
 #}
 
-
 ##################
 #---DIMENSIONS---#
 ##################
+
 
 #{
 
