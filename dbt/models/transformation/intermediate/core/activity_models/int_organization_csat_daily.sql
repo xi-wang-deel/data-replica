@@ -8,10 +8,6 @@
   )
 }}
 
--- Note:
--- For CSAT submissions, we only care about the timestamp of submission
--- For this reason, we do not need a date spine and can simply utilize the created column as a date of activity
-
 with date_base as ( -- import date values for date spine
     select
         date,
@@ -21,11 +17,10 @@ with date_base as ( -- import date values for date spine
 
 ratings as ( -- import rating records and count by profile_id and day
     select
-        p.last_organization_id as organization_id,
+        coalesce(p.last_organization_id::text, 'no_organization_attributed') as organization_id,
         csat.profile_id,
         csat.created_at::date as date,
         'n/a' as business_unit,
---         product as product_type,
         count(distinct csat.review_id) as reviews,
         count_if(csat.rating = 'good') as good_reviews,
         count_if(csat.rating = 'bad') as bad_reviews,
@@ -41,7 +36,6 @@ ratings as ( -- import rating records and count by profile_id and day
         {{ ref('stg_deel_public__product_reviews') }} as csat
         left join {{ ref('stg_deel_public__profile') }} as p
             on csat.profile_id = p.profile_id
-    where p.last_organization_id is not null
     group by all
 ),
 
@@ -51,7 +45,6 @@ final as ( -- aggregate by day and organization
         d.date,
         r.organization_id,
         r.business_unit,
---         r.product_type,
         sum(r.reviews) as reviews_submitted,
         sum(r.good_reviews) as good_reviews_submitted,
         sum(r.bad_reviews) as bad_reviews_submitted,

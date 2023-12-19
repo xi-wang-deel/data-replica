@@ -1,4 +1,4 @@
--- int_zd_tickets_daily.sql
+-- int_zd_ticket_daily.sql
 
 {{
   config(
@@ -20,7 +20,7 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
-business_unit_zendesk_mapping as ( -- get all revenues records
+business_unit_zendesk_mapping as ( -- Todo: move business mapping upstream
     select *
     from {{ ref('business_unit_zendesk_mapping') }}
 ),
@@ -28,17 +28,16 @@ business_unit_zendesk_mapping as ( -- get all revenues records
 tickets as ( -- import zendesk tickets where organization id is present
     select
         it.ticket_id,
-        it.ticket_linked_organization_id as organization_id,
+        coalesce(it.ticket_linked_organization_id::text, 'no_organization_attributed') as organization_id_coalesce,
         buzm.business_unit,
---         buzm.custom_product_team as product_type,
         it.is_cx_escalated::boolean as is_cx_escalated,
         it.created_at::date as created_date
     from {{ ref('int_zendesk_support_deel__tickets') }} as it
-        left join {{ ref('stg_zendesk_support_deel__tickets') }} as st -- Todo: move mapping
+        left join {{ ref('stg_zendesk_support_deel__tickets') }} as st
             on st.ticket_id = it.ticket_id
         left join business_unit_zendesk_mapping as buzm
             on st.custom_product_team = buzm.custom_product_team
-    where nullif(ticket_linked_organization_id, '') is not null -- nullif to check for blanks in zendesk data
+    where nullif(organization_id_coalesce, '') is not null -- nullif to check for blanks in zendesk data
 ),
 
 final as ( -- use spine to build table with a day per a ticket being created
@@ -46,7 +45,11 @@ final as ( -- use spine to build table with a day per a ticket being created
         {{ dbt_utils.generate_surrogate_key(['d.date', 'tr.ticket_id']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
-        tr.*
+        tr.ticket_id,
+        tr.organization_id_coalesce as organization_id,
+        tr.business_unit,
+        tr.is_cx_escalated,
+        tr.created_date
     from
         date_base as d
         left join tickets as tr

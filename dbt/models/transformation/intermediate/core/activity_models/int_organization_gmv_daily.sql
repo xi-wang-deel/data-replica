@@ -15,19 +15,8 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
-invoices as ( -- add custom logic for invoice records
-    select
-        *,
-        -- Custom Invoice Type Field
-        case
-            when is_parent_invoice = true and currency != payment_currency then 'mass_pay_fx_invoice'
-            when is_parent_invoice = true then 'mass_pay_invoice'
-            when contract_id < 0 and is_parent_invoice = false then 'deel_invoice'
-            when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then 'deel_fx_invoice'
-            when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then 'contractor_fx_invoice'
-            when contract_id > 0 and is_parent_invoice = false then 'contractor_invoice'
-            else 'other_invoice'
-        end as custom_invoice_type
+invoices as ( -- import invoices for gmv calcs
+    select *
     from {{ ref('base_invoices') }}
     where
         type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
@@ -38,7 +27,7 @@ invoices as ( -- add custom logic for invoice records
 invoice_gmv_metrics as ( -- define KPIs for gmv metrics
     select
         i.issued_at::date as date, -- categorize issued_at as date field
-        te.organization_id,
+        coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id,
         i.business_unit,
         count(distinct i.invoice_id) as count_invoices,
         count(distinct iff(i.status = 'paid', i.invoice_id, null)) as count_invoices_paid,

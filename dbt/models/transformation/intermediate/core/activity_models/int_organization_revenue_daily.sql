@@ -50,14 +50,12 @@ revenue_org_date_spine as ( -- create spine using start and end dates for each o
 
 revenue_metrics_daily as ( -- group by day and list key revenue KPIs at organization level
     select
-        r.organization_id, --noqa
---         r.product_type,
+        r.organization_id,
         r.business_unit,
         r.date::date as date,
-        -- core metrics
-        round(sum(r.revenue_usd), 2) as revenue_usd,
-        round(sum(r.mrr_usd), 2) as mrr_usd,
-        round(sum(r.arr_usd), 2) as arr_usd
+        sum(r.revenue_usd) as revenue_usd,
+        sum(r.mrr_usd) as mrr_usd,
+        sum(r.arr_usd) as arr_usd
     from revenues as r
     group by 1, 2, 3
 ),
@@ -69,11 +67,9 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.is_month_last_day_or_now,
         rods.organization_id,
         rods.business_unit,
-
         rmd.revenue_usd,
         rmd.mrr_usd,
         rmd.arr_usd
-
     from
         revenue_org_date_spine as rods
         left join revenue_metrics_daily as rmd
