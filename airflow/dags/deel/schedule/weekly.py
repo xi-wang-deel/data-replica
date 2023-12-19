@@ -18,11 +18,12 @@ default_args = {
 
 dag = DAG(
     dag_id="weekly",
-    schedule_interval="0 0 * * 0",
+    schedule_interval="@weekly",
     tags=["weekly"],
     default_args=default_args,
     description="DAG for runs once a week",
     catchup=False,
+    max_active_runs=1,
 )
 
 dbt_build_weekly = BashOperator(
