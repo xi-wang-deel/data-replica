@@ -18,6 +18,10 @@ Medium coming from the paid platform, to match UTM medium sent in the ad URL
 Campaign name coming from the paid platform, to match UTM campaign sent in the ad URL
 {% enddocs %}
 
+{% docs stg_paid_platforms__keyword %}
+The search term typed in by a user on a search engine (e.g. Google/Bing)
+{% enddocs %}
+
 {% docs stg_paid_platforms__num_clicks %}
 Number of clicks on Deel's ads, based on the platform's API
 {% enddocs %}
