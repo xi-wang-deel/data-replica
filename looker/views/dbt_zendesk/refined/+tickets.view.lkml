@@ -3699,6 +3699,28 @@ view: +tickets {
     description: "Total tickets where is_there_relevant_opendeel_article_responses was answered"
   }
 
+  measure: count_is_the_relevant_information_available_in_open_deel {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_is_the_relevant_information_available_in_open_deel} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+    description: "Total tickets where is_the_relevant_information_available_in_open_deel was answered"
+  }
+
+  measure: count_would_you_suggest_adding_it_in_open_deel {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_would_you_suggest_adding_it_in_open_deel} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+    description: "Total tickets where would_you_suggest_adding_it_in_open_deel was answered"
+  }
+
   dimension: is_chats_breach_higher_1m {
     group_label: "CX measures"
     type: yesno
