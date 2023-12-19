@@ -204,6 +204,12 @@ view: time_tracking_shifts {
     sql: ${TABLE}.client_profile_id;;
   }
 
+  dimension: client_team_id {
+    description:"team ID of the client"
+    type: string
+    sql: ${TABLE}.client_team_id ;;
+  }
+
   dimension: contract_status {
     description:"Current status of contract associated with shift owner"
     type: string
@@ -226,6 +232,21 @@ view: time_tracking_shifts {
     description:"Expected total of weekly working hours according to shift owner's contract"
     type: string
     sql: ${TABLE}.work_hours_per_week;;
+  }
+
+  dimension_group: created_at {
+    description:"When the contract was created"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
   }
 
 
