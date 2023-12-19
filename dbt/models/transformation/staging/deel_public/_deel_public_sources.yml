@@ -240,4 +240,5 @@ sources:
       - name: gp_one_off_invoices
       - name: misclassification_signals
       - name: worker_misclassification_assessments
+      - name: platform_fees
 
