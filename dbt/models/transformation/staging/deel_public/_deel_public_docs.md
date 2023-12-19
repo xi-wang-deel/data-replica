@@ -3909,6 +3909,12 @@ References public.automationrules.id
 
 {% docs stg_deel_public__advances__status %}
 status: new, pending, declined, active, overdue, lost, paid
+
+Every time an IC opens advance page we create an advance in status "new".
+Every time IC changes amount on the screen, we create a new advance with status "new".
+The next status could be "active", and it means the IC took the advance.
+The old advance gets deleted in postgres. Even when changing to "active" we re-create the advance, so there is always a new ID involved.
+Thus, there is always a max of 1 row per IC with status = new.
 {% enddocs %}
 
 {% docs stg_deel_public__advances__approval_required_reason %}
