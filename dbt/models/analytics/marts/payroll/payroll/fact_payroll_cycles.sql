@@ -23,7 +23,9 @@ gross_to_net as (
     from {{ ref('stg_deel_public__g2n_report_items') }} as g2ni
         left join  {{ ref('stg_deel_public__g2n_report') }} as g2n
             on g2ni.g2n_report_id = g2n.g2n_report_id
-    where g2n.has_blocking_errors = false
+    where
+        g2n.has_blocking_errors = false
+        and g2ni.deleted_at is null
     {{ dbt_utils.group_by(n=4) }} -- noqa: PRS
 ),
 
