@@ -72,7 +72,7 @@ from date_base as d
         on d.date between date(t.activated_at) and coalesce(date(t.cancelled_at), current_date())
     left join orgs as o
         on t.contract_id = o.contract_id
-    left join {{ ref('fact_contracts') }} c
+    left join {{ ref('int_contracts') }} c
         on c.contract_id = t.contract_id
 )
 

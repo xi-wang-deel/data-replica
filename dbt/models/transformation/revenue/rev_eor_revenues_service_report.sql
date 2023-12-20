@@ -26,7 +26,18 @@
     %}
 
 -- 9
-with eor_invoices as (
+with platform_fees as (
+    select
+        service_report_id,
+        fee_type,
+        amount
+    from {{ ref('stg_deel_public__platform_fees') }}
+    where
+        fee_type in ('EOR_MONTHLY_FEE', 'MOBILITY_FEE')
+        and service_report_id is not null
+),
+
+eor_invoices as (
     select
         sr.servicereports_id as report_id,
         inv.invoice_id,
@@ -55,8 +66,7 @@ with eor_invoices as (
         eor.original_eor_management_commission,
         eor_c.has_work_visa,
         eor_c.management_fee_usd as mgmt_fee_from_eor_sow,
-        coalesce(sub.management_fee_amount, 0) as mobility_management_fee,
-        coalesce(sub.management_fee_amount_usd, 0) as mobility_management_fee_usd,
+        coalesce(mobility_pf.amount, 0) as mobility_management_fee_usd,
         inv.currency_rates,
         iff(
             inv.currency_rates['rates'][inv.currency] is null
@@ -72,7 +82,7 @@ with eor_invoices as (
             and lower(sr.description) in ('local payment service')
         ) as has_local_collection_line_item,
         sum(iff(
-            sr.type = 'eor_management_fee', sr.amount, 0
+            sr.type = 'eor_management_fee', eor_pf.amount, 0
         ))
         + sum(
             iff(
@@ -170,8 +180,13 @@ with eor_invoices as (
             on eor_c.contract_id = c.contract_id
         left join {{ ref('dim_eors') }} as eor
             on eor.eor_id = eor_c.eor_id
-        left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
-            on sub.contract_oid = c.contract_oid
+        left join platform_fees as eor_pf
+            on eor_pf.service_report_id = sr.servicereports_id
+            and eor_pf.fee_type = 'EOR_MONTHLY_FEE'
+        left join platform_fees as mobility_pf
+            on mobility_pf.service_report_id = sr.servicereports_id
+            and mobility_pf.fee_type = 'MOBILITY_FEE'
+
         left join {{ ref('stg_deel_public__invoice') }} as i
             on
                 i.reactivated_invoice_id = inv.invoice_id

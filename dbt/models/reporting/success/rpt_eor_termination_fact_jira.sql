@@ -43,7 +43,7 @@ fact_contracts as ( -- get additional contract level data
         organization_id,
         contract_id,
         name as employee_name
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where organization_id is not null
 ),
 

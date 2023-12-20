@@ -87,7 +87,7 @@ eor_offboardings as ( -- grab all EOR contracts with an expected end_date for an
         fact_eor.management_fee_usd,
         fact_eor.eor_management_commission
     from {{ ref('fact_eor_contracts') }} as fact_eor
-        left join {{ ref('fact_contracts') }} as fact_c
+        left join {{ ref('int_contracts') }} as fact_c
             on fact_eor.contract_id = fact_c.contract_id
         left join {{ ref('eor_termination_flows') }} as eor_term
             on
@@ -119,7 +119,7 @@ ic_offboardings as ( -- grab all ic contracts with a completion date in any give
         fact_c.country,
         null as management_fee_usd,
         null as eor_management_commission
-    from {{ ref('fact_contracts') }} as fact_c
+    from {{ ref('int_contracts') }} as fact_c
         left join {{ ref('contract_terminations') }} as c_term
             on c_term.contract_id = fact_c.contract_id
     where

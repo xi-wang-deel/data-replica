@@ -34,7 +34,7 @@ orgs_first_employee_added_date as (
     select
         organization_id,
         date_trunc(day, created_at) as first_employee_added_date
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where
         contract_type = 'hris_direct_employee'
     qualify row_number() over (partition by organization_id order by created_at asc) = 1
@@ -44,7 +44,7 @@ orgs_second_employee_added_date as (
     select
         organization_id,
         date_trunc(day, created_at) as second_employee_added_date
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where
         contract_type = 'hris_direct_employee'
     qualify row_number() over (partition by organization_id order by created_at asc) = 2

@@ -70,7 +70,7 @@ contract_salaries as (
             else annual_salary_in_usd
         end as annual_salary_usd
     from
-        {{ ref('fact_contracts') }} as c
+        {{ ref('int_contracts') }} as c
         left join {{ ref('base_eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws

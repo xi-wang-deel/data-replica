@@ -54,7 +54,7 @@ contract_info as (
     select 
         contractor_profile_id as profile_id, 
         count(case when status = 'in_progress' then 0 end) > 0 as has_active_contract
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where contractor_profile_id > 0
     group by contractor_profile_id
 
@@ -63,7 +63,7 @@ contract_info as (
     select
         client_profile_id as profile_id, 
         count(case when status = 'in_progress' then 0 end) > 0 as has_active_contract
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where client_profile_id > 0
     group by client_profile_id
 )

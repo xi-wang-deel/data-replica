@@ -99,9 +99,8 @@ final as ( -- combine date spine and aggregate for product usage KPIs
         pods.unique_key,
         pods.date,
         pods.is_month_last_day_or_now,
-        pods.organization_id,
+        coalesce(pods.organization_id::text, 'no_organization_attributed') as organization_id,
         'payments' as business_unit,
---         coalesce(card.product_type, adv.product_type) as product_type,
         count(distinct card.product_id) as deel_cards_active,
         count(distinct adv.product_id) as deel_advances_used
     from pmt_org_date_spine as pods

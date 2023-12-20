@@ -23,7 +23,7 @@ with final as (
         bc.updated_at
     from
         {{ ref('stg_deel_public__background_checks') }} as bc
-        left join {{ ref('fact_contracts') }} as fc
+        left join {{ ref('int_contracts') }} as fc
             on fc.contract_oid = bc.contract_oid
 )
 

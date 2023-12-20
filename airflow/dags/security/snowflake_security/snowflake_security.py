@@ -17,7 +17,7 @@ DAG_ID = "snowflake_security"
 
 default_args = {
     "owner": OWNER,
-    "start_date": datetime(2023, 9, 5),
+    "start_date": datetime(2023, 12, 19),
     "tags": ["snowflake", "security"],
     "schedule": "@daily",
     "retry_delay": timedelta(seconds=30),
@@ -33,7 +33,7 @@ default_args = {
 }
 
 
-with DAG(DAG_ID, default_args=default_args, params=default_args["params"]) as dag:
+with DAG(DAG_ID, default_args=default_args, params=default_args["params"], max_active_runs=1, catchup=False) as dag:
     create_schema = SnowflakeOperator(
         task_id="create_schema",
         dag=dag,

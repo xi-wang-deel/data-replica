@@ -61,7 +61,7 @@ clients_with_1_contract_2 as (
         count(*) as total_contractors
     from
         clients_with_1_contract_1 r
-        left join {{ ref('fact_contracts') }} fc
+        left join {{ ref('int_contracts') }} fc
             on r.invitee_profile_id = fc.client_profile_id
     group by 1
     having total_contractors = 1

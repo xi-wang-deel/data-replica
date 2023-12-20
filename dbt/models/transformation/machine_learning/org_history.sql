@@ -296,7 +296,7 @@ contract_metrics as (
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
             on oma.organization_id = te.organization_id
-        left join {{ ref('fact_contracts') }} as c
+        left join {{ ref('int_contracts') }} as c
             on te.team_id = c.team_id
     where
         c.created_at < oma.analysed_month

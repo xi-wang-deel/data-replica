@@ -204,4 +204,19 @@ view: contract_personal_information {
     sql: ${TABLE}.nationality ;;
   }
 
+  dimension_group: bank_info_updated_at {
+    description:"Timestamp when the contract's bank info was last updated"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.bank_info_updated_at ;;
+  }
+
 }

@@ -127,7 +127,7 @@
             count(distinct c.contract_id) as count_terminations_eor_requested_last30d
         from
             {{ ref('fact_eor_contracts') }} as ec
-            left join {{ ref('fact_contracts') }} as c
+            left join {{ ref('int_contracts') }} as c
                 on ec.contract_id = c.contract_id
             inner join {{ ref('eor_termination_flows') }} as etf
                 on
@@ -143,7 +143,7 @@
             c.organization_id,
             count(distinct iff(c.is_shielded = false, c.contract_id, null)) as count_terminations_ic_requested_last30d,
             count(distinct iff(c.is_shielded = true, c.contract_id, null)) as count_terminations_shield_requested_last30d
-        from {{ ref('fact_contracts') }} as c
+        from {{ ref('int_contracts') }} as c
             inner join {{ ref('int_contract_terminations') }} as ct
                 on c.contract_id = ct.contract_id
         where ct.created_at >= current_date - interval '30 days'
@@ -154,7 +154,7 @@
         select
             organization_id,
             count(distinct contract_oid) as count_contracts_active_created_last6m
-        from {{ ref('fact_contracts') }}
+        from {{ ref('int_contracts') }}
         where
             is_active_now = true
             and created_at between date_trunc(month, current_date) - interval '6 Month' and date_trunc(month, current_date) - interval '1 day'
@@ -166,7 +166,7 @@
         select
             organization_id,
             count(distinct contract_id) as count_contracts_payg_no_work
-        from {{ ref('fact_contracts') }}
+        from {{ ref('int_contracts') }}
         where
             has_work_submitted_payg = false
             and is_active_now = true

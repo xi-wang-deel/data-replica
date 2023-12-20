@@ -22,54 +22,43 @@ models:
       - name: date
         description: 'Day that the activity occurred for a given organization'
       
+      - name: is_week_last_day_or_now
+        description: 'Returns TRUE if a given day is the last day of a week or the current day'
+
       - name: is_month_last_day_or_now
-        description: ''
-      
+        description: 'Returns TRUE if a given day is the last day of a month or the current day'
+
+      - name: is_quarter_last_day_or_now
+        description: 'Returns TRUE if a given day is the last day of a quarter or the current day'
+
+      - name: is_year_last_day_or_now
+        description: 'Returns TRUE if a given day is the last day of a year or the current day'
+
       - name: organization_id
-        description: ''
-      
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
       - name: account_id
-        description: ''
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
       
       - name: account_owner_id
         description: ''
-      
+
+      - name: business_unit
+        description: 'Business unit derived from custom mapping'
+
+      - name: organization_custom_new_status
+        description: |
+          Custom status for an organization, dependent on first revenue date.
+          * pre_new - prior to the date of first revenue recorded
+          * new - within the first three months of revenue recorded
+          * existing - activity is after the third month since the first revenue recorded
+
       - name: contracts_active
         description: |
           {{ doc("int_organization_contracts_daily__contracts_active") }}
-      
-      - name: eor_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__eor_contracts_active") }}
-      
-      - name: milestone_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__milestone_contracts_active") }}
-      
-      - name: fixed_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__fixed_contracts_active") }}
-      
-      - name: payg_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__payg_contracts_active") }}
-      
-      - name: shielded_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__shielded_contracts_active") }}
-      
-      - name: hris_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__hris_contracts_active") }}
-      
-      - name: gp_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__gp_contracts_active") }}
-      
-      - name: peo_contracts_active
-        description: |
-          {{ doc("int_organization_contracts_daily__peo_contracts_active") }}
-      
+
       - name: terminations_executed
         description: |
           {{ doc("int_organization_contracts_daily__terminations_executed") }}
@@ -82,33 +71,9 @@ models:
         description: |
           {{ doc("int_organization_contracts_daily__eor_contracts_gp_migrated") }}          
 
-      - name: benefits_active
+      - name: addons_active
         description: |
           {{ doc("int_organization_contracts_daily__benefits_active") }}
-      
-      - name: shield_active
-        description: |
-          {{ doc("int_organization_contracts_daily__shield_active") }}
-      
-      - name: hofy_active
-        description: |
-          {{ doc("int_organization_contracts_daily__hofy_active") }}
-      
-      - name: wework_active
-        description: |
-          {{ doc("int_organization_contracts_daily__wework_active") }}
-      
-      - name: nda_active
-        description: |
-          {{ doc("int_organization_contracts_daily__nda_active") }}
-      
-      - name: background_check_active
-        description: |
-          {{ doc("int_organization_contracts_daily__background_check_active") }}
-      
-      - name: deel_cards_active
-        description: |
-          {{ doc("int_organization_payments_daily__deel_cards_active") }}
 
       - name: engage_plugins_active
         description: |
@@ -118,15 +83,19 @@ models:
         description: |
           {{ doc("int_organization_equities_daily__equities_created") }}
 
-      - name: api_calls_requested
+      - name: deel_cards_active
         description: |
-          {{ doc("int_organization_api_daily__api_calls_requested") }}
+          {{ doc("int_organization_payments_daily__deel_cards_active") }}
 
       - name: deel_advances_used
         description: |
           {{ doc("int_organization_payments_daily__deel_advances_used") }}
-      
-      - name: tickets_created
+
+      - name: api_calls_requested
+        description: |
+          {{ doc("int_organization_api_daily__api_calls_requested") }}
+
+      - name: zd_tickets_created
         description: |
           {{ doc("int_organization_zd_tickets_daily__tickets_created") }}
       
@@ -149,54 +118,10 @@ models:
       - name: invoices_paid
         description: |
           {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
-      
-      - name: contractor_invoices_paid
+
+      - name: amount_usd_paid
         description: |
-          {{ doc("int_organization_invoices_paid_daily__contractor_invoices_paid") }}
-      
-      - name: contractor_amount_usd_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__contractor_amount_usd_paid") }}
-      
-      - name: contractor_fx_invoices_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__contractor_fx_invoices_paid") }}
-      
-      - name: contractor_fx_amount_usd_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__contractor_fx_amount_usd_paid") }}
-      
-      - name: deel_invoices_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__deel_invoices_paid") }}
-      
-      - name: deel_amount_usd_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__deel_amount_usd_paid") }}
-      
-      - name: deel_fx_invoices_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__deel_fx_invoices_paid") }}
-      
-      - name: deel_fx_amount_usd_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__deel_fx_amount_usd_paid") }}
-      
-      - name: mass_pay_invoices_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__mass_pay_invoices_paid") }}
-      
-      - name: mass_pay_amount_usd_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__mass_pay_amount_usd_paid") }}
-      
-      - name: mass_pay_fx_invoices_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__mass_pay_fx_invoices_paid") }}
-      
-      - name: mass_pay_fx_amount_usd_paid
-        description: |
-          {{ doc("int_organization_invoices_paid_daily__mass_pay_fx_amount_usd_paid") }}
+          {{ doc("int_organization_invoices_paid_daily__amount_usd_paid") }}
 
       - name: gmv_amount_usd
         description: |
@@ -229,66 +154,167 @@ models:
       - name: arr_usd
         description: |
           {{ doc("int_organization_revenue_daily__arr_usd") }}
-      
-      - name: eor_revenue_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__eor_revenue_usd") }}
-      
-      - name: contractor_revenue_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__contractor_revenue_usd") }}
-      
-      - name: shield_revenue_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__shield_revenue_usd") }}
-      
-      - name: equipment_revenue_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__equipment_revenue_usd") }}
-      
-      - name: dpa_revenue_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__dpa_revenue_usd") }}
-      
-      - name: premium_revenue_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__premium_revenue_usd") }}
-      
-      - name: other_revenue_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__other_revenue_usd") }}
-      
-      - name: eor_mrr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__eor_mrr_usd") }}
-      
-      - name: contractor_mrr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__contractor_mrr_usd") }}
-      
-      - name: shield_mrr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__shield_mrr_usd") }}
-      
-      - name: other_mrr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__other_mrr_usd") }}
-      
-      - name: eor_arr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__eor_arr_usd") }}
-      
-      - name: contractor_arr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__contractor_arr_usd") }}
-      
-      - name: shield_arr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__shield_arr_usd") }}
-      
-      - name: other_arr_usd
-        description: |
-          {{ doc("int_organization_revenue_daily__other_arr_usd") }}
 
       - name: is_organization_active
         description: 'Returns TRUE if an organization has either revenue above 0 or contracts active above 0 in a given day'
+
+
+  - name: fact_organization_monthly
+    description: |
+      Data Owner: Analytics Engineering
+      
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      Model Description: TBD DEF
+
+    columns:
+      - name: unique_key
+        description: "unique key"
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: 'Month that the activity occurred for a given organization'
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: business_unit
+        description: 'Business unit derived from custom mapping'
+
+      - name: organization_custom_new_status
+        description: |
+          Custom status for an organization, dependent on first revenue date.
+          * pre_new - prior to the date of first revenue recorded
+          * new - within the first three months of revenue recorded
+          * existing - activity is after the third month since the first revenue recorded
+
+      - name: contracts_active
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_active") }}
+
+      - name: terminations_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_executed") }}
+
+      - name: terminations_addressable_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
+
+      - name: eor_contracts_gp_migrated
+        description: |
+          {{ doc("int_organization_contracts_daily__eor_contracts_gp_migrated") }}          
+
+      - name: addons_active
+        description: |
+          {{ doc("int_organization_contracts_daily__benefits_active") }}
+
+      - name: engage_plugins_active
+        description: |
+          {{ doc("int_organization_engage_daily__engage_plugins_active") }}
+
+      - name: equities_created
+        description: |
+          {{ doc("int_organization_equities_daily__equities_created") }}
+
+      - name: deel_cards_active
+        description: |
+          {{ doc("int_organization_payments_daily__deel_cards_active") }}
+
+      - name: deel_advances_used
+        description: |
+          {{ doc("int_organization_payments_daily__deel_advances_used") }}
+
+      - name: api_calls_requested
+        description: |
+          {{ doc("int_organization_api_daily__api_calls_requested") }}
+
+      - name: zd_tickets_created
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__tickets_created") }}
+
+      - name: reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__reviews_submitted") }}
+
+      - name: good_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__good_reviews_submitted") }}
+
+      - name: bad_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__bad_reviews_submitted") }}
+
+      - name: neutral_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__neutral_reviews_submitted") }}
+
+      - name: invoices_paid
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
+
+      - name: amount_usd_paid
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__amount_usd_paid") }}
+
+      - name: gmv_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_amount_usd") }}
+
+      - name: gmv_paid_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_paid_amount_usd") }}
+
+      - name: gmv_processing_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_processing_amount_usd") }}
+
+      - name: gmv_pending_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_pending_amount_usd") }}
+
+      - name: gmv_open_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
+
+      - name: contracts_revenue_contributing
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__revenue_usd") }}
+
+      - name: mrr_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__mrr_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__arr_usd") }}
+
+      - name: mrr_usd_qual_1m
+        description: |
+          {{ doc("int_organization_revenue_monthly__mrr_usd_qual_1m") }}
+
+      - name: mrr_usd_qual_12m
+        description: |
+          {{ doc("int_organization_revenue_monthly__mrr_usd_qual_12m") }}
+
+      - name: mrr_usd_prev_1m
+        description: |
+          {{ doc("int_organization_revenue_monthly__mrr_usd_prev_1m") }}
+
+      - name: mrr_usd_prev_12m
+        description: |
+          {{ doc("int_organization_revenue_monthly__mrr_usd_prev_12m") }}
+
+      - name: is_organization_active
+        description: 'Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month'
+
+      - name: is_organization_revenue_contributing
+        description: 'Returns TRUE if an organization had at least one contract contributing revenue in a given month'

@@ -22,7 +22,7 @@ with fee as ( -- noqa: PRS
     from
         {{ ref('base_invoices') }} as contractor
         left join
-        {{ ref('fact_contracts') }} as contracts
+        {{ ref('int_contracts') }} as contracts
             on contractor.contract_id = contracts.contract_id
         left join
         {{ ref('base_invoices') }} as fee

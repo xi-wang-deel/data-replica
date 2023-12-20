@@ -17,7 +17,7 @@ with date_base as ( -- import date values for date spine
 
 zd_tickets_daily as ( -- import zendesk activity model
     select *
-    from {{ ref('int_zd_tickets_daily') }}
+    from {{ ref('int_zd_ticket_daily') }}
 ),
 
 ticket_org_ranges as ( -- get start and end date per org - used in date spine
@@ -45,7 +45,6 @@ ticket_metrics_daily as ( -- group by day and create zendesk KPI
         date,
         organization_id,
         business_unit,
---         product_type,
         count(distinct ticket_id) as zd_tickets_created
     from zd_tickets_daily
     group by 1, 2, 3
@@ -58,7 +57,6 @@ final as ( -- combine date spine and aggregate for a day per organization betwee
         rods.is_month_last_day_or_now,
         rods.organization_id,
         tmd.business_unit,
---         tmd.product_type,
         tmd.zd_tickets_created
     from
         ticket_org_date_spine as rods

@@ -49,7 +49,7 @@ with final as (
             on e.equipment_id = etc.equipment_id
         left join {{ ref('stg_deel_public__equipment_contracts') }} as ec
             on etc.equipment_contract_id = ec.equipment_contract_id
-        left join {{ ref('fact_contracts') }} as f
+        left join {{ ref('int_contracts') }} as f
             on ec.contract_id = f.contract_id
 )
 

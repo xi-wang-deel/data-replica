@@ -29,8 +29,8 @@ shield_msa_and_contracts as (
         dp.user_id,
         fcc.contract_id as contractor_shielded_contract_id,
         fcc.created_at as contractor_shielded_contract_created_at
-    from {{ ref('fact_contracts') }} as fc
-        left join {{ ref('fact_contracts') }} as fcc on fc.contract_id = fcc.shield_msa_contract_id
+    from {{ ref('int_contracts') }} as fc
+        left join {{ ref('int_contracts') }} as fcc on fc.contract_id = fcc.shield_msa_contract_id
         left join {{ ref('dim_profile') }} as dp on fc.client_profile_id = dp.profile_id
     where fc.contract_type = 'shield_msa'
 )

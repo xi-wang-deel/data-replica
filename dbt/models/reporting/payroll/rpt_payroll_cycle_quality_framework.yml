@@ -1,0 +1,17 @@
+version: 2
+
+models:
+
+  - name: rpt_payroll_cycle_quality_framework
+    description: |
+      Data Owner: Lam Dinh, Payroll Data Team
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Description: This model represents a preliminary version (v0) of the Payroll Quality Framework, specifically designed by Lam for Core Payroll and GP.  
+      It aims to establish performance metrics and indicators for each payroll cycle, distinguishing between perfect and imperfect cycles.
+    columns:
+      - name: payroll_event_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

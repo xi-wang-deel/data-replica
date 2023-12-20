@@ -19,7 +19,7 @@ with fee as ( -- noqa: PRS
     from
         {{ ref('base_invoices') }} as fi
         left join
-        {{ ref('fact_contracts') }} as contracts
+        {{ ref('int_contracts') }} as contracts
             on split_part(fi.description, 'for contract ', 2) = contracts.contract_oid
     where
         fi.contract_id = -208 --filtering by this contract to get all contractor fees invoices
@@ -63,7 +63,7 @@ base as (
         --inside of the period between valid from and valid to.
             and contract_fee.type != 'per_equipment'
         --here we are adding the type different than per_equipment to make sure we are not bringing equipment fee
-        left join {{ ref('fact_contracts') }} as contracts
+        left join {{ ref('int_contracts') }} as contracts
             on contract_fee.team_id = contracts.team_id
             and date_trunc('month', dd.date)::date
                 between date_trunc('month', contracts.effective_date)

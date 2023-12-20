@@ -9,199 +9,200 @@ view: +fact_organization_daily {
 #{
     measure: count_unique_organizations_active {
       group_label: "Organization Measures"
+      description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
       type: count_distinct
       filters: [is_organization_active: "yes"]
       sql: ${organization_id} ;;
-      description: "The unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0 in a given day."
     }
 
     measure: count_contracts_active {
       group_label: "Contract Measures"
+      description: "Count of contracts active for an organization"
       type: sum
       sql: ${TABLE}.contracts_active ;;
-      description: "Count of contracts active for an organization on a given day"
       drill_fields: [detail*, count_contracts_active]
     }
 
     measure: count_engage_plugins_active {
       group_label: "Product Usage Measures"
+      description: "Count of Deel Engage Plugins active"
       type: sum
       sql: ${TABLE}.engage_plugins_active ;;
-      description: "Count of Deel Engage Plugins active"
     }
 
     measure: count_equities_created {
       group_label: "Product Usage Measures"
+      description: "Count of Equity records created in the specified period"
       type: sum
       sql: ${TABLE}.equities_created ;;
-      description: "Count of Equity records created in the specified period"
     }
 
     measure: count_api_calls_requested {
       group_label: "Product Usage Measures"
+      description: "Count of API calls made by an organization"
       type: sum
       sql: ${TABLE}.api_calls_requested ;;
-      description: "Count of API calls made by an organization on a given day"
     }
 
     measure: count_addons_active {
-      group_label: "Contract Add-on Measures"
+      group_label: "Contract Measures"
+      description: "Count of contracts with an active Add-on for an organization"
       type: sum
       sql: ${TABLE}.addons_active ;;
-      description: "Count of contracts with an active Add-on for an organization on a given day"
     }
 
     measure: count_reviews_submitted {
-      group_label: "CSAT Measures"
+      group_label: "Engagement Measures"
+      description: "Count of CSAT reviews recorded for an organization"
       type: sum
       sql: ${TABLE}.reviews_submitted ;;
-      description: "Count of CSAT reviews recorded for an organization on a given day"
       drill_fields: [detail*, count_reviews_submitted, count_good_reviews_submitted, count_bad_reviews_submitted, count_neutral_reviews_submitted]
     }
 
     measure: count_good_reviews_submitted {
-      group_label: "CSAT Measures"
+      group_label: "Engagement Measures"
+      description: "Count of Good CSAT reviews recorded for an organization"
       type: sum
       sql: ${TABLE}.good_reviews_submitted ;;
-      description: "Count of Good CSAT reviews recorded for an organization on a given day"
     }
 
     measure: count_bad_reviews_submitted {
-      group_label: "CSAT Measures"
+      group_label: "Engagement Measures"
+      description: "Count of Bad CSAT reviews recorded for an organization"
       type: sum
       sql: ${TABLE}.bad_reviews_submitted ;;
-      description: "Count of Bad CSAT reviews recorded for an organization on a given day"
     }
 
     measure: count_neutral_reviews_submitted {
-      group_label: "CSAT Measures"
+      group_label: "Engagement Measures"
+      description: "Count of Nuetral CSAT reviews recorded for an organization"
       type: sum
       sql: ${TABLE}.neutral_reviews_submitted ;;
-      description: "Count of Nuetral CSAT reviews recorded for an organization on a given day"
     }
 
     measure: count_terminations_executed {
-      group_label: "Contract Termination Measures"
+      group_label: "Contract Measures"
+      description: "Count of contract terminations (completed) for an organization. This included both IC and EOR terminations."
       type: sum
       sql: ${TABLE}.terminations_executed ;;
-      description: "Count of contract terminations (completed) for an organization on a given day. This included both IC and EOR terminations."
     }
 
     measure: count_terminations_addressable_executed {
-      group_label: "Contract Termination Measures"
+      group_label: "Contract Measures"
+      description: "Count of terminations completed, and having a value of TRUE for is_addressable"
       type: sum
       sql: ${TABLE}.terminations_addressable_executed ;;
-      description: "Count of terminations completed on a given day, and having a value of TRUE for is_addressable"
     }
 
     measure: count_eor_contracts_gp_migrated {
       group_label: "Contract Measures"
+      description: "Count of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
       type: sum
       sql: ${TABLE}.eor_contracts_gp_migrated ;;
-      description: "Count of EOR contracts migrated to GP for an organization on a given day, we utilize the migration date to capture this activity"
     }
 
     measure: count_deel_cards_active {
       group_label: "Product Usage Measures"
+      description: ""
       type: sum
       sql: ${TABLE}.deel_cards_active ;;
-      description: ""
     }
 
     measure: count_deel_advances_used {
       group_label: "Product Usage Measures"
+      description: ""
       type: sum
       sql: ${TABLE}.deel_advances_used ;;
-      description: ""
     }
 
     measure: count_zd_tickets_created {
-      group_label: "ZD Ticket Measures"
+      group_label: "Engagement Measures"
+      description: "Count of Zendesk tickets created for an organization"
       type: sum
       sql: ${TABLE}.zd_tickets_created ;;
-      description: "Count of Zendesk tickets created for an organization on a given day"
       drill_fields: [detail*, count_zd_tickets_created]
     }
 
     measure: count_invoices_paid {
-      group_label: "Invoice Measures"
+      group_label: "Payment Measures"
+      description: "Count of invoices paid for an organization"
       type: sum
       sql: ${TABLE}.invoices_paid ;;
-      description: "Count of invoices paid for an organization on a given day"
       drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
     }
 
     measure: sum_amount_usd_paid {
-      group_label: "Invoice Measures"
+      group_label: "Payment Measures"
+      description: "Sum of the invoice amount paid for an organization (in usd)"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.amount_usd_paid ;;
-      description: "Count of invoices paid for an organization on a given day"
       drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
     }
 
     measure: sum_gmv_amount_usd {
       group_label: "GMV Measures"
-      value_format_name: currency_value_format
+      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.gmv_amount_usd ;;
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are paid, processing, pending, and open"
     }
 
     measure: sum_gmv_paid_amount_usd {
       group_label: "GMV Measures"
-      value_format_name: currency_value_format
+      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.gmv_paid_amount_usd ;;
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are paid only"
     }
 
     measure: sum_gmv_processing_amount_usd {
       group_label: "GMV Measures"
-      value_format_name: currency_value_format
+      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.gmv_processing_amount_usd ;;
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are processing only"
     }
 
     measure: sum_gmv_pending_amount_usd {
       group_label: "GMV Measures"
-      value_format_name: currency_value_format
+      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.gmv_pending_amount_usd ;;
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are pending only"
     }
 
     measure: sum_gmv_open_amount_usd {
       group_label: "GMV Measures"
-      value_format_name: currency_value_format
+      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.gmv_open_amount_usd ;;
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization in a given day, considering invoices that are open only"
     }
 
     measure: sum_revenue_usd {
       group_label: "Revenue Measures"
-      value_format_name: currency_value_format
+      description: "Sum of total revenue recognized for an organization"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.revenue_usd ;;
-      description: "Sum of total revenue recognized for an organization on a given day"
       drill_fields: [detail*, sum_revenue_usd]
     }
 
     measure: sum_mrr_usd {
-      group_label: "MRR Measures"
-      value_format_name: currency_value_format
+      group_label: "Revenue Measures"
+      description: "Sum of total MRR recognized for an organization, revenue where is_mrr = true"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.mrr_usd ;;
-      description: "Sum of total MRR recognized for an organization on a given day, revenue where is_mrr = true"
     }
 
     measure: sum_arr_usd {
-      group_label: "ARR Measures"
-      value_format_name: currency_value_format
+      group_label: "Revenue Measures"
+      description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12"
       type: sum
+      value_format_name: currency_value_format
       sql: ${TABLE}.arr_usd ;;
-      description: "Sum of total ARR recognized for an organization on a given day, revenue where is_arr = true and multiplied by 12"
     }
 
 #}
@@ -215,6 +216,8 @@ view: +fact_organization_daily {
 #{
 
   dimension: dynamic_date_field{
+    group_label: "Date Dimensions Dynamic"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
     label: "{%
     if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
     elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Years{%
@@ -223,8 +226,6 @@ view: +fact_organization_daily {
     elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Daily' %}Days{%
     else %}Dynamic Date Field{%
     endif %}"
-    group_label: "Dynamic Fields"
-    description: "Date field that can be set to a specified aggregate level via parameter selection."
     sql:
     {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
       ${date_date}
@@ -243,38 +244,39 @@ view: +fact_organization_daily {
 
   dimension: contracts_active_eow {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_week_last_day_or_now} = true, ${contracts_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given week, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_week_last_day_or_now} = true, ${contracts_active}, 0) ;;
   }
 
   dimension: contracts_active_eom {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_month_last_day_or_now} = true, ${contracts_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given month, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_month_last_day_or_now} = true, ${contracts_active}, 0) ;;
   }
 
   dimension: contracts_active_eoq {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_quarter_last_day_or_now} = true, ${contracts_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given quarter, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_quarter_last_day_or_now} = true, ${contracts_active}, 0) ;;
   }
 
   dimension: contracts_active_eoy {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_year_last_day_or_now} = true, ${contracts_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given year, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_year_last_day_or_now} = true, ${contracts_active}, 0) ;;
   }
 
   measure: count_contracts_active_dynamic {
     group_label: "Contract Measures"
+    description: "Dynamic field to select either contracts active by day, end of week (EOW), EOM, EOQ, and EOY"
     label: "{%
     if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Count Contracts Active EOQ{%
     elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Count Contracts Active EOY{%
@@ -284,7 +286,6 @@ view: +fact_organization_daily {
     else %}Count Contracts Active Dynamic{%
     endif %}"
     type: sum
-    description: "Dynamic field to select either contracts active by day, end of week (EOW), EOM, EOQ, and EOY"
     sql:
         {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
           ${contracts_active}
@@ -305,38 +306,39 @@ view: +fact_organization_daily {
 
   dimension: engage_plugins_active_eow {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_week_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given week, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_week_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
   }
 
   dimension: engage_plugins_active_eom {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_month_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given month, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_month_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
   }
 
   dimension: engage_plugins_active_eoq {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_quarter_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given quarter, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_quarter_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
   }
 
   dimension: engage_plugins_active_eoy {
     group_label: "Contract Measures"
-    hidden: yes
-    type: number
-    sql: iff(${is_year_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
     description: "Number of contracts active for an organization on the last day of a given year, or the current day"
+    type: number
+    hidden: yes
+    sql: iff(${is_year_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
   }
 
   measure: count_enage_plugins_active_dynamic {
     group_label: "Product Usage Measures"
+    description: "Dynamic field to select either engage plugins active by day, end of week (EOW), EOM, EOQ, and EOY"
     label: "{%
     if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Count Engage Plugins Active EOQ{%
     elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Count Engage Plugins Active EOY{%
@@ -346,7 +348,6 @@ view: +fact_organization_daily {
     else %}Count Engage Plugins Active Dynamic{%
     endif %}"
     type: sum
-    description: "Dynamic field to select either engage plugins active by day, end of week (EOW), EOM, EOQ, and EOY"
     sql:
         {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
           ${engage_plugins_active}
@@ -373,7 +374,7 @@ view: +fact_organization_daily {
 #{
 
   parameter: fact_organization_kpi_selector {
-    view_label: "Parameters KPI"
+    view_label: "Parameters"
     type: unquoted
     allowed_value: {
       label: "Zendesk Tickets Created"
@@ -422,7 +423,8 @@ view: +fact_organization_daily {
   }
 
   measure: kpi_dynamic {
-    group_label: "KPI Measures Dynamic"
+    group_label: "Dynamic KPI Measures"
+    description: "Dynamic KPI field to switch between different KPI metrics"
     label: "{%
     if fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'zendesk_tickets' %}Zendesk Tickets Created{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'revenue_usd' %}Revenue USD{%
@@ -438,7 +440,6 @@ view: +fact_organization_daily {
     else %}KPI Dynamic{%
     endif %}"
     type: number
-    description: "Dynamic KPI field to switch between different KPI metrics"
     sql:
       {% if fact_organization_kpi_selector._parameter_value == "zendesk_tickets" %}
         ${count_zd_tickets_created}
@@ -481,8 +482,8 @@ view: +fact_organization_daily {
 #{
 
   dimension: created_month_of_quarter_advanced {
-    label: "Month of Quarter"
     group_label: "Date Dimensions"
+    label: "Month of Quarter"
     type: number
     sql:
       case
@@ -495,6 +496,7 @@ view: +fact_organization_daily {
 
   dimension_group: selected_reference_date {
     type: time
+    hidden: yes
     timeframes: [raw,hour,date,week,month,month_name,month_num,year,hour_of_day,day_of_week_index,day_of_month,day_of_year]
     sql: {% date_start parameters.select_reference_date_advanced %} ;;
   }
@@ -512,8 +514,8 @@ view: +fact_organization_daily {
   }
 
   dimension: is_to_date_advanced {
-    hidden: yes
     type: yesno
+    hidden: yes
     sql:
       {% if parameters.select_timeframe_advanced._parameter_value == 'ytd' %}true
       {% else %}
@@ -612,8 +614,8 @@ view: +fact_organization_daily {
 
   dimension: current_vs_previous_period_advanced {
     group_label: "Date Dimensions Dynamic"
-    label: "Current vs Previous Period"
     description: "Use this dimension along with \"Select Timeframe\", \"Select Reference Date\", \"To Date\" and \"Select Comparison\" filters"
+    label: "Current vs Previous Period"
     type: string
     sql:
       {% if parameters.select_timeframe_advanced._parameter_value == "ytd" %}
@@ -646,10 +648,10 @@ view: +fact_organization_daily {
 
 
   dimension: current_vs_previous_period_hidden_advanced {
-    label: "Current vs Previous Period (Hidden - for measure only)"
-    hidden: yes
     description: "Hide this measure so that it doesn't appear in the field picket and use it to filter measures (since the values are static)"
+    label: "Current vs Previous Period (Hidden - for measure only)"
     type: string
+    hidden: yes
     sql:
       {% if parameters.select_timeframe_advanced._parameter_value == "ytd" %}
         case

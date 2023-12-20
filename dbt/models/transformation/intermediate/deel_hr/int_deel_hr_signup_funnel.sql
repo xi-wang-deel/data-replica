@@ -40,7 +40,7 @@ orgs_first_employee_added_date as (
         org.is_tfour_release,
         date_trunc(day, con.created_at) as date
     from
-        {{ ref('fact_contracts') }} as con
+        {{ ref('int_contracts') }} as con
         left join {{ ref('dim_organization') }} as org
             on con.organization_id = org.organization_id
     where
@@ -54,7 +54,7 @@ orgs_second_employee_added_date as (
         org.is_tfour_release,
         date_trunc(day, con.created_at) as date
     from
-        {{ ref('fact_contracts') }} as con
+        {{ ref('int_contracts') }} as con
         left join
             {{ ref('dim_organization') }} as org
             on con.organization_id = org.organization_id

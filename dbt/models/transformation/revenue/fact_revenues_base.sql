@@ -515,7 +515,7 @@ with revenue_union as (
         'pension' as type,
         invoice_currency as currency,
         pension_fee_usd,
-        div0null(pension_fee_usd, fx_rate) as amount_in_local_currency,
+        pension_fee as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -545,7 +545,7 @@ with revenue_union as (
         'health_fee' as type,
         invoice_currency as currency,
         health_fee_usd,
-        div0null(health_fee_usd, fx_rate) as amount_in_local_currency,
+        health_fee as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category

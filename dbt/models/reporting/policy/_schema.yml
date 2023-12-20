@@ -4,9 +4,9 @@ models:
 
   - name: rpt_avg_us_salaries_by_state
     description: |
-      Data Owner: TBD
+      Data Owner: Elijah Evans
       
-      Description: TBD
+      Description: This model is a monthly snapshot of US salary statistics by state, using an incremental append materialization strategy.
 
     columns:
       - name: unique_key

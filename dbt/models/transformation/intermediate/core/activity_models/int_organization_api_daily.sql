@@ -18,9 +18,8 @@ with date_base as ( -- import date values for date spine
 api_usage_by_org_by_day as ( -- define KPIs for api usage by day
     select
         requested_at::date as date,
-        organization_id,
+        coalesce(organization_id::text, 'no_organization_attributed') as organization_id,
         'connectivity' as business_unit,
---         'n/a' as product_type,
         count(request_id) as api_calls_requested,
         listagg(distinct resource, ', ') as daily_api_resource_list
     from {{ ref('int_datadog_external_api_logs') }}
@@ -34,7 +33,6 @@ final as ( -- combine API KPIs and date spine
         d.is_month_last_day_or_now,
         api.organization_id,
         api.business_unit,
---         api.product_type,
         api.api_calls_requested,
         api.daily_api_resource_list
     from

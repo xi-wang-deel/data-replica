@@ -94,9 +94,9 @@ contracts as (
         coalesce(ecb.final_employee_contribution, 0) as employee_healthcare_cost -- monthly
     from 
         {{ ref('fact_eor_contracts') }} ec 
-        left join {{ ref('fact_contracts') }} c 
+        left join {{ ref('int_contracts') }} c
             on ec.contract_id = c.contract_id
-        left join {{ ref('fact_contracts') }} empc 
+        left join {{ ref('int_contracts') }} empc
             on ec.employee_contract_id = empc.contract_id
         left join {{ ref('fact_eor_sow') }} es
             on ec.eor_contract_id = es.eor_contract_id
@@ -268,9 +268,9 @@ invoices as (
         end) as total_amount_refund
     from
         {{ ref('fact_eor_contracts') }} ec
-        left join {{ ref('fact_contracts') }} c
+        left join {{ ref('int_contracts') }} c
             on ec.contract_id = c.contract_id
-        left join {{ ref('fact_contracts') }} empc
+        left join {{ ref('int_contracts') }} empc
             on ec.employee_contract_id = empc.contract_id
         left join {{ ref('fact_invoices') }} i
             on c.contract_id = i.contract_id
@@ -302,7 +302,7 @@ payrolls as (
         {{ ref('stg_deel_public_eor__payroll_report_rows') }} prr
         left join {{ ref('stg_deel_public_eor__payroll_reports') }} pr 
             on pr.id = prr.payroll_report_id
-        inner join {{ ref('fact_contracts') }} c
+        inner join {{ ref('int_contracts') }} c
             on prr.contract_oid = c.contract_oid
     where 
         (pr.icp_id not in (6, 77)

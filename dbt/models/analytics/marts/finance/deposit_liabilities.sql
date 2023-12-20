@@ -23,7 +23,7 @@ contracts as (
         contract_id,
         name as contract_name,
         status as contract_status
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
 ),
 
 eor as (

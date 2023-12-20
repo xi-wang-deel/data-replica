@@ -7,14 +7,18 @@
 # All dbt model changes require AE approval
 /dbt/models/ @letsdeel/analytics-engineer-data-team
 
+
 # All dbt snapshot changes require AE approval
 /dbt/snapshots/ @letsdeel/analytics-engineer-data-team
+
 
 # All dbt data model changes require AE approval
 /dbt/data/ @letsdeel/analytics-engineer-data-team
 
+
 # All dbt macro changes require AE approval
 /dbt/macros/ @letsdeel/analytics-engineer-data-team
+
 
 # All jira dbt model and looker changes require Javier approval
 /dbt/models/analytics/jira/ @javier-gamboa-deel 
@@ -29,6 +33,7 @@
 
 /dbt/models/transformation/intermediate/jira_deel/ @javier-gamboa-deel
 
+
 # All zendesk dbt model and looker changes require Javier approval
 /dbt/models/analytics/zendesk/ @javier-gamboa-deel 
 
@@ -40,5 +45,16 @@
 
 /dbt/models/transformation/intermediate/zendesk/ @javier-gamboa-deel 
 
+
 # All staging dbt model changes to Vitally require Trevor approval
 /dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel
+
+
+# All dbt model changes to Core require Trevor, Elijah, or Petter's approval
+/dbt/models/transformation/intermediate/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+
+/dbt/models/analytics/marts/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+
+
+# All Looker model changes to Core require Trevor, Elijah, or Petter's approval
+/looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel

@@ -26,7 +26,7 @@ active_contracts as (
     select
         contractor_profile_id,
         listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where true
       and is_active_now
     group by 1

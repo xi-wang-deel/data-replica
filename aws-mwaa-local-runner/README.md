@@ -28,7 +28,7 @@ brew install docker-compose
 ```bash
 colima start --arch aarch64 --vm-type=vz --vz-rosetta --cpu 4 --memory 6
 ```
-- ensure dbt profile file existing in ```~/.dbt.profiles.yml```
+- ensure dbt profile file existing in ```~/.dbt/profiles.yml```
 - ensure snowflake key in ```~/rsa_snowflake_key.p8```. See [guide](https://docs.snowflake.com/en/user-guide/key-pair-auth) on how to generate one and add to your user. (Only users with the SECURITYADMIN role or higher can alter a user.)
 
 ## Get started
@@ -39,7 +39,7 @@ cd aws-mwaa-local-runner;
 ```
 
 ### Step one: profile_docker file 
-create ```~/.dbt.profiles_docker.yml``` with the following contents. Replace the placeholders with your info.
+create ```~/.dbt/profiles_docker.yml``` with the following contents. Replace the placeholders with your info.
 ```
 snowflake:
   target: transformation
@@ -245,7 +245,7 @@ Whenever you re-build the image or get airflow database issues, it's advised to 
 
 Then import the Variables and Connections once again:
 ```bash
-./mwaa-local-env import-vars && ./mwaa-local-env start
+./mwaa-local-env import-vars && ./mwaa-local-env import-connections
 ```
 
 ## FAQs
@@ -258,7 +258,6 @@ A Fernet Key is generated during image build (`./mwaa-local-env build-image`) an
 containers started from that image. This key is used to [encrypt connection passwords in the Airflow DB](https://airflow.apache.org/docs/apache-airflow/stable/security/secrets/fernet.html).
 If changes are made to the image and it is rebuilt, you may get a new key that will not match the key used when
 the Airflow DB was initialized, in this case you will need to reset the DB (`./mwaa-local-env reset-db`).
-
 
 
 ## License

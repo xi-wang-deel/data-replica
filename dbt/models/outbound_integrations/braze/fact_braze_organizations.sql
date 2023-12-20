@@ -13,7 +13,7 @@ with organizations as (
 ),
 
 base_contracts as (
-    select * from {{ ref('fact_contracts') }}
+    select * from {{ ref('int_contracts') }}
 ),
 
 workflows as (

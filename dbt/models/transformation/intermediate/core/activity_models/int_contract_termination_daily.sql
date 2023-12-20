@@ -1,4 +1,4 @@
--- int_contracts_termination_daily.sql
+-- int_contract_termination_daily.sql
 
 {{
   config(
@@ -20,7 +20,7 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
-business_unit_contract_mapping as ( -- get all revenues records
+business_unit_contract_mapping as ( -- Todo: move business unit mapping upstream
     select *
     from {{ ref('business_unit_contract_mapping') }}
 ),
@@ -76,9 +76,19 @@ final as ( -- use date spine to create a table with a record per termination on 
         {{ dbt_utils.generate_surrogate_key(['d.date', 'ct.contract_oid', 'ct.termination_id']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
-        ct.*,
+        ct.organization_id,
+        ct.termination_id,
+        ct.contract_id,
+        ct.contract_oid,
+        ct.eor_contract_id,
+        ct.contract_type,
+        ct.contract_type_main,
         bucm.business_unit,
-        bucm.contract_type_main as product_type
+        ct.type,
+        ct.is_addressable,
+        ct.is_shielded,
+        ct.created_date,
+        ct.end_date
     from
         date_base as d
         left join contract_terminations as ct

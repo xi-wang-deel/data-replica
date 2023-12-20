@@ -14,7 +14,7 @@
 
 with contracts as ( -- fetch contract data
     select *
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
 ),
 
 organizations as ( -- get organization and salesforce data

@@ -12,7 +12,7 @@
 			select 1
 			from
 				{{ ref('base_invoices') }} i
-				join {{ ref('fact_contracts') }} c
+				join {{ ref('int_contracts') }} c
 					on i.contract_id = c.contract_id
 			where c.client_legal_entity_id = t.legal_entity_id
 		)"
@@ -49,7 +49,7 @@ invoice_details as (
         i.dbt_valid_from as valid_from
     from
         {{ active_snapshot('invoices_snapshot') }} i
-        join {{ ref('fact_contracts') }} as c
+        join {{ ref('int_contracts') }} as c
             on i.contract_id = c.contract_id
         left join exclude_report_total as e
             on e.invoice_id = i.invoice_id

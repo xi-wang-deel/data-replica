@@ -289,7 +289,8 @@ select
         when us_employee_bank_info.data['institution']::text is not null then us_employee_bank_info.data['institution']::text
         when us_employee_bank_info.data['Institution name']::text is not null then us_employee_bank_info.data['Institution name']::text
         when us_employee_bank_info.data['institutional ID Number']::text is not null then us_employee_bank_info.data['institutional ID Number']::text
-    end as bank_information_bank_name
+    end as bank_information_bank_name,
+    us_employee_bank_info.updated_at as bank_info_updated_at
 
 from {{ ref('stg_deel_public__contract') }} as c
     left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on c.contract_id = eor_contract.employee_contract_id

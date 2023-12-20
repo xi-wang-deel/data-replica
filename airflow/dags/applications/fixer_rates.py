@@ -70,6 +70,7 @@ dag = DAG(
     default_args=default_args,
     description="Load forex rates from fixer.io",
     catchup=False,
+    max_active_runs=1,
 )
 
 PythonOperator(task_id="get_rates", dag=dag, python_callable=main)

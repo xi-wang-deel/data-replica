@@ -49,7 +49,7 @@ eor_volume as (
         count(distinct aca.contract_id) as count_of_eors
     from
         {{ ref('int_all_contracts_activity') }} as aca
-        inner join {{ ref('fact_contracts') }} as fc
+        inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on aca.contract_id = ec.contract_id

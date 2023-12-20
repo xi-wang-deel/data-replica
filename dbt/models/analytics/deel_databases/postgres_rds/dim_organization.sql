@@ -28,7 +28,7 @@ first_date_for_organization_contracts_input as (
         organization_id,
         min(created_at) as first_contract_date
     from
-        {{ ref('fact_contracts') }}
+        {{ ref('int_contracts') }}
     where
         created_at is not null
     group by 1
@@ -131,7 +131,7 @@ contracts_input as (
         count_if(fact_contracts.has_background_check = true) as total_contracts_ever_w_bgc,
         count(*) as total_contracts_ever
     from
-        {{ ref('fact_contracts') }} as fact_contracts
+        {{ ref('int_contracts') }} as fact_contracts
         left join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
             on fact_contracts.contract_id = fact_eor_contracts.contract_id
     group by 1
@@ -158,7 +158,7 @@ active_contract_stats as (
             as count_hourly_eor_contracts_active
     from
         {{ ref('int_all_contracts_activity') }} as aca
-        inner join {{ ref('fact_contracts') }} as fc
+        inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
         left join {{ ref('fact_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
@@ -196,7 +196,7 @@ sales_crediting_window_input as ( -- DTSD-282
             end
         )) as crediting_window_start_dt
     from
-        {{ ref('fact_contracts') }} as fact_contracts
+        {{ ref('int_contracts') }} as fact_contracts
         left outer join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
             on fact_contracts.contract_id = fact_eor_contracts.contract_id
     where
@@ -210,7 +210,7 @@ count_contract_by_country as (
         organization_id,
         country,
         count(*) as contracts_active
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where
         true
         and is_active_now = true

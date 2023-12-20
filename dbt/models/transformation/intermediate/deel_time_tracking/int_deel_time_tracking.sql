@@ -122,8 +122,14 @@ final as (
             on ttc.contract_oid = s.contract_oid
         left join payroll_events pe
             on ttc.contract_oid = pe.contract_oid
-        where s.shift_start_at::date >= pe.cycle_start_date
-            and s.shift_end_at::date <= pe.cycle_end_date
+    where
+        s.shift_start_at::date >= pe.cycle_start_date
+        and s.shift_end_at::date <= pe.cycle_end_date
+
+        and ( -- filter to remove a record causing a duplicated on 12/19/2023 -- Todo: revisit cause of dupe and remodel as needed
+            ttc.contract_oid = '3pgyp42'
+            and pe.payroll_event_id = 'clqc4su3809v5tt01yoq6rx0n'
+        ) = false
 )
 
 select *

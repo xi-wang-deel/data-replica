@@ -14,15 +14,17 @@ default_args = {
     "email": ["trevor.pahigian@deel.com"],
     "email_on_failure": False,
     "on_failure_callback": slack_alert,
+    "on_success_callback": slack_alert,
 }
 
 dag = DAG(
     dag_id="weekly",
-    schedule_interval="0 0 * * 0",
+    schedule_interval="@weekly",
     tags=["weekly"],
     default_args=default_args,
     description="DAG for runs once a week",
     catchup=False,
+    max_active_runs=1,
 )
 
 dbt_build_weekly = BashOperator(
@@ -37,6 +39,7 @@ project_evaluator_weekly = BashOperator(
     task_id="build_dbt_project_evaluator",
     bash_command=f"dbt --use-experimental-parser build -s package:dbt_project_evaluator {DBT_CONFIG}",
     on_failure_callback=send_dbt_failure_alert,
+    on_success_callback=slack_alert,
 )
 
 interest_rates = SnowflakeOperator(

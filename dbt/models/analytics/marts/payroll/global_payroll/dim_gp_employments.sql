@@ -71,7 +71,7 @@ gp_contracts as (
         fc.created_at,
         fc.completion_date
     from
-        {{ ref('fact_contracts') }} as fc
+        {{ ref('int_contracts') }} as fc
         left join onboarding_completed_timestamps as o
             on o.profile_id = fc.contractor_profile_id
     where fc.contract_type = 'global_payroll'

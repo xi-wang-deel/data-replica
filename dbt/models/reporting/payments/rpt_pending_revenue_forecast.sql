@@ -60,7 +60,7 @@ final_q as (
         sum(mp.paid_rev_1_month_ago) as paid_rev_1_month_ago,
         sum(fp.paid_rev_2_months_ago) as paid_rev_2_months_ago
     from pending_last_month as ap
-        inner join {{ ref('fact_contracts') }} as fc on ap.contract_oid = fc.contract_oid
+        inner join {{ ref('int_contracts') }} as fc on ap.contract_oid = fc.contract_oid
         left join
             paid_1_mth_ago as mp
             on ap.contract_oid = mp.contract_oid and to_char((mp.mth || '-01')::date + interval '1 month', 'YYYY-MM') = ap.mth

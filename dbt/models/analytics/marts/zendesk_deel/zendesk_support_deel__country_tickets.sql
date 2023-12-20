@@ -14,7 +14,7 @@ with counts as (
         count_if(ecb.eor_contract_benefit_id is not null and c.has_benefits = true and c.contract_type = 'eor')
             as count_active_eor_contracts_with_benefits
     from {{ ref('dim_date') }} as d
-        left join {{ ref('fact_contracts') }} as c
+        left join {{ ref('int_contracts') }} as c
             on case
                 when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee')
                     then

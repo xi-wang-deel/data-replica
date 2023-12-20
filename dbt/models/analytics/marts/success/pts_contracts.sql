@@ -17,7 +17,7 @@ with pts_contracts as (
 
 contracts as (
     select *
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
 ),
 
 final as (

@@ -5,6 +5,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt_slack/base/slack_deel__gtm_fast_lane_requests.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__onboarding_fast_lane_requests.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__financial_doc_requests.view.lkml"
+include: "../views/dbt_slack/base/slack_deel__support_zd_issue_reporting.view.lkml"
 
 
 ################
@@ -26,4 +27,10 @@ explore: slack_deel__financial_doc_requests {
   label: "Financial Doc Requests"
   view_label: "» Financial Doc Requests"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_financial_doc_requests.md"
+}
+
+explore: slack_deel__support_zd_issue_reporting {
+  label: "Support Zendesk Issue Reporting"
+  view_label: "» Support Zendesk Issue Reporting"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_support_zd_issue_reporting.md"
 }

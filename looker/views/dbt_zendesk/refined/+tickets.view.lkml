@@ -3699,6 +3699,28 @@ view: +tickets {
     description: "Total tickets where is_there_relevant_opendeel_article_responses was answered"
   }
 
+  measure: count_is_the_relevant_information_available_in_open_deel {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_is_the_relevant_information_available_in_open_deel} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+    description: "Total tickets where is_the_relevant_information_available_in_open_deel was answered"
+  }
+
+  measure: count_would_you_suggest_adding_it_in_open_deel {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_would_you_suggest_adding_it_in_open_deel} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+    description: "Total tickets where would_you_suggest_adding_it_in_open_deel was answered"
+  }
+
   dimension: is_chats_breach_higher_1m {
     group_label: "CX measures"
     type: yesno
@@ -5025,7 +5047,7 @@ view: +tickets {
   #############   SETS    ################
 
   set: dts_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, agent_filling_ticket_name, custom_was_screen_sharing_used, custom_how_easy_difficult_was_this_to_handle, custom_is_there_a_relevant_open_deel_article, custom_link_to_open_deel_article_used, custom_agent_feedback]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, agent_filling_ticket_name, custom_was_screen_sharing_used, custom_is_the_relevant_information_available_in_open_deel, custom_would_you_suggest_adding_it_in_open_deel, custom_agent_feedback]
   }
 
   set: hygiene_detail {

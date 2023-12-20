@@ -47,7 +47,7 @@ eor_terminations as (
             when et.type = 'TERMINATION' then 'eor termination'
         end as eor_termination_type
     from
-        {{ ref('fact_contracts') }} as c
+        {{ ref('int_contracts') }} as c
         inner join {{ ref('fact_eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         inner join {{ ref('eor_termination_flows') }} as et

@@ -1,0 +1,77 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__platform_fees
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics Team 
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      Dev Owner: Otavio Bonder, EOR Active Contracts & Terminations Team
+      
+      This model is able to show the items inside of a merged revenue service fee.
+
+    columns:
+      - name: platform_fee_id
+        description: |
+          {{ doc("stg_deel_public__platform_fees__platform_fee_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reference_id
+        description: |
+          {{ doc("stg_deel_public__platform_fees__reference_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__platform_fees__contract_id") }}
+
+      - name: service_report_id
+        description: |
+          {{ doc("stg_deel_public__platform_fees__service_report_id") }}
+
+      - name: period_id
+        description: |
+          {{ doc("stg_deel_public__platform_fees__period_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__platform_fees__description") }}
+
+      - name: fee_type
+        description: |
+          {{ doc("stg_deel_public__platform_fees__fee_type") }}
+
+      - name: reference_type
+        description: |
+          {{ doc("stg_deel_public__platform_fees__reference_type") }}
+
+      - name: service_report_type
+        description: |
+          {{ doc("stg_deel_public__platform_fees__service_report_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__platform_fees__currency") }}
+
+      - name: target_currency
+        description: |
+          {{ doc("stg_deel_public__platform_fees__target_currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__platform_fees__amount") }}
+
+      - name: consolidate_into_platform_fee
+        description: |
+          {{ doc("stg_deel_public__platform_fees__consolidate_into_platform_fee") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__platform_fees__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__platform_fees__updated_at") }}

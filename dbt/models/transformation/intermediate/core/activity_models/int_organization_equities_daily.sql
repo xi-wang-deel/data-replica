@@ -18,9 +18,8 @@ with date_base as ( -- import date values for date spine
 equity_by_org_by_day as ( -- define KPIs for equities created
     select
         created_at::date as date,
-        organization_id,
+        coalesce(organization_id::text, 'no_organization_attributed') as organization_id,
         'connectivity' as business_unit,
---         'n/a' as product_type,
         count(*) as equities_created
     from {{ ref('int_equities') }}
     group by 1, 2, 3
@@ -33,7 +32,6 @@ final as ( -- combine equity KPI and date spine
         d.is_month_last_day_or_now,
         eod.organization_id,
         eod.business_unit,
---         eod.product_type,
         eod.equities_created
     from
         date_base as d

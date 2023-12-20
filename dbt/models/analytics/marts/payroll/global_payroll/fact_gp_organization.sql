@@ -14,11 +14,11 @@ with sf_first_onboarding_timestamp as (
         min(opps.system_modstamp)::timestamp as first_started_onboarding_at
     from
         {{ ref('sf_opportunities_snapshot') }} as opps
-        inner join {{ ref('active_salesforce_opportunities_line_item') }} as r
+        left join {{ ref('active_salesforce_opportunities_line_item') }} as r
             on opps.opportunity_id = r.opportunity_id
-        inner join {{ ref('active_salesforce_opportunities') }} as o
+        left join {{ ref('active_salesforce_opportunities') }} as o
             on o.opportunity_id = opps.opportunity_id
-        inner join {{ ref('base_organization') }} as bo
+        left join {{ ref('base_organization') }} as bo
             on bo.account_id = o.account_id
     where
         opps.stage_name = 'Onboarding'

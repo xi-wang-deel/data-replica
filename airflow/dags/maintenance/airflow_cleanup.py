@@ -22,6 +22,7 @@ from airflow.models import (
     TaskInstance,
     TaskReschedule,
     Variable,
+    Trigger,
     XCom,
 )
 from airflow.operators.dummy import DummyOperator
@@ -68,6 +69,7 @@ OBJECTS_TO_CLEAN = [
     [RenderedTaskInstanceFields, RenderedTaskInstanceFields.execution_date],
     [TaskInstance, TaskInstance.execution_date],
     [TaskReschedule, TaskReschedule.execution_date],
+    [Trigger, Trigger.created_date],
     [XCom, XCom.execution_date],
 ]
 try:
@@ -118,6 +120,7 @@ dag = DAG(
     start_date=days_ago(1),
     schedule_interval='@daily',
     tags=["maintenance", "airflow", "db"],
+    max_active_runs=1,
 )
 if hasattr(dag, "doc_md"):
     dag.doc_md = __doc__

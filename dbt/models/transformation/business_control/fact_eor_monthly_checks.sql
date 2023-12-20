@@ -26,7 +26,7 @@ with invoices_contracts as (
     from
         {{ ref('base_invoices') }} as fi
     left join
-        {{ ref('fact_contracts') }} as fc
+        {{ ref('int_contracts') }} as fc
         on fc.contract_id = fi.contract_id
         and fc.contract_type = 'eor'
     where

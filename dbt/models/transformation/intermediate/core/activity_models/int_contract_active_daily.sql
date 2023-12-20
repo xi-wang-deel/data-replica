@@ -1,4 +1,4 @@
--- int_contracts_active_daily.sql
+-- int_contract_active_daily.sql
 
 {{
   config(
@@ -15,7 +15,7 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
-business_unit_contract_mapping as ( -- get all revenues records
+business_unit_contract_mapping as ( -- todo: move upstream
     select distinct
         contract_type_main,
         business_unit

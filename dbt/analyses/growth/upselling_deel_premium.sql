@@ -40,7 +40,7 @@ premium_contracts as (
     from events_premium as ep
         left join {{ ref('dim_profile') }} as dp
             on ep.global_parameter_user_id = dp.user_id
-        left join {{ ref('fact_contracts') }} as fc
+        left join {{ ref('int_contracts') }} as fc
             on dp.profile_id = fc.client_profile_id
         left join {{ ref('deel_premium') }} as dep
             on fc.contract_id = dep.contract_id

@@ -2326,6 +2326,16 @@ dimension_group: sla_start_timer{
     description: "Indicates whether ther visa being serviced by GM is for an internal employee"
   }
 
+  dimension: global_mobility_ticket_category {
+    type: string
+    label: "GM: Ticket Category"
+    group_label: "Global Mobility"
+    sql: ${TABLE}.global_mobility_ticket_category ;;
+    description: "Service Desk: Global Mobility Ticket Category -
+                  Source: JIRA  -customfield_14202-
+                  Business Owner: rosa.scheepers@deel.com."
+  }
+
   dimension_group: gm_visa_issuance_date {
     type: time
     timeframes: [

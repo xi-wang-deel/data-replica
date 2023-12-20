@@ -60,11 +60,11 @@ final as (
         end)) as eor_benefit_end_date,
         (to_date(ecb.start_end_date_updated_at)) as start_end_date_updated_date
     from {{ ref('fact_eor_contracts') }} as ecb
-    left join {{ ref('fact_contracts') }} as c
+    left join {{ ref('int_contracts') }} as c
         on ecb.contract_id = c.contract_id
     left join {{ ref('dim_profile') }} as ct
         on (ecb.employee_profile_id) = (ct.profile_id)
-    left join {{ ref('fact_contracts') }} as ec
+    left join {{ ref('int_contracts') }} as ec
         on (ecb.employee_contract_id) = (ec.contract_id)
     left join {{ ref('eor_termination_flows') }} as eor_termination_flows
         on (ecb.eor_contract_id) = (eor_termination_flows.eor_contract_id)

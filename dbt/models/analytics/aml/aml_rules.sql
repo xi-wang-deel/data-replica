@@ -266,7 +266,7 @@ select
     c.created_at,
     object_construct('country', cn.country, 'contractor_profile_id', c.contractor_profile_id) as metadata
 from
-    {{ ref('fact_contracts') }} c
+    {{ ref('int_contracts') }} c
     join {{ ref('dim_profile') }} cn
         on c.contractor_profile_id = cn.profile_id
         and cn.profile_type = 'contractor'
@@ -462,7 +462,7 @@ select
     c.created_at,
     object_construct('country', ct.alpha_2, 'risk', ct.rating, 'contractor_profile_id', c.contractor_profile_id) as metadata
 from
-    {{ ref('fact_contracts') }} c
+    {{ ref('int_contracts') }} c
     join {{ ref('dim_profile') }} dc
         on c.contractor_profile_id = dc.profile_id
         and dc.profile_type = 'contractor'
@@ -493,7 +493,7 @@ from
     join {{ ref('dim_profile') }} dc
         on t.profile_id = dc.profile_id
         and dc.profile_type = 'contractor'
-    join {{ ref('fact_contracts') }} c
+    join {{ ref('int_contracts') }} c
         on dc.profile_id = c.contractor_profile_id
 where
     c.client_profile_id is not null

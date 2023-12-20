@@ -1,0 +1,408 @@
+-- rpt_payroll_cycle_quality_framework.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'payroll',
+    tags = ['bi_daily']
+) }}
+
+with payslips_on_time as (
+    select
+        payroll_event_external_id,
+        count_if(published_at::date <= expected_payslips_published_date::date) as count_payslips_published_on_time
+    from {{ ref('fact_payslips') }}
+    where published_at is not null
+    group by 1
+),
+
+payroll_cycles as (
+    select
+        pc.payroll_event_id,
+        pc.payroll_cycle_reference,
+        le.country_code,
+        pc.cycle_start_date,
+        pc.cycle_end_date,
+        pc.last_payroll_submitted_at,
+        pc.last_payroll_approved_at,
+        count(distinct payslips.payslip_id) as count_payslips,
+        sum(
+            iff(payslips.deleted_at is not null and payslips.published_at is not null, 1, 0)
+        ) as count_payslips_deleted_after_publishing,
+        max(pot.count_payslips_published_on_time) as count_payslips_published_on_time
+    from
+        {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('dim_legal_entity') }} as le
+            on pc.payroll_legal_entity_id = le.legal_entity_id
+        left join {{ ref('stg_deel_public__payslips') }} as payslips
+            on pc.payroll_event_id = payslips.payroll_event_external_id
+        left join payslips_on_time as pot
+            on pc.payroll_event_id = pot.payroll_event_external_id
+    group by all
+),
+
+-- payroll zd ticket counts by creation month and country code
+zendesk_payroll_tickets as (
+    select
+        date_trunc(month, t.created_at) as month,
+        d.alpha_2 as country,
+        sum(iff(t.custom_domain = 'Payroll Payslips', 1, 0)) as count_payslip_tickets,
+        sum(iff(t.custom_domain = 'Payroll Calculations', 1, 0)) as count_payroll_calcs_tickets,
+        sum(iff(t.custom_domain = 'Payroll Invoices', 1, 0)) as count_payroll_invoices_tickets,
+        sum(iff(t.custom_domain = 'Payroll Adjustments', 1, 0)) as count_payroll_adjustments_tickets,
+        sum(iff(t.custom_domain = 'Payroll Payouts', 1, 0)) as count_payroll_payouts_tickets,
+        count(*) as count_total_tickets
+    from
+        {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('countries') }} as d
+            on t.custom_employee_country = d.zendesk_employee_country
+    where
+        t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
+        and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
+    group by 1, 2
+),
+
+-- count of payslips by cycle start month and country code
+payslips_by_cycle_month as (
+    select
+        date_trunc(month, fp.cycle_start) as cycle_month,
+        c.country,
+        count(distinct fp.payslip_id) as count_payslips
+    from
+        {{ ref('fact_payslips') }} as fp
+        left join {{ ref('fact_contracts') }} as c
+            on fp.contract_oid = c.contract_oid
+    where fp.published_at is not null
+    group by 1, 2
+),
+
+tickets_per_payslip_by_month_country as (
+    select
+        p.cycle_month,
+        p.country,
+        p.count_payslips,
+        round(coalesce(z.count_total_tickets / p.count_payslips, 0), 2) as tickets_per_payslip,
+        z.count_total_tickets,
+        z.count_payslip_tickets,
+        z.count_payroll_calcs_tickets,
+        z.count_payroll_invoices_tickets,
+        z.count_payroll_adjustments_tickets,
+        z.count_payroll_payouts_tickets
+    from
+        payslips_by_cycle_month as p
+        left join zendesk_payroll_tickets as z
+            on
+                p.cycle_month = z.month
+                and p.country = z.country
+),
+
+-- PCC messages per event / payslip
+pcc_messages as (
+    select
+        psm.payroll_event_id,
+        count(distinct psm.payroll_support_request_message_id) as count_pcc_messages_per_cycle,
+        count_pcc_messages_per_cycle / count(distinct psm.affected_employee_contract_id) as count_messages_per_contract_per_cycle
+    from
+        {{ ref('payroll_support_messages') }} as psm
+    where
+        psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
+        and psm.affected_employee_contract_id is not null
+    group by 1
+),
+
+-- Adjusted Payroll Report Item logic - CTE 1
+count_items_changed as ( -- count of payroll items that were changed
+    select
+        employment_payroll_event_id,
+        max(updated_at) as last_updated_at,
+        count(distinct payroll_report_item_id) as count_updated_items
+    from {{ ref('stg_deel_employment__payroll_report_items') }}
+    where last_change_by is not null
+    group by 1
+),
+
+-- Adjusted Payroll Report Item logic - CTE 2
+items_by_payroll_event as ( -- getting number of updated items per contract id and payroll event id
+    select
+        pri.value as contract_oid,
+        pe.payroll_event_id,
+        max(count_items_changed.last_updated_at) as last_updated_at,
+        sum(count_items_changed.count_updated_items) as items_adjusted_on_payslip
+    from
+        {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
+        left join {{ ref('stg_deel_employment__payroll_events') }} as pe
+            on epe.payroll_event_id = pe.payroll_event_id
+        left join {{ ref('stg_deel_employment__payroll_report_items') }} as pri
+            on epe.employment_payroll_event_id = pri.employment_payroll_event_id
+        left join {{ ref('stg_deel_employment__payroll_report_columns') }} as prc
+            on pri.payroll_report_column_id = prc.payroll_report_column_id
+        left join count_items_changed
+            on epe.employment_payroll_event_id = count_items_changed.employment_payroll_event_id
+    where prc.system_name = 'CONTRACT_OID'
+    group by 1, 2
+),
+
+-- Adjusted Payroll Report Item logic - CTE 3
+adjustments_per_payslip as (
+    select
+        i.payroll_event_id,
+        sum(case
+            when coalesce(dateadd(day, 7, i.last_updated_at) > fp.expected_payslips_published_date, false) = true then 1
+            else 0
+        end) as count_payslips_with_items_adjusted_within_7_day_window,
+        sum(i.items_adjusted_on_payslip) as count_items_adjusted_on_payslip
+    from
+        {{ ref('fact_payslips') }} as fp
+        inner join items_by_payroll_event as i
+            on
+                fp.contract_oid = i.contract_oid
+                and fp.payroll_event_external_id = i.payroll_event_id
+    where
+        i.last_updated_at is not null
+        and coalesce(dateadd(day, 7, i.last_updated_at) > fp.expected_payslips_published_date, false) = true
+    group by 1
+),
+
+-- Corrected Payroll Packages
+corrected_payslip_packages as (
+    select
+        payroll_event_external_id,
+        count(distinct payroll_package_id) as total_payroll_packages,
+        sum(case when is_correction = 'true' then 1 else 0 end) as count_corrected_payroll_packages,
+        count(distinct case when package_type in ('payslips', 'GPPayslips') then payroll_package_id end) as count_payslip_packages,
+        sum(case when package_type in ('payslips', 'GPPayslips') and is_correction = 'true' then 1 else 0 end) as count_corrected_payslip_packages
+    from
+        {{ ref('stg_deel_public__payroll_packages') }}
+    where payroll_event_external_id is not null
+    group by 1
+),
+
+-- Payroll Quality Metrics
+quality as (
+    select
+        -- Payroll Cycle Dimensions
+        pc.payroll_event_id,
+        pc.payroll_cycle_reference,
+        pc.cycle_start_date,
+        pc.cycle_end_date,
+        pc.last_payroll_submitted_at,
+        pc.last_payroll_approved_at,
+
+        -- Payslip Metrics
+        pc.count_payslips,
+        coalesce(pc.count_payslips_published_on_time, 0) as count_payslips_published_on_time,
+        coalesce(pc.count_payslips_deleted_after_publishing, 0) as count_payslips_deleted_after_publishing,
+
+        -- Payroll Package Metrics
+        cpp.count_payslip_packages,
+        cpp.count_corrected_payslip_packages,
+        cpp.total_payroll_packages,
+        cpp.count_corrected_payroll_packages,
+
+        -- Adjustment Metrics
+        coalesce(adj.count_payslips_with_items_adjusted_within_7_day_window, 0) as count_payslips_with_items_adjusted_within_7_day_window,
+        coalesce(adj.count_items_adjusted_on_payslip, 0) as count_items_adjusted_on_payslip,
+
+        -- PCC Metrics
+        coalesce(pcc.count_pcc_messages_per_cycle, 0) as count_pcc_messages_per_cycle,
+        coalesce(pcc.count_messages_per_contract_per_cycle, 0) as count_messages_per_contract_per_cycle,
+
+        -- Zendesk Ticket Metrics
+        coalesce(zd_tickets.tickets_per_payslip, 0) as avg_tickets_per_payslip,
+
+        -- Custom Booleans for Summary Metrics
+        coalesce(pc.count_payslips = pc.count_payslips_published_on_time, false) as was_cycle_ontime,
+        coalesce(
+            coalesce(pc.count_payslips_deleted_after_publishing, 0) = 0
+            and coalesce(adj.count_payslips_with_items_adjusted_within_7_day_window, 0) = 0,
+            false
+        ) as was_cycle_accurate,
+        coalesce(count_pcc_messages_per_cycle > 0, false) as has_customer_contact
+
+    from
+        payroll_cycles as pc
+        left join pcc_messages as pcc
+            on pc.payroll_event_id = pcc.payroll_event_id
+        left join adjustments_per_payslip as adj
+            on pc.payroll_event_id = adj.payroll_event_id
+        left join tickets_per_payslip_by_month_country as zd_tickets
+            on
+                date_trunc(month, pc.cycle_start_date) = zd_tickets.cycle_month
+                and pc.country_code = zd_tickets.country
+        left join corrected_payslip_packages as cpp
+            on pc.payroll_event_id = cpp.payroll_event_external_id
+),
+-- Payroll Cycle Processing Status
+pc_status as (
+    select  
+        payroll_event_id, 
+        cycle_start_date,
+        cycle_end_date,
+        case when first_payroll_submitted_at is not null then payroll_submission_status 
+        when first_payroll_submitted_at is null then 'not submitted'
+        end as status,
+        '1.submitted' as stage,
+        first_payroll_submitted_at as timestamp
+    from {{ ref('fact_payroll_cycles') }}
+    union all 
+    select  
+        payroll_event_id, 
+        cycle_start_date,
+        cycle_end_date,
+        case 
+            when first_payroll_prm_uploaded_at is not null then payroll_publishing_status 
+            when first_payroll_prm_uploaded_at is null then 'not uploaded'
+        end as status,
+        '2.prm uploaded' as stage,
+        first_payroll_prm_uploaded_at as timestamp
+    from {{ ref('fact_payroll_cycles') }}
+    union all 
+    select  
+        payroll_event_id, 
+        cycle_start_date,
+        cycle_end_date,
+        case 
+            when first_payroll_published_at is not null then payroll_publishing_status 
+            when first_payroll_published_at is null then 'not published'
+        end as status,
+        '3.published' as stage,
+        first_payroll_published_at as timestamp
+    from {{ ref('fact_payroll_cycles') }}
+    union all 
+    select  
+        payroll_event_id, 
+        cycle_start_date,
+        cycle_end_date,
+        case 
+            when first_payroll_approved_at is not null then payroll_approval_status 
+            when first_payroll_approved_at is null then 'not approved'    
+        end as status,
+        '4.approved' as stage,
+        first_payroll_approved_at as timestamp
+    from {{ ref('fact_payroll_cycles') }}
+), 
+
+payroll_process_status as (
+    select  
+       q.was_cycle_ontime,
+       q.was_cycle_accurate,
+       q.has_customer_contact,
+       q.count_payslips_with_items_adjusted_within_7_day_window,
+       q.count_payslips_deleted_after_publishing,
+       q.count_pcc_messages_per_cycle,
+       q.count_payslips,
+       q.count_payslips_published_on_time,
+       p.*,
+       row_number() over (partition by p.payroll_event_id order by timestamp, stage asc) as rank_status
+    from quality q 
+    left join pc_status p
+        on q.payroll_event_id = p.payroll_event_id
+    where p.status not in ('early','on_time', 'due_later')
+),
+
+payroll_process_concat as 
+(
+    select 
+       payroll_event_id,
+       max(case when rank_status = 1 then (concat(stage,':', status)) end) status_1st,
+       max(case when rank_status = 2 then (concat(stage,':', status)) end) status_2nd,
+       max(case when rank_status = 3 then (concat(stage,':', status)) end) status_3rd,
+       max(case when rank_status = 4 then (concat(stage,':', status)) end) status_4th
+    from payroll_process_status
+    group by 1
+),
+
+-- Payroll Accuracy Status
+accuracy_status as (
+    select      
+        payroll_event_id,
+        cycle_start_date,
+        cycle_end_date,
+        case 
+            when count_payslips_with_items_adjusted_within_7_day_window > 0 and count_payslips_deleted_after_publishing > 0 then 'items_adjusted_and_payslips_deleted'
+            when count_payslips_with_items_adjusted_within_7_day_window > 0 and count_payslips_deleted_after_publishing = 0 then 'items_adjusted'
+            when count_payslips_with_items_adjusted_within_7_day_window = 0 and count_payslips_deleted_after_publishing > 0 then 'payslips_deleted'
+            when count_payslips_with_items_adjusted_within_7_day_window = 0 and count_payslips_deleted_after_publishing = 0 then 'N/A'
+        end as accuracy_status
+    from quality
+),
+
+-- Payroll Support Message Status
+pcc_status as (
+    select 
+       pcc.*,
+       z.custom_domain,
+       z.last_chat_load_root_cause,
+       row_number() over (partition by payroll_event_id order by request_created_at desc) as rank_pcc
+    from {{ ref('payroll_support_messages') }} pcc 
+    left join  {{ ref('zendesk_support_deel__tickets') }} z 
+        on pcc.zendesk_ticket_id = z.TICKET_ID
+),
+
+last_pcc as (
+    select 
+       payroll_event_id,
+       zendesk_ticket_id, 
+       concat('PCC:',custom_domain) as custom_domain,
+       last_chat_load_root_cause
+    from pcc_status
+    where rank_pcc = 1
+),
+
+final as (
+    select distinct
+-- IDs
+        rpt.payroll_event_id,
+        pc.payroll_legal_entity_id,
+-- Payroll cycle data
+        rpt.cycle_start_date,
+        rpt.cycle_end_date,
+-- Payroll cycle quality metrics
+        rpt.was_cycle_ontime,
+        rpt.was_cycle_accurate,
+        rpt.has_customer_contact,
+        rpt.count_payslips,
+        rpt.count_payslips_published_on_time,
+        rpt.total_payroll_packages,
+        rpt.count_corrected_payroll_packages,
+        datediff(day, e.created_at, rpt.cycle_start_date) as entity_tenure_days,
+        datediff(day,pc.first_payroll_submitted_at, first_payslip_published_at) as days_to_process_payroll,
+-- Payroll Cycle Quality Key Drivers
+        case 
+            when rpt.was_cycle_ontime = false then ifnull(concat(stage,':', status),'5.late_payslips')
+            when rpt.was_cycle_accurate = false then accuracy_status
+            when rpt.has_customer_contact = true then ifnull(custom_domain, 'customer contacted') 
+        else 'perfect_cycle'
+        end as key_driver,
+        case 
+            when rpt.was_cycle_ontime = false then ifnull(concat(cc.status_1st,',', cc.status_2nd,',', cc.status_3rd,',', cc.status_4th),'5.late_payslips') 
+        end as ontime_status, 
+        case 
+            when rpt.was_cycle_accurate = false then accuracy_status 
+        end as accuracy_status,
+        case 
+            when rpt.has_customer_contact = true then ifnull(custom_domain, 'customer contacted')  
+        end as customer_contact_topic,
+        pcc.last_chat_load_root_cause as contacted_root_cause
+    from quality rpt
+    left join payroll_process_status p 
+        on 
+            rpt.payroll_event_id = p.payroll_event_id
+            and p.rank_status = 1
+    left join payroll_process_concat cc 
+        on rpt.payroll_event_id = cc.payroll_event_id
+    left join accuracy_status a
+        on p.payroll_event_id = a.payroll_event_id
+    left join last_pcc pcc
+        on p.payroll_event_id = pcc.payroll_event_id
+    left join {{ ref('fact_payroll_cycles')}} pc
+        on rpt.payroll_event_id = pc.payroll_event_id
+    left join {{ ref('dim_payroll_entities')}} e 
+        on pc.payroll_legal_entity_id = e.payroll_legal_entity_id
+    where 
+        rpt.cycle_end_date between '2023-06-01' and current_date ()
+        and pc.payroll_event_type = 'REGULAR' 
+        and pc.experience_type <> 'EOR' 
+) 
+
+select * from final 

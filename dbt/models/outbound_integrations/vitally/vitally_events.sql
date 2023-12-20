@@ -37,7 +37,7 @@ with all_events as (
         fc.client_profile_id as user_id,
         object_construct('Name', fc.name,
                          'Contract type', fc.contract_type) as meta_data
-    from {{ ref('fact_contracts') }} fc
+    from {{ ref('int_contracts') }} fc
     left join {{ ref('dim_team') }} t
         on t.team_id = fc.team_id
 
@@ -62,7 +62,7 @@ with all_events as (
         {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = fec.contract_id
 
     union all
@@ -82,7 +82,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('dim_profile') }} cli
             on coalesce(fc.client_profile_id,fc.creator_profile_id) = cli.profile_id
@@ -105,7 +105,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('dim_profile') }} cli
             on fc.client_profile_id = cli.profile_id
@@ -127,7 +127,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('dim_profile') }} cli
             on fc.client_profile_id = cli.profile_id
@@ -154,7 +154,7 @@ with all_events as (
         {{ ref('contract_snapshot') }} cs
         join {{ ref('fact_eor_contracts') }} eor
             on eor.contract_id = cs.contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
     where
         cs.contract_type = 'employee'
@@ -181,7 +181,7 @@ with all_events as (
         {{ ref('contract_snapshot') }} cs
         join {{ ref('fact_eor_contracts') }} eor
             on eor.contract_id = cs.contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
     where
         cs.contract_type = 'employee'
@@ -208,7 +208,7 @@ with all_events as (
         {{ ref('contract_snapshot') }} cs
         join {{ ref('fact_eor_contracts') }} eor
             on eor.contract_id = cs.contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
     where
         cs.contract_type = 'employee'
@@ -235,7 +235,7 @@ with all_events as (
         {{ ref('contract_snapshot') }} cs
         join {{ ref('fact_eor_contracts') }} eor
             on eor.contract_id = cs.contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
     where
         cs.contract_type = 'employee'
@@ -262,7 +262,7 @@ with all_events as (
         {{ ref('contract_snapshot') }} cs
         join {{ ref('fact_eor_contracts') }} eor
             on eor.contract_id = cs.contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
     where
         cs.contract_type = 'employee'
@@ -285,7 +285,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
     where
         fc.contract_type = 'employee'
@@ -307,7 +307,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('fact_eor_sow') }} eor_sow
             on eor_sow.eor_contract_id = eor.eor_contract_id
@@ -330,7 +330,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('fact_eor_sow') }} eor_sow
             on eor_sow.eor_contract_id = eor.eor_contract_id
@@ -354,7 +354,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('fact_eor_sow') }} eor_sow
             on eor_sow.eor_contract_id = eor.eor_contract_id
@@ -377,7 +377,7 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('fact_eor_sow') }} eor_sow
             on eor_sow.eor_contract_id = eor.eor_contract_id
@@ -447,7 +447,7 @@ with all_events as (
         {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = fec.contract_id
 
     where
@@ -472,7 +472,7 @@ with all_events as (
         {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = fec.contract_id
     where
         ft.status = 'CANCELLED'
@@ -496,7 +496,7 @@ with all_events as (
         {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = fec.contract_id
     where
         ft.active_termination_step like any(
@@ -523,7 +523,7 @@ with all_events as (
         {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = fec.contract_id
     where
         ft.hrx_actionable_step like any(
@@ -556,7 +556,7 @@ with all_events as (
         {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('fact_contracts') }} fc
+        join {{ ref('int_contracts') }} fc
             on fc.contract_id = fec.contract_id
     where
         ft.active_termination_step like any(

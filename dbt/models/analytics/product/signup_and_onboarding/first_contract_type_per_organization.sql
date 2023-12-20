@@ -25,7 +25,7 @@ with final as (
 
     from
         {{ ref('dim_organization') }} as org
-        left join {{ ref('fact_contracts') }} as fc
+        left join {{ ref('int_contracts') }} as fc
             on org.organization_id = fc.organization_id
     group by
         1

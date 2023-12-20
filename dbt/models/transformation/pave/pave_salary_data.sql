@@ -23,8 +23,8 @@ with eor_contracts as (
         fc.completed_at
     from
         {{ ref('fact_eor_contracts') }} as ec
-        join {{ ref('fact_contracts') }} as fc on fc.contract_id = ec.contract_id
-        join {{ ref('fact_contracts') }} as fce on fce.contract_id = ec.employee_contract_id
+        join {{ ref('int_contracts') }} as fc on fc.contract_id = ec.contract_id
+        join {{ ref('int_contracts') }} as fce on fce.contract_id = ec.employee_contract_id
         left join {{ ref('fact_eor_sow') }} as sow on sow.eor_contract_id = ec.eor_contract_id and sow.status = 'active'
 ),
 

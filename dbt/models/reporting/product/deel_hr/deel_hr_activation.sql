@@ -122,7 +122,7 @@ mass_upload_data as (
     select
         organization_id,
         date_trunc(day, created_at) as first_mass_upload_date
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where was_in_mass_upload
     qualify row_number() over (partition by organization_id order by first_mass_upload_date asc) = 1
 ),
