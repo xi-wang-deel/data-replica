@@ -2052,7 +2052,7 @@ models:
 
       - name: onboarding_status
         description: |
-          {{ doc("dbt_core__int_signup_and_onboarding__onboarding_status") }}
+          {{ doc("dbt_core__onboarding_status") }}
 
   - name: dim_team
     description: |
