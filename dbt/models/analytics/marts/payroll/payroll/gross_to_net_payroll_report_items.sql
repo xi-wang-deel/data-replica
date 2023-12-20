@@ -13,17 +13,7 @@
 with g2n_item as (
     select *
     from {{ ref('stg_deel_public__g2n_report_items') }}
-),
-
-agg_metrics as (
-    select
-        g2n_report_id,
-        case
-            when count(deleted_at) > 0 then count(g2n_report_item_id) / count(deleted_at)
-            else 1
-        end as count_g2n_versions
-    from g2n_item
-    group by 1
+    where deleted_at is null
 ),
 
 final as (
@@ -51,20 +41,15 @@ final as (
         g2n_item.eor_ops_vacation_accrual_payout,
 
         -- Numerics
-        round(agg_metrics.count_g2n_versions, 2) as count_g2n_versions,
-
         -- Booleans
         g2n_item.deleted_at is null as is_last_version,
 
         -- Dates
         -- Timestamps
         g2n_item.created_at,
-        g2n_item.updated_at,
-        g2n_item.deleted_at
+        g2n_item.updated_at
 
     from g2n_item
-        left join agg_metrics
-            on g2n_item.g2n_report_id = agg_metrics.g2n_report_id
 )
 
 select *

@@ -84,19 +84,6 @@ view: gross_to_net_payroll_report_items {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: deleted {
-    type: time
-    description: "Date field to identify when the g2n report item was deleted, if so"
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: count_g2n_versions {
-    type: number
-    description: "Number of versions G2N has been created in"
-    sql: ${TABLE}."COUNT_G2N_VERSIONS" ;;
-  }
-
   dimension: is_last_version {
     type: yesno
     description: "Boolean field to identify if the G2N report item is deleted or not"
