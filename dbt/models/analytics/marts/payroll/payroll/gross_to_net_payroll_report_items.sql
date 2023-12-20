@@ -42,8 +42,6 @@ final as (
 
         -- Numerics
         -- Booleans
-        g2n_item.deleted_at is null as is_last_version,
-
         -- Dates
         -- Timestamps
         g2n_item.created_at,

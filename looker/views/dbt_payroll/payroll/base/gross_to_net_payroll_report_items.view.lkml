@@ -84,12 +84,6 @@ view: gross_to_net_payroll_report_items {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: is_last_version {
-    type: yesno
-    description: "Boolean field to identify if the G2N report item is deleted or not"
-    sql: ${TABLE}."IS_LAST_VERSION" ;;
-  }
-
   measure: count {
     type: count
     drill_fields: [employee_name]
