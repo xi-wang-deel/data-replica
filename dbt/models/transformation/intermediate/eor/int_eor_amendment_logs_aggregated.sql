@@ -59,6 +59,8 @@ logs_aggregated as (
         array_sort(array_unique_agg(logs_with_id.next_status_name)) as next_statuses,
         array_sort(array_unique_agg(logs_with_id.previous_status_friendly_name)) as previous_statuses_friendly,
         array_sort(array_unique_agg(logs_with_id.next_status_friendly_name)) as next_statuses_friendly,
+        array_sort(array_unique_agg(logs_with_id.previous_status_admin_platform_name)) as previous_statuses_admin_platform,
+        array_sort(array_unique_agg(logs_with_id.next_status_admin_platform_name)) as next_statuses_admin_platform,
         min(logs_with_id.previous_parent_status_friendly_name) as previous_parent_status,
         min(logs_with_id.next_parent_status_friendly_name) as next_parent_status
     from logs_with_id
@@ -113,7 +115,9 @@ final as (
         previous_statuses_changed_from,
         next_statuses_changed_to,
         previous_statuses_friendly,
-        next_statuses_friendly
+        next_statuses_friendly,
+        previous_statuses_admin_platform,
+        next_statuses_admin_platform
 
     from specify_statuses_changed
 
