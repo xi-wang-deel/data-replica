@@ -27,7 +27,6 @@ with final as (
         _fivetran_deleted
     from
         {{ source('deel_payments_admin', 'paymentrequests') }}
-    where 1 = 2
 )
 
 select *
