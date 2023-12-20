@@ -58,6 +58,10 @@ denomination of currency
 Type of the reconciliation. It has 4 options (i) one invoice one transaction (ii) one invoice many transactions (iii) many invoices one transaction, and (iv) not paired tms transaction
 {% enddocs %}
 
+{% docs fintech_margin_payin__fintech_invoice_payment_status %}
+Gives more granularity to the invoice_status, it uses the fintech_revenue_reconciliation to define each new status. It Creates a new status for: fully paid, overpaid, major underpaid, underpaid and unpaid
+{% enddocs %}
+
 {% docs fintech_margin_payin__payment_currency %}
 denomination of currency paid in
 {% enddocs %}
@@ -84,6 +88,14 @@ dollar amount of pay in
 
 {% docs fintech_margin_payin__payment_amount_usd %}
 dollar amount of pay in USD
+{% enddocs %}
+
+{% docs fintech_margin_payin__sum_child_invoice_amount %}
+If applicable (invoice_is_parent_invoice = true), sum all child invoices
+{% enddocs %}
+
+{% docs fintech_margin_payin__sum_child_invoice_amount_usd %}
+sum_child_invoice_amount in usd
 {% enddocs %}
 
 {% docs fintech_margin_payin__fx_payin_spread %}
@@ -188,6 +200,10 @@ Boolean to check if the payment could be paired with 1 or many TMS transactions
 
 {% docs fintech_margin_payin__is_currency_consistent %}
 Boolean to check if the payment currency (platform) corresponds to the currency (TMS) of the bank account receiving the payment
+{% enddocs %}
+
+{% docs fintech_margin_payin__is_parent_child_amount_consistent %}
+Boolean to check if parent invoice amount = sum of child invoice amount. True if invoice is child invoice
 {% enddocs %}
 
 {% docs fintech_margin_payin__has_invoice_more_than_1_reconciliation %}
