@@ -440,8 +440,8 @@ Previous date
 Start date of the employee/contractor
 {% enddocs %}
 
-# int_signup_and_onboarding
+# int_profile
 
-{% docs dbt_core__onboarding_status %}
+{% docs int_profile__onboarding_status %}
 The onboarding status of each user profile.
 {% enddocs %}
