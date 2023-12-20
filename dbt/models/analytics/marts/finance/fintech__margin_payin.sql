@@ -230,6 +230,7 @@ final as (
         t.has_invoice_more_than_1_reconciliation,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
+        iff(i.is_parent_invoice = true, coalesce(ci.sum_child_invoice_amount = i.amount, false), true) as is_parent_child_amount_consistent,
         -- Timestamps
         i.issued_at,
         i.paid_at,
@@ -251,5 +252,74 @@ final as (
         and i.payment_method not in ('internal', 'client_balance')
 )
 
-select *
+select
+    -- IDs
+    payin_id,
+    invoice_id,
+    invoice_oid,
+    client_profile_id,
+    organization_id,
+    financial_account_id,
+    financial_transaction_id,
+    netsuite_journal_entry_id,
+    reconciliation_id,
+    -- Strings
+    payment_method,
+    status,
+    type,
+    currency,
+    payment_currency,
+    name,
+    account_currency,
+    client_payment_invoice_type,
+    case
+        when is_paired_tms_transaction = false or fintech_revenue_reconciliation is null then 'unpaid'
+        when abs(fintech_revenue_reconciliation) <= 2 then 'fully paid'
+        when fintech_revenue_reconciliation > 10 then 'major underpaid'
+        when fintech_revenue_reconciliation > 2 then 'underpaid'
+        when fintech_revenue_reconciliation < -2 then 'overpaid'
+    end as fintech_invoice_payment_status,
+    -- Numerics
+    amount,
+    amount_usd,
+    payment_amount,
+    payment_amount_usd,
+    deel_fee,
+    deel_fee_usd,
+    sum_child_invoice_amount,
+    sum_child_invoice_amount_usd,
+    fx_payin_spread,
+    fx_payin_spread_usd,
+    payin_provider_fixed_revenue,
+    payin_provider_fixed_revenue_usd,
+    provider_variable_revenue,
+    provider_variable_revenue_usd,
+    payment_fees_revenue,
+    payment_fees_revenue_usd,
+    shield_revenue,
+    shield_revenue_usd,
+    fintech_revenue,
+    fintech_revenue_usd,
+    service_fees_revenue,
+    service_fees_revenue_usd,
+    fintech_revenue_reconciliation,
+    fintech_revenue_reconciliation_usd,
+    total_fees,
+    total_fees_usd,
+    total_cashin,
+    total_cashin_usd,
+    fintech_margin,
+    fintech_margin_usd,
+    fintech_cost_reconciliation,
+    fintech_cost_reconciliation_usd,
+    -- Booleans
+    is_parent_invoice,
+    has_invoice_more_than_1_reconciliation,
+    is_paired_tms_transaction,
+    is_currency_consistent,
+    is_parent_child_amount_consistent,
+    -- Timestamps
+    issued_at,
+    paid_at,
+    money_received_at
 from final

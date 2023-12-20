@@ -341,3 +341,20 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: int_contract_payable_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+      
+      Slack Channel ID: C0514AZSN9Z
+      
+      DEV Owner: 
+
+      This model aggregates a daily log for Payable Contracts at the granularity of date / contract id
+
+    columns:
+      - name: unique_key
+        description: 'Unique key'
+        tests:
+          - unique
+          - not_null

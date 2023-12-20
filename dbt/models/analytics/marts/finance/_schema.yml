@@ -125,6 +125,14 @@ models:
         description:  |
           {{ doc("contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
 
+      - name: financial_transaction_id
+        description:  |
+          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+
+      - name: netsuite_journal_entry_id
+        description:  |
+          {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}          
+
       - name: reconciliation_id
         description:  |
           {{ doc("treasury_fact_treasury_reconciliations__reconciliation_id") }}          
@@ -159,7 +167,11 @@ models:
 
       - name: client_payment_invoice_type
         description: |
-          {{ doc("fintech_margin_payin__client_payment_invoice_type") }}          
+          {{ doc("fintech_margin_payin__client_payment_invoice_type") }}
+
+      - name: fintech_invoice_payment_status
+        description: |
+          {{ doc("fintech_margin_payin__fintech_invoice_payment_status") }}                    
 
       - name: amount
         description: |
@@ -176,6 +188,14 @@ models:
       - name: payment_amount_usd
         description: |
           {{ doc("fintech_margin_payin__payment_amount_usd") }}
+
+      - name: sum_child_invoice_amount
+        description: |
+          {{ doc("fintech_margin_payin__sum_child_invoice_amount") }}
+
+      - name: sum_child_invoice_amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__sum_child_invoice_amount_usd") }}          
 
       - name: fx_payin_spread
         description: |
@@ -284,6 +304,10 @@ models:
       - name: is_currency_consistent
         description: |
           {{ doc("fintech_margin_payin__is_currency_consistent") }}
+
+      - name: is_parent_child_amount_consistent
+        description: |
+          {{ doc("fintech_margin_payin__is_parent_child_amount_consistent") }}          
 
       - name: issued_at
         description: |
