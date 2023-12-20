@@ -21,7 +21,7 @@ gross_to_net as (
         g2n.net_salaries,
         count(distinct g2ni.contract_oid) as total_employees
     from {{ ref('stg_deel_public__g2n_report_items') }} as g2ni
-        left join  {{ ref('stg_deel_public__g2n_report') }} as g2n
+        left join {{ ref('stg_deel_public__g2n_report') }} as g2n
             on g2ni.g2n_report_id = g2n.g2n_report_id
     where
         g2n.has_blocking_errors = false
