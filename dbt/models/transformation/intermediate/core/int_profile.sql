@@ -268,9 +268,9 @@ onboarding_status as (
     select
         profile_id,
         current_step as onboarding_status,
-        current_step_completed_at as latest_step_completed_at
+        max(current_step_completed_at) as latest_step_completed_at
     from {{ ref('int_signup_and_onboarding') }}
-    qualify row_number() over (partition by profile_id order by current_step_completed_at desc) = 1
+    group by all
 )
 
 select distinct
