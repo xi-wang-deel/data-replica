@@ -18,6 +18,9 @@ select
     us_employee_profile.last_name as last_name,
     c.data:additionalInfo:gender::text as gender,
     c.data:additionalInfo:socialSecurity::text as ssn,
+    c.data:additionalInfo:nameChinese::text as name_chinese,
+    c.data:additionalInfo:passportNumber::text as passport_number,
+    TRY_TO_DATE(c.data:additionalInfo:passportValidateDate::text) as passport_validity_date,
     us_employee_profile.email as email,
     coalesce(
         hp_address.street,
