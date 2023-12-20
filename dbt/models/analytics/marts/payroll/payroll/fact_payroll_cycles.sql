@@ -25,6 +25,7 @@ gross_to_net as (
             on g2ni.g2n_report_id = g2n.g2n_report_id
     where
         g2n.has_blocking_errors = false
+        and g2n.deleted_at is null
         and g2ni.deleted_at is null
     {{ dbt_utils.group_by(n=4) }} -- noqa: PRS
 ),
