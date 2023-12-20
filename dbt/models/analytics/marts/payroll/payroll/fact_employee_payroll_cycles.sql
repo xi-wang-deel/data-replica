@@ -7,7 +7,12 @@
     tags = ['hourly']
 ) }}
 
-with all_payments as (
+with employee_recurring_items as (
+    select *
+    from {{ ref('stg_deel_employment__employee_recurring_items') }}
+),
+
+all_payments as (
     select
         epp.payroll_event_id,
         pr.beneficiary_id as contract_oid,
@@ -33,6 +38,7 @@ employees_in_paycycle as (
         e.payroll_event_id,
         e.cycle_start_date,
         e.cycle_end_date,
+        e.employment_id,
         e.contract_oid,
         c.contract_type_main,
         p.first_payroll_submitted_at,
@@ -49,6 +55,22 @@ employees_in_paycycle as (
         et.payment_method = 'DEEL'
 ),
 
+employee_recurring_items_agg as (
+    select
+        e.payroll_event_id,
+        e.employment_id,
+        count(items.employee_recurring_item_id) as active_employee_recurring_items,
+        sum(items.amount) as amount_recurring_items,
+        coalesce(active_employee_recurring_items > 0, false) as has_employee_recurring_items
+    from
+        employees_in_paycycle as e
+        left join employee_recurring_items as items
+            on
+                e.employment_id = items.employment_id
+                and e.cycle_start_date::date between items.start_date::date and coalesce(items.end_date::date, current_date)
+    group by all
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['e.contract_oid','e.payroll_event_id']) }} as unique_key,
@@ -56,6 +78,7 @@ final as (
         e.payroll_event_id,
         e.cycle_start_date,
         e.cycle_end_date,
+        e.employment_id,
         e.contract_oid,
         e.contract_type_main,
         coalesce(ap.payment_request_completed_at is not null, false) as has_payment_request_completed,
@@ -65,12 +88,20 @@ final as (
         ap.payment_request_execution_date,
         ap.payment_request_max_arrival_time,
         e.first_payroll_submitted_at,
-        e.pay_cycle_due_date
+        e.pay_cycle_due_date,
+        items.active_employee_recurring_items,
+        items.amount_recurring_items,
+        items.has_employee_recurring_items
     from employees_in_paycycle as e
         left join all_payments as ap
             on
                 e.payroll_event_id = ap.payroll_event_id
                 and e.contract_oid = ap.contract_oid
+        left join employee_recurring_items_agg as items
+            on
+                items.employment_id = e.employment_id
+                and e.payroll_event_id = items.payroll_event_id
 )
 
-select * from final
+select *
+from final
