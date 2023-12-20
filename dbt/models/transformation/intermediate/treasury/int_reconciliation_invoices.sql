@@ -15,15 +15,25 @@ with payment_transaction_hardcoded as (
     The current application does not allow many currencies relationship with invoices, this is why it's been hardcoded
     Youssef is the owner of this CTE in case of any issues
      */
-select
-    a.value as invoice_id,
-    b.value as payment_transaction_id
-from
-    table(flatten(input => parse_json('[5813868, 6221099, 3335029, 4002033, 4337161, 4340463, 4437141, 4734450, 4734311, 4734335, 4734351, 5143107, 5814442, 4843536]'))) a
-left join
-    table(flatten(input => parse_json('[50033742, 50033742, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 57082065, 31366418]'))) b
-on
-    a.index = b.index
+    select
+        a.value as invoice_id,
+        b.value as payment_transaction_id
+    from
+        table(flatten(input => parse_json(
+            '[5813868, 6221099, 3335029, 4337161, 4437141, '
+            || '        4734450, 4734311, 4734335, 5143107, 5814442, '
+            || '        4843536, 2134732, 2134716, 2134710, 2351790, '
+            || '        2351793, 2351798]'
+        ))) as a
+        left join
+            table(flatten(input => parse_json(
+                '[50033742, 50033742, 57082065, 57082065, 57082065, '
+                || '        57082065, 57082065, 57082065, 57082065, 57082065, '
+                || '        31366418, 10000001, 10000001, 10000001, 5000374, '
+                || '        5000374, 5000374]'
+            ))) as b
+            on
+                a.index = b.index
 ),
 
 payment_transaction as (
@@ -73,7 +83,8 @@ final as (
 
 select
     -- IDs
-    {{ dbt_utils.generate_surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }} as reconciliation_invoice_id,
+    {{ dbt_utils.generate_surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }}
+        as reconciliation_invoice_id,
     deel_platform_id,
     financial_account_id,
     financial_transaction_id,
