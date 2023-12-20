@@ -578,6 +578,7 @@ select
     t.custom_sunshine_user_id,
     t.custom_sunshine_conversation_id,
     t.custom_employee_country,
+    t.custom_employee_country_enterprise,
     t.custom_support_internal_help_request_type,
     t.opening_team_identity,
     t.custom_what_is_your_request_or_inquiry_related_to_,
