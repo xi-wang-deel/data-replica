@@ -439,3 +439,9 @@ Previous date
 {% docs fact_contracts_activity__start_date %}
 Start date of the employee/contractor
 {% enddocs %}
+
+# int_signup_and_onboarding
+
+{% docs dbt_core__int_signup_and_onboarding__onboarding_status %}
+The onboarding status of each user profile.
+{% enddocs %}

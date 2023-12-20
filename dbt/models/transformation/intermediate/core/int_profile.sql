@@ -262,6 +262,15 @@ email_onboarded as (
         current_step_completed_at is not null
         and profile_type in ('client', 'contractor')
     group by 1
+),
+
+onboarding_status as (
+    select
+        profile_id,
+        current_step as onboarding_status,
+        current_step_completed_at as latest_step_completed_at
+    from {{ ref('int_signup_and_onboarding') }}
+    qualify row_number() over (partition by profile_id order by current_step_completed_at desc) = 1
 )
 
 select distinct
@@ -354,6 +363,7 @@ select distinct
     fci.first_client_invoice_at,
     cea.last_email_login_at,
     eo.email_onboarded_at, -- for clients and contractors
+    os.onboarding_status,
 
     -- Contractors
     cu.card_user_id,
@@ -431,3 +441,5 @@ from
         on bp.profile_id = cea.profile_id
     left join email_onboarded as eo
         on bp.profile_id = eo.profile_id
+    left join onboarding_status as os
+        on bp.profile_id = os.profile_id

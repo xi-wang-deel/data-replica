@@ -102,6 +102,7 @@ final as (
             'country', profiles.country,
             'deel_hr_enabled', profiles.deel_hr_enabled,
             'role', profiles.role,
+            'onboarding_status', profiles.onboarding_status,
             'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
             'num_active_employee_contracts', active_employee_contracts.num_active_employee_contracts,
             'num_active_direct_employee_contracts', active_direct_employee_contracts.num_active_direct_employee_contracts,
