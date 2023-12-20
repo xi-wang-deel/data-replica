@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'machine_learning',
-    tags = ['ml']
+    tags = ['temp_monthly']
 ) }}
 
 select
