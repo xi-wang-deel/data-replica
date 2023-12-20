@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'machine_learning_deel',
-    tags = ['ml']
+    tags = ['temp_monthly']
   )
 }}
 

@@ -39,10 +39,64 @@ with timestamps as (
 
 ),
 
+-- Get admin platform naming for current statuses per Amendment flow
+current_statuses as (
+
+    select
+        amendment_flow_id,
+        max_by(next_statuses_admin_platform, next_status_timestamp) as current_statuses_admin_platform_names
+    from {{ ref('int_eor_amendment_logs_aggregated') }}
+    group by 1
+
+),
+
 final as (
 
     select
-        flows.*,
+
+        --primary key
+        flows.amendment_id,
+
+        --ids
+
+        flows.eor_contract_id,
+        flows.eor_sow_id,
+        flows.seniority_id,
+        flows.payroll_event_id,
+        flows.requested_by_client_id,
+        flows.active_eor_sow_id,
+        flows.x_state_template_id,
+
+        --strings
+        flows.job_title,
+        flows.scope,
+        flows.employee_nationality,
+        flows.time_off_type,
+        flows.probation_period_type_for_definite,
+        flows.employment_type,
+        flows.amendment_type,
+        flows.document_type,
+        flows.void_deadline_type,
+
+        --numerics
+        flows.holidays,
+        flows.probation_period,
+        flows.salary,
+        flows.work_hours_per_week,
+        flows.sick_leave_days,
+
+        --booleans
+        flows.is_hrx_action_needed,
+
+        --dates
+        flows.effective_date,
+        flows.start_date,
+        flows.end_date,
+        flows.void_deadline,
+
+        --timestamps
+        flows.created_at,
+        flows.updated_at,
         timestamps.amendment_activated_timestamp,
         timestamps.amendment_submitted_by_client_timestamp,
         timestamps.amendment_sow_sent_to_client_first_timestamp,
@@ -52,8 +106,17 @@ final as (
         timestamps.amendment_ea_sent_to_employee_last_timestamp,
         timestamps.amendment_ea_sent_signed_by_employee_timestamp,
         timestamps.amendment_rejected_by_deel_timestamp,
-        timestamps.amendment_cancelled_by_client_timestamp
+        timestamps.amendment_cancelled_by_client_timestamp,
+
+        --semi structured data
+        flows.machine_instance,
+        flows.legal_context,
+        flows.rejection_context,
+        current_statuses.current_statuses_admin_platform_names
+
     from {{ ref('stg_deel_eor_experience__amendment_flows') }} as flows
+        left join current_statuses
+            on flows.amendment_id = current_statuses.amendment_flow_id
         left join timestamps
             on flows.amendment_id = timestamps.amendment_flow_id
 

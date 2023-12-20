@@ -105,10 +105,17 @@ final as (
         case -- Clean parent status naming for "Preparing Documents" and "Awaiting Signature" statuses
             when name like 'PreparingDocuments.WaitingHRXAction%' then 'Preparing Documents - Waiting HRX Action'
             when name like 'PreparingDocuments.LegalReview%' then 'Preparing Documents - Legal Review'
-            when name like 'PreparingDocuments%' then 'Preparing Documents'
+            when name like 'PreparingDocuments.AmendmentRequested%' then 'Preparing Documents - Amendment Requested'
             when name like 'AwaitingSignature%' then 'Awaiting Signature'
             else name
         end as parent_friendly_name_clean,
+        case -- Match naming on Admin Platform. NULL if not applicable.
+            when name like 'PreparingDocuments.WaitingHRXAction%' then 'Preparing Documents - Waiting HRX Action'
+            when name like 'PreparingDocuments.LegalReview%' then 'Preparing Documents - Legal Review'
+            when name like 'PreparingDocuments.AmendmentRequested%' then 'Preparing Documents - Amendment Requested'
+            when name like 'AwaitingSignature%' and name like '%Pending%' then 'Awaiting Signature - ' || friendly_name
+            when name in ('Active', 'Cancelled', 'Upcoming', 'Rejected', 'Void') then name
+        end as admin_platform_name,
         status_hierarchy,
         client_status,
         admin_index,
