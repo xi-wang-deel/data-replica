@@ -208,7 +208,7 @@ explore: financial_account {
   explore: fact_treasury_account_balance_diffs {
     label: "Treasury Account Balance Diff"
     view_label: "01. Treasury Account Balance Diff"
-    description: "Capturing treasury account balance differences"
+    description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/fact_treasury_account_balance_diffs.md"
     join: treasury_account {
       from:  dim_treasury_account
       view_label: "02. Treasury Account"
