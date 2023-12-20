@@ -267,10 +267,8 @@ email_onboarded as (
 onboarding_status as (
     select
         profile_id,
-        current_step as onboarding_status,
-        max(current_step_completed_at) as latest_step_completed_at
-    from {{ ref('int_signup_and_onboarding') }}
-    group by all
+        current_step as onboarding_status
+    from {{ ref('int_signup_and_onboarding_pivoted') }}
 )
 
 select distinct
