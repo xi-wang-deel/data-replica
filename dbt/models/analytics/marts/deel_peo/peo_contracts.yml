@@ -77,9 +77,33 @@ models:
         description: |
           {{ doc("deel_peo_contracts__city") }}
 
-      - name: compliance_documents_submitted_vs_required
+      - name: mandatory_compliance_documents_submitted_vs_required
         description: |
-          {{ doc("int_peo_contracts__compliance_documents_submitted_vs_required") }}
+          {{ doc("int_peo_contracts__mandatory_compliance_documents_submitted_vs_required") }}]
+
+      - name: mandatory_compliance_documents_submitted_vs_required_within_30_days
+        description: |
+          {{ doc("int_peo_contracts__mandatory_compliance_documents_submitted_vs_required_within_30_days") }}
+
+      - name: mandatory_compliance_documents_submitted_vs_required_before_start
+        description: |
+          {{ doc("int_peo_contracts__mandatory_compliance_documents_submitted_vs_required_before_start") }}
+
+      - name: required_compliance_documents_titles
+        description: |
+          {{ doc("int_peo_contracts__required_compliance_documents_titles") }}
+
+      - name: submitted_compliance_documents_titles
+        description: |
+          {{ doc("int_peo_contracts__submitted_compliance_documents_titles") }}
+
+      - name: missing_compliance_documents_titles
+        description: |
+          {{ doc("int_peo_contracts__missing_compliance_documents_titles") }}
+
+      - name: missing_compliance_documents_titles_required_before_start
+        description: |
+          {{ doc("int_peo_contracts__missing_compliance_documents_titles_required_before_start") }}
 
       - name: country
         description: |
@@ -157,9 +181,17 @@ models:
         description: |
           {{ doc("int_peo_contracts__has_bank_details_submitted") }}
 
-      - name: has_compliance_documents_submitted
+      - name: has_all_mandatory_compliance_documents_submitted
         description: |
-          {{ doc("int_peo_contracts__has_compliance_documents_submitted") }}
+          {{ doc("int_peo_contracts__has_all_mandatory_compliance_documents_submitted") }}
+
+      - name: has_all_mandatory_compliance_documents_required_within_30_days
+        description: |
+          {{ doc("int_peo_contracts__has_all_mandatory_compliance_documents_required_within_30_days") }}
+
+      - name: has_all_mandatory_compliance_documents_required_before_start
+        description: |
+          {{ doc("int_peo_contracts__has_all_mandatory_compliance_documents_required_before_start") }}
 
       - name: has_employee_communication_consent_completed
         description: |
@@ -354,6 +386,10 @@ models:
       - name: job_title
         description: |
           {{ doc("int_peo_contracts__job_title") }}
+
+      - name: timestamp_all_mandatory_compliance_documents_submitted
+        description: |
+          {{ doc("int_peo_contracts__timestamp_all_mandatory_compliance_documents_submitted") }}
 
 
 

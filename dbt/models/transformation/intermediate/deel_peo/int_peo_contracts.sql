@@ -129,6 +129,7 @@ compliance_documents as (
         base_contracts.deel_contract_id,
         contract_requirements.contract_requirement_id,
         contract_requirements.title,
+        contract_requirements.is_required_in_30_days,
         submissions.peo_file_submission_id,
         submissions.status,
         submissions.created_at
@@ -149,11 +150,46 @@ compliance_documents as (
 compliance_documents_agg as (
     select
         deel_contract_id,
-        count(case when contract_requirement_id is not null then 1 end) as count_required_compliance_documents,
-        count(case when peo_file_submission_id is not null then 1 end) as count_submitted_compliance_documents,
+        count(case when contract_requirement_id is not null then 1 end) as count_mandatory_compliance_documents,
+        count(case when peo_file_submission_id is not null then 1 end) as count_submitted_mandatory_compliance_documents,
+        count(case when contract_requirement_id is not null and is_required_in_30_days = true then 1 end)
+            as count_mandatory_compliance_documents_required_within_30_days,
+        count(case when peo_file_submission_id is not null and is_required_in_30_days = true then 1 end)
+            as count_submitted_mandatory_compliance_documents_required_within_30_days,
+        count(case when contract_requirement_id is not null and is_required_in_30_days = false then 1 end)
+            as count_mandatory_compliance_documents_required_before_start,
+        count(case when peo_file_submission_id is not null and is_required_in_30_days = false then 1 end)
+            as count_submitted_mandatory_compliance_documents_required_before_start,
+
         count(case when title = 'W-4' and peo_file_submission_id is not null then 1 end)::boolean as has_w4_submitted,
-        count_submitted_compliance_documents || '/' || count_required_compliance_documents as compliance_documents_submitted_vs_required,
-        count_submitted_compliance_documents = count_required_compliance_documents as has_compliance_documents_submitted
+
+        count_submitted_mandatory_compliance_documents
+        || '/'
+        || count_mandatory_compliance_documents as mandatory_compliance_documents_submitted_vs_required,
+        count_submitted_mandatory_compliance_documents = count_mandatory_compliance_documents as has_all_mandatory_compliance_documents_submitted,
+
+        count_submitted_mandatory_compliance_documents_required_within_30_days
+        || '/'
+        || count_mandatory_compliance_documents_required_within_30_days as mandatory_compliance_documents_submitted_vs_required_within_30_days,
+        count_submitted_mandatory_compliance_documents_required_within_30_days
+        = count_mandatory_compliance_documents_required_within_30_days as has_all_mandatory_compliance_documents_required_within_30_days,
+
+        count_submitted_mandatory_compliance_documents_required_before_start
+        || '/'
+        || count_mandatory_compliance_documents_required_before_start as mandatory_compliance_documents_submitted_vs_required_before_start,
+        count_submitted_mandatory_compliance_documents_required_before_start
+        = count_mandatory_compliance_documents_required_before_start as has_all_mandatory_compliance_documents_required_before_start,
+
+        listagg(case when contract_requirement_id is not null then title end, ', ') within group (order by title)
+            as required_compliance_documents_titles,
+        listagg(case when peo_file_submission_id is not null then title end, ', ') within group (order by title)
+            as submitted_compliance_documents_titles,
+        listagg(case when peo_file_submission_id is null and contract_requirement_id is not null then title end, ', ') within group (order by title)
+            as missing_compliance_documents_titles,
+        listagg(case when peo_file_submission_id is null and contract_requirement_id is not null then title end, ', ') within group (order by title)
+            as missing_compliance_documents_titles_required_before_start,
+
+        iff(has_all_mandatory_compliance_documents_submitted = true, max(created_at), null) as timestamp_all_mandatory_compliance_documents_submitted
 
     from compliance_documents
     group by 1
@@ -271,7 +307,13 @@ final as (
         onboarding_steps.additional_details_status,
         onboarding_steps.bank_details_status,
 
-        compliance_documents_agg.compliance_documents_submitted_vs_required,
+        compliance_documents_agg.mandatory_compliance_documents_submitted_vs_required,
+        compliance_documents_agg.mandatory_compliance_documents_submitted_vs_required_within_30_days,
+        compliance_documents_agg.mandatory_compliance_documents_submitted_vs_required_before_start,
+        compliance_documents_agg.required_compliance_documents_titles,
+        compliance_documents_agg.submitted_compliance_documents_titles,
+        compliance_documents_agg.missing_compliance_documents_titles,
+        compliance_documents_agg.missing_compliance_documents_titles_required_before_start,
 
         organization.legal_company_name_clean,
 
@@ -294,7 +336,9 @@ final as (
         iff(onboarding_steps.additional_details_status = 'done', true, false) as has_additional_details_submitted,
         iff(onboarding_steps.bank_details_status = 'done', true, false) as has_bank_details_submitted,
 
-        compliance_documents_agg.has_compliance_documents_submitted,
+        compliance_documents_agg.has_all_mandatory_compliance_documents_submitted,
+        compliance_documents_agg.has_all_mandatory_compliance_documents_required_within_30_days,
+        compliance_documents_agg.has_all_mandatory_compliance_documents_required_before_start,
         compliance_documents_agg.has_w4_submitted,
 
         iff(i9sec1.i9_section1_status = 'submitted', true, false) as has_i9_section1_submitted,
@@ -320,7 +364,9 @@ final as (
         peo_employees.employee_accepted_electronic_consent_fill_at,
         peo_employees.employee_acknowledged_wse_notice_at,
 
-        i9sec2.i9section2_updated_at
+        i9sec2.i9section2_updated_at,
+
+        compliance_documents_agg.timestamp_all_mandatory_compliance_documents_submitted
 
     -- Semi-structured data
 
