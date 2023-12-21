@@ -406,12 +406,55 @@ view: peo_contracts {
     description: "Status of an onboarding step - bank details submission"
   }
 
-  dimension: compliance_documents_submitted_vs_required {
+  dimension: mandatory_compliance_documents_submitted_vs_required {
     type: string
-    group_label: "Employee details"
-    sql: ${TABLE}.compliance_documents_submitted_vs_required ;;
-    description: "Number of mandatory compliance docs provided vs mandatory docs required"
+    group_label: "Compliance documents details"
+    sql: ${TABLE}.mandatory_compliance_documents_submitted_vs_required ;;
+    description: "Number of mandatory compliance docs provided vs mandatory docs required]"
   }
+
+  dimension: mandatory_compliance_documents_submitted_vs_required_within_30_days {
+    type: string
+    group_label: "Compliance documents details"
+    sql: ${TABLE}.mandatory_compliance_documents_submitted_vs_required_within_30_days ;;
+    description: "Number of mandatory compliance docs provided vs mandatory docs required within 30 days after start date"
+  }
+
+  dimension: mandatory_compliance_documents_submitted_vs_required_before_start {
+    type: string
+    group_label: "Compliance documents details"
+    sql: ${TABLE}.mandatory_compliance_documents_submitted_vs_required_before_start ;;
+    description: "Number of mandatory compliance docs provided vs mandatory docs required before start"
+  }
+
+  dimension: required_compliance_documents_titles {
+    type: string
+    group_label: "Compliance documents details"
+    sql: ${TABLE}.required_compliance_documents_titles ;;
+    description: "List of titles of all required mandatory compliance documents"
+  }
+
+  dimension: submitted_compliance_documents_titles {
+    type: string
+    group_label: "Compliance documents details"
+    sql: ${TABLE}.submitted_compliance_documents_titles ;;
+    description: "List of titles of all submitted mandatory compliance documents"
+  }
+
+  dimension: missing_compliance_documents_titles {
+    type: string
+    group_label: "Compliance documents details"
+    sql: ${TABLE}.missing_compliance_documents_titles ;;
+    description: "List of titles of all missing mandatory compliance documents"
+  }
+
+  dimension: missing_compliance_documents_titles_required_before_start {
+    type: string
+    group_label: "Compliance documents details"
+    sql: ${TABLE}.missing_compliance_documents_titles_required_before_start ;;
+    description: "List of titles of missing mandatory compliance documents, required before start date"
+  }
+
 
   dimension: legal_company_name_clean {
     type: string
@@ -511,11 +554,25 @@ view: peo_contracts {
     description: "Flag (T/F) if onboarding step (bank details submitted) is completed. Data comes from employee_onboarding_steps table."
   }
 
-  dimension: has_compliance_documents_submitted {
+  dimension: has_all_mandatory_compliance_documents_submitted {
     type: yesno
     group_label: "Flags"
-    sql: ${TABLE}.has_compliance_documents_submitted ;;
+    sql: ${TABLE}.has_all_mandatory_compliance_documents_submitted ;;
     description: "Flag (T/F) if all mandatory compliance documents were provided. Data comes from tables contract_requirements and peo_file_submissions."
+  }
+
+  dimension: has_all_mandatory_compliance_documents_required_within_30_days {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_all_mandatory_compliance_documents_required_within_30_days ;;
+    description: "Flag (T/F) if all mandatory compliance documents required within 30 days were provided. Data comes from tables contract_requirements and peo_file_submissions."
+  }
+
+  dimension: has_all_mandatory_compliance_documents_required_before_start {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_all_mandatory_compliance_documents_required_before_start ;;
+    description: "Flag (T/F) if all mandatory compliance documents required before start were provided. Data comes from tables contract_requirements and peo_file_submissions."
   }
 
   dimension: has_w4_submitted {
@@ -660,6 +717,18 @@ view: peo_contracts {
     sql: ${TABLE}.i9section2_updated_at ;;
     description: "Timestamp when I9 section 1 record was last updated"
   }
+
+  dimension_group: timestamp_all_mandatory_compliance_documents_submitted {
+    type: time
+    group_label: "Compliance documents details"
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: ${TABLE}.timestamp_all_mandatory_compliance_documents_submitted ;;
+    description: "Timestamp when all mandatory compliance documents were submitted."
+  }
+
 
 #}
 

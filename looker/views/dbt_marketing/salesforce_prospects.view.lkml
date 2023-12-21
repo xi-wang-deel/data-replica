@@ -21,10 +21,24 @@ view: salesforce_prospects {
     sql: ${TABLE}."PROSPECT_COMPANY_SIZE_SEGMENT" ;;
   }
 
+  dimension: lead_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."LEAD_ID" ;;
+    link: {
+      label: "View Lead in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Lead/{{ value }}/view"
+    }
+  }
+
   dimension: contact_id {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."CONTACT_ID" ;;
+    link: {
+      label: "View Contact in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Contact/{{ value }}/view"
+    }
   }
 
   dimension: prospect_country_name {
@@ -54,12 +68,6 @@ view: salesforce_prospects {
     group_label: "Status"
     type: yesno
     sql: ${TABLE}."IS_NO_SHOW" ;;
-  }
-
-  dimension: lead_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."LEAD_ID" ;;
   }
 
   dimension: lead_source {

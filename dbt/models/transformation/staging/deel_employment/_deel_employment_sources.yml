@@ -7,6 +7,7 @@ sources:
       - name: country_payroll_policies
       - name: employments
       - name: employees
+      - name: employee_recurring_items
       - name: employment_payroll_events
       - name: employment_terms
       - name: payout_packages

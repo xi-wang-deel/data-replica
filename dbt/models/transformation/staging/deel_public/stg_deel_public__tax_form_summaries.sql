@@ -17,6 +17,7 @@ with final as (
 
         -- Strings
         required_tax_form,
+        status,
 
 
         -- Numerics
@@ -26,6 +27,7 @@ with final as (
 
         -- Booleans
         is_1099_required,
+        is_shielded,
 
         -- Timestamps
         created_at,

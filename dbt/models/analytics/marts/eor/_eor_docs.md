@@ -1986,3 +1986,56 @@ Contract update date
 {% docs organization_eor_deposit_rules__num_contracts %}
 Number of EOR contracts for which the deposit exception applies
 {% enddocs %}
+
+## EOR Amendment Flows
+
+{% docs eor_amendment_flows__amendment_activated_timestamp %}
+Time when amendment flow was activated
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_submitted_by_client_timestamp %}
+Time when amendment was submitted by the client
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_sow_sent_to_client_first_timestamp %}
+Time when the first version of the amendment SOW was sent to the client
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_sow_sent_to_client_last_timestamp %}
+Time when the last version of the amendment SOW was sent to the client
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_sow_signed_by_client_timestamp %}
+Time when the amendment SOW was signed by the client
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_ea_sent_to_employee_first_timestamp %}
+Time when the first version of the amendment EA was sent to the employee
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_ea_sent_to_employee_last_timestamp %}
+Time when the last version of the amendment EA was sent to the employee
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_ea_sent_signed_by_employee_timestamp %}
+Time when the signed amendment EA was sent by the employee
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_rejected_by_deel_timestamp %}
+Time when the amendment was rejected by Deel
+{% enddocs %}
+
+{% docs eor_amendment_flows__amendment_cancelled_by_client_timestamp %}
+Time when the amendment was cancelled by the client
+{% enddocs %}
+
+{% docs eor_amendment_flows__current_statuses_admin_platform_names %}
+Names of all current statuses as seen on the Admin Platform
+{% enddocs %}
+
+# EOR Redline Requests
+
+{% docs eor_redline_requests__redline_request_status_on_admin_platform %}
+Name of current statuse as seen on the Admin Platform
+{% enddocs %}
+

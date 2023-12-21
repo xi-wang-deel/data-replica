@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__employee_recurring_items
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data Team
+      
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Global Payroll Eng
+
+      This staging file is for preparing the employee recurring items data for downstream data modeling.
+
+    columns:
+      - name: employee_recurring_item_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

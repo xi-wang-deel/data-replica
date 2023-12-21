@@ -13,16 +13,16 @@ from airflow.utils.dates import days_ago
 from airflow.utils.task_group import TaskGroup
 # from airflow.jobs.base_job import BaseJob
 from airflow.models import (
-    DagModel,
-    DagRun,
+    # DagModel,
+    # DagRun,
     ImportError,
     Log,
-    SlaMiss,
-    RenderedTaskInstanceFields,
-    TaskInstance,
-    TaskReschedule,
+    # SlaMiss,
+    # RenderedTaskInstanceFields,
+    # TaskInstance,
+    # TaskReschedule,
     Variable,
-    Trigger,
+    # Trigger,
     XCom,
 )
 from airflow.operators.dummy import DummyOperator
@@ -61,15 +61,15 @@ ENABLE_DELETE = True
 # Defining a list of airflow objects to be cleaned
 OBJECTS_TO_CLEAN = [
     # {BaseJob,BaseJob.latest_heartbeat],
-    [DagModel, DagModel.last_parsed_time],
-    [DagRun, DagRun.execution_date],
-    [ImportError, ImportError.timestamp],
-    [Log, Log.dttm],
-    [SlaMiss, SlaMiss.execution_date],
-    [RenderedTaskInstanceFields, RenderedTaskInstanceFields.execution_date],
-    [TaskInstance, TaskInstance.execution_date],
-    [TaskReschedule, TaskReschedule.execution_date],
-    [Trigger, Trigger.created_date],
+    # [DagModel, DagModel.last_parsed_time],
+    # [DagRun, DagRun.execution_date],
+    # [ImportError, ImportError.timestamp],
+    # [Log, Log.dttm],
+    # [SlaMiss, SlaMiss.execution_date],
+    # [RenderedTaskInstanceFields, RenderedTaskInstanceFields.execution_date],
+    # [TaskInstance, TaskInstance.execution_date],
+    # [TaskReschedule, TaskReschedule.execution_date],
+    # [Trigger, Trigger.created_date],
     [XCom, XCom.execution_date],
 ]
 try:
@@ -369,10 +369,19 @@ def load_audit_logs_to_snowflake(**context):
                           );
                         """
     merge_query = f"""insert into {target_table}
-                          SELECT delta.*
-                          FROM {delta_table} as delta
-                          LEFT JOIN {target_table} as trg on trg.id = delta.id
-                          WHERE trg.id is null;
+                        SELECT
+                            to_char(delta.dttm, 'YYYYMMDD')::int || delta.id as id,
+                            delta.dttm,
+                            delta.dag_id,
+                            delta.task_id,
+                            delta.event,
+                            delta.execution_date,
+                            delta.owner,
+                            delta.extra
+                        FROM raw.airflow.audit_logs_delta as delta
+                        LEFT JOIN raw.airflow.audit_logs as trg
+                            ON trg.id = to_char(delta.dttm, 'YYYYMMDD')::int || delta.id
+                        WHERE trg.id is null
                         """
     with snowflake_connection() as con:
         cursor = con.cursor()

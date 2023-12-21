@@ -97,6 +97,17 @@ view: tax_form_summaries {
     sql:  ${yearly_tax_amount_usd} + ${extra_amount_usd}  ;;
   }
 
+  dimension: status {
+    type: string
+    description: "Status of tax form, NONEXISTING if was not filled at all, EXPIRED existing form is not updated to current year, SUBMITTED created or updated to current year"
+    sql:  ${TABLE}."STATUS";;
+  }
+
+  dimension: is_shielded {
+    type: yesno
+    description: "Flags if if any of contracts under tax form is shielded"
+    sql:  ${TABLE}."IS_SHIELDED";;
+  }
 
 
 ##### MEASURES #####

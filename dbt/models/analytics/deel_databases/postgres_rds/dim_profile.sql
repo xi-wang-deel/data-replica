@@ -79,6 +79,7 @@ final as (
         i.first_client_invoice_at,
         i.last_email_login_at,
         i.email_onboarded_at, -- for clients and contractors
+        i.onboarding_status,
 
         -- Contractors
         i.card_user_id,

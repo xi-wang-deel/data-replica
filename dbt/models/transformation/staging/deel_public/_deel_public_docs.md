@@ -873,6 +873,13 @@ The extra amount(manually added) - taxable.
 What is the type of tax form which is required for this contractor for this legal entity.
 {% enddocs %}
 
+{% docs deel_public_tax_form_summaries__status %}
+Status of tax form, NONEXISTING if was not filled at all, EXPIRED existing form is not updated to current year, SUBMITTED created or updated to current year
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__is_shielded %}
+Flags if if any of contracts under tax form is shielded
+{% enddocs %}
 
 # stg_deel_public_tax_forms
 

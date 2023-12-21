@@ -2261,6 +2261,54 @@ models:
           - unique
           - not_null
 
+  - name: eor_contract_change_requests
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Shows contract change requests made by clients during the amendment process.
+
+    columns:
+
+      - name: contract_change_request_id
+        description: |
+          {{ doc("deel_eor_experience_contract_change_requests__contract_change_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amendment_flow_id
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__amendment_flow_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__eor_contract_id") }}
+
+      - name: redline_request_id
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__redline_request_id") }}
+
+      - name: confirmed_by_client_profile_id
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__confirmed_by_client_profile_id") }}
+
+      - name: created_by_client_profile_id
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__created_by_client_profile_id") }}
+
+      - name: client_confirm_signature
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__client_confirm_signature") }}
+
+      - name: change_reasons
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__change_reasons") }}
+          
+
   - name: eor_redline_requests
     description: |
       Data Owner: Charles Verrell, EOR Data Team
@@ -2281,6 +2329,10 @@ models:
       - name: redline_request_status
         description: |
           {{ doc("deel_eor_experience__contract_redline_request__status") }}
+
+      - name: redline_request_status_on_admin_platform
+        description: |
+          {{ doc("eor_redline_requests__redline_request_status_on_admin_platform") }}
 
       - name: current_step
         description: |
@@ -5642,3 +5694,188 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: eor_amendment_flows
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Shows data on EOR amendment flows, including important event timestamps and current statuses
+
+    columns:
+      - name: amendment_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__amendment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: x_state_template_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__x_state_template_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__eor_contract_id") }}
+
+      - name: eor_sow_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__eor_sow_id") }}
+
+      - name: machine_instance
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__machine_instance") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__effective_date") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__seniority_id") }}
+
+      - name: job_title
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__job_title") }}
+
+      - name: scope
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__scope") }}
+
+      - name: holidays
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__holidays") }}
+
+      - name: probation_period
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__probation_period") }}
+
+      - name: salary
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__salary") }}
+
+      - name: employee_nationality
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__employee_nationality") }}
+
+      - name: start_date
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__end_date") }}
+
+      - name: work_hours_per_week
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__work_hours_per_week") }}
+
+      - name: sick_leave_days
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__sick_leave_days") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__updated_at") }}
+
+      - name: time_off_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__time_off_type") }}
+
+      - name: probation_period_type_for_definite
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__probation_period_type_for_definite") }}
+
+      - name: employment_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__employment_type") }}
+
+      - name: amendment_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__amendment_type") }}
+
+      - name: document_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__document_type") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__payroll_event_id") }}
+
+      - name: legal_context
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__legal_context") }}
+
+      - name: requested_by
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__requested_by") }}
+
+      - name: is_hrx_action_needed
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__is_hrx_action_needed") }}
+
+      - name: void_deadline
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__void_deadline") }}
+
+      - name: void_deadline_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__void_deadline_type") }}
+
+      - name: rejection_context
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__rejection_context") }}
+
+      - name: active_eor_sow_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__active_eor_sow_id") }}
+
+      - name: amendment_activated_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_activated_timestamp") }}
+
+      - name: amendment_submitted_by_client_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_submitted_by_client_timestamp") }}
+
+      - name: amendment_sow_sent_to_client_first_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_sow_sent_to_client_first_timestamp") }}
+
+      - name: amendment_sow_sent_to_client_last_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_sow_sent_to_client_last_timestamp") }}
+
+      - name: amendment_sow_signed_by_client_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_sow_signed_by_client_timestamp") }}
+
+      - name: amendment_ea_sent_to_employee_first_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_ea_sent_to_employee_first_timestamp") }}
+
+      - name: amendment_ea_sent_to_employee_last_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_ea_sent_to_employee_last_timestamp") }}
+
+      - name: amendment_ea_sent_signed_by_employee_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_ea_sent_signed_by_employee_timestamp") }}
+
+      - name: amendment_rejected_by_deel_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_rejected_by_deel_timestamp") }}
+
+      - name: amendment_cancelled_by_client_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_cancelled_by_client_timestamp") }}
+
+      - name: current_statuses_admin_platform_names
+        description: |
+          {{ doc("eor_amendment_flows__current_statuses_admin_platform_names") }}

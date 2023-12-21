@@ -278,6 +278,10 @@ view: attribution {
     group_label: "Opportunity Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_NAME" ;;
+    link: {
+      label: "View Opportunity in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ opportunity_id }}/view"
+    }
   }
 
   dimension: opportunity_type {
@@ -349,12 +353,20 @@ view: attribution {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."LEAD_ID" ;;
+    link: {
+      label: "View Lead in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Lead/{{ value }}/view"
+    }
   }
 
   dimension: contact_id {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."CONTACT_ID" ;;
+    link: {
+      label: "View Contact in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Contact/{{ value }}/view"
+    }
   }
 
   dimension: heap_id {
@@ -373,6 +385,10 @@ view: attribution {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
+    link: {
+      label: "View Opportunity in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ value }}/view"
+    }
   }
 
   dimension: salesforce_campaign_id {

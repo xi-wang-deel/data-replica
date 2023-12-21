@@ -9,10 +9,27 @@
   )
 }}
 
-with final as (
+-- Use Staging tables to replicate the exact logic used for the status filters on Admin Platform.
+-- Subject to change when the logic for these filters change.
+with onboarding_statuses as (
 
-    select 
-     -- IDs
+    select
+        eeof.eor_contract_id, -- Aggregate to guarantee uniqueness, but this should be default be unique already
+        min(eeos.name) as onboarding_status
+    from {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} as eeof
+        inner join {{ ref('stg_deel_public__eor_employee_flow_statuses') }} as eefs
+            on eeof.onboarding_id = eefs.eor_employee_onboarding_flow_id
+        inner join {{ ref('stg_deel_public__eor_employee_onboarding_statuses') }} as eeos
+            on eefs.eor_employee_onboarding_status_id = eeos.status_id
+    where eeos.name in ('Onboarding.EA.EASigning.Paused', 'Onboarding.EA.EASigning.AwaitingToSendEA')
+    group by 1
+
+),
+
+final as (
+
+    select
+        -- IDs
         r.redline_request_id,
         r.eor_contract_id,
         r.creator_profile_id,
@@ -23,6 +40,12 @@ with final as (
         -- Strings
         r.status as redline_request_status,
         ri.status as redline_request_item_status,
+        case
+            when r.status != 'IN_REVIEW' then null
+            when onb.onboarding_status = 'Onboarding.EA.EASigning.Paused' then 'Preparing Documents - Pending legal review'
+            when onb.onboarding_status = 'Onboarding.EA.EASigning.AwaitingToSendEA' then 'Preparing Documents - Awaiting EA send'
+        --             else 'Preparing Documents' -- Commenting this out while we are unable to confirm exact logic
+        end as redline_request_status_on_admin_platform,
         r.current_step,
         ris.redline_request_type,
         ri.redline_request_reason_type,
@@ -42,11 +65,14 @@ with final as (
         r.updated_at
         -- Semi-structured data
 
-    from {{ ref('stg_deel_eor_experience__contract_redline_request') }} r
-    left join {{ ref('stg_deel_eor_experience__contract_redline_request_item') }} ri
-        on r.redline_request_id = ri.contract_redline_request_id
-    left join {{ ref('stg_deel_eor_experience__contract_redline_request_item_settings') }} ris
-        on ris.redline_request_item_settings_id = ri.item_settings_id
+    from {{ ref('stg_deel_eor_experience__contract_redline_request') }} as r
+        left join {{ ref('stg_deel_eor_experience__contract_redline_request_item') }} as ri
+            on r.redline_request_id = ri.contract_redline_request_id
+        left join {{ ref('stg_deel_eor_experience__contract_redline_request_item_settings') }} as ris
+            on ri.item_settings_id = ris.redline_request_item_settings_id
+        left join onboarding_statuses as onb
+            on r.eor_contract_id = onb.eor_contract_id
+
 )
 
 select *
