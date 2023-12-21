@@ -286,18 +286,18 @@ explore: dim_gp_employments {
   view_label: "» Global Payroll Base"
   description: "This explore stores the current state of all global payroll employments at the level of employment granularity"
 
-  join: fact_payroll_cycles {
-    view_label: "Global Payroll Cycles"
-    type: left_outer
-    relationship: one_to_many
-    sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
-  }
-
   join: dim_gp_entities {
     view_label: "Global Payroll Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Global Payroll Cycles"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
   }
 
   join: fact_gp_organization {
@@ -364,7 +364,7 @@ explore: dim_gp_employments {
     view_label: "G2N"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${gross_to_net_payroll_reports.client_legal_entity_id} ;;
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_external_id} ;;
   }
 
   join: gross_to_net_payroll_report_items {
@@ -495,7 +495,7 @@ explore: fact_payroll_cycles {
     view_label: "Deel G2N Reports"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_id} ;;
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_external_id} ;;
   }
 
   join: dim_legal_entity {
@@ -584,7 +584,7 @@ explore: fact_gp_payroll_cycles {
     view_label: "Deel G2N Reports"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_id} ;;
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_external_id} ;;
   }
 
   join: dim_gp_entities {

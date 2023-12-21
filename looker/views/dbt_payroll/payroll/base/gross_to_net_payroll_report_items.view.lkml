@@ -1,92 +1,214 @@
 view: gross_to_net_payroll_report_items {
-  sql_table_name: "DBT_PAYROLL"."GROSS_TO_NET_PAYROLL_REPORT_ITEMS" ;;
+  label: "Gross to Net Report Items"
+  sql_table_name: dbt_payroll.gross_to_net_payroll_report_items ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Joao Ducatti ;;
+## Created date: 20-dec-2023;;
+## Updated date: 20-dec-2023;;
+## Description: 'Looker view with detailed information per contract ID for each Gross to Net report';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      g2n_report_id,
+      contract_oid
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: g2n_report_item_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.g2n_report_item_id ;;
+    description: "Unique key for each row"
+  }
+
+  dimension: g2n_report_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.g2n_report_id ;;
+    description: "G2N report identification"
+  }
+
+  dimension: contract_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.contract_id ;;
+    description: "Contract ID"
+  }
+
+  dimension: contract_oid {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.contract_oid ;;
+    description: "Contract ID"
+  }
 
   dimension: base_salary {
     type: string
-    sql: ${TABLE}."BASE_SALARY" ;;
-  }
-  dimension: contract_id {
-    type: number
-    sql: ${TABLE}."CONTRACT_ID" ;;
-  }
-  dimension: contract_oid {
-    type: string
-    sql: ${TABLE}."CONTRACT_OID" ;;
-  }
-  dimension_group: created {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension: employee_name {
-    type: string
-    sql: ${TABLE}."EMPLOYEE_NAME" ;;
-  }
-  dimension: employer_contribution {
-    type: string
-    sql: ${TABLE}."EMPLOYER_CONTRIBUTION" ;;
-  }
-  dimension: employer_cost {
-    type: string
-    sql: ${TABLE}."EMPLOYER_COST" ;;
-  }
-  dimension: eor_ops_current_paycycle_base_salary {
-    type: string
-    sql: ${TABLE}."EOR_OPS_CURRENT_PAYCYCLE_BASE_SALARY" ;;
-  }
-  dimension: eor_ops_net_salary {
-    type: string
-    sql: ${TABLE}."EOR_OPS_NET_SALARY" ;;
-  }
-  dimension: eor_ops_severance_payout {
-    type: string
-    sql: ${TABLE}."EOR_OPS_SEVERANCE_PAYOUT" ;;
-  }
-  dimension: eor_ops_vacation_accrual_payout {
-    type: string
-    sql: ${TABLE}."EOR_OPS_VACATION_ACCRUAL_PAYOUT" ;;
-  }
-  dimension: g2n_report_id {
-    type: number
-    sql: ${TABLE}."G2N_REPORT_ID" ;;
-  }
-  dimension: g2n_report_item_id {
-    type: string
-    sql: ${TABLE}."G2N_REPORT_ITEM_ID" ;;
-  }
-  dimension: gross_pay {
-    type: string
-    sql: ${TABLE}."GROSS_PAY" ;;
-  }
-  dimension: net_pay {
-    type: string
-    sql: ${TABLE}."NET_PAY" ;;
-  }
-  dimension: net_salary {
-    type: string
-    sql: ${TABLE}."NET_SALARY" ;;
-  }
-  dimension: not_paid_through_deel {
-    type: string
-    sql: ${TABLE}."NOT_PAID_THROUGH_DEEL" ;;
-  }
-  dimension: paid_through_deel {
-    type: string
-    sql: ${TABLE}."PAID_THROUGH_DEEL" ;;
-  }
-  dimension: total_severance_pay {
-    type: string
-    sql: ${TABLE}."TOTAL_SEVERANCE_PAY" ;;
-  }
-  dimension_group: updated {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    group_label: "G2N item information"
+    sql: ${TABLE}.base_salary ;;
+    description: ""
   }
 
-  measure: count {
-    type: count
-    drill_fields: [employee_name]
+  dimension: net_salary {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.net_salary ;;
+    description: ""
   }
+
+  dimension: employee_name {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.employee_name ;;
+    description: ""
+  }
+
+  dimension: employer_contribution {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.employer_contribution ;;
+    description: ""
+  }
+
+  dimension: employer_cost {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.employer_cost ;;
+    description: ""
+  }
+
+  dimension: gross_pay {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.gross_pay ;;
+    description: ""
+  }
+
+  dimension: net_pay {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.net_pay ;;
+    description: ""
+  }
+
+  dimension: paid_through_deel {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.paid_through_deel ;;
+    description: ""
+  }
+
+  dimension: not_paid_through_deel {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.not_paid_through_deel ;;
+    description: ""
+  }
+
+  dimension: total_severance_pay {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.total_severance_pay ;;
+    description: ""
+  }
+
+  dimension: eor_ops_current_paycycle_base_salary {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.eor_ops_current_paycycle_base_salary ;;
+    description: ""
+  }
+
+  dimension: eor_ops_severance_payout {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.eor_ops_severance_payout ;;
+    description: ""
+  }
+
+  dimension: eor_ops_net_salary {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.eor_ops_net_salary ;;
+    description: ""
+  }
+
+  dimension: eor_ops_vacation_accrual_payout {
+    type: string
+    group_label: "G2N item information"
+    sql: ${TABLE}.eor_ops_vacation_accrual_payout ;;
+    description: ""
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "G2N report item creation date"
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "G2N report item update date"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+
+  measure: count {
+    hidden: no
+    type: count
+    label: "Count G2N Item"
+    description: "Count of item per G2N report"
+    drill_fields: [detail*]
+  }
+
+#}
 
 }

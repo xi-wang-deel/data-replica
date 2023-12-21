@@ -6,37 +6,37 @@ view: +dim_gp_entities {
     sql: ${payroll_legal_entity_id} ;;
   }
 
-  measure: count_active_entities {
-    type: count_distinct
-    sql: ${payroll_legal_entity_id} ;;
-    filters: [is_payroll_entity_active: "yes"]
-    description: "count of gp entities with at least one contract in the current payroll cycle"
-  }
+  # measure: count_active_entities {
+  #   type: count_distinct
+  #   sql: ${payroll_legal_entity_id} ;;
+  #   filters: [is_payroll_entity_active: "yes"]
+  #   description: "count of gp entities with at least one contract in the current payroll cycle"
+  # }
 
-  measure: count_inactive_entities {
-    type: count_distinct
-    sql: ${payroll_legal_entity_id} ;;
-    filters: [is_payroll_entity_setting_active: "no"]
-    description: "count of gp entities with where the payroll setting for that entity is inactive"
-  }
+  # measure: count_inactive_entities {
+  #   type: count_distinct
+  #   sql: ${payroll_legal_entity_id} ;;
+  #   filters: [is_payroll_entity_setting_active: "no"]
+  #   description: "count of gp entities with where the payroll setting for that entity is inactive"
+  # }
 
   measure: count_organizations {
     type: count_distinct
     sql: ${organization_id} ;;
   }
 
-  measure: count_active_organizations {
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_payroll_entity_active: "yes"]
-    description: "count of organizations with at least one gp contract in the current payroll cycle"
-  }
+  # measure: count_active_organizations {
+  #   type: count_distinct
+  #   sql: ${organization_id} ;;
+  #   filters: [is_payroll_entity_active: "yes"]
+  #   description: "count of organizations with at least one gp contract in the current payroll cycle"
+  # }
 
-  measure: pct_entities_active {
-    type: percent_of_total
-    sql: ${count_active_entities} / ${count_entities} ;;
-    description: "count of organizations with at least one gp contract in the current payroll cycle"
-  }
+  # measure: pct_entities_active {
+  #   type: percent_of_total
+  #   sql: ${count_active_entities} / ${count_entities} ;;
+  #   description: "count of organizations with at least one gp contract in the current payroll cycle"
+  # }
 
   measure: avg_entity_onboarding_time {
     type: average
