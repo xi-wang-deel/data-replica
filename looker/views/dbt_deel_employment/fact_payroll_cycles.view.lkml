@@ -41,6 +41,7 @@ view: fact_payroll_cycles {
 
   dimension: payroll_event_id {
     primary_key: yes
+    group_label: "ID"
     type: string
     sql: ${TABLE}.payroll_event_id ;;
     description: "Identify the payroll event (cycle)"
@@ -48,60 +49,70 @@ view: fact_payroll_cycles {
 
   dimension: payroll_settings_id {
     type: string
+    group_label: "ID"
     sql: ${TABLE}.payroll_settings_id ;;
     description: "Identify the configuration of the payroll event"
   }
 
   dimension: payroll_schedule_id {
     type: string
+    group_label: "ID"
     sql: ${TABLE}.payroll_schedule_id ;;
     description: "FK for payroll schedule database"
   }
 
   dimension: payroll_legal_entity_id {
     type: string
+    group_label: "ID"
     sql: ${TABLE}.payroll_legal_entity_id ;;
     description: "Identify the entity running the payroll event"
   }
 
   dimension: icp_id {
     type: string
+    group_label: "ID"
     sql: ${TABLE}.icp_id ;;
     description: "FK for ICP database"
   }
 
   dimension: payroll_calendar_id {
     type: string
+    group_label: "ID"
     sql: ${TABLE}.payroll_calendar_id ;;
     description: "FK for calendar database. Identify the payroll calendar configuration"
   }
 
   dimension: payroll_cycle_reference {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.payroll_cycle_reference ;;
     description: "Payroll cycle reference from the payroll package in the form of payroll type (weekly, monthly, offycle, etc) and payroll cycle date"
   }
 
   dimension: cycle_state {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.cycle_state ;;
     description: "The state of payroll. It could be OPEN, LOCKED or CLOSED"
   }
 
   dimension: cycle_action_state {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.cycle_action_state ;;
     description: "The state of payroll event that is reflected to GP clients"
   }
 
   dimension: cycle_type {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.cycle_type ;;
     description: "Indicates the type of payroll event"
   }
 
   dimension: experience_type {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.experience_type ;;
     description: "Identifies the type of experience (GP or EOR) these settings refer to"
   }
@@ -126,152 +137,209 @@ view: fact_payroll_cycles {
 
   dimension: payroll_event_type {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.payroll_event_type ;;
     description: "The type of payroll running. It could be HISTORICAL, PARALLEL, REGULAR or OFFCYCLE"
   }
 
   dimension: payroll_submission_status {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.payroll_submission_status ;;
     description: "Status of payroll submission. It could be used to identify if publishing submission on-time or late"
   }
 
   dimension: payroll_publishing_status {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.payroll_publishing_status ;;
     description: "Status of payroll publishing. It could be used to identify if payroll is publishing on-time or late"
   }
 
   dimension: payroll_approval_status {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.payroll_approval_status ;;
     description: "Status of payroll approval. It could be used to identify if payroll is being approved on-time or late"
   }
 
   dimension: payslip_publishing_status {
     type: string
+    group_label: "Payroll Information"
     sql: ${TABLE}.payslip_publishing_status ;;
     description: "Status of payslip publishing. It could be used to identify if payslip is publishing on-time or late"
   }
 
   dimension: payroll_submission_datediff {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.payroll_submission_datediff ;;
     description: "Number of days between the first payroll submission date and the expected date to be submitted"
   }
 
   dimension: payroll_publishing_datediff {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.payroll_publishing_datediff ;;
     description: "Number of days between the first payroll publishing date and the expected date to be published"
   }
 
   dimension: payroll_approval_datediff {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.payroll_approval_datediff ;;
     description: "Number of days between the first payroll approval date and the expected date to be approved"
   }
 
   dimension: payslip_published_datediff {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.payslip_published_datediff ;;
     description: "Number of days between the first payslips publishing date and the expected date to be published"
   }
 
   dimension: days_till_expected_payroll_submission {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.days_till_expected_payroll_submission ;;
     description: "Number of days left from the current date to reach the expected payroll submission date"
   }
 
   dimension: days_till_expected_payroll_publishing {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.days_till_expected_payroll_publishing ;;
     description: "Number of days left from the current date to reach the expected payroll publishing date"
   }
 
   dimension: days_till_expected_payroll_approval {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.days_till_expected_payroll_approval ;;
     description: "Number of days left from the current date to reach the expected payroll approval date"
   }
 
   dimension: days_till_expected_payslip_published {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.days_till_expected_payslip_published ;;
     description: "Number of days left from the current date to reach the expected payslip publishing date"
   }
 
   dimension: hours_between_submitted_to_prm_uploaded {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.hours_between_submitted_to_prm_uploaded ;;
     description: "Number of hours between the payroll submission date and the date the PRM uploaded the documents"
   }
 
   dimension: hours_between_prm_uploaded_to_published {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.hours_between_prm_uploaded_to_published ;;
     description: "Number of hours between the date the PRM uploaded the documents and the publication of the payroll"
   }
 
   dimension: hours_between_published_to_approved {
     type: number
+    group_label: "Payroll Date Diff"
     sql: ${TABLE}.hours_between_published_to_approved ;;
     description: "Number of hours between the publication date of the payroll and the payroll approval"
   }
 
   dimension: is_first_regular_cycle {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_first_regular_cycle ;;
     description: "YES if this is the first regular cycle for the entity"
   }
 
   dimension: is_first_parallel_cycle {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_first_parallel_cycle ;;
     description: "YES if this is the first parallel cycle for the entity"
   }
 
   dimension: is_payroll_entity_setting_active {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_payroll_entity_setting_active ;;
     description: "YES if the the payroll has a setting configuration active"
   }
 
   dimension: is_liability_payment_uploaded {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_liability_payment_uploaded ;;
     description: "YES value if a payroll event has generated Liability Payment package"
   }
 
   dimension: is_salary_payment_uploaded {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_salary_payment_uploaded ;;
     description: "YES value if a payroll event has generated Salary Payment package"
   }
 
   dimension: is_gl_report_uploaded {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_gl_report_uploaded ;;
     description: "YES value if a payroll event has uploaded General Ledger report"
   }
 
   dimension: is_liabilities_report_uploaded {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_liabilities_report_uploaded ;;
     description: "YES value if a payroll event has uploaded Liabilities report"
   }
 
   dimension: is_g2n_report_uploaded {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_g2n_report_uploaded ;;
     description: "YES value if a payroll event has uploaded G2N report"
   }
 
   dimension: is_soft_gp_enabled {
     type: yesno
+    group_label: "Payroll Flags"
     sql: ${TABLE}.is_soft_gp_enabled ;;
     description: "YES if the entity has Deel Payroll Connect enabled"
+  }
+
+  dimension: employer_cost {
+    type: number
+    group_label: "Payroll Information"
+    hidden: yes
+    sql: ${TABLE}.employer_cost ;;
+    description: "G2N total employer cost per G2N report"
+  }
+
+  dimension: liabilities {
+    type: number
+    group_label: "Payroll Information"
+    hidden: yes
+    sql: ${TABLE}.liabilities ;;
+    description: "G2N total liability per G2N report"
+  }
+
+  dimension: net_salaries {
+    type: number
+    group_label: "Payroll Information"
+    hidden: yes
+    sql: ${TABLE}.net_salaries ;;
+    description: "G2N total net salaries per G2N report"
+  }
+
+  dimension: total_employees {
+    type: number
+    group_label: "Payroll Information"
+    hidden: yes
+    sql: ${TABLE}.total_employees ;;
+    description: "G2N total employee per G2N report"
   }
 
   dimension_group: cycle_start {
