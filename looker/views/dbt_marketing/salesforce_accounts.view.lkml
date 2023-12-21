@@ -18,7 +18,6 @@ view: salesforce_accounts {
     sql: ${TABLE}."NUM_OPPORTUNITIES" ;;
   }
 
-
   dimension: account_billing_country_name {
     type: string
     sql: ${TABLE}."ACCOUNT_BILLING_COUNTRY_NAME" ;;
@@ -53,7 +52,6 @@ view: salesforce_accounts {
     value_format_name: percent_0
   }
 
-
   dimension: account_csm_segment {
     type: string
     sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
@@ -63,6 +61,10 @@ view: salesforce_accounts {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."ACCOUNT_ID" ;;
+    link: {
+      label: "View Account in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Account/{{ value }}/view"
+    }
   }
 
   dimension: partnership_manager_id {
@@ -120,6 +122,10 @@ view: salesforce_accounts {
   dimension: account_name {
     type: string
     sql: ${TABLE}."ACCOUNT_NAME" ;;
+    link: {
+      label: "View Account in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Account/{{ account_id }}/view"
+    }
   }
 
   dimension: account_onboarding_manager_id {

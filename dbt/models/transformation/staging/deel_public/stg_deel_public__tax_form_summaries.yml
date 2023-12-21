@@ -54,3 +54,11 @@ models:
       - name: required_tax_form
         description: |
           {{ doc("deel_public_tax_form_summaries__required_tax_form") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_tax_form_summaries__status") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("deel_public_tax_form_summaries__is_shielded") }}

@@ -17,7 +17,7 @@ with payment_milestones as (
         max(iff(status = 'FAILED', updated_at, null)) as failed_at,
         max(iff(status = 'PENDING', updated_at, null)) as approved_at,
         max(iff(status = 'COMPLETED', updated_at, null)) as completed_at
-    from {{ ref('payment_request_snapshot') }}
+    from {{ ref('deel_payments_admin__payment_requests_snapshot') }}
     group by 1, 2, 3
 ),
 

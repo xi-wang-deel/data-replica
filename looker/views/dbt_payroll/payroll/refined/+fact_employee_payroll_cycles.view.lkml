@@ -21,4 +21,24 @@ view: +fact_employee_payroll_cycles {
     sql: DATEDIFF(day, ${TABLE}."PAY_CYCLE_DUE_DATE", ${TABLE}."PAYMENT_REQUEST_COMPLETED_AT");;
   }
 
+  measure: count_employments_with_recurring_items {
+    description: "Count of employments with recurring items"
+    type: count
+    filters: [has_employee_recurring_items: "yes"]
+  }
+
+  measure: sum_quantity_recurring_items {
+    description: "Sum of the quantity of recurring items"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${active_employee_recurring_items} ;;
+  }
+
+  measure: sum_amount_recurring_items {
+    description: "Sum of the value of recurring items"
+    type: sum
+    value_format_name: decimal_1
+    sql: ${amount_recurring_items} ;;
+  }
+
 }

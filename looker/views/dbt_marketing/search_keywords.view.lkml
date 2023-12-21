@@ -47,14 +47,32 @@ view: search_keywords {
     ################
 
     measure: impressions {
+      description: "Organic search impressions"
       type: sum
       sql: ${TABLE}."IMPRESSIONS" ;;
       drill_fields: []
     }
 
     measure: clicks {
+      description: "Organic search clicks"
       type: sum
       sql: ${TABLE}."CLICKS" ;;
       drill_fields: []
     }
+
+  measure: google_cost {
+    description: "Cost for clicks on Adwords ads"
+    type: sum
+    sql: ${TABLE}."GOOGLE_COST" ;;
+    drill_fields: []
+    value_format_name: usd
+  }
+
+  measure: bing_cost {
+    description: "Cost for clicks on Bing ads"
+    type: sum
+    sql: ${TABLE}."BING_COST" ;;
+    drill_fields: []
+    value_format_name: usd
+  }
   }

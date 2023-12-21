@@ -78,11 +78,19 @@ view: salesforce_opportunities {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
+    link: {
+      label: "View Opportunity in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ value }}/view"
+    }
   }
 
   dimension: opportunity_name {
     type: string
     sql: ${TABLE}."OPPORTUNITY_NAME" ;;
+    link: {
+      label: "View Opportunity in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ opportunity_id }}/view"
+    }
   }
 
   dimension: opportunity_type {

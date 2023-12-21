@@ -14,9 +14,35 @@ Link to Deel Admin
 Status of an onboarding step - bank details submission
 {% enddocs %}
 
-{% docs int_peo_contracts__compliance_documents_submitted_vs_required %}
+{% docs int_peo_contracts__mandatory_compliance_documents_submitted_vs_required %}
 Number of mandatory compliance docs provided vs mandatory docs required
 {% enddocs %}
+
+{% docs int_peo_contracts__mandatory_compliance_documents_submitted_vs_required_within_30_days %}
+Number of mandatory compliance docs provided vs mandatory docs required within 30 days after start date
+{% enddocs %}
+
+{% docs int_peo_contracts__mandatory_compliance_documents_submitted_vs_required_before_start %}
+Number of mandatory compliance docs provided vs mandatory docs required before start
+{% enddocs %}
+
+{% docs int_peo_contracts__required_compliance_documents_titles %}
+List of titles of all required mandatory compliance documents
+{% enddocs %}
+
+{% docs int_peo_contracts__submitted_compliance_documents_titles %}
+List of titles of all submitted mandatory compliance documents
+{% enddocs %}
+
+{% docs int_peo_contracts__missing_compliance_documents_titles %}
+List of titles of all missing mandatory compliance documents
+{% enddocs %}
+
+{% docs int_peo_contracts__missing_compliance_documents_titles_required_before_start %}
+List of titles of missing mandatory compliance documents, required before start date
+{% enddocs %}
+
+
 
 {% docs int_peo_contracts__country %}
 Country of an employee
@@ -38,8 +64,16 @@ Flag (T/F) if one of PEO documents - arbitration agreement is completed. Data co
 Flag (T/F) if onboarding step (bank details submitted) is completed. Data comes from employee_onboarding_steps table.
 {% enddocs %}
 
-{% docs int_peo_contracts__has_compliance_documents_submitted %}
+{% docs int_peo_contracts__has_all_mandatory_compliance_documents_submitted %}
 Flag (T/F) if all mandatory compliance documents were provided. Data comes from tables contract_requirements and peo_file_submissions.
+{% enddocs %}
+
+{% docs int_peo_contracts__has_all_mandatory_compliance_documents_required_within_30_days %}
+Flag (T/F) if all mandatory compliance documents required within 30 days were provided. Data comes from tables contract_requirements and peo_file_submissions.
+{% enddocs %}
+
+{% docs int_peo_contracts__has_all_mandatory_compliance_documents_required_before_start %}
+Flag (T/F) if all mandatory compliance documents required before start were provided. Data comes from tables contract_requirements and peo_file_submissions.
 {% enddocs %}
 
 {% docs int_peo_contracts__has_employee_communication_consent_completed %}
@@ -92,6 +126,10 @@ Clean and standardised company name from organizations table
 
 {% docs int_peo_contracts__job_title %}
 Job title of an employee
+{% enddocs %}
+
+{% docs int_peo_contracts__timestamp_all_mandatory_compliance_documents_submitted %}
+Timestamp when all mandatory compliance documents were submitted.
 {% enddocs %}
 
 
