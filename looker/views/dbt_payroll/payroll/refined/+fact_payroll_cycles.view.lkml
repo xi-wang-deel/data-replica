@@ -180,7 +180,6 @@ view: +fact_payroll_cycles {
     filters: [is_soft_gp_enabled: "yes"]
   }
 
-
   measure: g2n_employer_cost {
     type: sum
     group_label: "G2N Metrics"
@@ -211,7 +210,7 @@ view: +fact_payroll_cycles {
     label: "G2N Total Employees"
     description: "G2N total employee (contract) per G2N report"
     sql: ${total_employees} ;;
-}
+  }
 
   measure: count_entities_w_recurring_items {
     type: count_distinct
