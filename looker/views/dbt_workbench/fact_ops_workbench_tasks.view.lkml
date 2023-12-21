@@ -3,7 +3,7 @@ view: fact_ops_workbench_tasks {
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20
-## Updated date: 2023-11-15
+## Updated date: 2023-12-21
 ## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
 
 ############
@@ -97,6 +97,13 @@ view: fact_ops_workbench_tasks {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."ESCALATED_AT" AS TIMESTAMP_NTZ) ;;
     description: "First time task status was changed to ESCALATED"
+  }
+
+  dimension_group: first_status_change {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."FIRST_STATUS_CHANGE_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First time task status was changed"
   }
 
   dimension_group: moved_in_progress {
@@ -252,6 +259,14 @@ view: fact_ops_workbench_tasks {
     sql: datediff(minutes, ${created_raw}, ${assigned_raw});;
     drill_fields: [drill_details*]
     description: "Time from the creation to first assign in minutes"
+    value_format_name: decimal_0
+  }
+
+  measure: avg_first_response_time {
+    type: average
+    sql: datediff(minutes, ${created_raw}, ${first_status_change_raw});;
+    drill_fields: [drill_details*]
+    description: "Time from the creation to first status change in minutes"
     value_format_name: decimal_0
   }
 
