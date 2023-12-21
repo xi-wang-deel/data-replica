@@ -53,6 +53,8 @@ select
         us_employee_profile.company_data:personal:phone
     ) as phone_number,
     us_employee_employment_active_term.job_title as job_title,
+    COALESCE(es.salary, us_employee_employment_active_term.rate) as salary,
+    COALESCE(es.currency, us_employee_employment_active_term.pay_currency) as salary_currency,
     us_employee_employment_active_term.rate as salary,
     us_employee_employment_active_term.pay_currency as salary_currency,
     coalesce(eor_contract.start_date, es.late_start_date, c.effective_date) as employment_start_date,
