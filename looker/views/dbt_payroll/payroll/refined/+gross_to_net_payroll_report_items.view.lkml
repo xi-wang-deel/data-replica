@@ -14,7 +14,7 @@ view: +gross_to_net_payroll_report_items {
     type: count_distinct
     sql: ${contract_oid} ;;
     label: "Count G2N Contracts"
-    description: "NumberNumbers of contracts present in the G2N file"
+    description: "Number of contracts present in the G2N file"
   }
 
 }
