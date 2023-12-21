@@ -74,7 +74,13 @@ with final as (
         additional_details_status,
         bank_details_status,
 
-        compliance_documents_submitted_vs_required,
+        mandatory_compliance_documents_submitted_vs_required,
+        mandatory_compliance_documents_submitted_vs_required_within_30_days,
+        mandatory_compliance_documents_submitted_vs_required_before_start,
+        required_compliance_documents_titles,
+        submitted_compliance_documents_titles,
+        missing_compliance_documents_titles,
+        missing_compliance_documents_titles_required_before_start,
 
         legal_company_name_clean,
 
@@ -97,7 +103,9 @@ with final as (
         has_additional_details_submitted,
         has_bank_details_submitted,
 
-        has_compliance_documents_submitted,
+        has_all_mandatory_compliance_documents_submitted,
+        has_all_mandatory_compliance_documents_required_within_30_days,
+        has_all_mandatory_compliance_documents_required_before_start,
         has_w4_submitted,
 
         has_i9_section1_submitted,
@@ -123,7 +131,8 @@ with final as (
         employee_accepted_electronic_consent_fill_at,
         employee_acknowledged_wse_notice_at,
 
-        i9section2_updated_at
+        i9section2_updated_at,
+        timestamp_all_mandatory_compliance_documents_submitted
 
     from {{ ref('int_peo_contracts') }}
 )

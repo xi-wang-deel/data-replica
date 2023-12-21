@@ -117,6 +117,24 @@ view: fact_payroll_cycles {
     description: "Identifies the type of experience (GP or EOR) these settings refer to"
   }
 
+  dimension: employments_w_recurring_items {
+    type: number
+    sql: ${TABLE}.employments_w_recurring_items ;;
+    description: "Number of employments in that cycle with recurring items"
+  }
+
+  dimension: total_recurring_items {
+    type: number
+    sql: ${TABLE}.total_recurring_items ;;
+    description: "Number of recurring items related to that payroll cycle"
+  }
+
+  dimension: recurring_items_amount {
+    type: number
+    sql: ${TABLE}.recurring_items_amount ;;
+    description: "Sum of value of recurring items related to that payroll cycle"
+  }
+
   dimension: payroll_event_type {
     type: string
     group_label: "Payroll Information"

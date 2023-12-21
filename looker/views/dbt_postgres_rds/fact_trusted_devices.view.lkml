@@ -1,5 +1,5 @@
-view: fact_trusted_devices {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_TRUSTED_DEVICES"
+view: fact_user_devices {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_USER_DEVICES"
     ;;
 
   dimension: browser {
@@ -85,9 +85,10 @@ view: fact_trusted_devices {
     sql: CAST(${TABLE}."TRUSTED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: trusted_device_id {
+  dimension: device_id {
+    primary_key: yes
     type: number
-    sql: ${TABLE}."TRUSTED_DEVICE_ID" ;;
+    sql: ${TABLE}."USER_DEVICE_ID" ;;
   }
 
   dimension: type {
@@ -119,6 +120,11 @@ view: fact_trusted_devices {
     sql: ${TABLE}."USER_ID" ;;
   }
 
+  dimension: is_trusted {
+    description: "if the device has a trusted_at timestamp"
+    type: yesno
+    sql: ${trusted_date} IS NOT NULL;;
+  }
 
 ##### MEASUREMENTS #####
 
@@ -127,14 +133,16 @@ view: fact_trusted_devices {
   measure: distinct_count_users_with_trusted_devices {
     label: "Total Users with Trusted Devices"
     type: count_distinct
-    sql:  ${user_id};;
+    sql:   ${TABLE}."USER_ID" ;;
+    filters: [is_trusted: "Yes"]
     drill_fields: []
   }
 
   measure: count_trusted_devices {
     label: "Count Total Trusted Devices"
     type: count_distinct
-    sql: ${trusted_device_id} ;;
+    sql: ${TABLE}."USER_DEVICE_ID" ;;
+    filters: [is_trusted: "Yes"]
     drill_fields: []
   }
 

@@ -40,7 +40,19 @@ view: +peo_contracts {
       deel_contract_oid,
       admin_dash_link,
       admin_contract_status,
-      prism_contract_status
+      prism_contract_status,
+      peo_start_date,
+      start_date_in_past_or_future,
+      has_additional_details_submitted,
+      has_bank_details_submitted,
+      has_all_mandatory_compliance_documents_submitted,
+      has_all_mandatory_compliance_documents_required_before_start,
+      mandatory_compliance_documents_submitted_vs_required,
+      mandatory_compliance_documents_submitted_vs_required_within_30_days,
+      mandatory_compliance_documents_submitted_vs_required_before_start,
+      missing_compliance_documents_titles_required_before_start,
+      has_i9_section2_representative_elected,
+      has_i9_section2_submitted_by_representative
     ]
   }
 
@@ -81,10 +93,12 @@ view: +peo_contracts {
     group_label: "Contract details"
     sql:
       case
-        when ${peo_start_date} > current_date() THEN 'future'
         when ${peo_start_date} <= current_date() THEN 'past or today'
+        when ${peo_start_date} > current_date() + interval '10 days' THEN 'future not at risk'
+        else 'future at risk'
       end ;;
-    description: "Dimension indicates if expected PEO start date is in the future or in the past or today."
+    description: "Dimension indicates if expected PEO start date in the past or today or is in the future.
+    If start date of PEO contract is within 10 calendar days from now, then it is at risk."
   }
 
 #}
