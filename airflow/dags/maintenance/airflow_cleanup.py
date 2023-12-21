@@ -13,16 +13,16 @@ from airflow.utils.dates import days_ago
 from airflow.utils.task_group import TaskGroup
 # from airflow.jobs.base_job import BaseJob
 from airflow.models import (
-    DagModel,
-    DagRun,
+    # DagModel,
+    # DagRun,
     ImportError,
     Log,
-    SlaMiss,
-    RenderedTaskInstanceFields,
-    TaskInstance,
-    TaskReschedule,
+    # SlaMiss,
+    # RenderedTaskInstanceFields,
+    # TaskInstance,
+    # TaskReschedule,
     Variable,
-    Trigger,
+    # Trigger,
     XCom,
 )
 from airflow.operators.dummy import DummyOperator
@@ -61,15 +61,15 @@ ENABLE_DELETE = True
 # Defining a list of airflow objects to be cleaned
 OBJECTS_TO_CLEAN = [
     # {BaseJob,BaseJob.latest_heartbeat],
-    [DagModel, DagModel.last_parsed_time],
-    [DagRun, DagRun.execution_date],
-    [ImportError, ImportError.timestamp],
-    [Log, Log.dttm],
-    [SlaMiss, SlaMiss.execution_date],
-    [RenderedTaskInstanceFields, RenderedTaskInstanceFields.execution_date],
-    [TaskInstance, TaskInstance.execution_date],
-    [TaskReschedule, TaskReschedule.execution_date],
-    [Trigger, Trigger.created_date],
+    # [DagModel, DagModel.last_parsed_time],
+    # [DagRun, DagRun.execution_date],
+    # [ImportError, ImportError.timestamp],
+    # [Log, Log.dttm],
+    # [SlaMiss, SlaMiss.execution_date],
+    # [RenderedTaskInstanceFields, RenderedTaskInstanceFields.execution_date],
+    # [TaskInstance, TaskInstance.execution_date],
+    # [TaskReschedule, TaskReschedule.execution_date],
+    # [Trigger, Trigger.created_date],
     [XCom, XCom.execution_date],
 ]
 try:
