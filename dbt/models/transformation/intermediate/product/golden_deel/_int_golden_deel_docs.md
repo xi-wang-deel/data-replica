@@ -43,7 +43,7 @@ Usage level of deel HR feature - % active workers added to deel HR; definition c
 {% enddocs %}
 
 {% docs int_golden_deel__roles_usage_level %}
-Usage level of roles feature - adopted = 1 or 2 org_admin and >= 2 team_admin and >= 3 non_admin roles assigned
+Usage level of roles feature - adopted = 2+ non_admin roles assigned
 {% enddocs %}
 
 {% docs int_golden_deel__equipment_usage_level %}
@@ -497,5 +497,3 @@ Flag (T/F) indicating if an organization is "Golden organization". Golden organi
 {% docs int_golden_deel__is_deel_engage_enabled %}
 Has Deel Engage feature enabled?
 {% enddocs %}
-
-

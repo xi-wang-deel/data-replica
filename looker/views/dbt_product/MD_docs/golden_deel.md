@@ -120,6 +120,14 @@ navigation:
   <li>early_adoption: Less than 30% of contracts</li>
   <li>adopted: 30% or more contracts</li>
 
+<br><br><strong>Misclassification Assessment:</strong>
+<br>Explanation: Tracks workers who've had an assessment done for in the last 12 months.
+<br>Relevant contract types: IC (Independent Contractor), all types except Shield.
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: less than 10% of workers</li>
+  <li>adopted: 10% of workers or more</li>
+
 <br><br><strong>Org Chart:</strong>
 <br>Explanation: Tracks organizational structure. Measures the percentage of workers with a direct manager assigned.
 <br>Relevant contract types: All (Deel HR needs to be activated)
@@ -128,10 +136,10 @@ navigation:
   <li>adopted: 85% or more workers with a direct manager assigned</li>
 
 <br><br><strong>Roles:</strong>
-<br>Explanation: Feature tracked on organization level. An organization is considered to have adopted Roles when they have 1 or 2 profiles with org admin role AND at least 2 profiles with team admin role AND at least 3 profiles with non-admin role (any other role than org or team admin). If one profile has multiple roles assigned, we just consider the one with the highest permissions.
+<br>Explanation: Feature tracked on organization level. An organization is considered to have adopted Roles when they have at least 2 profiles with non-admin role (any other role than org or group admin). If one profile has multiple roles assigned, we just consider the one with the highest permissions.
 <br>Relevant contract types: All
 <br>Thresholds:
-  <li>adopted: 1 or 2 org admins / minimum 2 team admins / minimum 3 other roles</li>
+  <li>adopted: minimum 2 other roles</li>
   <li>no_adoption: all other setups</li>
 
 <br><br><strong>Time Off:</strong>

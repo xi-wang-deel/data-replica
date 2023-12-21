@@ -186,7 +186,9 @@ compliance_documents_agg as (
             as submitted_compliance_documents_titles,
         listagg(case when peo_file_submission_id is null and contract_requirement_id is not null then title end, ', ') within group (order by title)
             as missing_compliance_documents_titles,
-        listagg(case when peo_file_submission_id is null and contract_requirement_id is not null then title end, ', ') within group (order by title)
+        listagg(
+            case when peo_file_submission_id is null and contract_requirement_id is not null and is_required_in_30_days = false then title end, ', '
+        ) within group (order by title)
             as missing_compliance_documents_titles_required_before_start,
 
         iff(has_all_mandatory_compliance_documents_submitted = true, max(created_at), null) as timestamp_all_mandatory_compliance_documents_submitted
