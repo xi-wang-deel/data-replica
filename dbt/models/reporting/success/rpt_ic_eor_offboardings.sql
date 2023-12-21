@@ -78,9 +78,12 @@ eor_offboardings as ( -- grab all EOR contracts with an expected end_date for an
         fact_eor.eor_contract_id,
         fact_c.contract_type,
         eor_term.is_addressable,
+        dim_eor.is_internal,
+        dim_eor.eor_type,
         fact_c.is_shielded,
         eor_term.end_date,
         eor_term.desired_end_date,
+        coalesce(eor_term.end_date, fact_eor.end_date) as eor_anticipated_or_realized_end_date,
         fact_c.completion_date,
         eor_term.request_step__reason as request_step_reason,
         fact_eor.employment_country,
@@ -93,6 +96,8 @@ eor_offboardings as ( -- grab all EOR contracts with an expected end_date for an
             on
                 eor_term.eor_contract_id = fact_eor.eor_contract_id
                 and eor_term.status != 'CANCELLED'
+        left join {{ ref('dim_eors') }} as dim_eor
+            on fact_eor.eor_id = dim_eor.eor_id
     where
         true
         and fact_eor.is_fully_countersigned = true
@@ -111,9 +116,12 @@ ic_offboardings as ( -- grab all ic contracts with a completion date in any give
         null as eor_contract_id,
         fact_c.contract_type,
         c_term.is_addressable,
+        null as is_internal,
+        null as eor_type,
         fact_c.is_shielded,
         null as end_date,
         null as desired_end_date,
+        null as eor_anticipated_or_realized_end_date,
         fact_c.completion_date,
         c_term.termination_reason,
         fact_c.country,
@@ -142,12 +150,15 @@ ic_eor_offboarding_org_revenue as ( -- join all offboarding contracts to corresp
         unions.eor_contract_id,
         unions.contract_oid,
         unions.contract_type,
+        unions.eor_type,
         unions.termination_id,
         unions.is_terminated,
         unions.is_addressable,
+        unions.is_internal,
         unions.is_shielded,
         unions.end_date,
         unions.desired_end_date,
+        unions.eor_anticipated_or_realized_end_date,
         unions.completion_date,
         unions.request_step_reason,
         unions.employment_country,
@@ -243,7 +254,7 @@ vitally_notes_previous_3_months as ( -- for each org get previous 3 months worth
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_3_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_3_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '3 Months' and  current_date()
+    where note_created_at between date_trunc('month', current_date()) - interval '3 Months' and current_date()
     group by 1
 ),
 
@@ -254,7 +265,7 @@ vitally_notes_previous_4_months as (
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_4_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_4_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '4 Months' and  current_date()
+    where note_created_at between date_trunc('month', current_date()) - interval '4 Months' and current_date()
     group by 1
 ),
 
@@ -265,7 +276,7 @@ vitally_notes_previous_5_months as (
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_5_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_5_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '5 Months' and  current_date()
+    where note_created_at between date_trunc('month', current_date()) - interval '5 Months' and current_date()
     group by 1
 ),
 
@@ -276,7 +287,7 @@ vitally_notes_previous_6_months as ( -- for each org get previous 6 months worth
         coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_6_month_subjects,
         coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_6_month_descriptions
     from vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '6 Months' and  current_date()
+    where note_created_at between date_trunc('month', current_date()) - interval '6 Months' and current_date()
     group by 1
 ),
 
@@ -292,13 +303,16 @@ final as (
         offboard.contract_id,
         offboard.contract_oid,
         offboard.contract_type,
+        offboard.eor_type,
         offboard.eor_contract_id,
         offboard.termination_id,
         offboard.is_terminated,
         offboard.is_addressable,
+        offboard.is_internal,
         offboard.is_shielded,
         offboard.end_date,
         offboard.desired_end_date,
+        offboard.eor_anticipated_or_realized_end_date,
         offboard.completion_date,
         offboard.request_step_reason,
         offboard.employment_country,
