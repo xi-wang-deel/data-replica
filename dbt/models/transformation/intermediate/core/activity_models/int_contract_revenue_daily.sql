@@ -30,32 +30,22 @@ revenue_streams as ( -- import stream info
     from {{ ref('int_revenue_stream') }}
 ),
 
--- Transform revenue for easier use - need to be moved to a revenue model in transformations - see above -- Todo item(s)
-revenues_transformed as (
-    select
-        r.*,
-        r.contract_id::int as contract_id_int,
-        burm.business_unit, -- todo: move business unit mapping to revenue table
-        iff(rs.is_mrr = true, r.revenue_in_usd, 0) as mrr_in_usd, -- Todo: move revenue calcs for mrr and arr to transformation
-        iff(rs.is_arr = true, r.revenue_in_usd * 12, 0) as arr_in_usd
-    from
-        revenues as r
-        left join revenue_streams as rs
-            on r.revenue_stream_id = rs.revenue_stream_id
-        left join business_unit_revenue_mapping as burm
-            on r.revenue_stream_id = burm.revenue_stream_id
-),
-
 revenue_metrics_daily as ( -- group by day and list key revenue KPIs at contract level
     select
-        coalesce(r.contract_id_int::int::text, 'no_contract_attributed') as contract_id,
+        coalesce(r.contract_id::int::text, 'no_contract_attributed') as contract_id,
         coalesce(r.organization_id::int::text, 'no_organization_attributed') as organization_id, -- todo: how do we handle this, move upstream?
-        r.business_unit,
+        coalesce(burm.business_unit, 'n/a') as business_unit,
         r.revenue_date::date as revenue_date,
         sum(r.revenue_in_usd) as revenue_usd,
         sum(r.mrr_in_usd) as mrr_usd,
         sum(r.arr_in_usd) as arr_usd
-    from revenues_transformed as r
+    from
+        revenues as r
+        left join business_unit_revenue_mapping as burm
+            on r.revenue_stream_id = burm.revenue_stream_id
+    where
+        r.revenue_date is not null
+        and r.revenue_date::date <= current_date()
     group by 1, 2, 3, 4
 ),
 

@@ -15,13 +15,6 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
-business_unit_contract_mapping as ( -- import contract business unit mapping -- Todo: this may not be needed if we utilize 'benefits'
-    select distinct
-        contract_type_main,
-        business_unit
-    from {{ ref('business_unit_contract_mapping') }}
-),
-
 contract_addons as ( -- import contract addon object contains date range start and end per profile/product
     select *
     from {{ ref('int_contract_addon_activation_dates') }}
@@ -38,7 +31,7 @@ final as ( -- use date spine to create table with record per day that a contract
         ca.profile_id,
         ca.contract_id,
         ca.product_id,
-        'benefits' as business_unit, -- Todo: do we want to utilize business mapping at the contract level?
+        'benefits' as business_unit, -- addons are always categorized as benefits
         ca.product_type,
         ca.service_type,
         ca.activated_at,
