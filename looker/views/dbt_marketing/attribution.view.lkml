@@ -52,7 +52,8 @@ view: attribution {
         --nonpaid properly stamped mediums
         when ${TABLE}."UTM_MEDIUM" in ('organic','direct','free-company-profile','contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','social','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') then 'nonpaid'
         --nonpaid old or wrongly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','social','content','banner') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','social','content','banner', 'organic-social', 'tradeshow') then 'nonpaid'
+        when ${TABLE}."UTM_SOURCE" = 'direct' then 'nonpaid'
         --else
         else 'other' end;;
   }
@@ -82,7 +83,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
         when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-video','podcast','print-ad') then 'other_paid'
         --old utm sources. They will be supported until 1st of August.
-        when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile', 'social', 'organic-social', 'tradeshow', 'partner', 'survey', 'mm-content-synd', 'Webinar', 'organic-community', 'nonpaid', 'banner') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('organic', 'pdf') or ${TABLE}."UTM_SOURCE" = 'organic' then 'organic'
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial', 'paid social') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'
