@@ -200,6 +200,7 @@ view: gross_to_net_payroll_report_items {
 
 #{
 
+
   measure: count {
     hidden: no
     type: count

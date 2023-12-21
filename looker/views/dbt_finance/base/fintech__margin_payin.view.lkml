@@ -148,6 +148,12 @@ view: fintech__margin_payin {
     description: "Type of the reconciliation. It has 4 options (i) one invoice one transaction (ii) one invoice many transactions (iii) many invoices one transaction, and (iv) not paired tms transaction          "
   }
 
+  dimension: fintech_invoice_payment_status {
+    type: string
+    sql: ${TABLE}.fintech_invoice_payment_status ;;
+    description: "Gives more granularity to the invoice_status, it uses the fintech_revenue_reconciliation to define each new status. It Creates a new status for: fully paid, overpaid, major underpaid, underpaid and unp"
+  }
+
   dimension: amount {
     type: number
     sql: ${TABLE}.amount ;;
@@ -379,6 +385,13 @@ view: fintech__margin_payin {
     description: "Boolean to check if invoice has more than 1 reconciliation"
   }
 
+  dimension: is_parent_invoice {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_parent_invoice ;;
+    description: "Boolean to check invoice is parent invoice"
+  }
+
   dimension: is_paired_tms_transaction {
     type: yesno
     group_label: " Booleans"
@@ -391,6 +404,13 @@ view: fintech__margin_payin {
     group_label: " Booleans"
     sql: ${TABLE}.is_currency_consistent ;;
     description: "Boolean to check if the payment currency (platform) corresponds to the currency (TMS) of the bank account receiving the payment"
+  }
+
+  dimension: is_parent_child_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_parent_child_amount_consistent ;;
+    description: "Boolean to check if parent invoice amount = sum of child invoice amount. True if invoice is child invoice"
   }
 
   dimension_group: issued {

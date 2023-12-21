@@ -9,16 +9,46 @@
   )
 }}
 
-with payment_transaction as (
+with payment_transaction_hardcoded as (
+    /*
+    The product team (payments) has yet to prioritize the development of the feature that will allow this relationship
+    The current application does not allow many currencies relationship with invoices, this is why it's been hardcoded
+    Youssef is the owner of this CTE in case of any issues
+     */
     select
-        payment_transactions.payment_transaction_id as payment_transaction_id,
-        base_invoices.invoice_id as invoice_id
+        a.value as invoice_id,
+        b.value as payment_transaction_id
     from
-        {{ ref('base_payment_transactions') }} as payment_transactions
-        left join {{ ref('stg_deel_public__invoice_payments_transactions') }} as invoice_payments_transactions
-            on (invoice_payments_transactions.payments_transaction_id) = (payment_transactions.payment_transaction_id)
-        left join {{ ref('base_invoices') }} as base_invoices
-            on (invoice_payments_transactions.invoice_id) = (base_invoices.invoice_id)
+        table(flatten(input => parse_json(
+            '[5813868, 6221099, 3335029, 4337161, 4437141, '
+            || '        4734450, 4734311, 4734335, 5143107, 5814442, '
+            || '        4843536, 2134732, 2134716, 2134710, 2351790, '
+            || '        2351793, 2351798]'
+        ))) as a
+        left join
+            table(flatten(input => parse_json(
+                '[50033742, 50033742, 57082065, 57082065, 57082065, '
+                || '        57082065, 57082065, 57082065, 57082065, 57082065, '
+                || '        31366418, 10000001, 10000001, 10000001, 5000374, '
+                || '        5000374, 5000374]'
+            ))) as b
+            on
+                a.index = b.index
+),
+
+payment_transaction as (
+    select
+        invoice_id,
+        payments_transaction_id as payment_transaction_id
+    from
+        {{ ref('stg_deel_public__invoice_payments_transactions') }}
+
+    union all
+
+    select
+        invoice_id,
+        payment_transaction_id
+    from payment_transaction_hardcoded
 ),
 
 final as (
@@ -53,7 +83,8 @@ final as (
 
 select
     -- IDs
-    {{ dbt_utils.generate_surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }} as reconciliation_invoice_id,
+    {{ dbt_utils.generate_surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }}
+        as reconciliation_invoice_id,
     deel_platform_id,
     financial_account_id,
     financial_transaction_id,

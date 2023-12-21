@@ -51,7 +51,6 @@ with final as (
     from {{ source('deel_public', 'g2n_report') }}
     where
         _fivetran_deleted = false
-        and deleted_at is null
 )
 
 select *

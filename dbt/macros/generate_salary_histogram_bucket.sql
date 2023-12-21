@@ -14,7 +14,6 @@
             {% if base_value <= threshold %}
                 {% set result = i %}
                 {% set result_found = true %}
-                {% break %}
             {% endif %}
         {% endfor %}
 

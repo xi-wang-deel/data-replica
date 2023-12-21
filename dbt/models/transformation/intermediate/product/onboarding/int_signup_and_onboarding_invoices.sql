@@ -2,7 +2,6 @@
 
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'onboarding',
     unique_key = ['profile_id'],
     tags = ['hourly', 'product']
@@ -20,7 +19,7 @@ int_transactions as (
 
 client_invoices as (
     select
-        profile.profile_id as client_profile_id,
+        profile.profile_id as profile_id,
         min(int_transactions.created_at)::timestamp_ntz as first_invoice_paid_at
     from profile
         inner join int_transactions
@@ -32,7 +31,7 @@ client_invoices as (
 
 contractor_invoices as (
     select
-        profile.profile_id as contractor_profile_id,
+        profile.profile_id as profile_id,
         min(int_transactions.created_at)::timestamp_ntz as first_invoice_paid_at
     from profile
         inner join int_transactions
@@ -45,7 +44,7 @@ contractor_invoices as (
 
 eor_invoices as (
     select
-        profile.profile_id as eor_profile_id,
+        profile.profile_id as profile_id,
         min(int_transactions.created_at) as first_invoice_paid_at
     from {{ ref('int_contracts') }} as int_contracts
         inner join {{ ref('base_eor_contracts') }} as eor_contracts
@@ -64,54 +63,57 @@ eor_invoices as (
 
 hris_invoices as (
     select
-        profile.profile_id as hris_profile_id,
-        min(int_transactions.created_at)::timestamp_ntz as first_invoice_paid_at
-    from profile
-        inner join int_transactions
-            on profile.profile_id = int_transactions.profile_id
-    where profile.profile_type = 'hris_direct_employee'
+        profile.profile_id as profile_id,
+        min(all_contracts.activated_at) as first_invoice_paid_at
+    from {{ ref("int_all_contracts_activity") }} as all_contracts
+        inner join {{ ref("stg_deel_public__profile") }} as profile
+            on all_contracts.contractor_profile_id = profile.profile_id
+    where
+        all_contracts.contract_type_main = 'hris'
+        and all_contracts.is_effective = true
     group by 1
 ),
 
 gp_invoices as (
     select
-        profile.profile_id as gp_profile_id,
-        min(int_transactions.created_at)::timestamp_ntz as first_invoice_paid_at
-    from profile
-        inner join int_transactions
-            on profile.profile_id = int_transactions.profile_id
-    where profile.profile_type = 'direct_employee'
+        profile.profile_id as profile_id,
+        min(all_contracts.activated_at) as first_invoice_paid_at
+    from {{ ref("int_all_contracts_activity") }} as all_contracts
+        inner join {{ ref("stg_deel_public__profile") }} as profile
+            on all_contracts.contractor_profile_id = profile.profile_id
+    where
+        all_contracts.contract_type_main = 'gp'
+        and all_contracts.is_effective = true
     group by 1
-
 ),
 
 final as (
     select
-        client_profile_id as profile_id,
+        profile_id,
         'client' as type,
         first_invoice_paid_at
     from client_invoices
     union all
     select
-        contractor_profile_id as profile_id,
+        profile_id,
         'contractor' as type,
         first_invoice_paid_at
     from contractor_invoices
     union all
     select
-        eor_profile_id as profile_id,
+        profile_id,
         'eor' as type,
         first_invoice_paid_at
     from eor_invoices
     union all
     select
-        hris_profile_id as profile_id,
+        profile_id,
         'hris' as type,
         first_invoice_paid_at
     from hris_invoices
     union all
     select
-        gp_profile_id as profile_id,
+        profile_id,
         'global_payroll' as type,
         first_invoice_paid_at
     from gp_invoices

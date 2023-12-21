@@ -2050,6 +2050,10 @@ models:
       - name: email_onboarded_at
         description: "Date when an email started to use the platform or was deemed Onboarded"
 
+      - name: onboarding_status
+        description: |
+          {{ doc("int_profile__onboarding_status") }}
+
   - name: dim_team
     description: |
       Owner: Penko Atanaschev

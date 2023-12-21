@@ -53,6 +53,7 @@ with final as (
         tic.custom_country,
         tic.custom_new_kyc_request_root_cause,
         tic.custom_employee_country,
+        split_part(tic.custom_employee_country_enterprise_, '_clone', 1) as custom_employee_country_enterprise,
         tic.custom_support_internal_help_request_type,
         tic.custom_team as opening_team_identity,
         tic.custom_what_is_your_request_or_inquiry_related_to_,

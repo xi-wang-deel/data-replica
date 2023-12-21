@@ -983,7 +983,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_prospects} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: click_to_mql {
@@ -991,7 +991,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: click_to_demo_occurred {
@@ -999,7 +999,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: click_to_swl {
@@ -1007,7 +1007,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: click_to_sqo {
@@ -1015,7 +1015,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: click_to_closed_won {
@@ -1106,11 +1106,27 @@ view: paid_marketing_performance {
     value_format_name: percent_1
   }
 
+  measure: touchpoint_to_sqo {
+    label: "% Touchpoint to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_touchpoints}, 0) ;;
+    value_format_name: percent_1
+  }
+
   measure: download_to_swl {
     label: "% Download to SWL"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_downloads}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: download_to_sqo {
+    label: "% Download to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_downloads}, 0) ;;
     value_format_name: percent_1
   }
 #}

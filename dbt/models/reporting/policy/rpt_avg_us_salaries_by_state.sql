@@ -1,10 +1,12 @@
 -- rpt_avg_us_salaries_by_state.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    on_schema_change='append_new_columns',
+    full_refresh = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'policy',
-    tags = ['bi_daily']
+    tags = ['weekly']
 ) }}
 
 
@@ -48,7 +50,7 @@ latest_work_statement_info as (
     qualify row_number() over (partition by contract_id order by created_at desc) = 1
 ),
 
-ic_salary_data as (
+ic_salary_data as ( -- this cte gets salary data for IC contracts as the salary information is in the Work statement table
     select
         'ic' as type,
         fc.contract_id,
@@ -85,7 +87,7 @@ ic_salary_data as (
         and ws.scale != 'custom'
 ),
 
-emp_salary_data as (
+emp_salary_data as ( -- this cte gets salary data for both EOR and GP as both are stored in the Employment schema now
     select
         case
             when em.gp_contract_id is not null then 'gp'
@@ -152,14 +154,15 @@ union_data as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['us.abbreviation', 'ud.type']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['us.abbreviation', 'ud.type', 'current_timestamp()']) }} as unique_key,
         us.abbreviation as worker_state,
         ud.type,
         count(distinct ud.contract_oid) as count_employees,
         count(distinct ud.organization_id) as count_organizations,
         round(count_employees / count_organizations, 2) as avg_employees_per_org,
         round(avg(ud.annualized_salary_usd)) as avg_annualized_salary_usd,
-        round(median(ud.annualized_salary_usd)) as median_annualized_salary_usd
+        round(median(ud.annualized_salary_usd)) as median_annualized_salary_usd,
+        current_timestamp as inserted_at
     from {{ ref('us_states') }} as us
         left join union_data as ud
             on us.abbreviation = ud.worker_state
@@ -168,3 +171,6 @@ final as (
 
 select *
 from final
+{% if is_incremental() %}
+    where date_trunc(day, inserted_at) not in (select distinct date_trunc(day, inserted_at) from {{ this }})
+{% endif %}

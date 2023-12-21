@@ -25,10 +25,12 @@ with joined_with_timestamps as (
         statuses_prev.name as previous_status_name,
         statuses_prev.friendly_name_clean as previous_status_friendly_name,
         statuses_prev.parent_friendly_name_clean as previous_parent_status_friendly_name,
+        statuses_prev.admin_platform_name as previous_status_admin_platform_name,
         statuses_prev.status_hierarchy as previous_status_hierarchy,
         statuses_next.name as next_status_name,
         statuses_next.friendly_name_clean as next_status_friendly_name,
         statuses_next.parent_friendly_name_clean as next_parent_status_friendly_name,
+        statuses_next.admin_platform_name as next_status_admin_platform_name,
         statuses_next.status_hierarchy as next_status_hierarchy,
 
         --timestamps
@@ -57,7 +59,7 @@ with joined_with_timestamps as (
                 trans_logs.previous_status_id = trans_logs_prev.next_status_id
                 and trans_logs.amendment_flow_id = trans_logs_prev.amendment_flow_id
                 and trans_logs_prev.created_at < trans_logs.created_at
-    {{ dbt_utils.group_by(14) }} -- noqa
+    {{ dbt_utils.group_by(16) }} -- noqa
 ),
 
 

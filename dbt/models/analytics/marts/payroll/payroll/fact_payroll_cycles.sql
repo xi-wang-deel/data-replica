@@ -13,6 +13,23 @@ with calendar as (
     from {{ ref('int_payroll_calendar_steps_mapped') }}
 ),
 
+gross_to_net as (
+    select
+        g2n.payroll_event_external_id,
+        g2n.total_cost as employer_cost,
+        g2n.liabilities,
+        g2n.net_salaries,
+        count(distinct g2ni.contract_oid) as total_employees
+    from {{ ref('stg_deel_public__g2n_report_items') }} as g2ni
+        left join {{ ref('stg_deel_public__g2n_report') }} as g2n
+            on g2ni.g2n_report_id = g2n.g2n_report_id
+    where
+        g2n.has_blocking_errors = false
+        and g2n.deleted_at is null
+        and g2ni.deleted_at is null
+    group by 1, 2, 3, 4
+),
+
 calendar_comparison as (
     select
         payroll_event_id,
@@ -146,6 +163,10 @@ final as (
         calendar_comparison.hours_between_submitted_to_prm_uploaded,
         calendar_comparison.hours_between_prm_uploaded_to_published,
         calendar_comparison.hours_between_published_to_approved,
+        g2n.employer_cost,
+        g2n.liabilities,
+        g2n.net_salaries,
+        g2n.total_employees,
 
         -- Booleans
         calendar.is_payroll_entity_setting_active,
@@ -188,6 +209,8 @@ final as (
     from calendar
         left join calendar_comparison
             on calendar.payroll_event_id = calendar_comparison.payroll_event_id
+        left join gross_to_net as g2n
+            on calendar.payroll_event_id = g2n.payroll_event_external_id
 )
 
 select *
