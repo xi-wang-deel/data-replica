@@ -38,7 +38,11 @@ with final as (
                 then 'Marketing'
             else lead_source_v_2_c
         end as lead_source,
-        iff(lead_source_category_v_2_c = 'Inbound-Marketing', null, lead_source_asset_v_2_c) as lead_source_assets,
+        iff(
+            lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_asset_v_2_c not in ('Demo', 'Content Download'),
+            null,
+            lead_source_asset_v_2_c
+        ) as lead_source_assets,
         iff(lead_source_category_v_2_c = 'Inbound-Marketing', null, lead_source_detail_v_2_c) as lead_source_details,
         case
             when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' then 'self-signup'
