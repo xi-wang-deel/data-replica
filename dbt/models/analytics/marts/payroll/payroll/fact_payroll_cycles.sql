@@ -30,6 +30,16 @@ gross_to_net as (
     group by 1, 2, 3, 4
 ),
 
+recurring_items as (
+    select
+        payroll_event_id,
+        count_if(has_employee_recurring_items = true) as employments_w_recurring_items,
+        sum(active_employee_recurring_items) as total_recurring_items,
+        sum(amount_recurring_items) as recurring_items_amount
+    from {{ ref('fact_employee_payroll_cycles') }}
+    group by 1
+),
+
 calendar_comparison as (
     select
         payroll_event_id,
@@ -167,6 +177,9 @@ final as (
         g2n.liabilities,
         g2n.net_salaries,
         g2n.total_employees,
+        items.employments_w_recurring_items,
+        items.total_recurring_items,
+        items.recurring_items_amount,
 
         -- Booleans
         calendar.is_payroll_entity_setting_active,
@@ -211,6 +224,8 @@ final as (
             on calendar.payroll_event_id = calendar_comparison.payroll_event_id
         left join gross_to_net as g2n
             on calendar.payroll_event_id = g2n.payroll_event_external_id
+        left join recurring_items as items
+            on calendar.payroll_event_id = items.payroll_event_id
 )
 
 select *
