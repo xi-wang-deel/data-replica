@@ -4,7 +4,7 @@ view: fact_employee_payroll_cycles {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:Lam Dinh ;;
@@ -17,7 +17,7 @@ view: fact_employee_payroll_cycles {
 ##################
 #------SETS------#
 ##################
-    
+
 #{
 
   set: detail {
@@ -30,7 +30,7 @@ view: fact_employee_payroll_cycles {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -81,10 +81,28 @@ view: fact_employee_payroll_cycles {
 5. PEO"
   }
 
+  dimension: active_employee_recurring_items {
+    type: number
+    sql:  ${TABLE}.active_employee_recurring_items ;;
+    description: "Dimension with the count of recurring items related to that Employment in that a specific payroll cycle"
+  }
+
+  dimension: amount_recurring_items {
+    type: number
+    sql:  ${TABLE}.amount_recurring_items ;;
+    description: "Dimension with the sum of the amount for recurring items related to that Employment in that a specific payroll cycle"
+  }
+
+  dimension: has_employee_recurring_items {
+    type: yesno
+    sql:  ${TABLE}.has_employee_recurring_items ;;
+    description: "Boolean indicating whether that Employment in that specific payroll cycle has recurring items"
+  }
+
   dimension: has_payment_request_completed {
     type: yesno
     sql: ${TABLE}.has_payment_request_completed ;;
-    description: "boolean field indicated whether the employee has their payment request completed in that payroll cycle"
+    description: "Boolean field indicated whether the employee has their payment request completed in that payroll cycle"
   }
 
   dimension_group: payment_request_completed_at {
@@ -197,7 +215,7 @@ view: fact_employee_payroll_cycles {
 ##################
 #----MEASURES----#
 ##################
-    
+
 #{
 
   measure: count {
@@ -208,4 +226,3 @@ view: fact_employee_payroll_cycles {
 #}
 
 }
-

@@ -47,6 +47,13 @@ view: +fact_payroll_cycles {
     description: "Number of payroll cycle references independent of the state"
   }
 
+  measure: count_entities {
+    type: count_distinct
+    sql: ${payroll_legal_entity_id} ;;
+    label: "Count Unique Entities"
+    description: "Count of unique entities"
+  }
+
   measure: count_parallel_payroll_cycle {
     type: count
     filters: [is_parallel_payroll: "Yes"]
@@ -164,6 +171,33 @@ view: +fact_payroll_cycles {
     description: "Number of entities with Payroll Connect featured enabled (is_soft_gp flag enabled)"
     sql: ${payroll_legal_entity_id} ;;
     filters: [is_soft_gp_enabled: "yes"]
+  }
+
+  measure: count_entities_w_recurring_items {
+    type: count_distinct
+    label: "Count Entities with Recurring Items"
+    description: "Number of entities with recurring items"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [employments_w_recurring_items: "> 0"]
+    group_item_label: "Metrics for Employee Recurring Items"
+  }
+
+  measure: pct_entities_w_recurring_items {
+    type: number
+    value_format_name: percent_2
+    label: "Pct Entities with Recurring Items"
+    description: "Percentage of entities with recurring items"
+    sql: ${count_entities_w_recurring_items} / ${count_entities} ;;
+    group_item_label: "Metrics for Employee Recurring Items"
+  }
+
+  measure: avg_recurring_items_per_cycle {
+    type: average
+    label: "Avg. Recurring Items per Cycle"
+    description: "Average number of Recurring Items per Cycle"
+    sql: ${total_recurring_items} ;;
+    value_format_name: decimal_2
+    group_item_label: "Metrics for Employee Recurring Items"
   }
 
 }
