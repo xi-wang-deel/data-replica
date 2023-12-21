@@ -25,7 +25,7 @@ with final as (
         etl_modified_datetime as updated_at
     from {{ source('gong_data_cloud', 'users') }}
     where
-        dbt_valid_to is null
+        valid_to_datetime is null
         and is_deleted = false
 )
 
