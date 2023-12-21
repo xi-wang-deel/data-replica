@@ -99,6 +99,11 @@ final as (
                 task_logs.created_at, null
             )
         ) as escalated_at,
+        min(
+            iff(
+                task_logs.log_type = 'STATUS_CHANGED', task_logs.created_at, null
+            )
+        ) as first_status_change_at,
 
         -- Booleans
         coalesce(completed_at, current_timestamp) > tasks.due_at as is_breached_sla

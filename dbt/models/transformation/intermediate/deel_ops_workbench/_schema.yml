@@ -96,6 +96,10 @@ models:
         description: |
           {{ doc("int_ops_workbench_tasks__escalated_at") }}
 
+      - name: first_status_change_at
+        description: |
+          {{ doc("int_ops_workbench_tasks__escalated_at") }}
+
       - name: is_breached_sla
         description: |
           {{ doc("int_ops_workbench_tasks__is_breached_sla") }}   

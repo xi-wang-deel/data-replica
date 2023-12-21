@@ -40,6 +40,10 @@ First time task was assigned to agent
 First time task status was changed to "ESCALATED"
 {% enddocs %}
 
+{% docs int_ops_workbench_tasks__first_status_change_at %}
+First time task status was changed in the task logs
+{% enddocs %}
+
 {% docs int_ops_workbench_tasks__is_breached_sla %}
 True if completed or current time higher than due_at time
 {% enddocs %}
