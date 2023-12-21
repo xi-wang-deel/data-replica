@@ -41,6 +41,7 @@ with final as (
         notice_period_type,
         document_type,
         timeofftype as time_off_type,
+        currency,
 
         -- Numerics
         employercost as employer_cost,
