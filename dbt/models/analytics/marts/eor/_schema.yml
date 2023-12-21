@@ -2330,6 +2330,10 @@ models:
         description: |
           {{ doc("deel_eor_experience__contract_redline_request__status") }}
 
+      - name: redline_request_status_on_admin_platform
+        description: |
+          {{ doc("eor_redline_requests__redline_request_status_on_admin_platform") }}
+
       - name: current_step
         description: |
           {{ doc("deel_eor_experience__contract_redline_request__current_step") }}

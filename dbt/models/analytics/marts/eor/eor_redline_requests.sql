@@ -13,7 +13,7 @@
 with final as (
 
     select
-     -- IDs
+        -- IDs
         redline_request_id,
         eor_contract_id,
         creator_profile_id,
@@ -24,6 +24,7 @@ with final as (
         -- Strings
         redline_request_status,
         redline_request_item_status,
+        redline_request_status_on_admin_platform,
         current_step,
         redline_request_type,
         redline_request_reason_type,
