@@ -369,10 +369,19 @@ def load_audit_logs_to_snowflake(**context):
                           );
                         """
     merge_query = f"""insert into {target_table}
-                          SELECT delta.*
-                          FROM {delta_table} as delta
-                          LEFT JOIN {target_table} as trg on trg.id = delta.id
-                          WHERE trg.id is null;
+                        SELECT
+                            to_char(delta.dttm, 'YYYYMMDD')::int || delta.id as id,
+                            delta.dttm,
+                            delta.dag_id,
+                            delta.task_id,
+                            delta.event,
+                            delta.execution_date,
+                            delta.owner,
+                            delta.extra
+                        FROM raw.airflow.audit_logs_delta as delta
+                        LEFT JOIN raw.airflow.audit_logs as trg
+                            ON trg.id = to_char(delta.dttm, 'YYYYMMDD')::int || delta.id
+                        WHERE trg.id is null
                         """
     with snowflake_connection() as con:
         cursor = con.cursor()
