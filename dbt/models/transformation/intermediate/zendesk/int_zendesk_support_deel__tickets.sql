@@ -260,11 +260,20 @@ tags_inserted_at as (
                     tg.tag in (
                         'escalate_to_kyc',
                         'escalate_to_emp_exp',
+                        'sent_to_exp',
                         'escalated_to_employee_exp',
                         'escalate_to_employee_experience_l1',
+                        'escalate_to_sales',
+                        'escalate_to_csm',
+                        'sent_to_csm',
                         'escalated_to_payroll',
                         'jira_escalated',
-                        'escalated_to_fintech'
+                        'pop_request_dlocal',
+                        'escalated_to_mobility',
+                        'l2_slack_consult',
+                        'l2_escalated_to_payroll',
+                        'l2_escalated_to_mobility',
+                        'l2_escalated_to_hrx'
                     )
                     then tg.updated
             end
@@ -291,7 +300,9 @@ tags_inserted_at as (
     where
         tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
-            'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'l2_slack_consult', 'support_internal_sla_breach',
+            'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'l2_slack_consult',
+            'escalated_to_mobility', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx',
+            'support_internal_sla_breach',
             'escalated_to_l2_support',
             'support_external_sla_breach',
             'support_extended_sla_breach',
@@ -313,8 +324,8 @@ tags_inserted_at as (
             'l1_zd_incident',
             'l1_zd_incident_reviewed',
             'escalated_to_fintech',
-            'escalated_to_mobility',
             'agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5'
+
         )
         and tg.is_tagged = true
         and tg.user_id not in (387334646758, 9673283190289)
@@ -341,7 +352,10 @@ first_escalated_at as (
             'jira_escalated',
             'pop_request_dlocal',
             'escalated_to_mobility',
-            'l2_slack_consult'
+            'l2_slack_consult',
+            'l2_escalated_to_payroll',
+            'l2_escalated_to_mobility',
+            'l2_escalated_to_hrx'
         )
         and tg.is_tagged = true
     group by 1
@@ -577,8 +591,7 @@ select
     t.custom_new_kyc_request_root_cause,
     t.custom_sunshine_user_id,
     t.custom_sunshine_conversation_id,
-    t.custom_employee_country,
-    t.custom_employee_country_enterprise,
+    coalesce(t.custom_employee_country, t.custom_employee_country_enterprise) as custom_employee_country,
     t.custom_support_internal_help_request_type,
     t.opening_team_identity,
     t.custom_what_is_your_request_or_inquiry_related_to_,
@@ -777,7 +790,7 @@ select
     tg.tags_l2_misescalated,
     tg.tags_l2_confirmed,
     tg.tags_frt_is_breached,
-    tg.ticket_linked_organization_id,
+    try_cast(tg.ticket_linked_organization_id as integer) as ticket_linked_organization_id,
     tg.tags_escalated_to_phone_support,
     tg.tags_2fa_call_back,
     tg.tags_enterprise,
