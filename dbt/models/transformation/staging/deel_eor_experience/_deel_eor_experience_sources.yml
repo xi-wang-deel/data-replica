@@ -17,6 +17,7 @@ sources:
       - name: amendment_settings_items
       - name: amendment_statuses
       - name: amendment_transition_logs
+      - name: contract_change_requests
       - name: contract_redline_request
       - name: contract_redline_request_item
       - name: contract_redline_request_item_settings
