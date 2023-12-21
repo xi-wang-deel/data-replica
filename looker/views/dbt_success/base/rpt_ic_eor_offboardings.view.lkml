@@ -82,6 +82,12 @@ view: rpt_ic_eor_offboardings {
     description: "Type of contract (payg tasks, time based, etc.)"
   }
 
+  dimension: eor_type {
+    type: string
+    sql: ${TABLE}.eor_type ;;
+    description: "Type of an EOR - deel, partner or affiliate. Returns null if not EOR contract"
+  }
+
   dimension: eor_contract_id {
     type: number
     sql: ${TABLE}.eor_contract_id ;;
@@ -98,6 +104,12 @@ view: rpt_ic_eor_offboardings {
     type: yesno
     sql: ${TABLE}.is_terminated ;;
     description: "Boolean to see if contract has been terminated - True | False"
+  }
+
+  dimension: is_internal {
+    type: string
+    sql: ${TABLE}.is_internal ;;
+    description: "Boolean flag to identify if contract is internal deel eor contract. Returns null if not EOR contract"
   }
 
   dimension: is_addressable {
@@ -155,6 +167,21 @@ view: rpt_ic_eor_offboardings {
     ]
     sql: ${TABLE}.completion_date ;;
     description: "Date of (estimated) contract completion"
+  }
+
+  dimension_group: eor_anticipated_or_realized_end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_anticipated_or_realized_end_date ;;
+    description: "Termination date of EOR if empty then use last SOW end date from fact_eor_contracts"
   }
 
   dimension: request_step_reason {
@@ -345,6 +372,102 @@ view: rpt_ic_eor_offboardings {
     description: "The number of ic offboardings"
     filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones"]
     drill_fields: [contract_id]
+  }
+
+  measure: count_eor_offboardings_with_missing_notes_3month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing notes in last 3 months"
+    filters: [contract_type: "eor", note_3_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type,]
+  }
+
+  measure: count_ic_offboardings_with_missing_notes_3month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing notes in last 3 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", note_3_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_notes_3month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have missing notes in last 3 months"
+    filters: [is_shielded: "yes", note_3_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_eor_offboardings_with_missing_notes_4month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing notes in last 4 months"
+    filters: [contract_type: "eor", note_4_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type,]
+  }
+
+  measure: count_ic_offboardings_with_missing_notes_4month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing notes in last 4 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", note_4_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_notes_4month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have missing notes in last 4 months"
+    filters: [is_shielded: "yes", note_4_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_eor_offboardings_with_missing_notes_5month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing notes in last 5 months"
+    filters: [contract_type: "eor", note_5_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type,]
+  }
+
+  measure: count_ic_offboardings_with_missing_notes_5month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing notes in last 5 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", note_5_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_notes_5month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have missing notes in last 5 months"
+    filters: [is_shielded: "yes", note_5_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_eor_offboardings_with_missing_notes_6month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing notes in last 6 months"
+    filters: [contract_type: "eor", note_6_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type,]
+  }
+
+  measure: count_ic_offboardings_with_missing_notes_6month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing notes in last 6 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", note_6_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_notes_6month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have missing notes in last 6 months"
+    filters: [is_shielded: "yes", note_6_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
   }
 
 # #}
