@@ -1,91 +1,248 @@
 view: gross_to_net_payroll_reports {
-  sql_table_name: "DBT_PAYROLL"."GROSS_TO_NET_PAYROLL_REPORTS" ;;
+  label: "Gross to Net Reports"
+  sql_table_name: dbt_payroll.gross_to_net_payroll_reports ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Joao Ducatti ;;
+## Created date: 20-Dec-2023;;
+## Updated date: 20-Dec-2023;;
+## Description: 'Looker View with Gross to Net (G2N) report data for each payroll cycle';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      g2n_report_id,
+      payroll_event_external_id,
+      client_legal_entity_id,
+      has_blocking_errors,
+      deleted_at_date
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: g2n_report_id {
     primary_key: yes
+    group_label: "ID"
     type: string
-    sql: ${TABLE}."G2N_REPORT_ID" ;;
-  }
-
-  dimension: payroll_event_id {
-    type: string
-    label: "Payroll Event ID"
-    sql: ${TABLE}."PAYROLL_EVENT_EXTERNAL_ID" ;;
+    sql: ${TABLE}.g2n_report_id ;;
+    description: "Unique key for each row. It is the ID for each report. Payroll cycle can have mutiples G2N ID since it is possible for a G2N to have blocking errors and not be the final payroll cycle G2N"
   }
 
   dimension: client_legal_entity_id {
-    type: number
-    sql: ${TABLE}."CLIENT_LEGAL_ENTITY_ID" ;;
-  }
-  dimension_group: created {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension_group: deleted {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension: has_blocking_errors {
-    type: yesno
-    sql: ${TABLE}."HAS_BLOCKING_ERRORS" ;;
-  }
-  dimension: icp_country_id {
-    type: number
-    sql: ${TABLE}."ICP_COUNTRY_ID" ;;
-  }
-  dimension: liabilities {
-    type: number
-    sql: ${TABLE}."LIABILITIES" ;;
-  }
-  dimension: net_salaries {
-    type: number
-    sql: ${TABLE}."NET_SALARIES" ;;
-  }
-  dimension: number_of_errors {
-    type: number
-    sql: ${TABLE}."NUMBER_OF_ERRORS" ;;
-  }
-  dimension: number_of_validations {
-    type: number
-    sql: ${TABLE}."NUMBER_OF_VALIDATIONS" ;;
-  }
-  dimension_group: pay {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."PAY_DATE" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension: total_cost {
-    type: number
-    sql: ${TABLE}."TOTAL_COST" ;;
-  }
-  dimension: total_paid_through_deel {
-    type: number
-    sql: ${TABLE}."TOTAL_PAID_THROUGH_DEEL" ;;
-  }
-  dimension_group: updated {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension: updater_id {
-    type: number
-    sql: ${TABLE}."UPDATER_ID" ;;
-  }
-  dimension_group: work_cycle_end {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."WORK_CYCLE_END" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension_group: work_cycle_start {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."WORK_CYCLE_START" AS TIMESTAMP_NTZ) ;;
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.client_legal_entity_id ;;
+    description: "Entity ID"
   }
 
-  measure: count_deel_g2n {
-    label: "Count of Deel G2N"
-    type: count
+  dimension: payroll_event_external_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.payroll_event_external_id ;;
+    description: "Payroll cycle ID"
   }
+
+  dimension: icp_country_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.icp_country_id ;;
+    description: ""
+  }
+
+  dimension: updater_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.updater_id ;;
+    description: ""
+  }
+
+  dimension: total_cost {
+    label: "Employer Cost"
+    hidden: yes
+    group_label: "G2N Information"
+    type: number
+    sql: ${TABLE}.total_cost ;;
+    description: "G2N Employer cost"
+  }
+
+  dimension: number_of_validations {
+    type: number
+    group_label: "G2N Information"
+    sql: ${TABLE}.number_of_validations ;;
+    description: ""
+  }
+
+  dimension: net_salaries {
+    type: number
+    group_label: "G2N Information"
+    hidden: yes
+    sql: ${TABLE}.net_salaries ;;
+    description: ""
+  }
+
+  dimension: liabilities {
+    type: number
+    group_label: "G2N Information"
+    hidden: yes
+    sql: ${TABLE}.liabilities ;;
+    description: ""
+  }
+
+  dimension: total_paid_through_deel {
+    type: number
+    group_label: "G2N Information"
+    hidden: yes
+    sql: ${TABLE}.total_paid_through_deel ;;
+    description: ""
+  }
+
+  dimension: total_employees {
+    type: number
+    group_label: "G2N Information"
+    hidden: yes
+    sql: ${TABLE}.total_employees ;;
+    description: "Number of contracts present in the G2N report"
+  }
+
+  dimension: number_of_errors {
+    type: number
+    group_label: "G2N Information"
+    sql: ${TABLE}.number_of_errors ;;
+    description: ""
+  }
+
+  dimension: has_blocking_errors {
+    type: yesno
+    group_label: "G2N Information"
+    sql: ${TABLE}.has_blocking_errors ;;
+    description: "TRUE if the G2N it is blocked due to errors. When a G2N has blocking error, another G2N is created for the same payroll cycle"
+  }
+
+  dimension_group: work_cycle_start {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.work_cycle_start ;;
+    description: "Payroll cycle start date"
+  }
+
+  dimension_group: work_cycle_end {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.work_cycle_end ;;
+    description: "Payroll cycle end date"
+  }
+
+  dimension_group: pay_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.pay_date ;;
+    description: "Payroll cycle pay date"
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Date field when G2N was created"
+  }
+
+  dimension_group: deleted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deleted_at ;;
+    description: "Date field when G2N was deleted "
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Date field when G2N was updated"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    label: "Count total G2N"
+    hidden: no
+    type: count
+    description: "Count of total G2N report created regardless of whether g2n has been blocked by errors or deleted"
+    drill_fields: [detail*]
+  }
+
+#}
+
 }
