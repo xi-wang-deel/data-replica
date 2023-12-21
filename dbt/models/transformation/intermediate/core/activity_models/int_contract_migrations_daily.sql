@@ -15,16 +15,28 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
+business_unit_contract_mapping as ( -- import contract business unit mapping
+    select distinct
+        contract_type_main,
+        business_unit
+    from {{ ref('business_unit_contract_mapping') }}
+),
+
 eor_gp_migrations as ( -- import eor contracts with migration info present
     select
-        organization_id,
-        eor_contract_id,
-        contract_id,
-        contract_oid,
-        'eor' as business_unit, -- Todo: add business unit join - maybe not needed unless we have other migrations
+        ec.organization_id,
+        ec.eor_contract_id,
+        ec.contract_id,
+        ec.contract_oid,
+        bucm.business_unit,
         'eor_to_gp' as migration_type,
-        migrated_to_gp_at::date as migration_date
-    from {{ ref('int_eor_contracts') }}
+        ec.migrated_to_gp_at::date as migration_date
+    from
+        {{ ref('int_eor_contracts') }} as ec
+        left join {{ ref('stg_deel_public__contract') }} as c --  -- Todo: add business unit join - maybe not needed unless we have other migrations
+            on ec.contract_id = c.contract_id
+        left join business_unit_contract_mapping as bucm
+            on bucm.contract_type_main = c.contract_type_main
     where was_migrated_to_gp = true
 ),
 

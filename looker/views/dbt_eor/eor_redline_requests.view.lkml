@@ -76,6 +76,10 @@ view: eor_redline_requests {
     type: string
     sql: ${TABLE}."REDLINE_REQUEST_TYPE" ;;
   }
+  dimension: redline_request_status_on_admin_platform {
+    type: string
+    sql: ${TABLE}.redline_request_status_on_admin_platform ;;
+  }
   dimension_group: resolution {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]

@@ -404,9 +404,9 @@ aggregates as (
         coalesce(rpo.profiles_with_org_admin_role, 0) as profiles_with_org_admin_role,
         coalesce(rpo.profiles_with_team_admin_role, 0) as profiles_with_team_admin_role,
         coalesce(rpo.profiles_with_non_admin_role, 0) as profiles_with_non_admin_role,
-        'adopted = 1 or 2 org_admin and >= 2 team_admin and >= 3 non_admin roles assigned' as roles_threshold_definition,
+        'adopted: 2+ non_admin roles assigned' as roles_threshold_definition,
         case
-            when profiles_with_org_admin_role in (1, 2) and profiles_with_team_admin_role >= 2 and profiles_with_non_admin_role >= 3 then 'adopted'
+            when profiles_with_non_admin_role >= 2 then 'adopted'
             else 'no_adoption'
         end as roles_usage_level,
 

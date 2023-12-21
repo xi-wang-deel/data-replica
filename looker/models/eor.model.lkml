@@ -552,6 +552,18 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_contracts_base.contract_id} = ${deel_mobility_visas.contract_id} ;;
   }
+  join: eor_amendment_flows {
+    from: eor_amendment_flows
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_sow.eor_sow_id} = ${eor_amendment_flows.eor_sow_id} ;;
+  }
+  join: eor_redline_requests {
+    from: eor_redline_requests
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_redline_requests.eor_contract_id} ;;
+  }
 
 }
 

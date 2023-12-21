@@ -82,17 +82,13 @@ organization_monthly_agg as (
         boolor_agg(odc.is_organization_active) as is_organization_active
 
     from organization_daily_stats as odc
-        left join org_rev_monthly as rc
-            on
-                date_trunc(month, odc.date) = rc.date
-                and rc.organization_id = odc.organization_id
-                and odc.business_unit = rc.business_unit
     group by 1, 2, 3, 4
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         {{ dbt_utils.generate_surrogate_key(['acods.date', 'acods.organization_id', 'acods.business_unit']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['acods.date', 'acods.organization_id']) }} as organization_month_key,
         acods.date,
         acods.organization_id,
         acods.business_unit,
@@ -152,11 +148,25 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(rc.mrr_usd, 2) as mrr_usd,
         round(rc.arr_usd, 2) as arr_usd,
 
-        -- NRR & Churn
+        -- CLV 12m
+        round(rc.mrr_trailing_12m, 2) as mrr_trailing_12m,
+        -- NRR 1m, 3m, 12m
+        round(rc.mrr_prev_1m, 2) as mrr_prev_1m,
         round(rc.mrr_usd_qual_1m, 2) as mrr_usd_qual_1m,
+        round(rc.mrr_prev_3m, 2) as mrr_prev_3m,
+        round(rc.mrr_usd_qual_3m, 2) as mrr_usd_qual_3m,
+        round(rc.mrr_prev_12m, 2) as mrr_prev_12m,
         round(rc.mrr_usd_qual_12m, 2) as mrr_usd_qual_12m,
-        round(rc.prev_rev_1m, 2) as mrr_usd_prev_1m,
-        round(rc.prev_rev_12m, 2) as mrr_usd_prev_12m,
+        -- organization retention & churn
+        rc.organizations_qual_1m,
+        rc.organizations_retained_1m,
+        rc.organizations_churn_1m,
+        rc.organizations_qual_3m,
+        rc.organizations_retained_3m,
+        rc.organizations_churn_3m,
+        rc.organizations_qual_12m,
+        rc.organizations_retained_12m,
+        rc.organizations_churn_12m,
 
         rc.contracts_revenue_contributing > 0 as is_organization_revenue_contributing,
         oacd.is_organization_active

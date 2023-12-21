@@ -310,7 +310,6 @@ select
     t.custom_issue_type,
     t.custom_manual_kyc_root_cause,
     t.custom_country,
-    t.custom_employee_country_enterprise,
     t.custom_new_kyc_request_root_cause,
     t.custom_employee_country,
     t.custom_support_internal_help_request_type,

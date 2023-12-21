@@ -128,7 +128,7 @@ view: golden_deel {
     type: string
     group_label: "Feature: Roles"
     sql: ${TABLE}.roles_usage_level ;;
-    description: "Usage level of roles feature - adopted = 1 or 2 org_admin and >= 2 team_admin and >= 3 non_admin roles assigned"
+    description: "Usage level of roles feature - adopted = 2+ non_admin roles assigned"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}

@@ -828,11 +828,11 @@ view: tickets{
     description: "Program or business area linked to root cause to identify and address the underlying issues related to the ticket"
   }
 
-  dimension: custom_employee_country {
-    type: string
-    sql: ${TABLE}.custom_employee_country ;;
-    description: "Employee Country field used by HRX"
-  }
+ dimension: custom_employee_country {
+   type: string
+   sql: ${TABLE}.custom_employee_country ;;
+   description: "Employee Country* Field & Employee Country(Enterprise)* Field"
+ }
 
   dimension: description {
     type: string
@@ -1145,7 +1145,7 @@ view: tickets{
   dimension: custom_destination_country {
     type: string
     sql: ${TABLE}.custom_destination_country;;
-    description: "Destination country for mobility team"
+    description: "Destination Country* used mainly by mobility team"
   }
 
   dimension_group: last_agent_comment_created_at {

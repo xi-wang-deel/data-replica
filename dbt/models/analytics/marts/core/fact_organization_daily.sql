@@ -206,12 +206,12 @@ final as ( -- join all activity tables to the data spine
                 and dos.business_unit = ep.business_unit
         left join equities_by_org_by_day as equ
             on
-                dos.date::date = equ.date
+                dos.date::date = equ.date::date
                 and dos.organization_id = equ.organization_id
                 and dos.business_unit = equ.business_unit
         left join api_usage_by_org_by_day as api
             on
-                dos.date::date = api.date
+                dos.date::date = api.date::date
                 and dos.organization_id = api.organization_id
                 and dos.business_unit = api.business_unit
 )

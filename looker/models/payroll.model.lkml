@@ -15,6 +15,8 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
+include: "../views/dbt_zendesk/base/*.view.lkml"
+
 
 
 
@@ -47,6 +49,24 @@ explore: payroll_support_messages {
     type: left_outer
     relationship: many_to_one
     sql_on: ${payroll_support_messages.affected_employee_contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+  join: agent_handling_time {
+    view_label: "Ticket Handling Time"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${payroll_support_messages.zendesk_ticket_id} = ${agent_handling_time.ticket_id} ;;
+    fields: [agent_handling_time.avg_hs_to_response, agent_handling_time.median_hs_to_response]
+
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.legal_company_name, dim_organization.legal_company_name_clean]
+
   }
 
 }

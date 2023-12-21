@@ -19,17 +19,40 @@ revenues as ( -- get all revenues records
     from {{ ref('int_organization_revenue_daily') }}
 ),
 
+revenue_retention as ( -- get all revenue retention records at monthly level
+    select *
+    from {{ ref('int_organization_retention_monthly') }}
+),
+
 distinct_bu as ( -- todo: move business unit mapping upstream
     select distinct business_unit
     from revenues
 ),
 
-revenue_org_ranges as ( -- get start and end date per org - used in date spine
+revenue_org_ranges_unioned as ( -- union all sources with min and max date -- get start and end date per org - used in date spine
     select
         organization_id,
         min(date)::date as start_date,
         max(date)::date as end_date
     from revenues
+    group by 1
+
+    union all
+
+    select
+        organization_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from revenue_retention
+    group by 1
+),
+
+revenue_org_ranges as ( -- get start and end date per org - used in date spine
+    select
+        organization_id,
+        min(start_date)::date as start_date,
+        max(end_date)::date as end_date
+    from revenue_org_ranges_unioned
     group by 1
 ),
 
@@ -37,7 +60,7 @@ enhanced_revenue_org_ranges as (
     select
         organization_id,
         date_trunc(month, start_date)::date as start_date,
-        date_trunc(month, end_date)::date + interval '12 months' as end_date
+        date_trunc(month, end_date)::date as end_date
     from revenue_org_ranges
 ),
 
@@ -84,14 +107,31 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.date,
         rods.organization_id,
         rods.business_unit,
+
         rcm.contracts_revenue_contributing,
         rmd.revenue_usd,
         rmd.mrr_usd,
         rmd.arr_usd,
-        sum(rmd.mrr_usd) over (partition by rods.organization_id, rods.business_unit order by rods.date rows between 1 preceding and 1 preceding) as prev_rev_1m,
-        sum(rmd.mrr_usd) over (partition by rods.organization_id, rods.business_unit order by rods.date rows between 12 preceding and 12 preceding) as prev_rev_12m,
-        iff(prev_rev_1m is not null, rmd.mrr_usd, null) as mrr_usd_qual_1m,
-        iff(prev_rev_12m is not null, rmd.mrr_usd, null) as mrr_usd_qual_12m
+
+        -- CLV 12m
+        rr.mrr_trailing_12m,
+        -- NRR 1m, 3m, 12m
+        rr.mrr_prev_1m,
+        rr.mrr_usd_qual_1m,
+        rr.mrr_prev_3m,
+        rr.mrr_usd_qual_3m,
+        rr.mrr_prev_12m,
+        rr.mrr_usd_qual_12m,
+        -- organization retention & churn
+        rr.organizations_qual_1m,
+        rr.organizations_retained_1m,
+        rr.organizations_churn_1m,
+        rr.organizations_qual_3m,
+        rr.organizations_retained_3m,
+        rr.organizations_churn_3m,
+        rr.organizations_qual_12m,
+        rr.organizations_retained_12m,
+        rr.organizations_churn_12m
 
     from
         revenue_org_date_spine as rods
@@ -105,6 +145,11 @@ final as ( -- combine date spine and key revenue metrics at organization level
                 rods.business_unit = rcm.business_unit
                 and rods.date = rcm.date
                 and rods.organization_id = rcm.organization_id
+        left join revenue_retention as rr
+            on
+                rods.business_unit = rr.business_unit
+                and rods.date = rr.date
+                and rods.organization_id = rr.organization_id
 )
 
 select *
