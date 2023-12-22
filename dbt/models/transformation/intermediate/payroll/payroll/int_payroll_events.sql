@@ -41,6 +41,7 @@ final as (
         -- Booleans
         payroll_settings.is_payroll_entity_setting_active,
         payroll_settings.is_soft_gp_enabled,
+        payroll_settings.has_embedded_payroll_enabled,
 
         -- Dates
         payroll_events.cycle_start_date,
@@ -48,7 +49,8 @@ final as (
 
         -- Timestamps
         payroll_events.cycle_lock_at,
-        payroll_events.created_at as payroll_event_created_at
+        payroll_events.created_at as payroll_event_created_at,
+        payroll_settings.deactivated_at as payroll_setting_deactivated_at
 
     from payroll_events
         inner join payroll_settings
