@@ -47,13 +47,13 @@ view: attribution {
     sql:case --paid properly stamped mediums
         when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') then 'paid'
         --paid old or wrongly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('cpc','cpm','email-newsletter','ppc','company_profile','paidsocial','paid','paid social') then 'paid'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc','cpm','email-newsletter','ppc','paidsocial','paid','paid social') then 'paid'
         when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid'
         --nonpaid properly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('organic','direct','free-company-profile','contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','social','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('organic','direct','free-company-profile','company_profile' ,'contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','in-app','self-signup','organic-community') then 'nonpaid'
         --nonpaid old or wrongly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','social','content','banner', 'organic-social', 'tradeshow') then 'nonpaid'
-        when ${TABLE}."UTM_SOURCE" = 'direct' then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','content','banner', 'tradeshow', 'email+sequence', 'prospect newsletter') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" is null and (${TABLE}."UTM_SOURCE" is null or ${TABLE}."UTM_SOURCE" in ('direct', 'tradeshow-sponsorship', 'google')) then 'nonpaid'
         --else
         else 'other' end;;
   }
@@ -68,10 +68,10 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "facebook, linkedin, google,bing, paid listicles, review sites, newsletters, content syndication, all other paid sources are grouped for P&L analysis."
     type: string
-    sql:case --new utm sources
+    sql:case --paid new utm medium-source
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' then 'other_paid-social'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-social' or (${TABLE}."UTM_MEDIUM" = 'article' and ${TABLE}."UTM_SOURCE" = 'quora') then 'other_paid-social'
         when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
         when ${TABLE}."UTM_MEDIUM" = 'paid-search' then 'paid-search / google'
@@ -82,21 +82,22 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
         when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-video','podcast','print-ad') then 'other_paid'
-        --old utm sources. They will be supported until 1st of August.
-        when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile', 'social', 'organic-social', 'tradeshow', 'partner', 'survey', 'mm-content-synd', 'Webinar', 'organic-community', 'nonpaid', 'banner') then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" in ('organic', 'pdf') or ${TABLE}."UTM_SOURCE" = 'organic' then 'organic'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        --paid old utm medium-source
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial', 'paid social') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'
         when ${TABLE}."UTM_MEDIUM" = 'facebook' and ${TABLE}."UTM_SOURCE" = 'paid-social' then 'paid-social / facebook'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
         when ${TABLE}."UTM_SOURCE" in ('selectsoftwarereviews', 'mvf-global', 'peoplemanagingpeople', 'naturalint', 'recruiterslineup') then 'paid-listicle'
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
-        when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
-        when ${TABLE}."UTM_SOURCE" = 'direct' then 'organic'
-        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        --nonpaid
+        when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile', 'tradeshow', 'mm-content-synd', 'Webinar', 'organic-community', 'nonpaid', 'banner' ,'company_profile', 'email+sequence', 'prospect newsletter') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" is null and (${TABLE}."UTM_SOURCE" is null or ${TABLE}."UTM_SOURCE" in ('direct', 'tradeshow-sponsorship')) then 'nonpaid'
+        --organic
+        when ${TABLE}."UTM_MEDIUM" in ('organic', 'pdf', 'survey') or ${TABLE}."UTM_SOURCE" in ('organic', 'google') then 'organic'
         else 'non-growth' end;;
   }
 
@@ -721,7 +722,7 @@ view: attribution {
   set: drill_set {
     fields: [contact_id, lead_id, opportunity_id, lead_source, lead_source_details, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
       touched_date,  prospect_created_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date,
-      num_downloads, num_marketing_qualified, num_demo, num_sales_qualified]
+      num_downloads, num_marketing_qualified, num_demo, num_sales_qualified, num_closed_won]
   }
 #}
 
@@ -1028,6 +1029,7 @@ view: attribution {
 
 #closed_won{
   measure: num_closed_won {
+    label: "# Closed Won"
     hidden: yes
     description: "Count of Closed Won Opportunities"
     type: sum

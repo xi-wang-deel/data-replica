@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        id as signal_id,
+        id as misclassification_signal_id,
         contract_id,
 
         -- Strings
@@ -24,8 +24,8 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at as signal_created_at,
-        updated_at as signal_updated_at
+        created_at,
+        updated_at
 
         -- Semi-structured data
 

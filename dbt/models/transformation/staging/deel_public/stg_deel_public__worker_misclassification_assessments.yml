@@ -13,7 +13,7 @@ models:
       This table is unique by hris_profile_id and organization_id ( this means same assessment id can be updated over time)
 
     columns:
-      - name: assessment_id
+      - name: misclassification_assessment_id
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_id") }}
         tests:
@@ -48,11 +48,11 @@ models:
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_version") }}
 
-      - name: assessment_created_at
+      - name: created_at
         description: |
          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
 
-      - name: assessment_updated_at
+      - name: updated_at
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_updated_at") }}
 

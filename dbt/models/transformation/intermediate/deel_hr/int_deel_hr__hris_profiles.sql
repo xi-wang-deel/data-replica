@@ -45,12 +45,41 @@ equity_eligible_contracts as (
 equity_eligible_profiles as (
     select
         hp.hris_profile_id,
-        coalesce (max(eec.equity_contract_equity_eligible), false) as is_hris_profile_equity_eligible
+        coalesce(max(eec.equity_contract_equity_eligible), false) as is_hris_profile_equity_eligible
     from {{ ref('stg_deel_public__hris_profiles') }} as hp
         left join equity_eligible_contracts as eec
             on hp.hris_profile_id = eec.hris_profile_id
     group by 1
 ),
+
+misclassification_assessment_eligible_contracts as (
+    select
+        hp.hris_profile_id,
+        c.contract_id,
+        case
+            when c.is_shielded then false
+            when c.is_premium then false
+            else true
+        end as is_contract_misclassification_assesment_eligible
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp -- only profiles that have at least 1 ic active contract can be eligible
+        inner join {{ ref('int_contracts') }} as c
+            on hp.hris_profile_id = c.hris_profile_id
+    where
+        c.is_active_now
+        and c.contract_type_main = 'ic'
+
+),
+
+misclassification_assesment_eligible_profiles as (
+    select
+        hp.hris_profile_id,
+        coalesce(max(maec.is_contract_misclassification_assesment_eligible), false) as is_hris_profile_misclass_assesment_eligible
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join misclassification_assessment_eligible_contracts as maec
+            on hp.hris_profile_id = maec.hris_profile_id
+    group by 1
+),
+
 
 final as (
     select distinct
@@ -71,10 +100,14 @@ final as (
         hp.email,
         hp.work_email,
         hp.nationality,
+        ma.assessment_status as missclassification_status,
+        ma.misclassification_assessment_result,
 
-        -- Boeleans
+        -- Booleans
         iff(ahp.hris_profile_id is not null, true, false) as is_hris_profile_active,
         eep.is_hris_profile_equity_eligible,
+        maep.is_hris_profile_misclass_assesment_eligible,
+        iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
 
         -- Dates
         hp.date_of_birth,
@@ -90,6 +123,10 @@ final as (
             on hp.hris_profile_id = ahp.hris_profile_id
         left join equity_eligible_profiles as eep
             on hp.hris_profile_id = eep.hris_profile_id
+        left join misclassification_assesment_eligible_profiles as maep
+            on hp.hris_profile_id = maep.hris_profile_id
+        left join {{ ref('stg_deel_public__worker_misclassification_assessments') }} as ma
+            on hp.hris_profile_id = ma.hris_profile_id
 )
 
 select *

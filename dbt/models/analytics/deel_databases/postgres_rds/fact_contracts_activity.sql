@@ -139,6 +139,7 @@ active_contracts as (
         end as eor_active_type,
         et.type as eor_termination_type,
         iff(p.eor_contract_id is null, false, true) as is_payroll_active,
+        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         -- PR fields
         coalesce(c.job_title_name, ec.job_title) as job_title,
         {{ generate_job_title_group('c.job_title_name', 'ec.job_title') }} as job_title_group,
@@ -193,6 +194,10 @@ active_contracts as (
                 aca.contract_id = bc.contract_id
                 and aca.date >= bc.created_at
                 and c.status not in ('completed', 'user_cancelled', 'cancelled')
+        left join {{ ref('int_contract_payable_monthly') }} as cpm
+            on
+                aca.contract_id = cpm.contract_id
+                and date_trunc('month', aca.date) = cpm.issued_month
     where
         aca.contract_id > 0
 )
@@ -255,6 +260,7 @@ select
         when next_date is null and date < current_date() then 'deactivated_contract'
     end as is_activated_or_deactivated,
     is_effective,
+    is_contract_payable_current_month,
 
     -- Numbers
     annual_salary_usd,

@@ -953,7 +953,7 @@ view: paid_marketing_performance {
   measure: CTR {
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_1
+    value_format_name: percent_2
     sql: ${d_clicks}/NULLIF(${d_impressions},0) ;;
   }
 

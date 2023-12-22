@@ -123,6 +123,8 @@ final as (
         contracts.is_only_missing_seniority,
         contracts.is_only_missing_jobtitle,
         contracts.country_specific_check_items_done,
+        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
+        contracts.has_misclassification_signal,
 
         -- Dates
         contracts.contractor_signed_at_updated_date,
@@ -150,7 +152,8 @@ final as (
         last_stat_change.last_status_updated_at,
         contracts.first_payment_at,
         contracts.last_payment_at,
-        contracts.next_payment_due_at
+        contracts.next_payment_due_at,
+        contracts.latest_misclassification_signal_created_at
     from
         {{ ref('int_contracts') }} as contracts
         left join last_status_change as last_stat_change
@@ -159,6 +162,10 @@ final as (
             on
                 contracts.country = start_date_buffer.country_code
                 and contracts.contract_type in ('eor', 'employee')
+        left join {{ ref('int_contract_payable_monthly') }} as cpm
+            on
+                contracts.contract_id = cpm.contract_id
+                and date_trunc('month', current_date) = cpm.issued_month
 )
 
 select *
