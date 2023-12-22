@@ -776,6 +776,10 @@ models:
       - name: eor_start_date_buffer
         description: |
           {{ doc("int_contracts__eor_start_date_buffer") }}
+
+      - name: is_contract_payable_current_month
+        description: |
+            {{ doc("dim_contracts__is_contract_payable_current_month") }}
   
 
   - name: fact_draft_contracts
@@ -3116,3 +3120,7 @@ models:
       - name: start_date
         description: |
           {{ doc("fact_contracts_activity__start_date") }}
+
+      - name: is_contract_payable_current_month
+        description: |
+            {{ doc("dim_contracts__is_contract_payable_current_month") }}

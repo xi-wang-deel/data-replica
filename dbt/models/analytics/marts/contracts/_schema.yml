@@ -765,6 +765,10 @@ models:
         description: |
             {{ doc("int_contracts__is_salary_insight_match") }}
 
+      - name: is_contract_payable_current_month
+        description: |
+            {{ doc("dim_contracts__is_contract_payable_current_month") }}
+
       - name: is_w9_tax_form_required
         description: |
             {{ doc("int_contracts__is_w9_tax_form_required") }}
