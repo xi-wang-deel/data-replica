@@ -17,7 +17,6 @@ with payroll_events as (
 payroll_settings as (
     select *
     from {{ ref('stg_deel_employment__payroll_settings') }}
-    where payroll_legal_entity_id not in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730')
 ),
 
 final as (
