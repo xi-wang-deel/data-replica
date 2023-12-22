@@ -45,9 +45,6 @@ with final as (
         _fivetran_deleted = false
         and {{ filter_out_test_profile_id('t.user_id') }}
         and {{ filter_out_test_contract_id('t.contract_id') }}
-        -- this transaction has 2 withdrawals corresponding to it, and is breaking uniqueness test in fact_transactions
-        -- filtering out the transaction id until we sort this out with ENG
-        and transaction_id not in (39555346)
         -- The below filter is intentionally commented out as a reminder that its absence is not a mistake
         -- We need the deleted records for Deel Advance reporting (for more details: JIRA: DR-9199; Data PR: #6101)
         --and deleted_at is null
