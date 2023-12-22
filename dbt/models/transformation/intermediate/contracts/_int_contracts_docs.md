@@ -360,6 +360,10 @@ Boolean flag to identify if contract is missing seniority data
 Boolean flag to identify if contract is missing job title data
 {% enddocs %}
 
+{% docs int_contracts__has_misclassification_signal %}
+Boolean flag to identify if contract has a missclassification signal
+{% enddocs %}
+
 {% docs int_contracts__contractor_signed_at_updated_date %}
 Updated contractor signature date
 {% enddocs %}

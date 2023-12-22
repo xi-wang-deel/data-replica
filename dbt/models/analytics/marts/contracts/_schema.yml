@@ -793,6 +793,10 @@ models:
         description: |
             {{ doc("int_contracts__is_only_missing_jobtitle") }}
 
+      - name: has_misclassification_signal
+        description: |
+            {{ doc("int_contracts__has_misclassification_signal") }}
+
       - name: country_specific_check_items_done
         description: |
           {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
@@ -1144,3 +1148,7 @@ models:
       - name: latest_edd2_updated_at
         description: |
           {{ doc("int_contracts__latest_edd2_updated_at") }}
+
+      - name: latest_misclassification_signal_created_at
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__updated_at") }}

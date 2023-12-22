@@ -641,6 +641,10 @@ models:
         description: |
             {{ doc("int_contracts__is_salary_insight_match") }}
 
+      - name: has_misclassification_signal
+        description: |
+            {{ doc("int_contracts__has_misclassification_signal") }}
+
       - name: is_w9_tax_form_required
         description: |
             {{ doc("int_contracts__is_w9_tax_form_required") }}
@@ -763,7 +767,11 @@ models:
 
       - name: last_status_updated_at
         description: |
-          {{ doc("int_contracts__last_status_updated_at") }}         
+          {{ doc("int_contracts__last_status_updated_at") }}
+
+      - name: latest_misclassification_signal_created_at
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
 
       - name: eor_start_date_buffer
         description: |

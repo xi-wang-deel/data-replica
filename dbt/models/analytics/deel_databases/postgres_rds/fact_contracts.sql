@@ -123,6 +123,7 @@ final as (
         contracts.is_only_missing_seniority,
         contracts.is_only_missing_jobtitle,
         contracts.country_specific_check_items_done,
+        contracts.has_misclassification_signal,
 
         -- Dates
         contracts.contractor_signed_at_updated_date,
@@ -150,7 +151,8 @@ final as (
         last_stat_change.last_status_updated_at,
         contracts.first_payment_at,
         contracts.last_payment_at,
-        contracts.next_payment_due_at
+        contracts.next_payment_due_at,
+        contracts.latest_misclassification_signal_created_at
     from
         {{ ref('int_contracts') }} as contracts
         left join last_status_change as last_stat_change

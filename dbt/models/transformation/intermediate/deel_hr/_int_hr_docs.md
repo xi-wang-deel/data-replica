@@ -8,3 +8,11 @@ Boolean retuns true if hris profile has at least 1 active contract attach to it
 Boolean returns true if hris profile has at least 1 active contract attach to it (any type)
 that is not only a shield contract or not only an eor contract that is not equity enabled profile
 {% enddocs %}
+
+{% docs int_deel_hr_hris_profiles__is_hris_profile_misclass_assesment_eligible %}
+Boolean retuns true if hris profile has at least 1 active IC contract attach to it doesn't have shield or premium
+{% enddocs %}
+
+{% docs int_deel_hr_hris_profiles__has_misclassification_assessment %}
+Boolean returns true if hris profile has a misclassification_assessment
+{% enddocs %}

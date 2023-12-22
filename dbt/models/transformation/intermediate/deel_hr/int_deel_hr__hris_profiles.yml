@@ -87,3 +87,19 @@ models:
       - name: is_hris_profile_equity_eligible
         description: |
           {{ doc("int_deel_hr_hris_profiles__is_hris_profile_equity_eligible") }}
+
+      - name: is_hris_profile_misclass_assesment_eligible
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__is_hris_profile_misclass_assesment_eligible") }}
+
+      - name: has_misclassification_assessment
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__has_misclassification_assessment") }}
+
+      - name: missclassification_status
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_status") }}
+
+      - name: misclassification_assessment_result
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}

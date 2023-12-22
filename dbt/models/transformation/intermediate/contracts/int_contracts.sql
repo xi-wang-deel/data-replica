@@ -300,6 +300,14 @@ start_date_buffer as (
     qualify row_number() over (partition by country_code order by start_date_buffer desc) = 1
 ),
 
+contracts_w_misclassification_signal as (
+    select
+        contract_id,
+        max(created_at) as latest_misclassification_signal_created_at
+    from {{ ref('stg_deel_public__misclassification_signals') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -416,6 +424,7 @@ final as (
         iff(salary_missing_country.job_title is not null, true, false) as is_only_missing_country,
         iff(salary_missing_seniority.job_title is not null, true, false) as is_only_missing_seniority,
         iff(salary_missing_jobtitle.seniority_level is not null, true, false) as is_only_missing_jobtitle,
+        iff(ms.contract_id is not null, true, false) as has_misclassification_signal,
 
         -- Dates
         contracts.signed_completion_date,
@@ -445,6 +454,7 @@ final as (
         invitation_sent_at.client_invited_at,
         payment_cycle.next_payment_due_at,
         last_stat_change.last_status_updated_at,
+        ms.latest_misclassification_signal_created_at,
 
         -- Joins for dim_contracts, these fields are not surfaced in fact_contracts
         -- Organizations
@@ -658,6 +668,8 @@ final as (
             on
                 contracts.country = start_date_buffer.country_code
                 and contracts.contract_type in ('eor', 'employee')
+        left join contracts_w_misclassification_signal as ms
+            on contracts.contract_id = ms.contract_id
 )
 
 select *

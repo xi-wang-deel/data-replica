@@ -13,7 +13,7 @@ models:
       signals, which is stored at signal_id and contract level .
 
     columns:
-      - name: signal_id
+      - name: misclassification_signal_id
         description: |
           {{ doc("stg_deel_public__misclassification_signals__signal_id") }}
         tests:

@@ -91,6 +91,8 @@ with final as (
         is_only_missing_jobtitle,
         country_specific_check_items_done,
         ic_paid_work_last_complete_month,
+        has_misclassification_signal,
+        latest_misclassification_signal_created_at,
         last_status_updated_at,
         activated_at,
         deactivated_at,
