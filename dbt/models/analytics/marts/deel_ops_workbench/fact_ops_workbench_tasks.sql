@@ -38,6 +38,7 @@ with final as (
         moved_to_do_at,
         assigned_at,
         escalated_at,
+        first_status_change_at,
 
         -- Booleans
         is_breached_sla

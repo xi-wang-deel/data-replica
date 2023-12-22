@@ -17,6 +17,19 @@ with ops_workbench_task_logs as (
     from {{ ref('stg_deel_ops_workbench__ops_workbench_task_logs') }}
 ),
 
+task_milestones as (
+    select
+        task_id,
+        max(iff(log_type = 'STATUS_CHANGED' and current_value = 'COMPLETED', created_at, null)) as completed_at,
+        min(iff(log_type = 'STATUS_CHANGED' and current_value = 'IN_PROGRESS', created_at, null)) as moved_in_progress_at,
+        min(iff(log_type = 'STATUS_CHANGED' and current_value = 'TO_DO', created_at, null)) as moved_to_do_at,
+        min(iff(log_type = 'ASSIGNEE_CHANGED', created_at, null)) as assigned_at,
+        min(iff(log_type = 'STATUS_CHANGED' and current_value = 'ESCALATED', created_at, null)) as escalated_at,
+        min(iff(log_type = 'STATUS_CHANGED', created_at, null)) as first_status_change_at
+    from ops_workbench_task_logs
+    group by 1
+),
+
 time_in_status_raw as (
     select
         task_id,
@@ -72,49 +85,23 @@ final as (
         -- Timestamps
         tasks.created_at,
         tasks.due_at,
-        max(
-            iff(
-                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'COMPLETED', task_logs.created_at, null
-            )
-        ) as completed_at,
-        min(
-            iff(
-                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'IN_PROGRESS', task_logs.created_at, null
-            )
-        ) as moved_in_progress_at,
-        min(
-            iff(
-                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'TO_DO',
-                task_logs.created_at, null
-            )
-        ) as moved_to_do_at,
-        min(
-            iff(
-                task_logs.log_type = 'ASSIGNEE_CHANGED', task_logs.created_at, null
-            )
-        ) as assigned_at,
-        min(
-            iff(
-                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'ESCALATED',
-                task_logs.created_at, null
-            )
-        ) as escalated_at,
-        min(
-            iff(
-                task_logs.log_type = 'STATUS_CHANGED', task_logs.created_at, null
-            )
-        ) as first_status_change_at,
+        milestones.completed_at,
+        milestones.moved_in_progress_at,
+        milestones.moved_to_do_at,
+        milestones.assigned_at,
+        milestones.escalated_at,
+        milestones.first_status_change_at,
 
         -- Booleans
-        coalesce(completed_at, current_timestamp) > tasks.due_at as is_breached_sla
+        coalesce(milestones.completed_at, current_timestamp) > tasks.due_at as is_breached_sla
 
         -- Semi-structured data
 
     from
         {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
         left join
-            ops_workbench_task_logs as task_logs
-            on tasks.task_id = task_logs.task_id
+            task_milestones as milestones
+            on tasks.task_id = milestones.task_id
         left join
             time_in_status as status_time
             on tasks.task_id = status_time.task_id
@@ -129,7 +116,6 @@ final as (
             on tasks.task_configuration_id = task_configs.task_configuration_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
-    {{ dbt_utils.group_by(n=15) }} --noqa
 )
 
 select *

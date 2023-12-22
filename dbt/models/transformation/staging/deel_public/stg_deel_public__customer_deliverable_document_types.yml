@@ -1,0 +1,18 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__customer_deliverable_document_types
+    description: |
+      Data Owner: Elijah Evans, Payroll Data
+
+      DEV Owner: GP Onboarding Flows Team
+
+      Customer deliverable document types for Payroll flows
+
+    columns:
+      - name: customer_deliverable_document_type_id
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
