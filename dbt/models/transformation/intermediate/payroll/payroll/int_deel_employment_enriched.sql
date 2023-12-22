@@ -32,7 +32,7 @@ with employments as (
         {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
             on cpp.country = e.employment_country
-    where e.payroll_legal_entity_id not in ('70764', '68730') --ID of test Entities in PROD
+    where e.payroll_legal_entity_id not in ('62505', '70764', '68730') --ID of test Entities in PROD
 ),
 
 employment_payroll_events as (
