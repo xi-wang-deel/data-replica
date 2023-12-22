@@ -537,7 +537,7 @@ explore: dim_gp_countries {
 
 explore: dim_gp_general_ledger {
   label: "GP General Ledger"
-  view_label: "» GP General Ledger"
+  view_label: "GP General Ledger"
   description: "Explorer to deep dive in GP GL templates created and published by entities"
 
   join: dim_gp_entities {
@@ -565,6 +565,20 @@ explore: rpt_payroll_gp_scorecard {
   description: "Executive Scorecard for Global Payroll, featuring key business metrics tracked on a monthly basis"
 
 }
+
+explore: rpt_payroll_cycle_quality_framework {
+  label: "Payroll Cycle Quality Framework"
+  view_label: "» Payroll Cycle Quality Framework"
+  description: "V0 framework to assess the quality of payroll cycles and provide insights into why a cycle was bad | neutral | perfect."
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_cycle_quality_framework.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
 
 # to be depreciated
 
