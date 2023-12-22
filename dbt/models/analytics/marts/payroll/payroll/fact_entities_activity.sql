@@ -46,7 +46,7 @@ final as (
         ewp.has_embedded_payroll_enabled,
 
         -- Dates
-        dim_date.date as activity_date
+        dim_date.date
 
         -- Timestamps
 
