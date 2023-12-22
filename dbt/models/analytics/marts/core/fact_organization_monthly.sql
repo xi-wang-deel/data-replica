@@ -25,6 +25,16 @@ org_rev_monthly as ( -- import organization revenue metrics on monthly granulari
     from {{ ref('int_organization_revenue_monthly') }}
 ),
 
+org_contracts_payable_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
+    select
+        issued_month::date as date,
+        organization_id::text as organization_id,
+        business_unit::text as business_unit,
+        count(distinct contract_id) as contracts_payable
+    from {{ ref('int_contract_payable_monthly') }}
+    group by 1, 2, 3
+),
+
 organization_monthly_agg as (
     select
         date_trunc(month, odc.date) as date,
@@ -129,6 +139,9 @@ final as ( -- join all aggregations together and use date spine to represent all
         oacd.bad_reviews_submitted,
         oacd.neutral_reviews_submitted,
 
+        -- contracts payable
+        ocpm.contracts_payable,
+
         -- invoices
         oacd.invoices_paid,
         round(oacd.amount_usd_paid, 2) as amount_usd_paid,
@@ -190,6 +203,11 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date = rc.date
                 and rc.organization_id = acods.organization_id
                 and acods.business_unit = rc.business_unit
+        left join org_contracts_payable_monthly as ocpm
+            on
+                acods.date = ocpm.date
+                and acods.organization_id = ocpm.organization_id
+                and acods.business_unit = ocpm.business_unit
 )
 
 select *
