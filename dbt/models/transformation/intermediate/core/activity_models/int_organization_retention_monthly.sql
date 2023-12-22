@@ -31,8 +31,8 @@ revenue_org_ranges as ( -- get start and end date per org - used in date spine
         max(date)::date as end_date,
         max(revenue_usd) as max_monthly_revenue
     from revenues
-    --     having max_monthly_revenue > 500
     group by 1
+    having max_monthly_revenue > 500
 ),
 
 enhanced_revenue_org_ranges as (
@@ -79,7 +79,7 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at orga
     group by 1, 2, 3
 ),
 
-final as ( -- combine date spine and key revenue metrics at organization level
+retention_base as ( -- combine date spine and key revenue metrics at organization level
     select
         {{ dbt_utils.generate_surrogate_key(['rods.date', 'rods.organization_id', 'rods.business_unit']) }} as unique_key,
         rods.date,
@@ -95,28 +95,36 @@ final as ( -- combine date spine and key revenue metrics at organization level
         iff(rods.months_since_start_month = 11, mrr_trailing_12m_base, null) as mrr_trailing_12m,
         -- NRR 1m, 3m, 12m
         rmd.mrr_usd,
+
         sum(rmd.mrr_usd)
             over (partition by rods.organization_id, rods.business_unit order by rods.date rows between 1 preceding and 1 preceding)
             as mrr_prev_1m,
-        iff(mrr_prev_1m is not null, rmd.mrr_usd, null) as mrr_usd_qual_1m,
+        iff(mrr_prev_1m is not null, rmd.mrr_usd, null) as mrr_qual_1m,
         sum(rmd.mrr_usd)
             over (partition by rods.organization_id, rods.business_unit order by rods.date rows between 3 preceding and 3 preceding)
             as mrr_prev_3m,
-        iff(mrr_prev_3m is not null, rmd.mrr_usd, null) as mrr_usd_qual_3m,
+        iff(mrr_prev_3m is not null, rmd.mrr_usd, null) as mrr_qual_3m,
         sum(rmd.mrr_usd)
             over (partition by rods.organization_id, rods.business_unit order by rods.date rows between 12 preceding and 12 preceding)
             as mrr_prev_12m,
-        iff(mrr_prev_12m is not null, rmd.mrr_usd, null) as mrr_usd_qual_12m,
+        iff(mrr_prev_12m is not null, rmd.mrr_usd, null) as mrr_qual_12m,
+
         -- organization retention & churn
-        iff(mrr_prev_1m is not null, 1, null) as organizations_qual_1m,
-        iff(mrr_prev_1m is not null and rmd.mrr_usd is not null, 1, null) as organizations_retained_1m,
-        iff(mrr_prev_1m is not null and rmd.mrr_usd is null, 1, null) as organizations_churn_1m,
-        iff(mrr_prev_3m is not null, 1, null) as organizations_qual_3m,
-        iff(mrr_prev_3m is not null and rmd.mrr_usd is not null, 1, null) as organizations_retained_3m,
-        iff(mrr_prev_3m is not null and rmd.mrr_usd is null, 1, null) as organizations_churn_3m,
-        iff(mrr_prev_12m is not null, 1, null) as organizations_qual_12m,
-        iff(mrr_prev_12m is not null and rmd.mrr_usd is not null, 1, null) as organizations_retained_12m,
-        iff(mrr_prev_12m is not null and rmd.mrr_usd is null, 1, null) as organizations_churn_12m
+        iff(mrr_prev_1m is not null, true, false) as is_organization_qual_1m,
+        iff(mrr_prev_3m is not null, true, false) as is_organization_qual_3m,
+        iff(mrr_prev_12m is not null, true, false) as is_organization_qual_12m,
+
+        iff(mrr_prev_1m is not null and rmd.mrr_usd is not null, true, false) as is_organization_retained_1m,
+        iff(mrr_prev_3m is not null and rmd.mrr_usd is not null, true, false) as is_organization_retained_3m,
+        iff(mrr_prev_12m is not null and rmd.mrr_usd is not null, true, false) as is_organization_retained_12m,
+
+        iff(mrr_prev_1m is not null and rmd.mrr_usd is null, true, false) as is_organization_churn_1m,
+        iff(mrr_prev_3m is not null and rmd.mrr_usd is null, true, false) as is_organization_churn_3m,
+        iff(mrr_prev_12m is not null and rmd.mrr_usd is null, true, false) as is_organization_churn_12m,
+
+        iff(mrr_prev_1m is null and rmd.mrr_usd is not null, true, false) as is_organization_new_1m,
+        iff(mrr_prev_3m is null and rmd.mrr_usd is not null, true, false) as is_organization_new_3m,
+        iff(mrr_prev_12m is null and rmd.mrr_usd is not null, true, false) as is_organization_new_12m
 
     from
         revenue_org_date_spine as rods
@@ -125,6 +133,27 @@ final as ( -- combine date spine and key revenue metrics at organization level
                 rods.business_unit = rmd.business_unit
                 and rods.date = rmd.date
                 and rods.organization_id = rmd.organization_id
+),
+
+final as (
+    select
+        *,
+
+        sum(mrr_prev_1m)
+            over (partition by organization_id, date order by date)
+            as org_mrr_prev_1m,
+        sum(mrr_prev_3m)
+            over (partition by organization_id, date order by date)
+            as org_mrr_prev_3m,
+        sum(mrr_prev_12m)
+            over (partition by organization_id, date order by date)
+            as org_mrr_prev_12m,
+
+        iff(org_mrr_prev_1m is null, true, false) as is_organization_new_or_returning_1m,
+        iff(org_mrr_prev_3m is null, true, false) as is_organization_new_or_returning_3m,
+        iff(org_mrr_prev_12m is null, true, false) as is_organization_new_or_returning_12m
+
+    from retention_base
 )
 
 select *

@@ -117,21 +117,28 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rr.mrr_trailing_12m,
         -- NRR 1m, 3m, 12m
         rr.mrr_prev_1m,
-        rr.mrr_usd_qual_1m,
+        rr.mrr_qual_1m,
         rr.mrr_prev_3m,
-        rr.mrr_usd_qual_3m,
+        rr.mrr_qual_3m,
         rr.mrr_prev_12m,
-        rr.mrr_usd_qual_12m,
+        rr.mrr_qual_12m,
         -- organization retention & churn
-        rr.organizations_qual_1m,
-        rr.organizations_retained_1m,
-        rr.organizations_churn_1m,
-        rr.organizations_qual_3m,
-        rr.organizations_retained_3m,
-        rr.organizations_churn_3m,
-        rr.organizations_qual_12m,
-        rr.organizations_retained_12m,
-        rr.organizations_churn_12m
+        rr.is_organization_qual_1m,
+        rr.is_organization_retained_1m,
+        rr.is_organization_churn_1m,
+        rr.is_organization_new_1m,
+        rr.is_organization_qual_3m,
+        rr.is_organization_retained_3m,
+        rr.is_organization_churn_3m,
+        rr.is_organization_new_3m,
+        rr.is_organization_qual_12m,
+        rr.is_organization_retained_12m,
+        rr.is_organization_churn_12m,
+        rr.is_organization_new_12m,
+
+        rr.is_organization_new_or_returning_1m,
+        rr.is_organization_new_or_returning_3m,
+        rr.is_organization_new_or_returning_12m
 
     from
         revenue_org_date_spine as rods
