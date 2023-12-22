@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'payroll_event_id',
     schema = 'payroll',
-    tags = ['hourly']
+    tags = ['hourly'],
 ) }}
 
 with calendar as (
@@ -203,6 +203,8 @@ final as (
         calendar.is_soft_gp_enabled,
         calendar.is_first_parallel_cycle,
         calendar.is_first_regular_cycle,
+        scheduled_publish.is_active as has_active_autopublish_setting,
+        coalesce(scheduled_publish.published_at is not null, true) as is_auto_published,
 
 
         -- Dates
@@ -231,8 +233,7 @@ final as (
         calendar.first_payslip_published_at,
         coalesce(calendar.last_payslip_published_at, scheduled_publish.published_at) as last_payslip_published_at,
         scheduled_publish.published_at as auto_published_at,
-        coalesce(scheduled_publish.published_at is not null, true) as is_auto_published
-
+        scheduled_publish.created_at as auto_publish_created_at
 
     from calendar
         left join calendar_comparison

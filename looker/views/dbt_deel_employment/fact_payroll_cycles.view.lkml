@@ -123,6 +123,18 @@ view: fact_payroll_cycles {
     description: "Number of employments in that cycle with recurring items"
   }
 
+  dimension: has_active_autopublish_setting {
+    type: yesno
+    sql: ${TABLE}.has_active_autopublish_setting ;;
+    description: "Boolean for if cycle has an active autopublish setting related to it."
+  }
+
+  dimension: is_auto_published {
+    type: yesno
+    sql: ${TABLE}.is_auto_published ;;
+    description: "Boolean for if cycle was published using auto publish setting."
+  }
+
   dimension: total_recurring_items {
     type: number
     sql: ${TABLE}.total_recurring_items ;;
@@ -388,6 +400,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_submission_date ;;
     description: "Deadline for client to submit client payroll report"
+    group_label: "Payroll Expected Timestamps"
   }
 
   dimension_group: expected_payroll_publishing {
@@ -404,6 +417,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_publishing_date ;;
     description: "Deadline for PRM to publish payroll package"
+    group_label: "Payroll Expected Timestamps"
   }
 
   dimension_group: expected_payroll_approval {
@@ -420,6 +434,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_approval_date ;;
     description: "Deadline for client to approve payroll package"
+    group_label: "Payroll Expected Timestamps"
   }
 
   dimension_group: expected_payroll_funding {
@@ -436,6 +451,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_funding_date ;;
     description: "Deadline for client to fund Deel"
+    group_label: "Payroll Expected Timestamps"
   }
 
   dimension_group: expected_payment_receipt {
@@ -452,6 +468,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payment_receipt_date ;;
     description: "Deadline for receipt of client funds"
+    group_label: "Payroll Expected Timestamps"
   }
 
   dimension_group: expected_payslips_published {
@@ -468,6 +485,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payslips_published_date ;;
     description: "Deadline for PRM to publish employee payslips"
+    group_label: "Payroll Expected Timestamps"
   }
 
   dimension_group: expected_pay {
@@ -484,6 +502,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_pay_date ;;
     description: "Deadline for paying the contractor"
+    group_label: "Payroll Expected Timestamps"
   }
 
   dimension_group: payroll_event_created {
@@ -500,6 +519,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.payroll_event_created_at ;;
     description: "Timestamp to identify when the payroll event was created"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: cycle_lock {
@@ -532,6 +552,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.first_payroll_submitted_at ;;
     description: "First date the client submitted the payroll report"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: last_payroll_submitted {
@@ -548,6 +569,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.last_payroll_submitted_at ;;
     description: "Last date the client submitted the payroll report"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: first_payroll_prm_uploaded {
@@ -564,6 +586,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.first_payroll_prm_uploaded_at ;;
     description: "First date the PRM uploaded G2N and Payslips files. For offcyles and parallel events the payslips file is not mandatory"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: last_payroll_prm_uploaded {
@@ -580,6 +603,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.last_payroll_prm_uploaded_at ;;
     description: "Last date the PRM uploaded G2N and Payslips files. For offcyles and parallel events the payslips file is not mandatory"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: first_payroll_published {
@@ -596,6 +620,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.first_payroll_published_at ;;
     description: "First date the PRM published the payroll package on GP Cycle View"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: last_payroll_published {
@@ -612,6 +637,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.last_payroll_published_at ;;
     description: "Last date the PRM  published the payroll package on GP Cycle View"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: first_payroll_approved {
@@ -628,6 +654,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.first_payroll_approved_at ;;
     description: "First date the client approved the payroll event"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: last_payroll_approved {
@@ -644,6 +671,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.last_payroll_approved_at ;;
     description: "Last date the client approved the payroll event"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: calendar_updated {
@@ -660,6 +688,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.calendar_updated_at ;;
     description: ""
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: first_payslip_published {
@@ -676,6 +705,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.first_payslip_published_at ;;
     description: "After a payroll is closed, this is the first timestamp of when the payslip has been published on entity + cycle level"
+    group_label: "Payroll Timestamps"
   }
 
   dimension_group: last_payslip_published_at {
@@ -692,8 +722,42 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.last_payslip_published_at ;;
     description: "After a payroll is closed, this is the last timestamp of when the payslip has been published on entity + cycle level"
+    group_label: "Payroll Timestamps"
   }
 
+  dimension_group: auto_published_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.auto_published_at ;;
+    description: "Timestamp for when the auto publish action occurred for the payslip on entity + cycle level"
+    group_label: "Auto-Publish Timestamps"
+  }
+
+  dimension_group: auto_publish_created_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.auto_publish_created_at ;;
+    description: "Timestamp for when the auto publish action was created for the payslip on entity + cycle level"
+    group_label: "Auto-Publish Timestamps"
+  }
 
 #}
 
