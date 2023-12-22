@@ -234,7 +234,28 @@ jira_previous_6_months as ( -- for each org get previous 6 months worth of jira 
     group by 1
 ),
 
-vitally_notes as ( -- grab vitally notes data per org for each 90 days,120 days,150 days, 180 days interval. The types we care about are Moving to own entity| Contraction | Client Escalation.
+vitally_notes_entity_escalation as ( -- grab Moving to own entity & Client Escalation vitally notes data per org for each 90 days,120 days,150 days, 180 days interval.
+    select
+        accounts.organization_id,
+        notes.created_at as note_created_at,
+        notes.category_id as note_category_id,
+        case
+            when notes.category_id = '0a867b59-ed1f-439a-8d1b-86f262b380a4' then 'Moving to own entity'
+            else 'Client Escalation'
+        end as note_category_name,
+        notes.subject as note_subject,
+        case
+            when notes.category_id = '0a867b59-ed1f-439a-8d1b-86f262b380a4' then notes.traits['vitally.custom.csmContext']::varchar
+            else notes.traits['vitally.custom.problemDescription']::varchar
+        end as note_description
+    from {{ ref('vitally_api_notes') }} as notes
+        left join {{ ref('vitally_accounts_api') }} as accounts
+            on notes.accountid = accounts.account_id
+    -- category id represent Moving to own entity & Client Escalation
+    where note_category_id in ('0a867b59-ed1f-439a-8d1b-86f262b380a4', 'e72cab9b-af9e-4f97-945d-81312001e299')
+),
+
+vitally_notes_contraction as ( -- grab contraction vitally notes data per org for each 90 days,120 days,150 days, 180 days interval.
     select
         organization_id,
         note_created_at,
@@ -243,17 +264,25 @@ vitally_notes as ( -- grab vitally notes data per org for each 90 days,120 days,
         note_subject,
         note_description
     from {{ ref('vitally_notes_api') }}
-    -- category id represent Moving to own entity | Contraction | Client Escalation
-    where note_category_id in ('0a867b59-ed1f-439a-8d1b-86f262b380a4', 'bffe9043-761e-4ed6-bf84-37f63fd666df', 'e72cab9b-af9e-4f97-945d-81312001e299')
+    -- category id represent Contraction
+    where note_category_id = 'bffe9043-761e-4ed6-bf84-37f63fd666df'
+),
+
+unioned_vitally_notes as ( -- all vitally notes for all requested categories i.e. Moving to own entity | Contraction | Client Escalation. We either use csm_context/note_description/problem_description for note_description
+    select *
+    from vitally_notes_entity_escalation
+    union all
+    select *
+    from vitally_notes_contraction
 ),
 
 vitally_notes_previous_3_months as ( -- for each org get previous 3 months worth of vitally notes data based on 1st day of current month.
     select
         organization_id,
-        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_3_month_category_names,
-        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_3_month_subjects,
-        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_3_month_descriptions
-    from vitally_notes
+        listagg(distinct note_category_name, '; ') as note_3_month_category_names,
+        listagg(distinct note_subject, '; ') as note_3_month_subjects,
+        listagg(distinct note_description, '; ') as note_3_month_descriptions
+    from unioned_vitally_notes
     where note_created_at between date_trunc('month', current_date()) - interval '3 Months' and current_date()
     group by 1
 ),
@@ -261,10 +290,10 @@ vitally_notes_previous_3_months as ( -- for each org get previous 3 months worth
 vitally_notes_previous_4_months as (
     select
         organization_id,
-        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_4_month_category_names,
-        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_4_month_subjects,
-        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_4_month_descriptions
-    from vitally_notes
+        listagg(distinct note_category_name, '; ') as note_4_month_category_names,
+        listagg(distinct note_subject, '; ') as note_4_month_subjects,
+        listagg(distinct note_description, '; ') as note_4_month_descriptions
+    from unioned_vitally_notes
     where note_created_at between date_trunc('month', current_date()) - interval '4 Months' and current_date()
     group by 1
 ),
@@ -272,10 +301,10 @@ vitally_notes_previous_4_months as (
 vitally_notes_previous_5_months as (
     select
         organization_id,
-        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_5_month_category_names,
-        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_5_month_subjects,
-        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_5_month_descriptions
-    from vitally_notes
+        listagg(distinct note_category_name, '; ') as note_5_month_category_names,
+        listagg(distinct note_subject, '; ') as note_5_month_subjects,
+        listagg(distinct note_description, '; ') as note_5_month_descriptions
+    from unioned_vitally_notes
     where note_created_at between date_trunc('month', current_date()) - interval '5 Months' and current_date()
     group by 1
 ),
@@ -283,10 +312,10 @@ vitally_notes_previous_5_months as (
 vitally_notes_previous_6_months as ( -- for each org get previous 6 months worth of vitally notes data based on 1st day of current month
     select
         organization_id,
-        coalesce(nullif(listagg(distinct note_category_name, '; '), ''), 'Empty Category') as note_6_month_category_names,
-        coalesce(nullif(listagg(distinct note_subject, '; '), ''), 'Empty Note Subject') as note_6_month_subjects,
-        coalesce(nullif(listagg(distinct note_description, '; '), ''), 'Empty Note Description') as note_6_month_descriptions
-    from vitally_notes
+        listagg(distinct note_category_name, '; ') as note_6_month_category_names,
+        listagg(distinct note_subject, '; ') as note_6_month_subjects,
+        listagg(distinct note_description, '; ') as note_6_month_descriptions
+    from unioned_vitally_notes
     where note_created_at between date_trunc('month', current_date()) - interval '6 Months' and current_date()
     group by 1
 ),
@@ -328,18 +357,18 @@ final as (
         jira_5.count_5_month_jira_feedback,
         jira_6.count_6_month_jira_esc,
         jira_6.count_6_month_jira_feedback,
-        vitally_3.note_3_month_category_names,
-        vitally_3.note_3_month_subjects,
-        vitally_3.note_3_month_descriptions,
-        vitally_4.note_4_month_category_names,
-        vitally_4.note_4_month_subjects,
-        vitally_4.note_4_month_descriptions,
-        vitally_5.note_5_month_category_names,
-        vitally_5.note_5_month_subjects,
-        vitally_5.note_5_month_descriptions,
-        vitally_6.note_6_month_category_names,
-        vitally_6.note_6_month_subjects,
-        vitally_6.note_6_month_descriptions
+        coalesce(vitally_3.note_3_month_category_names, 'Empty Category') as note_3_month_category_names,
+        coalesce(vitally_3.note_3_month_subjects, 'Empty Note Subject') as note_3_month_subjects,
+        coalesce(vitally_3.note_3_month_descriptions, 'Empty Note Description') as note_3_month_descriptions,
+        coalesce(vitally_4.note_4_month_category_names, 'Empty Category') as note_4_month_category_names,
+        coalesce(vitally_4.note_4_month_subjects, 'Empty Note Subject') as note_4_month_subjects,
+        coalesce(vitally_4.note_4_month_descriptions, 'Empty Note Description') as note_4_month_descriptions,
+        coalesce(vitally_5.note_5_month_category_names, 'Empty Category') as note_5_month_category_names,
+        coalesce(vitally_5.note_5_month_subjects, 'Empty Note Subject') as note_5_month_subjects,
+        coalesce(vitally_5.note_5_month_descriptions, 'Empty Note Description') as note_5_month_descriptions,
+        coalesce(vitally_6.note_6_month_category_names, 'Empty Category') as note_6_month_category_names,
+        coalesce(vitally_6.note_6_month_subjects, 'Empty Note Subject') as note_6_month_subjects,
+        coalesce(vitally_6.note_6_month_descriptions, 'Empty Note Description') as note_6_month_descriptions
 
     from ic_eor_offboarding_org_revenue as offboard
         left join organization_csm as org_csm
