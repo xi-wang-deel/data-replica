@@ -1,9 +1,9 @@
--- fact_entities_activity.sql
+-- fact_payroll_entities_activity.sql
 
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    unique_key = '_surrogate_key',
+    unique_key = 'unique_key',
     schema = 'payroll',
     tags = ['hourly']
 ) }}
@@ -31,7 +31,7 @@ entities_with_payroll as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'ewp.payroll_event_id']) }} as _surrogate_key,
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'ewp.payroll_event_id']) }} as unique_key,
         ewp.payroll_legal_entity_id,
         ewp.payroll_event_id,
 

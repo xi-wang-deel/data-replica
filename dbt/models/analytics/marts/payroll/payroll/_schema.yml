@@ -1116,7 +1116,7 @@ models:
         description: |
           {{ doc("deel_employment__payroll_settings__updated_at") }}
 
-  - name: fact_entities_activity
+  - name: fact_payroll_entities_activity
     description: |
       Data Owner: Joao Ducatti
       Slack Channel ID: C05BGTUMZ9Q
@@ -1126,9 +1126,9 @@ models:
       Table with count of active entities per day. 
 
     columns:
-      - name: _surrogate_key
+      - name: unique_key
         description: |
-          Primary key. Concatenation of payroll_event_id and date
+          Primary key. Concatenation of payroll_event_id and calendar date
         tests:
           - unique
           - not_null
