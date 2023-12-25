@@ -19,4 +19,6 @@ select
 from 
     {{ source('deel_public', 'payslipapprovals') }}
 
+where _fivetran_deleted = false
+
 {% endsnapshot %}
