@@ -960,21 +960,21 @@ view: paid_marketing_performance {
   measure: engagement_rate {
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_1
+    value_format_name: percent_2
     sql: ${d_platform_engagements}/NULLIF(${d_impressions},0) ;;
   }
 
   measure: video_view_rate {
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_1
+    value_format_name: percent_2
     sql: ${d_platform_video_views}/NULLIF(${d_impressions},0) ;;
   }
   measure: 75_video_view_rate {
     label: "75% Video View Rate"
     type:  number
     group_label: "Ratios"
-    value_format_name: percent_1
+    value_format_name: percent_2
     sql: ${d_platform_video_views_75}/NULLIF(${d_impressions},0) ;;
   }
 
@@ -1023,7 +1023,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_clicks}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: prospect_created_to_mql {
@@ -1031,7 +1031,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_num_prospects}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_swl {
@@ -1039,7 +1039,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_demo_occurred {
@@ -1047,7 +1047,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: sqo_to_closed_won {
@@ -1055,7 +1055,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_sqo {
@@ -1063,7 +1063,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: demo_occurred_to_sqo {
@@ -1071,7 +1071,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo_occurred}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: swl_to_sqo {
@@ -1079,7 +1079,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_working}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_closed_won {
@@ -1087,7 +1087,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: demo_occurred_to_closed_won {
@@ -1095,7 +1095,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_demo_occurred}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: touchpoint_to_swl {
@@ -1103,7 +1103,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_touchpoints}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: touchpoint_to_sqo {
@@ -1111,7 +1111,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_touchpoints}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: download_to_swl {
@@ -1119,7 +1119,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_downloads}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: download_to_sqo {
@@ -1127,7 +1127,7 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_downloads}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 #}
 #}

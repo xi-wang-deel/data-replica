@@ -33,11 +33,19 @@ view: attribution {
     sql: ${utm_source} in ('quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','sales_gmail','braze','zigzaghr','mtsprout','hrpraktijk','chronl','paperjam','thenextweb','clearbit','outbrain','taboola','yahoo-ads','ooh','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','infuse-media','sourceforge','madison-logic','demand-works','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','selecthub','techno-advice','prospectpath','bing','blind-ads','gated_assets','external_invoice','raconteur','20vc','thestartuppodcast','hemispheres','accountingtoday','build-raise-scale','caliberhr','caotrends','cashnut','ceotrends','cfotrends','cfobrew','cooupdate','dch','digitalworkplacetrends','eemagazine','employeeexperiencepro','entbusinessnews','enterprisewebpro','ere','failory','franchisemagazine','future-of-work-essentials','hitechedge','houcks','hrci','hrdive','hr-morning','hr-nz','hr-brew','hr-grapevine','hrm','hrpronews','hrreview','human-times','inside.com','insideoffice','internalcommspro','owler','paved','personnel-today','pitch-club','pitchwall','remoteworkingtrends','sifted','slidebean','smartbriefcfos','talentinsights','techround','trendsvc','entrepreneur','fintechnext','founderspass','hrcom','nedonboard','planetcompliance','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','partnership','hosted-deel-event','partner','in-app','self-signup','slack') ;;
   }
 
-  dimension: is_paid_medium_source {
+  dimension: is_paid_medium {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
     type: yesno
     sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') ;;
+  }
+
+  dimension: is_content_cost_reported_paid_medium_source {
+    group_label: "UTM Parameters"
+    description: "Filter to check if cost of content of a medium/source is reported on paid marketing performance explore."
+    type: yesno
+    sql: ${utm_medium} in ('paid-social','paid-listicle','sponsored-newsletter','display','sponsored-post','paid-lead-buy','paid-content-syndication')
+      and ${utm_source} in ('linkedin','facebook','quora','selectsoftwarereviews','tiktok','hr-brew','producthunt','techno-advice','hrpronews','recruiterslineup','hrdive','cfotrends','cfobrew','paved','ceotrends','shortlister','cooupdate','entrepreneur','remoteworkingtrends','entbusinessnews','hr-grapevine','sifted','selecthub','employeeexperiencepro','inc-this-morning','hrci','insideoffice','digitalworkplacetrends','peoplemanagingpeople','human-times','personnel-today','planetcompliance','caotrends','enterprisewebpro','emergingtechupdate','accountingtoday','fintechupdate','ere','internalcommspro','houcks','prospectpath','nedonboard','trendsvc','future-of-work-essentials','techround','slidebean','franchisemagazine','founderspass','failory','refind','fintechnext','build-raise-scale','remotive','eemagazine','builttosellnews','talentinsights','founder-pass','ee-magazine','pitchwall','demand-works','pitch-club','cashnut');;
   }
 
   dimension: utm_medium_paid_nonpaid_group {
@@ -1248,7 +1256,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_num_prospects}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_swl {
@@ -1256,7 +1264,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_demo {
@@ -1264,7 +1272,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: swl_to_demo {
@@ -1272,7 +1280,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo} / nullif(${d_num_sales_working}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: demo_to_sqo {
@@ -1280,7 +1288,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: sqo_to_closed_won {
@@ -1288,7 +1296,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_sqo {
@@ -1296,7 +1304,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: swl_to_sqo {
@@ -1304,7 +1312,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_working}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: mql_to_closed_won {
@@ -1312,7 +1320,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 
   measure: demo_to_closed_won {
@@ -1320,7 +1328,7 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_demo}, 0) ;;
-    value_format_name: percent_1
+    value_format_name: percent_2
   }
 #}
 
