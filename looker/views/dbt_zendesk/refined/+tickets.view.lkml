@@ -605,7 +605,10 @@ view: +tickets {
 
   dimension: hours_to_solve_excluding_onhold {
     type: number
-    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) ;;
+    sql: case when(1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) >=0)
+          then (1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0))
+          else 0
+          end;;
     group_label: "Processing times"
     description: "Hs between ticket Creation & Solved excluding onhold status"
   }
@@ -613,7 +616,10 @@ view: +tickets {
   dimension: hours_to_solve_excluding_onhold_and_pending {
     label: "DPT - Hours to solve excluding onhold and pending"
     type: number
-    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) ;;
+    sql: case when( 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
+          then ( 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
+          else 0
+          end;;
     group_label: "Processing times"
     description: "Hs between ticket Creation & Solved excluding onhold & pending status"
   }
@@ -621,7 +627,10 @@ view: +tickets {
   dimension: hours_to_solve_excluding_pending {
     label: "TPT - Hours to solve excluding pending"
     type: number
-    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) ;;
+    sql: case when(1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
+          then (1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
+          else 0
+          end;;
     group_label: "Processing times"
     description: "Hs between ticket Creation & Solved excluding pending status"
   }
@@ -3095,7 +3104,9 @@ view: +tickets {
 
   measure: avg_hours_to_solve_excluding_onhold_and_pending {
     type: average
+    group_label: "Time to Solve excluding onhold and pending (TPT)"
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
+    filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "Average hours from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
@@ -3103,10 +3114,24 @@ view: +tickets {
 
   measure: median_hours_to_solve_excluding_onhold_and_pending {
     type: median
+    label: "Median(P50) Hours to solve excluding onhold and pending"
+    group_label: "Time to Solve excluding onhold and pending (TPT)"
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
+    filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "Median hours from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
+  }
+
+  measure: p90_hours_to_solve_excluding_onhold_and_pending {
+    type: percentile
+    percentile: 90
+    label: "P90 Hours to solve excluding onhold and pending"
+    group_label: "Time to Solve excluding onhold and pending (TPT)"
+    sql: ${hours_to_solve_excluding_onhold_and_pending};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+    description: "90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
   }
 
   measure: my_avg_days_to_solve {
@@ -5163,7 +5188,8 @@ view: +tickets {
       minutes_seconds_to_first_assigment,
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
-      hours_minutes_seconds_to_solve
+      hours_minutes_seconds_to_solve,
+      avg_hours_to_solve_excluding_onhold_and_pending
 
     ]
   }

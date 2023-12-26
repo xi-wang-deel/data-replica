@@ -41,30 +41,36 @@ view: deposit_liabilities {
 
   dimension: deposits_liability_key {
     type: string
+    group_label: " IDs"
+    primary_key: yes
     sql: ${TABLE}.deposits_liability_key ;;
     description: "Surrogate key generated from contract_id and invoice_id"
   }
 
   dimension: contract_id {
     type: number
+    group_label: " IDs"
     sql: ${TABLE}.contract_id ;;
     description: "Numerical contract D from Deel platform"
   }
 
   dimension: contract_oid {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.contract_oid ;;
     description: "Hashed ID for the contract, used on Deel Platform"
   }
 
   dimension: invoice_id {
     type: number
+    group_label: " IDs"
     sql: ${TABLE}.invoice_id ;;
     description: "Invoice ID from deel public invoices"
   }
 
   dimension: hourly_report_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.hourly_report_id ;;
     description: ""
   }
@@ -88,19 +94,21 @@ view: deposit_liabilities {
   }
 
   dimension: invoice_amount {
-    type: string
+    type: number
     sql: ${TABLE}.invoice_amount ;;
     description: "transactional value"
   }
 
   dimension: organization_id  {
-    type: string
+    type: number
+    group_label: " IDs"
     sql: ${TABLE}.organization_id ;;
     description: "organization id"
   }
 
   dimension: legal_entity_id {
-    type: string
+    type: number
+    group_label: " IDs"
     sql: ${TABLE}.legal_entity_id ;;
     description: "legal entity id"
   }
@@ -124,19 +132,19 @@ view: deposit_liabilities {
   }
 
   dimension: payment_amount  {
-    type: string
+    type: number
     sql: ${TABLE}.payment_amount ;;
     description: "transactional amount of payment"
   }
 
   dimension: fx_rate {
-    type: string
+    type: number
     sql: ${TABLE}.fx_rate ;;
     description: "fx rate generated on a daily basis from int_forex model"
   }
 
   dimension: amount_usd {
-    type: string
+    type: number
     sql: ${TABLE}.invoice_amount_usd_todays_fx_rate ;;
     description: "invoice amount converted to USD amount based current daily forex rates"
   }
@@ -171,58 +179,6 @@ view: deposit_liabilities {
   measure: count {
     hidden: no
     type: count
-    drill_fields: [detail*]
-  }
-
-  measure: sum_amount_lc {
-    type: sum
-    sql: ${TABLE}.invoice_amount;;
-    description: "transactional value in local currency"
-    value_format_name: million_thousand_value_format
-    drill_fields: [detail*]
-  }
-
-  measure: sum_amount_usd {
-    type: sum
-    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
-    description: "transactional value in USD calculated with current daily fx rates"
-    value_format_name: million_thousand_value_format
-    drill_fields: [detail*]
-  }
-
-  measure: sum_deposit_amount_lc {
-    type: sum
-    filters: [transaction_type: "deposit"]
-    sql: ${TABLE}.invoice_amount;;
-    description: "sum_deposit_amount in contract currency"
-    value_format_name: million_thousand_value_format
-    drill_fields: [detail*]
-  }
-
-  measure: sum_refund_amount_lc {
-    type: sum
-    filters: [transaction_type: "refund"]
-    sql: ${TABLE}.invoice_amount;;
-    description: "sum_refund_amount in contract currency"
-    value_format_name: million_thousand_value_format
-    drill_fields: [detail*]
-  }
-
-  measure: sum_deposit_amount_usd {
-    type: sum
-    filters: [transaction_type: "deposit"]
-    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
-    description: "sum_deposit_amount converted to USD with daily rates"
-    value_format_name: million_thousand_value_format
-    drill_fields: [detail*]
-  }
-
-  measure: sum_refund_amount_usd {
-    type: sum
-    filters: [transaction_type: "refund"]
-    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
-    description: "sum_refund_amount converted to USD with daily rates"
-    value_format_name: negative_million_thousand_value_format
     drill_fields: [detail*]
   }
 

@@ -2,6 +2,50 @@ view: contractor_balances {
   sql_table_name: "DBT_FINANCE"."CONTRACTOR_BALANCES"
     ;;
 
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'Henrique Akio' ;;
+## Created date: 2023/12/26;;
+## Updated date: 2023/12/26;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+  set: details {
+    fields: [
+      profile_id,
+      transaction_id,
+      transaction_type,
+      transaction_currency,
+      amount_local_currency,
+      amount_usd,
+      cumulative_sum_amount_local_currency,
+      cumulative_sum_amount_usd,
+      negative_local_currency_balance_occurrence_counter,
+      is_current_balance,
+      is_contractor_blocked,
+      created_time
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+
   dimension: admin_link_to_profile {
     type: string
     sql: ${TABLE}."ADMIN_LINK_TO_PROFILE" ;;
@@ -103,6 +147,7 @@ view: contractor_balances {
 
   dimension: profile_id {
     type: number
+    group_label: " IDs"
     sql: ${TABLE}."PROFILE_ID" ;;
   }
 
@@ -113,6 +158,7 @@ view: contractor_balances {
 
   dimension: transaction_id {
     type: number
+    group_label: " IDs"
     sql: ${TABLE}."TRANSACTION_ID" ;;
   }
 
@@ -121,42 +167,17 @@ view: contractor_balances {
     sql: ${TABLE}."TRANSACTION_TYPE" ;;
   }
 
-
-
-
-############
-#---SETS---#
-############
-
-  set: details {
-    fields: [
-      profile_id,
-      transaction_id,
-      transaction_type,
-      transaction_currency,
-      amount_local_currency,
-      amount_usd,
-      cumulative_sum_amount_local_currency,
-      cumulative_sum_amount_usd,
-      negative_local_currency_balance_occurrence_counter,
-      is_current_balance,
-      is_contractor_blocked,
-      created_time
-    ]
-  }
+#}
 
 ##################
-#    MEASURES    #
+#----MEASURES----#
 ##################
 
+#{
   measure: count {
     type: count
     drill_fields: [details*]
   }
+#}
 
-  measure: count_distinct_profiles {
-    type: count_distinct
-    sql: ${profile_id} ;;
-    drill_fields: [details*]
-  }
 }

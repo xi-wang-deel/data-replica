@@ -9,7 +9,7 @@ view: intercompany_transactions {
 
 ## Owner:'AARON_HOCKEY' ;;
 ## Created date:10/26/23;;
-## Updated date:10/26/23;;
+## Updated date:12/26/23;;
 ## Description:'Data Owner: Aaron Hockey, Connectivity & Fintech Team\nSlack Channel ID: C05BE04PLTF\n\nDescription: Capturing the movement of money between deel owned entities\n';;
 
 #}
@@ -19,11 +19,6 @@ view: intercompany_transactions {
 ##################
 
 #{
-
-  set: detail {
-    fields: [
-    ]
-  }
 
 #}
 
@@ -35,18 +30,21 @@ view: intercompany_transactions {
 
   dimension: intercompany_transaction_id {
     type: string
+    group_label: " IDs"
     sql: ${TABLE}.intercompany_transaction_id ;;
     description: "surrogate key for intercompany id - this is made up of buyer.buyer_tms_transaction_id', 'reciever.receiver_tms_transaction_id','buyer.created_at"
   }
 
   dimension: buyer_tms_transaction_id {
     type: number
+    group_label: " IDs"
     sql: ${TABLE}.buyer_tms_transaction_id ;;
     description: "financial transaction id from buyer side of transactions"
   }
 
   dimension: receiver_tms_transaction_id {
     type: number
+    group_label: " IDs"
     sql: ${TABLE}.receiver_tms_transaction_id ;;
     description: "financial transaction id from receiver side of transactions  "
   }
@@ -130,49 +128,49 @@ view: intercompany_transactions {
   }
 
   dimension: buyer_amount {
-    type: string
+    type: number
     sql: ${TABLE}.buyer_amount ;;
     description: "buyer amount"
   }
 
   dimension: buyer_amount_usd {
-    type: string
+    type: number
     sql: ${TABLE}.buyer_amount_usd ;;
     description: "buyer amount in USD"
   }
 
   dimension: receiver_amount {
-    type: string
+    type: number
     sql: ${TABLE}.receiver_amount ;;
     description: "receiver amount"
   }
 
   dimension: receiver_amount_usd {
-    type: string
+    type: number
     sql: ${TABLE}.receiver_amount_usd ;;
     description: "recevier amount in USD"
   }
 
   dimension: buyer_fixed_fee_lc {
-    type: string
+    type: number
     sql: ${TABLE}.buyer_fixed_fee_lc ;;
     description: ""
   }
 
   dimension: buyer_fixed_fee_usd {
-    type: string
+    type: number
     sql: ${TABLE}.buyer_fixed_fee_usd ;;
     description: ""
   }
 
   dimension: receiver_fixed_fee_lc {
-    type: string
+    type: number
     sql: ${TABLE}.receiver_fixed_fee_lc ;;
     description: ""
   }
 
   dimension: receiver_fixed_fee_usd {
-    type: string
+    type: number
     sql: ${TABLE}.receiver_fixed_fee_usd ;;
     description: ""
   }
@@ -184,49 +182,49 @@ view: intercompany_transactions {
   }
 
   dimension: tms_live_rate_buyer_currency_usd {
-    type: string
+    type: number
     sql: ${TABLE}.tms_live_rate_buyer_currency_usd ;;
     description: ""
   }
 
   dimension: tms_live_rate_receiver_currency_usd {
-    type: string
+    type: number
     sql: ${TABLE}.tms_live_rate_receiver_currency_usd ;;
     description: ""
   }
 
   dimension: tms_live_rate_buyer_receiver {
-    type: string
+    type: number
     sql: ${TABLE}.tms_live_rate_buyer_receiver ;;
     description: ""
   }
 
   dimension: conversion_fx_impact_receiver_lc {
-    type: string
+    type: number
     sql: ${TABLE}.conversion_fx_impact_receiver_lc ;;
     description: ""
   }
 
   dimension: conversion_fx_impact_receiver_usd {
-    type: string
+    type: number
     sql: ${TABLE}.conversion_fx_impact_receiver_usd ;;
     description: ""
   }
 
   dimension: recalculated_provider_fx_rate {
-    type: string
+    type: number
     sql: ${TABLE}.recalculated_provider_fx_rate ;;
     description: ""
   }
 
   dimension: total_costs_usd {
-    type: string
+    type: number
     sql: ${TABLE}.total_costs_usd ;;
     description: ""
   }
 
   dimension: unrec_amount_usd {
-    type: string
+    type: number
     sql: ${TABLE}.unrec_amount_usd ;;
     description: ""
   }
@@ -271,44 +269,8 @@ view: intercompany_transactions {
 #{
 
   measure: count {
-    hidden: no
+    hidden: yes
     type: count
-    drill_fields: [detail*]
-  }
-
-  measure: sum_buyer_fixed_fee_usd {
-    type: sum
-    description: "collection of all buyer fixed fees costs in USD, aggregated as a sum"
-    sql: ${buyer_fixed_fee_usd} ;;
-    value_format_name: currency_value_format
-  }
-
-  measure: sum_receiver_fixed_fee_usd {
-    type: sum
-    description: "collection of all receiver fixed fees costs in USD, aggregated as a sum"
-    sql: ${receiver_fixed_fee_usd} ;;
-    value_format_name: currency_value_format
-  }
-
-  measure: sum_total_cost_usd {
-    type: sum
-    description: "aggregated sum of all costs included in transactions in USD"
-    sql: ${total_costs_usd} ;;
-    value_format_name: currency_value_format
-  }
-
-  measure: sum_unreconciled_amount_usd {
-    type: sum
-    description: "aggregated sum of all unreconciled amounts in USD"
-    sql: ${unrec_amount_usd} ;;
-    value_format_name: currency_value_format
-  }
-
-  measure: sum_conversion_fx_impact_receiver_usd {
-    type: sum
-    description: "aggreagated fx conversion impact cost in USD"
-    sql: ${conversion_fx_impact_receiver_usd} ;;
-    value_format_name: currency_value_format
   }
 
 #}
