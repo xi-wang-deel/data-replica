@@ -620,6 +620,12 @@ view: tickets{
     description: "SLA Name assigned to Agent Work Time metric"
   }
 
+  dimension: requester_wait_time_sla_name {
+    type: string
+    sql: ${TABLE}.requester_wait_time_sla_name ;;
+    description: "SLA Name assigned to Requester Wait Time metric"
+  }
+
   dimension: first_reply_time_sla_name {
     type: string
     sql: ${TABLE}.first_reply_time_sla_name ;;
