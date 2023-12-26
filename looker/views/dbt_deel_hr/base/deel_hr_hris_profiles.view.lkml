@@ -159,6 +159,34 @@ view: deel_hr_hris_profiles {
     that is not only a shield contract or not only an eor contract that is not equity enabled profile"
   }
 
+  dimension: misclassification_status {
+    type: string
+    group_label: "Profile misclassification status"
+    sql: ${TABLE}.missclassification_status ;;
+    description: "Status of misclassification"
+  }
+
+  dimension: misclassification_assessment_result {
+    type: string
+    group_label: "Profile misclassification status"
+    sql: ${TABLE}.misclassification_assessment_result ;;
+    description: "Assesment result of misclassification"
+  }
+
+  dimension: is_hris_profile_misclass_assesment_eligible {
+    type: yesno
+    group_label: "Profile misclassification status"
+    sql: ${TABLE}.is_hris_profile_misclass_assesment_eligible ;;
+    description: "Boolean retuns true if hris profile has at least 1 active IC contract attach to it doesn't have shield or premium"
+  }
+
+  dimension: has_misclassification_assessment {
+    type: yesno
+    group_label: "Profile misclassification status"
+    sql: ${TABLE}.has_misclassification_assessment ;;
+    description: "Boolean returns true if hris profile has a misclassification_assessment"
+  }
+
   dimension: date_of_birth {
     hidden: yes
     type: date

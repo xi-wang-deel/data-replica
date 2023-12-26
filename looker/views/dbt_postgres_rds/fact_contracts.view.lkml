@@ -82,6 +82,14 @@ view: fact_contracts {
     sql: ${TABLE}."HAS_WORK_VISA" ;;
   }
 
+  dimension: has_misclassification_signal {
+    type: yesno
+    group_label: "Contract Derived"
+    sql: ${TABLE}."has_misclassification_signal" ;;
+    description: "Boolean returns true if hris profile has a misclassification_assessment"
+  }
+
+
   dimension: has_mobility_management_fee_subscription {
     type: yesno
     sql: ${TABLE}."has_mobility_management_fee_subscription" ;;
@@ -145,6 +153,24 @@ view: fact_contracts {
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;
+  }
+
+  dimension_group: latest_misclassification_signal_created_at {
+    type: time
+    group_label: "Contract Derived"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    description: "Timestamp for the latest misclassification singal"
+    sql: CAST(${TABLE}."LATEST_MISCLASSIFICATION_ASSESSMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: people_list_status {
