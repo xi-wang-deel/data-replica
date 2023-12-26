@@ -40,6 +40,22 @@ view: +fact_payroll_cycles {
     sql: ${hours_between_submitted_to_prm_uploaded}+${hours_between_prm_uploaded_to_published}+${hours_between_published_to_approved} ;;
   }
 
+  dimension: hours_between_expected_to_submitted {
+    type: number
+    value_format_name: decimal_0
+    group_label: "Payroll Date Diff"
+    description: "Difference in hours between the client expected submission date from payroll calendar and the date the client actually submitted the payroll event"
+    sql: datediff(hour, ${expected_payroll_submission_date}, ifnull(${first_payroll_submitted_date},current_date())) ;;
+  }
+
+  dimension: days_between_expected_to_submitted {
+    type: number
+    value_format_name: decimal_0
+    group_label: "Payroll Date Diff"
+    description: "Difference in days between the client expected submission date from payroll calendar and the date the client actually submitted the payroll event"
+    sql: ${hours_between_expected_to_submitted}/24 ;;
+  }
+
 #########################
 #---CUSTOM MEASURES---#
 #########################
@@ -281,6 +297,22 @@ view: +fact_payroll_cycles {
     value_format_name: decimal_2
     group_item_label: "Metrics for Employee Recurring Items"
 
+  }
+
+  measure: avg_hours_between_expected_to_submitted {
+    type: average
+    group_label: "Metrics for delta times"
+    value_format_name: decimal_1
+    description: "Average hours between a payroll expected submission and being actually submitted by client"
+    sql: ${hours_between_expected_to_submitted} ;;
+  }
+
+  measure: avg_days_between_expected_to_submitted {
+    type: average
+    group_label: "Metrics for delta times"
+    value_format_name: decimal_1
+    description: "Average days between a payroll expected submission and being actually submitted by client"
+    sql: ${days_between_expected_to_submitted} ;;
   }
 
 }
