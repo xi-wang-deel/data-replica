@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'payroll_event_id',
     schema = 'payroll',
-    tags = ['hourly']
+    tags = ['hourly'],
 ) }}
 
 with calendar as (
@@ -38,6 +38,18 @@ recurring_items as (
         sum(amount_recurring_items) as recurring_items_amount
     from {{ ref('fact_employee_payroll_cycles') }}
     group by 1
+),
+
+scheduled_publish as (
+    select
+        payroll_event_id,
+        legal_entity_id,
+        published_at,
+        created_at,
+        run_at,
+        is_active,
+        publishing_type
+    from {{ ref('stg_deel_public__auto_publish_settings') }}
 ),
 
 calendar_comparison as (
@@ -191,6 +203,8 @@ final as (
         calendar.is_soft_gp_enabled,
         calendar.is_first_parallel_cycle,
         calendar.is_first_regular_cycle,
+        scheduled_publish.is_active as has_active_autopublish_setting,
+        coalesce(scheduled_publish.published_at is not null, true) as is_auto_published,
 
 
         -- Dates
@@ -217,7 +231,9 @@ final as (
         calendar.last_payroll_approved_at,
         calendar.calendar_updated_at,
         calendar.first_payslip_published_at,
-        calendar.last_payslip_published_at
+        coalesce(calendar.last_payslip_published_at, scheduled_publish.published_at) as last_payslip_published_at,
+        scheduled_publish.published_at as auto_published_at,
+        scheduled_publish.created_at as auto_publish_created_at
 
     from calendar
         left join calendar_comparison
@@ -226,6 +242,8 @@ final as (
             on calendar.payroll_event_id = g2n.payroll_event_external_id
         left join recurring_items as items
             on calendar.payroll_event_id = items.payroll_event_id
+        left join scheduled_publish
+            on calendar.payroll_event_id = scheduled_publish.payroll_event_id
 )
 
 select *

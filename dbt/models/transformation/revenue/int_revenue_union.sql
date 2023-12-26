@@ -1724,7 +1724,8 @@ final as (
             'coalesce(revenue_union.team_id, prof_split.team_id)',
             'revenue_union.type',
             'revenue_union.report_id',
-            'revenue_union.amount_in_local_currency']
+            'revenue_union.amount_in_local_currency',
+            'revenue_union.organization_id']
         ) }} as revenue_key
     from
         revenue_union

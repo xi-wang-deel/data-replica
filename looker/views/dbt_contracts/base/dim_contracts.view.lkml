@@ -659,6 +659,31 @@ view: dim_contracts {
     description: "Boolean flag to identify if contract is missing job title data"
   }
 
+  dimension: has_misclassification_signal {
+    type: yesno
+    group_label: "Contract Derived"
+    sql: ${TABLE}."has_misclassification_signal" ;;
+    description: "Boolean returns true if hris profile has a misclassification_assessment"
+  }
+
+  dimension_group: latest_misclassification_signal_created_at {
+    type: time
+    group_label: "Contract Derived"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    description: "Timestamp for the latest misclassification singal"
+    sql: CAST(${TABLE}."LATEST_MISCLASSIFICATION_ASSESSMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: country_specific_check_items_done {
     type: yesno
     group_label: "Contract Derived"

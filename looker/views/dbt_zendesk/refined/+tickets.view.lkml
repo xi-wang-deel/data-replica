@@ -982,7 +982,7 @@ view: +tickets {
 # }
 
   measure: count_cx_escalated_tickets {
-    label: "Count Cx Escaled to L3"
+    label: "Count Cx Escalated to L3"
     group_label: "CX measures"
     type: count_distinct
     filters: {
@@ -1028,18 +1028,18 @@ view: +tickets {
   }
 
 
-  measure: count_cx_escalated_l1_to_l2 {
-    label: "Count CX Escalated to L3"
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_l1_to_l2
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tags 'escalated_to_payroll' or 'escalated_to_employee_exp'"
-  }
+ #measure: count_cx_escalated_l1_to_l2 {
+ #  label: "Count CX Escalated to L3"
+ #  group_label: "CX measures"
+ #  type: count_distinct
+ #  filters: {
+ #    field: is_cx_escalated_l1_to_l2
+ #    value: "Yes"
+ #  }
+ #  sql: ${id};;
+ #  drill_fields: [ticket_detail*]
+ #  description: "True if any CX tickets has any escalation tag . These tickets have any of the following tags: 'escalated_to_l2_support' or any L3 Escalation tag ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')."
+ #}
 
   measure: count_cx_l2_misescalated {
     group_label: "CX measures"
@@ -1313,15 +1313,15 @@ view: +tickets {
     description: "Percentage of tickets with CX escalated tag ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
   }
 
-  measure: cx_l1_to_l2_escalation_rate {
-    group_label: "CX measures"
-    label: "% Tickets Escalated to L3"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_cx_escalated_l1_to_l2} /nullif(${count},0) * 100 ;;
-    drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
-  }
+# measure: cx_l1_to_l2_escalation_rate {
+#   group_label: "CX measures"
+#   label: "% Tickets Escalated to L3"
+#   type: number
+#   value_format: "0.00\%"
+#   sql: 1.00 * ${count_cx_escalated_l1_to_l2} /nullif(${count},0) * 100 ;;
+#   drill_fields: [ticket_escalated_detail*]
+#   description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
+# }
 
   measure: cx_to_l2_or_l3_escalation_rate {
     group_label: "CX measures"

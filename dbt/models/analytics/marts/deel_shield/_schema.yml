@@ -415,3 +415,105 @@ models:
         description: |
           {{ doc("deel_public_wav_review_requests__updated_at") }}
 
+  - name: misclassification_assessments
+    description: |
+      Data Owner: Luiza Milene, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Billi Ramirez
+
+       This final model stores the views of misclassification assessments.
+      This table is unique by hris_profile_id and organization_id ( this means same assessment id can be updated over time)
+
+    columns:
+      - name: misclassification_assessment_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__public_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__organization_id") }}
+
+      - name: assessment_questionnaire_id
+        description: |
+         {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
+
+      - name: assessment_result
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
+
+      - name: assessment_status
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_status") }}
+
+      - name: assessment_version
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_version") }}
+
+      - name: created_at
+        description: |
+         {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_updated_at") }}
+
+      - name: ai_server_response
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__ai_server_response") }}
+
+      - name: questionnaire_answers
+        description: |
+         {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}
+
+  - name: misclassification_signals
+    description: |
+      Data Owner: Luiza Milene, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Billi Ramirez
+
+      This final model stores the views of misclassification 
+      signals, which is stored at signal_id and contract level .
+
+    columns:
+      - name: misclassification_signal_id
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__signal_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__contract_id") }}
+
+      - name: data_point
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__data_point") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
+

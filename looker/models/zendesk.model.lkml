@@ -7,7 +7,6 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 #include: "../views/dbt_zendesk/tickets.explore"
-include: "../views/dbt_alerting_system/*.view.lkml"
 include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 include: "../views/dbt_zendesk/cohere/*.view.lkml"
 include: "../views/dbt_aml/*.view.lkml"
@@ -20,7 +19,7 @@ include: "../views/dbt_playvox/*/*.view.lkml"
 #---EXPLORES---#
 ################
 
-explore: daily_alerts {}
+
 explore: zd_chatloads_per_active {
   label: "Chatloads per Active"
 }

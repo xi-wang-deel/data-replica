@@ -23,4 +23,6 @@
     from
         {{ source('deel_accounting', 'resources') }}
 
+    where _fivetran_deleted = false
+
 {% endsnapshot %}

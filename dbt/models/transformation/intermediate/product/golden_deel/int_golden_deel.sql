@@ -243,7 +243,7 @@ enrolled_benefits_per_contract as (
 misclassification_assessments_per_profile as (
     select hris_profile_id
     from {{ ref('stg_deel_public__worker_misclassification_assessments') }}
-    where assessment_created_at >= current_date() - interval '12 months'
+    where created_at >= current_date() - interval '12 months'
     group by 1
 ),
 

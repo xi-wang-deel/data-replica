@@ -47,7 +47,7 @@ view: +fact_payroll_cycles {
   measure: count_payroll_cycle {
     type: count_distinct
     group_label: "Payroll Metrics"
-    sql: ${payroll_cycle_reference} ;;
+    sql: ${payroll_event_id} ;;
     label: "Count Payroll Cycle References"
     description: "Number of payroll cycle references independent of the state"
   }
@@ -178,6 +178,49 @@ view: +fact_payroll_cycles {
     description: "Number of entities with Payroll Connect featured enabled (is_soft_gp flag enabled)"
     sql: ${payroll_legal_entity_id} ;;
     filters: [is_soft_gp_enabled: "yes"]
+  }
+
+  measure: count_active_autopublish {
+    type: count
+    group_label: "Auto-Publish Metrics"
+    label: "Count Active Auto-Publish Settings"
+    description: "Number of cycles an active Auto-Publish feature enabled"
+    filters: [has_active_autopublish_setting: "yes"]
+  }
+
+  measure: count_entities_w_active_autopublish {
+    type: count_distinct
+    sql: ${payroll_legal_entity_id} ;;
+    group_label: "Auto-Publish Metrics"
+    label: "Count Entities w/ Active Auto-Publish Settings"
+    description: "Number of entities an active Auto-Publish feature enabled"
+    filters: [has_active_autopublish_setting: "yes"]
+  }
+
+  measure: count_inactive_autopublish {
+    type: count
+    group_label: "Auto-Publish Metrics"
+    label: "Count In Active Auto-Publish Settings"
+    description: "Number of cycles with an inactive Auto-Publish setting"
+    filters: [has_active_autopublish_setting: "no"]
+  }
+
+  measure: pct_cycles_w_autopublish_enabled {
+    type: number
+    value_format_name: percent_2
+    group_label: "Auto-Publish Metrics"
+    label: "Pct Cycles w/ Active Auto-Publish Setting"
+    description: "Percent of Cycles with an Active Auto-Publish Setting"
+    sql: ${count_active_autopublish} / ${count_payroll_cycle}  ;;
+  }
+
+  measure: pct_entities_w_active_autopublish {
+    type: number
+    value_format_name: percent_2
+    group_label: "Auto-Publish Metrics"
+    label: "Pct Entities w/ Active Auto-Publish Settings"
+    description: "Pct of entities with an active Auto-Publish feature enabled"
+    sql: ${count_entities_w_active_autopublish} / ${count_entities}  ;;
   }
 
   measure: g2n_employer_cost {

@@ -1,0 +1,18 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__customer_deliverable_legal_entities
+    description: |
+      Data Owner: Elijah Evans, Payroll Data
+
+      DEV Owner: GP Onboarding Flows Team
+
+      Mapping table to relate customer deliverables to legal entities for Payroll flows
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null

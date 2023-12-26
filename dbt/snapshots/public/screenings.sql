@@ -6,6 +6,7 @@
     unique_key = 'screening_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
 

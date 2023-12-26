@@ -1,4 +1,4 @@
--- c.sql
+-- int_contract_payable_monthly.sql
 
 {{
   config(

@@ -1,0 +1,93 @@
+version: 2
+
+
+models:
+ - name: stg_deel_public__auto_publish_settings
+   description:  |
+       Data Owner: Lam Dinh, Payroll
+       Slack Channel ID: C05BGTUMZ9Q
+       Dev Owner: None
+      
+       Table Description: This table records events related to auto-publishing settings for payroll packages on a payroll cycle granular level.
+
+
+
+
+   columns:
+     - name: payroll_event_id
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__payroll_event_id") }}
+       test:
+         - unique
+         - not_null
+        
+     - name: id
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__id") }}
+
+
+     - name: legal_entity_id
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__legal_entity_id") }}
+
+
+     - name: public_id
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__public_id") }}
+
+
+     - name: toggled_by_user_id
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__toggled_by_user_id") }}
+
+
+     - name: errors_list
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__errors_list") }}
+
+
+     - name: is_active
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__is_active") }}
+
+
+     - name: publishing_type
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__publishing_type") }}
+
+
+     - name: timezone
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__timezone") }}
+
+
+     - name: timezone_scheduled_publish
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__timezone_scheduled_publish") }}
+
+
+     - name: created_at
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__created_at") }}
+
+
+     - name: notified_at
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__notified_at") }}
+
+
+     - name: published_at
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__published_at") }}
+
+
+     - name: run_at
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__run_at") }}
+
+
+     - name: updated_at
+       description: |
+         {{ doc("stg_deel_public__auto_publish_settings__updated_at") }}
+
+

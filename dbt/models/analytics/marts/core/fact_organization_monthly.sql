@@ -25,6 +25,16 @@ org_rev_monthly as ( -- import organization revenue metrics on monthly granulari
     from {{ ref('int_organization_revenue_monthly') }}
 ),
 
+org_contracts_payable_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
+    select
+        issued_month::date as date,
+        organization_id::text as organization_id,
+        business_unit::text as business_unit,
+        count(distinct contract_id) as contracts_payable
+    from {{ ref('int_contract_payable_monthly') }}
+    group by 1, 2, 3
+),
+
 organization_monthly_agg as (
     select
         date_trunc(month, odc.date) as date,
@@ -129,6 +139,9 @@ final as ( -- join all aggregations together and use date spine to represent all
         oacd.bad_reviews_submitted,
         oacd.neutral_reviews_submitted,
 
+        -- contracts payable
+        ocpm.contracts_payable,
+
         -- invoices
         oacd.invoices_paid,
         round(oacd.amount_usd_paid, 2) as amount_usd_paid,
@@ -152,21 +165,28 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(rc.mrr_trailing_12m, 2) as mrr_trailing_12m,
         -- NRR 1m, 3m, 12m
         round(rc.mrr_prev_1m, 2) as mrr_prev_1m,
-        round(rc.mrr_usd_qual_1m, 2) as mrr_usd_qual_1m,
+        round(rc.mrr_qual_1m, 2) as mrr_qual_1m,
         round(rc.mrr_prev_3m, 2) as mrr_prev_3m,
-        round(rc.mrr_usd_qual_3m, 2) as mrr_usd_qual_3m,
+        round(rc.mrr_qual_3m, 2) as mrr_qual_3m,
         round(rc.mrr_prev_12m, 2) as mrr_prev_12m,
-        round(rc.mrr_usd_qual_12m, 2) as mrr_usd_qual_12m,
+        round(rc.mrr_qual_12m, 2) as mrr_qual_12m,
         -- organization retention & churn
-        rc.organizations_qual_1m,
-        rc.organizations_retained_1m,
-        rc.organizations_churn_1m,
-        rc.organizations_qual_3m,
-        rc.organizations_retained_3m,
-        rc.organizations_churn_3m,
-        rc.organizations_qual_12m,
-        rc.organizations_retained_12m,
-        rc.organizations_churn_12m,
+        rc.is_organization_qual_1m,
+        rc.is_organization_retained_1m,
+        rc.is_organization_churn_1m,
+        rc.is_organization_new_1m,
+        rc.is_organization_qual_3m,
+        rc.is_organization_retained_3m,
+        rc.is_organization_churn_3m,
+        rc.is_organization_new_3m,
+        rc.is_organization_qual_12m,
+        rc.is_organization_retained_12m,
+        rc.is_organization_churn_12m,
+        rc.is_organization_new_12m,
+
+        rc.is_organization_new_or_returning_1m,
+        rc.is_organization_new_or_returning_3m,
+        rc.is_organization_new_or_returning_12m,
 
         rc.contracts_revenue_contributing > 0 as is_organization_revenue_contributing,
         oacd.is_organization_active
@@ -183,6 +203,11 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date = rc.date
                 and rc.organization_id = acods.organization_id
                 and acods.business_unit = rc.business_unit
+        left join org_contracts_payable_monthly as ocpm
+            on
+                acods.date = ocpm.date
+                and acods.organization_id = ocpm.organization_id
+                and acods.business_unit = ocpm.business_unit
 )
 
 select *

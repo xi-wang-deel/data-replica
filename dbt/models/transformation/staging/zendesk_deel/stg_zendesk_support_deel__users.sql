@@ -37,14 +37,7 @@ with final as (
         end as iana_time_zone,
         u.url,
         concat(initcap(concat(split_part(u.custom_agent_support_team, '_', 1), ' Support Team'))) as support_team_lead,
-        case
-            when u.custom_pod_affiliation = 'norah_agent' then 'norah'
-            when u.custom_pod_affiliation = 'payments_agent' then 'payments'
-            when u.custom_pod_affiliation = 'people_agent' then 'people'
-            when u.custom_pod_affiliation = 'platform_agent' then 'platform'
-            when u.custom_pod_affiliation = 'reviews_and_complaints_agent' then 'reviews and complaints'
-            when u.custom_pod_affiliation = 'seniors_agent' then 'seniors'
-        end as pod_affiliation,
+        replace(split_part(u.custom_pod_affiliation, '_agent', 1), '_', ' ') as pod_affiliation,
 
         -- Numerics
         datediff('month', u.created_at, current_date()) as user_age,
@@ -63,7 +56,8 @@ with final as (
 
         -- Dates
         case when u.role in ('agent', 'admin') then date_trunc(week, u.custom_support_cohort_date) end as agent_cohort,
-        case when u.role in ('agent', 'admin') then date_trunc(week,dateadd(week, 3, u.custom_support_cohort_date)) end as agent_cohort_starting_flag,
+        case when u.role in ('agent', 'admin') then date_trunc(week, dateadd(week, 3, u.custom_support_cohort_date)) end
+            as agent_cohort_starting_flag,
 
         -- Timestamps
         u.created_at,

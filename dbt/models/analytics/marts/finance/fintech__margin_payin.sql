@@ -221,6 +221,7 @@ final as (
         case
             when
                 client_payment_invoice_type = 'one invoice many transactions - multiple currencies'
+                or iff(a.currency_code = i.payment_currency, true, false) = false
                 then round(i.payment_amount_usd - t.total_cashin_usd - total_fees_usd, 2)
             else round(i.payment_amount - t.total_cashin - t.total_fees, 2)
         end as fintech_cost_reconciliation,
