@@ -56,19 +56,13 @@ final as (
         org.first_payroll_cycle_generated_at,
         org.first_payroll_cycle_completed_at,
 
-        case
-            when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_completed_at is not null
-                then timestampdiff(day, msa.gp_msa_uploaded_at, org.first_payroll_cycle_completed_at)
-            when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_completed_at is null
-                then timestampdiff(day, msa.gp_msa_uploaded_at, current_timestamp())
-        end as time_to_onboard_client_days,
-
+        -- this is the new GP entity onboarding metric. Previously we used MSA upload to payroll cycle completed
         case
             when sf.first_started_onboarding_at is not null and org.first_payroll_cycle_completed_at is not null
                 then timestampdiff(day, sf.first_started_onboarding_at, org.first_payroll_cycle_completed_at)
             when sf.first_started_onboarding_at is not null and org.first_payroll_cycle_completed_at is null
                 then timestampdiff(day, sf.first_started_onboarding_at, current_timestamp())
-        end as time_to_onboard_client_days_new
+        end as time_to_onboard_client_days
 
     from
         organizations as org

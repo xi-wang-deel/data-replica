@@ -61,8 +61,8 @@ view: fact_jira_slas {
     type: number
     sql:
         case
-            when ${TABLE}.sla_time_since_breached_in_hs < 0
-            then (${TABLE}.sla_time_since_breached_in_hs *-1)
+            when ${TABLE}.sla_remaining_time_hs < 0
+            then (${TABLE}.sla_remaining_time_hs *-1)
             else 0
         end ;;
     description: "Indicates hours since the SLA was breached"
