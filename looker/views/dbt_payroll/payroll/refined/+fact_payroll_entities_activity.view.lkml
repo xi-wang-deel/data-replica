@@ -94,4 +94,43 @@ view: +fact_payroll_entities_activity {
     sql: ${payroll_event_id} ;;
     drill_fields: [detail*]
   }
+
+  measure: count_payroll_organization {
+    group_label: "Count Organization"
+    label: "Total Organization"
+    type: count_distinct
+    description: "Count of distinct GP organization with at least one GP entity with payroll cycle"
+    sql: ${dim_legal_entity.organization_id} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_gp_payroll_organization {
+    group_label: "Count Organization"
+    label: "GP Organization"
+    type: count_distinct
+    description: "Count of distinct GP organization with at least one GP entity with payroll cycle"
+    sql: ${dim_legal_entity.organization_id} ;;
+    filters: [experience_type: "GP"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_eor_payroll_organization {
+    group_label: "Count Organization"
+    label: "EOR Organization"
+    type: count_distinct
+    description: "Count of distinct EOR organization with at least one EOR entity with payroll cycle"
+    sql: ${dim_legal_entity.organization_id} ;;
+    filters: [experience_type: "EOR"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_peo_payroll_organization {
+    group_label: "Count Organization"
+    label: "PEO Organization"
+    type: count_distinct
+    description: "Count of distinct PEO organization with at least one PEO entity with payroll cycle"
+    sql: ${dim_legal_entity.organization_id} ;;
+    filters: [experience_type: "PEO"]
+    drill_fields: [detail*]
+  }
 }

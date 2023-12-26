@@ -11,7 +11,7 @@ view: fact_payroll_entities_activity {
 ## Owner:Joao Ducatti ;;
 ## Created date: 26-Dec-2023;;
 ## Updated date: 26-Dec-2023;;
-## Description: 'Count of active entities with payroll per day';;
+## Description: 'Count of active entities and organizations with payroll per day';;
 
 #}
 

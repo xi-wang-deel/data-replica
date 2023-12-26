@@ -277,7 +277,7 @@ explore: fact_employee_payroll_cycles {
 explore: fact_payroll_entities_activity  {
   label: "Payroll Entities Activity"
   view_label: "» Payroll Entities Activity"
-  description: "This explore holds count of entities with a payroll per day"
+  description: "This explore holds count of entities and organization with a payroll per day"
 
   join: fact_payroll_cycles {
     view_label: "Payroll Cycles"
@@ -292,6 +292,7 @@ explore: fact_payroll_entities_activity  {
     relationship: many_to_one
     sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
 
 }
 
