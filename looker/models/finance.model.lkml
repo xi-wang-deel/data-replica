@@ -5,15 +5,19 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt/dim_country.view.lkml"
-include: "../views/dbt_finance/deposit_liabilities.view.lkml"
-include: "../views/dbt_finance/eor_deposits.view.lkml"
-include: "../views/dbt_finance/intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/base/contractor_withdrawals_fintech_margin.view.lkml"
+include: "../views/dbt_finance/base/deposit_liabilities.view.lkml"
+include: "../views/dbt_finance/base/eor_deposits.view.lkml"
 include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
+include: "../views/dbt_finance/base/intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/base/monthly_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
+include: "../views/dbt_finance/refined/+deposit_liabilities.view.lkml"
+include: "../views/dbt_finance/refined/+eor_deposits.view.lkml"
 include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
+include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
+
 
 
 ################

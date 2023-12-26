@@ -17,22 +17,6 @@ view: +fintech__margin_payin {
 
 #{
 
-  set: detail {
-    fields: [
-    payin_id,
-    invoice_id,
-    client_profile_id,
-    organization_id,
-    financial_account_id,
-    financial_transaction_id,
-    netsuite_journal_entry_id,
-    reconciliation_id,
-    type,
-    currency,
-    name,
-    amount_usd
-    ]
-  }
 #}
 
 ############
@@ -40,6 +24,22 @@ view: +fintech__margin_payin {
 ############
 
 #{
+  set: detail {
+    fields: [
+      payin_id,
+      invoice_id,
+      client_profile_id,
+      organization_id,
+      financial_account_id,
+      financial_transaction_id,
+      netsuite_journal_entry_id,
+      reconciliation_id,
+      type,
+      currency,
+      name,
+      amount_usd
+    ]
+  }
 #}
 
 #########################
