@@ -9,7 +9,6 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
-include: "../views/dbt_deel_payroll_qa/*/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -278,13 +277,20 @@ explore: fact_employee_payroll_cycles {
 explore: fact_payroll_entities_activity  {
   label: "Payroll Entities Activity"
   view_label: "» Payroll Entities Activity"
-  description: "This table holds count of entities with a payroll per day"
+  description: "This explore holds count of entities with a payroll per day"
 
   join: fact_payroll_cycles {
     view_label: "Payroll Cycles"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_entities_activity.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
 }

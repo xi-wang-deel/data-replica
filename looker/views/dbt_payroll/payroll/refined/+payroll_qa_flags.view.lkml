@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_deel_payroll_qa/base/payroll_qa_flags.view.lkml"
+include: "/looker/views/dbt_payroll/payroll/base/payroll_qa_flags.view.lkml"
 view: +payroll_qa_flags {
 
   ############## CUSTOM DIMENSIONS ###################

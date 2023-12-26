@@ -8,6 +8,7 @@ view: +fact_payroll_entities_activity {
 
   parameter: date_granularity {
     type: unquoted
+    description: "Filter to select the date granularity for the measures"
     default_value: "date"
     allowed_value: {
       label: "Day"
