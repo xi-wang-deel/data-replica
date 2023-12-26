@@ -39,16 +39,11 @@ view: fact_gp_organization {
     group_label: "GP Payroll Dimensions"
     sql: ${TABLE}."TIME_TO_ONBOARD_CLIENT_DAYS" ;;
   }
-  dimension: time_to_onboard_client_days_new {
-    type: number
-    group_label: "GP Payroll Dimensions"
-    sql: ${TABLE}."TIME_TO_ONBOARD_CLIENT_DAYS_NEW" ;;
-  }
   measure: count {
     type: count
   }
 
   set: drill_down_set {
-    fields: [organization_id, dim_organization.company_name, dim_organization.admin_org_link, dim_organization.global_payroll_last_enabled_date]
+    fields: [organization_id, dim_organization.company_name, dim_organization.admin_org_link, dim_organization.global_payroll_last_enabled_date, time_to_onboard_client_days]
   }
 }
