@@ -1065,6 +1065,36 @@ with base_stream_union as (
         false as is_arr,
         '2023-12-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        78 as revenue_stream_id,
+        'gpAddons' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'Global Payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-12-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        79 as revenue_stream_id,
+        'gpYearlyclosingfee' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'Global Payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-12-01' as valid_from,
+        '2999-12-31' as valid_to
+
+
 )
 
 
