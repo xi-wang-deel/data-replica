@@ -56,8 +56,10 @@ last_published as (
 payslip_approval as (
     select
         payslip_id,
-        max(case when approver_user_id < 0 then created_at end) as bot_approved_at,
-        max(case when approver_user_id > 0 then created_at end) as manual_approved_at
+        min(iff(approver_user_id <0, created_at,null)) as first_bot_approval_at,
+        min(iff(approver_user_id >0, created_at,null)) as first_manual_approval_at,
+        max(iff(approver_user_id <0, created_at,null)) as second_bot_approval_at,
+        max(iff(approver_user_id >0, created_at,null)) as last_manual_approval_at
     from {{ ref('stg_deel_public__payslip_approvals') }}
     group by 1
 ),
@@ -154,8 +156,10 @@ final as (
         eps.deleted_at,
         eps.rejected_at,
         eps.uploaded_at,
-        pa.bot_approved_at,
-        pa.manual_approved_at,
+        pa.first_bot_approval_at,
+        pa.second_bot_approval_at,
+        pa.first_manual_approval_at,
+        pa.last_manual_approval_at,
         lp.last_published_payslip_uploaded_at,
         calendar_comparison.expected_payslips_published_date
 
