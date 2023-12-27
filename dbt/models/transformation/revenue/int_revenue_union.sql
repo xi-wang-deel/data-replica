@@ -1603,8 +1603,8 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ ref('rev_background_checks') }}
 
-{# note: commented-out until finance team have a clear vision around GP revenues
     union all
+
     select
         report_id,
         transaction_id,
@@ -1612,10 +1612,13 @@ with revenue_union as (
         invoice_oid,
         contract_id,
         case
-            when invoice_item_description ilike '%Platform fee%'
-                or invoice_item_description ilike '%Set Up%' then 36
-            when invoice_item_description ilike '%Onboarding fee%' then 45
-            when invoice_item_description ilike '%Funding fee%' then 46
+            when gp_fee_type = 'gp_platform_fee' then 36
+            when gp_fee_type = 'gp_onboarding_offboarding_fee' then 45
+            when gp_fee_type = 'gp_funding_fee' then 46
+            when gp_fee_type = 'gp_setup_fee' then 51
+            when gp_fee_type = 'gp_new_reports_fee' then 54
+            when gp_fee_type = 'gp_add_ons' then 78
+            when gp_fee_type = 'gp_yearly_closing_fee' then 79
         end as revenue_stream_id,
         null as payment_method,
         profile_id,
@@ -1632,8 +1635,8 @@ with revenue_union as (
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_gp') }}
-    where revenue_date between '2023-01-01' and current_date() -- dynamic calculation only from 1st of Jan'23 - Finance decision
-#}
+    --revenue gp automated starts in December 2023. Previously the source was manually revenue streams coming from finance
+    where revenue_date >= '2023-12-01'
 ),
 
 profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues

@@ -5,6 +5,27 @@
     schema = 'revenue',
     tags = ['hourly', 'revenue']
 ) }}
+--rev stream id 45 onboarding/offboarding
+{% set gp_onboarding_offboarding = ('gp_payroll_onboarding_fee', 'gp_payroll_offboarding_fee')
+    %}
+--rev stream id 54 new reports
+{% set gp_new_reports = (
+    'gp_offcycle_modifications_or_rerun_fee', 'gp_global_rerun_of_payroll_reports',
+    'gp_new_reports_and_modifications')
+    %}
+--rev stream id 78 addons
+{% set gp_add_ons = ('gp_payroll_connect_fee',
+    'gp_add_on_fee', 'gp_meal_vouchers',
+    'gp_work_visas', 'gp_advance_payments','gp_electronic_safe_payslips',
+    'gp_bank_accounts_opened', 'gp_china_declarations',
+    'gp_non_automated_lodgements', 'gp_employee_agreements',
+    'gp_new_branch_creation_assistances', 'gp_exceptional_matters_hours',
+    'gp_legal_control_assistance_hours', 'gp_medical_visits')
+    %}
+
+{% set gp_others = (
+    'gp_payroll_entity_setup_fee', 'gp_payroll_funding_fee', 'gp_payroll_funding_fee')
+    %}
 
 -- 36 (Platform fee) + 45
 with conversion as (
@@ -16,39 +37,74 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
-gp_invoices as (
-  select
-    hr.hourly_report_id::number(38,0) as report_id,
-    inv.invoice_id,
-    inv.invoice_oid,
-    inv.contract_id,
-    inv.currency as invoice_currency,
-    inv.transaction_id,
-    inv.currency as contract_currency,
-    inv.profile_id,
-    inv.team_id,
-    inv.organization_id,
-    inv.currency_rates,
-    inv.paid_at,
-    inv.issued_at,
-    inv.status,
-    iff(inv.currency_rates['rates'][hr.currency] is null and hr.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38,8)) as rate,
-    inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
-    inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-    rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
-    hr.currency as invoice_item_currency,
-    hr.contract_id::number(38,0) as invoice_item_contract,
-    hr.type as invoice_item_type,
-    hr.description as invoice_item_description,
-    hr.total as gp_fee
-  from
-    {{ ref('stg_deel_public__invoice') }} inv
-    join {{ ref('stg_deel_public__hourly_report') }} hr
-        on hr.invoice_id = inv.invoice_id
+hourly_report as (
+    select
+        hr.hourly_report_id::number(38, 0) as report_id,
+        hr.currency,
+        hr.invoice_id,
+        hr.currency as invoice_item_currency,
+        hr.contract_id::number(38, 0) as invoice_item_contract,
+        hr.type as invoice_item_type,
+        hr.description as invoice_item_description,
+        case
+            --rev stream id 45 onboarding/offboarding
+            when hr.type in {{ gp_onboarding_offboarding }} then 'gp_onboarding_offboarding_fee'
+            -- rev stream id 54 new reports fee
+            when hr.type in {{ gp_new_reports }} then 'gp_new_reports_fee'
+            -- rev stream id 78 add ons fee
+            when hr.type in {{ gp_add_ons }} then 'gp_add_ons'
+            --rev stream id 36 platform fee
+            when hr.type = 'gp_payroll_employee_fee' then 'gp_platform_fee'
+            -- rev stream id 51 setup fee
+            when hr.type = 'gp_payroll_entity_setup_fee' then 'gp_setup_fee'
+            -- rev stream 46 funding fee
+            when hr.type = 'gp_payroll_funding_fee' then 'gp_funding_fee'
+            --rev stream 79 yearly closing fee
+            when hr.type = 'gp_yearly_closing_fee' then 'gp_yearly_closing_fee'
+        end as gp_fee_type,
+        hr.total as gp_fee
+
+    from {{ ref('stg_deel_public__hourly_report') }} as hr
     where
-        (inv.is_paid = true
-        or (inv.status = 'processing')
-        or (inv.processed_at is not null))
+        gp_fee_type is not null
+
+),
+
+gp_invoices as (
+    select
+        hr.report_id,
+        inv.invoice_id,
+        inv.invoice_oid,
+        inv.contract_id,
+        inv.currency as invoice_currency,
+        inv.transaction_id,
+        inv.currency as contract_currency,
+        inv.profile_id,
+        inv.team_id,
+        inv.organization_id,
+        inv.currency_rates,
+        inv.paid_at,
+        inv.issued_at,
+        inv.status,
+        iff(
+            inv.currency_rates['rates'][hr.currency] is null and hr.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38, 8)
+        ) as rate,
+        inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
+        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
+        hr.invoice_item_currency,
+        hr.invoice_item_contract,
+        hr.invoice_item_type,
+        hr.invoice_item_description,
+        hr.gp_fee_type,
+        hr.gp_fee
+    from
+        {{ ref('stg_deel_public__invoice') }} as inv
+        inner join hourly_report as hr
+            on inv.invoice_id = hr.invoice_id
+
+    where
+        inv.status in ('pending', 'preprocessing', 'processing', 'paid')
         and inv.type in ('GLOBAL_PAYROLL_FEES')
 ),
 
@@ -70,16 +126,18 @@ final as (
         si.invoice_item_currency,
         si.invoice_item_contract,
         si.invoice_item_type,
+        si.gp_fee_type,
         si.invoice_item_description,
-        si.gp_fee,
         fxt.fx_rate_from_forex,
         coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as c_fx_rate,
+        si.gp_fee,
         round(si.gp_fee / c_fx_rate, 2) as gp_fee_usd
     from
-        gp_invoices si
-        left join conversion fxt
-            on si.invoice_item_currency = fxt.to_currency
-            and fxt.conversion_date = si.paid_at::date
+        gp_invoices as si
+        left join conversion as fxt
+            on
+                si.invoice_item_currency = fxt.to_currency
+                and fxt.conversion_date = si.paid_at::date
 )
 
 select *

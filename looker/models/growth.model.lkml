@@ -222,6 +222,14 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_account_owner.user_id}
       and ${sdr_account_owner.partition_date} = ${sdr_account_owner.max_partition_date} ;;
   }
+
+  join: csm {
+    view_label: "User: Account CSM"
+    from:  salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.csm_id} = ${csm.user_id}
+      and ${csm.partition_date} = ${csm.max_partition_date} ;;
+  }
 }
 
 explore: salesforce_prospects {

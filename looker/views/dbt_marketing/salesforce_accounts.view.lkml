@@ -13,6 +13,12 @@ view: salesforce_accounts {
     sql: ${TABLE}."SDR_OWNER_ID" ;;
   }
 
+  dimension: csm_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."CSM_ID" ;;
+  }
+
   dimension: num_opportunities {
     type: number
     sql: ${TABLE}."NUM_OPPORTUNITIES" ;;

@@ -12,7 +12,7 @@
 -- All user and organization level properties we want to export to Braze
 {% set properties = [
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
-    'company_size',  'company_segment', 'cs_customer_tier', 'owned_entities', 'max_stage_name',
+    'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'max_stage_name',
     'main_poc_contact_email', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request',
     'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date',
     'first_shield_contractor_start_date', 'num_active_contracts'] %}
@@ -37,7 +37,7 @@ time_off_requests as (
 
 salesforce_accounts as (
     select *
-    from {{ ref('salesforce_accounts') }}
+    from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
 salesforce_opportunities as (
@@ -59,6 +59,7 @@ contractor_contracts as (
     where
         is_active_now
     group by 1
+    having num_active_contracts > 0
 ),
 
 organization_contracts as (
@@ -82,9 +83,13 @@ organization_contracts as (
             when
                 contract_type = 'eor'
                 and created_at > current_date - 30 then 1
-        end) as num_eors_last_30_days
+        end) as num_eors_last_30_days,
+        count(*) as num_active_contracts
     from base_contracts
+    where
+        is_active_now
     group by 1
+    having num_active_contracts > 0
 ),
 
 eors_by_country as (
@@ -102,6 +107,7 @@ salesforce as (
     select
         salesforce_accounts.organization_id,
         salesforce_accounts.account_name as salesforce_account_name,
+        salesforce_accounts.account_csm_segment,
         salesforce_accounts.owned_entities,
         max(salesforce_opportunities.stage_name_ordered) as max_stage_name,
         max(salesforce_contacts.email) as main_poc_contact_email
@@ -114,7 +120,7 @@ salesforce as (
                 and salesforce_opportunities.stage_name = 'Onboarding'
         left join salesforce_contacts
             on salesforce_opportunities.opportunity_main_poc_contact_id = salesforce_contacts.contact_id
-    group by 1, 2, 3
+    group by 1, 2, 3, 4
 ),
 
 organization_properties as (
@@ -126,8 +132,8 @@ organization_properties as (
         salesforce.salesforce_account_name,
         split_part(organizations.company_size_segment, ': ', 2) as company_size,
         split_part(organizations.company_size_segment, ': ', 1) as company_segment,
-        organizations.cs_customer_tier,
         salesforce.owned_entities,
+        salesforce.account_csm_segment,
         salesforce.max_stage_name,
         salesforce.main_poc_contact_email,
         organization_contracts.num_eors_last_30_days,
@@ -140,7 +146,7 @@ organization_properties as (
         organization_contracts.first_shield_contractor_start_date
 
     from organizations
-        left join organization_contracts
+        inner join organization_contracts
             on organizations.organization_id = organization_contracts.organization_id
         left join eors_by_country
             on organizations.organization_id = eors_by_country.organization_id
@@ -193,7 +199,7 @@ users_all_orgs as (
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
         coalesce(organization_properties.company_size, '') as company_size,
         coalesce(organization_properties.company_segment, '') as company_segment,
-        coalesce(organization_properties.cs_customer_tier, '') as cs_customer_tier,
+        coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
         coalesce(organization_properties.owned_entities, '') as owned_entities,
         coalesce(organization_properties.max_stage_name, '') as max_stage_name,
         coalesce(organization_properties.main_poc_contact_email, '') as main_poc_contact_email,
@@ -217,6 +223,9 @@ users_all_orgs as (
                 and profiles.profile_id = organization_properties.poc_profile_id
         left join contractor_contracts
             on profiles.profile_id = contractor_contracts.contractor_profile_id
+    where
+        organization_properties.organization_id is not null
+        or contractor_contracts.contractor_profile_id is not null
 ),
 
 -- Add a unique key based on the grain of the table, and a massive hash of all properties' values for the new entry

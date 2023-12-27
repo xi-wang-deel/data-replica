@@ -12,7 +12,7 @@
     'num_active_contracts'] %}
 
 {% set organization_properties = [
-    'salesforce_account_name', 'company_size',  'company_segment', 'cs_customer_tier', 'owned_entities',
+    'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'owned_entities',
     'max_stage_name', 'main_poc_contact_email', 'max_num_eors_by_country', 'num_eors_last_30_days',
     'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date',
     'first_shield_contractor_start_date'] %}

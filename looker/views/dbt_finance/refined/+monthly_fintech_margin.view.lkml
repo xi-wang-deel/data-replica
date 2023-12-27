@@ -17,10 +17,6 @@ view: +monthly_fintech_margin {
 
 #{
 
-    set: detail {
-      fields: [
-      ]
-    }
 #}
 
 ############
@@ -28,6 +24,10 @@ view: +monthly_fintech_margin {
 ############
 
 #{
+  set: detail {
+    fields: [
+    ]
+  }
 #}
 
 #########################

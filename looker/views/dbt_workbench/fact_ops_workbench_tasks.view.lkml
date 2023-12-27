@@ -68,7 +68,7 @@ view: fact_ops_workbench_tasks {
 
   dimension_group: created {
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, time, date, week, month, quarter, year, day_of_week, day_of_month]
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
     description: "Time when task was created"
   }

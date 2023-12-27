@@ -57,6 +57,7 @@ final as (
         accounts_daily.account_onboarding_manager_id,
         accounts.account_alliance_manager_id,
         accounts.record_type_id,
+        accounts.csm_id,
         partnership_managers.partnership_manager_id,
         partnership_managers.partnership_team_opportunity_id,
         partnership_managers.opportunity_team_partnership_manager_id,
