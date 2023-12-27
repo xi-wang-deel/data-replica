@@ -113,6 +113,7 @@ select
     opportunity_revenue.realized_revenue,
     sqo_to_closed_won.sqo_closed_won_ratio_last_month
     * opportunity_revenue.pipeline_arr_generated as estimated_sqo_arr_forecast,
+    opportunities.num_days_since_last_stage_change,
 
     -- Dates
     opportunities.first_demo_date,

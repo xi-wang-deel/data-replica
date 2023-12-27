@@ -27,7 +27,7 @@ with final as (
             when stage_name = 'Pre-Qualification' then '1 - Pre-Qualification'
             when stage_name = 'Sales Qualified' then '2 - Sales Qualified'
             when stage_name = 'Evaluation' then '3 - Evaluation'
-            when stage_name in ('Proposal\Negotiation', 'Proposal \ Negotiation') then '4 - Proposal \ Negotiation'
+            when stage_name like '%Proposal%' then '4 - Proposal \ Negotiation'
             when stage_name = 'Mutual Agreement' then '5 - Mutual Agreement'
             when stage_name = 'Onboarding' then '6 - Onboarding'
             when stage_name = 'Closed Won' then '7 - Closed Won'
@@ -56,6 +56,7 @@ with final as (
         expected_contractors_c as num_expected_ic,
         expected_ftes_c as num_expected_eor,
         amount as expected_mrr,
+        last_stage_change_in_days as num_days_since_last_stage_change,
 
         -- Timestamps
         created_date as opportunity_created_at,
