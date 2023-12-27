@@ -84,9 +84,8 @@ view: fact_contracts {
 
   dimension: has_misclassification_signal {
     type: yesno
-    group_label: "Contract Derived"
-    sql: ${TABLE}."has_misclassification_signal" ;;
     description: "Boolean returns true if hris profile has a misclassification_assessment"
+    sql: ${TABLE}."HAS_MISCLASSIFICATION_SIGNAL" ;;
   }
 
 
@@ -157,7 +156,6 @@ view: fact_contracts {
 
   dimension_group: latest_misclassification_signal_created_at {
     type: time
-    group_label: "Contract Derived"
     timeframes: [
       raw,
       time,
