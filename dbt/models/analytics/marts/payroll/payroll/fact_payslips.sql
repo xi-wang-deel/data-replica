@@ -56,10 +56,10 @@ last_published as (
 payslip_approval as (
     select
         payslip_id,
-        min(iff(approver_user_id <0, created_at,null)) as first_bot_approval_at,
-        min(iff(approver_user_id >0, created_at,null)) as first_manual_approval_at,
-        max(iff(approver_user_id <0, created_at,null)) as second_bot_approval_at,
-        max(iff(approver_user_id >0, created_at,null)) as last_manual_approval_at
+        min(iff(approver_user_id <0, created_at, null)) as first_bot_approval_at,
+        min(iff(approver_user_id >0, created_at, null)) as first_manual_approval_at,
+        max(iff(approver_user_id <0, created_at, null)) as second_bot_approval_at,
+        max(iff(approver_user_id >0, created_at, null)) as last_manual_approval_at
     from {{ ref('stg_deel_public__payslip_approvals') }}
     group by 1
 ),
