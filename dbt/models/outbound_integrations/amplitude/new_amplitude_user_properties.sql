@@ -1,7 +1,8 @@
 -- new_amplitude_user_properties.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    unique_key='user_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'amplitude',
     tags = ['daily']
@@ -40,3 +41,10 @@ final as (
 )
 
 select * from final
+
+{% if is_incremental() %}
+
+
+  where user_id != (select distinct user_id from {{ this }})
+
+{% endif %}
