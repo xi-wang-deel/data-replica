@@ -2453,10 +2453,6 @@ models:
         description: |
           {{ doc("fact_paygroup_invoices__currency") }}
 
-      - name: tax_type
-        description: |
-          {{ doc("fact_paygroup_invoices__tax_type") }}
-
       - name: service_report_type
         description: |
           {{ doc("fact_paygroup_invoices__service_report_type") }}
@@ -2485,21 +2481,9 @@ models:
         description: |
           {{ doc("fact_paygroup_invoices__invoice_status") }}
 
-      - name: invoice_tax_amount
+      - name: tax_amount
         description: |
-          {{ doc("fact_paygroup_invoices__invoice_tax_amount") }}
-
-      - name: service_item_tax_amount
-        description: |
-          {{ doc("fact_paygroup_invoices__service_item_tax_amount") }}
-
-      - name: tax_rate
-        description: |
-          {{ doc("fact_paygroup_invoices__tax_rate") }}  
-
-      - name: is_sum_of_line_items_tax_equals_total_tax
-        description: |
-          {{ doc("fact_paygroup_invoices__is_sum_of_line_items_tax_equals_total_tax") }}       
+          {{ doc("fact_paygroup_invoices__tax_amount") }}    
 
   - name: dim_shareholders
     description:  |
