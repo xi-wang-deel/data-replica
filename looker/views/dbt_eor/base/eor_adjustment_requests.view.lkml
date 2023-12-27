@@ -476,6 +476,23 @@ view: eor_adjustment_requests {
     sql: ${eor_contract_id} ;;
   }
 
+  measure: count_adjustment_request_id {
+    label: "Count Adjustments"
+    description: "This measure counts all the adjustments."
+    type: count_distinct
+    drill_fields: [request_details*, expense_request_details*]
+    sql: ${adjustment_request_id} ;;
+  }
+
+  measure: requires_clarification_new_supporting_docs {
+    label: "Count Adjustments with Clarification Requested"
+    description: "This measure counts the expenses that have required clarification during the approval proccess.
+      It only applies after 2023-09-12, when new supporting docs flow is live."
+    type: count
+    filters: [count_requires_clarification_new_supporting_docs : ">0"]
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
   measure: count {
     label: "Adjustment Count"
     type: count
