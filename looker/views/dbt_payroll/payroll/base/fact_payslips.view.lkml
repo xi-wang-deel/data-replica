@@ -241,20 +241,36 @@ view: fact_payslips {
     description: "Expected date to publish the payslip"
   }
 
-  dimension_group: bot_approved {
+  dimension_group: first_bot_approval {
     type: time
     datatype: datetime
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."BOT_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
-    description: "Date when the bot approved the payslip. When two bots approve the payslip, the date will be the second approval date"
+    sql: CAST(${TABLE}."FIRST_BOT_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First date when the bot approved the payslip"
   }
 
-  dimension_group: manual_approved {
+   dimension_group: first_manual_approval {
     type: time
     datatype: datetime
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."MANUAL_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
-    description: "Date when the payslip was approved manually by a human"
+    sql: CAST(${TABLE}."FIRST_MANUAL_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First date when the payslip was approved manually"
+  }
+
+    dimension_group: second_bot_approval {
+    type: time
+    datatype: datetime
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."SECOND_BOT_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Second date when the bot approved the payslip"
+  }
+
+   dimension_group: last_manual_approval {
+    type: time
+    datatype: datetime
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."LAST_MANUAL_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Last date when the payslip was approved manually"
   }
 
   dimension: is_uploaded_5_days_before_cycle_end {
