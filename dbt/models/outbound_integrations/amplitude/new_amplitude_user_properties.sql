@@ -44,7 +44,6 @@ select * from final
 
 {% if is_incremental() %}
 
-
   where user_id != (select distinct user_id from {{ this }})
 
 {% endif %}
