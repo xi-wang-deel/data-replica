@@ -69,6 +69,90 @@ view: salesforce_opportunities {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
+  dimension_group: min_pre_qualification {
+    type: time
+    description: "The date when the opportunity first entered the Pre Qualification stage"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MIN_PRE_QUALIFICATION_DATE" ;;
+  }
+
+  dimension_group: min_proposal_negotiation {
+    type: time
+    description: "The date when the opportunity first entered the Proposal/Negotiation stage"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MIN_PROPOSAL_NEGOTIATION_DATE" ;;
+  }
+
+  dimension_group: min_onboarding {
+    type: time
+    description: "The date when the opportunity first entered the Onboarding stage"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MIN_ONBOARDING_DATE" ;;
+  }
+
+  dimension_group: min_mutual_agreement {
+    type: time
+    description: "The date when the opportunity first entered the Mutual Agreement stage"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MIN_MUTUAL_AGREEMENT_DATE" ;;
+  }
+
+  dimension_group: min_interest {
+    type: time
+    description: "The date when the opportunity first entered the Interest stage"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MIN_INTEREST_DATE" ;;
+  }
+
+  dimension_group: min_evaluation {
+    type: time
+    description: "The date when the opportunity first entered the Evaluation stage"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MIN_EVALUATION_DATE" ;;
+  }
+
   dimension: forecasting_category {
     type: string
     sql: ${TABLE}."FORECASTING_CATEGORY" ;;
@@ -97,6 +181,14 @@ view: salesforce_opportunities {
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
+
+  dimension: num_days_since_last_stage_change {
+    type: number
+    label: "# Days Since Last Stage Change"
+    description: "Number of days the opportunity has been in the current stage"
+    sql: ${TABLE}."NUM_DAYS_SINCE_LAST_STAGE_CHANGE" ;;
+  }
+
 
   dimension: opportunity_lead_source {
     type: string
