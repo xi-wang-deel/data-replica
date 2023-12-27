@@ -19,9 +19,10 @@ with users as (
     from {{ ref('dim_user') }}
 ),
 
-amplitude_sessions as (
+amplitude_events as (
     select distinct user_id
-    from {{ ref('int_amplitude_sessions') }}
+    from {{ ref('int_amplitude_events') }}
+    where user_id is not null
 ),
 
 final as (
@@ -33,9 +34,9 @@ final as (
         ) as user_properties
     from
         users
-        inner join amplitude_sessions
+        inner join amplitude_events
             on
-                users.user_id = amplitude_sessions.user_id
+                users.user_id = amplitude_events.user_id
 )
 
 select * from final
