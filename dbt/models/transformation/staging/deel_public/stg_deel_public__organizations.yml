@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("deel_public_organization__financial_poc_email") }}
 
+      - name: eor_deposit_months
+        description: |
+          {{ doc("deel_public_organization__eor_deposit_months") }}
+
       - name: can_skip_deposit
         description: |
           {{ doc("deel_public_organization__canskipdeposit") }}

@@ -4301,6 +4301,10 @@ Financial point of contact full name
 Financial point of contact email
 {% enddocs %}
 
+{% docs deel_public_organization__eor_deposit_months %}
+EOR Deposit set up in months
+{% enddocs %}
+
 {% docs deel_public_organization__canskipdeposit %}
 {% enddocs %}
 

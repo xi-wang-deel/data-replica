@@ -23,6 +23,7 @@ with final as (
         financial_poc_full_name,
         financial_poc_email,
         -- Numbers
+        eor_deposit_months,
         -- Booleans
         canskipdeposit as can_skip_deposit,
         earlyinvoiceprocessing as has_early_invoice_processing,
