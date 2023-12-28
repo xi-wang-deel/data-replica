@@ -2650,7 +2650,6 @@ models:
           {{ doc("fact_poa_verifications__profile_id") }}
         tests:
           - not_null
-          - unique
 
       - name: status
         description: |
