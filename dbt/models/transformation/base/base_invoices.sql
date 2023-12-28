@@ -112,7 +112,7 @@ active_organization_payment_terms as (
     where
         netx_status = 'ACTIVE'
         and netx_type != 'NA'
-    qualify row_number() over (partition by organization_payment_terms_id order by netx_days_until_payment_due desc) = 1
+    qualify row_number() over (partition by organization_payment_terms_id order by dbt_valid_from desc) = 1
 ),
 
 saas_fee_service_report as (

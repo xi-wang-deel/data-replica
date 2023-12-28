@@ -50,10 +50,6 @@ Description from service reports
 Invoice currency
 {% enddocs %}
 
-{% docs fact_paygroup_invoices__tax_type %}
-Type of tax
-{% enddocs %}
-
 {% docs fact_paygroup_invoices__service_report_type %}
 Service report type
 {% enddocs %}
@@ -82,20 +78,8 @@ Timestamp with due date after adding the payment term to invoice date
 The current invoice status
 {% enddocs %}
 
-{% docs fact_paygroup_invoices__invoice_tax_amount %}
+{% docs fact_paygroup_invoices__tax_amount %}
 Total amount of tax per invoice
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__service_item_tax_amount %}
-Manually calculated service item amount of tax per invoice
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__tax_rate %}
-Manually calculated tax rate
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__is_sum_of_line_items_tax_equals_total_tax %}
-Check for service item tax calculation. True if the sum of taxes of separate service items equals to total invoice tax amount
 {% enddocs %}
 
 
@@ -445,3 +429,5 @@ Start date of the employee/contractor
 {% docs int_profile__onboarding_status %}
 The onboarding status of each user profile.
 {% enddocs %}
+
+

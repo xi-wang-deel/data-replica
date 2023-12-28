@@ -277,7 +277,7 @@ view: +fact_payroll_cycles {
     description: "Number of entities with recurring items"
     sql: ${payroll_legal_entity_id} ;;
     filters: [employments_w_recurring_items: "> 0"]
-    group_item_label: "Metrics for Employee Recurring Items"
+    group_label: "Metrics for Employee Recurring Items"
   }
 
   measure: pct_entities_w_recurring_items {
@@ -286,7 +286,7 @@ view: +fact_payroll_cycles {
     label: "Pct Entities with Recurring Items"
     description: "Percentage of entities with recurring items"
     sql: ${count_entities_w_recurring_items} / ${count_entities} ;;
-    group_item_label: "Metrics for Employee Recurring Items"
+    group_label: "Metrics for Employee Recurring Items"
   }
 
   measure: avg_recurring_items_per_cycle {
@@ -295,7 +295,7 @@ view: +fact_payroll_cycles {
     description: "Average number of Recurring Items per Cycle"
     sql: ${total_recurring_items} ;;
     value_format_name: decimal_2
-    group_item_label: "Metrics for Employee Recurring Items"
+    group_label: "Metrics for Employee Recurring Items"
 
   }
 

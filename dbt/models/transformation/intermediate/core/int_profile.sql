@@ -244,13 +244,16 @@ user_deel_card_metrics as (
 
 deel_cards_users as (
     select
-        cu.*,
+        cu.card_user_id,
+        cu.created_at,
+        cu.contractor_id,
         udcm.has_active_card,
         udcm.num_approved_transactions
     from
         {{ ref('stg_deel_cards__users') }} as cu
         left join user_deel_card_metrics as udcm
             on cu.card_user_id = udcm.card_user_id
+    qualify row_number() over (partition by cu.contractor_id order by cu.created_at desc) = 1
 ),
 
 email_onboarded as (
@@ -270,6 +273,7 @@ onboarding_status as (
         current_step as onboarding_status
     from {{ ref('int_signup_and_onboarding_pivoted') }}
 )
+
 
 select distinct
     bp.profile_id,

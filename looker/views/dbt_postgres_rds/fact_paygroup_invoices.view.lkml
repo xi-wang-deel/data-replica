@@ -22,7 +22,6 @@ view: fact_paygroup_invoices {
         bill_from_legal_entity_name,
         description,
         service_report_type,
-        tax_type,
         service_period
       ]
     }
@@ -40,28 +39,11 @@ view: fact_paygroup_invoices {
     description: "Line item net amount w/o tax"
     value_format_name: decimal_2
   }
-  dimension: invoice_tax_amount {
+  dimension: tax_amount {
     type: number
-    sql: ${TABLE}."INVOICE_TAX_AMOUNT" ;;
+    sql: ${TABLE}."TAX_AMOUNT" ;;
     description: "Total amount of tax per invoice"
     value_format_name: decimal_2
-  }
-  dimension: service_item_tax_amount {
-    type: number
-    sql: ${TABLE}."SERVICE_ITEM_TAX_AMOUNT" ;;
-    description: "Manually calculated service item amount of tax per invoice"
-    value_format_name: decimal_2
-  }
-  dimension: tax_rate {
-    type: number
-    sql: ${TABLE}."TAX_RATE" ;;
-    description: "Manually calculated tax rate"
-    value_format_name: percent_2
-  }
-  dimension: is_sum_of_line_items_tax_equals_total_tax {
-    type: yesno
-    sql: ${TABLE}."IS_SUM_OF_LINE_ITEMS_TAX_EQUALS_TOTAL_TAX" ;;
-    description: "Check for service item tax calculation. True if the sum of taxes of separate service items equals to total invoice tax amount"
   }
   dimension: currency {
     type: string
@@ -125,11 +107,6 @@ view: fact_paygroup_invoices {
     sql: ${TABLE}."SERVICE_REPORT_TYPE" ;;
     description: "GL account code"
   }
-  dimension: tax_type {
-    type: string
-    sql: ${TABLE}."TAX_TYPE" ;;
-    description: "Type of tax"
-  }
 
   #}
 
@@ -152,16 +129,16 @@ view: fact_paygroup_invoices {
   }
   measure: sum_tax_amount {
     type: sum
-    sql: ${service_item_tax_amount} ;;
+    sql: ${tax_amount} ;;
     drill_fields: [detail*]
-    description: "Manually calculated tax amount"
+    description: "Sum of tax amounts"
     value_format_name: decimal_2
   }
   measure: sum_gross_amount {
     type: number
     sql: ${sum_tax_amount} + ${sum_net_amount} ;;
     drill_fields: [detail*]
-    description: "Manually calculated net taxable amount before tax + tax amount"
+    description: "Net taxable amount before tax + tax amount"
     value_format_name: decimal_2
   }
   #}

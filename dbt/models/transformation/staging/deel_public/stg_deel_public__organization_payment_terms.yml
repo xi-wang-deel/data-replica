@@ -17,7 +17,7 @@ models:
           {{ doc("deel_public_organization_payment_terms__id") }}
         tests:
           - unique:
-              where: "netx_status = 'ACTIVE'"
+              where: "netx_status = 'ACTIVE' and dbt_valid_to is null"
 
       - name: updated_at
         description: |

@@ -74,6 +74,7 @@ card_eligibility as (
         status as card_status
     from
         {{ ref('fact_poa_verifications') }}
+    qualify row_number() over (partition by profile_id order by created_at desc) = 1
 ),
 
 -- Duplicates scoring
