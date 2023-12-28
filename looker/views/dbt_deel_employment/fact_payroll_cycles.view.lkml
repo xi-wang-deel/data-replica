@@ -10,7 +10,7 @@ view: fact_payroll_cycles {
 
 ## Owner:Joao Ducatti ;;
 ## Created date: 07-dec-23;;
-## Updated date: 07-dec-23;;
+## Updated date: 28-dec-23;;
 ## Description: 'SOT fact table with payroll cycles data for GP, EOR and PEO payroll;;
 
 #}
@@ -320,6 +320,13 @@ view: fact_payroll_cycles {
     group_label: "Payroll Flags"
     sql: ${TABLE}.is_soft_gp_enabled ;;
     description: "YES if the entity has Deel Payroll Connect enabled"
+  }
+
+  dimension: has_embedded_payroll_enabled {
+    type: yesno
+    group_label: "Payroll Flags"
+    sql: ${TABLE}.has_embedded_payroll_enabled ;;
+    description: "YES if it is embedded payroll"
   }
 
   dimension: employer_cost {
