@@ -10,13 +10,26 @@
 
 with final as (
     select
+        -- IDs
         id as repayment_id,
         advanceid as advance_id,
         advance_external_repayment_id,
+
+        -- Strings
+
+        -- Numerics
         lefttopay as left_to_pay,
-        rates as currency_rates,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
         createdat as created_at,
-        updatedat as updated_at
+        updatedat as updated_at,
+
+        -- Semi-structured data
+        rates as currency_rates
     from {{ source('deel_public', 'repayments') }}
     where
         _fivetran_deleted = false

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__withdraw_method
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
 
@@ -13,7 +13,48 @@ models:
 
     columns:
       - name: withdraw_method_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__withdraw_method_id") }}
         tests:
           - unique
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__profile_id") }}
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__integration_id") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__payment_method") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__status") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__is_default") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__withdraw_method___fivetran_deleted") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__withdraw_method___fivetran_synced") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__withdraw_method__payload") }}

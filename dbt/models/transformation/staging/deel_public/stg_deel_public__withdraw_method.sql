@@ -10,18 +10,30 @@
 
 with final as (
     select
+        -- IDs
         id as withdraw_method_id,
-        payment_method,
         user_id as profile_id,
         integration_id,
-        payload,
-        is_default,
+
+        -- Strings
+        payment_method,
         status,
 
+        -- Numerics
+
+        -- Booleans
+        is_default,
+        _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
         created_at,
         deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        _fivetran_synced,
+
+        -- Semi-structured data
+        payload
     from {{ source('deel_public', 'withdraw_method') }}
     where
         _fivetran_deleted = false

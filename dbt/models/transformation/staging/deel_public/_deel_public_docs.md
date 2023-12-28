@@ -4774,24 +4774,6 @@ Data type of given column
 Description provided for the column
 {% enddocs %}
 
-# stg_deel_public__invoicing_service_invoices
-
-{% docs stg_deel_public__invoicing_service_invoices__invoice_id %}
-The id of the Backend invoice
-{% enddocs %}
-
-{% docs stg_deel_public__invoicing_service_invoices__invoicing_service_invoice_id %}
-The id of the Invoicing Service invoice
-{% enddocs %}
-
-{% docs stg_deel_public__invoicing_service_invoices__is_created_via_interface %}
-Is the invoice was created using Invoicing SDK interface
-{% enddocs %}
-
-{% docs stg_deel_public__invoicing_service_invoices__is_issued_via_interface %}
-Is the invoice was issued using Invoicing SDK interface
-{% enddocs %}
-
 
 # stg_deel_public__worker_document_submissions
 
@@ -6345,6 +6327,10 @@ Timestamp when the record was synced via Fivetran
 Whether or not the record was deleted via Fivetran
 {% enddocs %}
 
+{% docs stg_deel_public__automation_approval_results__context %}
+Additional variables free of form adding context about the rejection reason/approval
+{% enddocs %}
+
 
 # stg_deel_public__equity_enabled_profiles
 
@@ -6370,6 +6356,53 @@ Date when the flag was created
 
 {% docs stg_deel_public__equity_enabled_profiles__updated_at %}
 Date when the flag was updated
+{% enddocs %}
+
+
+# stg_deel_public__invoice_sanity_checks
+
+{% docs stg_deel_public__invoice_sanity_checks__sanity_check_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__subset %}
+Invoice sanity check subset
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__found_invoice_count %}
+Number of backend invoices found in the check
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__compared_invoice_count %}
+Number of backend/invoicing invoices compared in the check
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__mismatch_count %}
+Number of data mismatches between Backend DB and Invoicing DB
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__ran_at %}
+Date when sanity check was started
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__created_at_from %}
+Minimum backend invoice creation timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__created_at_to %}
+Maximum backend invoice creation timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__mismatch_data %}
+List of objects containing mismatches fields between Backend DB and Invoicing DB
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_sanity_checks__missing_ids %}
+List of backend invoice ids that are not present in Invoicing DB
 {% enddocs %}
 
 
@@ -6425,6 +6458,214 @@ Country where the Deposit exception applies
 Number of deposit months of the exception. This is an exception from the default number of months, deposit_months, found
 in EOR Contracts data.
 {% enddocs %}
+
+
+# stg_deel_public__withdraw_method
+
+{% docs stg_deel_public__withdraw_method__withdraw_method_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__profile_id %}
+Foreign key. References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__integration_id %}
+Foreign key. References public.integrations.id
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__payment_method %}
+Payment method
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__status %}
+Status
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__is_default %}
+Whether or not withdraw method is default
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method___fivetran_deleted %}
+Whether or not the record has been (hard) deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__created_at %}
+Timestamp when the withdraw method record was created
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__deleted_at %}
+Timestamp when the withdraw method record was (soft) deleted
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__withdraw_method__payload %}
+data related to specific method (email|iban|bank account)
+{% enddocs %}
+
+
+# stg_deel_public__automation_rules
+
+{% docs stg_deel_public__automation_rules__automation_rule_id %}
+Primary key
+
+ A few special ones are reserved for special circumstances: 
+ -200 = Manual approval explicitly required 
+ -201 = Pending automated check 
+ -1 = The activity was manually approved
+{% enddocs %}
+
+{% docs stg_deel_public__automation_rules__name %}
+Rule name
+{% enddocs %}
+
+{% docs stg_deel_public__automation_rules__type %}
+Rule type
+{% enddocs %}
+
+{% docs stg_deel_public__automation_rules__is_active %}
+used as emergency brake to disable rule
+{% enddocs %}
+
+
+# stg_deel_public__client_methods
+
+{% docs stg_deel_public__client_methods__client_method_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__profile_id %}
+Foreign key. References public.profile.id
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__payment_method %}
+Payment method
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__bank_details_name %}
+Bank details: name
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__bank_details_email %}
+Bank details: email
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__bank_details_currency %}
+Bank details: currency
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__bank_details_legal_type %}
+Bank details: legal type
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__bank_details_account_number %}
+Bank details: account number
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__is_default %}
+true when this is the default client method
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods___fivetran_deleted %}
+Whether or not this record is (hard) deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__created_at %}
+Timestamp the client method record was created
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__updated_at %}
+Timestamp the client method record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__deleted_at %}
+Timestamp the client method record was (soft) deleted
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods___fivetran_synced %}
+Timestamp the record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__payload %}
+data related to specific method (email|iban|bank account)
+{% enddocs %}
+
+
+# stg_deel_public__invoice_payments_transactions
+
+{% docs stg_deel_public__invoice_payments_transactions__unique_key %}
+Primary surrogate key, by combining invoice_id and payments_transaction_id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_payments_transactions__invoice_id %}
+Foreign key. References public.invoice.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_payments_transactions__payments_transaction_id %}
+Foreign key. References public.transaction.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_payments_transactions___fivetran_deleted %}
+Whether or not the record has been (hard) deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_payments_transactions__deleted_at %}
+Timestamp when the record was (soft) deleted
+{% enddocs %}
+
+{% docs stg_deel_public__invoice_payments_transactions___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_public__invoices_payment_cycles
+
+{% docs stg_deel_public__invoices_payment_cycles__unique_key %}
+Primary surrogate key, by combining invoice id and payment cycle id
+{% enddocs %}
+
+{% docs stg_deel_public__invoices_payment_cycles__invoice_id %}
+Foreign key. References public.invoice.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoices_payment_cycles__payment_cycle_id %}
+Foreign key. References public.payment_cycle.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoices_payment_cycles___fivetran_deleted %}
+Whether or not the record is (hard) deleted via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__invoices_payment_cycles___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_public__invoicing_service_invoices
+
+{% docs stg_deel_public__invoicing_service_invoices__invoice_id %}
+Primary key. Backend invoice id. References public.invoice.id
+{% enddocs %}
+
+{% docs stg_deel_public__invoicing_service_invoices__invoicing_service_invoice_id %}
+Invoicing service invoice id
+{% enddocs %}
+
+{% docs stg_deel_public__invoicing_service_invoices__is_created_via_interface %}
+Is the invoice was created using Invoicing SDK interface
+{% enddocs %}
+
+{% docs stg_deel_public__invoicing_service_invoices__is_issued_via_interface %}
+Is the invoice was issued using Invoicing SDK interface
+{% enddocs %}
+
+{% docs stg_deel_public__invoicing_service_invoices___fivetran_synced %}
+Timestamp when the record was synced via Fivetran
+{% enddocs %}
+
 
 # stg_deel_public__worker_misclassification_assessments
 

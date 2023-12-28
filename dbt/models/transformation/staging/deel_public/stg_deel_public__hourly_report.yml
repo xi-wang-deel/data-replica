@@ -76,6 +76,10 @@ models:
         description: |
           {{ doc("stg_deel_public__hourly_report__status") }}
 
+      - name: deposit_accrual_type
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deposit_accrual_type") }}
+
       - name: currency
         description: |
           {{ doc("stg_deel_public__hourly_report__currency") }}
@@ -128,6 +132,10 @@ models:
         description: |
           {{ doc("stg_deel_public__hourly_report__was_amount_edited") }}
 
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__hourly_report___fivetran_deleted") }}
+
       - name: reported_at
         description: |
           {{ doc("stg_deel_public__hourly_report__reported_at") }}
@@ -144,10 +152,6 @@ models:
         description: |
           {{ doc("stg_deel_public__hourly_report__deleted_at") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("stg_deel_public__hourly_report___fivetran_deleted") }}
-
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__hourly_report___fivetran_synced") }}
@@ -155,7 +159,3 @@ models:
       - name: accounting_integrations_data
         description: |
           {{ doc("stg_deel_public__hourly_report__accounting_integrations_data") }}
-
-      - name: deposit_accrual_type
-        description: |
-          {{ doc("stg_deel_public__hourly_report__deposit_accrual_type") }}

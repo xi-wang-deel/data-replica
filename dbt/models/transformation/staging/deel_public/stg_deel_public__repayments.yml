@@ -32,10 +32,6 @@ models:
         description: |
           {{ doc("stg_deel_public__repayments__left_to_pay") }}
 
-      - name: currency_rates
-        description: |
-          {{ doc("stg_deel_public__repayments__currency_rates") }}
-
       - name: created_at
         description: |
           {{ doc("stg_deel_public__repayments__created_at") }}
@@ -43,3 +39,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__repayments__updated_at") }}
+
+      - name: currency_rates
+        description: |
+          {{ doc("stg_deel_public__repayments__currency_rates") }}

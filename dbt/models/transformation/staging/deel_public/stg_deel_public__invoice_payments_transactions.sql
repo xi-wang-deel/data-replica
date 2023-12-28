@@ -10,12 +10,25 @@
 
 with final as (
     select
+        -- IDs
         {{ dbt_utils.generate_surrogate_key(['invoice_id', 'payments_transaction_id']) }} as unique_key,
         invoice_id,
         payments_transaction_id,
-        null as deleted_at,
+
+        -- Strings
+
+        -- Numerics
+
+        -- Booleans
         _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
+        null as deleted_at,
         _fivetran_synced
+
+        -- Semi-structured data
     from {{ source('deel_public', 'invoice_payments_transactions') }}
     where _fivetran_deleted = false
 )

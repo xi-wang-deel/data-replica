@@ -10,16 +10,30 @@
 
 with final as (
     select
+        -- IDs
         id as payment_transaction_id,
+
+        -- Strings
         provider,
         provider_ref,
         type,
         account,
-        amount,
         currency,
         description,
-        data,
-        created_at
+
+        -- Numerics
+        amount,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        created_at,
+
+        -- Semi-structured data
+        data
+
     from
         {{ source('deel_payments', 'transaction') }}
     where

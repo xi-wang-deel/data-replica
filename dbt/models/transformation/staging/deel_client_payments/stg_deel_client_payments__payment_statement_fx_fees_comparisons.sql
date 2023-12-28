@@ -18,9 +18,10 @@ with final as (
         fx_config_key,
 
         -- Numerics
-
         standard_exchange_fee,
+
         -- Booleans
+
         -- Dates
 
         -- Timestamps

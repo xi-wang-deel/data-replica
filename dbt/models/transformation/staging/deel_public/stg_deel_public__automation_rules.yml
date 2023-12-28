@@ -1,19 +1,32 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__automation_rules
     description: |
-      Data Owner: Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
-
+      
       DEV Owner: Pay-in
-
+      
       This model is for staging the records from the deel_public.automationrules source
 
     columns:
       - name: automation_rule_id
+        description: |
+          {{ doc("stg_deel_public__automation_rules__automation_rule_id") }}
         tests:
           - unique
           - not_null
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__automation_rules__name") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__automation_rules__type") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__automation_rules__is_active") }}

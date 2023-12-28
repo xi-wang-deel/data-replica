@@ -8,10 +8,8 @@
 
 with final as (
     select
-        -- Primary Key
+        -- IDs
         id::string as hourly_report_id,
-
-        -- Foreign Keys
         contract_id::string as contract_id,
         invoice_id,
         shield_source_invoice_id,
@@ -46,6 +44,7 @@ with final as (
         -- Booleans
         confirmed as is_confirmed,
         was_amount_edited,
+        _fivetran_deleted,
 
         -- Dates
         -- Timestamps
@@ -53,7 +52,6 @@ with final as (
         reviewed_at,
         created_at,
         deleted_at,
-        _fivetran_deleted,
         _fivetran_synced,
 
         -- Semi-structured data

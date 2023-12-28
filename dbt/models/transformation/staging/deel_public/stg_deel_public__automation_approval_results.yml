@@ -41,6 +41,10 @@ models:
         description: |
           {{ doc("stg_deel_public__automation_approval_results__last_payment_attempt_status") }}
 
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
+
       - name: limit_in_usd
         description: |
           {{ doc("stg_deel_public__automation_approval_results__limit_in_usd") }}
@@ -52,10 +56,6 @@ models:
       - name: is_success
         description: |
           {{ doc("stg_deel_public__automation_approval_results__is_success") }}
-
-      - name: rejection_reason
-        description: |
-          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
 
       - name: is_previous_invoice_paid_or_first_time
         description: |
@@ -85,6 +85,10 @@ models:
         description: |
           {{ doc("stg_deel_public__automation_approval_results__is_root_invoice") }}
 
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results___fivetran_deleted") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__automation_approval_results__created_at") }}
@@ -101,6 +105,6 @@ models:
         description: |
           {{ doc("stg_deel_public__automation_approval_results___fivetran_synced") }}
 
-      - name: _fivetran_deleted
+      - name: context
         description: |
-          {{ doc("stg_deel_public__automation_approval_results___fivetran_deleted") }}
+          {{ doc("stg_deel_public__automation_approval_results__context") }}

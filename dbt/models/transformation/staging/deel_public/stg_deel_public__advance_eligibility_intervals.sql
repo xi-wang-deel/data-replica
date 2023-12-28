@@ -19,7 +19,8 @@ with final as (
         last_check_details['checkCriteria']['contract']['clientName']::string as client_name,
         last_check_details['checkCriteria']['contract']['criteria']['isEligibleType']['currentValue']::string as contract_type,
         last_check_details['checkCriteria']['contract']['criteria']['hasEligibleCycleLength']['currentValue']::string as current_payment_cycle_length,
-        last_check_details['checkCriteria']['contract']['criteria']['hasEligibleCycleLength']['maxValue']::string as max_payment_cycle_length_threshold,
+        last_check_details['checkCriteria']['contract']['criteria']['hasEligibleCycleLength']['maxValue']::string
+            as max_payment_cycle_length_threshold,
 
         -- Numerics
         last_check_details['checkCriteria']['contract']['criteria']['hasPaymentContinuity']['currentValue']['payments']::integer as payments_count,
@@ -37,7 +38,8 @@ with final as (
         -- Dates
 
         -- Timestamps
-        last_check_details['checkCriteria']['contract']['criteria']['isNotPendingTermination']['currentValue']['endDate']::timestamp as contract_end_at,
+        last_check_details['checkCriteria']['contract']['criteria']['isNotPendingTermination']['currentValue']['endDate']::timestamp
+            as contract_end_at,
         created_at::timestamp as created_at,
         validity_start::timestamp as validity_start_at,
         validity_end::timestamp as validity_end_at,

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_client_payments__payment_statement_fx_fees_comparisons
     description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
@@ -31,10 +31,6 @@ models:
         description: |
           {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__standard_exchange_fee") }}
 
-      - name: fx_fees_standard
-        description: |
-          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__fx_fees_standard") }}
-
       - name: created_at
         description: |
           {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__created_at") }}
@@ -42,3 +38,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__updated_at") }}
+
+      - name: fx_fees_standard
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__fx_fees_standard") }}
