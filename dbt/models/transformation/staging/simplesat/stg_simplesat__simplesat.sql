@@ -72,4 +72,4 @@ select
 from {{ ref('simplesat_raw_snapshot') }}
 where
     dbt_valid_to is null
-    and survey_id in {{ custom_field_id_list }}
+    and id not in {{ custom_field_id_list }}
