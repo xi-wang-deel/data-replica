@@ -4,6 +4,8 @@
     tags = ['simplesat']
 ) }}
 
+{% set custom_field_id_list = ('26088542', '27239908', '27210181', '27169377', '26983906', '26983596', '26985619', '26986916') %}
+
 select
 
     -- IDs
@@ -68,4 +70,6 @@ select
     -- Custom
 
 from {{ ref('simplesat_raw_snapshot') }}
-where dbt_valid_to is null
+where
+    dbt_valid_to is null
+    and survey_id in {{ custom_field_id_list }}
