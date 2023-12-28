@@ -101,9 +101,13 @@ pcc_messages as (
     select
         psm.payroll_event_id,
         count(distinct psm.payroll_support_request_message_id) as count_pcc_messages_per_cycle,
+        count(distinct case when z.last_chat_load_root_cause ilike '%missing%' then psm.payroll_support_request_message_id end)
+            as error_pcc_messages_per_cycle,
         count_pcc_messages_per_cycle / count(distinct psm.affected_employee_contract_id) as count_messages_per_contract_per_cycle
     from
         {{ ref('payroll_support_messages') }} as psm
+        left join {{ ref('zendesk_support_deel__tickets') }} as z
+            on psm.zendesk_ticket_id = z.ticket_id
     where
         psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
         and psm.affected_employee_contract_id is not null
@@ -202,6 +206,7 @@ final as (
 
         -- PCC Metrics
         coalesce(pcc.count_pcc_messages_per_cycle, 0) as count_pcc_messages_per_cycle,
+        coalesce(pcc.error_pcc_messages_per_cycle, 0) as error_pcc_messages_per_cycle,
         coalesce(pcc.count_messages_per_contract_per_cycle, 0) as count_messages_per_contract_per_cycle,
 
         -- Zendesk Ticket Metrics
@@ -214,7 +219,8 @@ final as (
             and coalesce(adj.count_payslips_with_items_adjusted_within_7_day_window, 0) = 0,
             false
         ) as was_cycle_accurate,
-        coalesce(count_pcc_messages_per_cycle > 0, false) as has_customer_contact
+        coalesce(count_pcc_messages_per_cycle > 0, false) as has_customer_contact,
+        coalesce(error_pcc_messages_per_cycle > 0, false) as has_pcc_error
 
     from
         payroll_cycles as pc
