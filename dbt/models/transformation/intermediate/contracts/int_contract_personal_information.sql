@@ -18,6 +18,9 @@ select
     us_employee_profile.last_name as last_name,
     c.data:additionalInfo:gender::text as gender,
     c.data:additionalInfo:socialSecurity::text as ssn,
+    c.data:additionalInfo:nameChinese::text as name_chinese,
+    c.data:additionalInfo:passportNumber::text as passport_number,
+    TRY_TO_DATE(c.data:additionalInfo:passportValidateDate::text) as passport_validity_date,
     us_employee_profile.email as email,
     coalesce(
         hp_address.street,
@@ -50,8 +53,8 @@ select
         us_employee_profile.company_data:personal:phone
     ) as phone_number,
     us_employee_employment_active_term.job_title as job_title,
-    us_employee_employment_active_term.rate as salary,
-    us_employee_employment_active_term.pay_currency as salary_currency,
+    COALESCE(es.salary, us_employee_employment_active_term.rate) as salary,
+    COALESCE(es.currency, us_employee_employment_active_term.pay_currency) as salary_currency,
     coalesce(eor_contract.start_date, es.late_start_date, c.effective_date) as employment_start_date,
     coalesce(tf.end_date, es.end_date, c.completion_date) as employment_end_date,
     us_employee_bank_info.status as bank_information_status,
