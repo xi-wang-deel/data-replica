@@ -31,5 +31,5 @@ select
     hours_to_completed_by_agent,
     is_completed_duration_sla_breached
 from
-    {{ ref('base_payment_transactions') }}
+    {{ ref('base_deel_payments__payment_transactions') }}
 

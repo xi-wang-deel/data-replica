@@ -382,7 +382,7 @@ models:
 
       - name: amount
         description: |
-          {{ doc("base_payment_transactions__amount") }}
+          {{ doc("base_deel_payments__payment_transactions__amount") }}
 
       - name: currency
         description: |
@@ -402,7 +402,7 @@ models:
 
       - name: fixerio_rate
         description: |
-          {{ doc("base_payment_transactions__fixerio_rate") }}
+          {{ doc("base_deel_payments__payment_transactions__fixerio_rate") }}
 
       - name: payment_type
         description: |
@@ -414,39 +414,39 @@ models:
 
       - name: first_status_change_by_agent_timestamp
         description: |
-          {{ doc("base_payment_transactions__first_status_change_by_agent_timestamp") }}
+          {{ doc("base_deel_payments__payment_transactions__first_status_change_by_agent_timestamp") }}
 
       - name: status_changed_by_agent_to_completed_timestamp
         description: |
-          {{ doc("base_payment_transactions__status_changed_by_agent_to_completed_timestamp") }}
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_completed_timestamp") }}
 
       - name: status_changed_by_agent_to_in_progress_timestamp
         description: |
-          {{ doc("base_payment_transactions__status_changed_by_agent_to_in_progress_timestamp") }}
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_in_progress_timestamp") }}
 
       - name: status_changed_by_agent_to_skipped_timestamp
         description: |
-          {{ doc("base_payment_transactions__status_changed_by_agent_to_skipped_timestamp") }}
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_skipped_timestamp") }}
 
       - name: status_changed_by_agent_to_pending_timestamp
         description: |
-          {{ doc("base_payment_transactions__status_changed_by_agent_to_pending_timestamp") }}
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_pending_timestamp") }}
 
       - name: hours_to_first_status_change_by_agent
         description: |
-          {{ doc("base_payment_transactions__hours_to_first_status_change_by_agent") }}
+          {{ doc("base_deel_payments__payment_transactions__hours_to_first_status_change_by_agent") }}
 
       - name: is_first_status_change_duration_sla_breached
         description: |
-          {{ doc("base_payment_transactions__is_first_status_change_duration_sla_breached") }}
+          {{ doc("base_deel_payments__payment_transactions__is_first_status_change_duration_sla_breached") }}
 
       - name: hours_to_completed_by_agent
         description: |
-          {{ doc("base_payment_transactions__hours_to_completed_by_agent") }}
+          {{ doc("base_deel_payments__payment_transactions__hours_to_completed_by_agent") }}
 
       - name: is_completed_duration_sla_breached
         description: |
-          {{ doc("base_payment_transactions__is_completed_duration_sla_breached") }}
+          {{ doc("base_deel_payments__payment_transactions__is_completed_duration_sla_breached") }}
 
 
   - name: fact_pro_rata_payments
