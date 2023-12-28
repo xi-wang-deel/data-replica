@@ -88,8 +88,8 @@ final as (
 
         -- Strings
         pe.payroll_cycle_reference,
-        pe.cycle_state,
-        pe.cycle_action_state,
+        pe.state as cycle_state,
+        pe.action_state as cycle_action_state,
         pe.cycle_type,
         pe.experience_type,
         pe.payroll_event_type,
