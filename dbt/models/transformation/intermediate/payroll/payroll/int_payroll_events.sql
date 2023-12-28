@@ -24,13 +24,13 @@ final as (
         -- IDs
         payroll_events.payroll_event_id,
         payroll_events.payroll_settings_id,
-        payroll_events.payroll_cycle_reference,
         payroll_events.payroll_schedule_id,
         payroll_events.payroll_calendar_id,
         payroll_settings.payroll_legal_entity_id,
         payroll_settings.icp_id,
 
         -- Strings
+        payroll_events.payroll_cycle_reference,
         payroll_events.state,
         payroll_events.action_state,
         payroll_settings.cycle_type,

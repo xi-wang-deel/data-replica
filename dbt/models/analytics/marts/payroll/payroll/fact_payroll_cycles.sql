@@ -8,7 +8,12 @@
     tags = ['hourly'],
 ) }}
 
-with calendar as (
+with payroll_events as (
+    select *
+    from {{ ref('int_payroll_events') }}
+),
+
+calendar as (
     select *
     from {{ ref('int_payroll_calendar_steps_mapped') }}
 ),
@@ -73,21 +78,21 @@ calendar_comparison as (
 final as (
     select
         -- IDs
-        calendar.payroll_event_id,
-        calendar.payroll_settings_id,
-        calendar.payroll_schedule_id,
-        calendar.payroll_legal_entity_id,
-        calendar.icp_id,
+        pe.payroll_event_id,
+        pe.payroll_settings_id,
+        pe.payroll_schedule_id,
+        pe.payroll_legal_entity_id,
+        pe.icp_id,
         calendar.payroll_calendar_id,
 
 
         -- Strings
-        calendar.payroll_cycle_reference,
-        calendar.cycle_state,
-        calendar.cycle_action_state,
-        calendar.cycle_type,
-        calendar.experience_type,
-        calendar.payroll_event_type,
+        pe.payroll_cycle_reference,
+        pe.state as cycle_state,
+        pe.action_state as cycle_action_state,
+        pe.cycle_type,
+        pe.experience_type,
+        pe.payroll_event_type,
 
         case
             when calendar_comparison.payroll_submission_datediff = 0
@@ -194,13 +199,14 @@ final as (
         items.recurring_items_amount,
 
         -- Booleans
-        calendar.is_payroll_entity_setting_active,
+        pe.is_payroll_entity_setting_active,
+        pe.has_embedded_payroll_enabled,
         calendar.is_liability_payment_uploaded,
         calendar.is_salary_payment_uploaded,
         calendar.is_gl_report_uploaded,
         calendar.is_liabilities_report_uploaded,
         calendar.is_g2n_report_uploaded,
-        calendar.is_soft_gp_enabled,
+        pe.is_soft_gp_enabled,
         calendar.is_first_parallel_cycle,
         calendar.is_first_regular_cycle,
         scheduled_publish.is_active as has_active_autopublish_setting,
@@ -208,8 +214,8 @@ final as (
 
 
         -- Dates
-        calendar.cycle_start_date,
-        calendar.cycle_end_date,
+        pe.cycle_start_date,
+        pe.cycle_end_date,
         calendar.expected_payroll_submission_date,
         calendar.expected_payroll_publishing_date,
         calendar.expected_payroll_approval_date,
@@ -219,8 +225,8 @@ final as (
         calendar.expected_pay_date,
 
         -- Timestamps
-        calendar.payroll_event_created_at,
-        calendar.cycle_lock_at,
+        pe.payroll_event_created_at,
+        pe.cycle_lock_at,
         calendar.first_payroll_submitted_at,
         calendar.last_payroll_submitted_at,
         calendar.first_payroll_prm_uploaded_at,
@@ -235,7 +241,9 @@ final as (
         scheduled_publish.published_at as auto_published_at,
         scheduled_publish.created_at as auto_publish_created_at
 
-    from calendar
+    from payroll_events as pe
+        left join calendar
+            on pe.payroll_event_id = calendar.payroll_event_id
         left join calendar_comparison
             on calendar.payroll_event_id = calendar_comparison.payroll_event_id
         left join gross_to_net as g2n
