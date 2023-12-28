@@ -2526,6 +2526,10 @@ models:
         description: |
           {{ doc("stg_deel_public__organization_eor_deposit_rules__country") }}
 
+      - name: exception_type
+        description: |
+          {{ doc("organization_eor_deposit_rules__exception_type") }}
+
       - name: exception_months
         description: |
           {{ doc("stg_deel_public__organization_eor_deposit_rules__months") }}

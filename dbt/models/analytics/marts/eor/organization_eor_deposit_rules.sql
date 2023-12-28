@@ -23,6 +23,7 @@ with final as (
         -- Strings
         organization_name,
         country,
+        exception_type,
 
         -- Numerics
         exception_months,

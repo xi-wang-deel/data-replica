@@ -1987,6 +1987,10 @@ Contract update date
 Number of EOR contracts for which the deposit exception applies
 {% enddocs %}
 
+{% docs organization_eor_deposit_rules__exception_type %}
+Type of exception. It could be 'Organization level' or 'Country level'
+{% enddocs %}
+
 ## EOR Amendment Flows
 
 {% docs eor_amendment_flows__amendment_activated_timestamp %}
