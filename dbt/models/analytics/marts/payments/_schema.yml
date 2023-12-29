@@ -105,7 +105,8 @@ models:
 
       DEV Owner: Pay-in
 
-      This model is for surfacing the share authorizations data in the Analytics database. This dataset is used to power the Looker share authorizations explore.
+      This model is for surfacing the share authorizations data in the Analytics database. 
+      This dataset is used to power the Looker share authorizations explore.
 
       The table stores share authorizations for resources that we want share with 3rd party.
 
@@ -330,7 +331,8 @@ models:
 
       DEV Owner: Pay-out
 
-      This model is for surfacing the withdrawal notifications data in the Analytics database. This dataset is used to power the Looker withdrawal notifications explore.
+      This model is for surfacing the withdrawal notifications data in the Analytics database. 
+      This dataset is used to power the Looker withdrawal notifications explore.
 
     columns:
       - name: withdrawal_notification_id
@@ -534,6 +536,10 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__uetr") }}
 
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_payments__payment__error_message") }}
+
       - name: fx_rate_usd
         description: |
           {{ doc("fact_payments__fx_rate_usd") }}
@@ -598,10 +604,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__is_error") }}
 
-      - name: error_message
-        description: |
-          {{ doc("stg_deel_payments__payment__error_message") }}
-
       - name: first_succeeded_at
         description: |
           {{ doc("fact_payments__first_succeeded_at") }}
@@ -633,11 +635,14 @@ models:
 
   - name: payout_packages
     description: |
-      Data Owner: Daniel Horvath
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: ...
 
-      This model is for surfacing the payout packages data in the Analytics database. This dataset is used to power the Looker payout packages explore.
+      This model is for surfacing the payout packages data in the Analytics database. 
+      This dataset is used to power the Looker payout packages explore.
 
     columns:
       - name: payout_package_id
@@ -672,6 +677,8 @@ models:
       Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: 
 
       This model is for surfacing the auto-pay automation approval results data in the Analytics database.
 
@@ -703,6 +710,10 @@ models:
         description: |
           {{ doc("stg_deel_public__automation_approval_results__last_payment_attempt_status") }}
 
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
+
       - name: limit_in_usd
         description: |
           {{ doc("stg_deel_public__automation_approval_results__limit_in_usd") }}
@@ -714,10 +725,6 @@ models:
       - name: is_success
         description: |
           {{ doc("stg_deel_public__automation_approval_results__is_success") }}
-
-      - name: rejection_reason
-        description: |
-          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
 
       - name: is_previous_invoice_paid_or_first_time
         description: |
@@ -824,8 +831,9 @@ models:
 
       DEV Owner:
 
-      This table stores an agreement between Deel and the client where it is defined he will pay an amount which will be used to pay Deel Fees.
-      As a reward, Deel agrees to give the client an extra amount of credit only to pay Deel Fees. The invoice for the amount of the contract is created at the start date of the contract.
+      This table stores an agreement between Deel and the client where it is defined they will pay an amount which will be used to pay Deel Fees.
+      As a reward, Deel agrees to give the client an extra amount of credit only to pay Deel Fees. 
+      The invoice for the amount of the contract is created at the start date of the contract.
 
     columns:
       - name: prepaid_billing_client_contract_id
@@ -1053,9 +1061,10 @@ exposures:
     type: dashboard
     url: https://deel.cloud.looker.com/explore/deel/share_authorizations
     description: |
-      This page is dedicated to the Looker explore of the Share Authorizations table. We connect to the share_authorizations model for this explore to build our BI visualizations.
+      This page is dedicated to the Looker explore of the Share Authorizations table. 
+      We connect to the share_authorizations model for this explore to build our BI visualizations.
     depends_on:
       - ref('share_authorizations')
     owner:
-      name: Daniel Horvath
-      email: daniel.horvath@deel.com
+      name: Matt Chequers
+      email: matthew.chequers@deel.com

@@ -210,8 +210,8 @@ contractor_balances_with_consecutive_negative_balance_counter as (
 final as (
     select
         -- IDs
-        cb.profile_id,
         cb.transaction_id,
+        cb.profile_id,
 
         -- Strings
         cp.email,

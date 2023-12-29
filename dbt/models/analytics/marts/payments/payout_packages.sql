@@ -1,3 +1,5 @@
+-- payout_packages.sql
+
 {{
   config(
     materialized = 'table',

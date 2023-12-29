@@ -32,6 +32,7 @@ select
     settlement_currency,
     legal_type,
     uetr,
+    error_message,
 
     -- Numerics
     fx_rate_usd,
@@ -52,7 +53,6 @@ select
 
     -- Booleans
     is_error,
-    error_message,
 
     -- Dates
 
