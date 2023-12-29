@@ -22,17 +22,17 @@ with users as (
 
 amplitude_events as (
     select distinct
-        user_id,
-        last_value(event_at) over (partition by user_id order by event_at asc) as last_event
+        user_id
     from {{ ref('int_amplitude_events') }}
     where user_id is not null
+    {% if is_incremental() %}
+        and amplitude_events.event_at >= (select dateadd(day, -5, max(this.event_at)) from {{this}} as this)
+    {% endif %}
 ),
 
 final as (
     select distinct
         users.user_id,
-        amplitude_events.last_event,
-        current_timestamp as updated_at,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'deel_user_id', users.deel_user_id
@@ -42,9 +42,6 @@ final as (
         inner join amplitude_events
             on
                 users.user_id = amplitude_events.user_id
-    {% if is_incremental() %}
-        where amplitude_events.last_event > (select dateadd(day, -5, max(updated_at)) from {{ this }})
-    {% endif %}
 )
 
 select * from final
