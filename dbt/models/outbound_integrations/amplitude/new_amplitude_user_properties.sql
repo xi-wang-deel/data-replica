@@ -32,6 +32,7 @@ final as (
     select distinct
         users.user_id,
         amplitude_events.last_event,
+        current_timestamp as updated_at,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'deel_user_id', users.deel_user_id
@@ -43,13 +44,11 @@ final as (
                 users.user_id = amplitude_events.user_id
 )
 
-select
-    final.*,
-    current_timestamp as updated_at
-from final
-
 {% if is_incremental() %}
 
-    where final.last_event > (select max(updated_at) from {{ this }})
+    where last_event > (select max(updated_at) from {{ this }})
 
 {% endif %}
+
+select *
+from final
