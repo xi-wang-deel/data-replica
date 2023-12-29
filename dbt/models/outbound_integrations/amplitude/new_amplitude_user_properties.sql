@@ -26,7 +26,7 @@ amplitude_events as (
     from {{ ref('int_amplitude_events') }}
     where user_id is not null
     {% if is_incremental() %}
-        and amplitude_events.event_at >= (select dateadd(day, -5, max(this.event_at)) from {{this}} as this)
+        and event_at >= (select dateadd(day, -5, max(event_at)) from {{ ref('int_amplitude_events') }})
     {% endif %}
 ),
 
