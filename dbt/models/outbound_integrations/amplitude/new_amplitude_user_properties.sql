@@ -21,18 +21,21 @@ with users as (
 ),
 
 amplitude_events as (
-    select distinct user_id
+    select distinct
+        user_id,
+        current_timestamp as updated_at
     from {{ ref('int_amplitude_events') }}
     where
         user_id is not null
-        {% if is_incremental() %}
-            and event_at >= (select dateadd(day, -5, max(event_at)) from {{ ref('int_amplitude_events') }})
-        {% endif %}
+    {% if is_incremental() %}
+        and event_at >= (select dateadd(day, -1, max(updated_at)) from {{this}})
+    {% endif %}
 ),
 
 final as (
     select distinct
         users.user_id,
+        amplitude_events.updated_at,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'deel_user_id', users.deel_user_id
