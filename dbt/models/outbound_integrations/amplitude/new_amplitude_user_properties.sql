@@ -26,7 +26,7 @@ amplitude_events as (
     where
         user_id is not null
         {% if is_incremental() %}
-            and event_at >= (select dateadd(day, -1, max({{ this }}.updated_at)) from {{ this }})
+            and event_at >= (select dateadd(day, -1, max(final.updated_at)) from {{ this }})
         {% endif %}
 ),
 
