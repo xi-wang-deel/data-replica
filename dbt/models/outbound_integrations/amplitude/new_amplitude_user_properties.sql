@@ -21,13 +21,13 @@ with users as (
 ),
 
 amplitude_events as (
-    select distinct
-        user_id
+    select distinct user_id
     from {{ ref('int_amplitude_events') }}
-    where user_id is not null
-    {% if is_incremental() %}
-        and event_at >= (select dateadd(day, -5, max(event_at)) from {{ ref('int_amplitude_events') }})
-    {% endif %}
+    where
+        user_id is not null
+        {% if is_incremental() %}
+            and event_at >= (select dateadd(day, -5, max(event_at)) from {{ ref('int_amplitude_events') }})
+        {% endif %}
 ),
 
 final as (
