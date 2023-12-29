@@ -72,7 +72,7 @@ calendar_comparison as (
         datediff(hour, first_payroll_prm_uploaded_at, first_payroll_published_at) as hours_between_prm_uploaded_to_published,
         datediff(hour, first_payroll_published_at, first_payroll_approved_at) as hours_between_published_to_approved
     from calendar
-    where payroll_calendar_id is not null
+--     where payroll_calendar_id is not null
 ),
 
 final as (
@@ -245,13 +245,13 @@ final as (
         left join calendar
             on pe.payroll_event_id = calendar.payroll_event_id
         left join calendar_comparison
-            on calendar.payroll_event_id = calendar_comparison.payroll_event_id
+            on pe.payroll_event_id = calendar_comparison.payroll_event_id
         left join gross_to_net as g2n
-            on calendar.payroll_event_id = g2n.payroll_event_external_id
+            on pe.payroll_event_id = g2n.payroll_event_external_id
         left join recurring_items as items
-            on calendar.payroll_event_id = items.payroll_event_id
+            on pe.payroll_event_id = items.payroll_event_id
         left join scheduled_publish
-            on calendar.payroll_event_id = scheduled_publish.payroll_event_id
+            on pe.payroll_event_id = scheduled_publish.payroll_event_id
 )
 
 select *
