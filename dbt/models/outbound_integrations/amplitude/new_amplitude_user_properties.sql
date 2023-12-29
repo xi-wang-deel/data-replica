@@ -26,18 +26,18 @@ amplitude_events as (
     where
         user_id is not null
         {% if is_incremental() %}
-            and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+            and event_at >= (select dateadd(day, -1, max({{this}}.updated_at)) from {{ this }})
         {% endif %}
 ),
 
 final as (
     select distinct
         users.user_id,
-        current_timestamp as updated_at,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'deel_user_id', users.deel_user_id
-        ) as user_properties
+        ) as user_properties,
+        current_timestamp as updated_at
     from
         users
         inner join amplitude_events
