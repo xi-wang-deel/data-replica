@@ -1361,11 +1361,13 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_team_profiles.organization_id} ;;
   }
 
-  join: gp_payroll_cycles {
-    from: fact_gp_payroll_cycles
+  join: fact_payroll_cycles {
+    from: fact_payroll_cycles
+    view_label: "GP Payroll Cycles"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id};;
+    sql_on:${dim_legal_entity.legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
+    sql_where: ${fact_payroll_cycles.experience_type} = 'GP' ;;
   }
 
   join: dim_signup_and_onboarding_steps_organizations {

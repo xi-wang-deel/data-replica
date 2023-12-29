@@ -776,6 +776,8 @@ view: fact_payroll_cycles {
 
   measure: count {
     hidden: no
+    label: "Count Payroll Cycle"
+    group_label: "Payroll Metrics"
     description: "Count of payroll events (cycles)"
     type: count
     drill_fields: [detail*]
