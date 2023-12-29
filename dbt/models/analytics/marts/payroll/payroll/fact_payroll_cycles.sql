@@ -72,7 +72,6 @@ calendar_comparison as (
         datediff(hour, first_payroll_prm_uploaded_at, first_payroll_published_at) as hours_between_prm_uploaded_to_published,
         datediff(hour, first_payroll_published_at, first_payroll_approved_at) as hours_between_published_to_approved
     from calendar
---     where payroll_calendar_id is not null
 ),
 
 final as (
