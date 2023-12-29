@@ -21,9 +21,7 @@ with users as (
 ),
 
 amplitude_events as (
-    select distinct
-        user_id,
-        current_timestamp as updated_at
+    select distinct user_id
     from {{ ref('int_amplitude_events') }}
     where
         user_id is not null
@@ -35,7 +33,7 @@ amplitude_events as (
 final as (
     select distinct
         users.user_id,
-        amplitude_events.updated_at,
+        current_timestamp as updated_at,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'deel_user_id', users.deel_user_id
