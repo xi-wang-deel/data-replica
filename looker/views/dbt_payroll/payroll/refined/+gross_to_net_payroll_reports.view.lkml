@@ -20,9 +20,17 @@ view: +gross_to_net_payroll_reports {
 
   measure: count_g2n_blocking_error {
     type: count
-    label: "Count G2N with Error"
-    description: "Number of G2N reports with blocking error"
+    label: "Count G2N with Blocking Error"
+    description: "Number of G2N reports with blocking error (has_blocking_errors = yes)"
     filters: [has_blocking_errors: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_g2n_error {
+    type: count
+    label: "Count G2N with Error"
+    description: "Number of G2N reports with error. The error could be or not a block error"
+    filters: [number_of_errors: ">0"]
     drill_fields: [detail*]
   }
 
