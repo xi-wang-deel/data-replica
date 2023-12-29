@@ -43,7 +43,8 @@ final as (
             on
                 users.user_id = amplitude_events.user_id
     {% if is_incremental() %}
-    where last_event > (select dateadd(day,-3,max(updated_at)) from {{ this }})
+        where last_event > (select dateadd(day, -3, max(updated_at)) from {{ this }})
     {% endif %}
 )
+
 select * from final
