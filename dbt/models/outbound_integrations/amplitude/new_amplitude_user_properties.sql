@@ -21,7 +21,9 @@ with users as (
 ),
 
 amplitude_events as (
-    select distinct user_id
+    select distinct
+        user_id,
+        last_value(event_at) over (partition by user_id order by event_at asc) as last_event
     from {{ ref('int_amplitude_events') }}
     where user_id is not null
 ),
@@ -29,6 +31,7 @@ amplitude_events as (
 final as (
     select distinct
         users.user_id,
+        amplitude_events.last_event,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'deel_user_id', users.deel_user_id
@@ -40,4 +43,13 @@ final as (
                 users.user_id = amplitude_events.user_id
 )
 
-select * from final
+select
+    final.*,
+    current_timestamp as updated_at
+from final
+
+{% if is_incremental() %}
+
+    where final.last_event > (select max(updated_at) from {{ this }})
+
+{% endif %}
