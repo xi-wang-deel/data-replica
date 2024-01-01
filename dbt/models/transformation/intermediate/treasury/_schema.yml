@@ -20,6 +20,7 @@ models:
           tests:
             - warn_if_date_has_gaps:
                 partitioning_columns: ['to_currency']
+                date_granularity: 'day'
                 warn_if: ">4"
 
         - name: from_currency
@@ -53,6 +54,7 @@ models:
           tests:
             - warn_if_date_has_gaps:
                 partitioning_columns: ['to_currency']
+                date_granularity: 'month'
 
         - name: from_currency
           description: |
