@@ -67,21 +67,26 @@ ba_benefit_providers as (
 
     select
         -- IDs
-        ba_benefit_provider_id,
+        p.ba_benefit_provider_id,
+        p.benefit_id,
         -- Strings
-        benefit_type,
-        benefit_provider_name,
-        country,
+        p.benefit_type,
+        replace(upper(b.name), ' ', '_') as benefit_name,
+        p.benefit_provider_name,
+        p.country,
         -- Numerics
-        billing_period_rule,
-        eligibility_rule,
-        eligibility_value
+        p.billing_period_rule,
+        p.eligibility_rule,
+        p.eligibility_value
         -- Booleans
         -- Dates
         -- Timestamps
         -- Semi-structured data
 
-    from {{ ref('stg_deel_public__ba_benefit_providers') }}
+    from {{ ref('stg_deel_public__ba_benefit_providers') }} as p
+        left join {{ ref('stg_deel_public__benefits') }} as b
+            on p.benefit_id = b.benefit_id
+
 ),
 
 
@@ -155,7 +160,11 @@ final as (
         ba_contract_benefits.status,
         ba_contract_benefits.client_selected_provider_id,
         ba_contract_benefits.client_selected_plan_id,
-        client_selected_provider.benefit_type,
+        iff(
+            contract_start_end_date.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
+            client_selected_provider.benefit_name,
+            client_selected_provider.benefit_type
+        ) as benefit_type,
         client_selected_provider.benefit_provider_name as client_selected_provider_name,
         client_selected_provider.country as provider_country,
         client_selected_provider.billing_period_rule as client_selected_provider_billing_period_rule,
@@ -171,7 +180,11 @@ final as (
         ba_contract_benefits.cover_dependents,
         ba_contract_benefits.employee_selected_provider_id,
         ba_contract_benefits.employee_selected_plan_id,
-        employee_selected_provider.benefit_type as employee_selected_benefit_type,
+        iff(
+            contract_start_end_date.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
+            employee_selected_provider.benefit_name,
+            employee_selected_provider.benefit_type
+        ) as employee_selected_benefit_type,
         employee_selected_provider.benefit_provider_name as employee_selected_provider_name,
         employee_selected_provider_plan.name as employee_selected_plan_name,
         employee_selected_provider_plan.policy_number as employee_selected_plan_policy_number,
@@ -211,14 +224,14 @@ final as (
             case
                 when
                     row_number() over (
-                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type
+                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
                         order by ba_contract_benefits.created_at asc
                     ) > 1
                     and ba_contract_benefits.created_at <= to_timestamp_ntz(contract_start_end_date.actual_start_date)
                     then to_timestamp_ntz(contract_start_end_date.actual_start_date) --if admin change before actual start date
                 when
                     row_number() over (
-                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type
+                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
                         order by ba_contract_benefits.created_at asc
                     ) > 1
                     then ba_contract_benefits.created_at --if admin change after start date
@@ -243,7 +256,7 @@ final as (
         ba_contract_benefits.first_billing_at,
         iff(
             max(ba_contract_benefits.deleted_at) over (
-                partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type
+                partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
                 order by ba_contract_benefits.created_at asc
             ) is not null, true, false
         ) as has_admin_benefit_change,
