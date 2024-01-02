@@ -26,6 +26,9 @@ final as (
         a.onboarding_manager_account_owner_c as account_onboarding_manager_id,
         dpm.organization_id,
         a.stage_c as stage,
+        a.partner_lead_source_c as partner_ref_code,
+        a.created_date as account_created_date,
+        a.type as account_type,
         first_value(a.owner_id) over (partition by a.id order by a.partition_date) as first_account_owner_id
     from
         accounts as a
