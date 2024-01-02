@@ -17,15 +17,15 @@ models:
 
         - name: profile_id
           description: |
-            {{ doc("deel_public_profile__profile_id") }}
+            {{ doc("stg_deel_public__profile__profile_id") }}
 
         - name: email
           description: |
-            {{ doc("deel_public_profile__email") }}
+            {{ doc("stg_deel_public__profile__email") }}
 
         - name: name
           description: |
-            {{ doc("deel_public_profile__name") }}
+            {{ doc("stg_deel_public__profile__name") }}
 
         - name: first_name
           description: First word (substring up until first whitespace) in 'name'
@@ -35,25 +35,25 @@ models:
 
         - name: timezone
           description: |
-            {{ doc("deel_public_profile__timezone") }}
+            {{ doc("stg_deel_public__profile__timezone") }}
 
         - name: all_roles
           description: concatenated string of all roles listed in raw.deel_public.teamprofiles
 
         - name: city
           description: |
-            {{ doc("deel_public_profile__city") }}
+            {{ doc("stg_deel_public__profile__city") }}
 
         - name: country_code_iso2
           description: |
-            {{ doc("deel_public_profile__country") }}
+            {{ doc("stg_deel_public__profile__country") }}
 
         - name: is_unsubscribed
           description: The user has unsubscribed from emails
 
         - name: last_login_time
           description: |
-            {{ doc("deel_public_profile__last_login") }}
+            {{ doc("stg_deel_public__profile__last_login") }}
 
         - name: logged_in_last_month
           description: The user has attempted to log in in the last 30 days

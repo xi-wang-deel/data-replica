@@ -15,7 +15,7 @@ models:
     columns:
       - name: profile_id
         description: |
-          {{ doc("deel_public_profile__profile_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
         tests:
           - unique
           - not_null

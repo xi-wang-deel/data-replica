@@ -963,51 +963,51 @@ models:
 
       - name: contractor_user_id
         description: |
-          {{ doc("deel_public_profile__user_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: contractor_profile_type
         description: |
-          {{ doc("deel_public_profile__profile_type") }}
+          {{ doc("stg_deel_public__profile__profile_type") }}
 
       - name: contractor_name
         description: |
-          {{ doc("deel_public_profile__name") }}
+          {{ doc("stg_deel_public__profile__name") }}
 
       - name: contractor_job_title
         description: |
-          {{ doc("deel_public_profile__job_title") }}          
+          {{ doc("stg_deel_public__profile__job_title") }}          
 
       - name: contractor_email
         description: |
-          {{ doc("deel_public_profile__email") }}          
+          {{ doc("stg_deel_public__profile__email") }}          
 
       - name: contractor_country
         description: |
-          {{ doc("deel_public_profile__country") }}          
+          {{ doc("stg_deel_public__profile__country") }}          
 
       - name: contractor_legal_company_name
         description: |
-          {{ doc("deel_public_profile__legal_company_name") }}
+          {{ doc("stg_deel_public__profile__legal_company_name") }}
 
       - name: contractor_company_country
         description: |
-          {{ doc("deel_public_profile__company_country") }}
+          {{ doc("stg_deel_public__profile__company_country") }}
 
       - name: contractor_domain
         description: |
-          {{ doc("deel_public_profile__domain") }} 
+          {{ doc("stg_deel_public__profile__domain") }} 
 
       - name: contractor_kyc
         description: |
-          {{ doc("deel_public_profile__kyc") }} 
+          {{ doc("stg_deel_public__profile__kyc") }} 
 
       - name: contractor_created_at
         description: |
-          {{ doc("deel_public_profile__created_at") }} 
+          {{ doc("stg_deel_public__profile__created_at") }} 
 
       - name: contractor_last_login
         description: |
-          {{ doc("deel_public_profile__last_login") }} 
+          {{ doc("stg_deel_public__profile__last_login") }} 
 
       - name: contractor_email_onboarded_at
         description: |
@@ -1027,51 +1027,51 @@ models:
 
       - name: client_user_id
         description: |
-          {{ doc("deel_public_profile__user_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: client_profile_type
         description: |
-          {{ doc("deel_public_profile__profile_type") }}
+          {{ doc("stg_deel_public__profile__profile_type") }}
 
       - name: client_name
         description: |
-          {{ doc("deel_public_profile__name") }}
+          {{ doc("stg_deel_public__profile__name") }}
 
       - name: client_job_title
         description: |
-          {{ doc("deel_public_profile__job_title") }}          
+          {{ doc("stg_deel_public__profile__job_title") }}          
 
       - name: client_email
         description: |
-          {{ doc("deel_public_profile__email") }}          
+          {{ doc("stg_deel_public__profile__email") }}          
 
       - name: client_country
         description: |
-          {{ doc("deel_public_profile__country") }}          
+          {{ doc("stg_deel_public__profile__country") }}          
 
       - name: client_legal_company_name
         description: |
-          {{ doc("deel_public_profile__legal_company_name") }}
+          {{ doc("stg_deel_public__profile__legal_company_name") }}
 
       - name: client_company_country
         description: |
-          {{ doc("deel_public_profile__company_country") }}
+          {{ doc("stg_deel_public__profile__company_country") }}
 
       - name: client_domain
         description: |
-          {{ doc("deel_public_profile__domain") }} 
+          {{ doc("stg_deel_public__profile__domain") }} 
 
       - name: client_kyc
         description: |
-          {{ doc("deel_public_profile__kyc") }} 
+          {{ doc("stg_deel_public__profile__kyc") }} 
 
       - name: client_created_at
         description: |
-          {{ doc("deel_public_profile__created_at") }} 
+          {{ doc("stg_deel_public__profile__created_at") }} 
 
       - name: client_last_login
         description: |
-          {{ doc("deel_public_profile__last_login") }} 
+          {{ doc("stg_deel_public__profile__last_login") }} 
 
       - name: client_email_onboarded_at
         description: |

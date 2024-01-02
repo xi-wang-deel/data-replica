@@ -10,15 +10,13 @@ with fx_rates as (
     select
         i.invoice_id,
         i.fx_rate
-    from {{ ref('base_invoices') }} i
+    from {{ ref('base_invoices') }} as i
 )
 
 select
 
-    -- Primary Key
+    -- IDs
     hr.hourly_report_id,
-
-    -- Foreign Keys
     hr.contract_id,
     hr.invoice_id,
     hr.shield_source_invoice_id,
@@ -47,12 +45,15 @@ select
     hr.amount,
     hr.total,
     hr.deel_commission,
+    hr.total / coalesce(fx_rates.fx_rate, 1) as total_usd,
 
     -- Booleans
     hr.is_confirmed,
     hr.was_amount_edited,
+    hr.invoice_report_category_id is not null as is_custom_category,
 
     -- Dates
+
     -- Timestamps
     hr.reported_at,
     hr.reviewed_at,
@@ -60,12 +61,7 @@ select
     hr.deleted_at,
 
     -- Semi-structured data
-    hr.accounting_integrations_data,
-
-    -- Custom dimensions
-    hr.total / coalesce(fx_rates.fx_rate, 1) as total_usd,
-    hr.invoice_report_category_id is not null as is_custom_category
-
+    hr.accounting_integrations_data
 from
-    {{ ref('stg_deel_public__hourly_report') }} hr
-left join fx_rates on fx_rates.invoice_id = hr.invoice_id
+    {{ ref('stg_deel_public__hourly_report') }} as hr
+    left join fx_rates on hr.invoice_id = fx_rates.invoice_id

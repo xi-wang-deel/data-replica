@@ -674,7 +674,9 @@ models:
 
   - name: int_w9_required_profiles
     description: |
-      Data Owner: Daniel Horvath
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
 
@@ -682,9 +684,91 @@ models:
 
     columns:
       - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
         tests:
           - unique
           - not_null
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_w9_required_profiles__legal_entity_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__profile__city") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__profile__timezone") }}
+
+      - name: company_type
+        description: |
+          {{ doc("stg_deel_public__profile__company_type") }}
+
+      - name: company_country
+        description: |
+          {{ doc("stg_deel_public__profile__company_country") }}
+
+      - name: country_code_iso2
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: company_personal_tax_residence
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: company_personal_citizen
+        description: |
+          {{ doc("stg_deel_public__profile__company_personal_citizen") }}
+
+      - name: current_kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: is_eor
+        description: |
+          {{ doc("stg_deel_public__profile__is_eor") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("stg_deel_public__profile__is_employee") }}
+
+      - name: has_company
+        description: |
+          {{ doc("stg_deel_public__profile__has_company") }}
+
+      - name: has_w9_tax_form_uploaded
+        description: |
+          {{ doc("int_w9_required_profiles__has_w9_tax_form_uploaded") }}
+
+      - name: last_login_time
+        description: |
+          {{ doc("stg_deel_public__profile__last_login") }}
 
 
   - name: int_client_balance_transactions
@@ -896,13 +980,13 @@ models:
         description: |
           {{ doc("stg_deel_public__transactions__currency") }}
 
-      - name: pending
-        description: |
-          {{ doc("stg_deel_public__transactions__pending") }}
-
       - name: amount
         description: |
           {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
 
       - name: completed_at
         description: |
