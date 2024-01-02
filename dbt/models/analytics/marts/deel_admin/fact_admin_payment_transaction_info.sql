@@ -9,9 +9,22 @@
 
 with final as (
     select
+        -- IDs
         payments_transaction_id,
+
+        -- Strings
         payment_type,
         review_status
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+
+        -- Semi-structured data
     from
         {{ ref('stg_deel_admin__payments_transaction_info') }}
 )
