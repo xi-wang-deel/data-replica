@@ -15,6 +15,7 @@ with profiles as (
 organizations as (
     select *
     from {{ ref('dim_organization') }}
+    where first_payment_date is not null
 ),
 
 contracts as (
