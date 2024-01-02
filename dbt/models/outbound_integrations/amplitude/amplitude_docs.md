@@ -63,7 +63,7 @@ If a specific worker profile is of the employee type or not.
 {% enddocs %}
 
 {% docs new_amplitude_users__group_properties %}
-A dictionary to map status to value, based on dim_profile and fact_contracts data:
+A dictionary to map status to value, based on dim_profile, dim_organization and fact_contracts data:
 {
     team_status: team_status,
     org_status: org_status,
@@ -77,7 +77,9 @@ A dictionary to map status to value, based on dim_profile and fact_contracts dat
     num_active_hris_direct_employee_contracts: num_active_hris_direct_employee_contracts,
     num_active_client_contracts: num_active_client_contracts,
     created_at: created_at,
-    organization_id: organization_id
+    organization_id: organization_id,
+    deel_profile_id: profile_id,
+    is_organization_churned: is_churn
 }
 {% enddocs %}
 
