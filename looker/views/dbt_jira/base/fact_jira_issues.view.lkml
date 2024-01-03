@@ -3033,6 +3033,17 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
     }
 
+  dimension: opsf_nps_user_turned_promoter {
+    type: string
+    label: "NPS User Turned Promoter?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_nps_user_turned_promoter ;;
+    description: "POST OPS Feedback Project: NPS User Turned Promoter -
+                  label: NPS User Turned Promoter -
+                  Source: JIRA  -customfield_14242 -
+                  Business Owner: Jaafar Al Tell."
+  }
+
   dimension: opsf_client_name {
     type: string
     label: "Client Name"
@@ -3041,6 +3052,16 @@ dimension_group: sla_start_timer{
     description: "POST Project: Client Name  -
                   Source: JIRA customfield_10577 -
                   Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_customer_email {
+    type: string
+    label: "Customer Email"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_customer_email ;;
+    description: "POST Project: Customer Email  -
+    Source: JIRA customfield_12993 -
+    Business Owner: matthew.simko@deel.com"
   }
 
   dimension: opsf_client_segment {

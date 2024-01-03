@@ -299,6 +299,12 @@ view: tickets_history_fact {
     description: "Number of distinct groups for a ticket"
   }
 
+  dimension: number_of_cx_distinct_groups {
+    type: number
+    sql: ${TABLE}.number_of_cx_distinct_groups ;;
+    description: "Number of distinct CX groups for a ticket"
+  }
+
 
   measure: total_number_of_distinct_assignees {
     group_label: "Distinct Assignees"
@@ -394,6 +400,28 @@ view: tickets_history_fact {
     group_label: "Distinct Groups"
     type: median
     sql: ${number_of_distinct_groups} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: total_number_of_cx_distinct_groups {
+    group_label: "Distinct CX Groups"
+    type: sum
+    sql: ${number_of_cx_distinct_groups} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_number_of_cx_distinct_groups {
+    group_label: "Distinct CX Groups"
+    type: average
+    sql: ${number_of_cx_distinct_groups} ;;
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+  }
+
+  measure: median_number_of_cx_distinct_groups {
+    group_label: "Distinct CX Groups"
+    type: median
+    sql: ${number_of_cx_distinct_groups} ;;
     drill_fields: [detail*]
   }
 

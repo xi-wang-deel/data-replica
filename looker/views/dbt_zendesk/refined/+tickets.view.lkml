@@ -716,14 +716,13 @@ view: +tickets {
     group_label: "CX dimensions"
     type: string
     sql: case
+          when ${is_norah} = true then 'norah'
           when ${is_layla} = true then 'people'
           when ${is_isaac} = true then 'payments'
-          when ${is_norah} = true then 'norah'
           when ${is_client_pod} = true then 'client'
-          when ${is_client_pod_people} = true then 'client people'
           when ${is_platform} = true then 'platform'
         end;;
-    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1'"
+    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
   }
 
   measure: average_minutes_agent_work_time {
@@ -3073,15 +3072,6 @@ view: +tickets {
     description: "Average hours from initially assigned to solved or closed excluding the time in 'hold'"
   }
 
-  measure: avg_hours_to_solve_excluding_pending {
-    label: "TPT - AVG Hours to solve excluding pending"
-    type: average
-    sql:  1.00 * ${hours_to_solve_excluding_pending} ;;
-    value_format_name: decimal_2
-    drill_fields: [response_detail*]
-    description: "Average hours from initially assigned to solved or closed excluding the time in 'pending'"
-  }
-
   measure: avg_hs_to_solve_after_escalation_to_l2_support {
     group_label: "Processing Times"
     label: "AVG Hours to solve after Escalation to L2 Support"
@@ -3104,23 +3094,55 @@ view: +tickets {
 
   measure: avg_hours_to_solve_excluding_onhold_and_pending {
     type: average
-    group_label: "Time to Solve excluding onhold and pending (TPT)"
+    group_label: "Time to Solve excluding onhold & pending (DPT)"
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Average hours from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
+    description: "Average hours from initially assigned to solved or closed excluding the time in 'onhold' & 'pending'"
   }
 
   measure: median_hours_to_solve_excluding_onhold_and_pending {
     type: median
-    label: "Median(P50) Hours to solve excluding onhold and pending"
-    group_label: "Time to Solve excluding onhold and pending (TPT)"
+    label: "Median(P50) Hours to solve excluding onhold & pending"
+    group_label: "Time to Solve excluding onhold & pending (DPT)"
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Median hours from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
+    description: "Median hours from initially assigned to solved or closed excluding the time in 'onhold' & 'pending'"
+  }
+
+  measure: avg_hours_to_solve_excluding_pending {
+    type: average
+    group_label: "Time to Solve excluding pending (TPT)"
+    sql:  1.00 * ${hours_to_solve_excluding_pending} ;;
+    filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Average hours from initially assigned to solved or closed excluding the time in 'pending'"
+  }
+
+  measure: median_hours_to_solve_excluding_pending {
+    type: median
+    label: "Median(P50) Hours to solve excluding pending"
+    group_label: "Time to Solve excluding pending (TPT)"
+    sql:  1.00 * ${hours_to_solve_excluding_pending} ;;
+    filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median hours from initially assigned to solved or closed excluding the time in 'pending'"
+  }
+
+  measure: p90_hours_to_solve_excluding_pending {
+    type: percentile
+    percentile: 90
+    label: "P90 Hours to solve excluding pending"
+    group_label: "Time to Solve excluding pending (TPT)"
+    sql: ${hours_to_solve_excluding_pending};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+    description: "90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'pending'"
   }
 
   measure: p90_hours_to_solve_excluding_onhold_and_pending {
@@ -5189,7 +5211,7 @@ view: +tickets {
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve,
-      avg_hours_to_solve_excluding_onhold_and_pending
+      avg_hours_to_solve_excluding_pending
 
     ]
   }
