@@ -8,16 +8,29 @@
 ) }}
 
 select
+    -- IDs
     _row as rfi_id,
+    nullif(deel_invoice_id, '-') as deel_invoice_id,
+    nullif(deel_withdrawal_id, '-') as deel_withdrawal_id,
+
+    -- Strings
     nullif(psp, '-') as psp,
     nullif(type, '-') as type,
     nullif(link, '-') as link,
-    nullif(deel_invoice_id, '-') as deel_invoice_id,
-    nullif(deel_withdrawal_id, '-') as deel_withdrawal_id,
     nullif(deel_responed, '-') as deel_responed,
     nullif(psp_last_status, '-') as psp_last_status,
     nullif(rfi_created_at, '-') as rfi_created_at,
     nullif(rfi_subject, '-') as rfi_subject
+
+    -- Numerics
+
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+
+    -- Semi-structured data
 from
     {{ source('google_sheets', 'payment_rfis') }}
 where

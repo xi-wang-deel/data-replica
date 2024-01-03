@@ -39,26 +39,38 @@ fact_bts_payments_requests as (
 
 payment_requests_joined as (
     select
-        fpr.request_created_at,
-        fpr.request_updated_at,
+        -- IDs
         fpr.request_id,
         fpr.external_id,
-        fpr.amount,
+        fbpr.bts_request_id,
+        fbpr.uuid,
+
+        -- Strings
         fpr.employment_country,
         fpr.product,
         fpr.status,
-
-        fbpr.bts_request_created_at,
-        fbpr.bts_request_updated_at,
-        fbpr.bts_request_id,
-        fbpr.uuid,
-        fbpr.bts_amount,
         fbpr.bts_currency,
         fbpr.bts_purpose,
-        fbpr.bts_status
+        fbpr.bts_status,
+
+        -- Numerics
+        fpr.amount,
+        fbpr.bts_amount,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        fpr.request_created_at,
+        fpr.request_updated_at,
+        fbpr.bts_request_created_at,
+        fbpr.bts_request_updated_at
+
+        -- Semi-structured data
     from fact_payments_requests as fpr
-    left join fact_bts_payments_requests as fbpr
-        on fbpr.uuid = fpr.external_id
+        left join fact_bts_payments_requests as fbpr
+            on fpr.external_id = fbpr.uuid
 )
 
 select * from payment_requests_joined
