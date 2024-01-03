@@ -129,7 +129,9 @@ compliance_documents as (
         base_contracts.deel_contract_id,
         contract_requirements.contract_requirement_id,
         contract_requirements.title,
-        contract_requirements.is_required_in_30_days,
+        contract_requirement_product_types.required_type,
+        contract_requirement_product_types.required_type = 'REQUIRED_CAN_SUBMIT_LATER' as is_required_in_30_days,
+        contract_requirement_product_types.required_type = 'REQUIRED_NOW' as is_required_immediately,
         submissions.peo_file_submission_id,
         submissions.status,
         submissions.created_at
@@ -138,9 +140,12 @@ compliance_documents as (
         left join {{ ref('stg_deel_public__contract_requirements') }} as contract_requirements
             on
                 (base_contracts.country = contract_requirements.country or base_contracts.country is null)
-                and contract_requirements.type in ('peo_employee')
                 and (base_contracts.state = contract_requirements.state or contract_requirements.state is null)
-                and contract_requirements.is_optional = false
+        inner join {{ ref('stg_deel_public__contract_requirement_product_types') }} as contract_requirement_product_types
+            on
+                contract_requirements.contract_requirement_id = contract_requirement_product_types.contract_requirement_id
+                and contract_requirement_product_types.product_type = 'peo_employee'
+                and contract_requirement_product_types.required_type in ('REQUIRED_NOW', 'REQUIRED_CAN_SUBMIT_LATER')
         left join {{ ref('stg_deel_peo__peo_file_submissions') }} as submissions
             on
                 contract_requirements.contract_requirement_id = submissions.contract_requirement_id
@@ -156,9 +161,9 @@ compliance_documents_agg as (
             as count_mandatory_compliance_documents_required_within_30_days,
         count(case when peo_file_submission_id is not null and is_required_in_30_days = true then 1 end)
             as count_submitted_mandatory_compliance_documents_required_within_30_days,
-        count(case when contract_requirement_id is not null and is_required_in_30_days = false then 1 end)
+        count(case when contract_requirement_id is not null and is_required_immediately = true then 1 end)
             as count_mandatory_compliance_documents_required_before_start,
-        count(case when peo_file_submission_id is not null and is_required_in_30_days = false then 1 end)
+        count(case when peo_file_submission_id is not null and is_required_immediately = true then 1 end)
             as count_submitted_mandatory_compliance_documents_required_before_start,
 
         count(case when title = 'W-4' and peo_file_submission_id is not null then 1 end)::boolean as has_w4_submitted,
@@ -187,7 +192,7 @@ compliance_documents_agg as (
         listagg(case when peo_file_submission_id is null and contract_requirement_id is not null then title end, ', ') within group (order by title)
             as missing_compliance_documents_titles,
         listagg(
-            case when peo_file_submission_id is null and contract_requirement_id is not null and is_required_in_30_days = false then title end, ', '
+            case when peo_file_submission_id is null and contract_requirement_id is not null and is_required_immediately = true then title end, ', '
         ) within group (order by title)
             as missing_compliance_documents_titles_required_before_start,
 
