@@ -19,3 +19,7 @@ The timestamp when the row was updated.
 {% docs common_fields__deleted_at %}
 The timestamp when the row was deleted in the source table.
 {% enddocs %}
+
+{% docs common_fields__date_day %}
+The day of date.
+{% enddocs %}

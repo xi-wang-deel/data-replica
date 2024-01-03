@@ -1,0 +1,13 @@
+# fact_deel_ai_users
+
+{% docs fact_deel_ai_users__is_active_today %}
+Flag whether this user was active on a given day.
+{% enddocs %}
+
+{% docs fact_deel_ai_users__is_active_l7_days %}
+Flag whether this user was active within the last 7 days.
+{% enddocs %}
+
+{% docs fact_deel_ai_users__is_active_l30_days %}
+Flag whether this user was active within the last 30 days.
+{% enddocs %}
