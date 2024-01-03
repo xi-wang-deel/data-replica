@@ -1,4 +1,4 @@
--- deel_ai_active_users.sql
+-- fact_deel_ai_users_activity.sql
 
 {{ config(
     materialized = 'table',

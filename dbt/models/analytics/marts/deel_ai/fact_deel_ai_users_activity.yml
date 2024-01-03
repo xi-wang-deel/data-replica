@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_deel_ai_active_users
+  - name: fact_deel_ai_users_activity
     description: |
       Data Owner: Kadir Senkaya, Connectivity & Fintech
 
@@ -29,10 +29,10 @@ models:
         description: '{{ doc("deel_wiki_conversations__organization_id") }}'
 
       - name: is_active_today
-        description: '{{ doc("fact_deel_ai_users__is_active_today") }}'
+        description: '{{ doc("fact_deel_ai_users_activity__is_active_today") }}'
 
       - name: is_active_l7_days
-        description: '{{ doc("fact_deel_ai_users__is_active_l7_days") }}'
+        description: '{{ doc("fact_deel_ai_users_activity__is_active_l7_days") }}'
     
       - name: is_active_l30_days
-        description: '{{ doc("fact_deel_ai_users__is_active_l30_days") }}'
+        description: '{{ doc("fact_deel_ai_users_activity__is_active_l30_days") }}'
