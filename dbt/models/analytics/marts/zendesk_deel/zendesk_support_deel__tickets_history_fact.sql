@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with min_conversation as (
@@ -29,22 +29,20 @@ select
     count(distinct case
         when
             tfh.field_name = 'assignee_id'
-            and tfh.group_assigned in (
-                'Support L1',
-                'Norah',
-                'People',
-                'Payments',
-                'Platform',
-                'People Emails and Jira',
-                'People Emails and Jira - Priority',
-                'Payments Emails and Jira',
-                'Payments Emails and Jira - Priority',
-                'Platform Emails and Jira',
-                'Platform Emails and Jira - Priority'
+            and tfh.group_assigned_category in (
+                'L1 Support'
             )
             then tfh.value
     end) as number_of_cx_distinct_assignees,
     count(distinct case when tfh.field_name = 'group_id' then tfh.value end) as number_of_distinct_groups,
+    count(distinct case
+        when
+            tfh.field_name = 'group_id'
+            and tfh.group_assigned_category in (
+                'L1 Support'
+            )
+            then tfh.value
+    end) as number_of_cx_distinct_groups,
 
     -- Booleans
 
