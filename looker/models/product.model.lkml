@@ -1253,6 +1253,13 @@ explore: contract_doc {
 
 }
 
+######## DEEL AI #########
+explore: fact_deel_ai_users_activity {
+    from: fact_deel_ai_users_activity
+    label: "Deel AI Users Activity"
+    view_label: "Deel AI Users Activity"
+}
+
 
 # VALUE FORMATS
 
