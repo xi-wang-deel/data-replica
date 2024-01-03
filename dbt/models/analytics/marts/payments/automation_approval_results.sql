@@ -44,7 +44,7 @@ with final as (
         updated_at
 
         -- Semi-structured data
-    from {{ ref('int_automation_approval_results') }}
+    from {{ ref('stg_deel_public__automation_approval_results') }}
 )
 
 select *

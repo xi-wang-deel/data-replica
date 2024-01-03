@@ -23,7 +23,7 @@ all_payments as (
         max(pr.max_arrival_time) as payment_request_max_arrival_time
     from
         {{ ref('stg_deel_employment__payout_packages') }} as epp
-        left join {{ ref('int_payout_packages') }} as pp
+        left join {{ ref('stg_deel_payments_admin__payout_packages') }} as pp
             on epp.payout_package_id = pp.reference
         left join {{ ref('int_payment_requests') }} as pr
             on pp.payout_package_id = pr.payout_package_id
