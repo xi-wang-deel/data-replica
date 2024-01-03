@@ -717,11 +717,25 @@ Source: JIRA  -customfield_12945 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__opsf_nps_user_turned_promoter %}
+POST OPS Feedback Project: NPS User Turned Promoter -
+label: NPS User Turned Promoter - 
+Source: JIRA  -customfield_14242 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__opsf_client_name %}
 POST OPS Feedback Project: Client Name -
 label: Client Name - 
 Source: JIRA  -customfield_10577 - 
 Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_customer_email %}
+POST OPS Feedback Project: Customer Email -
+label: Customer Email - 
+Source: JIRA  -customfield_12993 - 
+Business Owner: matthew.simko@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__opsf_client_segment %}

@@ -118,6 +118,8 @@ jira_issues as (
                 then 'Data Privacy Service Desk'
             when daily_a.last_daily_issue_type ilike '%Immigration and Mobility%'
                 then 'Immigration and Mobility Service Desk'
+            when daily_a.last_daily_issue_type = 'Mobility Sales'
+                then 'Mobility Sales Service Desk'
             when daily_a.last_daily_issue_type ilike '%Customer Success %'
                 then 'Customer Success Service Desk'
             when daily_a.last_daily_issue_type ilike '%Finance %'

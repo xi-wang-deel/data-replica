@@ -1113,9 +1113,17 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__opsf_nps_user_comment") }}
 
+        - name: opsf_nps_user_turned_promoter
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_user_turned_promoter") }}
+
         - name: opsf_client_name
           description: |
             {{ doc("int_jira_deel_issues__opsf_client_name") }}
+
+        - name: opsf_customer_email
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_customer_email") }}
 
         - name: opsf_client_segment
           description: |
