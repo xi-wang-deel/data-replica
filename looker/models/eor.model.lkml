@@ -641,7 +641,7 @@ explore: eor_active_contracts_aggregated {
   join: employment_country {
     from: dim_country
     type: left_outer
-    sql_on: ${eor_active_contracts_aggregated.employment_country} = ${employment_country.country} ;;
+    sql_on: ${eor_active_contracts_aggregated.employment_country} = ${employment_country.alpha_2} ;;
     relationship: many_to_one
   }
 }
