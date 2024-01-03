@@ -22,6 +22,7 @@ with final as (
         engage_billing_status,
         financial_poc_full_name,
         financial_poc_email,
+        eor_early_invoice_currency,
         -- Numbers
         -- Booleans
         canskipdeposit as can_skip_deposit,
@@ -35,6 +36,7 @@ with final as (
         offboarding_fee_waived as is_offboarding_fee_waived,
         is_insights_enabled as has_insights_enabled,
         is_api_enabled as has_api_enabled,
+        is_eor_early_invoice_enabled,
         -- Dates
         -- Timestamps
         createdat as created_at,

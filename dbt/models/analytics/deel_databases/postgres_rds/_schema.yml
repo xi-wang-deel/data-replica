@@ -1787,6 +1787,14 @@ models:
         description: |
           {{ doc("base_organization__is_using_api") }}
 
+      - name: is_eor_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_organization__is_eor_early_invoice_enabled") }}
+
+      - name: eor_early_invoice_currency
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_currency") }}
+
       - name: first_payment_date_including_deposits
         description: |
           {{ doc("base_organization__first_payment_date_including_deposits") }}

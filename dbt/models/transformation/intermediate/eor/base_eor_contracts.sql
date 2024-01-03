@@ -379,6 +379,7 @@ final as (
         ec.cancellation_reason,
         ec.cancellation_message,
         ec.is_employee_onboarding_delayed,
+        ec.is_early_invoice_enabled,
         iff(efp.eor_contract_id is null, false, true) as is_final_invoice_paid,
         --Contract Signature Timestamps
         c.contractor_signed_at as deel_sign_sow_at,
@@ -568,6 +569,7 @@ select
     cancellation_reason,
     cancellation_message,
     is_employee_onboarding_delayed,
+    is_early_invoice_enabled,
     is_final_invoice_paid,
     --Contract Signature Timestamps
     deel_sign_sow_at,

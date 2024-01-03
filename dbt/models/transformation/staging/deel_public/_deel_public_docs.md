@@ -4301,6 +4301,10 @@ Financial point of contact full name
 Financial point of contact email
 {% enddocs %}
 
+{% docs deel_public_organization__eor_early_invoice_currency %}
+Currency of EOR early invoices
+{% enddocs %}
+
 {% docs deel_public_organization__canskipdeposit %}
 {% enddocs %}
 
@@ -4334,6 +4338,10 @@ True/False - organization has offboarding fee waived
 
 {% docs deel_public_organization__has_insights_enabled %}
 Determines whether this organization have enabled access to insights (deel IQ)
+{% enddocs %}
+
+{% docs deel_public_organization__is_eor_early_invoice_enabled %}
+Whether the organization has early invoices enabled for its EOR employees
 {% enddocs %}
 
 {% docs deel_public_organization__createdat %}

@@ -324,6 +324,7 @@ final as (
         base_organization.netx_type,
         base_organization.netx_status,
         base_organization.partner_ref_code,
+        base_organization.eor_early_invoice_currency,
 
         -- Numbers
         base_organization.count_entities,
@@ -421,6 +422,7 @@ final as (
         base_organization.is_deel_peo_enabled,
         base_organization.is_deel_shield_enabled,
         base_organization.is_equity_enabled,
+        base_organization.is_eor_early_invoice_enabled,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,

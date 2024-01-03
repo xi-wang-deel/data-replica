@@ -450,3 +450,11 @@ models:
       - name: pts_target_first_payment_date
         description: |
           {{ doc("base_organization__pts_target_first_payment_date") }}
+
+      - name: is_eor_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_organization__is_eor_early_invoice_enabled") }}
+
+      - name: eor_early_invoice_currency
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_currency") }}

@@ -177,3 +177,7 @@ models:
         description: |
           {{ doc("deel_public_eor_contracts__is_employee_onboarding_delayed") }}
 
+      - name: is_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_eor_contracts__is_early_invoice_enabled") }}
+
