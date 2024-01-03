@@ -2505,9 +2505,9 @@ models:
       each exception applies to.
 
     columns:
-      - name: eor_deposit_rule_id
+      - name: eor_deposit_unique_id
         description: |
-          {{ doc("stg_deel_public__organization_eor_deposit_rules__eor_deposit_rule_id") }}
+          {{ doc("organization_eor_deposit_rules__eor_deposit_unique_id") }}
         tests:
           - unique
           - not_null

@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    unique_key = 'eor_deposit_rule_id',
+    unique_key = 'eor_deposit_unique_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_eor_experience',
     tags = ['hourly']
@@ -15,7 +15,7 @@ with final as (
     select
 
         -- Primary Key
-        eor_deposit_rule_id,
+        eor_deposit_unique_id,
 
         -- IDs
         organization_id,

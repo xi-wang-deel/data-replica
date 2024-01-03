@@ -1983,6 +1983,10 @@ Contract update date
 
 ## Organization EOR Deposit Rules
 
+{% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
+Unique key calculated as a concatenation of Organization ID and Country.
+{% enddocs %}
+
 {% docs organization_eor_deposit_rules__num_contracts %}
 Number of EOR contracts for which the deposit exception applies
 {% enddocs %}

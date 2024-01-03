@@ -23,7 +23,6 @@ with organizations as (
 final as (
     select
 
-        case when rules.eor_deposit_rule_id is null then 1 else rules.eor_deposit_rule_id end as eor_deposit_rule_id,
         coalesce(rules.organization_id, o.organization_id) as organization_id,
         o.organization_name,
         coalesce(rules.country, o.employment_country) as country,
@@ -46,7 +45,7 @@ final as (
 select
 
     -- Primary Key
-    eor_deposit_rule_id,
+    {{ dbt_utils.generate_surrogate_key(['organization_id', 'country']) }} as eor_deposit_unique_id,
 
     -- IDs
     organization_id,
