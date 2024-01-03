@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_control_center__payslip_status_tracking
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data Team
+      
+      Dev Owner: Achillefs Michos, PCC Eng Lead
+
+      This model is for storing the source records for the deel_payroll_control_center.payslip_status_tracking table.
+
+    columns:
+
+      - name: pcc_payslip_status_tracking_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
