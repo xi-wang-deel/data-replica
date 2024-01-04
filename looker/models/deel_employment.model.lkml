@@ -57,11 +57,11 @@ explore: dim_deel_employment_employments {
     sql_on: ${payroll_packages.uploader_id} = ${dim_profile.profile_id} ;;
   }
 
-  join: rpt_payroll_cycle_quality  {
+  join: rpt_payroll_cycle_quality_framework  {
     view_label: "Payroll Cycle Quality Indicators - v0"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${rpt_payroll_cycle_quality.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+    sql_on: ${rpt_payroll_cycle_quality_framework.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
   join: contract {
