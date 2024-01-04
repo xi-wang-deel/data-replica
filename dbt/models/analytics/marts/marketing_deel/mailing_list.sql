@@ -112,6 +112,14 @@ dim_country as (
     from {{ ref('dim_country') }}
 ),
 
+organization as (
+    select
+        organization_id,
+        industry,
+        company_segment
+    from {{ ref('dim_organization') }}
+),
+
 clients_contractors as (
     select
         profile.profile_id,
@@ -139,7 +147,9 @@ clients_contractors as (
         coalesce(client_contract.was_ever_active, contractor_contract.was_ever_active, 0) = 1 as ever_had_active_contract,
         coalesce(client_contract.eor_active, contractor_contract.eor_active, 0) = 1 as has_active_eor,
         coalesce(client_contract.eor_ever_active, contractor_contract.eor_ever_active, 0) = 1 as ever_had_active_eor,
-        invoice.profile_id is not null as ever_paid_invoice
+        invoice.profile_id is not null as ever_paid_invoice,
+        organization.industry as organization_industry,
+        organization.company_segment as organization_company_segment
 
     from profile
 
@@ -159,6 +169,8 @@ clients_contractors as (
         left join unsubscribe_list on profile.email = unsubscribe_list.email
 
         left join invoice on profile.profile_id = invoice.profile_id
+
+        left join organization on profile.last_organization_id = organization.organization_id
 
     where
         profile.has_company
@@ -186,7 +198,9 @@ leads as (
         false as ever_had_active_contract,
         false as has_active_eor,
         false as ever_had_active_eor,
-        false as ever_paid_invoice
+        false as ever_paid_invoice,
+        null as organization_industry,
+        null as organization_company_segment
 
     from salesforce_prospects
 
