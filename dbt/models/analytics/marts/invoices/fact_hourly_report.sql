@@ -3,16 +3,13 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
+    schema = "invoices",
     tags = ["hourly", "transform"]
 ) }}
 
 select
-
-    -- Primary Key
+    -- IDs
     hourly_report_id,
-
-    -- Foreign Keys
     contract_id,
     invoice_id,
     shield_source_invoice_id,
@@ -41,23 +38,20 @@ select
     amount,
     total,
     deel_commission,
+    total_usd,
 
     -- Booleans
     is_confirmed,
     was_amount_edited,
+    is_custom_category,
 
     -- Dates
     -- Timestamps
     reported_at,
     reviewed_at,
     created_at,
-    deleted_at,
+    deleted_at
 
     -- Semi-structured data
-
-    -- Custom dimensions
-    total_usd,
-    is_custom_category
-
 from
     {{ ref('int_hourly_report') }}

@@ -1710,6 +1710,224 @@ models:
           {{ doc("stg_deel_bts__payment_requests__bts_request_updated_at") }}
 
 
+  - name: fact_transactions
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: TBD
+      
+      Table of all Deel transactions, both incoming and outgoing.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public__transactions__item_id") }}
+
+      - name: card_transaction_id
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}
+
+      - name: repayment_id
+        description: |
+          {{ doc("stg_deel_public__transactions__repayment_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("int_transactions__team_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
+
+      - name: used_psp
+        description: |
+          {{ doc("fact_transactions__used_psp") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: transaction_country
+        description: |
+          {{ doc("fact_transactions__transaction_country") }}
+
+      - name: amount_local_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: currency_fx_rate
+        description: |
+          {{ doc("fact_transactions__currency_fx_rate") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("fact_transactions__amount_usd") }}
+
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__transactions__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__transactions__updated_at") }}
+
+
+  - name: fact_payment_cycle
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
+      Table of payment cycles when each payment is due which are based on the contract terms.
+      Most common are monthly and bimonthly (2 weekly) payment cycles.
+
+    columns:
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__payment_cycle_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__contract_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__status") }}
+
+      - name: is_reminder_sent
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__is_reminder_sent") }}
+
+      - name: disable_withholding_tax
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__disable_withholding_tax") }}
+
+      - name: completed_by_amendment
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__completed_by_amendment") }}
+
+      - name: start_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__start_at") }}
+
+      - name: end_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__end_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__due_at") }}
+
+      - name: issue_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__issue_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__created_at") }}
+
+
+  - name: fact_payment_methods
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
+      Table of all payment methods added by a client.
+
+    columns:
+      - name: method_id
+        description: |
+          {{ doc("stg_deel_public__payment_methods__method_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__payment_methods__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__payment_methods__organization_id") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__payment_methods__payment_method") }}
+
+      - name: verification_status
+        description: |
+          {{ doc("stg_deel_public__payment_methods__verification_status") }}
+
+      - name: verify_attempts
+        description: |
+          {{ doc("stg_deel_public__payment_methods__verify_attempts") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_active") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_default") }}
+
+      - name: is_cross_border
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_cross_border") }}
+
+      - name: refreshed_at
+        description: |
+          {{ doc("stg_deel_public__payment_methods__refreshed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payment_methods__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__payment_methods__updated_at") }}
+
+
 exposures:
 
   - name: share_authorizations

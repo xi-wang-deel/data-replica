@@ -23,6 +23,8 @@ models:
       - name: invoice_id
         description: |
           {{ doc("stg_deel_public__invoice_payments_transactions__invoice_id") }}
+        tests:
+          - not_null
 
       - name: payments_transaction_id
         description: |

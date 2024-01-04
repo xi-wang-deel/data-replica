@@ -33,7 +33,6 @@ final as (
 
         -- Strings
         tr.transaction_type,
-        tr.pending,
         coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp,
         tr.currency as transaction_currency,
         coalesce(c.country, wi.payload['address']['country'], t.country, o.legal_entity_country_code, p.country, 'Unknown') as transaction_country,
@@ -44,6 +43,7 @@ final as (
         abs(tr.amount) / currency_fx_rate as amount_usd,
 
         -- Booleans
+        tr.pending,
 
         -- Dates
 

@@ -3,24 +3,37 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'postgres_rds',
+    schema = 'payments',
     tags = ['hourly', 'transform']
 ) }}
 
 with final as (
     select
+        -- IDs
         method_id,
         profile_id,
         organization_id,
-        verify_attempts,
+
+        -- Strings
         payment_method,
+        verification_status,
+
+        -- Numerics
+        verify_attempts,
+
+        -- Booleans
         is_active,
         is_default,
         is_cross_border,
-        verification_status,
+
+        -- Dates
+
+        -- Timestamps
         refreshed_at,
         created_at,
         updated_at
+
+        -- Semi-structured data
     from {{ ref('stg_deel_public__payment_methods') }}
 )
 
