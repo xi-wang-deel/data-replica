@@ -16,3 +16,11 @@ Boolean retuns true if hris profile has at least 1 active IC contract attach to 
 {% docs int_deel_hr_hris_profiles__has_misclassification_assessment %}
 Boolean returns true if hris profile has a misclassification_assessment
 {% enddocs %}
+
+{% docs int_deel_hr_hris_profiles__is_equity_enabled_eor_profile %}
+Boolean retuns true if hris profile is an eor equity enabled hris profile
+{% enddocs %}
+
+{% docs int_deel_hr_hris_profiles__eor_equity_enabled_at %}
+Timestamp when the profile became equity enabled.
+{% enddocs %}

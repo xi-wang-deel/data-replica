@@ -246,6 +246,15 @@ Name of the connected alliance account, if one exists
 Name of the alliance account's manager, if one exists
 {% enddocs %}
 
+{% docs dim_organization__is_org_equity_enabled %}
+Boolean retuns true if org is an equity enabled org. This is only required for eor employees
+{% enddocs %}
+
+{% docs dim_organization__org_equity_enabled_at %}
+Timestamp when the org became equity enabled. This is only required for eor employees
+{% enddocs %}
+
+
 # fact_poa_verifications
 
 {% docs fact_poa_verifications__poa_verification_id %}

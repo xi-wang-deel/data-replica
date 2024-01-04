@@ -1882,6 +1882,14 @@ models:
       - name: max_deleted_integration_activated_at
         description: "The most recent activated_at when deleted_at is not null (deleted) for all integrations per organization"
 
+      - name: is_org_equity_enabled
+        description: |
+          {{ doc("dim_organization__is_org_equity_enabled") }}
+
+      - name: org_equity_enabled_at
+        description: |
+          {{ doc("dim_organization__org_equity_enabled_at") }}
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev

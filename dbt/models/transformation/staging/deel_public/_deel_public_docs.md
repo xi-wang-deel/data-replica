@@ -6366,6 +6366,32 @@ Date when the flag was created
 Date when the flag was updated
 {% enddocs %}
 
+# stg_deel_public__equity_enabled_organizations
+
+{% docs stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id %}
+PK of the table
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__organization_id %}
+Reference to the Organization entity
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__public_id %}
+Sytem public ID
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled %}
+Booelan showing whether equity is enabled for that org
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__created_at %}
+Date when the flag was created
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__updated_at %}
+Date when the flag was updated
+{% enddocs %}
+
 
 # stg_deel_public__invoice_sanity_checks
 
