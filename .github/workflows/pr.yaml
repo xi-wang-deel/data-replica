@@ -15,6 +15,7 @@ jobs:
       SNOWFLAKE_ANALYTICS_DB: ANALYTICS
       SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
       SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
+      SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ${{ github.workspace }}/dbt/rsa_dbt_enc_key.p8
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -37,6 +38,12 @@ jobs:
           role-to-assume: arn:aws:iam::221581667315:role/github-action-data
           aws-region: eu-west-1
           mask-aws-account-id: 'false'
+      - name: Get changed sql files 
+        id: changed-sql-files
+        uses: tj-actions/changed-files@v40
+        with: 
+          files: |
+            **.sql
       - name: get-secrets
         uses: aws-actions/aws-secretsmanager-get-secrets@v1
         with:
@@ -69,13 +76,40 @@ jobs:
       - name: get commit message
         run: |
           echo "commit_message=$(git log -1 --no-merges --pretty=%B)" >> $GITHUB_ENV
+      - name: dbt config
+        run: |
+          sudo add-apt-repository ppa:rmescandon/yq
+          sudo apt-get install -y yq
+          touch dbt/rsa_dbt_enc_key.p8
+          chmod 777 dbt/rsa_dbt_enc_key.p8
+          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}" >> dbt/rsa_dbt_enc_key.p8
+          yq eval '.snowflake.outputs.transformation.threads = 8' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
+          yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
 
       - name: sql lint
         if: ${{ !contains(env.commit_message, 'no-lint') }}
+        env:
+          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
         run: |
-          pip3 -q install -r orchestration/sql_lint/requirements.txt
-          diff-quality --violations sqlfluff --compare-branch origin/master --fail-under=100
-        working-directory: ${{ github.workspace }}
+          changed_models=()
+          for file in ${CHANGED_FILES[@]}; do
+            if [[ $file == "dbt/models/"* ]]; then
+              changed_models+=($(echo "$file" | sed 's|^dbt/||'))
+            fi
+          done
+          echo "Found ${#changed_models[@]} sql files to lint."
+          echo ${changed_models[@]}
+          if [ ${#changed_models[@]} -gt 0 ]
+            then
+              pip3 -q install -r orchestration/sql_lint/requirements.txt
+              cd dbt
+              dbt deps
+              sqlfluff lint ${changed_models[@]}        
+          fi
 
       - name: dbt test
         env:
