@@ -122,7 +122,7 @@ final as (
             'organization_id', profiles.last_organization_id,
             'deel_profile_id', profiles.profile_id
         ) as group_properties,
-        current_timestamp as updated_at1
+        current_timestamp as updated_at
     from
         profiles
         left join active_contractor_contracts
