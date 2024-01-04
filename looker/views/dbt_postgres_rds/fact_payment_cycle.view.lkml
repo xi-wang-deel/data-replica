@@ -1,5 +1,5 @@
 view: fact_payment_cycle {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_PAYMENT_CYCLE"
+  sql_table_name: "DBT_PAYMENTS"."FACT_PAYMENT_CYCLE"
     ;;
 
   dimension: completed_by_amendment {

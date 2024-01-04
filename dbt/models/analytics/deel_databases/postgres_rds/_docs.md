@@ -246,6 +246,15 @@ Name of the connected alliance account, if one exists
 Name of the alliance account's manager, if one exists
 {% enddocs %}
 
+{% docs dim_organization__is_org_equity_enabled %}
+Boolean retuns true if org is an equity enabled org. This is only required for eor employees
+{% enddocs %}
+
+{% docs dim_organization__org_equity_enabled_at %}
+Timestamp when the org became equity enabled. This is only required for eor employees
+{% enddocs %}
+
+
 # fact_poa_verifications
 
 {% docs fact_poa_verifications__poa_verification_id %}
@@ -302,25 +311,6 @@ Json with billing data
 
 {% docs fact_poa_verifications__created_date_category %}
 Column for back-office cleanliness dashboard
-{% enddocs %}
-
-
-# fact_transactions
-
-{% docs fact_transactions__used_psp %}
-Transaction PSP if used
-{% enddocs %}
-
-{% docs fact_transactions__transaction_country %}
-Transaction country
-{% enddocs %}
-
-{% docs fact_transactions__currency_fx_rate %}
-Conversion rate for transaction currency to USD (divide)
-{% enddocs %}
-
-{% docs fact_transactions__amount_usd %}
-Transaction amount in USD
 {% enddocs %}
 
 

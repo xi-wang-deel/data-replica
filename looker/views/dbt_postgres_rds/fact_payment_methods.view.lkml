@@ -1,5 +1,5 @@
 view: fact_payment_methods {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_PAYMENT_METHODS"
+  sql_table_name: "DBT_PAYMENTS"."FACT_PAYMENT_METHODS"
     ;;
 
   dimension_group: created {

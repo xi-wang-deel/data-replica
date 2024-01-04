@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: fact_deel_ai_users_activity
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel AI
+
+      This table returns one row per user per organization per day since user was active.
+      User activity refers that a user had a conversation with Deel AI.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - user_id
+            - organization_id
+            - date_day
+
+    columns:
+      - name: date_day
+        description: '{{ doc("common_fields__date_day") }}'
+
+      - name: user_id
+        description: '{{ doc("deel_wiki_conversations__user_ref") }}'
+
+      - name: organization_id
+        description: '{{ doc("deel_wiki_conversations__organization_id") }}'
+
+      - name: is_active_today
+        description: '{{ doc("fact_deel_ai_users_activity__is_active_today") }}'
+
+      - name: is_active_l7_days
+        description: '{{ doc("fact_deel_ai_users_activity__is_active_l7_days") }}'
+    
+      - name: is_active_l30_days
+        description: '{{ doc("fact_deel_ai_users_activity__is_active_l30_days") }}'

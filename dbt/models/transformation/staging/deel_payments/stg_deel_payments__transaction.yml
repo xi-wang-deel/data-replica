@@ -9,9 +9,11 @@ models:
       Slack Channel ID: C05BE04PLTF
       
       DEV Owner:
-
+      
+      Model Description:
       This staging table is for surfacing the data from the deel_payments.transaction source.
-      All of the money transactions on all accounts. Data is pulled from the Payment Service Providers (PSP) using cron jobs
+      All of the money transactions on all accounts for transactions between client and Deel accounts (and vise versa). 
+      Data is pulled from the Payment Service Providers (PSP) using cron jobs.
 
     columns:
       - name: payment_transaction_id

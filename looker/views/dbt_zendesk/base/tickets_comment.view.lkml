@@ -6,7 +6,7 @@ view: tickets_comment {
 
   dimension: id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}.comment_id ;;
   }
 

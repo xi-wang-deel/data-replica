@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with base_conversation as (

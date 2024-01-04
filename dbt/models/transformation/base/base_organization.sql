@@ -248,8 +248,8 @@ equity_by_org as (
         organization_id,
         count(distinct equity_id) as count_equities,
         count(distinct hris_profile_id) as count_profiles_w_equity,
-        coalesce(count(distinct equity_id) > 1, false) as is_equity_enabled,
-        min(created_at) as first_equity_enabled_at
+        coalesce(count(distinct equity_id) > 1, false) as has_equity,
+        min(created_at) as first_equity_at
     from {{ ref('int_equities') }}
     group by 1
 ),
@@ -325,6 +325,7 @@ final as (
         salesforce_accounts.main_poc_territory,
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
+        org.eor_early_invoice_currency,
 
         -- Numbers
         lepo.count_entities,
@@ -367,7 +368,8 @@ final as (
         pa.is_deel_engage_enabled,
         pa.is_deel_peo_enabled,
         pa.is_deel_shield_enabled,
-        equity.is_equity_enabled,
+        equity.has_equity,
+        org.is_eor_early_invoice_enabled,
 
         -- Dates
         iff(
@@ -395,7 +397,7 @@ final as (
         pa.deel_engage_last_enabled_at,
         pa.deel_peo_last_enabled_at,
         pa.deel_shield_last_enabled_at,
-        equity.first_equity_enabled_at
+        equity.first_equity_at
 
     from
         {{ ref('stg_deel_public__organizations') }} as org

@@ -378,6 +378,16 @@ last_pcc_error as (
     where rank_pcc = 1
 ),
 
+qa_flags as (
+    select
+        payroll_event_id,
+        listagg(distinct qa_type, ', ') within group (order by qa_type) as qa_type,
+        listagg(distinct flag_type, ', ') within group (order by flag_type) as flag_type,
+        count(distinct flag_id) as count_qa_flag
+    from {{ ref('payroll_qa_flags') }}
+    group by 1
+),
+
 final as (
     select distinct
         -- IDs
@@ -386,6 +396,7 @@ final as (
         -- Payroll cycle data
         rpt.cycle_start_date,
         rpt.cycle_end_date,
+        pc.experience_type,
         -- Payroll cycle quality metrics
         rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
@@ -394,6 +405,7 @@ final as (
         rpt.count_payslips_published_on_time,
         rpt.total_payroll_packages,
         rpt.count_corrected_payroll_packages,
+        qa.count_qa_flag,
         datediff(day, e.created_at, rpt.cycle_start_date) as entity_tenure_days,
         datediff(day, pc.first_payroll_submitted_at, pc.first_payslip_published_at) as days_to_process_payroll,
         -- Payroll Cycle Quality Key Drivers
@@ -406,7 +418,7 @@ final as (
         case
             when
                 rpt.was_cycle_ontime = false
-                then coalesce(concat(cc.status_1st, ',', cc.status_2nd, ',', cc.status_3rd, ',', cc.status_4th), '5.late_payslips')
+                then coalesce(array_to_string(array_construct_compact(cc.status_1st, cc.status_2nd, cc.status_3rd, cc.status_4th), ','),'5.late_payslips') --noqa
         end as ontime_status,
         case
             when rpt.was_cycle_accurate = false then a.accuracy_status
@@ -415,7 +427,9 @@ final as (
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
         end as customer_contact_topic,
         er.last_chat_load_root_cause as contacted_root_cause,
-        pcc.last_chat_load_root_cause as contacted_general_inquiry
+        pcc.last_chat_load_root_cause as contacted_general_inquiry,
+        qa.qa_type,
+        qa.flag_type
     from quality as rpt
         left join payroll_process_status as p
             on
@@ -429,6 +443,8 @@ final as (
             on p.payroll_event_id = pcc.payroll_event_id
         left join last_pcc_error as er
             on p.payroll_event_id = er.payroll_event_id
+        left join qa_flags as qa
+            on rpt.payroll_event_id = qa.payroll_event_id
         left join {{ ref('fact_payroll_cycles') }} as pc
             on rpt.payroll_event_id = pc.payroll_event_id
         left join {{ ref('dim_payroll_entities') }} as e

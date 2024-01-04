@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deel_payroll_control_center
+    database: RAW
+    tables:
+      - name: icp_countries
+      - name: payroll_tracking_cycles
+      - name: payroll_tracking_phases
+      - name: payroll_tracking_phase_tasks
+      - name: payslip_status_tracking
+      - name: profile

@@ -31,4 +31,4 @@ select
 
     -- Semi-structured data
 
-from {{ ref('int_payout_packages') }}
+from {{ ref('stg_deel_payments_admin__payout_packages') }}

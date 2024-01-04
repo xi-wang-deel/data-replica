@@ -1,4 +1,4 @@
--- stg_deel_payments_admin__payout_packages
+-- stg_deel_payments_admin__payout_packages.sql
 
 {{
   config(

@@ -9,7 +9,9 @@ models:
 
       DEV Owner: Platform Engineering      
       
+      Model Description:
       This model is for staging the records from the deel_public.transactions source.
+      These are transactions within Deel, e.g. pay in to client balance, pay in to contractor balance, pay out to contract balance, etc.
 
     columns:
       - name: transaction_id

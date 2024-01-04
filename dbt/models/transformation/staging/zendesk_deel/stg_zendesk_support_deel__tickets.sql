@@ -205,6 +205,11 @@ with final as (
         tic.custom_jira_active_ as is_custom_jira_active_,
         tic.custom_manager_involved as was_manager_involved,
         tic.custom_manager_reviewed as has_manager_reviewed,
+        case
+            when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'potential_payroll_qa_error' then 'Yes'
+            when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'no_potential_payroll_qa_error' then 'No'
+            when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = '' then null
+        end as is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
 
         -- Dates
 

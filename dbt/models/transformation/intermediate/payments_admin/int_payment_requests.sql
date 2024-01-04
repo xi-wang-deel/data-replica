@@ -60,7 +60,7 @@ payout_packages as (
         created_at,
         package_name,
         is_ocp
-    from {{ ref('int_payout_packages') }}
+    from {{ ref('stg_deel_payments_admin__payout_packages') }}
 )
 
 select

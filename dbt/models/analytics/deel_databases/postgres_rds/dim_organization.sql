@@ -324,6 +324,7 @@ final as (
         base_organization.netx_type,
         base_organization.netx_status,
         base_organization.partner_ref_code,
+        base_organization.eor_early_invoice_currency,
 
         -- Numbers
         base_organization.count_entities,
@@ -420,7 +421,9 @@ final as (
         base_organization.is_deel_engage_enabled,
         base_organization.is_deel_peo_enabled,
         base_organization.is_deel_shield_enabled,
-        base_organization.is_equity_enabled,
+        base_organization.has_equity,
+        base_organization.is_eor_early_invoice_enabled,
+        eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -441,13 +444,17 @@ final as (
         base_organization.pts_target_first_payment_date,
         base_organization.churn_predicted_at,
         coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date,
+
+
         -- Timestamps - Product Activation
         base_organization.deel_hr_last_enabled_at,
         base_organization.global_payroll_last_enabled_at,
         base_organization.deel_engage_last_enabled_at,
         base_organization.deel_peo_last_enabled_at,
         base_organization.deel_shield_last_enabled_at,
-        base_organization.first_equity_enabled_at,
+        base_organization.first_equity_at,
+        eeo.created_at as org_equity_enabled_at, -- enabling is only necessary for eor employees
+
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,
         connected_integrations.min_not_deleted_integration_activated_at,
@@ -485,6 +492,8 @@ final as (
             on base_organization.organization_id = org_ent_nam.organization_id
         left join count_country_eor_by_org as ccebo
             on base_organization.organization_id = ccebo.organization_id
+        left join {{ ref('stg_deel_public__equity_enabled_organizations') }} as eeo
+            on base_organization.organization_id = eeo.organization_id
 )
 
 select *

@@ -838,7 +838,7 @@ explore:  deel_mobility_visa_applicants {
       type: left_outer
       relationship: one_to_one
       sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoices.invoice_id} ;;
-      fields: [mobility_invoices.amount_usd, mobility_invoices.sum_amount_usd]
+      fields: [mobility_invoices.amount_usd, mobility_invoices.sum_amount_usd, mobility_invoices.description]
     }
 
     join: mobility_invoicing_by_type {

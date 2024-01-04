@@ -421,6 +421,21 @@ view: fact_ba_change_report {
     sql: ${TABLE}.enrolled_at ;;
   }
 
+  dimension_group: updated_at {
+    type: time
+    description: "Timestamp when benefit was updated"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+  }
+
 #}
 
 ##################

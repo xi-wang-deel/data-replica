@@ -72,3 +72,9 @@ models:
 
         - name: ever_paid_invoice
           description: The client has ever paid an invoice
+
+        - name: organization_industry
+          description: Industry of organization of client
+
+        - name: organization_company_segment
+          description: Company segment (SMB, MM, ENT) of organization of client

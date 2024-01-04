@@ -110,6 +110,36 @@ view: +golden_deel {
     description: "Count golden organizations."
   }
 
+  measure: count_organizations_l1 {
+    type: count_distinct
+    sql:
+      case
+        when ${account_csm_segment} ilike '%L1%' then ${organization_id}
+        else null
+      end;;
+    description: "Count organizations with a L1 type CSM segment"
+  }
+
+  measure: count_organizations_l2 {
+    type: count_distinct
+    sql:
+      case
+        when ${account_csm_segment} ilike '%L2%' then ${organization_id}
+        else null
+      end;;
+    description: "Count organizations with a L2 type CSM segment"
+  }
+
+  measure: count_organizations_l3 {
+    type: count_distinct
+    sql:
+      case
+        when ${account_csm_segment} ilike '%L3%' then ${organization_id}
+        else null
+      end;;
+    description: "Count organizations with a L3 type CSM segment"
+  }
+
   measure: pct_golden_organizations {
     type: number
     label: "% Golden Organizations"

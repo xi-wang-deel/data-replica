@@ -17,7 +17,8 @@ with active_hris_profiles as (
 equity_enabled_eor_profiles as (
     select
         ahp.hris_profile_id,
-        iff(eep.hris_profile_id is null, false, true) as equity_enabled_eor_profile
+        iff(eep.hris_profile_id is null, false, true) as is_equity_enabled_eor_profile,
+        eep.created_at as eor_equity_enabled_at
     from active_hris_profiles as ahp
         left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as eep
             on ahp.hris_profile_id = eep.hris_profile_id
@@ -32,7 +33,7 @@ equity_eligible_contracts as (
         c.contract_id,
         case
             when c.is_shielded then false
-            when not eeep.equity_enabled_eor_profile then false
+            when not eeep.is_equity_enabled_eor_profile then false
             else true
         end as equity_contract_equity_eligible
     from active_hris_profiles as ahp -- only profiles that have at least 1 active contract can be eligible
@@ -108,12 +109,14 @@ final as (
         eep.is_hris_profile_equity_eligible,
         maep.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
+        eeep.is_equity_enabled_eor_profile,
 
         -- Dates
         hp.date_of_birth,
         hp.start_date,
 
         -- Timestamps
+        eeep.eor_equity_enabled_at,
         hp.created_at,
         hp.updated_at
 
@@ -127,6 +130,8 @@ final as (
             on hp.hris_profile_id = maep.hris_profile_id
         left join {{ ref('stg_deel_public__worker_misclassification_assessments') }} as ma
             on hp.hris_profile_id = ma.hris_profile_id
+        left join equity_enabled_eor_profiles as eeep
+            on hp.hris_profile_id = eeep.hris_profile_id
 )
 
 select *

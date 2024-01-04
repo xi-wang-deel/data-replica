@@ -61,7 +61,14 @@ agents_filling_in_ticket as (
         t.ticket_id,
         max(iff(t.field_name = 'How easy/difficult was this to handle?', t.user_id, null)) as agent_filling_difficulty,
         max(iff(t.field_name = 'Agent Feedback', t.user_id, null)) as agent_filling_feedback,
-        max(iff(t.field_name = 'Is there a relevant OpenDeel article?', t.user_id, null)) as agent_filling_if_article,
+        max(iff(
+            t.field_name in (
+                'Is there a relevant OpenDeel article?',
+                'Is the relevant information available in Open Deel?',
+                'Would you suggest adding it in Open Deel?'
+            ),
+            t.user_id, null
+        )) as agent_filling_if_article,
         max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
         max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing,
         max(iff(t.field_name = 'Incident Type', t.agent_assigned_id, null)) as agent_assigned_atm_incident_raised
@@ -460,7 +467,7 @@ select
     t.is_cx_escalated_to_mobility,
     t.is_isaac,
     t.is_layla,
-    t.is_client_pod_1,
+    t.is_client_pod,
     t.is_long_hold_exit,
     t.is_reopened_by_jira_update,
     t.has_tag_client_churn_risk,
@@ -491,6 +498,7 @@ select
     t.is_l2_handoff_confirmed,
     t.was_first_assigned_to_platform_and_internally_escalated,
     t.was_manager_involved,
+    t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
     iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,

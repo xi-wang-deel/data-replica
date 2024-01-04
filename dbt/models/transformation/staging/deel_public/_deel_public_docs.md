@@ -4301,6 +4301,10 @@ Financial point of contact full name
 Financial point of contact email
 {% enddocs %}
 
+{% docs deel_public_organization__eor_early_invoice_currency %}
+Currency of EOR early invoices
+{% enddocs %}
+
 {% docs deel_public_organization__canskipdeposit %}
 {% enddocs %}
 
@@ -4334,6 +4338,10 @@ True/False - organization has offboarding fee waived
 
 {% docs deel_public_organization__has_insights_enabled %}
 Determines whether this organization have enabled access to insights (deel IQ)
+{% enddocs %}
+
+{% docs deel_public_organization__is_eor_early_invoice_enabled %}
+Whether the organization has early invoices enabled for its EOR employees
 {% enddocs %}
 
 {% docs deel_public_organization__createdat %}
@@ -5900,10 +5908,17 @@ Invoice type
 
 {% docs stg_deel_public__invoice__status %}
 invoice status: 
-pending - waiting for payment, 
-preprocessing - in process of payment processing - paid but not yet confirmed, 
-paid - payment received, 
-cancelled - cancelled invoice
+ * cancelled - cancelled invoice
+ * credited
+ * failed
+ * open
+ * paid - payment received
+ * pending - waiting for payment
+ * processed
+ * processing
+ * preprocessing - in process of payment processing - paid but not yet confirmed, 
+ * refunded
+ * skipped - we should no longer be seeing skipped statuses. It was a historical workaround that removed the need for clients to pay for invoices, however nowadays for issued invoices, we should always be negating them via issuing credit note instead (moving them to credited status if the invoice has not been paid yet)
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__shield_shielded_status %}
@@ -6355,6 +6370,32 @@ Date when the flag was created
 {% enddocs %}
 
 {% docs stg_deel_public__equity_enabled_profiles__updated_at %}
+Date when the flag was updated
+{% enddocs %}
+
+# stg_deel_public__equity_enabled_organizations
+
+{% docs stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id %}
+PK of the table
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__organization_id %}
+Reference to the Organization entity
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__public_id %}
+Sytem public ID
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled %}
+Booelan showing whether equity is enabled for that org
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__created_at %}
+Date when the flag was created
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__updated_at %}
 Date when the flag was updated
 {% enddocs %}
 
@@ -6871,4 +6912,42 @@ Auto publish event executed at
 
 {% docs stg_deel_public__auto_publish_settings__updated_at %}
 Auto publish event updated at
+{% enddocs %}
+
+# stg_deel_public__contract_requirement_product_types
+
+{% docs stg_deel_public__contract_requirement_product_types__contract_requirement_product_type_id %}
+Contract Requirement Product Type primary key
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__contract_requirement_id %}
+Contract requirement ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__product_type %}
+Indicates if it is applicable for: individual, company, employee or direct employee
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__required_since %}
+Indicates since when the document is required
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__required_type %}
+Indicates if it is required or optional and when
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__show_to_new_contracts_since %}	
+Indicates since when this requirement should be shown to contracts when New Contracts need to provide
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__who_should_provide_documents %}
+Indicates who should be asked to provide this document
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__created_at %}
+registry creation date
+{% enddocs %}
+
+{% docs stg_deel_public__contract_requirement_product_types__updated_at %}
+registry update date
 {% enddocs %}

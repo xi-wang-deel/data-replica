@@ -466,3 +466,11 @@ models:
       - name: misclassification_assessment_result
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
+
+      - name: eor_equity_enabled_at
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__eor_equity_enabled_at") }}
+
+      - name: is_equity_enabled_eor_profile
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__is_equity_enabled_eor_profile") }}

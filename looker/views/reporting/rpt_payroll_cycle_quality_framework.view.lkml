@@ -78,22 +78,19 @@ view: rpt_payroll_cycle_quality_framework {
     description: "End date of payroll cycle"
   }
 
-  dimension: was_cycle_ontime {
-    type: yesno
-    sql: ${TABLE}.was_cycle_ontime ;;
-    description: ""
-  }
-
   dimension: was_cycle_accurate {
     type: yesno
-    sql: ${TABLE}.was_cycle_accurate ;;
-    description: ""
+    sql: ${TABLE}."WAS_CYCLE_ACCURATE" ;;
   }
 
   dimension: has_customer_contact {
     type: yesno
-    sql: ${TABLE}.has_customer_contact ;;
-    description: ""
+    sql: ${TABLE}."HAS_CUSTOMER_CONTACT" ;;
+  }
+
+  dimension: was_cycle_ontime {
+    type: yesno
+    sql: ${TABLE}."WAS_CYCLE_ONTIME" ;;
   }
 
   dimension: key_driver {
@@ -126,6 +123,28 @@ view: rpt_payroll_cycle_quality_framework {
     description: ""
   }
 
+  dimension: was_perfect_cycle {
+    type: yesno
+    sql:
+      iff(
+        ${was_cycle_accurate} = true
+        and ${was_cycle_ontime} = true
+        and ${has_customer_contact} = false, true, false);;
+  }
+
+  dimension: qa_type {
+    type: string
+    sql: ${TABLE}.qa_type ;;
+    description: "Type of the QA, e.g, gp_g2n, gp_invoicing"
+  }
+
+  dimension: flag_type {
+    type: string
+    sql: ${TABLE}.qa_type ;;
+    description: "Flag/alerts of the QA"
+  }
+
+
 #}
 
 ##################
@@ -143,38 +162,117 @@ view: rpt_payroll_cycle_quality_framework {
   measure: count_payslips {
     type: sum
     sql: ${TABLE}.count_payslips ;;
+    group_label: "Payroll Quality Metrics"
     description: ""
   }
 
   measure: count_payslips_published_on_time {
     type: sum
     sql: ${TABLE}.count_payslips_published_on_time ;;
+    group_label: "Payroll Quality Metrics"
     description: ""
   }
 
   measure: entity_tenure_days {
     type: sum
     sql: ${TABLE}.entity_tenure_days ;;
+    group_label: "Entity Metrics"
     description: ""
   }
 
   measure: total_payroll_packages {
     type: sum
     sql: ${TABLE}.total_payroll_packages ;;
+    group_label: "Payroll Quality Metrics"
     description: ""
   }
 
   measure: count_corrected_payroll_packages {
     type: sum
     sql: ${TABLE}.count_corrected_payroll_packages ;;
+    group_label: "Payroll Quality Metrics"
     description: ""
   }
 
   measure: days_to_process_payroll {
     type: sum
     sql: ${TABLE}.days_to_process_payroll ;;
+    group_label: "Payroll Quality Metrics"
     description: ""
   }
+
+  measure: count_qa_flag {
+    type: sum
+    sql: ${TABLE}.count_qa_flag ;;
+    group_label: "Internal Experience Metrics"
+    description: ""
+  }
+
+  measure: count_cycles {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+  }
+
+  measure: count_perfect_cycles {
+    type: count_distinct
+    filters: [was_perfect_cycle: "yes"]
+    sql: ${payroll_event_id} ;;
+    description: "Count of perfect cycles: accurate, on-time, w/o customer contact"
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure: count_cycles_ontime {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    filters: [was_cycle_ontime: "yes"]
+    description: "Count of Cycles with zero payslips published late"
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure: count_cycles_accurate {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    filters: [was_cycle_accurate: "yes"]
+    description: "Count of Cycles with deleted payslips or adjusted items"
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure: count_cycles_w_customer_contact {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    filters: [has_customer_contact: "yes"]
+    description: "Count of Cycles with PCC messages about an issue"
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure:  pct_cycles_ontime {
+    type: number
+    sql: nullif(${count_cycles_ontime}, 0) / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure:  pct_cycles_accurate {
+    type: number
+    sql: nullif(${count_cycles_accurate}, 0) / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure:  pct_cycles_w_customer_contact {
+    type: number
+    sql: nullif(${count_cycles_w_customer_contact}, 0) / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure: pct_cycles_perfect {
+    type: number
+    sql: nullif(${count_perfect_cycles}, 0) / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+  }
+
 
 #}
 

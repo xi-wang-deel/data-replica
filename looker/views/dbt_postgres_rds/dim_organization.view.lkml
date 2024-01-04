@@ -16,9 +16,9 @@ view: dim_organization {
 ####################################
 ####################################
 
-set: standard_organization_drill {
-  fields: [id, legal_company_name, company_name, csm, account_owner, company_segment, sum_mrr, admin_org_link]
-}
+  set: standard_organization_drill {
+    fields: [id, legal_company_name, company_name, csm, account_owner, company_segment, sum_mrr, admin_org_link]
+  }
 
 ####################################
 ####################################
@@ -866,10 +866,10 @@ set: standard_organization_drill {
     description: "True if organization has Deel Shield enabled on Platform, as displayed in Product Activation tab in Admin"
   }
 
-  dimension: is_equity_enabled {
+  dimension: has_equity {
     group_label: "2) Organization Booleans"
     type: yesno
-    sql: ${TABLE}."IS_EQUITY_ENABLED" ;;
+    sql: ${TABLE}."HAS_EQUITY" ;;
     description: "True if organization has granted equity to at least one employee"
   }
 
@@ -945,6 +945,13 @@ set: standard_organization_drill {
     group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."DEEL_HR_ENABLED" ;;
+  }
+
+  dimension: is_org_equity_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org is an equity enabled org. This is only required for eor employees"
+    sql: ${TABLE}."IS_ORG_EQUITY_ENABLED" ;;
   }
 
 #}
@@ -1241,6 +1248,20 @@ set: standard_organization_drill {
     sql: CAST(${TABLE}.max_deleted_integration_activated_at AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: org_equity_enabled_at {
+    description: "Timestamp when the org became equity enabled. This is only required for eor employees"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.org_equity_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
 #}
 
 
@@ -1366,12 +1387,12 @@ set: standard_organization_drill {
 #{
 
   measure: count_orgs_with_api_enabled {
-  group_label: "Product Activation Measures"
-  type: count_distinct
-  sql: ${id} ;;
-  filters: [has_api_enabled: "yes"]
-  drill_fields: [standard_organization_drill*]
-}
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [has_api_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
 
   measure: count_orgs_with_deel_insights_enabled {
     group_label: "Product Activation Measures"
@@ -1397,7 +1418,7 @@ set: standard_organization_drill {
     drill_fields: [standard_organization_drill*]
   }
 
-   measure: count_orgs_with_premium_enabled {
+  measure: count_orgs_with_premium_enabled {
     group_label: "Product Activation Measures"
     type: count_distinct
     sql: ${id} ;;
@@ -1449,7 +1470,7 @@ set: standard_organization_drill {
     group_label: "Product Activation Measures"
     type: count_distinct
     sql: ${id} ;;
-    filters: [is_equity_enabled: "yes"]
+    filters: [has_equity: "yes"]
     drill_fields: [standard_organization_drill*]
   }
 
@@ -1665,7 +1686,7 @@ view: org_with_clv {
       left join analytics.dbt_revenue.dim_customer_lifetime_value clv
         on org.company_size_segment = clv.company_size_segment
 
-  ;;
+      ;;
   }
   dimension: organization_id {
     type: string

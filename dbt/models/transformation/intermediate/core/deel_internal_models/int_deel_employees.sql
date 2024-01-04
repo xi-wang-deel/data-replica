@@ -33,6 +33,19 @@ last_deel_profile as ( -- selects 1 deel profile record per email
     -- this qualify selects 1 profile per email, selecting the record with the most recent last_login timestamp
 ),
 
+profile_contract as ( -- selects 1 contract per work_email
+    select
+        hris_profile.hris_profile_id,
+        hris_profile.work_email,
+        hris_profile.start_date,
+        to_date(contracts.completion_date) as end_date
+    from {{ ref('stg_deel_public__contract') }} as contracts
+        left join {{ ref('int_deel_hr__hris_profiles') }} as hris_profile
+            on contracts.hris_profile_id = hris_profile.hris_profile_id
+    qualify row_number() over (partition by hris_profile.work_email order by contracts.created_at desc) = 1
+    -- this qualify selects 1 contract per deel work_email, selecting the record with newest created_at timestamp
+),
+
 final as ( -- joins together all tables with Deel Org chart as the spine
     select
         -- Primary Key
@@ -45,6 +58,7 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         su.user_id as salesforce_user_id,
         zu.user_id as zendesk_user_id,
         gu.user_id as gainsight_user_id,
+        pc.hris_profile_id,
 
         -- Org Chart Dimensions
         org.deel_work_email,
@@ -58,7 +72,34 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         org.work_relationship,
 
         -- Date of most recent org chart snapshot
-        org.inserted_date
+        org.inserted_date,
+
+        -- contract dimensions
+        pc.start_date,
+        pc.end_date,
+
+        -- custom dimension
+        (
+            org.department = 'COGS - Payroll'
+            and org.job_title in (
+                'Associate Director, Payroll Operations',
+                'Graduate Payroll Associate',
+                'Lead Country Manager',
+                'Lead Country Manager, Operations',
+                'Manager, Payroll',
+                'Manager, Payroll Operations',
+                'Payroll Admin',
+                'Payroll Associate',
+                'Payroll Expert',
+                'Payroll Manager',
+                'Payroll Manager, US',
+                'Payroll Senior Associate',
+                'Regional Manager, Payroll Operations',
+                'Senior Payroll Associate',
+                'Senior Payroll Expert',
+                'Team Lead, Payroll Operations'
+            )
+        ) as is_prm
 
     from org_chart_today as org
         left join last_deel_profile as p
@@ -71,6 +112,8 @@ final as ( -- joins together all tables with Deel Org chart as the spine
             on org.deel_work_email = zu.email
         left join {{ ref('stg_gainsight_deel__user') }} as gu
             on org.deel_work_email = gu.email
+        left join profile_contract as pc
+            on org.deel_work_email = pc.work_email
 )
 
 select *

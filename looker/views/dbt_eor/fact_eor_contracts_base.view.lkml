@@ -625,6 +625,12 @@ view: fact_eor_contracts_base {
     group_label: "True/false flags"
   }
 
+  dimension: is_early_invoice_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_EARLY_INVOICE_ENABLED" ;;
+    group_label: "True/false flags"
+  }
+
   dimension: is_ex_onhold {
     type: yesno
     sql: ${TABLE}."IS_EX_ONHOLD" ;;

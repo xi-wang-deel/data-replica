@@ -449,6 +449,7 @@ final as (
         ec.cancellation_reason,
         ec.cancellation_message,
         ec.is_employee_onboarding_delayed,
+        ec.is_early_invoice_enabled,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
@@ -847,6 +848,7 @@ select
     invoice_updated_after_25th,
     is_ex_onhold,
     has_redline_request,
+    is_early_invoice_enabled,
 
     -- Dates
     created_at,

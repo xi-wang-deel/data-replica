@@ -159,6 +159,13 @@ view: deel_hr_hris_profiles {
     that is not only a shield contract or not only an eor contract that is not equity enabled profile"
   }
 
+  dimension: is_equity_enabled_eor_profile {
+    type: yesno
+    group_label: "Profile equity information"
+    sql: ${TABLE}.is_equity_enabled_eor_profile ;;
+    description: "Boolean retuns true if hris profile is an eor equity enabled hris profile"
+  }
+
   dimension: misclassification_status {
     type: string
     group_label: "Profile misclassification status"
@@ -200,6 +207,22 @@ view: deel_hr_hris_profiles {
     group_label: "Profile information"
     sql: ${TABLE}.start_date ;;
     description: "Date of employee start"
+  }
+
+  dimension_group: eor_equity_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_equity_enabled_at ;;
+    group_label: "Profile equity information"
+    description: "Timestamp when the profile became equity enabled."
   }
 
   dimension_group: created_at {

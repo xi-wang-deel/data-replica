@@ -239,11 +239,14 @@ sources:
       - name: equity_files
       - name: admin_product_reviews
       - name: equity_enabled_profiles
+      - name: equity_enabled_organizations
       - name: scopes
       - name: gp_one_off_invoices
       - name: misclassification_signals
       - name: worker_misclassification_assessments
       - name: platform_fees
       - name: auto_publish_settings
+      - name: contract_requirement_product_types
+      - name: prm_mappings
 
 

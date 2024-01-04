@@ -10,16 +10,7 @@
 with int_revops_monthly_product_metrics as (
     select *
     from {{ ref('int_revops_monthly_product_metrics') }}
-    where
-        date_trunc('year', analysed_month) < date_trunc('year', current_date())
-        and month(analysed_month) = 12
-
-    union all
-
-    select *
-    from {{ ref('int_revops_monthly_product_metrics') }}
-    where
-        date_trunc('month', analysed_month) > date_trunc('month', current_date()) - interval '12 months'
+    where date_trunc('month', analysed_month) >= '2023-1-1'
 ),
 
 dim_org as (
@@ -42,17 +33,17 @@ final as (
         uc.renewing_active_contracts,
         uc.total_payable_contracts,
         uc.total_deposits,
-        uc.total_revenue_usd,
-        uc.new_revenue_usd,
+        round(uc.total_revenue_usd, 2) as total_revenue_usd,
+        round(uc.new_revenue_usd, 2) as new_revenue_usd,
         round(uc.total_revenue_usd - uc.new_revenue_usd, 2) as renewing_revenue,
-        uc.last_month_mrr,
-        uc.two_month_mrr,
+        round(uc.last_month_mrr, 2) as last_month_mrr,
+        round(uc.two_month_mrr, 2) as two_month_mrr,
         case
             when uc.last_month_mrr = 0 or uc.two_month_mrr = 0 then 0
             else round(div0null(uc.last_month_mrr, uc.two_month_mrr) - 1, 2)
         end as mrr_mom_change,
-        uc.mtd_mrr,
-        uc.yearly_revenue,
+        round(uc.mtd_mrr, 2) as mtd_mrr,
+        round(uc.yearly_revenue, 2) as yearly_revenue,
         concat(uc.revenue_category, '_', do.account_id) as parent_external_id,
         concat(to_char(uc.analysed_month, 'YYYY-MM'), '_', uc.revenue_category, '_', do.account_id) as child_external_id
     from
