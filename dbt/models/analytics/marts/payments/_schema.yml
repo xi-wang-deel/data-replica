@@ -1409,7 +1409,9 @@ models:
       
       DEV Owner: 
       
-      Table of payment transactions which makes up all Deel payments.
+      Model Description:
+      Table of payment transactions which makes up all Deel payments for transactions between client and Deel accounts (and vise versa)
+
     columns:
       - name: payment_transaction_id
         description: |
@@ -1718,7 +1720,9 @@ models:
 
       DEV Owner: TBD
       
+      Model Description:
       Table of all Deel transactions, both incoming and outgoing.
+      These are transactions within Deel, e.g. pay in to client balance, pay in to contractor balance, pay out to contract balance, etc.
 
     columns:
       - name: transaction_id
