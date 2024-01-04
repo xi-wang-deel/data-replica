@@ -1,5 +1,6 @@
 import os
 from airflow.plugins_manager import AirflowPlugin
+from airflow.models import Variable
 
 os.environ["PATH"] = (
     os.getenv("PATH")
@@ -9,6 +10,12 @@ os.environ["SNOWFLAKE_ANALYTICS_DB"] = "ANALYTICS"
 os.environ["SNOWFLAKE_TRANSFORMATION_DB"] = "TRANSFORMATION"
 os.environ["SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB"] = "OUTBOUND_INTEGRATIONS"
 os.environ["SNOWFLAKE_RAW_DB"] = "RAW"
+
+# New dbt vars, we can remove the flags on the dbt commands
+DBT_HOME = Variable.get("dbt_home")
+os.environ["DBT_PROJECT_DIR"] = DBT_HOME
+os.environ["DBT_PROFILES_DIR"] = DBT_HOME
+os.environ["DBT_TARGET_PATH"] = "/tmp/dbt_target"
 
 
 class EnvVarPlugin(AirflowPlugin):
