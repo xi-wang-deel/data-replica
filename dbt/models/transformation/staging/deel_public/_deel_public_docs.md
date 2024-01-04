@@ -5908,10 +5908,17 @@ Invoice type
 
 {% docs stg_deel_public__invoice__status %}
 invoice status: 
-pending - waiting for payment, 
-preprocessing - in process of payment processing - paid but not yet confirmed, 
-paid - payment received, 
-cancelled - cancelled invoice
+ * cancelled - cancelled invoice
+ * credited
+ * failed
+ * open
+ * paid - payment received
+ * pending - waiting for payment
+ * processed
+ * processing
+ * preprocessing - in process of payment processing - paid but not yet confirmed, 
+ * refunded
+ * skipped - we should no longer be seeing skipped statuses. It was a historical workaround that removed the need for clients to pay for invoices, however nowadays for issued invoices, we should always be negating them via issuing credit note instead (moving them to credited status if the invoice has not been paid yet)
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__shield_shielded_status %}
