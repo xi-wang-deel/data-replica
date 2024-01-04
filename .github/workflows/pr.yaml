@@ -75,7 +75,7 @@ jobs:
 
       - name: get commit message
         run: |
-          echo "commit_message=$(git log -1 --no-merges --pretty=%B)" >> $GITHUB_ENV
+          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
       - name: dbt config
         run: |
           sudo add-apt-repository ppa:rmescandon/yq
