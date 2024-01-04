@@ -14,10 +14,10 @@ with organizations as (
         o.created_at,
         count(*) as num_contracts
     from {{ ref('int_eor_contracts') }} as c
-    left join {{ ref('stg_deel_public__organizations') }} o
-        on o.organization_id = c.organization_id
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on o.organization_id = c.organization_id
     group by 1, 2, 3, 4
-) ,
+),
 
 final as (
     select
@@ -28,16 +28,17 @@ final as (
         case
             when rules.months is not null then 'Country level'
             when o.eor_deposit_months is not null then 'Organization level'
-            else null end as exception_type,
+        end as exception_type,
         coalesce(rules.months, o.eor_deposit_months) as exception_months,
         coalesce(o.num_contracts, 0) as num_contracts,
         coalesce(rules.created_at, o.created_at) as exception_added_at
     from {{ ref('stg_deel_public__organization_eor_deposit_rules') }} as rules
-    full join organizations o
-        on o.organization_id = rules.organization_id
-        and o.employment_country = rules.country
-        left join {{ ref('stg_deel_public__organizations') }} stg_o
-        on stg_o.organization_id = rules.organization_id
+        full join organizations as o
+            on
+                o.organization_id = rules.organization_id
+                and o.employment_country = rules.country
+        left join {{ ref('stg_deel_public__organizations') }} as stg_o
+            on stg_o.organization_id = rules.organization_id
     where
         coalesce(rules.months, o.eor_deposit_months) is not null
 
