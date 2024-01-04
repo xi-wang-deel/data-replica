@@ -32,7 +32,7 @@ sf_campaigns as (
         case when is_download_campaign then 1 end as downloads,
         case when is_demo_signup_campaign then 1 end as demo_signups
     from {{ ref('stg_salesforce_deel__campaigns') }}
-    where campaign_type != 'Operational'
+    where campaign_type not in ('Operational', 'Sales Prospecting')
 ),
 
 website_sessions as (
