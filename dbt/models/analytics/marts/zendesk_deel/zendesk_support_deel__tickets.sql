@@ -61,7 +61,14 @@ agents_filling_in_ticket as (
         t.ticket_id,
         max(iff(t.field_name = 'How easy/difficult was this to handle?', t.user_id, null)) as agent_filling_difficulty,
         max(iff(t.field_name = 'Agent Feedback', t.user_id, null)) as agent_filling_feedback,
-        max(iff(t.field_name = 'Is there a relevant OpenDeel article?', t.user_id, null)) as agent_filling_if_article,
+        max(iff(
+            t.field_name in (
+                'Is there a relevant OpenDeel article?',
+                'Is the relevant information available in Open Deel?',
+                'Would you suggest adding it in Open Deel?'
+            ),
+            t.user_id, null
+        )) as agent_filling_if_article,
         max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
         max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing,
         max(iff(t.field_name = 'Incident Type', t.agent_assigned_id, null)) as agent_assigned_atm_incident_raised
