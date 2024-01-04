@@ -8,6 +8,8 @@ macros:
         description: "The name of the date field column you want to test for gaps"
       - name: partitioning_columns
         description: "A list of columns to partition by"
+      - name: date_granularity
+        description: "Date granularity to set for date_diff function"
 
   - name: test_warn_if_values_has_negatives
     description: "A test to return warning if any values in a given column are negative."

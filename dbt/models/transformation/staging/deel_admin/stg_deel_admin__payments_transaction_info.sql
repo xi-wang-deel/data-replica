@@ -10,9 +10,22 @@
 
 with final as (
     select
+        -- IDs
         payments_transaction_id,
+
+        -- Strings
         payment_type,
         review_status
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+
+        -- Semi-structured data
     from
         {{ source('deel_admin', 'payments_transaction_info') }}
     where

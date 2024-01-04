@@ -27,10 +27,6 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_methods__organization_id") }}
 
-      - name: verify_attempts
-        description: |
-          {{ doc("stg_deel_public__payment_methods__verify_attempts") }}
-
       - name: payment_method
         description: |
           {{ doc("stg_deel_public__payment_methods__payment_method") }}
@@ -38,6 +34,10 @@ models:
       - name: verification_status
         description: |
           {{ doc("stg_deel_public__payment_methods__verification_status") }}
+
+      - name: verify_attempts
+        description: |
+          {{ doc("stg_deel_public__payment_methods__verify_attempts") }}
 
       - name: is_active
         description: |
@@ -51,9 +51,9 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_methods__is_cross_border") }}
 
-      - name: payload
+      - name: _fivetran_deleted
         description: |
-          {{ doc("stg_deel_public__payment_methods__payload") }}
+          {{ doc("stg_deel_public__payment_methods___fivetran_deleted") }}
 
       - name: refreshed_at
         description: |
@@ -71,10 +71,10 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_methods__deleted_at") }}
 
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("stg_deel_public__payment_methods___fivetran_deleted") }}
-
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__payment_methods___fivetran_synced") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__payment_methods__payload") }}

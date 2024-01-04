@@ -20,7 +20,15 @@ with final as (
         -- Strings
         contract_type,
         rejection_reason,
-        status,
+        case
+            when
+                status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
+                and (
+                    ended_at < current_timestamp()
+                    or deleted_at is not null
+                ) then 'NOT_ENROLLED'
+            else status
+        end as status,
         employee_gender,
         employee_contribution_type,
         contribution_period,

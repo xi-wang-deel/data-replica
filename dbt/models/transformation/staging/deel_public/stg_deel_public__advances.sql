@@ -10,35 +10,43 @@
 
 with final as (
     select
+        -- IDs
         id as advance_id,
         root_advance_id,
         profileid as profile_id,
         contractid as contract_id,
         automationruleid as automation_rule_id,
 
+        -- Strings
         status,
         approvalrequiredreason as approval_required_reason,
         limit_version,
         tos_version,
 
+        -- Numerics
         limit_amount,
         purchasedamount as purchased_amount,
         advanceamount as advance_amount,
         discountrate as discount_rate,
         discountamount as discount_amount,
 
+        -- Booleans
+        _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
         agreedat as agreed_at,
         pendingat as pending_at,
         approvedat as approved_at,
         settledat as settled_at,
         declinedat as declined_at,
         duedate as due_date,
-
         createdat as created_at,
         updatedat as updated_at,
-
-        _fivetran_deleted,
         _fivetran_synced
+
+        -- Semi-structured data
     from {{ source('deel_public', 'advances') }}
     where
         _fivetran_deleted = false

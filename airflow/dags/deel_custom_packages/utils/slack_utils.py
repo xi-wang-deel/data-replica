@@ -264,7 +264,7 @@ def send_dbt_failure_alert(context):
     dbt_target = "/tmp/dbt_target"
     ti = context["task_instance"]
     log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
-    slack_channel = "C0514AZSN9Z"  # data_analytics_engineering
+    slack_channel = "C06BXR86VJ7"  # data-pipeline-error-alerts
     msg = (
         f"The DAG *_{ti.dag_id}_* failed!\n"
         f"Task: *_{ti.task_id}_*\n"

@@ -4,13 +4,14 @@ models:
 
   - name: stg_deel_public__payment_child_invoices
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
       DEV Owner: Pay-out
 
-      Relates the payment root invoice to the child invoices, if child invoice is not paid yet, they can be related to multiple root invoices meaning multiple quotes are being previewed but only one can be paid.
+      Relates the payment root invoice to the child invoices
+      If child invoice is not paid yet, they can be related to multiple root invoices meaning multiple quotes are being previewed but only one can be paid.
 
     columns:
       - name: payment_child_invoice_id
@@ -32,10 +33,10 @@ models:
         tests:
           - not_null
 
-      - name: amount
-        description: |
-          {{ doc("payment_child_invoices__amount") }}
-
       - name: currency
         description: |
           {{ doc("payment_child_invoices__currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("payment_child_invoices__amount") }}

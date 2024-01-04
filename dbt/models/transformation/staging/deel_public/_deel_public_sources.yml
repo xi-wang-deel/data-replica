@@ -245,5 +245,6 @@ sources:
       - name: worker_misclassification_assessments
       - name: platform_fees
       - name: auto_publish_settings
+      - name: contract_requirement_product_types
 
 

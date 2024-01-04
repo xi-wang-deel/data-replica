@@ -36,6 +36,7 @@ payroll_event_steps as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['payroll_events.employment_payroll_event_id', 'payment_request.request_id']) }} as unique_key,
         payroll_events.employment_payroll_event_id,
         payroll_events.payroll_event_id,
         payroll_events.employment_id,

@@ -116,6 +116,10 @@ models:
         description: |
           {{ doc("stg_deel_public__hourly_report__deel_commission") }}
 
+      - name: total_usd
+        description: |
+          {{ doc("int_hourly_report__total_usd") }}
+
       - name: is_confirmed
         description: |
           {{ doc("stg_deel_public__hourly_report__is_confirmed") }}
@@ -123,6 +127,10 @@ models:
       - name: was_amount_edited
         description: |
           {{ doc("stg_deel_public__hourly_report__was_amount_edited") }}
+
+      - name: is_custom_category
+        description: |
+          {{ doc("int_hourly_report__is_custom_category") }}
 
       - name: reported_at
         description: |
@@ -143,11 +151,3 @@ models:
       - name: accounting_integrations_data
         description: |
           {{ doc("stg_deel_public__hourly_report__accounting_integrations_data") }}
-
-      - name: total_usd
-        description: |
-          {{ doc("int_hourly_report__total_usd") }}
-
-      - name: is_custom_category
-        description: |
-          {{ doc("int_hourly_report__is_custom_category") }}

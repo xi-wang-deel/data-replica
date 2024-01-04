@@ -67,14 +67,15 @@
                                'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
                               'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954', 'customfield_12985',
                               'customfield_12488', 'customfield_12986', 'customfield_11343', 'customfield_14167', 'customfield_14172',
-                              'customfield_14173', 'customfield_14174', 'customfield_14114', 'customfield_14115', 'timespent', 'customfield_14202'
+                              'customfield_14173', 'customfield_14174', 'customfield_14114', 'customfield_14115', 'timespent', 'customfield_14202',
+                              'customfield_12993', 'customfield_14242', 'customfield_14252'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
                                          'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444',
                                          'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705',
-                                         'customfield_14032', 'customfield_13954') %}
+                                         'customfield_14032', 'customfield_13954', 'customfield_11275') %}
 
 {% set l2_and_l3_main_or_sub_category_field_id_list = ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213',
                                                        'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980',
@@ -442,9 +443,12 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_12944', active_fh.value, null)) as opsf_simplesat_id,
         min(iff(active_fh.field_id = 'customfield_12942', field_opt.field_option_name, null)) as opsf_nps_issue_type,
         min(iff(active_fh.field_id = 'customfield_12943', field_opt.field_option_name, null)) as opsf_nps_score,
+        min(iff(active_fh.field_id = 'customfield_14252', active_fh.value, null)) as opsf_nps_rating,
         min(iff(active_fh.field_id = 'customfield_12948', active_fh.value, null)) as opsf_nps_status,
         min(iff(active_fh.field_id = 'customfield_12945', active_fh.value, null)) as opsf_nps_user_comment,
+        min(iff(active_fh.field_id = 'customfield_14242', field_opt.field_option_name, null)) as opsf_nps_user_turned_promoter,
         min(iff(active_fh.field_id = 'customfield_10577', active_fh.value, null)) as opsf_client_name,
+        min(iff(active_fh.field_id = 'customfield_12993', active_fh.value, null)) as opsf_customer_email,
         min(iff(active_fh.field_id = 'customfield_13699', field_opt.field_option_name, null)) as opsf_client_segment,
         min(iff(active_fh.field_id = 'customfield_13167', active_fh.value, null)) as opsf_issue_category,
         min(iff(active_fh.field_id = 'customfield_12196', active_fh.value, null)) as opsf_arr,
@@ -670,8 +674,10 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         listagg(iff(active_imh.field_id = 'customfield_13802', field_opt.field_option_name, null), ', ') as ec_product_line_affected,
         --data_team_project
         min(iff(active_imh.field_id = 'customfield_14114', active_imh.value, null)) as data_stakeholder_team,
-        min(iff(active_imh.field_id = 'customfield_14115', active_imh.value, null)) as data_action_taken
+        min(iff(active_imh.field_id = 'customfield_14115', active_imh.value, null)) as data_action_taken,
         --other_projects
+        --OSHD/COHD using multiselect instead of regular logic
+        min(iff(active_imh.field_id in {{ oshd_subcategory_field_id_list }}, field_opt.field_option_name, null)) as oshd_subcategory
 
     from
         active_issue_multiselect_history as active_imh
@@ -686,6 +692,7 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
             'customfield_13802',--eor_compliance
             'customfield_14114', 'customfield_14115' -- date_team_project
         )
+        or active_imh.field_id in {{ oshd_subcategory_field_id_list }}
     group by 1
 ),
 
@@ -959,7 +966,7 @@ final as ( -- final to combine all CTEs
         datediff('hours', ilspr.created_at, ilspr.resolved_at) as hours_to_resolution,
 
         ---OSHD_subcategory & SOP fields
-        aifhf.oshd_subcategory,
+        coalesce(aifhf.oshd_subcategory, aimfhf.oshd_subcategory) as oshd_subcategory,
         aifhf.oshd_subcategory_2,
         aifhf.issue_domain,
         aifhf.l2_and_l3_main_or_sub_category,
@@ -1086,10 +1093,12 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_program,
         aifhf.opsf_simplesat_id,
         aifhf.opsf_nps_issue_type,
-        aifhf.opsf_nps_score,
+        coalesce(aifhf.opsf_nps_score, aifhf.opsf_nps_rating) as opsf_nps_score,
         aifhf.opsf_nps_status,
         aifhf.opsf_nps_user_comment,
+        aifhf.opsf_nps_user_turned_promoter,
         aifhf.opsf_client_name,
+        aifhf.opsf_customer_email,
         aifhf.opsf_client_segment,
         aifhf.opsf_issue_category,
         aifhf.opsf_arr,
@@ -1395,6 +1404,8 @@ final as ( -- final to combine all CTEs
                 then 'Data Privacy Service Desk'
             when ilspr.project_key in ('OSHD', 'COHD') and coalesce(ilspr.issue_type, aifhf.oshd_request_type2) ilike '%Immigration and Mobility%'
                 then 'Immigration and Mobility Service Desk'
+            when ilspr.project_key in ('OSHD', 'COHD') and coalesce(ilspr.issue_type, aifhf.oshd_request_type2) = 'Mobility Sales'
+                then 'Mobility Sales Service Desk'
             when ilspr.project_key in ('OSHD', 'COHD') and coalesce(ilspr.issue_type, aifhf.oshd_request_type2) ilike '%Customer Success %'
                 then 'Customer Success Service Desk'
             when ilspr.project_key in ('OSHD', 'COHD') and coalesce(ilspr.issue_type, aifhf.oshd_request_type2) ilike '%Finance %'

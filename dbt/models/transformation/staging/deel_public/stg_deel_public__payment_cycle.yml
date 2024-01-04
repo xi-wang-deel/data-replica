@@ -23,13 +23,13 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_cycle__contract_id") }}
 
-      - name: is_reminder_sent
-        description: |
-          {{ doc("stg_deel_public__payment_cycle__is_reminder_sent") }}
-
       - name: status
         description: |
           {{ doc("stg_deel_public__payment_cycle__status") }}
+
+      - name: is_reminder_sent
+        description: |
+          {{ doc("stg_deel_public__payment_cycle__is_reminder_sent") }}
 
       - name: disable_withholding_tax
         description: |
@@ -38,6 +38,10 @@ models:
       - name: completed_by_amendment
         description: |
           {{ doc("stg_deel_public__payment_cycle__completed_by_amendment") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__payment_cycle___fivetran_deleted") }}
 
       - name: start_at
         description: |
@@ -58,10 +62,6 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_public__payment_cycle__created_at") }}
-
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("stg_deel_public__payment_cycle___fivetran_deleted") }}
 
       - name: _fivetran_synced
         description: |

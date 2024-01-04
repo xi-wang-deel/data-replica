@@ -3,13 +3,16 @@ version: 2
 models:
   - name: fact_payment_statement_fx_fees_comparisons
     description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Alejo Acevedo, Pay Ins Team
 
-      Model Description: This model stores the comparison between the old and new, increased, FX fees, so we able to calculate the difference, know which clients/invoices were affected and assess the effectiveness of new fees.
+      This model stores the comparison between the old and new, increased, FX fees, so we able to: 
+      - calculate the difference
+      - know which clients/invoices were affected, and 
+      - assess the effectiveness of new fees.
 
     columns:
       - name: comparison_id

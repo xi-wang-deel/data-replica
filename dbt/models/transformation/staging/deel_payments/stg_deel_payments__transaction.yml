@@ -37,10 +37,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__transaction__account") }}
 
-      - name: amount
-        description: |
-          {{ doc("stg_deel_payments__transaction__amount") }}
-
       - name: currency
         description: |
           {{ doc("stg_deel_payments__transaction__currency") }}
@@ -49,10 +45,14 @@ models:
         description: |
           {{ doc("stg_deel_payments__transaction__description") }}
 
-      - name: data
+      - name: amount
         description: |
-          {{ doc("stg_deel_payments__transaction__data") }}
+          {{ doc("stg_deel_payments__transaction__amount") }}
 
       - name: created_at
         description: |
           {{ doc("stg_deel_payments__transaction__created_at") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__transaction__data") }}

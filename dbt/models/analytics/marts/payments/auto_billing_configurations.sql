@@ -47,7 +47,7 @@ with final as (
         deleted_at
 
         -- Semi-structured data
-    from {{ ref('int_auto_billing_configurations') }}
+    from {{ ref('stg_deel_public__auto_billing_configurations') }}
 )
 
 select *

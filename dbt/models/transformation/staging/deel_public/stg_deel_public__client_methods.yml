@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__client_methods
     description: |
-      Data Owner: Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
@@ -13,7 +13,64 @@ models:
 
     columns:
       - name: client_method_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_public__client_methods__client_method_id") }}
         tests:
           - unique
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__client_methods__profile_id") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__client_methods__payment_method") }}
+
+      - name: bank_details_name
+        description: |
+          {{ doc("stg_deel_public__client_methods__bank_details_name") }}
+
+      - name: bank_details_email
+        description: |
+          {{ doc("stg_deel_public__client_methods__bank_details_email") }}
+
+      - name: bank_details_currency
+        description: |
+          {{ doc("stg_deel_public__client_methods__bank_details_currency") }}
+
+      - name: bank_details_legal_type
+        description: |
+          {{ doc("stg_deel_public__client_methods__bank_details_legal_type") }}
+
+      - name: bank_details_account_number
+        description: |
+          {{ doc("stg_deel_public__client_methods__bank_details_account_number") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_public__client_methods__is_default") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__client_methods___fivetran_deleted") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__client_methods__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__client_methods__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__client_methods__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__client_methods___fivetran_synced") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__client_methods__payload") }}

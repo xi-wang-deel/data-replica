@@ -19,6 +19,7 @@ with final as (
         -- Strings
         context['previousPaymentStatus']::text as previous_payment_status,
         context['lastPaymentAttemptStatus']::text as last_payment_attempt_status,
+        rejection_reason::text as rejection_reason,
 
         -- Numerics
         context['limitInUsd']::number(12,2) as limit_in_usd,
@@ -26,7 +27,6 @@ with final as (
 
         -- Booleans
         success::boolean as is_success,
-        rejection_reason::text as rejection_reason,
         context['previousInvoiceIsPaidOrIsFirstTime']::boolean as is_previous_invoice_paid_or_first_time,
         context['hasAtLeastOneChildInvoice']::boolean as has_at_least_one_child_invoice,
         context['hasEorInTeam']::boolean as has_eor_in_team,
@@ -34,6 +34,7 @@ with final as (
         context['hasOnlyOneTeam']::boolean as has_only_one_team,
         context['isFirstAttemptOrLastAttemptSucceeded']::boolean as is_first_attempt_or_last_attempt_succeeded,
         context['isRootInvoice']::boolean as is_root_invoice,
+        _fivetran_deleted::boolean as _fivetran_deleted,
 
         -- Dates
 
@@ -42,7 +43,6 @@ with final as (
         updated_at::timestamp_tz as updated_at,
         null as deleted_at, -- added as null to avoid downstream errors
         _fivetran_synced::timestamp_tz as _fivetran_synced,
-        _fivetran_deleted::boolean as _fivetran_deleted,
 
         -- Semi-structured data
         context

@@ -325,6 +325,7 @@ final as (
         salesforce_accounts.main_poc_territory,
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
+        org.eor_early_invoice_currency,
 
         -- Numbers
         lepo.count_entities,
@@ -368,6 +369,7 @@ final as (
         pa.is_deel_peo_enabled,
         pa.is_deel_shield_enabled,
         equity.is_equity_enabled,
+        org.is_eor_early_invoice_enabled,
 
         -- Dates
         iff(

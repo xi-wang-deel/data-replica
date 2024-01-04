@@ -14,6 +14,7 @@ with final as (
         id as ba_benefit_provider_id,
         legal_entity_id,
         payroll_report_column_id,
+        benefit_id,
         -- Strings
         benefit_type,
         name as benefit_provider_name,

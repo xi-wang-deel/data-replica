@@ -105,7 +105,8 @@ models:
 
       DEV Owner: Pay-in
 
-      This model is for surfacing the share authorizations data in the Analytics database. This dataset is used to power the Looker share authorizations explore.
+      This model is for surfacing the share authorizations data in the Analytics database. 
+      This dataset is used to power the Looker share authorizations explore.
 
       The table stores share authorizations for resources that we want share with 3rd party.
 
@@ -330,7 +331,8 @@ models:
 
       DEV Owner: Pay-out
 
-      This model is for surfacing the withdrawal notifications data in the Analytics database. This dataset is used to power the Looker withdrawal notifications explore.
+      This model is for surfacing the withdrawal notifications data in the Analytics database. 
+      This dataset is used to power the Looker withdrawal notifications explore.
 
     columns:
       - name: withdrawal_notification_id
@@ -534,6 +536,10 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__uetr") }}
 
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_payments__payment__error_message") }}
+
       - name: fx_rate_usd
         description: |
           {{ doc("fact_payments__fx_rate_usd") }}
@@ -598,10 +604,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__is_error") }}
 
-      - name: error_message
-        description: |
-          {{ doc("stg_deel_payments__payment__error_message") }}
-
       - name: first_succeeded_at
         description: |
           {{ doc("fact_payments__first_succeeded_at") }}
@@ -633,11 +635,14 @@ models:
 
   - name: payout_packages
     description: |
-      Data Owner: Daniel Horvath
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: ...
 
-      This model is for surfacing the payout packages data in the Analytics database. This dataset is used to power the Looker payout packages explore.
+      This model is for surfacing the payout packages data in the Analytics database. 
+      This dataset is used to power the Looker payout packages explore.
 
     columns:
       - name: payout_package_id
@@ -672,6 +677,8 @@ models:
       Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: 
 
       This model is for surfacing the auto-pay automation approval results data in the Analytics database.
 
@@ -703,6 +710,10 @@ models:
         description: |
           {{ doc("stg_deel_public__automation_approval_results__last_payment_attempt_status") }}
 
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
+
       - name: limit_in_usd
         description: |
           {{ doc("stg_deel_public__automation_approval_results__limit_in_usd") }}
@@ -714,10 +725,6 @@ models:
       - name: is_success
         description: |
           {{ doc("stg_deel_public__automation_approval_results__is_success") }}
-
-      - name: rejection_reason
-        description: |
-          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
 
       - name: is_previous_invoice_paid_or_first_time
         description: |
@@ -824,8 +831,9 @@ models:
 
       DEV Owner:
 
-      This table stores an agreement between Deel and the client where it is defined he will pay an amount which will be used to pay Deel Fees.
-      As a reward, Deel agrees to give the client an extra amount of credit only to pay Deel Fees. The invoice for the amount of the contract is created at the start date of the contract.
+      This table stores an agreement between Deel and the client where it is defined they will pay an amount which will be used to pay Deel Fees.
+      As a reward, Deel agrees to give the client an extra amount of credit only to pay Deel Fees. 
+      The invoice for the amount of the contract is created at the start date of the contract.
 
     columns:
       - name: prepaid_billing_client_contract_id
@@ -1047,15 +1055,671 @@ models:
         description: |
           {{ doc("invoice_event_log__snapshot_at") }}
 
+
+  - name: fact_bts_payment_requests
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: 
+      
+      Table for payment requests to the BTS (Bank transfer service), which is a separate schema to payments.
+
+    columns:
+      - name: bts_request_id
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: uuid
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__uuid") }}
+
+      - name: bts_currency
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_currency") }}
+
+      - name: bts_status
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_status") }}
+
+      - name: bts_purpose
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_purpose") }}
+
+      - name: bts_amount
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_amount") }}
+
+      - name: bts_request_created_at
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_created_at") }}
+
+      - name: bts_request_updated_at
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_updated_at") }}
+
+
+  - name: fact_payment_requests
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
+      Table for payment requests from payments schema.
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__external_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__legal_entity_id") }}
+
+      - name: payroll_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payroll_id") }}
+
+      - name: beneficiary_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_id") }}
+
+      - name: beneficiary_profile_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_profile_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payout_package_id") }}
+
+      - name: method_uuid
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__method_uuid") }}
+
+      - name: method_chain_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__method_chain_id") }}
+
+      - name: manual_psp
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__manual_psp") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__legal_entity_name") }}
+
+      - name: beneficiary_name
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_name") }}
+
+      - name: beneficiary_type
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_type") }}
+
+      - name: purpose_code
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__purpose_code") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__product") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__status") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__employment_country") }}
+
+      - name: initiated_via
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__initiated_via") }}
+
+      - name: beneficiary_bank_name
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_bank_name") }}
+
+      - name: beneficiary_account_number
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_account_number") }}
+
+      - name: debtor_provider
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__debtor_provider") }}
+
+      - name: payment_reference
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payment_reference") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__currency") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payout_type") }}
+
+      - name: package_name
+        description: |
+          {{ doc("stg_deel_payments_admin_payout_packages__package_name") }}
+
+      - name: automation_status
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_status") }}
+
+      - name: automation_result_message
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result_message") }}
+
+      - name: automation_result_name
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result_name") }}
+
+      - name: automation_result_reason
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result_reason") }}
+
+      - name: automation_result
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__automation_result") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_payment_requests__amount_usd") }}
+
+      - name: number_of_retries
+        description: |
+          {{ doc("int_payment_requests__number_of_retries") }}
+
+      - name: payroll_is_offcycle
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payroll_is_offcycle") }}
+
+      - name: is_ocp
+        description: |
+          {{ doc("stg_deel_payments_admin_payout_packages__is_ocp") }}
+
+      - name: is_payment_retried
+        description: |
+          {{ doc("int_payment_requests__is_payment_retried") }}
+
+      - name: is_payment_executed_via_api
+        description: |
+          {{ doc("int_payment_requests__is_payment_executed_via_api") }}
+
+      - name: is_package_executed_via_api
+        description: |
+          {{ doc("int_payment_requests__is_package_executed_via_api") }}
+
+      - name: payroll_cycle_start
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payroll_cycle_start") }}
+
+      - name: payroll_cycle_end
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payroll_cycle_end") }}
+
+      - name: max_arrival_time
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__max_arrival_time") }}
+
+      - name: request_initiated_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_initiated_at") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_created_at") }}
+
+      - name: request_updated_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_updated_at") }}
+
+      - name: request_deleted_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_deleted_at") }}
+
+      - name: request_canceled_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_canceled_at") }}
+
+      - name: request_failed_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_failed_at") }}
+
+      - name: request_approved_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_approved_at") }}
+
+      - name: request_completed_at
+        description: |
+          {{ doc("base_deel_payments_admin__payment_requests__request_completed_at") }}
+
+      - name: request_first_retried_at
+        description: |
+          {{ doc("int_payment_requests__request_first_retried_at") }}
+
+      - name: request_last_retried_at
+        description: |
+          {{ doc("int_payment_requests__request_last_retried_at") }}
+
+      - name: execution_date
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__execution_date") }}
+
+      - name: psp_request_payload
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__psp_request_payload") }}
+
+      - name: psp_response_payload
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__psp_response_payload") }}
+
+      - name: payment_request_payload
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payment_request_payload") }}
+
+      - name: beneficiary_details
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__beneficiary_details") }}
+
+      - name: debtor_details
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__debtor_details") }}
+
+
+  - name: fact_payment_rfis
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
+      Table for RFIs (Request for informations) loaded from google sheets https://docs.google.com/spreadsheets/d/1P8ZqEci9veva1ut0w7spK7xwo-uGkB9oEXKZHOQ-Ucw/edit#gid=0.
+
+    columns:
+      - name: rfi_id
+        description: |
+          {{ doc("fact_payment_rfis__rfi_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_invoice_id
+        description: |
+          {{ doc("fact_payment_rfis__deel_invoice_id") }}
+
+      - name: deel_withdrawal_id
+        description: |
+          {{ doc("fact_payment_rfis__deel_withdrawal_id") }}
+
+      - name: psp
+        description: |
+          {{ doc("fact_payment_rfis__psp") }}
+
+      - name: type
+        description: |
+          {{ doc("fact_payment_rfis__type") }}
+
+      - name: link
+        description: |
+          {{ doc("fact_payment_rfis__link") }}
+
+      - name: deel_responed
+        description: |
+          {{ doc("fact_payment_rfis__deel_responed") }}
+
+      - name: psp_last_status
+        description: |
+          {{ doc("fact_payment_rfis__psp_last_status") }}
+
+      - name: rfi_created_at
+        description: |
+          {{ doc("fact_payment_rfis__rfi_created_at") }}
+
+      - name: rfi_subject
+        description: |
+          {{ doc("fact_payment_rfis__rfi_subject") }}
+
+
+  - name: fact_payment_transactions
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: 
+      
+      Table of payment transactions which makes up all Deel payments.
+    columns:
+      - name: payment_transaction_id
+        description: |
+          {{ doc("stg_deel_payments__transaction__payment_transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__transaction__provider") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_payments__transaction__provider_ref") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_payments__transaction__type") }}
+
+      - name: account
+        description: |
+          {{ doc("stg_deel_payments__transaction__account") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__transaction__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_payments__transaction__description") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__transaction__data") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__payment_type") }}
+
+      - name: review_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__review_status") }}
+
+      - name: amount
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__amount") }}
+
+      - name: fixerio_rate
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__fixerio_rate") }}
+
+      - name: hours_to_first_status_change_by_agent
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__hours_to_first_status_change_by_agent") }}
+
+      - name: hours_to_completed_by_agent
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__hours_to_completed_by_agent") }}
+
+      - name: is_first_status_change_duration_sla_breached
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_first_status_change_duration_sla_breached") }}
+
+      - name: is_completed_duration_sla_breached
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_completed_duration_sla_breached") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__transaction__created_at") }}
+
+      - name: first_status_change_by_agent_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__first_status_change_by_agent_timestamp") }}
+
+      - name: status_changed_by_agent_to_completed_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_completed_timestamp") }}
+
+      - name: status_changed_by_agent_to_in_progress_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_in_progress_timestamp") }}
+
+      - name: status_changed_by_agent_to_skipped_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_skipped_timestamp") }}
+
+      - name: status_changed_by_agent_to_pending_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_pending_timestamp") }}
+
+
+  - name: fact_pro_rata_payments
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+      
+      Table of all pro rated payments, commonly first and last payments of a contract.
+
+    columns:
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__payment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__profile_id") }}
+
+      - name: calculation_type
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__calculation_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__type") }}
+
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__filename") }}
+
+      - name: custom_amount
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__custom_amount") }}
+
+      - name: cycle_work_days
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__cycle_work_days") }}
+
+      - name: remaining_days
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__remaining_days") }}
+
+      - name: daily_rate
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__daily_rate") }}
+
+      - name: total
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__total") }}
+
+      - name: work_week_start
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__work_week_start") }}
+
+      - name: work_week_end
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__work_week_end") }}
+
+      - name: original_cycle_start
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__original_cycle_start") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__cycle_start") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__cycle_end") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__updated_at") }}
+
+
+  - name: payment_classifier_automation_rate
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      This model is used for analytics of the automation rate of payment classifications per month.
+      The grain of the table is 1 row per payment type per month
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+          - month
+          - payment_type
+
+    columns:
+      - name: payment_type
+        description: |
+          {{ doc("payment_classifier_automation_rate__payment_type") }}
+
+      - name: total_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_events") }}
+
+      - name: total_automated_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_automated_events") }}
+
+      - name: total_manual_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_manual_events") }}
+
+      - name: total_inaccurate_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_inaccurate_events") }}
+
+      - name: month
+        description: |
+          {{ doc("payment_classifier_automation_rate__month") }}
+        tests:
+          - not_null
+
+
+  - name: payment_requests_joined
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-In
+
+      This model joins payment requests and bts payment requests.
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__external_id") }}
+
+      - name: bts_request_id
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_id") }}
+
+      - name: uuid
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__uuid") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__employment_country") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__product") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__status") }}
+
+      - name: bts_currency
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_currency") }}
+
+      - name: bts_purpose
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_purpose") }}
+
+      - name: bts_status
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_status") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__amount") }}
+
+      - name: bts_amount
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_amount") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_created_at") }}
+
+      - name: request_updated_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_updated_at") }}
+
+      - name: bts_request_created_at
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_created_at") }}
+
+      - name: bts_request_updated_at
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_updated_at") }}
+
+
 exposures:
 
   - name: share_authorizations
     type: dashboard
     url: https://deel.cloud.looker.com/explore/deel/share_authorizations
     description: |
-      This page is dedicated to the Looker explore of the Share Authorizations table. We connect to the share_authorizations model for this explore to build our BI visualizations.
+      This page is dedicated to the Looker explore of the Share Authorizations table. 
+      We connect to the share_authorizations model for this explore to build our BI visualizations.
     depends_on:
       - ref('share_authorizations')
     owner:
-      name: Daniel Horvath
-      email: daniel.horvath@deel.com
+      name: Matt Chequers
+      email: matthew.chequers@deel.com

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_requirement_product_types
+    description: |
+      Data Owner: Isin Pesch, Contractors
+      
+      Slack Channel ID: C0609TD9C6N
+      
+      Dev Owner: Jonathan Stein, Back-end engineer
+      
+      Staging model storing contents of contract requirements. This table is the new table made by devs after the old contractrequirement table.
+
+    columns:
+      - name: contract_requirement_product_type_id
+        description: |
+            {{ doc("stg_deel_public__contract_requirement_product_types__contract_requirement_product_type_id") }}
+        tests:
+            - unique
+            - not_null
+
+      - name: contract_requirement_id
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__contract_requirement_id") }}
+
+      - name: product_type
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__product_type") }}
+
+      - name: required_since
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__required_since") }}
+
+      - name: required_type
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__required_type") }}
+
+      - name: show_to_new_contracts_since
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__show_to_new_contracts_since") }}
+
+      - name: who_should_provide_documents
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__who_should_provide_documents") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__contract_requirement_product_types__updated_at") }}
+

@@ -580,6 +580,10 @@ A detailed reasoning (free text) behind contract onboarding cancellation.
 Flag indicating if employee onboarding is delayed. 
 {% enddocs %}
 
+{% docs deel_public_eor_contracts__is_early_invoice_enabled %}
+Flag indicating if early invoicing is enabled for the EOR contract. Flag is enabled at an organization-level.
+{% enddocs %}
+
 # stg_deel_public__eor_sow_qes
 
 {% docs stg_deel_public__eor_sow_qes__qes_db_id %}

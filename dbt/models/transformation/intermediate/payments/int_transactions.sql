@@ -10,18 +10,44 @@
 }}
 
 with transactions as (
-    select *
+    select
+        transaction_id,
+        profile_id,
+        contract_id,
+        advance_id,
+        item_id,
+        deel_card_tx_id,
+        repayment_id,
+
+        transaction_type,
+        currency,
+
+        amount,
+
+        pending,
+
+        completed_at,
+        created_at,
+        updated_at,
+        deleted_at,
+        _fivetran_synced
     from {{ ref('stg_deel_public__transactions') }}
     where deleted_at is null
 ),
 
 invoices as (
-    select *
+    select
+        invoice_id,
+        invoice_oid,
+        team_id,
+        contract_id
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
 contracts as (
-    select *
+    select
+        contract_id,
+        team_id
     from {{ ref('stg_deel_public__contract') }}
 ),
 
@@ -41,9 +67,15 @@ final as (
 
         -- Strings
         t.transaction_type,
-        t.amount,
         t.currency,
+
+        -- Numerics
+        t.amount,
+
+        -- Booleans
         t.pending,
+
+        -- Dates
 
         -- Timestamps
         t.completed_at,
@@ -51,6 +83,8 @@ final as (
         t.updated_at,
         t.deleted_at,
         t._fivetran_synced
+
+        -- Semi-structured data
     from
         transactions as t
         left join invoices as i

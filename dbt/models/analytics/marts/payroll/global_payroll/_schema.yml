@@ -274,14 +274,17 @@ models:
 
       Slack Channel ID: C05BGTUMZ9Q
 
-      Fact model with facts about each GP offcycle payroll request
+      Fact model with facts about each GP offcycle payroll request.
 
     columns:
-      - name: employment_payroll_event_id
+      - name: unique_key
         description: "Unique Key"
         tests:
           - unique
           - not_null
+
+      - name: employment_payroll_event_id
+        description: " Employment payroll event id"
 
 
   - name: dim_gp_expenses

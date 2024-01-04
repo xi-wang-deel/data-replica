@@ -14,7 +14,7 @@ models:
 
       - name: profile_uuid
         description: |
-          {{ doc("deel_public_profile__profile_uuid") }}
+          {{ doc("stg_deel_public__profile__profile_uuid") }}
 
       - name: user_id
         description: "Id of the user to which the profile belongs to"

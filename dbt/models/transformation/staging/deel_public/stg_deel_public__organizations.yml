@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("deel_public_organization__eor_deposit_months") }}
 
+      - name: eor_early_invoice_currency
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_currency") }}
+
       - name: can_skip_deposit
         description: |
           {{ doc("deel_public_organization__canskipdeposit") }}
@@ -90,6 +94,10 @@ models:
       - name: has_insights_enabled
         description: |
           {{ doc("deel_public_organization__has_insights_enabled") }}
+
+      - name: is_eor_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_organization__is_eor_early_invoice_enabled") }}
 
       - name: created_at
         description: |

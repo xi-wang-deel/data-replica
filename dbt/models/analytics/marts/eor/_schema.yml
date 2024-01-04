@@ -431,6 +431,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__is_employee_onboarding_delayed") }}
 
+      - name: is_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_eor_contracts__is_early_invoice_enabled") }}
+
       - name: is_ex_onhold
         description: |
           {{ doc("dim_eor_contracts__is_ex_onhold") }}
@@ -4105,6 +4109,11 @@ models:
 
       - name: termination_end_date
         description: "End date for a terminated contracts.."
+
+      - name: is_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_eor_contracts__is_early_invoice_enabled") }}
+          
 
   - name: dim_eors
     description: |

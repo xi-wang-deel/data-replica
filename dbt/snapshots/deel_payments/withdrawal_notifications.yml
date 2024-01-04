@@ -3,7 +3,9 @@ version: 2
 snapshots:
   - name: deel_payments__withdrawal_notifications_snapshot
     description: |
-      Data Owner: Elijah Evans, Analytics Engineering Team
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
 
@@ -11,24 +13,33 @@ snapshots:
 
     columns:
       - name: id
-        description: "Source table primary key"
+        description: |
+          {{ doc("deel_payments_withdrawal_notifications__id") }}
         tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null
 
-      - name: created_at
+      - name: payment_id
         description: |
-          {{ doc("deel_payments_withdrawal_notification__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_payments_withdrawal_notification__updated_at") }}
+          {{ doc("deel_payments_withdrawal_notifications__payment_id") }}
 
       - name: ops_review_status
         description: |
-          {{ doc("deel_payments_withdrawal_notification__ops_review_status") }}
+          {{ doc("deel_payments_withdrawal_notifications__ops_review_status") }}
 
       - name: payment_status
         description: |
-          {{ doc("deel_payments_withdrawal_notification__payment_status") }}
+          {{ doc("deel_payments_withdrawal_notifications__payment_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_withdrawal_notifications__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_withdrawal_notifications__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_payments_withdrawal_notifications___fivetran_deleted") }}

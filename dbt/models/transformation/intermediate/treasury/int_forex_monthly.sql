@@ -1,3 +1,5 @@
+-- int_forex_monthly.sql
+
 {{
   config(
     materialized = 'table',

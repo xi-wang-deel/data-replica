@@ -440,4 +440,6 @@ select
     policies_referenced,
     run_id,
     run_timestamp
-from {{ access_history_table }};
+from {{ access_history_table }}
+qualify row_number() over (partition by query_id order by run_timestamp desc) = 1
+;

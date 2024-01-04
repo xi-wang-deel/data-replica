@@ -580,6 +580,7 @@ final as (
         ec.cancellation_reason,
         ec.cancellation_message,
         ec.is_employee_onboarding_delayed,
+        ec.is_early_invoice_enabled,
         ec.deel_sign_sow_at,
         ec.client_sign_sow_at,
         ec.employee_sign_ea_at,

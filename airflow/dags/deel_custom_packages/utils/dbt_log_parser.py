@@ -65,16 +65,9 @@ class ManifestProcessor:
                     pass
         return df2
 
-    def merge_slack_ids(self, df2, default_value: str = "C0514AZSN9Z"):
-        # merge slack_id and slack_id_2 columns
-        df2["slack_id"] = df2["slack_id"].combine_first(df2["slack_id_2"])
-
-        # fill missing values with default_value
-        df2["slack_id"].fillna(default_value, inplace=True)
-
-        # fill non-null values that don't start with 'C' with default_value
-        mask = df2["slack_id"].notnull() & (~df2["slack_id"].str.startswith("C"))
-        df2.loc[mask, "slack_id"] = default_value
+    def merge_slack_ids(self, df2, default_value: str = "C06BXR86VJ7"):
+        # set value for all slack alerts to be the default value which is for data-pipeline-error-alerts channel
+        df2["slack_id"] = default_value
 
         df2 = df2[
             ["unique_id", "node", "model_owner", "slack_id", "path", "depends_on"]

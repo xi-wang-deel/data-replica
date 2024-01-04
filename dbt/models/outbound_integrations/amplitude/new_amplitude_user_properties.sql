@@ -1,7 +1,8 @@
 -- new_amplitude_user_properties.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    unique_key='user_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'amplitude',
     tags = ['daily']
@@ -19,9 +20,14 @@ with users as (
     from {{ ref('dim_user') }}
 ),
 
-amplitude_sessions as (
+amplitude_events as (
     select distinct user_id
-    from {{ ref('int_amplitude_sessions') }}
+    from {{ ref('int_amplitude_events') }}
+    where
+        user_id is not null
+        {% if is_incremental() %}
+            and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+        {% endif %}
 ),
 
 final as (
@@ -30,12 +36,13 @@ final as (
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'deel_user_id', users.deel_user_id
-        ) as user_properties
+        ) as user_properties,
+        current_timestamp as updated_at
     from
         users
-        inner join amplitude_sessions
+        inner join amplitude_events
             on
-                users.user_id = amplitude_sessions.user_id
+                users.user_id = amplitude_events.user_id
 )
 
 select * from final

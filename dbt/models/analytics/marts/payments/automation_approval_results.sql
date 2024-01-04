@@ -21,6 +21,7 @@ with final as (
         -- Strings
         previous_payment_status,
         last_payment_attempt_status,
+        rejection_reason,
 
         -- Numerics
         limit_in_usd,
@@ -28,7 +29,6 @@ with final as (
 
         -- Booleans
         is_success,
-        rejection_reason,
         is_previous_invoice_paid_or_first_time,
         has_at_least_one_child_invoice,
         has_eor_in_team,
@@ -44,7 +44,7 @@ with final as (
         updated_at
 
         -- Semi-structured data
-    from {{ ref('int_automation_approval_results') }}
+    from {{ ref('stg_deel_public__automation_approval_results') }}
 )
 
 select *

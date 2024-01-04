@@ -1787,6 +1787,14 @@ models:
         description: |
           {{ doc("base_organization__is_using_api") }}
 
+      - name: is_eor_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_organization__is_eor_early_invoice_enabled") }}
+
+      - name: eor_early_invoice_currency
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_currency") }}
+
       - name: first_payment_date_including_deposits
         description: |
           {{ doc("base_organization__first_payment_date_including_deposits") }}
@@ -1887,7 +1895,7 @@ models:
 
       - name: profile_uuid
         description: |
-          {{ doc("deel_public_profile__profile_uuid") }}
+          {{ doc("stg_deel_public__profile__profile_uuid") }}
 
       - name: user_id
         description: "Id of the user to which the profile belongs to"
@@ -2918,7 +2926,7 @@ models:
 
       - name: client_last_organization_id
         description: |
-          {{ doc("deel_public_profile__last_organization_id") }}
+          {{ doc("stg_deel_public__profile__last_organization_id") }}
 
       - name: client_profile_id
         description: |
@@ -2950,15 +2958,15 @@ models:
 
       - name: client_country
         description: |
-          {{ doc("deel_public_profile__country") }} 
+          {{ doc("stg_deel_public__profile__country") }} 
 
       - name: client_email
         description: |
-          {{ doc("deel_public_profile__email") }}
+          {{ doc("stg_deel_public__profile__email") }}
 
       - name: client_name
         description: |
-          {{ doc("deel_public_profile__name") }}
+          {{ doc("stg_deel_public__profile__name") }}
 
       - name: company_name
         description: |
@@ -2982,15 +2990,15 @@ models:
 
       - name: contractor_country
         description: |
-          {{ doc("deel_public_profile__country") }}
+          {{ doc("stg_deel_public__profile__country") }}
 
       - name: contractor_email
         description: |
-          {{ doc("deel_public_profile__email") }}
+          {{ doc("stg_deel_public__profile__email") }}
 
       - name: contractor_name
         description: |
-          {{ doc("deel_public_profile__name") }} 
+          {{ doc("stg_deel_public__profile__name") }} 
 
       - name: country
         description: |
@@ -3066,7 +3074,7 @@ models:
 
       - name: job_title
         description: |
-          {{ doc("deel_public_profile__job_title") }} 
+          {{ doc("stg_deel_public__profile__job_title") }} 
 
       - name: job_title_group
         description: |

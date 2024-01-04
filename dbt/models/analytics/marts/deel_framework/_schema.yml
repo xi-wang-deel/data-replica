@@ -84,7 +84,7 @@ models:
 
       - name: profile_id
         description: |
-          {{ doc("deel_public_profile__profile_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: title
         description: |

@@ -1,17 +1,17 @@
-{% test warn_if_date_has_gaps(model, column_name, partitioning_columns) %}
+{% test warn_if_date_has_gaps(model, column_name, partitioning_columns, date_granularity) %}
 
     {{ config(severity = 'warn') }}
 
     with date_differences as (
         select
             *,
-            datediff('day', {{ column_name }}, lead({{ column_name }}) over (partition by {% for column in partitioning_columns -%}
+            datediff({{ date_granularity }}, {{ column_name }}, lead({{ column_name }}) over (partition by {% for column in partitioning_columns -%}
                                                                                                 {{ column }} {%- if not loop.last %}, {%- endif %}
-                                                                                            {%- endfor %} order by {{ column_name }})) as difference_in_days
+                                                                                            {%- endfor %} order by {{ column_name }})) as difference_in_date_units
         from {{ model }}
-        qualify difference_in_days is not null
+        qualify difference_in_date_units is not null
         -- Only count instances when the difference in days is more than 1, as that is a gap
-        and difference_in_days > 1
+        and difference_in_date_units > 1
     )
 
     select
@@ -20,7 +20,7 @@
            {{ column }} {% if not loop.last %}, {% endif %}
         {%- endfor -%},
 
-        max(difference_in_days) as max_difference_in_days
+        max(difference_in_date_units) as max_difference_in_date_units
     from date_differences
     {{ dbt_utils.group_by( n = partitioning_columns | length) }}
 

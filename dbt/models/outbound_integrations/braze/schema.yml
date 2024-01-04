@@ -20,11 +20,11 @@ models:
     columns:
       - name: user_id
         description: |
-          {{ doc("deel_public_profile__user_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: profile_id
         description: |
-          {{ doc("deel_public_profile__profile_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: organization_id
         description: |
@@ -32,11 +32,11 @@ models:
 
       - name: first_name
         description: |
-          {{ doc("deel_public_profile__first_name") }}
+          {{ doc("stg_deel_public__profile__first_name") }}
 
       - name: email
         description: |
-          {{ doc("deel_public_profile__email") }}
+          {{ doc("stg_deel_public__profile__email") }}
 
       - name: role
         description: |
@@ -44,7 +44,7 @@ models:
 
       - name: profile_type
         description: |
-          {{ doc("deel_public_profile__profile_type") }}
+          {{ doc("stg_deel_public__profile__profile_type") }}
 
       - name: is_eligible_for_deel_advance
         description: |
@@ -52,7 +52,7 @@ models:
 
       - name: poc_last_name
         description: |
-          {{ doc("deel_public_profile__last_name") }}
+          {{ doc("stg_deel_public__profile__last_name") }}
 
       - name: salesforce_account_name
         description: |
@@ -207,15 +207,15 @@ models:
     columns:
       - name: user_id
         description: |
-          {{ doc("deel_public_profile__user_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: profile_id
         description: |
-          {{ doc("deel_public_profile__profile_id") }}
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: first_name
         description: |
-          {{ doc("deel_public_profile__first_name") }}
+          {{ doc("stg_deel_public__profile__first_name") }}
 
       - name: payload
         description: |

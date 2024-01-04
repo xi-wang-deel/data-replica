@@ -34,7 +34,20 @@ with final as (
                 or name like '% Support Team' or name like '%mails and Jira%' or name like '% - Priority' or name like '%Client Pod%'
                 then 'L1 Support'
             when name in ('Support L2', 'L2 Country Specialists') or name like '% L2 Support' then 'L2 Support'
-            when name like '% - NOT SUPPORT' then 'Not Support'
+            when
+                name like '% - NOT SUPPORT' and name not in (
+                    'FinTech Support Leads - NOT SUPPORT',
+                    'FinTech Support - NOT SUPPORT',
+                    'Tech Ops - NOT SUPPORT'
+                )
+                then 'Not Support'
+            when
+                name in (
+                    'FinTech Support Leads - NOT SUPPORT',
+                    'FinTech Support - NOT SUPPORT',
+                    'Tech Ops - NOT SUPPORT'
+                )
+                then 'L2 Tech Ops & Fintech'
             when name like '% - CSM Inbox' or name like '% - CSM inbox' or lower(name) like '%scale%' then 'CSM Scale'
             when name like '% - OBM Inbox' then 'OBM Inbox'
             when name like '% - Core Ops' then 'Core Ops'
