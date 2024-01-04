@@ -346,7 +346,14 @@ set: standard_organization_drill {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."NETX_TYPE" ;;
-    description: "To indicate the type of payment terms set,"
+    description: "To indicate the type of payment terms set."
+  }
+
+  dimension: eor_early_invoice_currency {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
+    description: "Currency of EOR early invoices."
   }
 
 #}
