@@ -16,7 +16,8 @@ with profiles as (
 contracts as (
     select *
     from {{ ref('int_contracts') }}
-    where is_active_now
+    where
+        is_active_now
         {% if is_incremental() %}
             and last_status_updated_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
         {% endif %}
@@ -94,9 +95,9 @@ active_client_contracts as (
         from {{ ref('int_amplitude_events') }}
         where
             user_id is not null
-        {% if is_incremental() %}
-            and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
-        {% endif %}
+            {% if is_incremental() %}
+                and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+            {% endif %}
     ),
 {% endfor %}
 
