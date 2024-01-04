@@ -1,7 +1,8 @@
 -- new_amplitude_group_properties.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    unique_key='profile_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'amplitude',
     tags = ['daily']
@@ -16,6 +17,9 @@ contracts as (
     select *
     from {{ ref('int_contracts') }}
     where is_active_now
+        {% if is_incremental() %}
+            and last_status_updated_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+        {% endif %}
 ),
 
 active_contractor_contracts as (
@@ -88,6 +92,11 @@ active_client_contracts as (
     amplitude_events_{{ column }} as (
         select distinct {{ column }}
         from {{ ref('int_amplitude_events') }}
+        where
+            user_id is not null
+        {% if is_incremental() %}
+            and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+        {% endif %}
     ),
 {% endfor %}
 
@@ -111,7 +120,8 @@ final as (
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id,
             'deel_profile_id', profiles.profile_id
-        ) as group_properties
+        ) as group_properties,
+        current_timestamp as updated_at
     from
         profiles
         left join active_contractor_contracts
