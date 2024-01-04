@@ -39,6 +39,18 @@ view: fact_deel_ai_users_activity {
     description: "Day of the date."
   }
 
+  dimension_group: date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.date_day ;;
+  }
+
   dimension: user_id {
     type: number
     sql: ${TABLE}.user_id ;;
