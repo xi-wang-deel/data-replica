@@ -396,6 +396,7 @@ final as (
         -- Payroll cycle data
         rpt.cycle_start_date,
         rpt.cycle_end_date,
+        pc.experience_type,
         -- Payroll cycle quality metrics
         rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
