@@ -1,5 +1,5 @@
 view: dim_invoicing_service_invoices {
-  sql_table_name: dbt_postgres_rds.dim_invoicing_service_invoices ;;
+  sql_table_name: dbt_invoices.dim_invoicing_service_invoices ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -9,7 +9,7 @@ view: dim_invoicing_service_invoices {
 
 ## Owner: Bohdan Karasov
 ## Created date:10/24/23
-## Updated date:10/27/23
+## Updated date:01/04/24
 ## Description: This model saves relation between invoices created in Backend DB and Invoicing DB
 
 #}

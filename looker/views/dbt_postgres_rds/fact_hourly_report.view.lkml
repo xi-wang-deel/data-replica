@@ -1,5 +1,5 @@
 view: fact_hourly_report {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_HOURLY_REPORT"
+  sql_table_name: "DBT_INVOICES"."FACT_HOURLY_REPORT"
     ;;
 
   dimension: amount {

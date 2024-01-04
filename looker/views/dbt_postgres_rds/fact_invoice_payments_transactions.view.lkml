@@ -1,5 +1,5 @@
 view: fact_invoice_payments_transactions {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_INVOICE_PAYMENTS_TRANSACTIONS"
+  sql_table_name: "DBT_INVOICES"."FACT_INVOICE_PAYMENTS_TRANSACTIONS"
     ;;
 
   dimension: invoice_id {

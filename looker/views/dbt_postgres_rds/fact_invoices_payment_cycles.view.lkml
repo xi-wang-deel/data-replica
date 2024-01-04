@@ -1,5 +1,5 @@
 view: fact_invoices_payment_cycles {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_INVOICES_PAYMENT_CYCLES"
+  sql_table_name: "DBT_INVOICES"."FACT_INVOICES_PAYMENT_CYCLES"
     ;;
 
   dimension: invoice_id {
