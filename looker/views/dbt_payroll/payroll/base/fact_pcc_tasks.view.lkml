@@ -1,0 +1,227 @@
+view: fact_pcc_tasks {
+  label: "payroll"
+  sql_table_name: dbt_payroll.fact_pcc_tasks ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Lam Dinh ;;
+## Created date:1/5/2024;;
+## Updated date:01/05/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Primary key. Concatenation of payroll_event_id and task's template_id
+    "
+  }
+
+  dimension: payroll_event_id {
+    type: string
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Payroll event id"
+  }
+
+  dimension: phase_done {
+    type: yesno
+    sql: ${TABLE}.phase_done ;;
+    description: "Boolean field indicates whether the phase is completed"
+  }
+
+  dimension: is_prm {
+    type: yesno
+    sql: ${TABLE}.is_prm ;;
+    description: "Boolean field indicates whether the employee completed the task is a prm"
+  }
+
+
+  dimension_group: phase_started {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.phase_started ;;
+    description: "Phase started timestamp"
+  }
+
+  dimension: task_template_id {
+    type: number
+    sql: ${TABLE}.task_template_id ;;
+    description: "Template id for task"
+  }
+
+  dimension: phase_order {
+    type: number
+    sql: ${TABLE}.phase_order ;;
+    description: "Order of the phase"
+  }
+
+  dimension: phase_name {
+    type: string
+    sql: ${TABLE}.phase_name ;;
+    description: "Name of the task's phase"
+  }
+
+  dimension: group_name {
+    type: string
+    sql: ${TABLE}.group_name ;;
+    description: "Group name of the task"
+  }
+
+  dimension: task_order {
+    type: number
+    sql: ${TABLE}.task_order ;;
+    description: "Order of the task in payroll workflow"
+  }
+
+  dimension: task_name {
+    type: string
+    sql: ${TABLE}.task_name ;;
+    description: "Name of the task"
+  }
+
+  dimension: task_state {
+    type: string
+    sql: ${TABLE}.task_state ;;
+    description: "State of the task"
+  }
+
+  dimension: task_due_at {
+    type: date
+    sql: ${TABLE}.task_due_at ;;
+    description: "Due date of the task"
+  }
+
+  dimension_group: task_started_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.task_started_at ;;
+    description: "Timestamp the task was started at"
+  }
+
+  dimension_group: task_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.task_completed_at ;;
+    description: "Timestamp the task was completed at"
+  }
+
+  dimension: assigned_to {
+    type: number
+    sql: ${TABLE}.assigned_to ;;
+    description: "User id of the Deel employee that task was assigned to"
+  }
+
+  dimension: completed_by {
+    type: number
+    sql: ${TABLE}.completed_by ;;
+    description: "User id of the Deel employee that completed the task"
+  }
+
+  dimension: department {
+    type: string
+    sql: ${TABLE}.department ;;
+    description: "Department of the Deel employee who completed the task"
+  }
+
+  dimension: completed_by_name {
+    type: string
+    sql: ${TABLE}.completed_by_name ;;
+    description: "Name of the Deel employee who completed the task"
+  }
+
+  dimension: completed_by_title {
+    type: string
+    sql: ${TABLE}.completed_by_title ;;
+    description: "Job title of the Deel employee who completed the task"
+  }
+
+  dimension: task_name_formatted {
+    type: string
+    sql: concat(${TABLE}.task_template_id, ':', ${TABLE}.task_name) ;;
+    description: "Order of the task and task name"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: task_started_at {
+    type: date
+    sql: max(${TABLE}.task_started_at) ;;
+    description: "Last timestamp the task was started at"
+  }
+
+  measure: task_completed_at {
+    type: date
+    sql: max(${TABLE}.task_completed_at) ;;
+    description: "Last timestamp the task was completed at"
+  }
+
+  measure: task_due_date {
+    type: date
+    sql: max(${TABLE}.task_due_at) ;;
+    description: "Last timestamp the task was completed at"
+  }
+
+
+#}
+
+}

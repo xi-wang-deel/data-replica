@@ -565,7 +565,7 @@ explore: dim_gp_countries {
 
 explore: dim_gp_general_ledger {
   label: "GP General Ledger"
-  view_label: "GP General Ledger"
+  view_label: "» GP General Ledger"
   description: "Explorer to deep dive in GP GL templates created and published by entities"
 
   join: dim_gp_entities {
@@ -605,4 +605,25 @@ explore: rpt_payroll_cycle_quality_framework {
     relationship: many_to_one
     sql_on: ${rpt_payroll_cycle_quality_framework.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+}
+
+explore: fact_pcc_tasks {
+  label: "PCC Tasks by Payroll Cycles"
+  view_label: "» PCC Tasks by Payroll Cycles"
+  description: "Payroll Control Center's tasks and their status"
+
+  join: fact_payroll_cycles {
+      view_label: "Payroll Cycles"
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${fact_pcc_tasks.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
 }
