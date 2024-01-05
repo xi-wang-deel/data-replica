@@ -19,7 +19,7 @@ contracts as (
     where
         is_active_now
         {% if is_incremental() %}
-            and last_status_updated_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+            and created_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
         {% endif %}
 ),
 
