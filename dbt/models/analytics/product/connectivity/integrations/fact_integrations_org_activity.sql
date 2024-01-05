@@ -26,6 +26,7 @@ intermediate as (
         iff(category = 'hris', type, null) as hris_integration,
         iff(category = 'sso', type, null) as sso_integration,
         iff(category = 'calendar', type, null) as calendar_integration,
+        iff(category = 'equity', type, null) as equity_integration,
         category,
         type,
         row_number() over (partition by organization_id, date_trunc('month', created_at) order by created_at) as row_num,
@@ -44,6 +45,7 @@ intermediate as (
         iff(category = 'hris', type, null) as hris_integration,
         iff(category = 'sso', type, null) as sso_integration,
         iff(category = 'calendar', type, null) as calendar_integration,
+        iff(category = 'equity', type, null) as equity_integration,
         category,
         type,
         row_number() over (partition by organization_id, activity_month order by activated_at) as row_num,
@@ -66,6 +68,7 @@ final as (
         nullif(listagg(distinct hris_integration, ', '), '') as hris_integrations,
         nullif(listagg(distinct sso_integration, ', '), '') as sso_integrations,
         nullif(listagg(distinct calendar_integration, ', '), '') as calendar_integrations,
+        nullif(listagg(distinct equity_integration, ', '), '') as equity_integrations,
         -- category of first (active) integration
         nullif(listagg(iff(activity_type = 'integrated' and row_num = 1, category, null), ', '), '') as category_first_integration,
         nullif(listagg(iff(activity_type = 'activated' and row_num = 1, category, null), ', '), '') as category_first_active_integration,
@@ -127,6 +130,11 @@ final as (
             or (calendar_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
             integration_id, null
         )) > 0 as has_active_calendar_integration,
+        count(distinct iff(
+            equity_integration is not null and activity_type = 'activated'
+            or (equity_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_equity_integration,
 
         -- Dates
         activity_month

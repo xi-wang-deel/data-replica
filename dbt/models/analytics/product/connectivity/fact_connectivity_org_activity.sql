@@ -34,6 +34,7 @@ final as (
         ntg_org_activity.hris_integrations,
         ntg_org_activity.sso_integrations,
         ntg_org_activity.calendar_integrations,
+        ntg_org_activity.equity_integrations,
         ntg_org_activity.category_first_integration,
         ntg_org_activity.category_first_active_integration,
         ntg_org_activity.type_first_integration,
@@ -56,6 +57,7 @@ final as (
         coalesce(ntg_org_activity.has_active_hris_integration, false) as has_active_hris_integration,
         coalesce(ntg_org_activity.has_active_sso_integration, false) as has_active_sso_integration,
         coalesce(ntg_org_activity.has_active_calendar_integration, false) as has_active_calendar_integration,
+        coalesce(ntg_org_activity.has_active_equity_integration, false) as has_active_equity_integration,
 
         -- Dates
         coalesce(
