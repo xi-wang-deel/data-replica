@@ -13,6 +13,7 @@ with final as (
         -- IDs
         id as organization_id,
         creatorid as creator_profile_id,
+        public_id as organization_uuid,
         -- Strings
         name,
         extractedlegalcompanyname as extracted_legal_company_name,

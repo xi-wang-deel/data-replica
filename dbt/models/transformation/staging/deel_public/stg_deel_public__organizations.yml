@@ -23,6 +23,10 @@ models:
         description: |
           {{ doc("deel_public_organization__creatorid") }}
 
+      - name: organization_uuid
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}
+
       - name: name
         description: |
           {{ doc("deel_public_organization__name") }}

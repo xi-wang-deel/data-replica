@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_integrations_base
+    description:  |
+        Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+        Slack Channel ID: C05BE04PLTF
+
+        Dev Owner: Integrations
+
+        This table returns one row for each integration created by organization_id.
+
+    columns:
+      - name: integration_base_id
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_base_id") }}'
+
+      - name: integration_uuid
+        description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_uuid
+        description: '{{ doc("deel_public_organization__organization_uuid") }}'
+
+      - name: organization_id
+        description: '{{ doc("deel_public_organization__id") }}'
+
+      - name: integration_name
+        description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+
+      - name: integration_built_by
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
+
+      - name: is_activated
+        description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
+
+      - name: is_fivetran_deleted
+        description: '{{ doc("common_fields__is_fivetran_deleted") }}'
+
+      - name: fivetran_synced_at
+        description: '{{ doc("common_fields__fivetran_synced_at") }}'
+
+      - name: integration_created_at
+        description: '{{ doc("common_fields__created_at") }}'
+
+      - name: integration_connected_at
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_connected_at") }}'
+
+      - name: integration_activated_at
+        description: '{{ doc("stg_deel_integrations__integrations__activated_at") }}'
+
+      - name: integration_deleted_at
+        description: '{{ doc("common_fields__deleted_at") }}'
+
+      - name: fivetran_synced_at
+        description: '{{ doc("common_fields__fivetran_synced_at") }}'

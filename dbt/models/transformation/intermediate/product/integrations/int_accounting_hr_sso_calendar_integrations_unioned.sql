@@ -42,6 +42,19 @@ integrations_from_integrations_service as (
     where integration_name in ('microsoft teams', 'jira')
 ),
 
+carta as (
+    select
+        integration_uuid,
+        organization_id,
+        integration_name as type,
+        'equity' as category,
+        integration_created_at,
+        integration_activated_at,
+        integration_deleted_at
+    from {{ ref('int_integrations_base') }}
+    where integration_name in ('carta')
+),
+
 profile_organization as (
     select *
     from {{ ref('base_profile_organization_mapping') }}
@@ -75,7 +88,7 @@ calendar_int_history as (
 
 int_union as (
     select
-        integration_id::text as integration_id,
+        integration_id::varchar as integration_id,
         creator_profile_id,
         organization_id,
         type,
@@ -99,7 +112,7 @@ int_union as (
     from hr_int_history
     union all
     select
-        integration_id::text as integration_id,
+        integration_id::varchar as integration_id,
         creator_profile_id,
         organization_id_enriched as organization_id,
         type,
@@ -119,7 +132,7 @@ int_union as (
     union all
     -- different logic for sso as dev table not built for integration
     select
-        custom_domain_id::text as integration_id,
+        custom_domain_id::varchar as integration_id,
         null as creator_profile_id,
         organization_id,
         sso_type as type,
@@ -138,7 +151,7 @@ int_union as (
     from sso_int_history
     union all
     select
-        calendar_usage_id as integration_id,
+        calendar_usage_id::varchar as integration_id,
         null as creator_profile_id,
         organization_id,
         'calendar' as type,
@@ -159,7 +172,7 @@ int_union as (
     from calendar_int_history
     union all
     select
-        integration_uuid as integration_id,
+        integration_uuid::varchar as integration_id,
         null as creator_profile_id,
         organization_id,
         type,
@@ -176,6 +189,25 @@ int_union as (
         integration_deleted_at as deleted_at,
         activated_at
     from integrations_from_integrations_service
+    union all
+    select
+        integration_uuid::varchar as integration_id,
+        null as creator_profile_id,
+        organization_id,
+        type,
+        null as status,
+        null as sync_status,
+        category,
+        null as is_time_off_plugin_enabled,
+        null as is_enabled_notification_plugin,
+        null as is_adjustment_pending_for_approval_enabled,
+        null as is_contract_amendment_ready_to_sign_enabled,
+        null as is_adjustment_contract_ready_to_sign_enabled,
+        integration_created_at as created_at,
+        integration_created_at as updated_at,
+        integration_deleted_at as deleted_at,
+        integration_activated_at as activated_at
+    from carta
 
 ),
 

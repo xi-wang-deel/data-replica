@@ -10,3 +10,5 @@ sources:
       - name: integrations
       - name: integration_schemas
       - name: resources
+      - name: integrations_base
+        identifier: analytics

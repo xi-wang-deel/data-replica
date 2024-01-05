@@ -4273,6 +4273,10 @@ The id of each organization in the Deel platform
 {% docs deel_public_organization__creatorid %}
 {% enddocs %}
 
+{% docs deel_public_organization__organization_uuid %}
+The UUID of each organization in the Deel platform.
+{% enddocs %}
+
 {% docs deel_public_organization__name %}
 The name of the organization when registering on Deel platform
 {% enddocs %}
