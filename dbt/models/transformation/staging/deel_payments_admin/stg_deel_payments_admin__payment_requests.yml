@@ -7,9 +7,11 @@ models:
       
       Slack Channel ID: C05BE04PLTF
       
-      DEV Owner: ...
+      DEV Owner: Pay Outs: EOR and GP
 
       This staging file is for preparing the deel_payments_admin.paymentrequests source.
+      Payment details. Can be split to 1 or more payment request parts.
+      Reminder, payment requests are for EOR and GP.
 
     columns:
       - name: request_id

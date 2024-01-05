@@ -37,7 +37,12 @@ Status of the payment part
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_request_parts__automation_status %}
-The status of payment request automation
+Shows the status of the payment automation process: 
+ * SKIPPED - payment part was not automated or is ineligible for the automation 
+ * PENDING - payment part is pending automation 
+ * IN_PROGRESS - the intermediary status that payment part is set to when it is started going through the automation process 
+ * SUCCEEDED - the automation process was successful and payment was initiated automatically 
+ * FAILED - the automation process failed and payment part requires manual action
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_request_parts__automation_result_message %}
@@ -148,7 +153,8 @@ Identifier denoting the purpose of the payment request
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_requests__product %}
-Deel product identifier related to the payment request
+Deel product identifier related to the payment request:
+EOR, GLOBAL_PAYROLL, THIRd_PARTY_V1, etc.
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_requests__status %}
