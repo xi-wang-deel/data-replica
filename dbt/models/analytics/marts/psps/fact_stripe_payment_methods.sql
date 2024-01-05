@@ -1,14 +1,18 @@
+-- fact_stripe_payment_methods.sql
+
 {{ config(
-    schema = "psps",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    materialized = "table",
-    tags = ["psps"]
+    schema = 'psps',
+    tags = ['psps']
 ) }}
 
 select
-    id as stripe_payment_method_id,
-    customer_id as stripe_customer_id,
+    -- IDs
+    stripe_payment_method_id,
+    stripe_customer_id,
 
+    -- Strings
     billing_detail_address_city,
     billing_detail_address_country,
     billing_detail_address_line_1,
@@ -20,7 +24,15 @@ select
     billing_detail_phone,
     type,
 
-    livemode as is_livemode,
+    -- Numerics
 
-    created as created_at
-from {{ source('stripe', 'payment_method') }}
+    -- Booleans
+    is_livemode,
+
+    -- Dates
+
+    -- Timestamps
+    created_at
+
+    -- Semi-structured data
+from {{ ref('stg_stripe_deel__payment_methods') }}

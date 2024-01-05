@@ -1,26 +1,28 @@
+-- fact_stripe_charges.sql
+
 {{ config(
-    schema = "psps",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    materialized = "table",
-    tags = ["psps"]
+    schema = 'psps',
+    tags = ['psps']
 ) }}
 
 select
-    id as stripe_charge_id,
-    balance_transaction_id as stripe_balance_transaction_id,
-    bank_account_id as stripe_bank_account_id,
-    card_id as stripe_card_id,
-    customer_id as stripe_customer_id,
-    invoice_id as stripe_invoice_id,
-    payment_intent_id as stripe_payment_intent_id,
-    payment_method_id as stripe_payment_method_id,
-    source_id as stripe_source_id,
-    transfer_id as stripe_transfer_id,
+    -- IDs
+    stripe_charge_id,
+    stripe_balance_transaction_id,
+    stripe_bank_account_id,
+    stripe_card_id,
+    stripe_customer_id,
+    stripe_invoice_id,
+    stripe_payment_intent_id,
+    stripe_payment_method_id,
+    stripe_source_id,
+    stripe_transfer_id,
     connected_account_id,
-    metadata:invoice_id::string as invoice_id,
+    invoice_id,
 
-    amount,
-    amount_refunded,
+    -- Strings
     application,
     billing_detail_address_city,
     billing_detail_address_country,
@@ -31,9 +33,8 @@ select
     billing_detail_email,
     billing_detail_name,
     billing_detail_phone,
-    application_fee_amount,
     calculated_statement_descriptor,
-    upper(currency) as currency,
+    currency,
     description,
     destination,
     failure_code,
@@ -44,7 +45,6 @@ select
     outcome_network_status,
     outcome_reason,
     outcome_risk_level,
-    outcome_risk_score,
     outcome_seller_message,
     outcome_type,
     receipt_email,
@@ -66,10 +66,22 @@ select
     transfer_data_destination,
     transfer_group,
 
-    captured as is_captured,
-    livemode as is_livemode,
-    paid as is_paid,
-    refunded as is_refunded,
-    
-    created as created_at
-from {{ source('stripe', 'charge') }}
+    -- Numerics
+    amount,
+    amount_refunded,
+    application_fee_amount,
+    outcome_risk_score,
+
+    -- Booleans
+    is_captured,
+    is_livemode,
+    is_paid,
+    is_refunded,
+
+    -- Dates
+
+    -- Timestamps
+    created_at
+
+    -- Semi-structured data
+from {{ ref('stg_stripe_deel__charges') }}
