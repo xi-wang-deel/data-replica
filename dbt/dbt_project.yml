@@ -91,6 +91,7 @@ vars:
   enable_historical_records_for_invoice_snapshot: false
   start_date: '2000-01-01' # Date variable for Airflow Amplitude model
   end_date: '2000-01-01' # Date variable for Airflow Amplitude model
+  model_execution: false # Variable used to apply conditional filtering
 
 on-run-start: '{{create_udfs()}}'
 on-run-end: "{% if target.database in ('TRANSFORMATION', 'ANALYTICS') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"

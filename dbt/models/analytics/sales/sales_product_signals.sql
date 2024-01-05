@@ -261,6 +261,13 @@ final as (
         union_all_signal_results as a
         inner join organizations as o
             on a.organization_id = o.organization_id
+
+    {% if var('model_execution') is false %} --noqa
+
+        -- variable used to apply filter functionality, set the variable to TRUE in airflow to run results for an existing quarter
+        where date_trunc(quarter, created_at) not in (select distinct date_trunc(quarter, created_at) from {{ this }})
+
+    {% endif %}
 )
 
 select *
