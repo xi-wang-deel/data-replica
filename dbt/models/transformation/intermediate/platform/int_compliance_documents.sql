@@ -61,7 +61,7 @@ with contract_files as (
 
 latest_created_contract_per_contractor as (
     select
-        coalesce(employee_profile_id,contractor_profile_id) as profile_id,
+        coalesce(employee_profile_id, contractor_profile_id) as profile_id,
         contract_id,
         contract_type,
         contract_type_group,
