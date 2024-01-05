@@ -834,6 +834,30 @@ view: fact_invoices {
     sql: ${TABLE}."REFUND_USD" ;;
   }
 
+  dimension: refunded_invoice_type {
+    type: string
+    description: "Type of Invoice that was Refunded (shows up on Credit Note invoices)"
+    sql: ${TABLE}."REFUNDED_INVOICE_TYPE" ;;
+  }
+
+  dimension: credit_reason {
+    type: string
+    description: "Text field for why the invoice was credited"
+    sql: ${TABLE}."CREDIT_REASON" ;;
+  }
+
+  dimension: skipped_reason {
+    type: string
+    description: "Text field for why the invoice was skipped"
+    sql: ${TABLE}."SKIPPED_REASON" ;;
+  }
+
+  dimension: admin_invoice_cycle_type {
+    type: string
+    description: "Type of Invoice Cycle as shows up on Contract Details - Payment Cycles modal in admin"
+    sql: ${TABLE}."ADMIN_INVOICE_CYCLE_TYPE" ;;
+  }
+
   dimension: severance {
     type: number
     group_label: "Hourly Report Breakdown by Type"
@@ -1216,6 +1240,29 @@ view: fact_invoices {
   # CUSTOM DIMENSIONS #
   #####################
 
+  dimension: was_remediated_before_payment {
+    type: yesno
+    sql:
+         case
+          when
+            ${type} = 'PAYMENT'
+            and ${status} = 'credited'
+            and ${skipped_reason} is not null
+            and ${is_parent_invoice} = FALSE
+            and ${admin_invoice_cycle_type} = 'cycle'
+          then true else false end ;;
+  }
+
+  dimension: was_remediated_after_payment {
+    type: yesno
+    sql:
+         case
+          when ${type} = 'CREDIT_NOTE'
+            and ${refunded_invoice_type} = 'PAYMENT'
+            and ${is_parent_invoice} = FALSE
+            and ${admin_invoice_cycle_type} = 'cycle'
+          then true else false end ;;
+  }
 
   dimension: time_from_issued {
     type: number
@@ -1576,6 +1623,20 @@ view: fact_invoices {
     type: count_distinct
     filters: [is_full_credit_note: "Yes"]
     sql:case when ${is_full_credit_note} = 'Yes' then ${invoice_id} end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_remediated_before_payment {
+    type: count_distinct
+    filters: [was_remediated_before_payment: "Yes"]
+    sql:${invoice_id} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_remediated_after_payment {
+    type: count_distinct
+    filters: [was_remediated_after_payment: "Yes"]
+    sql:${invoice_id} ;;
     drill_fields: [detail*]
   }
 

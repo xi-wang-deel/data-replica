@@ -15,7 +15,8 @@ with invoices as (
 one_off_invoice as (
     select
         invoice_id,
-        due
+        due,
+        type
     from {{ ref('stg_deel_public__off_cycles') }}
 ),
 
@@ -355,6 +356,7 @@ final as (
         i.shield_exchange_fee,
         i.can_release_funds,
         i.skipped_reason,
+        i.credit_reason,
         i.is_organization_payment,
         i.sub_total,
         i.total_tax,
@@ -382,6 +384,11 @@ final as (
         i.issued_at,
         i.paid_at,
         i.is_paid,
+        case
+            when one_off_invoice.type = 'NORMAL' then 'one_off'
+            when one_off_invoice.type = 'NO_INVOICE' then 'internal_data'
+            else 'cycle'
+        end as admin_invoice_cycle_type,
         one_off_invoice.invoice_id is not null as is_one_off_invoice,
         gp_one_off_invoice.invoice_id is not null as is_gp_one_off_invoice,
         i.released_by_date,
@@ -412,6 +419,7 @@ final as (
         case
             when i.amount = abs(refund.amount) then true
         end as is_full_refund,
+        refund.type as refunded_invoice_type,
         prc.pro_rata,
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
 
@@ -441,11 +449,15 @@ final as (
             else 'others'
         end as final_invoice_contract_type,
         case
-            when i.type in ('EOR_DEPOSIT', 'EOR_MANAGEMENT_FEE', 'EOR_TERMINATION_OFFCYCLE', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING')
+            when
+                i.type in ('EOR_DEPOSIT', 'EOR_MANAGEMENT_FEE', 'EOR_TERMINATION_OFFCYCLE', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING')
                 or final_invoice_contract_type = 'eor' then 'eor'
             when i.type = 'SHIELD_DEPOSIT' or final_invoice_contract_type = 'contractors' then 'contractors'
             when i.type = 'PAYGROUP' then 'acquisitions'
-            when i.type in ('GP_DEPOSIT_STATEMENT', 'GP_FUNDING_STATEMENT', 'US_PAYROLL', 'US_PAYROLL_FUNDING_STATEMENT', 'GLOBAL_PAYROLL_FEES') or final_invoice_contract_type = 'gp & us payroll' then 'gp & us payroll'
+            when
+                i.type in ('GP_DEPOSIT_STATEMENT', 'GP_FUNDING_STATEMENT', 'US_PAYROLL', 'US_PAYROLL_FUNDING_STATEMENT', 'GLOBAL_PAYROLL_FEES')
+                or final_invoice_contract_type = 'gp & us payroll'
+                then 'gp & us payroll'
             when i.type = 'PEO' or final_invoice_contract_type = 'peo' then 'peo'
             when i.type in ('LATE_PAYMENT_FEE', 'SIGNING_BONUS') then 'others'
             else final_invoice_contract_type

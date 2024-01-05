@@ -48,6 +48,7 @@ with final as (
         shield_exchange_fee,
         can_release_funds,
         skipped_reason,
+        credit_reason,
         is_organization_payment,
         sub_total,
         total_tax,
@@ -72,8 +73,10 @@ with final as (
         due_date,
         issued_at,
         paid_at,
-        (status in ('paid', 'processing')
-             and (paid_at is not null or processed_at is not null)) as is_paid, -- single field for PAID invoice logic
+        (
+            status in ('paid', 'processing')
+            and (paid_at is not null or processed_at is not null)
+        ) as is_paid, -- single field for PAID invoice logic
         released_by_date,
         beneficiary_details,
         money_received_at,
@@ -105,7 +108,8 @@ with final as (
         _fivetran_deleted,
         _fivetran_synced
     from {{ source('deel_public', 'invoice') }}
-    where true
+    where
+        true
         and deleted_at is null
         and _fivetran_deleted = false
         and {{ filter_out_test_profile_id('contractor_id') }}
