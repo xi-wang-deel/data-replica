@@ -76,7 +76,7 @@ profile_related_info as (
         max(case when f.is_submitted = true then true end) as is_submitted_on_platform,
         max(case when f.custom_fillable_document_id is not null then true end) as is_custom_fillable_document
     from {{ ref('int_contracts') }} as c
-        left join {{ ref('stg_deel_public__custom_fillable_documents') }} f
+        left join {{ ref('stg_deel_public__custom_fillable_documents') }} as f
             on f.contract_id = c.contract_id
     group by 1
 ),
