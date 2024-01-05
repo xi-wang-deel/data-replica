@@ -24,6 +24,7 @@ with final as (
         financial_poc_email,
         eor_early_invoice_currency,
         -- Numbers
+        eor_deposit_months,
         -- Booleans
         canskipdeposit as can_skip_deposit,
         earlyinvoiceprocessing as has_early_invoice_processing,

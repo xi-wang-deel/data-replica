@@ -4305,6 +4305,10 @@ Financial point of contact email
 Currency of EOR early invoices
 {% enddocs %}
 
+{% docs deel_public_organization__eor_deposit_months %}
+EOR Deposit set up in months
+{% enddocs %}
+
 {% docs deel_public_organization__canskipdeposit %}
 {% enddocs %}
 

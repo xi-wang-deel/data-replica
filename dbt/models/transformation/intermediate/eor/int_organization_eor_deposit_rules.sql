@@ -6,39 +6,52 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with final as (
+with organizations as (
+    select
+        o.organization_id,
+        c.employment_country,
+        o.eor_deposit_months,
+        o.created_at,
+        count(*) as num_contracts
+    from {{ ref('int_eor_contracts') }} as c
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on o.organization_id = c.organization_id
+    group by 1, 2, 3, 4
+),
+
+final as (
     select
 
-        rules.eor_deposit_rule_id,
-        rules.organization_id,
-        org.name as organization_name,
-        rules.country,
-        rules.months as exception_months,
-        rules.created_at as exception_added_at,
-        count(distinct ec.eor_contract_id) as num_contracts
+        coalesce(rules.organization_id, o.organization_id) as organization_id,
+        coalesce(rules.country, o.employment_country) as country,
+        case
+            when rules.months is not null then 'Country level'
+            when o.eor_deposit_months is not null then 'Organization level'
+        end as exception_type,
+        coalesce(rules.months, o.eor_deposit_months) as exception_months,
+        coalesce(o.num_contracts, 0) as num_contracts,
+        coalesce(rules.created_at, o.created_at) as exception_added_at
     from {{ ref('stg_deel_public__organization_eor_deposit_rules') }} as rules
-        left join {{ ref('stg_deel_public__organizations') }} as org
-            on rules.organization_id = org.organization_id
-        left join {{ ref('int_eor_contracts') }} as ec
+        full join organizations as o
             on
-                rules.organization_id = ec.organization_id
-                and rules.country = ec.employment_country
-                and rules.months = ec.deposit_months
-    group by 1, 2, 3, 4, 5, 6
+                o.organization_id = rules.organization_id
+                and o.employment_country = rules.country
+    where
+        coalesce(rules.months, o.eor_deposit_months) is not null
 
 )
 
 select
 
     -- Primary Key
-    eor_deposit_rule_id,
+    {{ dbt_utils.generate_surrogate_key(['organization_id', 'country']) }} as eor_deposit_unique_id,
 
     -- IDs
     organization_id,
 
     -- Strings
-    organization_name,
     country,
+    exception_type,
 
     -- Numerics
     exception_months,
