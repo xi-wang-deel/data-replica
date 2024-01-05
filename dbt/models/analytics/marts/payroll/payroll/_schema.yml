@@ -1132,3 +1132,91 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_pcc_tasks
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table records tasks in Payroll Control Center, by payroll event id and by tasks. 
+
+    columns:
+      - name: unique_key
+        description: |
+          Primary key. Concatenation of payroll_event_id and task's template_id
+        tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_pcc_tasks__payroll_event_id") }}
+
+      - name: task_template_id
+        description: |
+          {{ doc("fact_pcc_tasks__task_template_id") }}
+
+      - name: assigned_to
+        description: |
+          {{ doc("fact_pcc_tasks__assigned_to") }}
+
+      - name: completed_by
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by") }}
+
+      - name: completed_by_name
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_name") }}
+
+      - name: completed_by_title
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_title") }}
+
+      - name: department
+        description: |
+          {{ doc("fact_pcc_tasks__department") }}
+
+      - name: group_name
+        description: |
+          {{ doc("fact_pcc_tasks__group_name") }}
+
+      - name: phase_done
+        description: |
+          {{ doc("fact_pcc_tasks__phase_done") }}
+
+      - name: phase_name
+        description: |
+          {{ doc("fact_pcc_tasks__phase_name") }}
+
+      - name: phase_order
+        description: |
+          {{ doc("fact_pcc_tasks__phase_order") }}
+
+      - name: phase_started
+        description: |
+          {{ doc("fact_pcc_tasks__phase_started") }}
+
+      - name: task_name
+        description: |
+          {{ doc("fact_pcc_tasks__task_name") }}
+
+      - name: task_order
+        description: |
+          {{ doc("fact_pcc_tasks__task_order") }}
+
+      - name: task_state
+        description: |
+          {{ doc("fact_pcc_tasks__task_state") }}
+
+      - name: task_completed_at
+        description: |
+          {{ doc("fact_pcc_tasks__task_completed_at") }}
+
+      - name: task_due_at
+        description: |
+          {{ doc("fact_pcc_tasks__task_due_at") }}
+
+      - name: task_started_at
+        description: |
+          {{ doc("fact_pcc_tasks__task_started_at") }}
