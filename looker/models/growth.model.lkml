@@ -125,7 +125,7 @@ explore: salesforce_opportunities {
     view_label: "User: Account Owner - Current"
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_owner_id_account_creation} = ${account_owner_id_current.user_id}
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_id_current.user_id}
               and ${account_owner_id_current.partition_date} = ${account_owner_id_current.max_partition_date};;
   }
 
@@ -274,7 +274,7 @@ explore: salesforce_opportunity_line_items {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id}
-      and current_date - 1 = ${opportunity_owner_current.partition_date} ;;
+      and ${opportunity_owner_current.partition_date} = ${opportunity_owner_current.max_partition_date};;
   }
 }
 
@@ -365,21 +365,21 @@ explore: tmp_salesforce_activities {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${tmp_salesforce_activities.activity_owner_id} = ${activity_owner.user_id}
-      and ${activity_owner.partition_date} = current_date -1;;
+      and ${activity_owner.partition_date} = ${activity_owner.max_partition_date};;
   }
 
   join: account_owner {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner.user_id}
-      and ${account_owner.partition_date} = current_date -1;;
+      and ${account_owner.partition_date} = ${account_owner.max_partition_date};;
   }
 
   join: sdr_owner {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id}
-      and ${sdr_owner.partition_date} = current_date -1;;
+      and ${sdr_owner.partition_date} = ${sdr_owner.max_partition_date} ;;
   }
 }
 
