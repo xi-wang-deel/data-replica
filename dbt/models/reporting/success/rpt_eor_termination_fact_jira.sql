@@ -126,9 +126,9 @@ final as (
         dimorg.latest_saas_change
 
     from eor_termination as eortm
-        left join eor_contracts as eorct
+        inner join eor_contracts as eorct
             on eortm.eor_contract_id = eorct.eor_contract_id
-        left join fact_contracts as facts
+        inner join fact_contracts as facts
             on eorct.contract_id = facts.contract_id
         left join dim_org as dimorg
             on facts.organization_id = dimorg.organization_id

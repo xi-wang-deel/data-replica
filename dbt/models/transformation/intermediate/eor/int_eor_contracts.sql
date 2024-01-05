@@ -695,6 +695,8 @@ final as (
             on ec.employee_profile_id = lpn.profile_id
         left join redline_request as rr
             on ec.eor_contract_id = rr.eor_contract_id
+        where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }}
+        and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }}
 )
 
 -- Order columns by type

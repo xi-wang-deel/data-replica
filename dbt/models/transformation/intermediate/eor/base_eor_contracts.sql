@@ -466,6 +466,8 @@ final as (
             on ec.eor_contract_id = ted.eor_contract_id
         left join quote_rejection_logs
             on ec.eor_contract_id = quote_rejection_logs.eor_contract_id
+        where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }}
+        and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }}
 )
 
 select
