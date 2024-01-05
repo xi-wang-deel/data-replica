@@ -21,7 +21,6 @@ with final as (
         organization_id,
 
         -- Strings
-        organization_name,
         country,
         exception_type,
 

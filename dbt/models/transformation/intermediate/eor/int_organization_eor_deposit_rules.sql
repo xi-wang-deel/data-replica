@@ -23,7 +23,6 @@ final as (
     select
 
         coalesce(rules.organization_id, o.organization_id) as organization_id,
-        stg_o.name as organization_name,
         coalesce(rules.country, o.employment_country) as country,
         case
             when rules.months is not null then 'Country level'
@@ -37,8 +36,6 @@ final as (
             on
                 o.organization_id = rules.organization_id
                 and o.employment_country = rules.country
-        left join {{ ref('stg_deel_public__organizations') }} as stg_o
-            on stg_o.organization_id = rules.organization_id
     where
         coalesce(rules.months, o.eor_deposit_months) is not null
 
@@ -53,7 +50,6 @@ select
     organization_id,
 
     -- Strings
-    organization_name,
     country,
     exception_type,
 
