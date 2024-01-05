@@ -73,11 +73,11 @@ latest_created_contract_per_contractor as (
 profile_related_info as (
     select
         coalesce(c.employee_profile_id, c.contractor_profile_id) as profile_id,
-        max(CASE WHEN f.is_submitted = true THEN true END) AS is_submitted_on_platform,
-        max(CASE WHEN f.custom_fillable_document_id is not null THEN true END) AS is_custom_fillable_document
-    from {{ ref('int_contracts') }} c
-    left join {{ ref('stg_deel_public__custom_fillable_documents') }} f
-        on f.contract_id = c.contract_id
+        max(case when f.is_submitted = true then true end) as is_submitted_on_platform,
+        max(case when f.custom_fillable_document_id is not null then true end) as is_custom_fillable_document
+    from {{ ref('int_contracts') }} as c
+        left join {{ ref('stg_deel_public__custom_fillable_documents') }} f
+            on f.contract_id = c.contract_id
     group by 1
 ),
 
