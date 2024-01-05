@@ -13,6 +13,7 @@ with final as (
         -- IDs
         id as custom_fillable_document_id,
         profile_id,
+        contract_id,
         requirement_id,
         external_instance_id,
 
