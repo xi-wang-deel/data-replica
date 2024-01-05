@@ -66,8 +66,19 @@ latest_created_contract_per_contractor as (
         contract_type,
         contract_type_group,
         contract_type_main,
-        rank() over (partition by employee_profile_id, contractor_profile_id order by created_at desc) as latest_created
+        rank() over (partition by employee_profile_id order by created_at desc) as latest_created
     from {{ ref('int_contracts') }}
+),
+
+profile_related_info as (
+    select
+        coalesce(c.employee_profile_id, c.contractor_profile_id) as profile_id,
+        max(CASE WHEN f.is_submitted = true THEN true END) AS is_submitted_on_platform,
+        max(CASE WHEN f.custom_fillable_document_id is not null THEN true END) AS is_custom_fillable_document
+    from {{ ref('int_contracts') }} c
+    left join {{ ref('stg_deel_public__custom_fillable_documents') }} f
+        on f.contract_id = c.contract_id
+    group by 1
 ),
 
 contractor_files as (
@@ -215,8 +226,8 @@ final as (
         iff(u.created_at >= ft.created_at, true, false) as can_submit_on_platform,
         --need to take timestamp of when fillable template was created as opposed boolean fillable flag
         iff(file_created_at is null, false, true) as is_delivered,
-        iff(fd.is_submitted = true, true, false) as is_submitted_on_platform,
-        coalesce(fd.custom_fillable_document_id is not null, false) as is_custom_fillable_document,
+        p.is_submitted_on_platform,
+        p.is_custom_fillable_document,
         coalesce(u.deel_fillable_template_id is not null, false) as has_custom_fillable_template
 
     from union_data as u
@@ -226,6 +237,8 @@ final as (
                 and u.contract_id = fd.contract_id
         left join {{ ref('stg_deel_public__custom_fillable_templates') }} as ft
             on u.deel_fillable_template_id = ft.custom_fillable_template_id
+        left join profile_related_info as p
+            on p.profile_id = u.contractor_profile_id
         left join rejection_log as frl
             on
                 u.contractor_profile_id = frl.profile_id
