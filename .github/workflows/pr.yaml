@@ -115,9 +115,11 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/orchestration
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
-        run: |
+        run: | 
+          yq eval '.snowflake.outputs.transformation.account = "SNOWFLAKE_ACCOUNT"' -i dbt/profiles.yml
           touch "${{ env.PRIVATE_KEY_PATH }}"
           chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
           echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
           pip3 -q install -r orchestration/dbt_test/requirements.txt
           python3 orchestration/dbt_test/model_test.py
+          
