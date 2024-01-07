@@ -32,6 +32,10 @@ view: fact_invoices {
   dimension: admin_dash_link {
     type: string
     sql: ${TABLE}."ADMIN_DASH_LINK" ;;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
   }
 
   dimension: approval_required_reason {
@@ -1459,6 +1463,20 @@ view: fact_invoices {
       amount_usd]
   }
 
+  set: invoice_error_remediation_detail {
+    fields: [
+      invoice_id,
+      admin_dash_link,
+      fact_contracts.admin_dash_link,
+      issued_date,
+      paid_date,
+      type,
+      status,
+      credit_reason,
+      skipped_reason,
+      amount_usd]
+  }
+
   ################
   ### MEASURES ###
   ################
@@ -1630,14 +1648,14 @@ view: fact_invoices {
     type: count_distinct
     filters: [was_remediated_before_payment: "Yes"]
     sql:${invoice_id} ;;
-    drill_fields: [detail*]
+    drill_fields: [invoice_error_remediation_detail*]
   }
 
   measure: count_remediated_after_payment {
     type: count_distinct
     filters: [was_remediated_after_payment: "Yes"]
     sql:${invoice_id} ;;
-    drill_fields: [detail*]
+    drill_fields: [invoice_error_remediation_detail*]
   }
 
   measure: count_on_time_netx_invoices {
