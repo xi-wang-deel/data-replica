@@ -28,7 +28,7 @@ with all_tasks as (
         ide.job_title as completed_by_title,
         ide.department,
         ide.is_prm,
-        row_number() over (partition by c.cycle_id, t.template_id order by t.started_at asc, t.completed_at asc) as rank_task
+        row_number() over (partition by c.cycle_id, t.template_id order by t.completed_at desc nulls last, t.started_at desc nulls last) as rank_task
     from {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }} as c
         left join {{ ref('stg_deel_payroll_control_center__payroll_tracking_phases') }} as p
             on c.pcc_payroll_tracking_cycles_id = p.payroll_tracking_id
