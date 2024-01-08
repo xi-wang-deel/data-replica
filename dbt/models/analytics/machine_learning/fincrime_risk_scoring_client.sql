@@ -94,6 +94,7 @@ with signals as (
         case
             when citizen_country_risk = 'Low' then -1
             when citizen_country_risk in ('High', 'Extreme') then 1
+            when citizen_country_risk = 'Max' then 2
             else 0
         end as score_citizen_country,
     
@@ -165,11 +166,11 @@ select
     profile_id,
     is_blocked, -- To give max risk if blocked
     {{ columns_string }},
-    {{ normalized_sum_of_columns(account_verification, 'is_blocked', 'account_verification_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(identity, 'is_blocked', 'identity_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(contracts, 'is_blocked', 'contracts_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(client_payments, 'is_blocked', 'client_payments_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(scoring_columns, 'is_blocked', 'normalized_risk_score') }}
+    {{ normalized_sum_of_columns(account_verification, 'account_verification_normalized_risk_score', ["is_blocked"]) }},
+    {{ normalized_sum_of_columns(identity, 'identity_normalized_risk_score', ["is_blocked"]) }},
+    {{ normalized_sum_of_columns(contracts, 'contracts_normalized_risk_score', ["is_blocked"]) }},
+    {{ normalized_sum_of_columns(client_payments, 'client_payments_normalized_risk_score', ["is_blocked"]) }},
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["is_blocked", "score_citizen_country"]) }}
 from
     signals
 

@@ -113,6 +113,7 @@ select
     case
         when citizen_country_risk = 'Low' then -1
         when citizen_country_risk in ('High', 'Extreme') then 1
+        when citizen_country_risk = 'Max' then 2
         else 0
     end as score_citizen_country
 from

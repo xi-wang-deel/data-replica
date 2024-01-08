@@ -8,10 +8,24 @@
 
 {%- set risky_withdrawal_methods = "('pay_pal', 'binance', 'coinbase')" -%}
 
+{%- set risky_countries = "(
+    'Ukraine', 'Afghanistan', 'Algeria', 'Angola', 'Belarus', 'Bosnia and Herzegovina', 'Burundi',
+    'Cambodia', 'Central African Republic', 'Cuba', 'Democratic Republic of the Congo', 'Egypt', 'Eritrea',
+    'Serbia', 'Guinea', 'Guinea-Bissau', 'Guyana', 'Haiti', 'Indonesia', 'Iran', 'Iraq',
+    'Ivory Coast (Cote D’Ivoire)', 'Kuwait', 'Lao PDR', 'Lebanon', 'Liberia', 'Libya',
+    'Myanmar (formerly Burma)', 'Namibia', 'Nicaragua', 'North Korea', 'Pakistan', 'Panama',
+    'Papua New Guinea', 'Russia', 'Somalia', 'South Sudan', 'Sudan', 'Syria', 'Tunisia',
+    'Turkey', 'Turkmenistan', 'Uganda', 'Uzbekistan', 'Venezuela', 'Yemen', 'Zimbabwe'
+)" -%}
+
 -- Location / country
 with country_info as (
     select
         rating as country_score,
+        case
+            when name in {{ risky_countries }} then 'Max'
+            else rating
+        end as country_score_with_max,
         alpha_2 as country_code
     from
         {{ ref('dim_country') }}
@@ -475,7 +489,7 @@ profile_pre_combined_info as (
         w.*,
         cs1.country_score as tax_residence_country_risk,
         cs2.country_score as address_country_risk,
-        cs3.country_score as citizen_country_risk,
+        cs3.country_score_with_max as citizen_country_risk,
         case
             when
                 w.first_withdrawal_date < dateadd(day, +7, p.created_at)
