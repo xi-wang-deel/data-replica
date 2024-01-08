@@ -113,12 +113,12 @@ navigation:
   <li>adopted: 10% or more contracts</li>
 
 <br><br><strong>Equity:</strong>
-<br>Explanation: Tracks equity tracking per contract. Measures the percentage of workers with Equity grant tracked on Deel (both synced through an external equity system and manually added)
+<br>Explanation: Tracks equity tracking per contract. Measures the percentage of workers with Equity grant tracked on Deel (both synced through an external equity system and manually added) or when equity service was enabled for client.
 <br>Relevant contract types: All (To start using Deel Equity management for EOR contracts, a call with the equity services team is required)
 <br>Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: less than 5% of contracts</li>
-  <li>adopted: 5% or more contracts</li>
+  <li>early_adoption: less than 5% of contracts with equity</li>
+  <li>adopted: Equity service enabled or 5% or more contracts with equity</li>
 
 <br><br><strong>Expenses:</strong>
 <br>Explanation: Tracks expense submissions per contract. Measures the percentage of active workers who submitted an expense in the last 3 months.
