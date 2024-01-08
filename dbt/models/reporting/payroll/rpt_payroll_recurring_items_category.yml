@@ -1,0 +1,17 @@
+version: 2
+
+models:
+
+  - name: rpt_payroll_recurring_items_category
+    description: |
+      Data Owner: Kamau Waiharo, Payroll Data Team
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Description: This model has count of recurring items by payroll item category in each payroll cycle. 
+      Built by Kamau for Oz Rad & Andrew Eramo the Prod manager/Prod Ops manager for Global payroll.
+    columns:
+      - name: unique_key
+        description: "unique key"
+        tests:
+          - unique
+          - not_null
