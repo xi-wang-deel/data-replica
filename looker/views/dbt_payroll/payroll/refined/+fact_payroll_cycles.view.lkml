@@ -199,7 +199,7 @@ view: +fact_payroll_cycles {
   measure: count_active_autopublish {
     type: count
     group_label: "Auto-Publish Metrics"
-    label: "Count Active Auto-Publish Settings"
+    label: "Count Cycles Using Auto-Publish"
     description: "Number of cycles an active Auto-Publish feature enabled"
     filters: [has_active_autopublish_setting: "yes"]
   }
@@ -208,7 +208,7 @@ view: +fact_payroll_cycles {
     type: count_distinct
     sql: ${payroll_legal_entity_id} ;;
     group_label: "Auto-Publish Metrics"
-    label: "Count Entities w/ Active Auto-Publish Settings"
+    label: "Count Entities Using Auto-Publish"
     description: "Number of entities an active Auto-Publish feature enabled"
     filters: [has_active_autopublish_setting: "yes"]
   }
@@ -216,8 +216,8 @@ view: +fact_payroll_cycles {
   measure: count_inactive_autopublish {
     type: count
     group_label: "Auto-Publish Metrics"
-    label: "Count In Active Auto-Publish Settings"
-    description: "Number of cycles with an inactive Auto-Publish setting"
+    label: "Count Cycles Not Using Auto-Publish"
+    description: "Number of cycles with an inactive Auto-Publish"
     filters: [has_active_autopublish_setting: "no"]
   }
 
@@ -225,8 +225,8 @@ view: +fact_payroll_cycles {
     type: number
     value_format_name: percent_2
     group_label: "Auto-Publish Metrics"
-    label: "Pct Cycles w/ Active Auto-Publish Setting"
-    description: "Percent of Cycles with an Active Auto-Publish Setting"
+    label: "% of Cycles Using Auto-Publish"
+    description: "Percent of cycles with active Auto-Publish"
     sql: ${count_active_autopublish} / ${count_payroll_cycle}  ;;
   }
 
@@ -234,8 +234,8 @@ view: +fact_payroll_cycles {
     type: number
     value_format_name: percent_2
     group_label: "Auto-Publish Metrics"
-    label: "Pct Entities w/ Active Auto-Publish Settings"
-    description: "Pct of entities with an active Auto-Publish feature enabled"
+    label: "% of Entities Using Auto-Publish"
+    description: "Percent of entities with an active Auto-Publish feature enabled"
     sql: ${count_entities_w_active_autopublish} / ${count_entities}  ;;
   }
 
