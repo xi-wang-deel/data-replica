@@ -304,6 +304,21 @@ view: golden_deel {
           ;;
   }
 
+  dimension: deel_ai_usage_level {
+    type: string
+    group_label: "Feature: Deel AI"
+    sql: ${TABLE}.deel_ai_usage_level ;;
+    description: "Usage level of deel AI feature - number of unique conversations with Deel AI; adopted = at least 5 conversations in the last 30 days or 15 conversations in the last 90 days; early_adoption = at least one conversation in the last 90 days; no_adoption = 0 conversations"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
   dimension: workflows_threshold_definition {
     type: string
     group_label: "Feature: Workflows"
@@ -406,7 +421,14 @@ view: golden_deel {
     type: string
     group_label: "Feature: Misclassification Assessment"
     sql: ${TABLE}.misclassification_assessment_threshold_definition ;;
-    description: "Definition of misclassification threshold threshold. Useful for reading historical data and checking if it changed over time."
+    description: "Definition of misclassification threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: deel_ai_threshold_definition {
+    type: string
+    group_label: "Feature: Deel AI"
+    sql: ${TABLE}.deel_ai_threshold_definition ;;
+    description: "Definition of deel AI threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: active_ic_contracts {
@@ -686,6 +708,20 @@ view: golden_deel {
     description: "Number of active contracts with misclassification assessment in the last 12 months"
   }
 
+  dimension: deel_ai_conversations_last_30_days {
+    type: number
+    group_label: "Feature: Deel AI"
+    sql: ${TABLE}.deel_ai_conversations_last_30_days ;;
+    description: "Number of Deel AI conversations in the last 30 days"
+  }
+
+  dimension: deel_ai_conversations_last_90_days {
+    type: number
+    group_label: "Feature: Deel AI"
+    sql: ${TABLE}.deel_ai_conversations_last_90_days ;;
+    description: "Number of Deel AI conversations in the last 90 days"
+  }
+
   dimension: pct_active_contracts_with_equipment {
     type: number
     label: "% Active contracts with equipment"
@@ -939,6 +975,13 @@ view: golden_deel {
     group_label: "Points - features"
     sql:  ${TABLE}.points_feature_misclassification_assessment ;;
     description: "1 point per Org if MISCLASSIFICATION ASSESSMENT feature is adopted."
+  }
+
+  dimension: points_feature_deel_ai {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_deel_ai ;;
+    description: "1 point per Org if DEEL AI feature is adopted."
   }
 
 

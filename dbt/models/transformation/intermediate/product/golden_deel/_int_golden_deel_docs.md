@@ -90,6 +90,11 @@ Usage level of benefits feature - % of active contracts (EOR) with active benefi
 Usage level of misclassification assessment feature - % of active contracts (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
 {% enddocs %}
 
+{% docs int_golden_deel__deel_ai_usage_level %}
+Usage level of Deel AI feature - number of unique conversations with Deel AI; adopted = at least 5 conversations in the last 30 days or 15 conversations in the last 90 days; early_adoption = at least one conversation in the last 90 days; no_adoption = 0 conversations
+{% enddocs %}
+
+
 {% docs int_golden_deel__workflows_threshold_definition %}
 Definition of workflows threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
@@ -148,6 +153,10 @@ Definition of benefits threshold. Useful for reading historical data and checkin
 
 {% docs int_golden_deel__misclassification_assessment_threshold_definition %}
 Definition of misclassification_assessment threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__deel_ai_threshold_definition %}
+Definition of Deel AI threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
 {% docs int_golden_deel__active_ic_contracts %}
@@ -278,6 +287,14 @@ Number of active contracts enrolled to any benefit
 Number of active contracts with misclassification assessment in the last 12 months
 {% enddocs %}
 
+{% docs int_golden_deel__deel_ai_conversations_last_30_days %}
+Number of Deel AI conversations in the last 30 days
+{% enddocs %}
+
+{% docs int_golden_deel__deel_ai_conversations_last_90_days %}
+Number of Deel AI conversations in the last 90 days
+{% enddocs %}
+
 {% docs int_golden_deel__profiles_with_org_admin_role %}
 Number of profiles with org_admin role assigned
 {% enddocs %}
@@ -395,6 +412,10 @@ Points granted for CSMs due to feature adoption.
 {% enddocs %}
 
 {% docs int_golden_deel__points_feature_misclassification_assessment %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_feature_deel_ai %}
 Points granted for CSMs due to feature adoption.
 {% enddocs %}
 

@@ -158,6 +158,21 @@ final as (
                 and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
                 then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
         end as hours_from_client_review_to_bop_verification_or_now,
+
+        case
+            when
+                ar.reviewed_at is not null
+                and fba.bop_first_verified_at is not null
+                then datediff(minute, ar.reviewed_at, fba.bop_first_verified_at) / 60
+        end as hours_from_client_review_to_first_bop_verification,
+
+        case
+            when
+                ar.reviewed_at is not null
+                and lv.last_verified_at is not null
+                then datediff(minute, ar.reviewed_at, lv.last_verified_at) / 60
+        end as hours_from_client_review_to_last_bop_verification,
+
         case
             -- when verification happened
             when

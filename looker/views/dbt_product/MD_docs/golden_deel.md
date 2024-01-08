@@ -96,6 +96,14 @@ navigation:
   <li>no_adoption: Less than 50% workers added to Deel HR</li>
   <li>adopted: 50% or more workers added to Deel HR</li>
 
+<br><br><strong>Deel AI:</strong>
+<br>Explanation: Tracks adoption of Deel AI. Consider an organization adopted when there were at least 5 conversations in the last 30 days or 15 conversations in the last 90 days.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>no_adoption: No conversations in the last 90 days</li>
+  <li>early_adoption: At least 1 conversation in the last 90 days</li>
+  <li>adopted: At least 5 conversations in the last 30 days or 15 conversations in the last 90 days</li>
+
 <br><strong>Equipment:</strong>
 <br>Explanation: Tracks equipment usage per contract. Measures the percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This includes HOFY or equipment tracked through Deel.
 <br>Relevant contract types: All

@@ -64,7 +64,8 @@ with final as (
         ieor.hours_from_client_review_to_approval_or_now,
         ieor.hours_from_ready_to_followup_review_to_approval_or_now,
         ieor.count_new_supporting_docs_uploaded,
-
+        ieor.hours_from_client_review_to_first_bop_verification,
+        ieor.hours_from_client_review_to_last_bop_verification,
 
         -- Booleans
         ieor.is_recurring,
@@ -89,7 +90,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ ref('int_eor_adjustment_requests') }} ieor
+    from {{ ref('int_eor_adjustment_requests') }} as ieor
 )
 
 select *
