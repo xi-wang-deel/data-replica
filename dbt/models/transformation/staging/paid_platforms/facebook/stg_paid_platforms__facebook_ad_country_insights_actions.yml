@@ -15,12 +15,9 @@ models:
         - name: traffic_date
           description: |
             {{ doc("stg_paid_platforms__traffic_date") }}
-        - name: iso_country_code_2
+        - name: ad_id
           description: |
-            {{ doc("stg_paid_platforms__iso_country_code_2") }}
-        - name: campaign_id
-          description: |
-            {{ doc("stg_paid_platforms_facebook_ad_country_insights__campaign_id") }}
+            {{ doc("stg_paid_platforms_facebook_ad_country_insights__ad_id") }}
         - name: platform_action
           description: |
             {{ doc("stg_paid_platforms_facebook_ad_country_insights_actions__platform_action") }}

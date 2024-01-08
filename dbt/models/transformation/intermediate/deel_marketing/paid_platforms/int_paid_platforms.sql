@@ -90,6 +90,7 @@ aggregated as (
         sum(cost) as cost,
         sum(num_platform_engagements) as num_platform_engagements,
         sum(num_platform_form_submissions) as num_platform_form_submissions,
+        sum(num_platform_calculate_conversions) as num_platform_calculate_conversions,
         sum(num_platform_video_views) as num_platform_video_views,
         sum(num_platform_video_views_75) as num_platform_video_views_75
     from unioned

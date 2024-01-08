@@ -48,11 +48,12 @@ campaign_stats_formatted as (
         campaign_stats.cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         null as num_platform_video_views,
         null as num_platform_video_views_75
     from campaign_stats
-    left join geo
-        on campaign_stats.country_criterion_id = geo.country_criterion_id
+        left join geo
+            on campaign_stats.country_criterion_id = geo.country_criterion_id
 ),
 
 video_views_formatted as (
@@ -71,6 +72,7 @@ video_views_formatted as (
         null as cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         sum(video_views_raw.num_platform_video_views) as num_platform_video_views,
         sum(video_views_raw.num_platform_video_views_75) as num_platform_video_views_75
     from

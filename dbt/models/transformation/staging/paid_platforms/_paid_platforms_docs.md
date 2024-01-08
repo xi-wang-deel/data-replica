@@ -99,6 +99,14 @@ An action a user took on Facebook's pages; 'post_engagement' or 'lead'
 The number of actions (leads/engagements) by users on Facebook's pages
 {% enddocs %}
 
+{% docs stg_paid_platforms_facebook_ad_country_insights_conversions__platform_conversion %}
+A conversion a user did on Deel's website; 'calculate'
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights_conversions__platform_conversion_value %}
+The number of conversions (calculate) by users on Deel's website
+{% enddocs %}
+
 {% docs stg_paid_platforms_bench_reports__campaign_name %}
 Name of a Bench campaign, based on landing page URL
 {% enddocs %}
