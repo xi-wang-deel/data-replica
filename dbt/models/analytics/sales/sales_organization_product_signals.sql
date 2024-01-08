@@ -24,8 +24,8 @@ aggregation as (
         created_quarter,
         created_at,
         updated_at,
-        listagg(signal_name, ', ') as signal_names,
-        listagg(unit_details, ', ') as unit_details,
+        listagg(signal_name, '; ') as signal_names,
+        listagg(unit_details, '; ') as unit_details,
         sum(unit_ct) as unit_ct,
         count(distinct signal_id) as count_signals
     from signals
