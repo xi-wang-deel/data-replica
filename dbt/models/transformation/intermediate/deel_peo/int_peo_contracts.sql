@@ -57,8 +57,8 @@ with base_contracts as (
         contract.status as admin_contract_status,
         contract.job_title_name as job_title,
         b_team.organization_id,
-        emp_profile.email as employee_email,
-        contract.invited_client_email as invited_email,
+        lower(emp_profile.email) as employee_email,
+        lower(contract.invited_client_email) as invited_email,
         emp_profile.created_at as employee_profile_created_at,
         contract.contractor_profile_id is not null as is_employee_profile_created,
         peo_contracts.prism_employee_id is not null as is_prism_employee_profile_created,
@@ -116,12 +116,12 @@ i9_section2 as (
 
 email_invitation as (
     select
-        email_address,
+        lower(email_address) as email_address,
         email_created_at
 
     from {{ ref('stg_aws_emails') }}
     where email_template_name = 'PEO_EMPLOYEE_SIGNUP_INVITATION'
-    qualify row_number() over (partition by email_address order by email_created_at desc) = 1
+    qualify row_number() over (partition by lower(email_address) order by email_created_at desc) = 1
 ),
 
 compliance_documents as (
@@ -339,7 +339,7 @@ final as (
         peo_employees.has_accepted_electronic_consent_fill,
         peo_employees.is_waiting_for_ssn,
 
-        iff(coalesce(email_invitation.email_address, email_invitation2.email_address) is not null, true, false) as is_employee_invited_to_deel,
+        iff(coalesce(email_invitation2.email_address, email_invitation.email_address) is not null, true, false) as is_employee_invited_to_deel,
         iff(onboarding_steps.additional_details_status = 'done', true, false) as has_additional_details_submitted,
         iff(onboarding_steps.bank_details_status = 'done', true, false) as has_bank_details_submitted,
 
