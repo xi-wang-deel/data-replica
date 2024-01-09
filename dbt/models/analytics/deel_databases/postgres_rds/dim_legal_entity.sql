@@ -25,6 +25,7 @@ final as (
         le.organization_id,
         le.name as legal_entity_name,
         le.legal_type,
+        le.entity_type,
         le.registration_number,
         le.vat_id,
         le.is_deel_shield,

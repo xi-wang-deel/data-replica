@@ -995,6 +995,9 @@ models:
           - accepted_values:
               values: [ 'individual', 'company' ]
 
+      - name: entity_type
+        description: 'The type of entity. String value pulled directly from the entity source'
+
       - name: registration_number
         description: "Registration number of the entity, if any"
 
