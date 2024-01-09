@@ -313,6 +313,7 @@ final as (
         ec.employee_profile_id,
         ec.eor_id,
         org.organization_id,
+        eor_org_ref.team_id,
         c.client_legal_entity_id,
 
         -- EOR flags
@@ -695,8 +696,8 @@ final as (
             on ec.employee_profile_id = lpn.profile_id
         left join redline_request as rr
             on ec.eor_contract_id = rr.eor_contract_id
-        where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }}
-        and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }}
+        where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
+        and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 )
 
 -- Order columns by type
@@ -713,6 +714,7 @@ select
     employee_profile_id,
     eor_id,
     organization_id,
+    team_id,
     client_legal_entity_id,
     country_data_version_id,
     health_plan_id,

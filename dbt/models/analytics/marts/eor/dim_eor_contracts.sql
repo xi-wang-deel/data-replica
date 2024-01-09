@@ -282,6 +282,31 @@ final as (
                                 ],
                           relation_alias = 'es', prefix = 'SOW_') }},
 
+        -- EOR fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
+        {{ dbt_utils.star(from=ref('int_eors'),
+                          except=['eor_id', 'is_internal', 'eor_type', 'has_work_visa','eor_profile_id', 'eor_taxdata_id',
+                                  'eor_internal_name', 'eor_name', 'eor_email','eor_legal_name', 'eor_state', 'eor_city',
+                                  'eor_address', 'eor_zip'],
+                                  relation_alias = 'eors', prefix = 'EOR_') }},
+
+        -- Team Fields
+        {{ dbt_utils.star(from=ref('base_team'),
+                          except=['team_id', 'organization_id'],
+                                  relation_alias = 'team', prefix = 'TEAM_') }},
+
+        -- Deposit Fields
+        depo.currency as deposit_currency,
+        {{ dbt_utils.star(from=ref('stg_deel_public__i9_sections_1'),
+                          except=['contract_id'],
+                                  relation_alias = 'i9_1', prefix = 'I9_SECTIONS_1_') }},
+        {{ dbt_utils.star(from=ref('stg_deel_public__i9_sections_2'),
+                          except=['contract_id'],
+                                  relation_alias = 'i9_2', prefix = 'I9_SECTIONS_2_') }},
+        -- I9 Fields
+        {{ dbt_utils.star(from=ref('int_master_eor_deposits'),
+                          except=['eor_contract_id', 'contract_id', 'currency'],
+                                  relation_alias = 'depo') }},
+
         -- Onboarding fields
         onb.eor_contract_id is not null as has_onboarding_details,
         onb.current_step = 'Cancelled' as onboarding_is_cancelled,
@@ -324,6 +349,16 @@ final as (
             on ec.eor_contract_id = t.eor_contract_id
         left join {{ ref('int_eor_sow') }} as es
             on ec.active_eor_sow_id = es.eor_sow_id
+        left join {{ ref('int_eors') }} as eors
+            on ec.eor_id = eors.eor_id
+        left join {{ ref('base_team') }} as team
+            on ec.team_id = team.team_id
+        left join {{ ref('master_eor_deposits') }} as depo
+            on ec.contract_id = depo.contract_id
+        left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
+            on ec.employee_contract_id = i9_1.contract_id
+        left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
+            on ec.employee_contract_id = i9_2.contract_id
         left join has_invoices_w_mobility_revenue as himr
             on ec.contract_id = himr.contract_id
         left join has_invoices_w_mobility_mgmt_fee as himmf

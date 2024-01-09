@@ -1219,6 +1219,126 @@ models:
         description: |
           {{ doc("dim_eor_contracts__sow_work_schedule") }}
 
+      - name: eor_profile_id
+        description: |
+          {{ doc("deel_public_eor__eors_profile_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("deel_public_eor__eors_team_id") }}
+
+      - name: eor_taxdata_id
+        description: |
+          {{ doc("deel_public_eor__eors_eor_taxdata_id") }}
+
+      - name: eor_last_health_provider_id
+        description: |
+          {{ doc("deel_public_eor__eors_last_health_provider_id") }}
+
+      - name: eor_icp_id
+        description: |
+          {{ doc("deel_public_eor__eors_icp_id") }}
+
+      - name: eor_legal_entity_id
+        description: |
+          {{ doc("deel_public_eor__eors_legal_entity_id") }}
+
+      - name: eor_billing_legal_entity_id
+        description: |
+          {{ doc("deel_public_eor__eors_billing_legal_entity_id") }}
+
+      - name: eor_country
+        description: |
+          {{ doc("deel_public_eor__eors_country") }}
+
+      - name: eor_internal_name
+        description: |
+          {{ doc("deel_public_eor__internal_name") }}
+
+      - name: eor_original_eor_management_commission
+        description: |
+          {{ doc("deel_public_eor__eors_original_eor_management_commission") }}
+
+      - name: eor_quote_currency
+        description: |
+          {{ doc("deel_public_eor__eors_quote_currency") }}
+
+      - name: eor_first_payroll_lock
+        description: |
+          {{ doc("deel_public_eor__eors_first_payroll_lock") }}
+
+      - name: eor_second_payroll_lock
+        description: |
+          {{ doc("deel_public_eor__eors_second_payroll_lock") }}
+
+      - name: eor_first_payroll_end
+        description: |
+          {{ doc("deel_public_eor__eors_first_payroll_end") }}
+
+      - name: eor_payroll_cycle_type
+        description: |
+          {{ doc("deel_public_eor__eors_payroll_cycle_type") }}
+
+      - name: eor_signatory_position
+        description: |
+          {{ doc("deel_public_eor__eors_signatory_position") }}
+
+      - name: eor_sample_ea_file_name
+        description: |
+          {{ doc("deel_public_eor__eors_sample_ea_file_name") }}
+
+      - name: eor_health_insurance_status
+        description: |
+          {{ doc("deel_public_eor__eors_health_insurance_status") }}
+
+      - name: eor_pay_day_type
+        description: |
+          {{ doc("deel_public_eor__eors_pay_day_type") }}
+
+      - name: eor_is_deel
+        description: |
+          {{ doc("deel_public_eor__eors_is_deel") }}
+
+      - name: eor_is_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_enabled") }}
+
+      - name: eor_has_health_insurance
+        description: |
+          {{ doc("deel_public_eor__eors_has_health_insurance") }}
+
+      - name: eor_has_work_visa
+        description: |
+          {{ doc("deel_public_eor__eors_has_work_visa") }}
+
+      - name: eor_is_deposit_accrual_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_deposit_accrual_enabled") }}
+
+      - name: eor_is_affiliate
+        description: |
+          {{ doc("deel_public_eor__eors_is_affiliate") }}
+
+      - name: eor_is_internal
+        description: |
+          {{ doc("deel_public_eor__eors_is_internal") }}
+
+      - name: eor_is_invoice_breakdown_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_invoice_breakdown_enabled") }}
+
+      - name: eor_is_countersign_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_countersign_enabled") }}
+
+      - name: eor_payment_due_day
+        description: |
+          {{ doc("deel_public_eor__eors_payment_due_day") }}
+
+      - name: eor_pay_day
+        description: |
+          {{ doc("deel_public_eor__eors_pay_day") }}
+
       - name: status
         description: |
           {{ doc("dim_eor_contracts__status") }}
