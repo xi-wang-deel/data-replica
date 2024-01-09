@@ -36,6 +36,10 @@ Status of the conversation
 Type of answer given
 {% enddocs %}
 
+{% docs deel_wiki_conversation_content__gpt_type %}
+Gpt type to answer the question
+{% enddocs %}
+
 {% docs deel_wiki_conversation_content__feedback_score %}
 Score given for provided answer
 {% enddocs %}
@@ -52,8 +56,16 @@ Total time for feedback response
 Time to close the feedback
 {% enddocs %}
 
+{% docs deel_wiki_conversation_content__token_usage %}
+Number of token used to answer the question; prices are calculated per 1000 tokens (ref: https://openai.com/pricing)
+{% enddocs %}
+
 {% docs deel_wiki_conversation_content__reviewed %}
 Whether the feedback is reviewed
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__answered_question %}
+Whether the question is answered
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_opened_at %}
