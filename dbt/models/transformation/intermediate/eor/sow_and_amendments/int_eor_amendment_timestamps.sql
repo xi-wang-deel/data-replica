@@ -52,9 +52,9 @@ select
     max(iff(logs.action = 'CANCELED', logs.created_at, null)) as cancelled_at
 
 from
-    {{ ref('stg_deel_public_eor__amendment_logs') }} logs
-left join {{ ref('stg_deel_public_eor__eor_sow') }} sow on sow.eor_sow_id = logs.eor_sow_id
-left join {{ ref('stg_deel_public__users') }} actioner on actioner.user_id = sow.actioned_by
-left join {{ ref('stg_deel_public__profile') }} requester on requester.profile_id = sow.requested_by
+    {{ ref('stg_deel_public_eor__amendment_logs') }} as logs
+    left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow on logs.eor_sow_id = sow.eor_sow_id
+    left join {{ ref('stg_deel_public__users') }} as actioner on sow.actioned_by = actioner.user_id
+    left join {{ ref('stg_deel_public__profile') }} as requester on sow.requested_by = requester.profile_id
 where sow.created_at >= '2023-05-26' --Date since when all timestamps are collected
 group by 1, 2, 3, 4, 5, 6

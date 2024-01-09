@@ -19,11 +19,11 @@ with contracts as (
         end as deposit_type
 
     from
-        {{ ref('stg_deel_public__contract') }} fc
-        left join {{ ref('base_eor_contracts') }} eor
+        {{ ref('stg_deel_public__contract') }} as fc
+        left join {{ ref('base_eor_contracts') }} as eor
             on fc.contract_id = eor.contract_id
-        left join {{ ref('stg_deel_public__shield_contracts') }} scs
-            on scs.contract_id = fc.contract_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as scs
+            on fc.contract_id = scs.contract_id
     where
         fc.contract_type = 'eor'
         or scs.contract_id is not null
@@ -36,9 +36,9 @@ accrual_and_severance_contracts as (
         eor.contract_id,
         das.type
     from
-        {{ ref('stg_deel_public_eor__deposit_accruals') }} das
-        join {{ ref('base_eor_contracts') }} eor
-            on eor.eor_contract_id = das.eor_contract_id
+        {{ ref('stg_deel_public_eor__deposit_accruals') }} as das
+        inner join {{ ref('base_eor_contracts') }} as eor
+            on das.eor_contract_id = eor.eor_contract_id
     where das.type in ('STANDARD', 'SEVERANCE')
 ),
 
@@ -53,13 +53,14 @@ accrual_deposits_amounts as (
         min(i.paid_at) as accrual_deposit_first_invoice_paid_at
 
     from
-        accrual_and_severance_contracts adc
-        left join {{ ref('int_hourly_report') }} hr
-            on hr.contract_id = adc.contract_id
-            and hr.type = 'deposit'
-            and hr.description not ilike '%severance%'
-        join {{ ref('base_invoices') }} i
-            on i.invoice_id = hr.invoice_id
+        accrual_and_severance_contracts as adc
+        left join {{ ref('int_hourly_report') }} as hr
+            on
+                adc.contract_id = hr.contract_id
+                and hr.type = 'deposit'
+                and hr.description not ilike '%severance%'
+        inner join {{ ref('base_invoices') }} as i
+            on hr.invoice_id = i.invoice_id
     where
         adc.type = 'STANDARD'
         and hr.status = 'paid'
@@ -77,13 +78,14 @@ severance_deposits_amounts as (
         min(i.paid_at) as severance_deposit_first_invoice_paid_at
 
     from
-        accrual_and_severance_contracts adc
-        left join {{ ref('int_hourly_report') }} hr
-            on hr.contract_id = adc.contract_id
-            and hr.type = 'deposit'
-            and hr.description ilike '%severance%'
-        join {{ ref('base_invoices') }} i
-            on i.invoice_id = hr.invoice_id
+        accrual_and_severance_contracts as adc
+        left join {{ ref('int_hourly_report') }} as hr
+            on
+                adc.contract_id = hr.contract_id
+                and hr.type = 'deposit'
+                and hr.description ilike '%severance%'
+        inner join {{ ref('base_invoices') }} as i
+            on hr.invoice_id = i.invoice_id
     where
         adc.type = 'SEVERANCE'
         and hr.status = 'paid'
@@ -102,12 +104,13 @@ standard_deposits_amounts as (
         min(i.paid_at) as standard_deposit_invoice_paid_at
 
     from
-        {{ ref('stg_deel_public__deposits') }} ds
-        join {{ ref('base_invoices') }} i
-            on i.invoice_id = ds.invoice_id
-            and i.type = 'EOR_DEPOSIT'
-            and i.status = 'paid'
-    where ds.eor_contract_id not in (select adc.eor_contract_id from accrual_and_severance_contracts adc where adc.type = 'STANDARD')
+        {{ ref('stg_deel_public__deposits') }} as ds
+        inner join {{ ref('base_invoices') }} as i
+            on
+                ds.invoice_id = i.invoice_id
+                and i.type = 'EOR_DEPOSIT'
+                and i.status = 'paid'
+    where ds.eor_contract_id not in (select adc.eor_contract_id from accrual_and_severance_contracts as adc where adc.type = 'STANDARD')
     group by 1
 ),
 
@@ -121,12 +124,13 @@ expected_standard_deposits as (
         min(i.issued_at) as expected_standard_deposit_invoice_issued_at
 
     from
-        {{ ref('stg_deel_public__deposits') }} ds
-        join {{ ref('base_invoices') }} i
-            on i.invoice_id = ds.invoice_id
-            and i.type = 'EOR_DEPOSIT'
-            and i.status in ('pending', 'open', 'processing')
-    where ds.eor_contract_id not in (select adc.eor_contract_id from accrual_and_severance_contracts adc where adc.type = 'STANDARD')
+        {{ ref('stg_deel_public__deposits') }} as ds
+        inner join {{ ref('base_invoices') }} as i
+            on
+                ds.invoice_id = i.invoice_id
+                and i.type = 'EOR_DEPOSIT'
+                and i.status in ('pending', 'open', 'processing')
+    where ds.eor_contract_id not in (select adc.eor_contract_id from accrual_and_severance_contracts as adc where adc.type = 'STANDARD')
     group by 1
 ),
 
@@ -142,15 +146,17 @@ standard_deposit_refunds as (
         min(case when child.invoice_id is null then i.paid_at else child.paid_at end) as standard_deposit_refund_invoice_paid_at
 
     from
-        {{ ref('stg_deel_public__eor_deposit_refunds') }} dr
-        join {{ ref('base_invoices') }} i
-            on i.invoice_id = dr.refund_invoice_id
-            and i.status = 'paid'
-        left join {{ ref('base_invoices') }} child
-            on child.parent_invoice_id = i.invoice_id
-        left join {{ ref('int_hourly_report') }} hr
-            on hr.invoice_id = child.invoice_id
-            and hr.type = 'deposit_refund'
+        {{ ref('stg_deel_public__eor_deposit_refunds') }} as dr
+        inner join {{ ref('base_invoices') }} as i
+            on
+                dr.refund_invoice_id = i.invoice_id
+                and i.status = 'paid'
+        left join {{ ref('base_invoices') }} as child
+            on i.invoice_id = child.parent_invoice_id
+        left join {{ ref('int_hourly_report') }} as hr
+            on
+                child.invoice_id = hr.invoice_id
+                and hr.type = 'deposit_refund'
     where
         hr.type = 'deposit_refund'
         or child.invoice_id is null
@@ -169,15 +175,17 @@ accrual_and_severance_deposit_refunds as (
         min(child.paid_at) as accrual_and_severance_deposit_refund_invoice_paid_at
 
     from
-        {{ ref('stg_deel_public__eor_deposit_refunds') }} dr
-        join {{ ref('base_invoices') }} i
-            on i.invoice_id = dr.refund_invoice_id
-            and i.status = 'paid'
-        left join {{ ref('base_invoices') }} child
-            on child.parent_invoice_id = i.invoice_id
-        join {{ ref('int_hourly_report') }} hr
-            on hr.invoice_id = child.invoice_id
-            and hr.type = 'refund'
+        {{ ref('stg_deel_public__eor_deposit_refunds') }} as dr
+        inner join {{ ref('base_invoices') }} as i
+            on
+                dr.refund_invoice_id = i.invoice_id
+                and i.status = 'paid'
+        left join {{ ref('base_invoices') }} as child
+            on i.invoice_id = child.parent_invoice_id
+        inner join {{ ref('int_hourly_report') }} as hr
+            on
+                child.invoice_id = hr.invoice_id
+                and hr.type = 'refund'
     where hr.type = 'refund'
     group by 1
 ),
@@ -195,7 +203,7 @@ shield_deposits as (
 
     from
         {{ ref('base_invoices') }} as child_invoices
-        join {{ ref('base_invoices') }} as parent_invoices
+        inner join {{ ref('base_invoices') }} as parent_invoices
             on child_invoices.parent_invoice_id = parent_invoices.invoice_id
         left join {{ ref('base_invoices') }} as shield_msa_invoices
             on parent_invoices.shield_msa_invoice_id = shield_msa_invoices.invoice_id
@@ -204,16 +212,17 @@ shield_deposits as (
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
             on fact_contracts.contract_id = shield_deposit_refunds.contract_id
 
-    where child_invoices.type = 'SHIELD_DEPOSIT'
-      and child_invoices.is_parent_invoice = false
-      and parent_invoices.is_parent_invoice = true
-      and shield_msa_invoices.invoice_id is not null
-      and (
+    where
+        child_invoices.type = 'SHIELD_DEPOSIT'
+        and child_invoices.is_parent_invoice = false
+        and parent_invoices.is_parent_invoice = true
+        and shield_msa_invoices.invoice_id is not null
+        and (
             (shield_msa_invoices.status = 'paid' and child_invoices.status = 'paid')
             or (shield_msa_invoices.status = 'refunded' and child_invoices.status = 'failed')
             or (shield_msa_invoices.status = 'paid' and child_invoices.status = 'refunded')
             or (shield_deposit_refunds.shield_deposit_refund_id is not null and shield_deposit_refunds.refunded_off_platform = true)
-          )
+        )
     group by 1
 ),
 
@@ -229,7 +238,7 @@ shield_deposit_refunds as (
 
     from
         {{ ref('base_invoices') }} as child_invoices
-        join {{ ref('base_invoices') }} as parent_invoices
+        inner join {{ ref('base_invoices') }} as parent_invoices
             on child_invoices.parent_invoice_id = parent_invoices.invoice_id
         left join {{ ref('base_invoices') }} as shield_msa_invoices
             on parent_invoices.shield_msa_invoice_id = shield_msa_invoices.invoice_id
@@ -238,15 +247,16 @@ shield_deposit_refunds as (
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
             on fact_contracts.contract_id = shield_deposit_refunds.contract_id
 
-    where child_invoices.type = 'SHIELD_DEPOSIT'
-      and child_invoices.is_parent_invoice = false
-      and parent_invoices.is_parent_invoice = true
-      and shield_msa_invoices.invoice_id is not null
-      and (
+    where
+        child_invoices.type = 'SHIELD_DEPOSIT'
+        and child_invoices.is_parent_invoice = false
+        and parent_invoices.is_parent_invoice = true
+        and shield_msa_invoices.invoice_id is not null
+        and (
             (shield_msa_invoices.status = 'refunded' and child_invoices.status = 'failed')
             or (shield_msa_invoices.status = 'paid' and child_invoices.status = 'refunded')
             or (shield_deposit_refunds.shield_deposit_refund_id is not null and shield_deposit_refunds.refunded_off_platform = true)
-          )
+        )
     group by 1
 ),
 
@@ -262,7 +272,7 @@ final as (
             when shd.shield_deposit_amount is not null then true
             when sda.severance_deposit_amount is not null then true
             when esd.expected_standard_deposit_amount is not null then true
-        else false
+            else false
         end as was_any_deposit_collected,
 
         --Accrual deposits
@@ -325,35 +335,35 @@ final as (
 
         -- Net position
         coalesce(sd.standard_deposit_amount_usd, 0)
-            + coalesce(sdr.standard_deposit_refund_amount_usd, 0) as standard_deposit_net_position_amount_usd,
+        + coalesce(sdr.standard_deposit_refund_amount_usd, 0) as standard_deposit_net_position_amount_usd,
         coalesce(shd.shield_deposit_amount_usd, 0)
-            + coalesce(shdr.shield_deposit_refund_amount_usd, 0) as shield_deposit_net_position_amount_usd,
+        + coalesce(shdr.shield_deposit_refund_amount_usd, 0) as shield_deposit_net_position_amount_usd,
         coalesce(ad.accrual_deposit_amount_usd, 0)
-            + coalesce(sda.severance_deposit_amount_usd, 0)
-            + coalesce(sd.standard_deposit_amount_usd, 0)
-            + coalesce(sdr.standard_deposit_refund_amount_usd, 0)
-            + coalesce(asdr.accrual_and_severance_deposit_refund_amount_usd, 0)
-            + coalesce(shd.shield_deposit_amount_usd, 0)
-            + coalesce(shdr.shield_deposit_refund_amount_usd, 0) as total_deposit_net_position_amount_usd
+        + coalesce(sda.severance_deposit_amount_usd, 0)
+        + coalesce(sd.standard_deposit_amount_usd, 0)
+        + coalesce(sdr.standard_deposit_refund_amount_usd, 0)
+        + coalesce(asdr.accrual_and_severance_deposit_refund_amount_usd, 0)
+        + coalesce(shd.shield_deposit_amount_usd, 0)
+        + coalesce(shdr.shield_deposit_refund_amount_usd, 0) as total_deposit_net_position_amount_usd
 
     from
-        contracts c
-        left join accrual_deposits_amounts ad
-            on ad.eor_contract_id = c.eor_contract_id
-        left join severance_deposits_amounts sda
-            on sda.eor_contract_id = c.eor_contract_id
-        left join standard_deposits_amounts sd
-            on sd.eor_contract_id = c.eor_contract_id
-        left join standard_deposit_refunds sdr
-            on sdr.eor_contract_id = c.eor_contract_id
-        left join accrual_and_severance_deposit_refunds asdr
-            on asdr.eor_contract_id = c.eor_contract_id
-        left join expected_standard_deposits esd
-            on esd.eor_contract_id = c.eor_contract_id
+        contracts as c
+        left join accrual_deposits_amounts as ad
+            on c.eor_contract_id = ad.eor_contract_id
+        left join severance_deposits_amounts as sda
+            on c.eor_contract_id = sda.eor_contract_id
+        left join standard_deposits_amounts as sd
+            on c.eor_contract_id = sd.eor_contract_id
+        left join standard_deposit_refunds as sdr
+            on c.eor_contract_id = sdr.eor_contract_id
+        left join accrual_and_severance_deposit_refunds as asdr
+            on c.eor_contract_id = asdr.eor_contract_id
+        left join expected_standard_deposits as esd
+            on c.eor_contract_id = esd.eor_contract_id
         left join shield_deposits as shd
-            on shd.contract_id = c.contract_id
+            on c.contract_id = shd.contract_id
         left join shield_deposit_refunds as shdr
-            on shdr.contract_id = c.contract_id
+            on c.contract_id = shdr.contract_id
 )
 
 select *

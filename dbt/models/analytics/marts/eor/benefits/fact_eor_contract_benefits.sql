@@ -27,7 +27,7 @@ select
     final_client_contribution,
     cover_all,
     cover_dependents,
-    
+
     last_ingest_at,
     ended_at,
     created_at,

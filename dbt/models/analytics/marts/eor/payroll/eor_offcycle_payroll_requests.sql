@@ -28,7 +28,7 @@ anytime_payroll_fees as (
         hr.type,
         hr.total_usd as anytime_payroll_fee_usd
     from {{ ref('int_hourly_report') }} as hr
-    where type = 'anytime_payroll_fee'
+    where hr.type = 'anytime_payroll_fee'
 ),
 
 payment_request as (
@@ -93,15 +93,16 @@ final as (
         payment_request.request_completed_at as payment_completed_at
 
     from offcycle_payments
-    left join offcycle_payroll_events
-        on offcycle_payments.payroll_event_id = offcycle_payroll_events.payroll_event_id
-    left join anytime_payroll_fees
-        on anytime_payroll_fees.invoice_id = offcycle_payments.invoice_id
-    -- TODO: check if there is any more optimal way to join payment request
-    left join payment_request
-        on offcycle_payments.contract_oid = payment_request.beneficiary_id
-            and offcycle_payroll_events.cycle_start_date = payment_request.payroll_cycle_start
-            and offcycle_payroll_events.cycle_end_date = payment_request.payroll_cycle_end
+        left join offcycle_payroll_events
+            on offcycle_payments.payroll_event_id = offcycle_payroll_events.payroll_event_id
+        left join anytime_payroll_fees
+            on offcycle_payments.invoice_id = anytime_payroll_fees.invoice_id
+        -- TODO: check if there is any more optimal way to join payment request
+        left join payment_request
+            on
+                offcycle_payments.contract_oid = payment_request.beneficiary_id
+                and offcycle_payroll_events.cycle_start_date = payment_request.payroll_cycle_start
+                and offcycle_payroll_events.cycle_end_date = payment_request.payroll_cycle_end
 )
 
 select *

@@ -20,7 +20,7 @@ with final as (
         csm_call_time
 
     from {{ ref('int_eor_termination_upsell') }}
-    
+
 )
 
 select *

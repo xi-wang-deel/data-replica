@@ -5,7 +5,7 @@
     tags = ["eor", "hourly", "transform"]
 ) }}
 
-select 
+select
     benefit_id,
     name,
     description,

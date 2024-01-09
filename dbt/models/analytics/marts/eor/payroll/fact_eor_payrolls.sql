@@ -41,10 +41,10 @@ with final as (
         pe.created_at,
         pe.updated_at
     from
-        {{ ref('stg_deel_employment__payroll_events') }} pe
-        inner join {{ ref('stg_deel_employment__employment_payroll_events') }} epe
+        {{ ref('stg_deel_employment__payroll_events') }} as pe
+        inner join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
             on pe.payroll_event_id = epe.payroll_event_id
-        left join {{ ref('stg_deel_employment__employments') }} emp
+        left join {{ ref('stg_deel_employment__employments') }} as emp
             on epe.employment_id = emp.employment_id
     where pe.cycle_start_date >= '2022-08-01'  -- use this table from this date
 )

@@ -22,10 +22,11 @@ with booked_sales_call_successfully as (
         csm_call_time
 
     from {{ ref('stg_amplitude__events') }}
-    where event_type = 'CSM Escalations - Successfully Book a Call'
-    and contract_type = 'EOR'
-    qualify row_number() over (partition by contract_oid order by event_at) = 1 
-    ),
+    where
+        event_type = 'CSM Escalations - Successfully Book a Call'
+        and contract_type = 'EOR'
+    qualify row_number() over (partition by contract_oid order by event_at) = 1
+),
 
 skipped_call as (
 
@@ -40,17 +41,18 @@ skipped_call as (
         null as csm_call_time
 
     from {{ ref('stg_amplitude__events') }}
-    where event_type = 'CSM Escalations - Book a Call with CSM Agent in Termination request'
-    and contract_type = 'EOR'
-    and contract_oid not in (select contract_oid from booked_sales_call_successfully)
+    where
+        event_type = 'CSM Escalations - Book a Call with CSM Agent in Termination request'
+        and contract_type = 'EOR'
+        and contract_oid not in (select contract_oid from booked_sales_call_successfully)
     qualify row_number() over (partition by contract_oid order by event_at) = 1
-    ),
+),
 
 final as (
 
-    select * 
+    select *
     from booked_sales_call_successfully
-    union all 
+    union all
     select *
     from skipped_call
 

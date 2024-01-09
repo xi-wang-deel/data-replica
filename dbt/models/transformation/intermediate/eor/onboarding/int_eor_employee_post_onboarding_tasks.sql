@@ -31,7 +31,7 @@ with eor_onboarding_tasks as (
         edf_form_status as edf_form
     from
         {{ ref('stg_deel_public_eor__eor_employee_post_onboardings') }}
-    ),
+),
 
 final as (
     select
@@ -42,29 +42,31 @@ final as (
         task_status
 
     from eor_onboarding_tasks
-    unpivot (task_status for task_name in
-        (social_security_enrollment,
-        medical_check,
-        mandatory_trainings,
-        health_benefit,
-        pension_benefit,
-        e_verify,
-        i9,
-        pit_registration,
-        tax_ruling_30,
-        bank_details_check,
-        jd_translation,
-        ea_category,
-        mom_pep_notification,
-        t2_card_registration,
-        cor_code,
-        visa_application,
-        education_level_and_title,
-        service_book_enrollment,
-        edf_form)
+        unpivot (
+            task_status for task_name in
+            (
+                social_security_enrollment,
+                medical_check,
+                mandatory_trainings,
+                health_benefit,
+                pension_benefit,
+                e_verify,
+                i9,
+                pit_registration,
+                tax_ruling_30,
+                bank_details_check,
+                jd_translation,
+                ea_category,
+                mom_pep_notification,
+                t2_card_registration,
+                cor_code,
+                visa_application,
+                education_level_and_title,
+                service_book_enrollment,
+                edf_form
+            )
         )
-    )
+)
 
 select *
 from final
-

@@ -45,11 +45,12 @@ with final as (
         left join {{ ref('stg_deel_eor_experience__termination_statuses') }} as tsn
             on ttl.next_status_id = tsn.status_id
         left join {{ ref('stg_deel_eor_experience__termination_transition_logs') }} as ttl_prev
-            on ttl.previous_status_id = ttl_prev.next_status_id
-            and ttl.termination_flow_id = ttl_prev.termination_flow_id
-            and ttl_prev.created_at < ttl.created_at
+            on
+                ttl.previous_status_id = ttl_prev.next_status_id
+                and ttl.termination_flow_id = ttl_prev.termination_flow_id
+                and ttl.created_at > ttl_prev.created_at
         left join {{ ref('stg_deel_public__users') }} as u
-            on u.user_id = ttl.profile_id
+            on ttl.profile_id = u.user_id
 )
 
 select *

@@ -40,18 +40,22 @@ with final as (
     from
         {{ ref('base_eor_contracts') }} as ec
         left join {{ ref('stg_deel_public__contract_requirements') }} as cr
-            on (cr.country = ec.employment_country or cr.country is null)
+            on
+                (ec.employment_country = cr.country or cr.country is null)
                 and cr.type in ('employee', 'direct_employee')
-                and (cr.state = ec.employment_state or cr.state is null)
+                and (ec.employment_state = cr.state or cr.state is null)
         left join {{ ref('stg_deel_public__contractor_files') }} as cf
-            on cf.profile_id = ec.employee_profile_id
-                and cf.requirement_id = cr.contract_requirement_id
+            on
+                ec.employee_profile_id = cf.profile_id
+                and cr.contract_requirement_id = cf.requirement_id
         left join {{ ref('stg_deel_public__contract_files') }} as ctf
-            on ctf.contract_id = ec.contract_id
-                and ctf.contract_requirement_id = cr.contract_requirement_id
+            on
+                ec.contract_id = ctf.contract_id
+                and cr.contract_requirement_id = ctf.contract_requirement_id
         left join {{ ref('stg_deel_public__employee_document_data') }} as edd
-            on edd.contract_requirement_id = cr.contract_requirement_id
-                and edd.profile_id = ec.employee_profile_id
+            on
+                cr.contract_requirement_id = edd.contract_requirement_id
+                and ec.employee_profile_id = edd.profile_id
 )
 
 select *

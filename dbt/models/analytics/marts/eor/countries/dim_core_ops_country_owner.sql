@@ -11,7 +11,7 @@ select
     e.country_owner_email as core_ops_country_owner_email,
     e.country_owner_email as core_ops_country_owner_name
 from
-    {{ ref('dim_eor_country_data') }} e
-    left join {{ ref('dim_country') }} c on c.alpha_2 = e.country_code
+    {{ ref('dim_eor_country_data') }} as e
+    left join {{ ref('dim_country') }} as c on e.country_code = c.alpha_2
 where e.country_owner_email is not null
-group by 1,2,3,4
+group by 1, 2, 3, 4
