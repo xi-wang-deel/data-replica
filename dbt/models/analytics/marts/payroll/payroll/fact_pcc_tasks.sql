@@ -4,6 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
+    unique_key = 'unique_key',
     tags = ['hourly']
 ) }}
 
@@ -18,6 +19,7 @@ with all_tasks as (
         id.groups_name as group_name,
         t.task_order,
         id.tasks_name as task_name,
+        id.tasks_label as task_label,
         t.state as task_state,
         t.due_at as task_due_at,
         t.started_at as task_started_at,
@@ -54,6 +56,7 @@ final as (
         group_name,
         task_order,
         task_name,
+        task_label,
         task_state,
         task_due_at,
         task_started_at,
