@@ -10,7 +10,7 @@ view: organization_eor_deposit_rules {
 ## Owner:'JAVIER_GISMERO' ;;
 ## Created date:01/08/24;;
 ## Updated date:01/08/24;;
-## Description:'';;
+## Description:'This model consolidates data on country-wide + organization-wide deposit exceptions per organization, and shows how many EOR contracts each exception applies to.';;
 
 ##################
 #---DIMENSIONS---#
@@ -72,11 +72,6 @@ view: organization_eor_deposit_rules {
 ##################
 
 #{
-
-  measure: count {
-    hidden: no
-    type: count
-  }
 
   measure: num_contracts {
     type: sum
