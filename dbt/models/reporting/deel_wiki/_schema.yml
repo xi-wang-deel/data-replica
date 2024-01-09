@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__feedback") }}
 
+      - name: gpt_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__gpt_type") }}
+
       - name: status
         description: |
           {{ doc("deel_wiki_conversation_content__status") }}
@@ -51,9 +55,17 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_score") }}
 
+      - name: token_usage
+        description: |
+          {{ doc("deel_wiki_conversation_content__token_usage") }}
+
       - name: is_reviewed
         description: |
           {{ doc("deel_wiki_conversation_content__reviewed") }}
+
+      - name: is_answered_question
+        description: |
+          {{ doc("deel_wiki_conversation_content__answered_question") }}
 
       - name: user_id
         description: |
