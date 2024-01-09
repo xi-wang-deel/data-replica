@@ -32,7 +32,7 @@ with final as (
         feedback_close_time,
         token_usage,
         {{ get_gpt_token_price("gpt_type") }} as cost_per_1k_token,
-        {{ get_gpt_token_price("gpt_type") }}*div0(token_usage,1000) as cost_per_query,
+        {{ get_gpt_token_price("gpt_type") }} * div0(token_usage, 1000) as cost_per_query,
 
         -- Booleans
         reviewed as is_reviewed,
