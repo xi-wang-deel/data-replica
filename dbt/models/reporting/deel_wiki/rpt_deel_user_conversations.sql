@@ -31,7 +31,7 @@ with final as (
         cc.feedback_score,
         cc.token_usage,
         cc.cost_per_1k_token,
-        cc.cost_per_query
+        cc.cost_per_query,
 
         -- Booleans
         cc.is_reviewed,
