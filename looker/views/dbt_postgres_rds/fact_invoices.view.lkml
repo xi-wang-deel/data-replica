@@ -1716,6 +1716,7 @@ view: fact_invoices {
 
   measure: sum_mediated_payment {
     type: number
+    description: "This field is calculated as the sum of Remediated before payment + Remediated after payment fields."
     sql:${count_remediated_before_payment} + ${count_remediated_after_payment};;
     drill_fields: [invoice_error_remediation_detail*]
   }
