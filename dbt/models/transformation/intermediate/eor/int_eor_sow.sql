@@ -56,6 +56,7 @@ select
     sow.eor_management_fee_usd,
     sow.notice_period_after_probation,
     sow.notice_period_during_probation,
+    sow.work_hours_per_week,
 
     -- Booleans
     sow.is_initial,
@@ -85,8 +86,9 @@ select
     sow.amended_items_for_legal_review,
 
     -- Custom
-    row_number() over(partition by sow.eor_contract_id order by sow.created_at asc) as amendments_order,
-    iff(row_number() over(partition by sow.eor_contract_id order by sow.created_at desc) = 1 and amendments_order != 1, true, false) as is_last_amendment,
+    row_number() over (partition by sow.eor_contract_id order by sow.created_at asc) as amendments_order,
+    iff(row_number() over (partition by sow.eor_contract_id order by sow.created_at desc) = 1 and amendments_order != 1, true, false)
+        as is_last_amendment,
     iff(datediff('day', sow.created_at, current_date()) > 30, ' 30 days +', to_char(sow.created_at, 'yyyy-mm-dd')) as created_date_category,
     iff(sow.is_initial = false, concat('https://admin.deel.network/eor/', sow.eor_sow_id, '/amendment'), null) as amendment_admin_link,
     datediff(minute, sow.updated_at, current_timestamp()) / 60 as hours_since_last_sow_update,
@@ -98,19 +100,40 @@ select
     iff(sow.created_at < c.deel_countersign_ea_at, true, false) as is_amendment_pre_ea_countersignature,
 
     -- Custom processing times
-    iff(sow.sent_to_client_at < sow.client_signed_at, datediff(minute, sow.sent_to_client_at, sow.client_signed_at) / 60, null) as time_amendment_sent_to_client_to_signed_by_client_hours,
-    iff(sow.sent_to_employee_at < sow.employee_signed_at, datediff(minute, sow.sent_to_employee_at, sow.employee_signed_at) / 60, null) as time_amendment_sent_to_employee_to_signed_by_employee_hours,
-    iff(sow.created_at < coalesce(sow.eor_client_signed_at, current_timestamp()), datediff(minute, sow.created_at, coalesce(sow.eor_client_signed_at, current_timestamp())) / 60, null) as total_processing_time_hours,
-    coalesce(total_processing_time_hours, 0) - coalesce(time_amendment_sent_to_client_to_signed_by_client_hours, 0) - coalesce(time_amendment_sent_to_employee_to_signed_by_employee_hours, 0) as deel_processing_time_hours,
+    iff(sow.sent_to_client_at < sow.client_signed_at, datediff(minute, sow.sent_to_client_at, sow.client_signed_at) / 60, null)
+        as time_amendment_sent_to_client_to_signed_by_client_hours,
+    iff(sow.sent_to_employee_at < sow.employee_signed_at, datediff(minute, sow.sent_to_employee_at, sow.employee_signed_at) / 60, null)
+        as time_amendment_sent_to_employee_to_signed_by_employee_hours,
+    iff(
+        sow.created_at < coalesce(sow.eor_client_signed_at, current_timestamp()),
+        datediff(minute, sow.created_at, coalesce(sow.eor_client_signed_at, current_timestamp())) / 60,
+        null
+    ) as total_processing_time_hours,
+    coalesce(total_processing_time_hours, 0)
+    - coalesce(time_amendment_sent_to_client_to_signed_by_client_hours, 0)
+    - coalesce(time_amendment_sent_to_employee_to_signed_by_employee_hours, 0) as deel_processing_time_hours,
 
     -- Custom processing times excluding weekends
-    iff(sow.sent_to_client_at < sow.client_signed_at, {{ datediff_hours_excluding_weekends('sow.sent_to_client_at', 'sow.client_signed_at') }}, null) as time_amendment_sent_to_client_to_signed_by_client_business_hours,
-    iff(sow.sent_to_employee_at < sow.employee_signed_at, {{ datediff_hours_excluding_weekends('sow.sent_to_employee_at', 'sow.employee_signed_at') }}, null) as time_amendment_sent_to_employee_to_signed_by_employee_business_hours,
-    iff(sow.created_at < coalesce(sow.eor_client_signed_at, current_timestamp()), {{ datediff_hours_excluding_weekends('sow.created_at', 'countersinged_at_or_now') }}, null) as total_processing_time_business_hours,
-    coalesce(total_processing_time_business_hours, 0) - coalesce(time_amendment_sent_to_client_to_signed_by_client_business_hours, 0) - coalesce(time_amendment_sent_to_employee_to_signed_by_employee_business_hours, 0) as deel_processing_time_business_hours
+    iff(sow.sent_to_client_at < sow.client_signed_at, {{ datediff_hours_excluding_weekends('sow.sent_to_client_at', 'sow.client_signed_at') }}, null)
+        as time_amendment_sent_to_client_to_signed_by_client_business_hours,
+    iff(
+        sow.sent_to_employee_at < sow.employee_signed_at,
+        {{ datediff_hours_excluding_weekends('sow.sent_to_employee_at', 'sow.employee_signed_at') }},
+        null
+    )
+        as time_amendment_sent_to_employee_to_signed_by_employee_business_hours,
+    iff(
+        sow.created_at < coalesce(sow.eor_client_signed_at, current_timestamp()),
+        {{ datediff_hours_excluding_weekends('sow.created_at', 'countersinged_at_or_now') }},
+        null
+    )
+        as total_processing_time_business_hours,
+    coalesce(total_processing_time_business_hours, 0)
+    - coalesce(time_amendment_sent_to_client_to_signed_by_client_business_hours, 0)
+    - coalesce(time_amendment_sent_to_employee_to_signed_by_employee_business_hours, 0) as deel_processing_time_business_hours
 
 from
-    {{ ref('stg_deel_public_eor__eor_sow') }} sow
-left join {{ ref('stg_deel_public__users') }} u on u.user_id = sow.actioned_by
-left join {{ ref('stg_deel_public__profile') }} p on p.profile_id = sow.requested_by
-left join {{ ref('base_eor_contracts') }} c on c.eor_contract_id = sow.eor_contract_id
+    {{ ref('stg_deel_public_eor__eor_sow') }} as sow
+    left join {{ ref('stg_deel_public__users') }} as u on sow.actioned_by = u.user_id
+    left join {{ ref('stg_deel_public__profile') }} as p on sow.requested_by = p.profile_id
+    left join {{ ref('base_eor_contracts') }} as c on sow.eor_contract_id = c.eor_contract_id
