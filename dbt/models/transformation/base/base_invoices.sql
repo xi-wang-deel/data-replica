@@ -102,16 +102,17 @@ base_team_without_team_id as (
 
 -- These are the so-called NetX terms
 -- We need the full history of these terms to know which payment terms were active ever
-active_organization_payment_terms as (
+-- Ultimately, we want the payment term data for when the payment term was most recently ACTIVE (could be currently, or some time in the past)
+most_recent_active_organization_payment_terms as (
     select
-        organization_payment_terms_id,
+        id as organization_payment_terms_id,
         organization_id,
-        netx_description,
-        netx_type,
-        netx_days_until_payment_due
-    from {{ ref('stg_deel_public__organization_payment_terms') }}
+        description as netx_description,
+        type as netx_type,
+        days_until_payment_due as netx_days_until_payment_due
+    from {{ ref('deel_public__organization_payment_terms_snapshot') }}
     where
-        netx_status = 'ACTIVE'
+        status = 'ACTIVE'
         and netx_type != 'NA'
     qualify row_number() over (partition by organization_payment_terms_id order by dbt_valid_from desc) = 1
 ),
@@ -509,9 +510,9 @@ final as (
         coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
 
         -- Fields related to NetX payment terms
-        aopt.netx_description,
-        aopt.netx_type,
-        aopt.netx_days_until_payment_due,
+        mraopt.netx_description,
+        mraopt.netx_type,
+        mraopt.netx_days_until_payment_due,
         case when i.organization_payment_terms_id is not null then i.due_date end as netx_due_date,
 
         -- Early Payout Fields
@@ -660,8 +661,8 @@ final as (
             on i.invoice_id = cnm.invoice_id
 
         -- NetX terms
-        left join active_organization_payment_terms as aopt
-            on i.organization_payment_terms_id = aopt.organization_payment_terms_id
+        left join most_recent_active_organization_payment_terms as mraopt
+            on i.organization_payment_terms_id = mraopt.organization_payment_terms_id
 
         -- Early Payout Join
         left join early_payout_transaction as t

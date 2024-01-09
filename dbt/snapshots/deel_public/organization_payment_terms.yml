@@ -3,13 +3,17 @@ version: 2
 snapshots:
   - name: deel_public__organization_payment_terms_snapshot
     description: |
-      Data Owner: Daniel Horvath
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in
 
+      Model Description:
       This snapshot is for tracking historical logs from our deel_public.organization_payment_terms data source in PostgreSQL.
-
       Tracking the changes of the organization payment terms allowing to receive a payment from them days after the money is released to their contractors.
+      Note, there is a uniqueness constraint on organization_id + status for status = 'ACTIVE', for currently active records.
+      Thus, an organization can have only one ACTIVE record, but can have many OUTDATED active records.
 
     columns:
       - name: id
@@ -27,6 +31,10 @@ snapshots:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization_payment_terms__organization_id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null and status = 'ACTIVE'"
+          - not_null
 
       - name: description
         description: |
@@ -59,3 +67,21 @@ snapshots:
       - name: deleted_at
         description: |
           {{ doc("deel_public_organization_payment_terms__deleted_at") }}
+
+      - name: dbt_scd_id
+        description: |
+          {{ doc("deel_public_organization_payment_terms__dbt_scd_id") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("deel_public_organization_payment_terms__dbt_updated_at") }}
+
+      - name: dbt_valid_from
+        description: |
+          {{ doc("deel_public_organization_payment_terms__dbt_valid_from") }}
+
+      - name: dbt_valid_to
+        description: |
+          {{ doc("deel_public_organization_payment_terms__dbt_valid_to") }}
+
+

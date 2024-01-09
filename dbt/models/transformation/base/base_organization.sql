@@ -32,11 +32,7 @@ active_organization_payment_terms as (
         netx_status,
         netx_days_until_payment_due
     from {{ ref('stg_deel_public__organization_payment_terms') }}
-    where true
-    -- Only filter for the currently active payment terms,
-    -- it must only return a unique record for each organization
-    and netx_status = 'ACTIVE'
-    and dbt_valid_to is null
+    where netx_status = 'ACTIVE'
 ),
 
 legal_entities_per_org as (
