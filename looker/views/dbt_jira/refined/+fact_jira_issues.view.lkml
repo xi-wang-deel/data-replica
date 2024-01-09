@@ -2143,6 +2143,30 @@ measure: count_cs_dev_tickets {
     description: "Counts when status in ('Visa To Do', 'Solved', 'Done')"
   }
 
+################################
+#  Data Team MEASURES     #
+################################
+
+  measure: total_hours_spent_on_ticket {
+    group_label: "Data Team"
+    label: "Total Hours spent on ticket"
+    type: sum
+    value_format: "0.0"
+    sql: round(${TABLE}.timespent_on_ticket/60/60,1) ;;
+    description: "How much time the assignee spent working on this ticket in hours"
+    drill_fields: [issue_detail*]
+  }
+
+
+  measure: average_hours_spent_on_ticket {
+    group_label: "Data Team"
+    label: "Average Hours spent on ticket"
+    type: average
+    value_format: "0.0"
+    sql: round(${TABLE}.timespent_on_ticket/60/60,1) ;;
+    description: "How much time the assignee spent working on this ticket in hours on average per ticket"
+    drill_fields: [issue_detail*]
+  }
 
 #}
 

@@ -3197,5 +3197,40 @@ dimension_group: sla_start_timer{
                   Business Owner: Roman Kowalski"
   }
 
+#####################################
+#  Data Team DIMENSIONS  #
+#####################################
+
+  dimension: data_stakeholder_team {
+    type: string
+    label: "Stakeholder Team"
+    group_label: "Data Team"
+    sql: ${TABLE}.data_stakeholder_team ;;
+    description: "Which is the stakeholder for which this tickets was created for
+                  Service Desk: Data & Analytics  - 
+                  label: Stakeholder Team
+                  Source: JIRA  -customfield_14114- 
+                  Business Owner: Penko Atanaschev."
+  }
+
+  dimension: data_action_taken {
+    type: string
+    label: "Action taken"
+    group_label: "Data Team"
+    sql: ${TABLE}.data_action_taken ;;
+    description: "What was the main action/outcome that was done in this ticket
+                  Service Desk: Data & Analytics  - 
+                  label: Actions Taken -
+                  Source: JIRA  -customfield_14115- 
+                  Business Owner: Penko Atanaschev."
+  }
+
+  dimension: has_linked_dr_issues {
+    type: yesno
+    label: "Has Data Issue Linked"
+    group_label: "Data Team"
+    sql: ${TABLE}.has_linked_dr_issues ;;
+    description: "If the epic/ticket has any Data ticket linked"
+  }
 
 }
