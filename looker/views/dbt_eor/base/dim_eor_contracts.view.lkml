@@ -1701,6 +1701,11 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: sow_work_hours_per_week {
+    type: number
+    sql: ${TABLE}."SOW_WORK_HOURS_PER_WEEK" ;;
+  }
+
   dimension: sow_notice_period_during_probation {
     type: number
     sql: ${TABLE}.sow_notice_period_during_probation ;;
