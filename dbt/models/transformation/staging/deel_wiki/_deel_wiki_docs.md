@@ -57,11 +57,11 @@ Time to close the feedback
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__token_usage %}
-Number of token used to answer the question; prices are calculated per 1000 tokens (ref: https://openai.com/pricing)
+Number of total token used to answer the question; prices are calculated per 1000 tokens. Token usages can be split into input, output and routing tokens. Currently, the split is not tracked. (ref: https://openai.com/pricing)
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__cost_per_1k_token %}
-Cost per 1000 tokens (ref: https://openai.com/pricing)
+Cost per 1000 tokens - currently using input price; however, the actual cost is different between input and out tokens used (ref: https://openai.com/pricing)
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__cost_per_query %}
