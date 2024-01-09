@@ -651,3 +651,16 @@ named_value_format: duration_hours {
 named_value_format: duration_days {
   value_format: "0.0 \" d\""
 }
+
+explore: rpt_pcc_by_payroll_cycle {
+  label: "PCC Payroll Cycles"
+  view_label: "» PCC Payroll Cycles"
+  description: "Payroll Control Center's payroll cycle and their metrics"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_pcc_by_payroll_cycle.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+}
