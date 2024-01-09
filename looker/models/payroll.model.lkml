@@ -548,6 +548,13 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
   }
 
+  join: rpt_payroll_recurring_items_category {
+    view_label: "Recurring Items Category"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${rpt_payroll_recurring_items_category.payroll_event_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {
@@ -625,6 +632,11 @@ explore: fact_pcc_tasks {
     relationship: many_to_one
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+}
+
+explore: rpt_payroll_efficiency {
+  label: "Core Payroll Efficiency"
+  description: "Core Payroll efficiency metrics tracked on a monthly basis"
 
 }
 
