@@ -94,6 +94,7 @@ select
     opportunities.onboarding_journey_types,
     opportunities.main_value,
     opportunities.main_challenge,
+    opportunities.qualifying_source_type,
 
     -- Booleans
     opportunities.is_won,

@@ -46,9 +46,7 @@ select
     prospects.utm_place,
     prospects.referrer,
     prospects.salesforce_campaign_name,
-    prospects.lead_source,
     prospects.lead_source_category,
-    prospects.lead_source_details,
     prospects.lead_source_assets,
     prospects.prospect_status,
     prospects.prospect_country_name,
@@ -63,6 +61,7 @@ select
     opportunities.opportunity_type,
     opportunities.stage_name,
     opportunities.product_code_list,
+    opportunities.qualifying_source_type,
 
     -- Numerics
     prospects.days_since_last_touch,

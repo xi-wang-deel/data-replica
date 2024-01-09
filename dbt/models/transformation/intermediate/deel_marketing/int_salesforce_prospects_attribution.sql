@@ -104,10 +104,12 @@ final as (
 
         -- Sources
         prospect_email,
-        lead_source,
-        lead_source_category,
-        lead_source_details,
-        lead_source_assets,
+        case
+            when lead_source_category is null then null
+            when lead_source_category in ('Inbound-Marketing', 'Inbound-Product') then 'Marketing Direct'
+            else 'Marketing Influenced'
+        end as lead_source_category,
+        iff(lead_source_assets in ('Demo', 'Content Download'), lead_source_assets, null) as lead_source_assets,
         touchpoint_source,
         touchpoint_category,
         salesforce_campaign_name,

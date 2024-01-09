@@ -301,6 +301,12 @@ The date of when the opportunity was converted into a Sales Qualified Stage
 The date of when the opportunity was closed (with any outcome)
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__qualifying_source_type %}
+The last source that drives opportunity to be sales qualified. It is stamped by RevOps team. 
+It is used by marketing team to identify marketing generated SQOs and marketing assisted SQOs.
+If qualifying_source_type = Inbound, opp is marketing generated SQO.
+{% enddocs %}
+
 
 # stg_salesforce_deel__users_daily
 
