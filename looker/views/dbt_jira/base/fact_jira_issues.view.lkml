@@ -2982,76 +2982,14 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
     }
 
-  dimension: opsf_simplesat_id {
-    type: string
-    label: "Simplesat ID"
-    group_label: "OPS Feedback"
-    sql: ${TABLE}.opsf_simplesat_id ;;
-    description: "POST Project: Simplesat ID  -
-                  Source: JIRA customfield_12944 -
-                  Business Owner: Jaafar Al Tell"
-    }
-
-  dimension: opsf_nps_issue_type {
-    type: string
-    label: "NPS Issue Type"
-    group_label: "OPS Feedback"
-    sql: ${TABLE}.opsf_nps_issue_type ;;
-    description: "POST Project: NPS Issue Type  -
-                  Source: JIRA customfield_12942 -
-                  Business Owner: Jaafar Al Tell"
-    }
-
-  dimension: opsf_nps_score {
-    type: string
-    label: "NPS Score"
-    group_label: "OPS Feedback"
-    sql: ${TABLE}.opsf_nps_score ;;
-    description: "POST Project: NPS Score  -
-                  Source: JIRA customfield_12943 -
-                  Business Owner: Jaafar Al Tell"
-
-    }
-
-  dimension: opsf_nps_status {
-    type: string
-    label: "NPS Status"
-    group_label: "OPS Feedback"
-    sql: ${TABLE}.opsf_nps_status ;;
-    description: "POST Project: NPS Status  -
-                  Source: JIRA customfield_12948 -
-                  Business Owner: Jaafar Al Tell"
-    }
-
-  dimension: opsf_nps_user_comment {
-    type: string
-    label: "NPS User Comment"
-    group_label: "OPS Feedback"
-    sql: ${TABLE}.opsf_nps_user_comment ;;
-    description: "POST Project: NPS User Comment  -
-                  Source: JIRA customfield_12945 -
-                  Business Owner: Jaafar Al Tell"
-    }
-
-  dimension: opsf_nps_user_turned_promoter {
-    type: string
-    label: "NPS User Turned Promoter?"
-    group_label: "OPS Feedback"
-    sql: ${TABLE}.opsf_nps_user_turned_promoter ;;
-    description: "POST OPS Feedback Project: NPS User Turned Promoter -
-                  label: NPS User Turned Promoter -
-                  Source: JIRA  -customfield_14242 -
-                  Business Owner: Jaafar Al Tell."
-  }
-
   dimension: opsf_client_name {
     type: string
     label: "Client Name"
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_client_name ;;
     description: "POST Project: Client Name  -
-                  Source: JIRA customfield_10577 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_10577 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_customer_email {
@@ -3070,8 +3008,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_client_segment ;;
     description: "POST Project: Client Segment  -
-                  Source: JIRA customfield_13699 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_13699 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_issue_category {
@@ -3080,8 +3018,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_issue_category ;;
     description: "POST Project: Issue Category  -
-                  Source: JIRA customfield_13167 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_13167 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_arr {
@@ -3090,8 +3028,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_arr ;;
     description: "POST Project: ARR  -
-                  Source: JIRA customfield_12196 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_12196 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_org_id {
@@ -3100,8 +3038,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_org_id ;;
     description: "POST Project: Org ID  -
-                  Source: JIRA customfield_12837 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_12837 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_admin_org_link {
@@ -3110,8 +3048,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_admin_org_link ;;
     description: "POST Project: Admin Organization Link  -
-                  Source: JIRA customfield_12869 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_12869 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_account_owner_manager {
@@ -3120,8 +3058,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_account_owner_manager ;;
     description: "POST Project: Account Owner/Manager  -
-                  Source: JIRA customfield_13706 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_13706 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_vitally_note_link {
@@ -3130,8 +3068,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_vitally_note_link ;;
     description: "POST Project: Vitally Note Link  -
-                  Source: JIRA customfield_13708 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_13708 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_escalation_outcome {
@@ -3140,8 +3078,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_escalation_outcome ;;
     description: "POST Project: Escalation Outcome  -
-                  Source: JIRA customfield_13753 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_13753 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_employee_full_name {
@@ -3150,8 +3088,8 @@ dimension_group: sla_start_timer{
     group_label: "OPS Feedback"
     sql: ${TABLE}.opsf_employee_full_name ;;
     description: "POST Project: Employee Full Name  -
-                  Source: JIRA customfield_10513 -
-                  Business Owner: Jaafar Al Tell"
+    Source: JIRA customfield_10513 -
+    Business Owner: Jaafar Al Tell"
   }
 
   dimension: opsf_driver {
@@ -3163,6 +3101,300 @@ dimension_group: sla_start_timer{
     Source: JIRA customfield_14167 -
     Business Owner: Jaafar Al Tell"
   }
+
+  dimension: opsf_simplesat_id {
+    type: string
+    label: "Simplesat ID"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_simplesat_id ;;
+    description: "POST Project: Simplesat ID  -
+                  Source: JIRA customfield_12944 -
+                  Business Owner: Jaafar Al Tell"
+    }
+
+  dimension: opsf_nps_issue_type {
+    type: string
+    label: "NPS Issue Type"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_issue_type ;;
+    description: "POST Project: NPS Issue Type  -
+                  Source: JIRA customfield_12942 -
+                  Business Owner: Jaafar Al Tell"
+    }
+
+  dimension: opsf_nps_score {
+    type: string
+    label: "NPS Score"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_score ;;
+    description: "POST Project: NPS Score  -
+                  Source: JIRA customfield_12943 -
+                  Business Owner: Jaafar Al Tell"
+
+    }
+
+  dimension: opsf_nps_status {
+    type: string
+    label: "NPS Status"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_status ;;
+    description: "POST Project: NPS Status  -
+                  Source: JIRA customfield_12948 -
+                  Business Owner: Jaafar Al Tell"
+    }
+
+  dimension: opsf_nps_user_comment {
+    type: string
+    label: "NPS User Comment"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_user_comment ;;
+    description: "POST Project: NPS User Comment  -
+                  Source: JIRA customfield_12945 -
+                  Business Owner: Jaafar Al Tell"
+    }
+
+  dimension: opsf_nps_user_turned_promoter {
+    type: string
+    label: "NPS User Turned Promoter?"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_user_turned_promoter ;;
+    description: "POST OPS Feedback Project: NPS User Turned Promoter -
+                  label: NPS User Turned Promoter -
+                  Source: JIRA  -customfield_14242 -
+                  Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: is_opsf_nps_ai_response_related_to_phone_support {
+    type: yesno
+    label: "NPS Related to Phone Support?"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.is_opsf_nps_ai_response_related_to_phone_support = 'Y' ;;
+    description: "POST OPS Feedback Project: NPS Is Related to Phone Support? -
+                  label: NPS Is Related to Phone Support? -
+                  Source: JIRA  -customfield_14291 -
+                  Business Owner: jesuloluwa@deel.com."
+  }
+
+  dimension: opsf_nps_first_call_result {
+    type: string
+    label: "NPS 1st Call Result"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_first_call_result ;;
+    description: "POST OPS Feedback Project: NPS 1st Call Result -
+                  label: NPS 1st Call Result -
+                  Source: JIRA  -customfield_14286 -
+                  Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_nps_first_email_result {
+    type: string
+    label: "NPS 1st Email Result"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_first_email_result ;;
+    description: "POST OPS Feedback Project: NPS 1st Email Result -
+                  label: NPS 1st Email Result -
+                  Source: JIRA  -customfield_14287 -
+                  Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_nps_second_call_result {
+    type: string
+    label: "NPS 2nd Call Result"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.opsf_nps_second_call_result ;;
+    description: "POST OPS Feedback Project: NPS 2nd Call Result -
+                  label: NPS 2nd Call Result -
+                  Source: JIRA  -customfield_14288 -
+                  Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_type {
+    type: string
+    label: "Fast Lane Type"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_type ;;
+    description: "POST OPS Feedback Project: Support Fast Lane Type -
+    label: Support Fast Lane Type -
+    Source: JIRA  -customfield_14244 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_reason {
+    type: string
+    label: "Fast Lane Reason"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_reason ;;
+    description: "POST OPS Feedback Project: Support Fast Lane Reason -
+    label: Support Fast Lane Reason -
+    Source: JIRA  -customfield_14207 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_request_type {
+    type: string
+    label: "Fast Lane Request Type"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_request_type ;;
+    description: "POST OPS Feedback Project: Support Fast Lane Request Type -
+    label: Support Fast Lane Request Type -
+    Source: JIRA  -customfield_14234 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_link {
+    type: string
+    label: "Fast Lane Link"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_link ;;
+    description: "POST OPS Feedback Project: Support Fast Lane Link -
+    label: Support Fast Lane Link -
+    Source: JIRA  -customfield_12842 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_customer_email {
+    type: string
+    label: "Fast Lane Customer Email"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_customer_email ;;
+    description: "POST OPS Feedback Project: Support Fast Lane Customer Email -
+    label: Support Fast Lane Customer Email -
+    Source: JIRA  -customfield_10761 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_awaiting_action_from {
+    type: string
+    label: "Fast Lane Awaiting Action From:"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_awaiting_action_from ;;
+    description: "POST OPS Feedback Project: Support Fast Lane Awaiting Action From -
+    label: Support Fast Lane Customer Email -
+    Source: JIRA  -customfield_14243 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_decline_reason {
+    type: string
+    label: "Fast Lane Decline Reason"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_decline_reason ;;
+    description: "POST OPS Feedback Project: Support Fast Lane Decline Reason -
+    label: Support Fast Lane Decline Reason -
+    Source: JIRA  -customfield_14237 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_what_happened {
+    type: string
+    label: "Fast Lane What Happened?"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_what_happened ;;
+    description: "POST OPS Feedback Project: Support Fast Lane What Happened? -
+    label: Support Fast Lane  What Happened? -
+    Source: JIRA  -customfield_14248 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_what_went_wrong {
+    type: string
+    label: "Fast Lane What went Wrong?"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_what_went_wrong ;;
+    description: "POST OPS Feedback Project: Support Fast Lane What Went Wrong? -
+    label: Support Fast Lane What went wrong? -
+    Source: JIRA  -customfield_10978 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_support_fast_lane_rc_contributor {
+    type: string
+    label: "Fast Lane R&C Contributor"
+    group_label: "OPS Feedback - Support Fast Lane"
+    sql: ${TABLE}.opsf_support_fast_lane_rc_contributor ;;
+    description: "POST OPS Feedback Project: Support Fast Lane R&C Contributor -
+    label: Support Fast Lane R&C Contributor -
+    Source: JIRA  -customfield_14236 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_gtm_fast_lane_customer_type {
+    type: string
+    label: "Fast Lane Customer Type"
+    group_label: "OPS Feedback - GTM Fast Lane"
+    sql: ${TABLE}.opsf_gtm_fast_lane_customer_type ;;
+    description: "POST OPS Feedback Project: GTM Fast Lane Customer Type -
+    label: GTM Fast Lane Customer Type -
+    Source: JIRA  -customfield_14238 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_gtm_fast_lane_question_topic {
+    type: string
+    label: "Fast Lane Question Topic"
+    group_label: "OPS Feedback - GTM Fast Lane"
+    sql: ${TABLE}.opsf_gtm_fast_lane_question_topic ;;
+    description: "POST OPS Feedback Project: GTM Fast Lane Question Topic -
+    label: GTM Fast Lane Question Topic -
+    Source: JIRA  -customfield_14239 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_gtm_fast_lane_salesforce_stage {
+    type: string
+    label: "Fast Lane Salesforce Stage"
+    group_label: "OPS Feedback - GTM Fast Lane"
+    sql: ${TABLE}.opsf_gtm_fast_lane_salesforce_stage ;;
+    description: "POST OPS Feedback Project: GTM Fast Lane Salesforce Stage -
+    label: GTM Fast Lane Salesforce Stage -
+    Source: JIRA  -customfield_14240 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_company_trust_status_category {
+    type: string
+    label: "Company Trust JIRA Status Category"
+    group_label: "OPS Feedback - Company Trust"
+    sql: ${TABLE}.opsf_company_trust_status_category ;;
+    description: "POST OPS Feedback Project: Company Trust JIRA Status Category -
+    label: Company Trust JIRA Status Category -
+    Source: JIRA  -customfield_14246 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_company_trust_customer_joined_date {
+    type: date
+    label: "Company Trust Customer Joined Date"
+    group_label: "OPS Feedback - Company Trust"
+    sql: ${TABLE}.opsf_company_trust_customer_joined_date ;;
+    description: "POST OPS Feedback Project: Company Trust Customer Joined Date -
+    label: Company Trust Customer Joined Date -
+    Source: JIRA  -customfield_14247 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_company_trust_customer_escalation_topic {
+    type: string
+    label: "Company Trust Escalation Topic"
+    group_label: "OPS Feedback - Company Trust"
+    sql: ${TABLE}.opsf_company_trust_escalation_topic ;;
+    description: "POST OPS Feedback Project: Company Trust Escalation Topic -
+    label: Company Trust Escalation Topic -
+    Source: JIRA  -customfield_14249 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_company_trust_severity {
+    type: string
+    label: "Company Trust Severity"
+    group_label: "OPS Feedback - Company Trust"
+    sql: ${TABLE}.opsf_company_trust_severity ;;
+    description: "POST OPS Feedback Project: Company Trust Severity -
+    label: Company Trust Severity -
+    Source: JIRA  -customfield_14250 -
+    Business Owner: Jaafar Al Tell."
+  }
+
 
 #####################################
 #  Payroll Service Desk DIMENSIONS  #
@@ -3207,9 +3439,9 @@ dimension_group: sla_start_timer{
     group_label: "Data Team"
     sql: ${TABLE}.data_stakeholder_team ;;
     description: "Which is the stakeholder for which this tickets was created for
-                  Service Desk: Data & Analytics  - 
+                  Service Desk: Data & Analytics  -
                   label: Stakeholder Team
-                  Source: JIRA  -customfield_14114- 
+                  Source: JIRA  -customfield_14114-
                   Business Owner: Penko Atanaschev."
   }
 
@@ -3219,9 +3451,9 @@ dimension_group: sla_start_timer{
     group_label: "Data Team"
     sql: ${TABLE}.data_action_taken ;;
     description: "What was the main action/outcome that was done in this ticket
-                  Service Desk: Data & Analytics  - 
+                  Service Desk: Data & Analytics  -
                   label: Actions Taken -
-                  Source: JIRA  -customfield_14115- 
+                  Source: JIRA  -customfield_14115-
                   Business Owner: Penko Atanaschev."
   }
 

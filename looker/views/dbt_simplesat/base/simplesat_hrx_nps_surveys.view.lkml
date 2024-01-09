@@ -186,6 +186,17 @@ view: simplesat_hrx_nps_surveys {
     description: "Yes if customer changed sentiments between NPS Surveys. Flags if a customer changed their sentiment from Positive to Negative/Neutral or from Negative/Neutral to Positive"
   }
 
+  dimension: is_opsf_nps_ai_response_related_to_phone_support {
+    type: yesno
+    label: "NPS Related to Phone Suppoer?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.is_opsf_nps_ai_response_related_to_phone_support ;;
+    description: "POST OPS Feedback Project: NPS Is Related to Phone Support? -
+                label: NPS Is Related to Phone Support? -
+                Source: JIRA  -customfield_14291 -
+                Business Owner: jakub.lupa@deel.com."
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
