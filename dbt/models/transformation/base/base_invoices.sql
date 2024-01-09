@@ -317,6 +317,32 @@ contract_po_number as (
     group by 1
 ),
 
+-- cte to check if an invoice has a management fee or severance accrual line item
+eor_invoice_line_item_check as (
+    select
+        invoice_id,
+        max(coalesce(trim(description) ilike '%severance accrual%', false)) as is_severance_accrual,
+        max(coalesce(type = 'management_fee', false)) as is_management_fee,
+        round(sum(case when trim(description) ilike '%severance accrual%' then total end), 2) as severance_accrual_amount,
+        round(sum(case when type = 'management_fee' then total end), 2) as management_fee_amount
+    from {{ ref('stg_deel_public__hourly_report') }}
+    group by all
+),
+
+credit_note_matching as (
+    select
+        i.invoice_id,
+        i.amount,
+        elic.severance_accrual_amount,
+        elic.management_fee_amount,
+        coalesce(round(abs(i.amount), 0) = round(elic.severance_accrual_amount, 0), false) as does_credit_note_amount_match_severance_accrual,
+        coalesce(round(abs(i.amount), 0) = round(elic.management_fee_amount, 0), false) as does_credit_note_amount_match_mgmt_fee
+    from invoices as i
+        left join eor_invoice_line_item_check as elic
+            on i.refund_for = elic.invoice_id
+    where i.type = 'CREDIT_NOTE'
+),
+
 final as (
     select
         i.invoice_id,
@@ -415,11 +441,26 @@ final as (
         i.fx_fees_params,
         i.created_at,
         i.updated_at,
+
+        -- Flags for Line Items on Invoice
+        lic.is_severance_accrual,
+        lic.is_management_fee,
+        lic.severance_accrual_amount,
+        lic.management_fee_amount,
+
+        -- Booleans for matching line items to credit notes
+        cnm.does_credit_note_amount_match_severance_accrual,
+        cnm.does_credit_note_amount_match_mgmt_fee,
+
+        -- Refund Fields
         i.refund_for,
+        'https://admin.deel.network/invoices/single/' || i.refund_for as refunded_invoice_admin_dash_link,
         case
             when i.amount = abs(refund.amount) then true
         end as is_full_refund,
         refund.type as refunded_invoice_type,
+
+        -- Pro Rata Fields
         prc.pro_rata,
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
 
@@ -609,6 +650,14 @@ final as (
         -- Refunded invoice flag
         left join invoices as refund
             on i.refund_for = refund.invoice_id
+
+        -- Line Item Check
+        left join eor_invoice_line_item_check as lic
+            on i.invoice_id = lic.invoice_id
+
+        -- Matching line items to credit notes
+        left join credit_note_matching as cnm
+            on i.invoice_id = cnm.invoice_id
 
         -- NetX terms
         left join active_organization_payment_terms as aopt

@@ -844,6 +844,43 @@ view: fact_invoices {
     sql: ${TABLE}."REFUNDED_INVOICE_TYPE" ;;
   }
 
+  dimension: refunded_invoice_admin_dash_link {
+    type: string
+    sql: ${TABLE}."REFUNDED_INVOICE_ADMIN_DASH_LINK" ;;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
+  dimension: has_severance_accrual {
+    type: yesno
+    group_label: "Fields for EOR Invoice Error Reporting"
+    description: "Boolean for if Invoice has a Severance Accrual line item"
+    sql: ${TABLE}."IS_SEVERANCE_ACCRUAL" ;;
+  }
+
+  dimension: has_management_fee {
+    type: yesno
+    group_label: "Fields for EOR Invoice Error Reporting"
+    description: "Boolean for if Invoice has a Management Fee line item"
+    sql: ${TABLE}."IS_MANAGEMENT_FEE" ;;
+  }
+
+  dimension: severance_accrual_amount {
+    type: number
+    group_label: "Fields for EOR Invoice Error Reporting"
+    description: "Numeric for the severance accrual amount on that invoice"
+    sql: ${TABLE}."SEVERANCE_ACCRUAL_AMOUNT" ;;
+  }
+
+  dimension: management_fee_amount {
+    type: number
+    group_label: "Fields for EOR Invoice Error Reporting"
+    description: "Numeric for the management fee amount on that invoice"
+    sql: ${TABLE}."MANAGEMENT_FEE_AMOUNT" ;;
+  }
+
   dimension: credit_reason {
     type: string
     description: "Text field for why the invoice was credited"
@@ -1244,6 +1281,16 @@ view: fact_invoices {
   # CUSTOM DIMENSIONS #
   #####################
 
+  dimension: does_credit_note_amount_match_severance_accrual {
+  type: yesno
+  sql: ${TABLE}."DOES_CREDIT_NOTE_AMOUNT_MATCH_SEVERANCE_ACCRUAL";;
+  }
+
+  dimension: does_credit_note_amount_match_mgmt_fee {
+    type: yesno
+    sql: ${TABLE}."DOES_CREDIT_NOTE_AMOUNT_MATCH_MGMT_FEE";;
+  }
+
   dimension: was_remediated_before_payment {
     type: yesno
     sql:
@@ -1265,6 +1312,8 @@ view: fact_invoices {
             and ${refunded_invoice_type} = 'PAYMENT'
             and ${is_parent_invoice} = FALSE
             and ${admin_invoice_cycle_type} = 'cycle'
+            and ${does_credit_note_amount_match_severance_accrual} = false
+            and ${does_credit_note_amount_match_mgmt_fee} = false
           then true else false end ;;
   }
 
@@ -1466,15 +1515,22 @@ view: fact_invoices {
   set: invoice_error_remediation_detail {
     fields: [
       invoice_id,
+      organization_id,
       admin_dash_link,
       fact_contracts.admin_dash_link,
+      refunded_invoice_admin_dash_link,
+      does_credit_note_amount_match_severance_accrual,
+      does_credit_note_amount_match_mgmt_fee,
+      was_remediated_before_payment,
+      was_remediated_after_payment,
+      amount,
+      amount_usd,
       issued_date,
       paid_date,
       type,
       status,
       credit_reason,
-      skipped_reason,
-      amount_usd]
+      skipped_reason]
   }
 
   ################
@@ -1654,7 +1710,7 @@ view: fact_invoices {
   measure: count_remediated_after_payment {
     type: count_distinct
     filters: [was_remediated_after_payment: "Yes"]
-    sql:${invoice_id} ;;
+    sql:${refund_for} ;;
     drill_fields: [invoice_error_remediation_detail*]
   }
 
