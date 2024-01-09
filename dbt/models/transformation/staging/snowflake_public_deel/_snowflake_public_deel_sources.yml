@@ -1,6 +1,15 @@
 version: 2
 
 sources:
+  - name: snowflake_org_usage
+    database: snowflake
+    schema: organization_usage
+    tables:
+      - name: usage_in_currency_daily
+      - name: remaining_balance_daily
+      - name: contract_items
+      - name: warehouse_metering_history
+
   - name: public
     database: RAW
     tables:

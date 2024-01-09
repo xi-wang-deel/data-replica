@@ -1,0 +1,42 @@
+-- stg_fivetran_deel__usage_mar_destination_history.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'fivetran_deel',
+    tags = ['daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['destination_id' , 'measured_month', 'destination_name']) }} as unique_key,
+
+        -- Strings
+        destination_id,
+        destination_name,
+
+        -- Numerics
+        credits_spent,
+        dollars_spent,
+        free_monthly_active_rows,
+        paid_monthly_active_rows,
+        total_monthly_active_rows,
+        credits_spent_per_million_mar,
+        mar_per_credit_spent,
+        amount_spent_per_million_mar,
+        mar_per_amount_spent,
+
+        -- Booleans
+
+        -- Dates
+        measured_month
+        -- Timestamp
+        -- Semi-structured data
+
+    from {{ source('fivetran_log_fivetran_platform', 'fivetran_platform__usage_mar_destination_history') }}
+)
+
+select *
+from final
