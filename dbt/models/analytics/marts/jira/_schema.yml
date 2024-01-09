@@ -1093,30 +1093,6 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__opsf_program") }}
 
-        - name: opsf_simplesat_id
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_simplesat_id") }}
-
-        - name: opsf_nps_issue_type
-          description: |
-            {{doc("int_jira_deel_issues__opsf_nps_issue_type") }}
-
-        - name: opsf_nps_score
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_score") }}
-
-        - name: opsf_nps_status
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_status") }}
-
-        - name: opsf_nps_user_comment
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_user_comment") }}
-
-        - name: opsf_nps_user_turned_promoter
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_user_turned_promoter") }}
-
         - name: opsf_client_name
           description: |
             {{ doc("int_jira_deel_issues__opsf_client_name") }}
@@ -1160,6 +1136,114 @@ models:
         - name: opsf_employee_full_name
           description: |
             {{ doc("int_jira_deel_issues__opsf_employee_full_name") }}
+
+        - name: opsf_simplesat_id
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_simplesat_id") }}
+
+        - name: opsf_nps_issue_type
+          description: |
+            {{doc("int_jira_deel_issues__opsf_nps_issue_type") }}
+
+        - name: opsf_nps_score
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_score") }}
+
+        - name: opsf_nps_status
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_status") }}
+
+        - name: opsf_nps_user_comment
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_user_comment") }}
+
+        - name: opsf_nps_user_turned_promoter
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_user_turned_promoter") }}
+
+        - name: is_opsf_nps_ai_response_related_to_phone_support
+          description: |
+            {{ doc("int_jira_deel_issues__is_opsf_nps_ai_response_related_to_phone_support") }}
+
+        - name: opsf_nps_first_call_result
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_first_call_result") }}
+
+        - name: opsf_nps_first_email_result
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_first_email_result") }}
+
+        - name: opsf_nps_second_call_result
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_nps_second_call_result") }}
+
+        - name: opsf_support_fast_lane_type
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_type") }}
+
+        - name: opsf_support_fast_lane_reason
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_reason") }}        
+
+        - name: opsf_support_fast_lane_request_type
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_request_type") }}      
+
+        - name: opsf_support_fast_lane_link
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_link") }}   
+
+        - name: opsf_support_fast_lane_customer_email
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_customer_email") }}   
+
+        - name: opsf_support_fast_lane_awaiting_action_from
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_awaiting_action_from") }}   
+
+        - name: opsf_support_fast_lane_decline_reason
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}  
+
+        - name: opsf_support_fast_lane_what_happened
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_happened") }}   
+
+        - name: opsf_support_fast_lane_what_went_wrong
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_went_wrong") }} 
+
+        - name: opsf_support_fast_lane_rc_contributor
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_rc_contributor") }} 
+
+        - name: opsf_gtm_fast_lane_customer_type
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_customer_type") }} 
+
+        - name: opsf_gtm_fast_lane_question_topic
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_question_topic") }} 
+
+        - name: opsf_gtm_fast_lane_salesforce_stage
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_salesforce_stage") }} 
+
+        - name: opsf_company_trust_status_category
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_company_trust_status_category") }} 
+
+        - name: opsf_company_trust_customer_joined_date
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_company_trust_customer_joined_date") }} 
+
+        - name: opsf_company_trust_escalation_topic
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_company_trust_escalation_topic") }} 
+
+        - name: opsf_company_trust_severity
+          description: |
+            {{ doc("int_jira_deel_issues__opsf_company_trust_severity") }} 
 
         - name: psd_payroll_root_cause
           description: |
