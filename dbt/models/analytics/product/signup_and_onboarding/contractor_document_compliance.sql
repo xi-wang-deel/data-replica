@@ -11,11 +11,11 @@
 
 with requirement_spine as (
     select *
-    from {{ ref('int_contractor_document_requirement_spine') }} as rs
+    from {{ ref('int_contractor_document_requirement_spine') }}
     where
-        rs.is_optional = false
-        and rs.is_active_now = true
-    qualify row_number() over (partition by rs.contract_requirement_id, rs.profile_id order by rs.contract_created_at desc) = 1
+        required_type in ('REQUIRED_NOW', 'REQUIRED_CAN_SUBMIT_LATER')
+        and is_active_now = true
+    qualify row_number() over (partition by contract_requirement_id, profile_id order by contract_created_at desc) = 1
 ),
 
 signup_and_onboarding as (
@@ -40,7 +40,7 @@ withdrawal_first_paid_at as (
     from
         profiles as dp
         inner join {{ ref('withdrawals') }} as w
-            on w.withdrawer_profile_id = dp.profile_id
+            on dp.profile_id = w.withdrawer_profile_id
     where w.status = 'paid'
     group by 1
 ),
@@ -60,9 +60,9 @@ int_contractor_document_requirement_spine as (
     from
         requirement_spine as rs
         left join signup_and_onboarding as so
-            on so.profile_id = rs.profile_id
+            on rs.profile_id = so.profile_id
         left join withdrawal_first_paid_at as w
-            on w.contractor_profile_id = rs.profile_id
+            on rs.profile_id = w.contractor_profile_id
     group by 1, 2, 3
 ),
 
@@ -74,8 +74,10 @@ final as (
         rs.count_requirements,
         rs.count_documents_uploaded,
         rs.count_requirements = rs.count_documents_uploaded as has_met_requirements,
-        coalesce(has_met_requirements = true and rs.onboarding_completed_datetime > last_file_uploaded_at, false) as has_met_requirements_before_onboarding_completed,
-        coalesce(has_met_requirements = true and rs.first_withdrawal_paid_at > last_file_uploaded_at, false) as has_met_requirements_before_first_withdrawal,
+        coalesce(has_met_requirements = true and rs.onboarding_completed_datetime > last_file_uploaded_at, false)
+            as has_met_requirements_before_onboarding_completed,
+        coalesce(has_met_requirements = true and rs.first_withdrawal_paid_at > last_file_uploaded_at, false)
+            as has_met_requirements_before_first_withdrawal,
         rs.last_file_uploaded_at,
         rs.last_file_approved_at,
         rs.onboarding_completed_datetime,
