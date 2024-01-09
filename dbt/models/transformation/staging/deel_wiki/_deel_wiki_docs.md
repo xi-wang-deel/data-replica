@@ -60,6 +60,14 @@ Time to close the feedback
 Number of token used to answer the question; prices are calculated per 1000 tokens (ref: https://openai.com/pricing)
 {% enddocs %}
 
+{% docs deel_wiki_conversation_content__cost_per_1k_token %}
+Cost per 1000 tokens (ref: https://openai.com/pricing)
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__cost_per_query %}
+Cost per query based on cost per 1000 tokens X token usage
+{% enddocs %}
+
 {% docs deel_wiki_conversation_content__reviewed %}
 Whether the feedback is reviewed
 {% enddocs %}
