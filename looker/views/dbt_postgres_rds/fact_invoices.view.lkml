@@ -1312,6 +1312,7 @@ view: fact_invoices {
             and ${refunded_invoice_type} = 'PAYMENT'
             and ${is_parent_invoice} = FALSE
             and ${admin_invoice_cycle_type} = 'cycle'
+            and ${credit_reason} is not null
             and ${does_credit_note_amount_match_severance_accrual} = false
             and ${does_credit_note_amount_match_mgmt_fee} = false
           then true else false end ;;
