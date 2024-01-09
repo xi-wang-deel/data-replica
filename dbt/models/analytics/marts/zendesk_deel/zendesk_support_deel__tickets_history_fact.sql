@@ -30,7 +30,7 @@ select
         when
             tfh.field_name = 'assignee_id'
             and tfh.group_assigned_category in (
-                'L1 Support'
+                'L1 Support', 'L2 Support'
             )
             then tfh.value
     end) as number_of_cx_distinct_assignees,
@@ -39,7 +39,7 @@ select
         when
             tfh.field_name = 'group_id'
             and tfh.group_assigned_category in (
-                'L1 Support'
+                'L1 Support', 'L2 Support'
             )
             then tfh.value
     end) as number_of_cx_distinct_groups,

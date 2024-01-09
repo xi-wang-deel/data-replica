@@ -64,7 +64,8 @@ with final as (
         tic.custom_agent_resolution,
         tic.custom_other_feedback,
         tic.custom_agent_csat_followup,
-        tic.custom_agent_csat_score,
+        iff(split_part(tic.custom_agent_csat_score, 'agent_csat_', 2) = '', null, split_part(tic.custom_agent_csat_score, 'agent_csat_', 2))
+            as custom_agent_csat_score,
         tic.custom_deel_cs_csat_score,
         tic.custom_agent_empathy_score,
         tic.custom_domain,
