@@ -59,7 +59,7 @@ Type of the reconciliation. It has 4 options (i) one invoice one transaction (ii
 {% enddocs %}
 
 {% docs fintech_margin_payin__fintech_invoice_payment_status %}
-Gives more granularity to the invoice_status, it uses the fintech_revenue_reconciliation to define each new status. It Creates a new status for: fully paid, overpaid, major underpaid, underpaid and unpaid
+Gives more granularity to the invoice_status, it uses the fintech_cost_reconciliation to define each new status. It Creates a new status for: fully paid, overpaid, major underpaid, underpaid and unpaid
 {% enddocs %}
 
 {% docs fintech_margin_payin__payment_currency %}

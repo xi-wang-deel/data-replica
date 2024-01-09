@@ -44,9 +44,14 @@ with balances as (
             false
         ) as diffs_1_2_3_less_than_1000, --this column checks if in the past 3 days the the account had at least 1 balance_diff smaller than 1k
         min(
-            iff(bd.closing_balance_local_currency is null and bd.balance_at < current_date() and (bd.balance_at <= ta.closing_date or ta.closing_date is null) and bd.balance_at > ta.opening_date,
+            iff(
+                bd.closing_balance_local_currency is null
+                and bd.balance_at < current_date()
+                and (bd.balance_at <= ta.closing_date or ta.closing_date is null)
+                and bd.balance_at > ta.opening_date,
                 bd.balance_at,
-                null)
+                null
+            )
         ) as first_missing_balance_at
     from
         {{ ref('fact_treasury_account_balance_diffs') }} as bd
@@ -138,18 +143,18 @@ first_and_last_balances as (
         first_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as first_balance,
         last_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as last_balance,
         case
-            when ta.opening_date::date <= '2021-01-01' then 'not_applicable'
+            when ta.opening_date::date <= '2020-12-31' or first_balance is null then 'not_applicable'
             when first_balance = 0 then 'first_balance_ok'
             else 'first_balance_not_ok'
         end as first_balance_type,
         case
-            when ta.closing_date is null then 'not_applicable'
+            when ta.closing_date is null or ta.closing_date::date <= '2020-12-31' or last_balance is null then 'not_applicable'
             when last_balance = 0 then 'last_balance_ok'
             else 'last_balance_not_ok'
         end as last_balance_type
-    from {{ ref('fact_last_treasury_balance_per_day') }} as last_balance
-        left join {{ ref('dim_treasury_account') }} as ta
-            on last_balance.financial_account_id = ta.financial_account_id
+    from {{ ref('dim_treasury_account') }} as ta
+        left join {{ ref('fact_last_treasury_balance_per_day') }} as last_balance
+            on ta.financial_account_id = last_balance.financial_account_id
 ),
 
 financial_account_locks as (
