@@ -1714,6 +1714,12 @@ view: fact_invoices {
     drill_fields: [invoice_error_remediation_detail*]
   }
 
+  measure: sum_mediated_payment {
+    type: number
+    sql:${count_remediated_before_payment} + ${count_remediated_after_payment};;
+    drill_fields: [invoice_error_remediation_detail*]
+  }
+
   measure: count_on_time_netx_invoices {
     type: count_distinct
     sql: case when ${money_received_time} < ${due_date_time} then ${invoice_id} end ;;
