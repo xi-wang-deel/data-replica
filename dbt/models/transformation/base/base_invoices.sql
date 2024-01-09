@@ -344,6 +344,18 @@ credit_note_matching as (
     where i.type = 'CREDIT_NOTE'
 ),
 
+-- sequencing books data for constructing document label id string
+most_recent_sequencing_books as (
+    select
+        invoice_id,
+        max(sequencing_book_index) as sequencing_book_index,
+        max_by(year, sequencing_book_index) as year,
+        max_by(output_prefix, sequencing_book_index) as output_prefix
+    from {{ ref('stg_deel_public__sequencing_books') }}
+    where prefix = 'INV'
+    group by 1
+),
+
 final as (
     select
         i.invoice_id,
@@ -464,6 +476,7 @@ final as (
         -- Pro Rata Fields
         prc.pro_rata,
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
+        books.output_prefix || '-' || books.year || '-' || books.sequencing_book_index as invoice_pdf_document_label,
 
         -- Deel Fees Contract Oid Fields
         rci.transformed_contract_oid,
@@ -625,6 +638,8 @@ final as (
             on i.team_id = root.team_id
         left join invoice_amt_conversion as iac
             on i.invoice_id = iac.invoice_id
+        left join most_recent_sequencing_books as books
+            on i.invoice_id = books.invoice_id
 
         -- Due dates
         left join parent_invoice_due_dates as pidd

@@ -95,6 +95,7 @@ with final as (
         invoices.admin_invoice_cycle_type,
         invoices.pro_rata,
         invoices.pro_rata_percentage,
+        invoices.invoice_pdf_document_label,
         invoices.due_date,
         invoices.first_due_date,
         invoices.last_due_date,
