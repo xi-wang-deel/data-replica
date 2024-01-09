@@ -16,7 +16,7 @@ with events_base_table as (
 
 csat_events as (
     select
-        coalesce(_session_id::string, session_id::string) as _session_id,
+        coalesce(_session_id::string, amplitude_id::string, session_id::string) as _session_id,
         agent_email,
         iff(event_area = 'App', 'Chat', event_area) as channel,
         category as csat_category,
