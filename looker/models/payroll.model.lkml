@@ -663,4 +663,12 @@ explore: rpt_pcc_by_payroll_cycle {
     relationship: one_to_one
     sql_on: ${rpt_pcc_by_payroll_cycle.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
 }
