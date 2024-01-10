@@ -453,6 +453,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."ADJUSTMENT_COUNT" ;;
   }
 
+    dimension: expense_count {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EXPENSE_COUNT" ;;
+  }
+
   ################# MEASURES ##################
 
   measure: overall_payments_oshd_tickets {
@@ -886,6 +892,13 @@ measure: overall_contractors_active {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${adjustment_count}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+    measure: chatload_per_expenses {
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${expense_count}, 0) ;;
     drill_fields: [issue_details*]
   }
 

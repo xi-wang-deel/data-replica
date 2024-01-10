@@ -201,7 +201,8 @@ eor_adjustments as (
     select
 
         date_trunc('month', er.created_at) as month,
-        count(er.adjustment_request_id) as adjustment_count
+        count(er.adjustment_request_id) as adjustment_count,
+        count(distinct case when er.payroll_report_column_system_name = 'EXPENSE' then er.adjustment_request_id end) as expense_count
 
     from {{ ref('eor_adjustment_requests') }} as er
     where
@@ -255,6 +256,7 @@ select
     c.total_active_clients,
     d.total_active_contractors,
     ea.adjustment_count,
+    ea.expense_count,
     f.count_total_terminations,
     f.count_regular_terminations,
     f.count_resignations,
