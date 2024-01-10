@@ -230,7 +230,7 @@ msa_first_client_signature_date as (
         dim_team.organization_id,
         min(a.client_signed_at) as msa_client_first_signature_timestamp
     from {{ ref('stg_deel_public_eor__eor_addons') }} as a
-        left join analytics.dbt_postgres_rds.dim_team
+        left join {{ ref('dim_team') }}
             on a.client_team_id = dim_team.team_id
     where
         a.addon_type = 'MSA'

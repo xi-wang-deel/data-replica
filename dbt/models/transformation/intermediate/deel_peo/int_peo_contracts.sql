@@ -244,7 +244,7 @@ onboarding_steps as (
 
     from
         base_contracts
-        left join transformation.deel_public.stg_deel_public__employee_onboarding_steps as onboarding_steps
+        left join {{ ref('stg_deel_public__employee_onboarding_steps') }} as onboarding_steps
             on base_contracts.deel_contract_id = onboarding_steps.contract_id
     group by 1
 ),

@@ -50,7 +50,7 @@ active_direct_employee_contracts as (
     select
         contractor_profile_id as profile_id,
         count(distinct contract_id) as num_active_direct_employee_contracts
-    from analytics.dbt_postgres_rds.fact_contracts
+    from {{ ref('fact_contracts') }}
     where
         contract_type = 'global_payroll'
     group by 1
@@ -60,7 +60,7 @@ active_hris_direct_employee_contracts as (
     select
         contractor_profile_id as profile_id,
         count(distinct contract_id) as num_active_hris_direct_employee_contracts
-    from analytics.dbt_postgres_rds.fact_contracts
+    from {{ ref('fact_contracts') }}
     where
         contract_type = 'hris_direct_employee'
     group by 1
