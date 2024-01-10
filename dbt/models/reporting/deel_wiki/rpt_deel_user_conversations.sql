@@ -35,7 +35,7 @@ with final as (
 
         -- Booleans
         cc.is_reviewed,
-        cc.is_answered_question,
+        cc.is_answered,
 
         -- Timestamps
         cc.created_at

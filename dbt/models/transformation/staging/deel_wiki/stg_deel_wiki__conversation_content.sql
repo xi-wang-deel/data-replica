@@ -69,7 +69,7 @@ with final as (
 
         -- Booleans
         reviewed as is_reviewed,
-        answered_question as is_answered_question,
+        answered_question as is_answered,
 
         -- Dates
 
