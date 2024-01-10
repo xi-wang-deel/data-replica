@@ -1299,6 +1299,7 @@ view: fact_invoices {
 
   dimension: was_remediated_before_payment {
     type: yesno
+    description: "Flag for invoices that were remediated before payment"
     sql:
          case
           when
@@ -1312,6 +1313,7 @@ view: fact_invoices {
 
   dimension: was_remediated_after_payment {
     type: yesno
+    description: "Flag for credit notes that were part of remediation after payment"
     sql:
          case
           when ${type} = 'CREDIT_NOTE'
@@ -1322,6 +1324,17 @@ view: fact_invoices {
             and ${does_credit_note_amount_match_severance_accrual} = false
             and ${does_credit_note_amount_match_mgmt_fee} = false
           then true else false end ;;
+  }
+
+  dimension: was_remediated_before_or_after_payment {
+    type: yesno
+    description: "Flag for invoices/credit notes that were remediated before OR after payment"
+    sql:
+         case
+          when ${was_remediated_before_payment} = TRUE
+            or ${was_remediated_after_payment} = TRUE
+          then true else false
+        end ;;
   }
 
   dimension: time_from_issued {
