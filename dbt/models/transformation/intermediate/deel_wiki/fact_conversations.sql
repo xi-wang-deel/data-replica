@@ -40,7 +40,7 @@
 
         -- Timestamps
         cc.feedback_opened_at,
-        cc.created_at
+        coalesce(cc.created_at, c.created_at) as created_at
 
     from {{ ref('stg_deel_wiki__conversations') }} as c
         left join {{ ref('stg_deel_wiki__conversation_content') }} as cc
