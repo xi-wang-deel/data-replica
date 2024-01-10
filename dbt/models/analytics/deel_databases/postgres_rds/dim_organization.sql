@@ -331,6 +331,8 @@ final as (
         datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,
+        base_organization.num_custom_documents,
+
         -- Equity Counts
         base_organization.count_equities,
         base_organization.count_profiles_w_equity,

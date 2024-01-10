@@ -258,6 +258,16 @@ trading_companies as (
         and organization_id is not null
 ),
 
+org_custom_documents as (
+    select
+        organization_id,
+        count(distinct worker_document_requirement_id) as num_custom_documents
+    from
+        {{ ref('stg_deel_public__worker_document_requirements') }}
+    group by
+        1
+),
+
 final as (
     select
         -- IDs
@@ -330,6 +340,7 @@ final as (
         equity.count_equities,
         equity.count_profiles_w_equity,
         salesforce_accounts.account_initial_mrr,
+        org_custom_documents.num_custom_documents,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -439,6 +450,8 @@ final as (
             on org.organization_id = equity.organization_id
         left join trading_companies as tc
             on tc.organization_id = org.organization_id
+        left join org_custom_documents
+            on org.organization_id = org_custom_documents.organization_id
 )
 
 select *

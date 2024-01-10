@@ -30,6 +30,7 @@ with visa_immigration_assessment_applications as (
         assessments.created_at as assess_created_at,
         assessments.id,
         applications.visa_application_id,
+        applications.agent_id,
         applications.status,
         applications.created_at,
         applications.updated_at
@@ -55,11 +56,11 @@ hours_to_complete_application as (
 hours_to_complete_final as (
     select
         id,
-        max(dbt_valid_from) as visa_application_decision_date,
+        min(dbt_valid_from) as visa_application_decision_date,
         max(hours_to_process_visa_application) as hours_to_process_visa_application
     from hours_to_complete_application
     where
-        status in ('DONE')
+        status in ('DONE', 'CANCELLED')
     group by 1
 ),
 
@@ -110,6 +111,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['assessment_applications.visa_application_id', 'public_contracts.contract_id']) }} as unique_key,
         assessment_applications.visa_application_id,
         assessment_applications.applicant_id,
+        assessment_applications.agent_id,
         assessment_applications.assess_created_at,
         eor_contracts.eor_contract_id,
         public_contracts.contract_id,

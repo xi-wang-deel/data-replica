@@ -17,71 +17,79 @@ with conversion as (
 
 background_checks_revenue as (
     select
-        tr.transaction_id,
-        inv.invoice_id,
-        inv.invoice_oid,
-        inv.root_invoice_id,
-        inv.contract_id,
-        inv.description,
-        trim(split_part(inv.description, 'for contract ', 2)) as real_contract_oid,
-        cs.contract_id as real_contract_id,
-        inv.profile_id,
-        coalesce(tr.team_id, inv.team_id) as team_id,
-        inv.organization_id,
-        coalesce(inv.paid_at, inv.money_received_at) as paid_at,
-        inv.issued_at,
-        inv.status,
-        tr.currency,
-        abs(tr.amount) as rev_amount,
-        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric (38, 8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric (38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric (38, 8) as fx_risk,
+        trans.transaction_id,
+        invoice.invoice_id,
+        invoice.invoice_oid,
+        invoice.root_invoice_id,
+        invoice.contract_id,
+        invoice.description,
+        trim(split_part(invoice.description, 'for contract ', 2)) as real_contract_oid,
+        contract.contract_id as real_contract_id,
+        invoice.profile_id,
+        coalesce(trans.team_id, invoice.team_id) as team_id,
+        invoice.organization_id,
+        coalesce(invoice.paid_at, invoice.money_received_at) as paid_at,
+        invoice.issued_at,
+        invoice.status,
+        trans.currency,
+        abs(trans.amount) as rev_amount,
+        coalesce(invoice.currency_rates['rates'][trans.currency], 1)::numeric(38, 8) as rate,
+        invoice.currency_rates['risks'][trans.currency]::numeric(38, 8) as fx_risks,
+        invoice.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
-       {{ ref('int_transactions') }} tr
-        join {{ ref('stg_deel_public__invoice') }} inv
-            on inv.invoice_id = tr.invoice_id
-        left join {{ ref('stg_deel_public__contract') }} cs
-            on cs.contract_oid = trim(split_part(inv.description, 'for contract ', 2))
+        {{ ref('int_transactions') }} as trans
+        inner join {{ ref('stg_deel_public__invoice') }} as invoice
+            on invoice.invoice_id = trans.invoice_id
+        left join {{ ref('stg_deel_public__contract') }} as contract
+            on contract.contract_oid = trim(split_part(invoice.description, 'for contract ', 2))
     where
-        tr.transaction_type = 'pay_out'
-        and (inv.is_paid = true
-            or (inv.status = 'processing'
-                and inv.paid_at is not null)
-            or (inv.processed_at is not null))
-        and inv.contract_id in (-230)
+        trans.transaction_type = 'pay_out'
+        and (
+            invoice.is_paid = true
+            or (
+                invoice.status = 'processing'
+                and invoice.paid_at is not null
+            )
+            or (invoice.processed_at is not null)
+        )
+        and invoice.contract_id in (-230, -243)
 ),
 
 final as (
     select
-        bc.transaction_id,
-        bc.invoice_id,
-        bc.invoice_oid,
-        bc.root_invoice_id,
-        bc.contract_id,
-        bc.real_contract_oid,
-        bc.description,
-        bc.profile_id,
-        bc.team_id,
-        bc.organization_id,
-        bc.paid_at,
-        bc.issued_at,
-        bc.status,
-        bc.currency,
+        background.transaction_id,
+        background.invoice_id,
+        background.invoice_oid,
+        background.root_invoice_id,
+        background.contract_id,
+        background.real_contract_oid,
+        background.description,
+        background.profile_id,
+        background.team_id,
+        background.organization_id,
+        background.paid_at,
+        background.issued_at,
+        background.status,
+        background.currency,
         'background checks' as type,
-        bc.rev_amount,
-        bc.rate,
-        bc.fx_risks,
-        bc.fx_risk,
-        bc._fx_rate,
-        c.fx_rate_from_forex,
-        iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate_from_forex, bc._fx_rate) as fx_rate,
-        bc.rev_amount / iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate_from_forex, bc._fx_rate) as amount_usd
+        background.rev_amount,
+        background.rate,
+        background.fx_risks,
+        background.fx_risk,
+        background._fx_rate,
+        convers.fx_rate_from_forex,
+        iff(background.currency not like 'USD%' and background.rate = 1, convers.fx_rate_from_forex, background._fx_rate) as fx_rate,
+        div0(
+            background.rev_amount,
+            iff(background.currency not like 'USD%' and background.rate = 1, convers.fx_rate_from_forex, background._fx_rate)
+        ) as amount_usd
     from
-        background_checks_revenue bc
-        left join conversion c
-            on bc.currency = c.to_currency
-            and bc.paid_at::date = c.conversion_date
+        background_checks_revenue as background
+        left join conversion as convers
+            on
+                background.currency = convers.to_currency
+                and background.paid_at::date = convers.conversion_date
     order by 1
 )
 
