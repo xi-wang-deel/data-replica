@@ -13,20 +13,22 @@ from airflow.utils.dates import days_ago
 from airflow.utils.task_group import TaskGroup
 # from airflow.jobs.base_job import BaseJob
 from airflow.models import (
-    # DagModel,
-    # DagRun,
+    DagBag,
+    DagModel,
+    DagRun,
     ImportError,
     Log,
-    # SlaMiss,
-    # RenderedTaskInstanceFields,
-    # TaskInstance,
-    # TaskReschedule,
+    SlaMiss,
+    RenderedTaskInstanceFields,
+    TaskInstance,
+    TaskReschedule,
     Variable,
-    # Trigger,
+    Trigger,
     XCom,
 )
 from airflow.operators.dummy import DummyOperator
-from datetime import datetime, timedelta
+from croniter import croniter
+from datetime import datetime, timedelta, time
 import dateutil.parser
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
@@ -61,15 +63,15 @@ ENABLE_DELETE = True
 # Defining a list of airflow objects to be cleaned
 OBJECTS_TO_CLEAN = [
     # {BaseJob,BaseJob.latest_heartbeat],
-    # [DagModel, DagModel.last_parsed_time],
-    # [DagRun, DagRun.execution_date],
-    # [ImportError, ImportError.timestamp],
-    # [Log, Log.dttm],
-    # [SlaMiss, SlaMiss.execution_date],
-    # [RenderedTaskInstanceFields, RenderedTaskInstanceFields.execution_date],
-    # [TaskInstance, TaskInstance.execution_date],
-    # [TaskReschedule, TaskReschedule.execution_date],
-    # [Trigger, Trigger.created_date],
+    [DagModel, DagModel.last_parsed_time],
+    [DagRun, DagRun.execution_date],
+    [ImportError, ImportError.timestamp],
+    [Log, Log.dttm],
+    [SlaMiss, SlaMiss.execution_date],
+    [RenderedTaskInstanceFields, RenderedTaskInstanceFields.execution_date],
+    [TaskInstance, TaskInstance.execution_date],
+    [TaskReschedule, TaskReschedule.execution_date],
+    [Trigger, Trigger.created_date],
     [XCom, XCom.execution_date],
 ]
 try:
@@ -169,6 +171,52 @@ print_configuration = PythonOperator(
 )
 
 
+def frequency_in_days(cron_schedule):
+    """
+    Calculate the number of days between two successive occurrences of a cron schedule.
+
+    Args:
+        cron_schedule (str): The cron schedule string.
+
+    Returns:
+        int: The number of days between two successive occurrences of the cron schedule.
+    """
+    if cron_schedule is None:
+        return None
+    start_date = datetime.combine(datetime.today(), time.min)
+
+    cron_1 = croniter(cron_schedule, start_date)
+    next_schedule_1 = cron_1.get_next(datetime)
+    cron_2 = croniter(cron_schedule, next_schedule_1)
+    next_schedule_2 = cron_2.get_next(datetime)
+    # using next_schedule_1 and next_schedule_2 to calculate the maximum days possible between scheduled runs
+    days_difference = (next_schedule_2 - next_schedule_1).days
+
+    return days_difference
+
+
+def dagrun_maxdate() -> dict:
+    """
+    get the time between two Dag run schedules in days, then multiply the DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS
+    variable, and use this to calculate the oldest date for each dagrun such that the will be at least
+    DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS number of dagruns after this date.
+    """
+    dag_bag = DagBag()
+
+    if not dag_bag.import_errors:
+        oldest_dagrun_date = {}
+        for dag_id, dag in dag_bag.dags.items():
+            schedule_interval = dag.schedule_interval if dag.schedule_interval else None
+            max_date = days_ago(DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS * (frequency_in_days(schedule_interval) or 0 + 1))
+            oldest_dagrun_date[dag_id] = max_date
+
+        return oldest_dagrun_date
+    else:
+        # Handle import errors, if any
+        print(f"Error loading DAGs: {dag_bag.import_errors}")
+        return None
+
+
 def cleanup_db_fn(**db_object):
     """"function to clean the airflow DB"""
     airflow_db_model = db_object["params"].get("airflow_db_model")
@@ -176,6 +224,20 @@ def cleanup_db_fn(**db_object):
 
     session = settings.Session()
     print("session: ", str(session))
+
+    if airflow_db_model.__name__ == "DagRun":
+        print("preparing to clean dagruns older than the date below for each dag")
+        for dag_id, max_date in dagrun_maxdate().items():
+            print(dag_id, max_date.strftime("%Y-%m-%d"))
+            query = session.query(airflow_db_model).filter(dag_id == dag_id, age_check_column <= max_date)
+
+        result = str(query.all())
+        print(result)
+        query.delete(synchronize_session=False)
+
+        session.commit()
+
+        return "OK"
 
     oldest_date = days_ago(int(Variable.get("max_metadb_storage_days", default_var=DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS)))
     print("oldest_date: ", oldest_date)
