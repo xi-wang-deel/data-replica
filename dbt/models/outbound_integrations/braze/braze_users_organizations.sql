@@ -13,9 +13,9 @@
 {% set properties = [
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
     'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'max_stage_name',
-    'main_poc_contact_email', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request',
-    'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date',
-    'first_shield_contractor_start_date', 'num_active_contracts'] %}
+    'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request', 'has_used_workflows',
+    'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date', 'first_shield_contractor_start_date',
+    'num_active_contracts', 'is_main_poc'] %}
 
 with organizations as (
     select * from {{ ref('dim_organization') }}
@@ -43,11 +43,6 @@ salesforce_accounts as (
 salesforce_opportunities as (
     select *
     from {{ ref('stg_salesforce_deel__opportunities') }}
-),
-
-salesforce_contacts as (
-    select *
-    from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
 contractor_contracts as (
@@ -109,8 +104,7 @@ salesforce as (
         salesforce_accounts.account_name as salesforce_account_name,
         salesforce_accounts.account_csm_segment,
         salesforce_accounts.owned_entities,
-        max(salesforce_opportunities.stage_name_ordered) as max_stage_name,
-        max(salesforce_contacts.email) as main_poc_contact_email
+        max(salesforce_opportunities.stage_name_ordered) as max_stage_name
     from
         salesforce_accounts
         left join salesforce_opportunities
@@ -118,8 +112,6 @@ salesforce as (
                 salesforce_accounts.account_id = salesforce_opportunities.account_id
                 and salesforce_opportunities.onboarding_journey_types = 'Deel HR - Drip Campaign'
                 and salesforce_opportunities.stage_name = 'Onboarding'
-        left join salesforce_contacts
-            on salesforce_opportunities.opportunity_main_poc_contact_id = salesforce_contacts.contact_id
     group by 1, 2, 3, 4
 ),
 
@@ -135,7 +127,6 @@ organization_properties as (
         salesforce.owned_entities,
         salesforce.account_csm_segment,
         salesforce.max_stage_name,
-        salesforce.main_poc_contact_email,
         organization_contracts.num_eors_last_30_days,
         eors_by_country.max_num_eors_by_country,
         time_off_requests.organization_id is not null as has_had_timeoff_request,
@@ -202,7 +193,6 @@ users_all_orgs as (
         coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
         coalesce(organization_properties.owned_entities, '') as owned_entities,
         coalesce(organization_properties.max_stage_name, '') as max_stage_name,
-        coalesce(organization_properties.main_poc_contact_email, '') as main_poc_contact_email,
         coalesce(organization_properties.num_eors_last_30_days, 0) as num_eors_last_30_days,
         coalesce(organization_properties.max_num_eors_by_country, 0) as max_num_eors_by_country,
         coalesce(contractor_contracts.num_active_contracts, 0) as num_active_contracts,
@@ -212,7 +202,9 @@ users_all_orgs as (
         coalesce(organization_properties.has_active_eor, false) as has_active_eor,
         organization_properties.first_contractor_start_date as first_contractor_start_date,
         organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
-        organization_properties.poc_profile_id is not null as is_main_poc
+        coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
+        (organization_properties.poc_profile_id is null and roles.profile_id is not null)
+        or is_main_poc as is_poc
     from
         profiles
         left join roles
@@ -220,7 +212,7 @@ users_all_orgs as (
         left join organization_properties
             on
                 roles.organization_id = organization_properties.organization_id
-                and profiles.profile_id = organization_properties.poc_profile_id
+                and roles.role = 'ORGANIZATION_ADMIN'
         left join contractor_contracts
             on profiles.profile_id = contractor_contracts.contractor_profile_id
     where
@@ -241,11 +233,13 @@ with_keys as (
     from users_all_orgs
 ),
 
+{% if is_incremental() %}
 -- Collect users that have already exist on Braze, possibly with other organizations
-existing_users as (
-    select distinct user_id
-    from {{ this }}
-),
+    existing_users as (
+        select distinct user_id
+        from {{ this }}
+    ),
+{% endif %}
 
 -- Compare all newly extracted values (in with_keys) to the last version of the table (old). For all properties X that
 -- have changed, we set a boolean value X_changed, to be used for building the JSON in the next step (in braze_users).
