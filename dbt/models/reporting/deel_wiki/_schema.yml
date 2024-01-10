@@ -73,7 +73,7 @@ models:
 
       - name: is_answered_question
         description: |
-          {{ doc("deel_wiki_conversation_content__answered_question") }}
+          {{ doc("deel_wiki_conversation_content__is_answered") }}
 
       - name: user_id
         description: |

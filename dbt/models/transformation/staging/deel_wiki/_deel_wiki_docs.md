@@ -72,7 +72,7 @@ Cost per query based on cost per 1000 tokens X token usage
 Whether the feedback is reviewed
 {% enddocs %}
 
-{% docs deel_wiki_conversation_content__answered_question %}
+{% docs deel_wiki_conversation_content__is_answered %}
 Whether the question is answered
 {% enddocs %}
 
