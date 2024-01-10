@@ -87,7 +87,7 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__reviewed") }}
 
-      - name: is_answered_question
+      - name: is_answered
         description: |
           {{ doc("deel_wiki_conversation_content__is_answered") }}
 
