@@ -299,6 +299,16 @@ eor_adjustments as (
 
 ),
 
+time_tracking as (
+
+    select
+        contract_id,
+        max(is_hourly) as is_hourly -- Should only have 1 value per contract, but the group by enforces uniqueness
+    from {{ ref('int_deel_time_tracking') }}
+    group by 1
+
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -451,6 +461,7 @@ final as (
         ec.cancellation_message,
         ec.is_employee_onboarding_delayed,
         ec.is_early_invoice_enabled,
+        tt.is_hourly,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
@@ -696,6 +707,8 @@ final as (
             on ec.employee_profile_id = lpn.profile_id
         left join redline_request as rr
             on ec.eor_contract_id = rr.eor_contract_id
+        left join time_tracking as tt
+            on ec.contract_id = tt.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 )
@@ -853,6 +866,7 @@ select
     is_ex_onhold,
     has_redline_request,
     is_early_invoice_enabled,
+    is_hourly,
 
     -- Dates
     created_at,

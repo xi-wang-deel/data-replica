@@ -876,6 +876,12 @@ view: dim_eor_contracts {
     description: "Flag indicating if early invoicing is enabled for the EOR contract. Flag is enabled at an organization-level."
   }
 
+  dimension: is_hourly {
+    type: yesno
+    sql: ${TABLE}.IS_HOURLY ;;
+    description: ""
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
