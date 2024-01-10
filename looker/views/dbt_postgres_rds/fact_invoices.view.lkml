@@ -186,6 +186,12 @@ view: fact_invoices {
     sql: ${TABLE}."FILENAME" ;;
   }
 
+  dimension: pdf_document_label {
+    description: "Document label ID that is found on the invoice PDF"
+    type: string
+    sql: ${TABLE}."INVOICE_PDF_DOCUMENT_LABEL" ;;
+  }
+
   dimension: po_number {
     label: "Purchase Order (PO)"
     description: "Purchase Order attached to the invoice, or PO number attached to the contract of the invoice, if the invoice PO does not exist"
