@@ -1,8 +1,7 @@
 -- new_amplitude_group_properties.sql
 
 {{ config(
-    materialized = 'incremental',
-    unique_key='profile_id',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'amplitude',
     tags = ['daily']
@@ -13,20 +12,10 @@ with profiles as (
     from {{ ref('dim_profile') }}
 ),
 
-organizations as (
-    select *
-    from {{ ref('dim_organization') }}
-    where first_payment_date is not null
-),
-
 contracts as (
     select *
     from {{ ref('int_contracts') }}
-    where
-        is_active_now
-        {% if is_incremental() %}
-            and created_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
-        {% endif %}
+    where is_active_now
 ),
 
 active_contractor_contracts as (
@@ -99,11 +88,6 @@ active_client_contracts as (
     amplitude_events_{{ column }} as (
         select distinct {{ column }}
         from {{ ref('int_amplitude_events') }}
-        where
-            user_id is not null
-            {% if is_incremental() %}
-                and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
-            {% endif %}
     ),
 {% endfor %}
 
@@ -126,10 +110,8 @@ final as (
             'num_active_client_contracts', active_client_contracts.num_active_client_contracts,
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id,
-            'deel_profile_id', profiles.profile_id,
-            'is_organization_churned', organizations.is_churn
-        ) as group_properties,
-        current_timestamp as updated_at
+            'deel_profile_id', profiles.profile_id
+        ) as group_properties
     from
         profiles
         left join active_contractor_contracts
@@ -174,10 +156,6 @@ final as (
                 profiles.profile_uuid = amplitude_events_employee_profile_id.employee_profile_id
                 and profiles.profile_type = 'contractor'
                 and profiles.is_employee = true
-        left join organizations
-            on
-                profiles.last_organization_id = organizations.organization_id
-                and profiles.profile_type = 'client'
     where
         amplitude_events_contractor_profile_id.contractor_profile_id is not null
         or amplitude_events_client_profile_id.client_profile_id is not null
