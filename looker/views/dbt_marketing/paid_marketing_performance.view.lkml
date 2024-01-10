@@ -376,6 +376,37 @@ view: paid_marketing_performance {
   }
 #}
 
+#calculate{
+  measure: num_platform_calculate_conversions {
+    hidden: yes
+    description: "Number of calculate conversions on our ads on ad platform pages"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_CALCULATE_CONVERSIONS" ;;
+  }
+
+  measure: num_platform_calculate_conversions_mtd {
+    hidden: yes
+    description: "Number of engagements with our ads on ad platform pages - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_CALCULATE_CONVERSIONS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_platform_calculate_conversions {
+    label: "# Calculate Conversion"
+    type: number
+    group_label: "Platform Metrics"
+    description: "Dynamic sum of platform calculate conversions. This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_calculate_conversions_mtd}
+      {% else %}
+        ${num_platform_calculate_conversions}
+      {% endif %};;
+  }
+#}
+
 #platform_form_submission{
   measure: num_platform_form_submissions {
     hidden: yes

@@ -110,6 +110,28 @@ custom_fields as (
     group by 1
 ),
 
+-- EQUITY
+equity_per_org as (
+    select distinct organization_id
+    from {{ ref('stg_deel_public__equity_enabled_organizations') }}
+    where is_enabled = true
+),
+
+--DEEL AI
+deel_ai_per_org as (
+    select
+        organization_id,
+        count(distinct case
+            when current_date() < created_at + interval '30 days' then conversation_id
+        end) as conversations_last_30_days,
+        count(distinct case
+            when current_date() < created_at + interval '90 days' then conversation_id
+        end) as conversations_last_90_days
+    from {{ ref('stg_deel_wiki__conversations') }}
+    where user_type = 'DEEL_USER'
+    group by 1
+),
+
 
 
 -----------------------------------------
@@ -421,6 +443,18 @@ aggregates as (
             when pct_active_workers_with_custom_field_value >= 0.1 then 'adopted'
         end as custom_field_usage_level,
 
+        -- Deel AI
+        coalesce(dapo.conversations_last_30_days, 0) as deel_ai_conversations_last_30_days,
+        coalesce(dapo.conversations_last_90_days, 0) as deel_ai_conversations_last_90_days,
+        'number of unique conversations with Deel AI; adopted = at least 5 conversations in the last 30 days or 15 conversations '
+        || ' in the last 90 days; early_adoption = at least one conversation in the last 90 days; no_adoption = 0 conversations'
+            as deel_ai_threshold_definition,
+        case
+            when deel_ai_conversations_last_30_days >= 5 or deel_ai_conversations_last_90_days >= 15 then 'adopted'
+            when deel_ai_conversations_last_90_days >= 1 then 'early_adoption'
+            when deel_ai_conversations_last_90_days = 0 then 'no_adoption'
+        end as deel_ai_usage_level,
+
 
         -- CONTRACT LEVEL FEATURES
         -- equipment - all contract types
@@ -492,6 +526,7 @@ aggregates as (
         '% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; adopted >=5%'
             as equity_threshold_definition,
         case
+            when epo.organization_id is not null then 'adopted'
             when pct_active_contracts_with_equity = 0 then 'no_adoption'
             when pct_active_contracts_with_equity < 0.05 then 'early_adoption'
             when pct_active_contracts_with_equity >= 0.05 then 'adopted'
@@ -552,6 +587,7 @@ aggregates as (
         iff(custom_field_usage_level = 'adopted', 1, 0) as points_feature_custom_field,
         iff(benefits_usage_level = 'adopted', 1, 0) as points_feature_benefits,
         iff(misclassification_assessment_usage_level = 'adopted', 1, 0) as points_feature_misclassification_assessment,
+        iff(deel_ai_usage_level = 'adopted', 1, 0) as points_feature_deel_ai,
 
         iff(active_gp_contracts > 0, 1, 0) as points_product_gp,
         iff(active_eor_contracts > 0, 1, 0) as points_product_eor,
@@ -585,7 +621,8 @@ aggregates as (
         + points_feature_time_off
         + points_feature_custom_field
         + points_feature_benefits
-        + points_feature_misclassification_assessment as feature_points,
+        + points_feature_misclassification_assessment
+        + points_feature_deel_ai as feature_points,
 
         points_product_gp
         + points_product_eor
@@ -629,6 +666,10 @@ aggregates as (
             on org.organization_id = rpo.organization_id
         left join custom_fields as cf
             on org.organization_id = cf.organization_id
+        left join equity_per_org as epo
+            on org.organization_id = epo.organization_id
+        left join deel_ai_per_org as dapo
+            on org.organization_id = dapo.organization_id
 
         -- PER CONTRACT CTEs
         left join aggregates_contract_level as acl
@@ -665,6 +706,7 @@ final as (
         custom_field_usage_level,
         benefits_usage_level,
         misclassification_assessment_usage_level,
+        deel_ai_usage_level,
 
         workflows_threshold_definition,
         org_chart_threshold_definition,
@@ -681,6 +723,7 @@ final as (
         custom_field_threshold_definition,
         benefits_threshold_definition,
         misclassification_assessment_threshold_definition,
+        deel_ai_threshold_definition,
 
         -- Numerics
         active_ic_contracts,
@@ -721,6 +764,8 @@ final as (
         active_workers_using_custom_fields_with_value,
         active_contracts_with_benefits,
         active_contracts_with_misclassification_assessment,
+        deel_ai_conversations_last_30_days,
+        deel_ai_conversations_last_90_days,
 
         pct_active_contracts_with_equipment,
         pct_active_contracts_with_autopay,
@@ -748,6 +793,7 @@ final as (
         points_feature_custom_field,
         points_feature_benefits,
         points_feature_misclassification_assessment,
+        points_feature_deel_ai,
 
         points_product_gp,
         points_product_eor,

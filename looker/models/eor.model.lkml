@@ -185,6 +185,12 @@ explore: eor_contracts_base {
     relationship: many_to_one
     sql_on: ${organization.id} = ${contract.organization_id} ;;
   }
+  join: organization_eor_deposit_rules {
+    view_label: "Organization Deposit Rules"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization_eor_deposit_rules.organization_id} = ${organization.id} ;;
+  }
 
   join: payrolls {
     from: fact_eor_payrolls

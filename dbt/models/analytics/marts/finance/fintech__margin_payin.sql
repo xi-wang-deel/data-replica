@@ -112,7 +112,7 @@ tms_base_table as (
         tmt.deel_platform_type,
         tmt.count_currency,
         tmt.count_financial_accounts,
-        sum(tmt.invoice_payment_amount) over (partition by tmt.deel_platform_id) as total_invoice_payment_amount,
+        sum(tmt.invoice_payment_amount) over (partition by tmt.deel_platform_id, tmt.deel_platform_type) as total_invoice_payment_amount,
         iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.invoice_payment_amount / total_invoice_payment_amount, 1) as transaction_ratio,
         /*
         for reconciliations deel_platform_type = 'InvoicePaymentTransaction' it's possible for a transaction to have more than 1 invoice.
@@ -231,7 +231,8 @@ final as (
         t.has_invoice_more_than_1_reconciliation,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
-        iff(i.is_parent_invoice = true, coalesce(ci.sum_child_invoice_amount = i.amount, false), true) as is_parent_child_amount_consistent,
+        iff(i.is_parent_invoice = true, coalesce(abs(ci.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
+            as is_parent_child_amount_consistent,
         -- Timestamps
         i.issued_at,
         i.paid_at,
@@ -274,11 +275,11 @@ select
     account_currency,
     client_payment_invoice_type,
     case
-        when is_paired_tms_transaction = false or fintech_revenue_reconciliation is null then 'unpaid'
-        when abs(fintech_revenue_reconciliation) <= 2 then 'fully paid'
-        when fintech_revenue_reconciliation > 10 then 'major underpaid'
-        when fintech_revenue_reconciliation > 2 then 'underpaid'
-        when fintech_revenue_reconciliation < -2 then 'overpaid'
+        when is_paired_tms_transaction = false or fintech_cost_reconciliation is null then 'unpaid'
+        when abs(fintech_cost_reconciliation) <= 2 then 'fully paid'
+        when fintech_cost_reconciliation > 10 then 'major underpaid'
+        when fintech_cost_reconciliation > 2 then 'underpaid'
+        when fintech_cost_reconciliation < -2 then 'overpaid'
     end as fintech_invoice_payment_status,
     -- Numerics
     amount,

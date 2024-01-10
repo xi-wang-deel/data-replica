@@ -548,6 +548,13 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
   }
 
+  join: rpt_payroll_recurring_items_category {
+    view_label: "Recurring Items Category"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${rpt_payroll_recurring_items_category.payroll_event_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {
@@ -565,7 +572,7 @@ explore: dim_gp_countries {
 
 explore: dim_gp_general_ledger {
   label: "GP General Ledger"
-  view_label: "GP General Ledger"
+  view_label: "» GP General Ledger"
   description: "Explorer to deep dive in GP GL templates created and published by entities"
 
   join: dim_gp_entities {
@@ -604,5 +611,56 @@ explore: rpt_payroll_cycle_quality_framework {
     type: left_outer
     relationship: many_to_one
     sql_on: ${rpt_payroll_cycle_quality_framework.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+explore: fact_pcc_tasks {
+  label: "PCC Tasks by Payroll Cycles"
+  view_label: "» PCC Tasks by Payroll Cycles"
+  description: "Payroll Control Center's tasks and their status"
+
+  join: fact_payroll_cycles {
+      view_label: "Payroll Cycles"
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${fact_pcc_tasks.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+explore: rpt_payroll_efficiency {
+  label: "Core Payroll Efficiency"
+  description: "Core Payroll efficiency metrics tracked on a monthly basis"
+
+}
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
+}
+
+explore: rpt_pcc_by_payroll_cycle {
+  label: "PCC Payroll Cycles"
+  view_label: "» PCC Payroll Cycles"
+  description: "Payroll Control Center's payroll cycle and their metrics"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_pcc_by_payroll_cycle.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 }

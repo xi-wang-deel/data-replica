@@ -1197,11 +1197,20 @@ explore: fact_payment_transactions {
 ##### Displaying all invoices ###### To be refactored later in a new invoices table in DBT
 
 explore: fact_invoices {
+  view_label: "All Invoices"
   join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+
+  join: credit_notes {
+    from: fact_invoices
+    view_label: "Credit Notes (Invoices)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_invoices.invoice_id} = ${credit_notes.refund_for} ;;
   }
 
   join: fact_contracts {

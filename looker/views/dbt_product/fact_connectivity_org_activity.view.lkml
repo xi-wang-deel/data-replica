@@ -113,6 +113,12 @@ view: fact_connectivity_org_activity {
     description: "List between commas all the different types of calendar integrations."
   }
 
+  dimension: equity_integrations {
+    type: string
+    sql: ${TABLE}."EQUITY_INTEGRATIONS" ;;
+    description: "List between commas all the different types of equity integrations."
+  }
+
   dimension: category_first_integration {
     type: string
     sql: ${TABLE}."CATEGORY_FIRST_INTEGRATION" ;;
@@ -177,6 +183,12 @@ view: fact_connectivity_org_activity {
     type: yesno
     sql: ${TABLE}."HAS_ACTIVE_CALENDAR_INTEGRATION" ;;
     description: "True if organization currently has 1+ calendar activated integration that is not deleted."
+  }
+
+  dimension: has_active_equity_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_EQUITY_INTEGRATION" ;;
+    description: "True if organization currently has 1+ equity activated integration that is not deleted."
   }
 
   # measures

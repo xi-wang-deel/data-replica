@@ -3,61 +3,54 @@ version: 2
 models:
   - name: stg_deel_public__organization_payment_terms
     description: |
-      Data Owner: Daniel Horvath, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in
 
+      Model Description:
+      Staging model for deel_public.organization_payment_terms
       Tracking the changes of the organization payment terms allowing to receive a payment from them days after the money is released to their contractors.
+      Note, there is a uniqueness constraint on organization_id + status for status = 'ACTIVE'.
+      Thus, an organization can have only one ACTIVE record, but can have many OUTDATED records.
 
     columns:
       - name: organization_payment_terms_id
         description: |
-          {{ doc("deel_public_organization_payment_terms__id") }}
+          {{ doc("stg_deel_public__organization_payment_terms__organization_payment_terms_id") }}
         tests:
-          - unique:
-              where: "netx_status = 'ACTIVE' and dbt_valid_to is null"
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_public_organization_payment_terms__updated_at") }}
+          - unique
+          - not_null
 
       - name: organization_id
         description: |
-          {{ doc("deel_public_organization_payment_terms__organization_id") }}
+          {{ doc("stg_deel_public__organization_payment_terms__organization_id") }}
         tests:
           - unique:
-              where: "netx_status = 'ACTIVE' and dbt_valid_to is null"
+              where: "netx_status = 'ACTIVE'"
+          - not_null
 
       - name: netx_description
         description: |
-          {{ doc("deel_public_organization_payment_terms__description") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_public_organization_payment_terms__created_at") }}
-
-      - name: netx_days_until_payment_due
-        description: |
-          {{ doc("deel_public_organization_payment_terms__days_until_payment_due") }}
+          {{ doc("stg_deel_public__organization_payment_terms__netx_description") }}
 
       - name: netx_type
         description: |
-          {{ doc("deel_public_organization_payment_terms__type") }}
+          {{ doc("stg_deel_public__organization_payment_terms__netx_type") }}
 
       - name: netx_status
         description: |
-          {{ doc("deel_public_organization_payment_terms__status") }}
+          {{ doc("stg_deel_public__organization_payment_terms__netx_status") }}
 
-      - name: _fivetran_deleted
+      - name: netx_days_until_payment_due
         description: |
-          {{ doc("deel_public_organization_payment_terms___fivetran_deleted") }}
+          {{ doc("stg_deel_public__organization_payment_terms__netx_days_until_payment_due") }}
 
-      - name: _fivetran_synced
+      - name: created_at
         description: |
-          {{ doc("deel_public_organization_payment_terms___fivetran_synced") }}
+          {{ doc("stg_deel_public__organization_payment_terms__created_at") }}
 
-      - name: deleted_at
+      - name: updated_at
         description: |
-          {{ doc("deel_public_organization_payment_terms__deleted_at") }}
+          {{ doc("stg_deel_public__organization_payment_terms__updated_at") }}

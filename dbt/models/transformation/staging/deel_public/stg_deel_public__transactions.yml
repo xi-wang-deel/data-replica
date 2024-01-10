@@ -12,6 +12,9 @@ models:
       Model Description:
       This model is for staging the records from the deel_public.transactions source.
       These are transactions within Deel, e.g. pay in to client balance, pay in to contractor balance, pay out to contract balance, etc.
+      
+      Note, these client transactions mentioned above are internal to Deel, and so are not shown to the client. 
+      The client balance shown to the client lives in public.client_balance_transactions.
 
     columns:
       - name: transaction_id

@@ -29,6 +29,11 @@ opportunities as (
         opportunity_type,
         stage_name,
         product_code_list,
+        case
+            when qualifying_source_type is null then null
+            when qualifying_source_type = 'Inbound' then 'Marketing Direct'
+            else 'Marketing Influenced'
+        end as qualifying_source_type,
         opportunity_created_at,
         sales_qualified_date,
         opportunity_close_date,
@@ -59,6 +64,7 @@ touchpoints_opportunities as (
         opportunities.opportunity_type,
         opportunities.stage_name,
         opportunities.product_code_list,
+        opportunities.qualifying_source_type,
         opportunities.opportunity_created_at,
         opportunities.sales_qualified,
         opportunities.closed_won,
@@ -124,6 +130,7 @@ final as (
         opportunity_type,
         stage_name,
         product_code_list,
+        qualifying_source_type,
 
         -- Numerics
         fifty_fifty_multiplier,

@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: fivetran_log
+    database: RAW
+    tables:
+      - name: account
+      - name: connector
+      - name: connector_type
+      - name: credits_used
+      - name: destination
+      - name: incremental_mar
+      - name: log
+      - name: resource_membership
+      - name: usage_cost
+
+
+  - name: fivetran_log_fivetran_platform
+    database: RAW
+    tables:
+      - name: fivetran_platform__mar_table_history
+      - name: fivetran_platform__usage_mar_destination_history
+      - name: fivetran_platform__connector_status
+      - name: fivetran_platform__audit_table

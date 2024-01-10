@@ -1,12 +1,12 @@
 """
 Archive History of Users, Roles, Grants,Warehouses and Queries by Warehouse
 """
-from datetime import datetime
 from datetime import timedelta
 
 import pendulum
 from airflow import DAG
 from airflow.models.baseoperator import chain
+from airflow.utils.dates import days_ago
 from airflow.utils.task_group import TaskGroup
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
@@ -17,9 +17,8 @@ DAG_ID = "snowflake_security"
 
 default_args = {
     "owner": OWNER,
-    "start_date": datetime(2023, 12, 19),
+    "start_date": days_ago(1),
     "tags": ["snowflake", "security"],
-    "schedule": "@daily",
     "retry_delay": timedelta(seconds=30),
     "depends_on_past": False,
     "catchup": False,
@@ -33,7 +32,14 @@ default_args = {
 }
 
 
-with DAG(DAG_ID, default_args=default_args, params=default_args["params"], max_active_runs=1, catchup=False) as dag:
+with DAG(
+    DAG_ID,
+    default_args=default_args,
+    params=default_args["params"],
+    max_active_runs=1,
+    catchup=False,
+    schedule_interval="@daily",
+) as dag:
     create_schema = SnowflakeOperator(
         task_id="create_schema",
         dag=dag,

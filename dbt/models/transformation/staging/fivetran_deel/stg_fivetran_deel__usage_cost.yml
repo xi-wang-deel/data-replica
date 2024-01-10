@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_fivetran_deel__usage_cost
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is for 
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null

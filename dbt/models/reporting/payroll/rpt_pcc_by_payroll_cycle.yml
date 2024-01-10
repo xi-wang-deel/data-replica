@@ -1,0 +1,60 @@
+version: 2
+
+models:
+
+  - name: rpt_pcc_by_payroll_cycle
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table is the reporting layer for Payroll Control Center activities aggregated by payroll cycle. 
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__payroll_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+
+      - name: count_automated_tasks
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_automated_tasks") }}
+
+      - name: count_tasks_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_tasks_completed") }}
+
+      - name: count_total_tasks
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_total_tasks") }}
+
+      - name: cycle_auto_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_auto_completed") }}
+
+      - name: cycle_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_completed") }}
+
+      - name: days_to_approve_payroll_packages
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_approve_payroll_packages") }}
+
+      - name: days_to_publish_payroll_packages
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_publish_payroll_packages") }}
+
+      - name: days_to_upload_g2n
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_upload_g2n") }}
+
+      - name: tasks_auto_completion_rate
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__tasks_auto_completion_rate") }}
+
+      - name: tasks_completion_rate
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__tasks_completion_rate") }}

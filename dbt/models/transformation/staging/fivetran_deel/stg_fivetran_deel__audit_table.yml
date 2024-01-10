@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stg_fivetran_deel__audit_table
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is for 
+

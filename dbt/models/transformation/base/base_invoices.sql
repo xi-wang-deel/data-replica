@@ -102,16 +102,17 @@ base_team_without_team_id as (
 
 -- These are the so-called NetX terms
 -- We need the full history of these terms to know which payment terms were active ever
-active_organization_payment_terms as (
+-- Ultimately, we want the payment term data for when the payment term was most recently ACTIVE (could be currently, or some time in the past)
+most_recent_active_organization_payment_terms as (
     select
-        organization_payment_terms_id,
+        id as organization_payment_terms_id,
         organization_id,
-        netx_description,
-        netx_type,
-        netx_days_until_payment_due
-    from {{ ref('stg_deel_public__organization_payment_terms') }}
+        description as netx_description,
+        type as netx_type,
+        days_until_payment_due as netx_days_until_payment_due
+    from {{ ref('deel_public__organization_payment_terms_snapshot') }}
     where
-        netx_status = 'ACTIVE'
+        status = 'ACTIVE'
         and netx_type != 'NA'
     qualify row_number() over (partition by organization_payment_terms_id order by dbt_valid_from desc) = 1
 ),
@@ -317,6 +318,44 @@ contract_po_number as (
     group by 1
 ),
 
+-- cte to check if an invoice has a management fee or severance accrual line item
+eor_invoice_line_item_check as (
+    select
+        invoice_id,
+        max(coalesce(trim(description) ilike '%severance accrual%', false)) as is_severance_accrual,
+        max(coalesce(type = 'management_fee', false)) as is_management_fee,
+        round(sum(case when trim(description) ilike '%severance accrual%' then total end), 2) as severance_accrual_amount,
+        round(sum(case when type = 'management_fee' then total end), 2) as management_fee_amount
+    from {{ ref('stg_deel_public__hourly_report') }}
+    group by all
+),
+
+credit_note_matching as (
+    select
+        i.invoice_id,
+        i.amount,
+        elic.severance_accrual_amount,
+        elic.management_fee_amount,
+        coalesce(round(abs(i.amount), 0) = round(elic.severance_accrual_amount, 0), false) as does_credit_note_amount_match_severance_accrual,
+        coalesce(round(abs(i.amount), 0) = round(elic.management_fee_amount, 0), false) as does_credit_note_amount_match_mgmt_fee
+    from invoices as i
+        left join eor_invoice_line_item_check as elic
+            on i.refund_for = elic.invoice_id
+    where i.type = 'CREDIT_NOTE'
+),
+
+-- sequencing books data for constructing document label id string
+most_recent_sequencing_books as (
+    select
+        invoice_id,
+        max(sequencing_book_index) as sequencing_book_index,
+        max_by(year, sequencing_book_index) as year,
+        max_by(output_prefix, sequencing_book_index) as output_prefix
+    from {{ ref('stg_deel_public__sequencing_books') }}
+    where prefix = 'INV'
+    group by 1
+),
+
 final as (
     select
         i.invoice_id,
@@ -415,13 +454,29 @@ final as (
         i.fx_fees_params,
         i.created_at,
         i.updated_at,
+
+        -- Flags for Line Items on Invoice
+        lic.is_severance_accrual,
+        lic.is_management_fee,
+        lic.severance_accrual_amount,
+        lic.management_fee_amount,
+
+        -- Booleans for matching line items to credit notes
+        cnm.does_credit_note_amount_match_severance_accrual,
+        cnm.does_credit_note_amount_match_mgmt_fee,
+
+        -- Refund Fields
         i.refund_for,
+        'https://admin.deel.network/invoices/single/' || i.refund_for as refunded_invoice_admin_dash_link,
         case
             when i.amount = abs(refund.amount) then true
         end as is_full_refund,
         refund.type as refunded_invoice_type,
+
+        -- Pro Rata Fields
         prc.pro_rata,
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
+        books.output_prefix || '-' || books.year || '-' || books.sequencing_book_index as invoice_pdf_document_label,
 
         -- Deel Fees Contract Oid Fields
         rci.transformed_contract_oid,
@@ -468,9 +523,9 @@ final as (
         coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
 
         -- Fields related to NetX payment terms
-        aopt.netx_description,
-        aopt.netx_type,
-        aopt.netx_days_until_payment_due,
+        mraopt.netx_description,
+        mraopt.netx_type,
+        mraopt.netx_days_until_payment_due,
         case when i.organization_payment_terms_id is not null then i.due_date end as netx_due_date,
 
         -- Early Payout Fields
@@ -583,6 +638,8 @@ final as (
             on i.team_id = root.team_id
         left join invoice_amt_conversion as iac
             on i.invoice_id = iac.invoice_id
+        left join most_recent_sequencing_books as books
+            on i.invoice_id = books.invoice_id
 
         -- Due dates
         left join parent_invoice_due_dates as pidd
@@ -610,9 +667,17 @@ final as (
         left join invoices as refund
             on i.refund_for = refund.invoice_id
 
+        -- Line Item Check
+        left join eor_invoice_line_item_check as lic
+            on i.invoice_id = lic.invoice_id
+
+        -- Matching line items to credit notes
+        left join credit_note_matching as cnm
+            on i.invoice_id = cnm.invoice_id
+
         -- NetX terms
-        left join active_organization_payment_terms as aopt
-            on i.organization_payment_terms_id = aopt.organization_payment_terms_id
+        left join most_recent_active_organization_payment_terms as mraopt
+            on i.organization_payment_terms_id = mraopt.organization_payment_terms_id
 
         -- Early Payout Join
         left join early_payout_transaction as t

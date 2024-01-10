@@ -18,7 +18,7 @@ final as (
         null as ad_name,
         null as campaign_id,
         campaign_name,
-        campaign_stats.campaign_name as campaign_join_key,
+        campaign_name as campaign_join_key,
         case
             when platform = 'Yahoo DSP' then 'yahoo-ads'
             when platform = 'Taboola Ads' then 'taboola'
@@ -38,6 +38,7 @@ final as (
         cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         null as num_platform_video_views,
         null as num_platform_video_views_75
     from campaign_stats

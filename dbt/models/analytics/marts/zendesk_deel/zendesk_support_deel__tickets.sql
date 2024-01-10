@@ -526,6 +526,7 @@ select
     t.has_pooled_scale_tx_to_support_tag,
     t.has_smb_tag,
     t.has_l1_voice_mail_tag,
+    t.has_cx_transfer_to_another_pod_tag,
     rpt.requester_previous_ticket_has_autoclosed_tag,
 
     -- Dates
@@ -600,7 +601,7 @@ select
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
     coalesce(cocx.csat_other_feedback, cocx2.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
     coalesce(cocx.csat_followup_answer, cocx2.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
-    coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score) as custom_agent_csat_score,
+    coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score, t.custom_agent_csat_score) as custom_agent_csat_score,
     coalesce(
         ss.deel_csat,
         iff(t.custom_deel_cs_csat_score = 'agent_csat_1', 1, null),

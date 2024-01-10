@@ -192,20 +192,9 @@ view: attribution {
 
   dimension: lead_source_category {
     group_label: "Prospect Lead Source"
+    description: "If value is set as 'Inbound-Marketing' or 'Inbound-Product' by Rev Ops team. It is masked as Marketing Direct. All other values expect null are masked as Marketing Influenced"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_CATEGORY" ;;
-  }
-
-  dimension: lead_source {
-    group_label: "Prospect Lead Source"
-    type: string
-    sql: ${TABLE}."LEAD_SOURCE" ;;
-  }
-
-  dimension: lead_source_details {
-    group_label: "Prospect Lead Source"
-    type: string
-    sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
   }
 
   dimension: lead_source_assets {
@@ -317,6 +306,13 @@ view: attribution {
     description: "True if the opportunity has more than one product code (e.g. EOR + GP)."
     type: yesno
     sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
+  }
+
+  dimension: qualifying_source_type {
+    group_label: "Opportunity Details"
+    description: "If value is set as 'Inbound' by Rev Ops team. It is masked as Marketing Direct. All other values expect null are masked as Marketing Influenced"
+    type: string
+    sql: ${TABLE}."QUALIFYING_SOURCE_TYPE" ;;
   }
 
   dimension: salesforce_campaign_name {
@@ -728,8 +724,8 @@ view: attribution {
   ##########
 #{
   set: drill_set {
-    fields: [contact_id, lead_id, opportunity_id, lead_source, lead_source_details, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
-      touched_date,  prospect_created_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date,
+    fields: [contact_id, lead_id, opportunity_id, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
+      touched_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date,
       num_downloads, num_marketing_qualified, num_demo, num_sales_qualified, num_closed_won]
   }
 #}

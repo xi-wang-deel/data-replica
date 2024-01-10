@@ -26,6 +26,7 @@ final as (
         cost,
         num_platform_engagements,
         null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         num_platform_video_views,
         num_platform_video_views_75
     from campaign_stats

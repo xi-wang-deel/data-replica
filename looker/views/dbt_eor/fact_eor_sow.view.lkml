@@ -458,6 +458,11 @@ view: fact_eor_sow {
     sql: ${TABLE}."NOTICE_PERIOD_DURING_PROBATION" ;;
   }
 
+  dimension: work_hours_per_week {
+    type: number
+    sql: ${TABLE}."WORK_HOURS_PER_WEEK" ;;
+  }
+
   dimension: is_created_by_admin {
     type: yesno
     sql: ${TABLE}."IS_CREATED_BY_ADMIN" ;;

@@ -7,9 +7,12 @@ models:
       
       Slack Channel ID: C05BE04PLTF
       
-      DEV Owner: ...
+      DEV Owner: Pay Outs: EOR and GP
 
-      This staging file is for prearing the payout_packages (from the deel_payments_admin schema) data for downstream data modeling.
+      Model Description:
+      This staging file is for preparing the deel_payments_admin.payout_packages data for downstream data modeling.
+      This table is the top level table, and contains payment requests.
+      Reminder, payment requests are for EOR and GP.
 
     columns:
       - name: payout_package_id

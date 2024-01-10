@@ -287,13 +287,25 @@ view: eor_adjustment_requests {
   dimension: hours_from_client_review_to_bop_verification_or_now {
     type: number
     sql: ${TABLE}."HOURS_FROM_CLIENT_REVIEW_TO_BOP_VERIFICATION_OR_NOW" ;;
-    value_format_name: decimal_1
+    value_format_name: duration_hours
   }
 
   dimension: hours_from_client_review_to_approval_or_now {
     type: number
     sql: ${TABLE}."HOURS_FROM_CLIENT_REVIEW_TO_APPROVAL_OR_NOW" ;;
-    value_format_name: decimal_1
+    value_format_name: duration_hours
+  }
+
+  dimension: hours_from_client_review_to_first_bop_verification {
+    type: number
+    sql: ${TABLE}.hours_from_client_review_to_first_bop_verification ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: hours_from_client_review_to_last_bop_verification {
+    type: number
+    sql: ${TABLE}.hours_from_client_review_to_last_bop_verification ;;
+    value_format_name: duration_hours
   }
 
   dimension: last_verification_status {
@@ -354,7 +366,7 @@ view: eor_adjustment_requests {
   dimension: hours_from_ready_to_followup_review_to_approval_or_now {
     type: number
     sql: ${TABLE}."HOURS_FROM_READY_TO_FOLLOWUP_REVIEW_TO_APPROVAL_OR_NOW" ;;
-    value_format_name: decimal_1
+    value_format_name: duration_hours
   }
 
   dimension_group: last_awaiting_review_verified {
@@ -414,7 +426,7 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: average
     sql: ${hours_from_client_review_to_approval_or_now} ;;
-    value_format: "0.0 \" h\""
+    value_format_name: duration_hours
     description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
   }
 
@@ -422,7 +434,7 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: average
     sql: ${hours_from_client_review_to_bop_verification_or_now} ;;
-    value_format: "0.0 \" h\""
+    value_format_name: duration_hours
     description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
   }
 
@@ -430,7 +442,7 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: average
     sql: ${hours_from_ready_to_followup_review_to_approval_or_now} ;;
-    value_format: "0.0 \" h\""
+    value_format_name: duration_hours
     description: "AVG Duration in hours from awaiting followup review to approved by BOP team or now if still in progress."
   }
 

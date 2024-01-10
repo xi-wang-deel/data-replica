@@ -48,6 +48,7 @@ final as (
         platform_stats.cost,
         platform_stats.num_platform_engagements,
         platform_stats.num_platform_form_submissions,
+        platform_stats.num_platform_calculate_conversions,
         platform_stats.num_platform_video_views,
         platform_stats.num_platform_video_views_75,
         conversions.num_touchpoints,

@@ -79,7 +79,7 @@ select
     mp.contractor_profile_id,
     mp.client_profile_id,
     {{ columns_string }},
-    {{ normalized_sum_of_columns(scoring_columns, 'mp.is_blocked', 'normalized_aml_score') }}
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_aml_score', ["mp.is_blocked"]) }}
 from
     {{ ref('fincrime_risk_scoring_contractor') }} as ic
     inner join

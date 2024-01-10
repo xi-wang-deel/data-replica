@@ -96,6 +96,14 @@ navigation:
   <li>no_adoption: Less than 50% workers added to Deel HR</li>
   <li>adopted: 50% or more workers added to Deel HR</li>
 
+<br><br><strong>Deel AI:</strong>
+<br>Explanation: Tracks adoption of Deel AI. Consider an organization adopted when there were at least 5 conversations in the last 30 days or 15 conversations in the last 90 days.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>no_adoption: No conversations in the last 90 days</li>
+  <li>early_adoption: At least 1 conversation in the last 90 days</li>
+  <li>adopted: At least 5 conversations in the last 30 days or 15 conversations in the last 90 days</li>
+
 <br><strong>Equipment:</strong>
 <br>Explanation: Tracks equipment usage per contract. Measures the percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. This includes HOFY or equipment tracked through Deel.
 <br>Relevant contract types: All
@@ -105,12 +113,12 @@ navigation:
   <li>adopted: 10% or more contracts</li>
 
 <br><br><strong>Equity:</strong>
-<br>Explanation: Tracks equity tracking per contract. Measures the percentage of workers with Equity grant tracked on Deel (both synced through an external equity system and manually added)
+<br>Explanation: Tracks equity tracking per contract. Measures the percentage of workers with Equity grant tracked on Deel (both synced through an external equity system and manually added) or when equity service was enabled for client.
 <br>Relevant contract types: All (To start using Deel Equity management for EOR contracts, a call with the equity services team is required)
 <br>Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: less than 5% of contracts</li>
-  <li>adopted: 5% or more contracts</li>
+  <li>early_adoption: less than 5% of contracts with equity</li>
+  <li>adopted: Equity service enabled or 5% or more contracts with equity</li>
 
 <br><br><strong>Expenses:</strong>
 <br>Explanation: Tracks expense submissions per contract. Measures the percentage of active workers who submitted an expense in the last 3 months.

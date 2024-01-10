@@ -91,3 +91,11 @@ models:
       - name: is_org_connected
         description: |
           {{ doc("fact_connectivity_org_activity__is_org_connected") }}
+
+      - name: has_active_equity_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_equity_integration") }}
+
+      - name: equity_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__equity_integrations") }}

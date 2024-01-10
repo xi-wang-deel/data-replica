@@ -20,6 +20,7 @@ with final as (
         cc.answer,
         cc.status,
         cc.feedback,
+        cc.gpt_type,
         c.user_type,
         o.csm as csm_name,
         o.name as organization_name,
@@ -28,9 +29,13 @@ with final as (
 
         -- Numerics
         cc.feedback_score,
+        cc.token_usage,
+        cc.cost_per_1k_token,
+        cc.cost_per_query,
 
         -- Booleans
         cc.is_reviewed,
+        cc.is_answered,
 
         -- Timestamps
         cc.created_at

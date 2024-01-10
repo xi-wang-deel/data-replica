@@ -682,48 +682,6 @@ Source: JIRA  -customfield_12921 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_deel_issues__opsf_simplesat_id %}
-POST OPS Feedback Project: Simplesat ID -
-label: Simplesat ID - 
-Source: JIRA  -customfield_12944 - 
-Business Owner: Jaafar Al Tell.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__opsf_nps_issue_type %}
-POST OPS Feedback Project: NPS Issue Type -
-label: NPS Issue Type - 
-Source: JIRA  -customfield_12942 - 
-Business Owner: Jaafar Al Tell.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__opsf_nps_score %}
-POST OPS Feedback Project: NPS Score -
-label: NPS Score - 
-Source: JIRA  -customfield_12943 - 
-Business Owner: Jaafar Al Tell.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__opsf_nps_status %}
-POST OPS Feedback Project: NPS Status -
-label: NPS Status - 
-Source: JIRA  -customfield_12948 - 
-Business Owner: Jaafar Al Tell.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__opsf_nps_user_comment %}
-POST OPS Feedback Project: NPS User Comment -
-label: NPS User Comment - 
-Source: JIRA  -customfield_12945 - 
-Business Owner: Jaafar Al Tell.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__opsf_nps_user_turned_promoter %}
-POST OPS Feedback Project: NPS User Turned Promoter -
-label: NPS User Turned Promoter - 
-Source: JIRA  -customfield_14242 - 
-Business Owner: Jaafar Al Tell.
-{% enddocs %}
-
 {% docs int_jira_deel_issues__opsf_client_name %}
 POST OPS Feedback Project: Client Name -
 label: Client Name - 
@@ -807,6 +765,202 @@ label: Driver -
 Source: JIRA  -customfield_14167 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_simplesat_id %}
+POST OPS Feedback Project: Simplesat ID -
+label: Simplesat ID - 
+Source: JIRA  -customfield_14289 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_simplesat_survey_id %}
+POST OPS Feedback Project: Simplesat NPS Survey ID -
+label: Simplesat NPS Survey ID - 
+Source: JIRA  -customfield_12944 - 
+Business Owner: jakub.lupa@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_issue_type %}
+POST OPS Feedback Project: NPS Issue Type -
+label: NPS Issue Type - 
+Source: JIRA  -customfield_12942 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_score %}
+POST OPS Feedback Project: NPS Score -
+label: NPS Score - 
+Source: JIRA  -customfield_12943 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_status %}
+POST OPS Feedback Project: NPS Status -
+label: NPS Status - 
+Source: JIRA  -customfield_12948 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_user_comment %}
+POST OPS Feedback Project: NPS User Comment -
+label: NPS User Comment - 
+Source: JIRA  -customfield_12945 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_user_turned_promoter %}
+POST OPS Feedback Project: NPS User Turned Promoter -
+label: NPS User Turned Promoter - 
+Source: JIRA  -customfield_14242 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__is_opsf_nps_ai_response_related_to_phone_support %}
+POST OPS Feedback Project: NPS Is Related to Phone Support? -
+label: NPS Is Related to Phone Support? - 
+Source: JIRA  -customfield_14291 - 
+Business Owner: jesuloluwa@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_first_call_result %}
+POST OPS Feedback Project: NPS 1st Call Result -
+label: NPS 1st Call Result - 
+Source: JIRA  -customfield_14286 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_first_email_result %}
+POST OPS Feedback Project: NPS 1st Email Result -
+label: NPS 1st Email Result - 
+Source: JIRA  -customfield_14287 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_nps_second_call_result %}
+POST OPS Feedback Project: NPS 2nd Call Result -
+label: NPS 2nd Call Result - 
+Source: JIRA  -customfield_14288 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_type %}
+POST OPS Feedback Project: Support Fast Lane Type -
+label: Support Fast Lane Type - 
+Source: JIRA  -customfield_14244 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_reason %}
+POST OPS Feedback Project: Support Fast Lane Reason -
+label: Support Fast Lane Reason - 
+Source: JIRA  -customfield_14207 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_request_type %}
+POST OPS Feedback Project: Support Fast Lane Request Type -
+label: Support Fast Lane Request Type - 
+Source: JIRA  -customfield_14234 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}     
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_link %}
+POST OPS Feedback Project: Support Fast Lane Link -
+label: Support Fast Lane Link - 
+Source: JIRA  -customfield_12842 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}      
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_customer_email %}
+POST OPS Feedback Project: Support Fast Lane Customer Email -
+label: Support Fast Lane Customer Email - 
+Source: JIRA  -customfield_10761 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_awaiting_action_from %}
+POST OPS Feedback Project: Support Fast Lane Awaiting Action From -
+label: Support Fast Lane Customer Email - 
+Source: JIRA  -customfield_14243 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}   
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_decline_reason %}
+POST OPS Feedback Project: Support Fast Lane Decline Reason -
+label: Support Fast Lane Decline Reason - 
+Source: JIRA  -customfield_14237 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}   
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_what_happened %}
+POST OPS Feedback Project: Support Fast Lane What Happened? -
+label: Support Fast Lane  What Happened? - 
+Source: JIRA  -customfield_14248 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_what_went_wrong %}
+POST OPS Feedback Project: Support Fast Lane What Went Wrong? -
+label: Support Fast Lane What went wrong? - 
+Source: JIRA  -customfield_10978 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_support_fast_lane_rc_contributor %}
+POST OPS Feedback Project: Support Fast Lane R&C Contributor -
+label: Support Fast Lane R&C Contributor - 
+Source: JIRA  -customfield_14236 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_gtm_fast_lane_customer_type %}
+POST OPS Feedback Project: GTM Fast Lane Customer Type -
+label: GTM Fast Lane Customer Type - 
+Source: JIRA  -customfield_14238 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_gtm_fast_lane_question_topic %}
+POST OPS Feedback Project: GTM Fast Lane Question Topic -
+label: GTM Fast Lane Question Topic - 
+Source: JIRA  -customfield_14239 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_gtm_fast_lane_salesforce_stage %}
+POST OPS Feedback Project: GTM Fast Lane Salesforce Stage -
+label: GTM Fast Lane Salesforce Stage - 
+Source: JIRA  -customfield_14240 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_company_trust_status_category %}
+POST OPS Feedback Project: Company Trust JIRA Status Category -
+label: Company Trust JIRA Status Category - 
+Source: JIRA  -customfield_14246 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_company_trust_customer_joined_date %}
+POST OPS Feedback Project: Company Trust Customer Joined Date -
+label: Company Trust Customer Joined Date - 
+Source: JIRA  -customfield_14247 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_company_trust_escalation_topic %}
+POST OPS Feedback Project: Company Trust Escalation Topic -
+label: Company Trust Escalation Topic - 
+Source: JIRA  -customfield_14249 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_company_trust_severity %}
+POST OPS Feedback Project: Company Trust Severity -
+label: Company Trust Severity - 
+Source: JIRA  -customfield_14250 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
 
 {% docs int_jira_deel_issues__psd_payroll_root_cause %}
 PSD Payroll Service Desk: Payroll Root Cause -

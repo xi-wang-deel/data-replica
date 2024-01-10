@@ -2023,6 +2023,28 @@ view: +tickets {
                   Business Owner: Eyal Zur."
   }
 
+  measure: count_tickets_with_pod_reassigments_l1 {
+    type: count_distinct
+    label: "Count Tickets with POD reassignments (L1)"
+    group_label: "CX measures"
+    sql: case when ${has_cx_transfer_to_another_pod_tag} = 'Yes' then ${id} end ;;
+    filters: [has_cx_transfer_to_another_pod_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that has any tag starting like this:('cx_transfer_to_')
+    Business Owner: Eyal Zur."
+  }
+
+  measure: pct_tickets_with_pod_reassigments_l1 {
+    group_label: "CX measures"
+    label: "% Tickets with POD reassignments (L1) "
+    type: number
+    value_format_name: percent_0
+    sql: 1.00 * ${count_tickets_with_pod_reassigments_l1}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets that has any tag starting like this:('cx_transfer_to_')
+    Business Owner: Eyal Zur."
+  }
+
 
   ###################
   #                 #
@@ -3555,7 +3577,7 @@ view: +tickets {
     description: "Percentage total tickets with CSAT score of 3"
   }
 
-  measure: avg_agent_csat_score {
+  measure: avg_agent_csat_score_positive {
     group_label: "CX measures"
     label: "% Csat 4 or 5"
     value_format: "0.00\%"
@@ -3573,16 +3595,6 @@ view: +tickets {
     sql: 1.00 * ${count_agent_csat_score_1_2_or_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
     drill_fields: [score_detail*]
     description: "Percentage total tickets with CSAT score of 1, 2 or 3"
-  }
-
-  measure: pct_agent_csat_score_categories {
-    group_label: "CX measures"
-    label: " % Csat Score in Categories"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count}/nullif(${count_agent_csat_responses},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Percentage total tickets with CSAT score in Categories"
   }
 
   measure: count_deel_cs_csat_responses {

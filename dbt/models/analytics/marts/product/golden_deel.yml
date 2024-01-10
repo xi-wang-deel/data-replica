@@ -35,6 +35,7 @@ models:
       -Time off
       -Benefits
       -Misclassification assessment
+      -Deel AI
 
       Cross product:
       -EOR
@@ -142,6 +143,10 @@ models:
         description: |
           {{ doc("int_golden_deel__misclassification_assessment_usage_level") }}
 
+      - name: deel_ai_usage_level
+        description: |
+          {{ doc("int_golden_deel__deel_ai_usage_level") }}
+
       - name: workflows_threshold_definition
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
@@ -201,6 +206,10 @@ models:
       - name: misclassification_assessment_threshold_definition
         description: |
           {{ doc("int_golden_deel__misclassification_assessment_threshold_definition") }}
+
+      - name: deel_ai_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__deel_ai_threshold_definition") }}
 
       - name: active_ic_contracts
         description: |
@@ -330,6 +339,14 @@ models:
         description: |
           {{ doc("int_golden_deel__active_contracts_with_misclassification_assessment") }}
 
+      - name: deel_ai_conversations_last_30_days
+        description: |
+          {{ doc("int_golden_deel__deel_ai_conversations_last_30_days") }}
+
+      - name: deel_ai_conversations_last_90_days
+        description: |
+          {{ doc("int_golden_deel__deel_ai_conversations_last_90_days") }}
+
       - name: profiles_with_org_admin_role
         description: |
           {{ doc("int_golden_deel__profiles_with_org_admin_role") }}
@@ -445,6 +462,10 @@ models:
       - name: points_feature_misclassification_assessment
         description: |
           {{ doc("int_golden_deel__points_feature_misclassification_assessment") }}
+
+      - name: points_feature_deel_ai
+        description: |
+          {{ doc("int_golden_deel__points_feature_deel_ai") }}
 
       - name: points_product_gp
         description: |

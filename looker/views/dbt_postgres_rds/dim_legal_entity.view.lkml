@@ -24,6 +24,12 @@ view: dim_legal_entity {
     sql: ${TABLE}."LEGAL_TYPE" ;;
   }
 
+  dimension: entity_type {
+    description: "The type of entity. String value pulled directly from the entity source"
+    type: string
+    sql: ${TABLE}."ENTITY_TYPE" ;;
+  }
+
   dimension: registration_number {
     type: string
     sql: ${TABLE}."REGISTRATION_NUMBER" ;;

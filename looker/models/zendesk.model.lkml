@@ -264,7 +264,7 @@ explore: tickets {
   }
 
   join: zd_jira_links {
-    view_label: "ΙLinked Jira Tickets"
+    view_label: "Ι Linked Jira Tickets"
     type: left_outer
     sql_on: ${zd_jira_links.ticket_id} = ${tickets.id} ;;
     relationship: one_to_many
@@ -312,42 +312,6 @@ explore: tickets {
          and ${questions.section_id} = ${sections.section_id} ;;
    relationship: one_to_one
  }
-
-#join: evaluations {
-#  from: evaluations
-#  view_label: "Playvox"
-#  type: left_outer
-#  sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
-#  relationship: one_to_one
-#}
-#
-#join: sections {
-#  from: sections
-#  view_label: "Playvox"
-#  type: left_outer
-#  sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
-#    and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
-#  relationship: one_to_many
-#}
-#
-#join: questions {
-#  from: questions
-#  view_label: "Playvox"
-#  type: left_outer
-#  sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
-#          and ${questions.scorecard_id} = ${sections.scorecard_id}
-#          and ${questions.section_id} = ${sections.section_id} ;;
-#  relationship: one_to_many
-#}
-#
-#join: feedbacks {
-#  from: feedbacks
-#  view_label: "Playvox"
-#  type: left_outer
-#  sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
-#    and ${feedbacks.answer_id} = ${questions.answer_id} ;;
-#  relationship: one_to_many
-#}
 
   join: tickets_norah_history_fact{
     relationship: one_to_one
@@ -398,6 +362,14 @@ explore: tickets {
     type: left_outer
     relationship: many_to_one
     sql_on: ${tickets.custom_destination_country} = ${destination_country.zendesk_destination_country} ;;
+  }
+
+  join: beehive_metrics {
+    from: zendesk_support_deel__project_beehive_metrics
+    view_label: "Ι ZD Beehive - Do Not Use"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${tickets.id} = ${beehive_metrics.l1_root_ticket} ;;
   }
 
 

@@ -1,0 +1,31 @@
+phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
+1,Payroll preparation,1,Employee data,1,Onboard new employees,Redirect link
+1,Payroll preparation,1,Employee data,2,Process terminations,Redirect link
+1,Payroll preparation,1,Employee data,3,Time off,Redirect link
+1,Payroll preparation,1,Employee data,4,Data updates,Redirect link
+1,Payroll preparation,2,Download reports,5,Client payroll report,Client action
+1,Payroll preparation,2,Download reports,6,Time off report,System processing
+1,Payroll preparation,2,Download reports,7,Expense report,System processing
+1,Payroll preparation,2,Download reports,30,Pre-submission documents,Pre submission documents
+2,Payroll package generation,3,Payroll package,9,Upload ICP G2N,Upload document
+2,Payroll package generation,3,Payroll package,10,Generate Deel G2N,Manual validation
+2,Payroll package generation,3,Payroll package,11,QA for Deel G2N,Manual validation
+2,Payroll package generation,3,Payroll package,12,Upload payslips,Upload document
+2,Payroll package generation,3,Payroll package,13,Payslip splitting,System processing
+2,Payroll package generation,3,Payroll package,14,Payslip matching,System processing
+2,Payroll package generation,3,Payroll package,15,Upload liabilities report,Upload document
+2,Payroll package generation,3,Payroll package,16,Upload other documents,Upload multiple documents
+2,Payroll package generation,3,Payroll package,17,PRM QA check,Manual validation
+2,Payroll package generation,4,Send for client review,18,4 eyes check,Manual validation
+2,Payroll package generation,4,Send for client review,19,Publish payroll package for client review,Client action
+2,Payroll package generation,4,Send for client review,20,Automatic invoice QA (KNIME),Manual validation
+3,Payouts,5,Salary payouts,21,Generate payout package,User synchronous call
+3,Payouts,5,Salary payouts,22,Payments QA (KNIME),Manual validation
+3,Payouts,5,Salary payouts,23,Update payments tracker,Manual validation
+3,Payouts,6,Liabilities payment,24,Upload liabilities payment file,Manual validation
+3,Payouts,6,Liabilities payment,25,Update liabilities tracker,Manual validation
+4,Publish payslips,7,Payslips,26,GSC matching,Progress info
+4,Publish payslips,7,Payslips,27,Publish payslips to employees,Progress info
+4,Publish payslips,7,Payslips,28,Payments released,Manual validation
+2,Payroll package generation,4,Send for client review,29,Payroll package client review,Client action
+3,Payouts,5,Salary payouts,31,Payout package approval,Manual validation

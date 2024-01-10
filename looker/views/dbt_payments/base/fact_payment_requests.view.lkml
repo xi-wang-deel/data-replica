@@ -498,9 +498,9 @@ view: fact_payment_requests {
 
   measure: count_packages_executed_automatically {
     type: count_distinct
-    description: "The number of packages that has been successfully executed automatically"
+    description: "The number of packages that has been successfully executed automatically and via API"
     sql: ${package_id};;
-    filters: [automation_status: "SUCCEEDED"]
+    filters: [automation_status: "SUCCEEDED", is_package_executed_via_api: "yes"]
   }
 
   measure: percentage_of_packages_executed_automatically {

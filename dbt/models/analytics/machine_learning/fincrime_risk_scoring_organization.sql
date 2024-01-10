@@ -86,7 +86,6 @@
 with org_signals as (
     select
         organization_id,
-        false as is_blocked, -- dummy so that the normalized_sum_of_columns macro can work
         case when number_of_linked_legal_entities > 2 then 1 else 0 end as score_linked_legal_entities,
         case when country_risk_rating in ('High', 'Extreme') then 1 else 0 end as score_hq_country,
         case when number_of_admins > 3 then 1 else 0 end as score_number_of_admins,
@@ -117,7 +116,15 @@ with org_signals as (
         case when arr_in_usd > pow(10, 6) then -1 else 0 end as score_arr_amount,
         case when regexp_instr(
             upper(industry),
-            'CASINOS|GAMBLING|ONLINE GAMING|TOBACCO|ADULT ENTERTAINMENT|TRADING|TRADER|INVESTMENTS|FOREX|CANNABIS|DRUGS|COSMETICS|HEALTHCARE'
+            'Armed Forces|Arts and crafts|Chemical Manufacturing|Chemicals|Farming|Fishery|Food Production|
+            Fund-Raising|Gambling & Casinos|Leisure, Travel & Tourism|Luxury Goods & Jewelry|Machinery|
+            Maritime|Medical Equipment Manufacturing|Medical Practice|Medical Practices|Mining|
+            Mining & Metals|Mining & Metals,Computer Software|Musicians|NPO|Pharmaceutical Manufacturing|
+            Philanthropic Fundraising Services|Philanthropy|Photography|Religious Institutions|
+            Spectator Sports|Tobacco|Travel Arrangement|Travel Arrangements|Veterinary|
+            Non-profit Organization Management|Civic & Social Organization|Travel Arrangements|
+            Education Administration Programs|Public Policy|Education Management|Government Relations|
+            Political Organization|Financial Technology|Venture Capital & Private Equity|Blockchain Services'
         ) > 0 then 1 else 0 end as score_industry
     from
         {{ ref('fincrime_organization_risk_scoring_features') }}
@@ -145,13 +152,13 @@ select
     -- Information
     os.organization_id,
     {{ columns_string }},
-    {{ normalized_sum_of_columns(organization, 'is_blocked', 'organization_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(KYB, 'is_blocked', 'kyb_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(account_verification, 'is_blocked', 'account_verification_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(client_payments, 'is_blocked', 'client_payments_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(sales_trust, 'is_blocked', 'sales_trust_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(client_aggregation, 'is_blocked', 'client_aggregation_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(scoring_columns, 'is_blocked', 'normalized_risk_score') }}
+    {{ normalized_sum_of_columns(organization, 'organization_normalized_risk_score') }},
+    {{ normalized_sum_of_columns(KYB, 'kyb_normalized_risk_score') }},
+    {{ normalized_sum_of_columns(account_verification, 'account_verification_normalized_risk_score') }},
+    {{ normalized_sum_of_columns(client_payments, 'client_payments_normalized_risk_score') }},
+    {{ normalized_sum_of_columns(sales_trust, 'sales_trust_normalized_risk_score') }},
+    {{ normalized_sum_of_columns(client_aggregation, 'client_aggregation_normalized_risk_score') }},
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["score_industry = 1"]) }}
 from
     org_signals os
 left join client_summary cs

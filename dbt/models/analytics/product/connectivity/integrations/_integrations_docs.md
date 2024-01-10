@@ -32,6 +32,18 @@ The list of created SSO integrations.
 The list of created calendar integrations.
 {% enddocs %}
 
+{% docs fact_integrations_org_activity__equity_integration %}
+The name of the equity integration.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__equity_integrations %}
+The list of created equity integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__has_active_equity_integration %}
+Flag whether the organization has any active equity integration in a given month.
+{% enddocs %}
+
 {% docs fact_integrations_org_activity__category_first_integration %}
 Category of the organization's first integration in that month.
 {% enddocs %}

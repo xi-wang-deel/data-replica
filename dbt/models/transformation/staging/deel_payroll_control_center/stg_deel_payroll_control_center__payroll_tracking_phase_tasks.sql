@@ -20,7 +20,7 @@ with final as (
         state,
 
         -- Numerics
-        "ORDER" as phase_order,
+        "ORDER" as task_order,
         cycle_version,
 
         -- Booleans

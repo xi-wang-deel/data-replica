@@ -44,6 +44,14 @@ models:
         description: |
           {{ doc("fact_integrations_org_activity__calendar_integrations") }}
 
+      - name: equity_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__equity_integration") }}
+
+      - name: equity_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__equity_integrations") }}
+
       - name: category_first_integration
         description: |
           {{ doc("fact_integrations_org_activity__category_first_integration") }}
@@ -75,6 +83,10 @@ models:
       - name: has_new_1st_active_integration
         description: |
           {{ doc("fact_integrations_org_activity__has_new_1st_active_integration") }}
+
+      - name: has_active_equity_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_equity_integration") }}
 
       - name: activity_month
         description: |

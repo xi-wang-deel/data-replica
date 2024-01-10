@@ -113,14 +113,14 @@ select
     rs.profile_id,
     rs.is_blocked, -- To give max risk if blocked
     {{ columns_string }},
-    {{ normalized_sum_of_columns(account_verification, 'rs.is_blocked', 'account_verification_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(identity, 'rs.is_blocked', 'identity_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(contracts, 'rs.is_blocked', 'contracts_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(client_payments, 'rs.is_blocked', 'client_payments_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(deel_card, 'rs.is_blocked', 'deel_card_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(deel_advance, 'rs.is_blocked', 'deel_advance_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(withdrawals, 'rs.is_blocked', 'withdrawals_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(scoring_columns, 'rs.is_blocked', 'normalized_risk_score') }}
+    {{ normalized_sum_of_columns(account_verification, 'account_verification_normalized_risk_score', ["rs.is_blocked"]) }},
+    {{ normalized_sum_of_columns(identity, 'identity_normalized_risk_score', ["rs.is_blocked"]) }},
+    {{ normalized_sum_of_columns(contracts, 'contracts_normalized_risk_score', ["rs.is_blocked"]) }},
+    {{ normalized_sum_of_columns(client_payments, 'client_payments_normalized_risk_score', ["rs.is_blocked"]) }},
+    {{ normalized_sum_of_columns(deel_card, 'deel_card_normalized_risk_score', ["rs.is_blocked"]) }},
+    {{ normalized_sum_of_columns(deel_advance, 'deel_advance_normalized_risk_score', ["rs.is_blocked"]) }},
+    {{ normalized_sum_of_columns(withdrawals, 'withdrawals_normalized_risk_score', ["rs.is_blocked"]) }},
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["rs.is_blocked", "score_citizen_country"]) }}
 from {{ ref('fincrime_individual_risk_scoring_signals') }} rs
 left join {{ ref('stg_deel_public__contract') }} c
     on c.contractor_profile_id = rs.profile_id 

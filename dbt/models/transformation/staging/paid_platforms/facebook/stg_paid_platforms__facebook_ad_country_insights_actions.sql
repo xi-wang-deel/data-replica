@@ -14,7 +14,6 @@ with final as (
         action_type as platform_action,
         value as platform_action_value
     from {{ source('facebook_ads', 'ad_country_insights_actions') }}
-    where action_type in ('post_engagement', 'onsite_conversion.lead_grouped', 'video_view')
 )
 
 select * from final

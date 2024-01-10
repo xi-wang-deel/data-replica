@@ -52,6 +52,7 @@ sources:
       - name: sent_mails_p2023_10
       - name: sent_mails_p2023_11
       - name: sent_mails_p2023_12
+      - name: sent_mails_p2024_01
       - name: template
 
   - name: sendgrid

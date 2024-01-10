@@ -19,6 +19,7 @@ campaigns_raw as (
         *,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         null as num_platform_video_views,
         null as num_platform_video_views_75
     from {{ ref('stg_paid_platforms__facebook_adset_country_insights') }}
@@ -30,12 +31,24 @@ ad_actions as (
         traffic_date,
         ad_id,
         sum(case when platform_action = 'post_engagement' then platform_action_value end) as num_platform_engagements,
-        sum(case when platform_action = 'onsite_conversion.lead_grouped'
-            then platform_action_value end) as num_platform_form_submissions,
-        sum(case when platform_action = 'video_view' then platform_action_value end) as num_platform_video_views
+        sum(case
+            when platform_action = 'onsite_conversion.lead_grouped'
+                then platform_action_value
+        end) as num_platform_form_submissions
     from {{ ref('stg_paid_platforms__facebook_ad_country_insights_actions') }}
     where traffic_date >= '2022-10-01'
-    group by 1,2
+    group by 1, 2
+),
+
+ad_conversions as (
+    select
+        traffic_date,
+        ad_id,
+        sum(case when platform_conversion = 'offsite_conversion.fb_pixel_custom.Calculate' then platform_conversion_value end)
+            as num_platform_calculate_conversions
+    from {{ ref('stg_paid_platforms__facebook_ad_country_insights_conversions') }}
+    where traffic_date >= '2022-10-01'
+    group by 1, 2
 ),
 
 video_actions_raw as (
@@ -48,11 +61,13 @@ video_actions as (
     select
         traffic_date,
         ad_id,
-        case when platform_action = 'video_view'
-            then platform_action_value
+        case
+            when platform_action = 'video_view'
+                then platform_action_value
         end as num_platform_video_views,
-        case when platform_action = 'video_p_75_watched'
-            then platform_action_value
+        case
+            when platform_action = 'video_p_75_watched'
+                then platform_action_value
         end as num_platform_video_views_75
     from video_actions_raw
 ),
@@ -87,6 +102,7 @@ ads_formatted as (
         cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         null as num_platform_video_views,
         null as num_platform_video_views_75
     from ads_raw
@@ -105,6 +121,7 @@ ad_actions_formatted as (
         null as cost,
         ad_actions.num_platform_engagements,
         ad_actions.num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         null as num_platform_video_views,
         null as num_platform_video_views_75
     from
@@ -113,6 +130,30 @@ ad_actions_formatted as (
             on ad_actions.ad_id = current_names.ad_id
         left join current_campaigns
             on ad_actions.ad_id = current_campaigns.ad_id
+),
+
+ad_conversions_formatted as (
+    select
+        ad_conversions.traffic_date,
+        ad_conversions.ad_id,
+        current_names.ad_name,
+        current_campaigns.campaign_id,
+        current_campaigns.campaign_name,
+        null as iso_country_code_2,
+        null as num_clicks,
+        null as num_impressions,
+        null as cost,
+        null as num_platform_engagements,
+        null as num_platform_form_submissions,
+        ad_conversions.num_platform_calculate_conversions,
+        null as num_platform_video_views,
+        null as num_platform_video_views_75
+    from
+        ad_conversions
+        left join current_names
+            on ad_conversions.ad_id = current_names.ad_id
+        left join current_campaigns
+            on ad_conversions.ad_id = current_campaigns.ad_id
 ),
 
 video_actions_formatted as (
@@ -128,6 +169,7 @@ video_actions_formatted as (
         null as cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
         video_actions.num_platform_video_views,
         video_actions.num_platform_video_views_75
     from
@@ -142,6 +184,8 @@ unioned as (
     select * from ads_formatted
     union
     select * from ad_actions_formatted
+    union
+    select * from ad_conversions_formatted
     union
     select * from video_actions_formatted
     union
@@ -164,6 +208,7 @@ final as (
         sum(cost) as cost,
         sum(num_platform_engagements) as num_platform_engagements,
         sum(num_platform_form_submissions) as num_platform_form_submissions,
+        sum(num_platform_calculate_conversions) as num_platform_calculate_conversions,
         sum(num_platform_video_views) as num_platform_video_views,
         sum(num_platform_video_views_75) as num_platform_video_views_75
     from unioned

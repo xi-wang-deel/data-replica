@@ -2563,6 +2563,14 @@ view: tickets{
     description: "Is true if ticket has these tags ('l1_voice_mail')."
   }
 
+  dimension: has_cx_transfer_to_another_pod_tag {
+    group_label: "Tags"
+    label: "Has CX Transfer to Another POD Tag?"
+    type: yesno
+    sql: ${TABLE}.has_cx_transfer_to_another_pod_tag ;;
+    description: "Is true if ticket has any tag starting like this:('cx_transfer_to_')."
+  }
+
   dimension: requester_previous_ticket_id {
     group_label: "Requester Previous Ticket"
     label: "Requester Previous Ticket ID"

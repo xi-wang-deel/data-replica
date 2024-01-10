@@ -61,13 +61,24 @@ with contract_files as (
 
 latest_created_contract_per_contractor as (
     select
-        employee_profile_id,
+        coalesce(employee_profile_id, contractor_profile_id) as profile_id,
         contract_id,
         contract_type,
         contract_type_group,
         contract_type_main,
         rank() over (partition by employee_profile_id order by created_at desc) as latest_created
     from {{ ref('int_contracts') }}
+),
+
+profile_related_info as (
+    select
+        coalesce(c.employee_profile_id, c.contractor_profile_id) as profile_id,
+        max(case when f.is_submitted = true then true end) as is_submitted_on_platform,
+        max(case when f.custom_fillable_document_id is not null then true end) as is_custom_fillable_document
+    from {{ ref('int_contracts') }} as c
+        left join {{ ref('stg_deel_public__custom_fillable_documents') }} as f
+            on f.contract_id = c.contract_id
+    group by 1
 ),
 
 contractor_files as (
@@ -118,7 +129,7 @@ contractor_files as (
         left join {{ ref('stg_deel_public__contractor_files') }} as ctf
             on cr.contract_requirement_id = ctf.requirement_id
         left join latest_created_contract_per_contractor as c
-            on ctf.profile_id = c.employee_profile_id
+            on ctf.profile_id = c.profile_id
     where c.latest_created = 1
 ),
 
@@ -215,21 +226,19 @@ final as (
         iff(u.created_at >= ft.created_at, true, false) as can_submit_on_platform,
         --need to take timestamp of when fillable template was created as opposed boolean fillable flag
         iff(file_created_at is null, false, true) as is_delivered,
-        iff(edd.contract_requirement_id is not null or (fd.is_submitted = true), true, false) as is_submitted_on_platform,
-        coalesce(fd.custom_fillable_document_id is not null, false) as is_custom_fillable_document,
+        p.is_submitted_on_platform,
+        p.is_custom_fillable_document,
         coalesce(u.deel_fillable_template_id is not null, false) as has_custom_fillable_template
 
     from union_data as u
-        left join {{ ref('stg_deel_public__employee_document_data') }} as edd
-            on
-                u.requirement_id = edd.contract_requirement_id
-                and u.contractor_profile_id = edd.profile_id
         left join {{ ref('stg_deel_public__custom_fillable_documents') }} as fd
             on
                 u.requirement_id = fd.requirement_id
-                and u.contractor_profile_id = fd.profile_id
+                and u.contract_id = fd.contract_id
         left join {{ ref('stg_deel_public__custom_fillable_templates') }} as ft
             on u.deel_fillable_template_id = ft.custom_fillable_template_id
+        left join profile_related_info as p
+            on p.profile_id = u.contractor_profile_id
         left join rejection_log as frl
             on
                 u.contractor_profile_id = frl.profile_id

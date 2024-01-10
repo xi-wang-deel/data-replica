@@ -11,18 +11,18 @@
 
 with requirement_spine as (
     select
-        contract_requirement_id,
-        country,
-        type,
-        title,
-        iff(is_optional is null, false, is_optional) as is_optional,
-        is_required_for_payroll,
-        is_required_in_30_days,
-        description
-    from {{ ref('stg_deel_public__contract_requirements') }}
+        contract_requirements.contract_requirement_id,
+        contract_requirements.country,
+        contract_requirements.description,
+        contract_requirements.title,
+        requirement_product_types.product_type as type,
+        requirement_product_types.required_type
+    from {{ ref('stg_deel_public__contract_requirements') }} as contract_requirements
+        inner join {{ ref('stg_deel_public__contract_requirement_product_types') }} as requirement_product_types
+            on contract_requirements.contract_requirement_id = requirement_product_types.contract_requirement_id
     where
-        type in ('individual', 'company')
-        and is_obsolete = false
+        requirement_product_types.product_type in ('individual', 'company')
+        and contract_requirements.is_obsolete = false
 ),
 
 passport_requirement_country_cross_join as (
@@ -31,10 +31,8 @@ passport_requirement_country_cross_join as (
         c.alpha_2 as country,
         rs.type,
         rs.title,
-        rs.is_optional,
-        rs.is_required_for_payroll,
-        rs.is_required_in_30_days,
-        rs.description
+        rs.description,
+        rs.required_type
     from requirement_spine as rs
         cross join {{ ref('dim_country') }} as c
     where rs.contract_requirement_id = '1'
@@ -46,10 +44,8 @@ requirement_spine_for_cross_join as (
         country,
         type,
         title,
-        is_optional,
-        is_required_for_payroll,
-        is_required_in_30_days,
-        description
+        description,
+        required_type
     from requirement_spine
 
     union
@@ -129,7 +125,7 @@ profile_requirement_cross_join as (
 
 final as (
     select distinct
-        {{ dbt_utils.generate_surrogate_key(['prc.contract_requirement_id', 'prc.profile_id', 'prc.contract_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['prc.contract_requirement_id', 'prc.profile_id', 'prc.contract_id', 'rs.type']) }} as unique_key,
         prc.contract_requirement_id,
         prc.profile_id,
         prc.contract_id,
@@ -141,10 +137,8 @@ final as (
         prc.created_at as contract_created_at,
         rs.type,
         rs.title,
-        rs.is_optional,
-        rs.is_required_for_payroll,
-        rs.is_required_in_30_days,
         rs.description,
+        rs.required_type,
         coalesce(pf.file_id is not null, false) as has_file_upload,
         pf.file_id,
         pf.file_name,

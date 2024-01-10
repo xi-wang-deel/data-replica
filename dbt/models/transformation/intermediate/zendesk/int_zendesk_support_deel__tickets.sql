@@ -106,7 +106,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'l2_slack_consult' then 1 else 0 end) as tag_cx_escalated_to_slack_consult,
         sum(case
             when
-                tg.tag  in ('l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')
+                tg.tag in ('l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')
                 then 1
             else 0
         end) as tag_l2_escalated_to,
@@ -210,7 +210,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'smb_-_pooled_scale' then 1 else 0 end) as tags_smb_pooled_scale,
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
-        sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail
+        sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
+        sum(case when tg.tag like 'cx_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod
 
     from
         zd_tickets_tag as tg
@@ -617,7 +618,7 @@ select
     t.custom_agent_resolution,
     t.custom_other_feedback,
     t.custom_agent_csat_followup,
-    iff(t.custom_agent_csat_score = '', null, t.custom_agent_csat_score) as custom_agent_csat_score,
+    t.custom_agent_csat_score,
     t.custom_deel_cs_csat_score,
     t.custom_agent_empathy_score,
     t.core_ops_program,
@@ -847,6 +848,7 @@ select
     iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
     iff(tg.tags_smb = 0, false, true) as has_smb_tag,
     iff(tg.tags_l1_voice_mail = 0, false, true) as has_l1_voice_mail_tag,
+    iff(tg.tags_cx_transfer_to_another_pod = 0, false, true) as has_cx_transfer_to_another_pod_tag,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
     tia.tag_jira_escalated_at as jira_escalated_at,

@@ -1,0 +1,270 @@
+version: 2
+
+models:
+
+  - name: stg_stripe_deel__charges
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner:
+      
+      Model Description:
+      Table of stripe charges pulled from the Stripe API.
+
+    columns:
+      - name: stripe_charge_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_charge_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: stripe_balance_transaction_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_balance_transaction_id") }}
+
+      - name: stripe_bank_account_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_bank_account_id") }}
+
+      - name: stripe_card_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_card_id") }}
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_customer_id") }}
+
+      - name: stripe_invoice_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_invoice_id") }}
+
+      - name: stripe_payment_intent_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_payment_intent_id") }}
+
+      - name: stripe_payment_method_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_payment_method_id") }}
+
+      - name: stripe_source_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_source_id") }}
+
+      - name: stripe_transfer_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__stripe_transfer_id") }}
+
+      - name: connected_account_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__connected_account_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_stripe_deel__charges__invoice_id") }}
+
+      - name: application
+        description: |
+          {{ doc("stg_stripe_deel__charges__application") }}
+
+      - name: billing_detail_address_city
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_address_city") }}
+
+      - name: billing_detail_address_country
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_address_country") }}
+
+      - name: billing_detail_address_line_1
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_address_line_1") }}
+
+      - name: billing_detail_address_line_2
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_address_line_2") }}
+
+      - name: billing_detail_address_postal_code
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_address_postal_code") }}
+
+      - name: billing_detail_address_state
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_address_state") }}
+
+      - name: billing_detail_email
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_email") }}
+
+      - name: billing_detail_name
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_name") }}
+
+      - name: billing_detail_phone
+        description: |
+          {{ doc("stg_stripe_deel__charges__billing_detail_phone") }}
+
+      - name: calculated_statement_descriptor
+        description: |
+          {{ doc("stg_stripe_deel__charges__calculated_statement_descriptor") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_stripe_deel__charges__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_stripe_deel__charges__description") }}
+
+      - name: destination
+        description: |
+          {{ doc("stg_stripe_deel__charges__destination") }}
+
+      - name: failure_code
+        description: |
+          {{ doc("stg_stripe_deel__charges__failure_code") }}
+
+      - name: failure_message
+        description: |
+          {{ doc("stg_stripe_deel__charges__failure_message") }}
+
+      - name: fraud_details_user_report
+        description: |
+          {{ doc("stg_stripe_deel__charges__fraud_details_user_report") }}
+
+      - name: fraud_details_stripe_report
+        description: |
+          {{ doc("stg_stripe_deel__charges__fraud_details_stripe_report") }}
+
+      - name: on_behalf_of
+        description: |
+          {{ doc("stg_stripe_deel__charges__on_behalf_of") }}
+
+      - name: outcome_network_status
+        description: |
+          {{ doc("stg_stripe_deel__charges__outcome_network_status") }}
+
+      - name: outcome_reason
+        description: |
+          {{ doc("stg_stripe_deel__charges__outcome_reason") }}
+
+      - name: outcome_risk_level
+        description: |
+          {{ doc("stg_stripe_deel__charges__outcome_risk_level") }}
+
+      - name: outcome_seller_message
+        description: |
+          {{ doc("stg_stripe_deel__charges__outcome_seller_message") }}
+
+      - name: outcome_type
+        description: |
+          {{ doc("stg_stripe_deel__charges__outcome_type") }}
+
+      - name: receipt_email
+        description: |
+          {{ doc("stg_stripe_deel__charges__receipt_email") }}
+
+      - name: receipt_number
+        description: |
+          {{ doc("stg_stripe_deel__charges__receipt_number") }}
+
+      - name: receipt_url
+        description: |
+          {{ doc("stg_stripe_deel__charges__receipt_url") }}
+
+      - name: shipping_address_city
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_address_city") }}
+
+      - name: shipping_address_country
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_address_country") }}
+
+      - name: shipping_address_line_1
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_address_line_1") }}
+
+      - name: shipping_address_line_2
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_address_line_2") }}
+
+      - name: shipping_address_postal_code
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_address_postal_code") }}
+
+      - name: shipping_address_state
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_address_state") }}
+
+      - name: shipping_carrier
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_carrier") }}
+
+      - name: shipping_name
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_name") }}
+
+      - name: shipping_phone
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_phone") }}
+
+      - name: shipping_tracking_number
+        description: |
+          {{ doc("stg_stripe_deel__charges__shipping_tracking_number") }}
+
+      - name: source_transfer
+        description: |
+          {{ doc("stg_stripe_deel__charges__source_transfer") }}
+
+      - name: statement_descriptor
+        description: |
+          {{ doc("stg_stripe_deel__charges__statement_descriptor") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_stripe_deel__charges__status") }}
+
+      - name: transfer_data_destination
+        description: |
+          {{ doc("stg_stripe_deel__charges__transfer_data_destination") }}
+
+      - name: transfer_group
+        description: |
+          {{ doc("stg_stripe_deel__charges__transfer_group") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_stripe_deel__charges__amount") }}
+
+      - name: amount_refunded
+        description: |
+          {{ doc("stg_stripe_deel__charges__amount_refunded") }}
+
+      - name: application_fee_amount
+        description: |
+          {{ doc("stg_stripe_deel__charges__application_fee_amount") }}
+
+      - name: outcome_risk_score
+        description: |
+          {{ doc("stg_stripe_deel__charges__outcome_risk_score") }}
+
+      - name: is_captured
+        description: |
+          {{ doc("stg_stripe_deel__charges__is_captured") }}
+
+      - name: is_livemode
+        description: |
+          {{ doc("stg_stripe_deel__charges__is_livemode") }}
+
+      - name: is_paid
+        description: |
+          {{ doc("stg_stripe_deel__charges__is_paid") }}
+
+      - name: is_refunded
+        description: |
+          {{ doc("stg_stripe_deel__charges__is_refunded") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_stripe_deel__charges__created_at") }}

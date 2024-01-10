@@ -76,7 +76,8 @@ view: +golden_deel {
       benefits_usage_level,
       active_contracts_with_benefits,
       misclassification_assessment_usage_level,
-      pct_active_contracts_with_misclassification_assessment
+      pct_active_contracts_with_misclassification_assessment,
+      deel_ai_usage_level
     ]
   }
 

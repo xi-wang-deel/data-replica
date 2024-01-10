@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stg_snowflake_public_deel__usage_in_currency_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is for 
+
