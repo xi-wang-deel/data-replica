@@ -12,6 +12,12 @@ with profiles as (
     from {{ ref('dim_profile') }}
 ),
 
+organizations as (
+    select *
+    from {{ ref('dim_organization') }}
+    where first_payment_date is not null
+),
+
 contracts as (
     select *
     from {{ ref('int_contracts') }}
@@ -110,7 +116,8 @@ final as (
             'num_active_client_contracts', active_client_contracts.num_active_client_contracts,
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id,
-            'deel_profile_id', profiles.profile_id
+            'deel_profile_id', profiles.profile_id,
+            'is_organization_churned', organizations.is_churn
         ) as group_properties
     from
         profiles
@@ -156,6 +163,10 @@ final as (
                 profiles.profile_uuid = amplitude_events_employee_profile_id.employee_profile_id
                 and profiles.profile_type = 'contractor'
                 and profiles.is_employee = true
+        left join organizations
+            on
+                profiles.last_organization_id = organizations.organization_id
+                and profiles.profile_type = 'client'
     where
         amplitude_events_contractor_profile_id.contractor_profile_id is not null
         or amplitude_events_client_profile_id.client_profile_id is not null
