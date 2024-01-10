@@ -11,16 +11,16 @@ with final as (
     select
         -- IDs
         c.organization_id,
-        cc.conversation_content_id,
-        cc.conversation_id,
+        c.conversation_content_id,
+        c.conversation_id,
         c.user_ref as user_id,
 
         -- Strings
-        cc.question,
-        cc.answer,
-        cc.status,
-        cc.feedback,
-        cc.gpt_type,
+        c.question,
+        c.answer,
+        c.status,
+        c.feedback,
+        c.gpt_type,
         c.user_type,
         o.csm as csm_name,
         o.name as organization_name,
@@ -28,22 +28,20 @@ with final as (
         p.email as user_email,
 
         -- Numerics
-        cc.feedback_score,
+        c.feedback_score,
 
         -- Booleans
-        cc.is_reviewed,
-        cc.is_answered,
+        c.is_reviewed,
+        c.is_answered,
 
         -- Timestamps
-        cc.created_at
+        c.created_at
 
     from {{ ref('dim_organization') }} as o
-        left join {{ ref('stg_deel_wiki__conversations') }} as c
+        left join {{ ref('fact_conversations') }} as c
             on o.organization_id = c.organization_id
-        left join {{ ref('stg_deel_wiki__conversation_content') }} as cc
-            on c.conversation_id = cc.conversation_id
         left join {{ ref('dim_profile') }} as p
-            on c.user_ref = p.user_id and c.organization_id = p.last_organization_id
+            on c.user_id = p.user_id and c.organization_id = p.last_organization_id
     where
         o.organization_id is not null
         and o.name != 'Deel Internal' -- we don't want to expose this
