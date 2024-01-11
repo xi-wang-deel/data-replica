@@ -1,0 +1,87 @@
+-- int_accounting_integrations_events.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'deel_accounting',
+    tags = ['hourly']
+  )
+}}
+
+with integrations as (
+
+    select
+        integration_id,
+        organization_id,
+        integration_name,
+        integration_category,
+        is_auto_sync_enabled,
+        integration_created_at,
+        integration_updated_at,
+        integration_connected_at,
+        integration_deleted_at
+
+    from {{ ref('stg_deel_accounting__tmp_integrations') }}
+
+),
+
+resources as (
+
+    select
+        resource_id,
+        integration_id,
+        invoice_id,
+        resource_type,
+        resource_status,
+        plugin,
+        is_invoice_synced,
+        is_error,
+        resource_created_at
+
+    from {{ ref('stg_deel_accounting__tmp_resources') }}
+
+),
+
+final as (
+
+    select
+        integrations.integration_id,
+        integrations.organization_id,
+        resources.resource_id,
+        resources.invoice_id,
+
+        integrations.integration_name,
+        integrations.integration_category,
+        resources.resource_type,
+        resources.resource_status,
+        resources.plugin,
+
+        resources.is_error,
+        resources.is_invoice_synced,
+        iff(
+            resources.is_invoice_synced = true
+            or integrations.is_auto_sync_enabled = true,
+            true, false
+        ) as is_integration_used,
+        integrations.is_auto_sync_enabled,
+
+        resources.resource_created_at,
+        iff(resources.is_invoice_synced = true, resources.resource_created_at, null) as invoice_synced_at,
+        min(case when resources.is_invoice_synced = true then resources.resource_created_at end)
+            over (partition by integrations.integration_id)
+            as first_invoice_synced_at,
+        integrations.integration_created_at,
+        integrations.integration_connected_at,
+
+        -- coalescing with integration_connected_at as proxy of auto-sync enabled time
+        min(case when is_integration_used = true then coalesce(resources.resource_created_at, integrations.integration_connected_at) end)
+            over (partition by integrations.integration_id)
+            as integration_activated_at,
+        integrations.integration_deleted_at
+
+    from integrations
+        left join resources on integrations.integration_id = resources.integration_id
+
+)
+
+select * from final

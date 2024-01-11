@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fact_accounting_integrations_daily_activity
+    description: '{{ doc("fact_accounting_integrations_daily_activity") }}'
+
+    columns:
+      - name: activity_date
+        description: '{{ doc("common_fields__date_day") }}'
+        tests:
+          - dbt_utils.accepted_range:
+              max_value: "current_date()"
+
+      - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("deel_public_organization__id") }}'
+
+      - name: integration_name
+        description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+
+      - name: integration_category
+        description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
+
+      - name: is_auto_sync_enabled
+        description: '{{ doc("stg_deel_accounting__integrations__is_auto_sync_enabled") }}'
+
+      - name: is_synced_within_first_week_since_created
+        description: '{{ doc("fact_accounting_integrations_daily_activity__is_synced_within_first_week_since_created") }}'
+
+      - name: integration_created_at
+        description: '{{ doc("common_fields__created_at") }}'
+
+      - name: integration_connected_at
+        description: '{{ doc("stg_deel_accounting__integrations__integration_connected_at") }}'
+
+      - name: integration_activated_at
+        description: '{{ doc("int_accounting_integrations_events__integration_activated_at") }}'
+
+      - name: first_invoice_synced_at
+        description: '{{ doc("int_accounting_integrations_events__first_invoice_synced_at") }}'
+
+      - name: integration_deleted_at
+        description: '{{ doc("common_fields__deleted_at") }}'

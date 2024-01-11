@@ -21,5 +21,9 @@ The timestamp when the row was deleted in the source table.
 {% enddocs %}
 
 {% docs common_fields__date_day %}
-The day of date.
+The day of activity.
+{% enddocs %}
+
+{% docs common_fields__activity_month %}
+The month of activity.
 {% enddocs %}

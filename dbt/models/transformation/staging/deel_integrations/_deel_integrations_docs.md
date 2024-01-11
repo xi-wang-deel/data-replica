@@ -107,6 +107,11 @@ The timestamp when the integration was activated (first used).
 Flag indicating whether a notification plugin was enabled.
 {% enddocs %}
 
+{% docs stg_deel_integrations__integrations__integration_category %}
+The category of the integration.  
+Can be one of: `ats`, `bookkeeping`, `calendar`, `company communications`, `equity`, `expense management`, `hris`, `sso`.
+{% enddocs %}
+
 
 # stg_deel_integrations__integration_schemas
 

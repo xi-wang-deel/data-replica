@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: int_accounting_integrations_events
+    description:  |
+        Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+        Slack Channel ID: C05BE04PLTF
+
+        Dev Owner: Integrations
+
+        Model description: This table maps integration events (resources) to integrations. One integration can have one-to-many resources.
+
+    columns:
+      - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("deel_public_organization__id") }}'
+
+      - name: resource_id
+        description: '{{ doc("stg_deel_integrations__resources__resource_uuid") }}'
+        tests:
+          - unique
+
+      - name: invoice_id
+        description: '{{ doc("stg_deel_accounting__resources__invoice_id") }}'
+
+      - name: integration_name
+        description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+
+      - name: integration_category
+        description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
+
+      - name: resource_type
+        description: '{{ doc("stg_deel_accounting__resources__resource_type") }}'
+
+      - name: plugin
+        description: '{{ doc("stg_deel_accounting__resources__plugin") }}'
+
+      - name: resource_status
+        description: '{{ doc("stg_deel_accounting__resources__resource_status") }}'
+
+      - name: is_invoice_synced
+        description: '{{ doc("stg_deel_accounting__resources__is_invoice_synced") }}'
+
+      - name: is_error
+        description: '{{ doc("stg_deel_accounting__resources__is_error") }}'
+
+      - name: is_integration_used
+        description: '{{ doc("int_accounting_integrations_events__is_integration_used") }}'
+
+      - name: is_auto_sync_enabled
+        description: '{{ doc("stg_deel_accounting__integrations__is_auto_sync_enabled") }}'
+
+      - name: resource_created_at
+        description: '{{ doc("common_fields__created_at") }}'
+
+      - name: invoice_synced_at
+        description: '{{ doc("int_accounting_integrations_events__invoice_synced_at") }}'
+
+      - name: first_invoice_synced_at
+        description: '{{ doc("int_accounting_integrations_events__first_invoice_synced_at") }}'
+
+      - name: integration_created_at
+        description: '{{ doc("common_fields__created_at") }}'
+
+      - name: integration_connected_at
+        description: '{{ doc("stg_deel_accounting__integrations__integration_connected_at") }}'
+
+      - name: integration_activated_at
+        description: '{{ doc("int_accounting_integrations_events__integration_activated_at") }}'
+
+      - name: integration_deleted_at
+        description: '{{ doc("common_fields__deleted_at") }}'
