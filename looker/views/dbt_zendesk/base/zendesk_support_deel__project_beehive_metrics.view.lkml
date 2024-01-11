@@ -283,7 +283,7 @@ view: zendesk_support_deel__project_beehive_metrics {
 
   measure: count_frt_breached {
     type: count_distinct
-    label: "Count FRT breached (L1 or L2)"
+    label: "Count FRT breached (CX L1 & L2)"
     group_label: "Beehive"
     value_format: "0"
     filters: [is_frt_breached: "Yes"]
@@ -294,7 +294,7 @@ view: zendesk_support_deel__project_beehive_metrics {
 
   measure: pct_frt_breached {
     type: number
-    label: "% FRT Breached (L1 or L2)"
+    label: "% FRT Breached (CX L1 & L2)"
     group_label: "Beehive"
     value_format: "0.00\%"
     sql: ${count_frt_breached}/ nullif(${count}, 0) * 100;;
@@ -303,7 +303,7 @@ view: zendesk_support_deel__project_beehive_metrics {
   }
 
   measure: average_total_number_of_cx_distinct_assignees {
-    group_label: "Distinct Assignees"
+    group_label: "CX L1 & L2 Distinct Assignees"
     type: average
     sql: ${total_number_of_cx_distinct_assignees} ;;
     value_format_name: decimal_2
@@ -312,7 +312,7 @@ view: zendesk_support_deel__project_beehive_metrics {
   }
 
   measure: median_total_number_of_cx_distinct_assignees {
-    group_label: "Distinct Assignees"
+    group_label: "CX L1 & L2 Distinct Assignees"
     type: median
     sql: ${total_number_of_cx_distinct_assignees} ;;
     drill_fields: [detail*]
@@ -322,7 +322,7 @@ view: zendesk_support_deel__project_beehive_metrics {
   measure: total_number_of_cx_distinct_assignees_p90 {
     type: percentile
     percentile: 90
-    group_label: "Distinct Assignees"
+    group_label: "CX L1 & L2 Distinct Assignees"
     label: "p90 Total number of CX Distinct Assignees"
     sql: ${total_number_of_cx_distinct_assignees};;
     drill_fields: [detail*]
@@ -330,7 +330,7 @@ view: zendesk_support_deel__project_beehive_metrics {
   }
 
   measure: average_total_number_of_cx_distinct_groups {
-    group_label: "Distinct Groups"
+    group_label: "CX L1 & L2 Distinct Groups"
     type: average
     sql: ${total_number_of_cx_distinct_groups} ;;
     value_format_name: decimal_2
@@ -339,7 +339,7 @@ view: zendesk_support_deel__project_beehive_metrics {
   }
 
   measure: median_total_number_of_cx_distinct_groups {
-    group_label: "Distinct Groups"
+    group_label: "CX L1 & L2 Distinct Groups"
     type: median
     sql: ${total_number_of_cx_distinct_groups} ;;
     drill_fields: [detail*]
@@ -349,7 +349,7 @@ view: zendesk_support_deel__project_beehive_metrics {
   measure: total_number_of_cx_distinct_groups_p90 {
     type: percentile
     percentile: 90
-    group_label: "Distinct Groups"
+    group_label: "CX L1 & L2 Distinct Groups"
     label: "p90 Total number of CX Distinct Groups"
     sql: ${total_number_of_cx_distinct_groups};;
     drill_fields: [detail*]
@@ -358,7 +358,7 @@ view: zendesk_support_deel__project_beehive_metrics {
 
   measure: average_hours_to_solve_trt {
     label: "Average Hs to Solve (TRT)"
-    group_label: "TRT"
+    group_label: "CX L1 & L2 TRT"
     type: average
     sql: ${hours_to_solve_trt} ;;
     value_format_name: decimal_2
@@ -368,7 +368,7 @@ view: zendesk_support_deel__project_beehive_metrics {
 
   measure: median_hours_to_solve_trt {
     label: "Median Hs to Solve (TRT)"
-    group_label: "TRT"
+    group_label: "CX L1 & L2 TRT"
     type: median
     sql: ${hours_to_solve_trt} ;;
     drill_fields: [detail*]
@@ -379,7 +379,7 @@ view: zendesk_support_deel__project_beehive_metrics {
     type: percentile
     percentile: 90
     label: "p90 Hs to Solve (TRT)"
-    group_label: "TRT"
+    group_label: "CX L1 & L2 TRT"
     sql: ${hours_to_solve_trt};;
     drill_fields: [detail*]
     description: "90 percentile of Total Resolution Time"
@@ -387,7 +387,7 @@ view: zendesk_support_deel__project_beehive_metrics {
 
   measure: average_hours_to_solve_excluding_pending_tpt {
     label: "Average Hs to Solve w/o Pending (TPT)"
-    group_label: "TPT"
+    group_label: "CX L1 & L2 TPT"
     type: average
     sql: ${hours_to_solve_excluding_pending_tpt} ;;
     value_format_name: decimal_2
@@ -397,7 +397,7 @@ view: zendesk_support_deel__project_beehive_metrics {
 
   measure: median_hours_to_solve_excluding_pending_tpt {
     label: "Median Hs to Solve w/o Pending (TPT)"
-    group_label: "TPT"
+    group_label: "CX L1 & L2 TPT"
     type: median
     sql: ${hours_to_solve_excluding_pending_tpt} ;;
     drill_fields: [detail*]
@@ -408,7 +408,7 @@ view: zendesk_support_deel__project_beehive_metrics {
     type: percentile
     percentile: 90
     label: "p90 Hs to Solve w/o Pending (TPT)"
-    group_label: "TPT"
+    group_label: "CX L1 & L2 TPT"
     sql: ${hours_to_solve_trt};;
     drill_fields: [detail*]
     description: "90 percentile of Total Processing Time"
