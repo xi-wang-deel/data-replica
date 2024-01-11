@@ -6,6 +6,7 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -34,6 +35,12 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${salesforce_model.account_id} = ${organization.account_id} ;;
+  }
+
+  join: salesforce_accounts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_id} = ${organization.account_id} ;;
   }
 
   join: partner_pricebook {
