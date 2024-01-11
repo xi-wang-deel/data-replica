@@ -32,7 +32,7 @@ with final as (
         feedback_close_time,
         NULL AS routing_cost, --placeholder for column to be ingested
         NULL AS answer_generation_cost, --placeholder for column to be ingested
-        routing + answer_generation as cost_per_query,
+        routing_cost + answer_generation_cost as cost_per_query,
 
         -- Booleans
         reviewed as is_reviewed,
