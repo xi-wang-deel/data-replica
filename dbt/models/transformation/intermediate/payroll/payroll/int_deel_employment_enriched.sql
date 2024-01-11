@@ -99,7 +99,7 @@ employment_cycle_flag as (
         ) as last_cycle_end_date_no_offcycle,
         max(
             case
-                when
+                when (
                     payroll_events.payroll_event_type != 'HISTORICAL'
                     or payroll_events.payroll_event_type is null
                 )
