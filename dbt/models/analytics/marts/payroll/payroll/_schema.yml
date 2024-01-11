@@ -1173,6 +1173,14 @@ models:
         description: |
           {{ doc("fact_pcc_tasks__completed_by_title") }}
 
+      - name: cycle_end
+        description: |
+          {{ doc("fact_pcc_tasks__cycle_end") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("fact_pcc_tasks__cycle_start") }}
+
       - name: department
         description: |
           {{ doc("fact_pcc_tasks__department") }}

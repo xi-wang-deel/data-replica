@@ -630,6 +630,14 @@ Timestamp when payroll setting record was updated.
 Payroll event id
 {% enddocs %}
 
+{% docs fact_pcc_tasks__cycle_end %}
+Cycle end date
+{% enddocs %}
+
+{% docs fact_pcc_tasks__cycle_start %}
+Cycle start date
+{% enddocs %}
+
 {% docs fact_pcc_tasks__task_template_id %}
 Template id for task
 {% enddocs %}

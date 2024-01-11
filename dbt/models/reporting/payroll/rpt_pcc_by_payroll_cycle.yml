@@ -18,30 +18,41 @@ models:
           - unique
           - not_null
 
-
-      - name: count_automated_tasks
-        description: |
-          {{ doc("rpt_pcc_by_payroll_cycle__count_automated_tasks") }}
-
       - name: count_tasks_completed
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__count_tasks_completed") }}
+
+      - name: count_tasks_completed_ontime
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_tasks_completed_ontime") }}
 
       - name: count_total_tasks
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__count_total_tasks") }}
 
-      - name: cycle_auto_completed
-        description: |
-          {{ doc("rpt_pcc_by_payroll_cycle__cycle_auto_completed") }}
-
       - name: cycle_completed
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__cycle_completed") }}
 
+      - name: cycle_completed_ontime
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_completed_ontime") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_end") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_start") }}
+
       - name: days_to_approve_payroll_packages
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__days_to_approve_payroll_packages") }}
+
+      - name: days_to_complete_cycle
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_complete_cycle") }}
 
       - name: days_to_publish_payroll_packages
         description: |
@@ -51,9 +62,13 @@ models:
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__days_to_upload_g2n") }}
 
-      - name: tasks_auto_completion_rate
+      - name: payment_released_ontime
         description: |
-          {{ doc("rpt_pcc_by_payroll_cycle__tasks_auto_completion_rate") }}
+          {{ doc("rpt_pcc_by_payroll_cycle__payment_released_ontime") }}
+
+      - name: tasks_completion_ontime_rate
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__tasks_completion_ontime_rate") }}
 
       - name: tasks_completion_rate
         description: |

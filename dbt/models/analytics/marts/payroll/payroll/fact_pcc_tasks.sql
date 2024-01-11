@@ -11,6 +11,8 @@
 with all_tasks as (
     select
         c.cycle_id as payroll_event_id,
+        c.cycle_start,
+        c.cycle_end,
         p.is_done as phase_done,
         p.started_at as phase_started,
         t.template_id as task_template_id,
@@ -48,6 +50,8 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['payroll_event_id', 'task_template_id']) }} as unique_key,
         payroll_event_id,
+        cycle_start,
+        cycle_end,
         phase_done,
         phase_started,
         task_template_id,

@@ -153,23 +153,27 @@ Number of Jira risk tickets in a month for GP
 # rpt_pcc_by_payroll_cycle
 
 {% docs rpt_pcc_by_payroll_cycle__payroll_event_id %}
-"Payroll event id"
+Payroll event id
 {% enddocs %}
 
-{% docs rpt_pcc_by_payroll_cycle__count_automated_tasks %}
-Count of all tasks that are not manual
+{% docs rpt_pcc_by_payroll_cycle__cycle_end %}
+Cycle end date
+{% enddocs %}
+
+{% docs rpt_pcc_by_payroll_cycle__cycle_start %}
+Cycle start date
 {% enddocs %}
 
 {% docs rpt_pcc_by_payroll_cycle__count_tasks_completed %}
 Count of all tasks that are marked as completed
 {% enddocs %}
 
-{% docs rpt_pcc_by_payroll_cycle__count_total_tasks %}
-Count of all tasks that are applicable
+{% docs rpt_pcc_by_payroll_cycle__count_tasks_completed_ontime %}
+Count of all tasks that are marked as completed before the due date
 {% enddocs %}
 
-{% docs rpt_pcc_by_payroll_cycle__cycle_auto_completed %}
-Count of all completed tasks and not manual
+{% docs rpt_pcc_by_payroll_cycle__count_total_tasks %}
+Count of all tasks that are applicable
 {% enddocs %}
 
 {% docs rpt_pcc_by_payroll_cycle__cycle_completed %}
@@ -188,8 +192,20 @@ Days from client submission to PRM published payroll packages
 Days from client submission to ICP G2N uploaded
 {% enddocs %}
 
-{% docs rpt_pcc_by_payroll_cycle__tasks_auto_completion_rate %}
-Tasks completion rate, excluding manual tasks
+{% docs rpt_pcc_by_payroll_cycle__days_to_complete_cycle %}
+Days from cycle start date to payment released
+{% enddocs %}
+
+{% docs rpt_pcc_by_payroll_cycle__tasks_completion_ontime_rate %}
+Tasks completion ontime rate: number of tasks completed ontime/ total tasks
+{% enddocs %}
+
+{% docs rpt_pcc_by_payroll_cycle__cycle_completed_ontime %}
+Boolean field indicates whether cycle is completed with all tasks completed ontime
+{% enddocs %}
+
+{% docs rpt_pcc_by_payroll_cycle__payment_released_ontime %}
+Boolean field indicates whether the payment released was before or on due date
 {% enddocs %}
 
 {% docs rpt_pcc_by_payroll_cycle__tasks_completion_rate %}
