@@ -24,7 +24,7 @@ models:
 
       - name: conversation_pk_id
         description: |
-          {{ doc("fact_conversations__conversation_pk_id") }}
+          {{ doc("fact_deel_ai_conversations__conversation_pk_id") }}
         tests:
           - unique
           - not_null

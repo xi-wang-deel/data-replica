@@ -2,8 +2,8 @@
 
 {{
   config(
-    materialized = 'view',
-    schema = 'deel_wiki',
+    materialized = 'table',
+    schema = 'deel_ai',
     tags = ['daily']
   )
 }}
@@ -12,7 +12,7 @@ select
     -- IDs
     cc.conversation_content_id,
     c.conversation_id,
-    sha1(coalesce(cc.conversation_content_id, '0000') || '01010' || c.conversation_id) as conversation_pk_id,
+    {{ dbt_utils.generate_surrogate_key(['cc.conversation_content_id', 'c.conversation_id']) }} as conversation_pk_id,
     c.organization_id,
     c.user_ref as user_id,
     -- Strings

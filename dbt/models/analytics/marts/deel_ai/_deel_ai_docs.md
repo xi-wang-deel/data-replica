@@ -11,3 +11,9 @@ Flag whether this user was active within the last 7 days.
 {% docs fact_deel_ai_users_activity__is_active_l30_days %}
 Flag whether this user was active within the last 30 days.
 {% enddocs %}
+
+# fact_deel_ai_conversations
+
+{% docs fact_deel_ai_conversations__conversation_pk_id %}
+a unique hex-encoded string primary key for the conversation 
+{% enddocs %}
