@@ -39,7 +39,7 @@ with final as (
 
     from {{ ref('dim_organization') }} as o
         --joining to dim_organization will remove null organization id entries from fact_conversations, thus removing deel internal rows
-        left join {{ ref('fact_conversations') }} as c
+        left join {{ ref('fact_deel_ai_conversations') }} as c
             on o.organization_id = c.organization_id
         left join {{ ref('dim_profile') }} as p
             on c.user_id = p.user_id and c.organization_id = p.last_organization_id

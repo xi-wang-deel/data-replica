@@ -1,4 +1,4 @@
--- fact_conversations.sql
+-- fact_deel_ai_conversations.sql
 
 {{
   config(
