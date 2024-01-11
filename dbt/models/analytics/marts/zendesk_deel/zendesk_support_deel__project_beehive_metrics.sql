@@ -118,7 +118,7 @@ final as (
             datediff(hour, created_at, coalesce(l2_last_solved_at, l2_first_response_at)))
             as hours_to_solve_trt,
         round(iff(
-            l2_country_ticket is null, datediff(hour, created_at, last_solved_at),
+            l2_country_ticket is null, datediff(hour, created_at, last_solved_at) - coalesce(pending_status_duration_hours, 0),
             datediff(hour, created_at, coalesce(l2_last_solved_at, l2_first_response_at))
             - coalesce(pending_status_duration_hours, 0)
             - coalesce(l2_pending_status_duration_hours, 0)

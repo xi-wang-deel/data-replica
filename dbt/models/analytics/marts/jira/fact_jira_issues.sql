@@ -337,6 +337,7 @@ final as (
         issues.opsf_company_trust_status_category,
         issues.opsf_company_trust_escalation_topic,
         issues.opsf_company_trust_severity,
+        issues.opsf_company_trust_rating,
         issues.psd_payroll_root_cause,
         issues.psd_initial_ticket_quality,
         issues.psd_quality_label_reason,

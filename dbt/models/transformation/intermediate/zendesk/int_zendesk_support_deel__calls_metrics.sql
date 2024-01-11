@@ -1,7 +1,9 @@
+--int_zendesk_support_deel__calls_metrics.sql
+
 {{ config(
-    materialized = "table",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with zd_users as (

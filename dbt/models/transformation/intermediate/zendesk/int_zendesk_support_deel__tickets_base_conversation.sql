@@ -1,3 +1,5 @@
+--int_zendesk_support_deel__tickets_base_conversation.sql
+
 {{ config(
     materialized = 'table',
     schema = 'zendesk_support',

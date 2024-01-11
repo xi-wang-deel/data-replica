@@ -73,13 +73,13 @@
                             'customfield_14243', 'customfield_14237', 'customfield_14248', 'customfield_10978', 'customfield_14236',
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
-                            'customfield_14249', 'customfield_14250') %}
+                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
                                          'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444',
                                          'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705',
-                                         'customfield_14032', 'customfield_13954', 'customfield_11275') %}
+                                         'customfield_14032', 'customfield_13954', 'customfield_11275', 'customfield_13132') %}
 
 {% set l2_and_l3_main_or_sub_category_field_id_list = ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213',
                                                        'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980',
@@ -489,6 +489,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14247', active_fh.value, null)) as opsf_company_trust_customer_joined_date,
         min(iff(active_fh.field_id = 'customfield_14249', active_fh.value, null)) as opsf_company_trust_escalation_topic,
         min(iff(active_fh.field_id = 'customfield_14250', field_opt.field_option_name, null)) as opsf_company_trust_severity,
+        min(iff(active_fh.field_id = 'customfield_14251', active_fh.value, null)) as opsf_company_trust_rating,
         --payroll_service_desk
         min(iff(active_fh.field_id = 'customfield_11210', field_opt.field_option_name, null)) as psd_payroll_root_cause,
         min(iff(active_fh.field_id = 'customfield_10940', field_opt.field_option_name, null)) as psd_initial_ticket_quality,
@@ -1165,6 +1166,7 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.opsf_company_trust_customer_joined_date) as opsf_company_trust_customer_joined_date,
         aifhf.opsf_company_trust_escalation_topic,
         aifhf.opsf_company_trust_severity,
+        aifhf.opsf_company_trust_rating,
         --payroll_project
         aifhf.psd_payroll_root_cause,
         aifhf.psd_initial_ticket_quality,

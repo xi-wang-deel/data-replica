@@ -1,8 +1,10 @@
+--zendesk_support_deel__tickets.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with zd_tickets as (
@@ -26,7 +28,9 @@ zd_tickets_comments as (
 ),
 
 zd_jira_links as (
-    select *
+    select
+        *,
+        iff(team_owning_the_request is not null, rank() over (partition by ticket_id order by jira_link_updated_at asc), null) as team_owner_order_asc
     from {{ ref('int_zendesk_support_deel__jira_links') }}
 ),
 
@@ -100,33 +104,17 @@ last_comment as (
     group by 1
 ),
 
-zd_jira_incorrectly_escalated as (
+zd_jira_datapoints as (
     select
         jl.ticket_id,
-        jl.was_incorrectly_escalated
-    from
-        zd_jira_links as jl
-    where jl.was_incorrectly_escalated = 'true'
-    group by 1, 2
-),
+        min(iff(jl.team_owning_the_request is not null and jl.team_owner_order_asc = 1, jl.team_owning_the_request, null)) as team_owning_the_request,
+        sum(case when jl.status_category != 'Done' then 1 else 0 end) as zd_has_active_jira_issues,
+        max(case when jl.was_incorrectly_escalated = 'true' then jl.was_incorrectly_escalated end) as was_incorrectly_escalated,
+        max(case when jl.issue_type in ('ENG - Escalations', 'Payments Operations - Escalations') then true end) as has_jira_l4_escalation
 
-zd_with_jira_done as (
-    select
-        jl.ticket_id,
-        sum(case when jl.status_category != 'Done' then 1 else 0 end) as zd_has_active_jira_issues
     from
         zd_jira_links as jl
     group by 1
-),
-
-zd_jira_team_owner as (
-    select
-        jl.ticket_id,
-        jl.team_owning_the_request
-    from
-        zd_jira_links as jl
-    where jl.team_owning_the_request is not null
-    qualify row_number() over (partition by jl.ticket_id order by jl.jira_link_updated_at asc) = 1
 ),
 
 zd_all_metrics_events as (
@@ -387,7 +375,8 @@ select
     iff(rci.root_cause_domain_mapping = 'Payroll Calulations', 'Payroll Calculations', rci.root_cause_domain_mapping) as custom_domain,
     rci.domain_product_team_mapping,
     rci.program_mapping,
-    jto.team_owning_the_request as jira_escalated_team_owner,
+    jid.team_owning_the_request as jira_escalated_team_owner,
+    iff(jid.has_jira_l4_escalation >= 1 and t.jira_escalated_at is not null, true, false) as is_escalated_to_jira_eng_l4,
     coalesce(t.custom_root_cause_support, ti.custom_root_cause_support) as custom_root_cause_support,
     ti2.status as escalated_side_ticket_status,
     ti2.priority as escalated_side_ticket_priority,
@@ -502,8 +491,8 @@ select
     iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
-    iff(t.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
-    iff(t.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
+    iff(t.tags_deescalate_to_support = 1 or jid.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
+    iff(t.status = 'hold' and jid.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
     iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false)
         as is_submitted_during_employee_onboarding,
     ab.enduser_abandoned_after_5m_frt,
@@ -513,7 +502,7 @@ select
     case
         when
             t.form_name = 'Support Internal requests'
-            and iff(ti.tags_deescalate_to_support = 1 or zdes2.was_incorrectly_escalated = 'true', true, false)
+            and iff(ti.tags_deescalate_to_support = 1 or jid.was_incorrectly_escalated = 'true', true, false)
             then true
     end as original_ticket_was_incorrectly_escalated,
     iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
@@ -660,12 +649,6 @@ from
         on t.ticket_id = rci.ticket_id
     left join zd_all_metrics_events as ame
         on t.ticket_id = ame.ticket_id
-    left join zd_jira_incorrectly_escalated as zdes
-        on t.ticket_id = zdes.ticket_id
-    left join zd_with_jira_done as zdji
-        on t.ticket_id = zdji.ticket_id
-    left join zd_jira_team_owner as jto
-        on t.ticket_id = jto.ticket_id
     left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
         on t.submitter_email = eodi.invited_employee_email and t.inbound_or_outbound = 'inbound'
     left join zd_tickets as ti
@@ -676,8 +659,8 @@ from
         on ti2.assignee_id = zdu.user_id
     left join zd_tickets as ti3
         on t.custom_ticket_escalated_from = ti3.ticket_id
-    left join zd_jira_incorrectly_escalated as zdes2
-        on ti.ticket_id = zdes2.ticket_id
+    left join zd_jira_datapoints as jid
+        on coalesce(ti.ticket_id, t.ticket_id) = jid.ticket_id
     left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocx
         on
             t.ticket_id = cocx.zendesk_ticket_id
