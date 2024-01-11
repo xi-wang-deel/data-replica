@@ -44,11 +44,6 @@
         group by 1
     ),
 
-    invoice_report_organization as (
-        select *
-        from {{ ref('int_invoice_report_organization') }}
-    ),
-
     contracts_req_sign as (
         select
             organization_id,
@@ -341,22 +336,10 @@
         + coalesce(count_shield_terminations_requested_last30d, 0) as count_total_terminations_requested_last30d,
 
         -- INVOICES
-        iro.min_eor_overdue_start as min_eor_outstanding_start,
-        datediff(day, iro.min_eor_overdue_start::date, current_date) as count_days_eor_outstanding,
-        iro.count_eor_overdue_invoices as count_eor_outstanding_invoices,
-        iro.usd_amount_eor_overdue_invoices as total_invoice_amount_usd_eor_outstanding_invoices,
-        iro.min_overdue_start as min_outstanding_start,
-        datediff(day, iro.min_overdue_start::date, current_date) as count_days_outstanding,
-        iro.count_overdue_invoices as count_outstanding_invoices,
-        iro.usd_amount_overdue_invoices as total_invoice_amount_usd_outstanding_invoices,
-        iro.min_pending_start,
-        datediff(day, iro.min_pending_start::date, current_date) as count_days_pending,
-        iro.count_pending_invoices,
-        iro.usd_amount_pending_invoices,
-        iro.min_processing_start,
-        datediff(day, iro.min_processing_start::date, current_date) as count_days_processing,
-        iro.count_processing_invoices,
-        iro.usd_amount_processing_invoices,
+        po.min_eor_overdue_invoice_due_at as min_eor_outstanding_start,
+        datediff(day, po.min_eor_overdue_invoice_due_at::date, current_date) as count_days_eor_outstanding,
+        po.count_eor_overdue_invoices as count_eor_outstanding_invoices,
+        po.total_eor_overdue_invoices_amount as total_invoice_amount_usd_eor_outstanding_invoices,
 
         -- Pending Signature
         ars.count_amends_req_sign,
@@ -415,8 +398,6 @@
             on po.organization_id = lsmac.organization_id
         left join latest_paid_contracts_comparison as lpcc
             on po.organization_id = lpcc.organization_id
-        left join invoice_report_organization as iro
-            on po.organization_id = iro.organization_id
         left join contracts_req_sign as crs
             on po.organization_id = crs.organization_id
         left join amends_req_sign as ars

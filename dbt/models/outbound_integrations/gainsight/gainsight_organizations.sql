@@ -112,15 +112,6 @@ final as (
         count_days_eor_outstanding,
         count_invoices_eor_outstanding,
         total_amount_usd_invoices_eor_outstanding,
-        count_days_outstanding,
-        count_invoices_outstanding,
-        total_amount_usd_invoices_outstanding,
-        count_days_pending,
-        count_invoices_pending,
-        total_amount_usd_invoices_pending,
-        count_days_processing,
-        count_invoices_processing,
-        total_amount_usd_invoices_processing,
 
         -- Booleans
         has_early_invoice_processing,
@@ -141,9 +132,6 @@ final as (
 
         -- Timestamps
         min_invoice_eor_outstanding_at,
-        min_invoice_outstanding_at,
-        min_invoice_pending_at,
-        min_invoice_processing_at,
         onboarding_check_list_completed_at,
         churn_predicted_at,
 

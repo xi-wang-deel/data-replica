@@ -89,11 +89,6 @@
         where month_date = date_trunc(month, current_date) - interval '1 Month'
     ),
 
-    invoice_report_profile as (
-        select *
-        from {{ ref('int_invoice_report_profile') }}
-    ),
-
     int_csat_typeform_profile_latest as (
         select *
         from {{ ref('int_csat_typeform_profile_latest') }}
@@ -256,23 +251,6 @@
         round(cmrs.total_shield_revenue_in_usd, 2) as total_shield_revenue,
         round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
 
-        -- INVOICES
-        irp.min_eor_overdue_start as min_eor_outstanding_start,
-        datediff(day, cast(irp.min_eor_overdue_start as date), current_date) as count_days_eor_outstanding,
-        irp.count_eor_overdue_invoices as count_eor_outstanding_invoices,
-        irp.usd_amount_eor_overdue_invoices as total_invoice_amount_usd_eor_outstanding_invoices,
-        irp.min_overdue_start as min_outstanding_start,
-        datediff(day, cast(irp.min_overdue_start as date), current_date) as count_days_outstanding,
-        irp.count_overdue_invoices as count_outstanding_invoices,
-        irp.usd_amount_overdue_invoices as total_invoice_amount_usd_outstanding_invoices,
-        irp.min_pending_start,
-        datediff(day, cast(irp.min_pending_start as date), current_date) as count_days_pending,
-        irp.count_pending_invoices,
-        irp.usd_amount_pending_invoices,
-        irp.min_processing_start,
-        datediff(day, cast(irp.min_processing_start as date), current_date) as count_days_processing,
-        irp.count_processing_invoices,
-        irp.usd_amount_processing_invoices,
         u.is_active,
         null::timestamp as deleted_at -- noqa: L067
 
@@ -303,11 +281,7 @@
             on
                 u.profile_id = pmrc.profile_id
                 and u.organization_id = pmrc.organization_id
-        left join invoice_report_profile as irp
-            on
-                u.profile_id = irp.profile_id
-                and u.organization_id = irp.organization_id
-                and u.user_type = 'client'
+
         left join int_csat_typeform_profile_latest as cctpl
             on
                 u.profile_id = cctpl.profile_id

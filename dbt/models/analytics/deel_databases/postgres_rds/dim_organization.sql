@@ -333,6 +333,10 @@ final as (
         base_organization.churn_predicted_probability,
         base_organization.num_custom_documents,
 
+        -- Invoices
+        base_organization.count_eor_overdue_invoices,
+        base_organization.total_eor_overdue_invoices_amount,
+
         -- Equity Counts
         base_organization.count_equities,
         base_organization.count_profiles_w_equity,
@@ -441,6 +445,8 @@ final as (
         -- Timestamps
         base_organization.deel_hr_access_status_changed_at,
         base_organization.first_due_date,
+        base_organization.max_eor_overdue_invoice_due_at,
+        base_organization.min_eor_overdue_invoice_due_at,
         base_organization.ea_redlining_enabled_date,
         base_organization.msa_client_first_signature_timestamp,
         base_organization.pts_target_first_payment_date,

@@ -1,35 +1,3 @@
-{% docs export_gainsight_profiles__count_days_eor_outstanding %}
-Number of days between min_eor_outstanding_start and current date
-{% enddocs %}
-
-{% docs export_gainsight_profiles__count_days_outstanding %}
-Count of days between min_outstanding_start and current date
-{% enddocs %}
-
-{% docs export_gainsight_profiles__count_days_pending %}
-Number of days between min_pending_start and current date
-{% enddocs %}
-
-{% docs export_gainsight_profiles__count_days_processing %}
-Number of days between min_processing_start and current date
-{% enddocs %}
-
-{% docs export_gainsight_profiles__count_invoices_eor_outstanding %}
-Total number of overdue invoices for EOR contracts
-{% enddocs %}
-
-{% docs export_gainsight_profiles__count_invoices_outstanding %}
-Total number of overdue invoices
-{% enddocs %}
-
-{% docs export_gainsight_profiles__count_invoices_pending %}
-Total number of pending invoices
-{% enddocs %}
-
-{% docs export_gainsight_profiles__count_invoices_processing %}
-Total number of processing invoices
-{% enddocs %}
-
 {% docs export_gainsight_profiles__country_code %}
 User country code
 {% enddocs %}
@@ -75,22 +43,6 @@ Date of the most recently paid invoice, only considering type PAYMENT
 Timestamp for last login to admin
 {% enddocs %}
 
-{% docs export_gainsight_profiles__min_invoice_eor_outstanding_at %}
-Earliest due_date across current overdue invoice for EOR contacts
-{% enddocs %}
-
-{% docs export_gainsight_profiles__min_invoice_outstanding_at %}
-Earliest due_date across current overdue invoice
-{% enddocs %}
-
-{% docs export_gainsight_profiles__min_invoice_pending_at %}
-Earliest status change to pending of current pending invoices
-{% enddocs %}
-
-{% docs export_gainsight_profiles__min_invoice_processing_at %}
-Earliest paid_at timestamp for currently processing invoices
-{% enddocs %}
-
 {% docs export_gainsight_profiles__organization_id %}
 Foreign key to vitally accounts. This is the organization ID
 {% enddocs %}
@@ -109,22 +61,6 @@ Unique identifier for profile, org, and profile_type combination
 
 {% docs export_gainsight_profiles__profile_type %}
 Type of user in Deel platform (Client / contractor contractor can be IC or employee)
-{% enddocs %}
-
-{% docs export_gainsight_profiles__total_amount_usd_invoices_eor_outstanding %}
-Total overdue amount in USD for EOR contracts
-{% enddocs %}
-
-{% docs export_gainsight_profiles__total_amount_usd_invoices_outstanding %}
-Total overdue amount in USD
-{% enddocs %}
-
-{% docs export_gainsight_profiles__total_amount_usd_invoices_pending %}
-Total pending amount in USD
-{% enddocs %}
-
-{% docs export_gainsight_profiles__total_amount_usd_invoices_processing %}
-Total processing amount in USD
 {% enddocs %}
 
 {% docs export_gainsight_profiles__updated_at %}
@@ -161,38 +97,6 @@ Total number of active contracts created and started in the past 6 completed mon
 
 {% docs export_gainsight_organizations__count_contracts_payg_no_work %}
 Number of payg contracts with no work submitted during current month
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_days_eor_outstanding %}
-Number of days between min_eor_outstanding_start and the current date
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_days_outstanding %}
-Number of days between min_outstanding_start and the current date
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_days_pending %}
-Number of days between min_pending_start and the current date
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_days_processing %}
-Number of days between min_processing_start and the current date
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_invoices_eor_outstanding %}
-Total number of overdue invoices for EOR contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_invoices_outstanding %}
-Total number of overdue invoices
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_invoices_pending %}
-Total number of pending invoices
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_invoices_processing %}
-Total number of processing invoices
 {% enddocs %}
 
 {% docs export_gainsight_organizations__count_terminations_eor_requested_last30d %}
@@ -249,22 +153,6 @@ The minimum activated_at for any integration per organisation. Activated_at uses
 Note, historical data started collection on Nov 21st 2022.
 {% enddocs %}
 
-{% docs export_gainsight_organizations__min_invoice_eor_outstanding_at %}
-Earliest due_date across current overdue invoices for EOR contacts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__min_invoice_outstanding_at %}
-Earliest due_date across current overdue invoices
-{% enddocs %}
-
-{% docs export_gainsight_organizations__min_invoice_pending_at %}
-Earliest status change to pending of current pending invoices
-{% enddocs %}
-
-{% docs export_gainsight_organizations__min_invoice_processing_at %}
-Earliest paid_at value for currently processing invoices
-{% enddocs %}
-
 {% docs export_gainsight_organizations__mrr_contractor %}
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for fixed, milestone, and payg contracts.
 {% enddocs %}
@@ -281,16 +169,16 @@ The age of the organization in months based on current_date and first_payment_da
 Total amount in USD for overdue invoices on EOR contracts
 {% enddocs %}
 
-{% docs export_gainsight_organizations__total_amount_usd_invoices_outstanding %}
-Total overdue amount in USD
+{% docs export_gainsight_organizations__min_invoice_eor_outstanding_at %}
+Earliest due_date across current overdue invoices for EOR contacts
 {% enddocs %}
 
-{% docs export_gainsight_organizations__total_amount_usd_invoices_pending %}
-Total pending amount in USD
+{% docs export_gainsight_organizations__count_invoices_eor_outstanding %}
+Total number of overdue invoices for EOR contracts
 {% enddocs %}
 
-{% docs export_gainsight_organizations__total_amount_usd_invoices_processing %}
-Total processing amount in USD
+{% docs export_gainsight_organizations__count_days_eor_outstanding %}
+Number of days between min_eor_outstanding_start and the current date
 {% enddocs %}
 
 {% docs export_gainsight_organizations__updated_at %}

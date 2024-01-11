@@ -4352,11 +4352,29 @@ Determines whether this organization have enabled access to insights (deel IQ)
 Whether the organization has early invoices enabled for its EOR employees
 {% enddocs %}
 
+{% docs deel_public_organization__count_eor_overdue_invoices %}
+Total number of overdue invoices for EOR contracts
+{% enddocs %}
+
+{% docs deel_public_organization__total_eor_overdue_invoices_amount %}
+Total overdue amount in USD for EOR contracts
+{% enddocs %}
+
+{% docs deel_public_organization__max_eor_overdue_invoice_due_at %}
+Most recent due_date across current overdue invoices for EOR contacts
+{% enddocs %}
+
+{% docs deel_public_organization__min_eor_overdue_invoice_due_at %}
+Earliest due_date across current overdue invoices for EOR contacts
+{% enddocs %}
+
 {% docs deel_public_organization__createdat %}
 {% enddocs %}
 
 {% docs deel_public_organization__updatedat %}
 {% enddocs %}
+
+
 
 # stg_deel_public__ba_benefit_provider_plan_contribution_rules
 

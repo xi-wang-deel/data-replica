@@ -1248,6 +1248,13 @@ models:
         description: |
           {{ doc("base_organization__count_entities") }}
 
+      - name: count_eor_overdue_invoices
+        description: |
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}   
+
+      - name: total_eor_overdue_invoices_amount
+        description: |
+          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}   
 
       - name: org_age_in_months
         description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
@@ -1641,6 +1648,14 @@ models:
       - name: org_equity_enabled_at
         description: |
           {{ doc("dim_organization__org_equity_enabled_at") }}
+
+      - name: max_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}   
+
+      - name: min_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}            
 
   - name: dim_profile
     description: |

@@ -14,6 +14,7 @@ with final as (
         id as organization_id,
         creatorid as creator_profile_id,
         public_id as organization_uuid,
+
         -- Strings
         name,
         extractedlegalcompanyname as extracted_legal_company_name,
@@ -24,8 +25,12 @@ with final as (
         financial_poc_full_name,
         financial_poc_email,
         eor_early_invoice_currency,
+
         -- Numbers
         eor_deposit_months,
+        count_eor_overdue_invoices,
+        total_eor_overdue_invoices_amount,
+
         -- Booleans
         canskipdeposit as can_skip_deposit,
         earlyinvoiceprocessing as has_early_invoice_processing,
@@ -39,8 +44,12 @@ with final as (
         is_insights_enabled as has_insights_enabled,
         is_api_enabled as has_api_enabled,
         is_eor_early_invoice_enabled,
+
         -- Dates
+
         -- Timestamps
+        max_eor_overdue_invoice_due_at,
+        min_eor_overdue_invoice_due_at,
         createdat as created_at,
         updatedat as updated_at
     from {{ source('deel_public', 'organizations') }}
