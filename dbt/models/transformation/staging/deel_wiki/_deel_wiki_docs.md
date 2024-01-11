@@ -56,16 +56,16 @@ Total time for feedback response
 Time to close the feedback
 {% enddocs %}
 
-{% docs deel_wiki_conversation_content__token_usage %}
-Number of total token used to answer the question; prices are calculated per 1000 tokens. Token usages can be split into input, output and routing tokens. Currently, the split is not tracked. (ref: https://openai.com/pricing)
+{% docs deel_wiki_conversation_content__routing_cost %}
+cost for routing the conversation answer
 {% enddocs %}
 
-{% docs deel_wiki_conversation_content__cost_per_1k_token %}
-Cost per 1000 tokens - currently using input price; however, the actual cost is different between input and out tokens used (ref: https://openai.com/pricing)
+{% docs deel_wiki_conversation_content__answer_generation_cost %}
+cost for generating the conversation answer
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__cost_per_query %}
-Cost per query based on cost per 1000 tokens X token usage
+Cost per query based on routing cost and answer_generation cost. The query refers to the conversation content (question/answer pair).
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__reviewed %}

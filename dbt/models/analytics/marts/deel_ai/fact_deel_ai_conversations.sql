@@ -1,0 +1,43 @@
+-- fact_deel_ai_conversations.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'deel_ai',
+    tags = ['daily']
+  )
+}}
+
+select
+    -- IDs
+    cc.conversation_content_id,
+    c.conversation_id,
+    {{ dbt_utils.generate_surrogate_key(['cc.conversation_content_id', 'c.conversation_id']) }} as conversation_pk_id,
+    c.organization_id,
+    c.user_ref as user_id,
+    -- Strings
+    cc.question,
+    cc.answer,
+    cc.status,
+    cc.feedback,
+    cc.gpt_type,
+    c.user_type,
+    -- Numerics
+    cc.feedback_score,
+    cc.feedback_last_response_time,
+    cc.feedback_total_response_time,
+    cc.feedback_close_time,
+    cc.routing_cost,
+    cc.answer_generation_cost,
+    cc.cost_per_query,
+    -- Booleans
+    cc.is_reviewed,
+    cc.is_answered,
+    -- Dates
+    -- Timestamps
+    cc.feedback_opened_at,
+    coalesce(cc.created_at, c.created_at) as created_at
+from {{ ref('stg_deel_wiki__conversations') }} as c
+    inner join {{ ref('stg_deel_wiki__conversation_content') }} as cc
+        on c.conversation_id = cc.conversation_id
+--conversations without content will be excluded this INNER JOIN; As of 2024 Jan, there are ~1% of conversations without contents due to bugs / network
