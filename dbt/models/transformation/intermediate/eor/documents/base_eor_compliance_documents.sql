@@ -6,7 +6,32 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with final as (
+with contract_requirements as (
+
+    select
+        cr.contract_requirement_id,
+        cr.title,
+        cr.country,
+        cr.legal_status,
+        cr.description,
+        crpt.required_type = 'OPTIONAL' as is_optional,
+        cr.deel_fillable,
+        cr.template,
+        cr.state,
+        cr.is_required_for_payroll,
+        cr.is_required_in_30_days,
+        cr.is_obsolete,
+        cr.exclude_for_global_payroll,
+        cr.pages
+    from {{ ref('stg_deel_public__contract_requirements') }} as cr
+        left join {{ ref('stg_deel_public__contract_requirement_product_types') }} as crpt
+            on cr.contract_requirement_id = crpt.contract_requirement_id
+    where crpt.product_type in ('employee', 'direct_employee')
+    qualify row_number() over (partition by cr.contract_requirement_id order by crpt.created_at desc) = 1
+
+),
+
+final as (
     select
         {{ dbt_utils.generate_surrogate_key(['ec.eor_contract_id', 'cr.contract_requirement_id']) }} as unique_key,
         ec.eor_contract_id,
@@ -16,7 +41,6 @@ with final as (
         cr.country,
         cr.legal_status,
         cr.description,
-        cr.type,
         cr.is_optional,
         cr.deel_fillable,
         cr.template,
@@ -39,10 +63,9 @@ with final as (
 
     from
         {{ ref('base_eor_contracts') }} as ec
-        left join {{ ref('stg_deel_public__contract_requirements') }} as cr
+        left join contract_requirements as cr
             on
                 (ec.employment_country = cr.country or cr.country is null)
-                and cr.type in ('employee', 'direct_employee')
                 and (ec.employment_state = cr.state or cr.state is null)
         left join {{ ref('stg_deel_public__contractor_files') }} as cf
             on

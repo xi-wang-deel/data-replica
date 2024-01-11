@@ -17,7 +17,6 @@ select
     base_compliance.country,
     base_compliance.legal_status,
     base_compliance.description,
-    base_compliance.type,
     base_compliance.is_optional,
     base_compliance.deel_fillable,
     base_compliance.template,
