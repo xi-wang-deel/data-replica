@@ -30,8 +30,8 @@ with final as (
         feedback_last_response_time,
         feedback_total_response_time,
         feedback_close_time,
-        NULL AS routing_cost, --placeholder for column to be ingested
-        NULL AS answer_generation_cost, --placeholder for column to be ingested
+        null as routing_cost, --placeholder for column to be ingested
+        null as answer_generation_cost, --placeholder for column to be ingested
         routing_cost + answer_generation_cost as cost_per_query,
 
         -- Booleans
