@@ -38,6 +38,6 @@ select
     cc.feedback_opened_at,
     coalesce(cc.created_at, c.created_at) as created_at
 from {{ ref('stg_deel_wiki__conversations') }} as c
-    join {{ ref('stg_deel_wiki__conversation_content') }} as cc
+    inner join {{ ref('stg_deel_wiki__conversation_content') }} as cc
         on c.conversation_id = cc.conversation_id
-    --conversations without content will be excluded this INNER JOIN; As of 2024 Jan, there are ~1% of conversations without contents due to bugs / network
+--conversations without content will be excluded this INNER JOIN; As of 2024 Jan, there are ~1% of conversations without contents due to bugs / network
