@@ -225,6 +225,29 @@ view: +simplesat_hrx_nps_surveys {
     description: "Percentage of previous Detractor that were converted in their following survey"
   }
 
+  measure: count_related_to_phone_support {
+    type: count_distinct
+    label: "Count Related to Phone Support"
+    group_label: "Phone Support"
+    value_format: "0"
+    filters: [is_opsf_nps_ai_response_related_to_phone_support: "Yes"]
+    sql:case when ${is_opsf_nps_ai_response_related_to_phone_support} = 'Yes' then ${id} end;;
+    drill_fields: [details*]
+    description: "Total Surveys where AI detected the feedback is related to phone support"
+  }
+
+  measure: pct_converted_customer {
+    type: number
+    label: "% Related to Phone Support"
+    group_label: "Phone Support"
+    value_format: "0.00\%"
+    sql:${count_related_to_phone_support}/nullif(${count},0);;
+    drill_fields: [details*]
+    description: "Percentage of  Surveys where AI detected the feedback is related to phone support"
+  }
+
+
+
 
 
 #}

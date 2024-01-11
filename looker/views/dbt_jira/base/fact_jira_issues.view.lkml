@@ -3395,6 +3395,17 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell."
   }
 
+  dimension: opsf_company_trust_rating {
+    type: string
+    label: "Company Trust Rating"
+    group_label: "OPS Feedback - Company Trust"
+    sql: ${TABLE}.opsf_company_trust_rating ;;
+    description: "POST OPS Feedback Project: Company Trust Rating -
+    label: Company Trust Rating -
+    Source: JIRA  -customfield_14251 -
+    Business Owner: Jaafar Al Tell."
+  }
+
 
 #####################################
 #  Payroll Service Desk DIMENSIONS  #

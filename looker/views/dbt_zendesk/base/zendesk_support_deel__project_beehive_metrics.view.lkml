@@ -319,6 +319,16 @@ view: zendesk_support_deel__project_beehive_metrics {
     description: "Median total Cx assignees combining L1+l2 Country tickets"
   }
 
+  measure: total_number_of_cx_distinct_assignees_p90 {
+    type: percentile
+    percentile: 90
+    group_label: "Distinct Assignees"
+    label: "p90 Total number of CX Distinct Assignees"
+    sql: ${total_number_of_cx_distinct_assignees};;
+    drill_fields: [detail*]
+    description: "90 percentile of total number of cx assignees"
+  }
+
   measure: average_total_number_of_cx_distinct_groups {
     group_label: "Distinct Groups"
     type: average
@@ -334,6 +344,16 @@ view: zendesk_support_deel__project_beehive_metrics {
     sql: ${total_number_of_cx_distinct_groups} ;;
     drill_fields: [detail*]
     description: "Median total Cx Groups combining L1+l2 Country tickets"
+  }
+
+  measure: total_number_of_cx_distinct_groups_p90 {
+    type: percentile
+    percentile: 90
+    group_label: "Distinct Groups"
+    label: "p90 Total number of CX Distinct Groups"
+    sql: ${total_number_of_cx_distinct_groups};;
+    drill_fields: [detail*]
+    description: "90 percentile of total number of cx assignees"
   }
 
   measure: average_hours_to_solve_trt {
@@ -355,6 +375,16 @@ view: zendesk_support_deel__project_beehive_metrics {
     description: "Median Total Resolution Time combining L1+l2 Country tickets"
   }
 
+  measure: hours_to_solve_trt_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90 Hs to Solve (TRT)"
+    group_label: "TRT"
+    sql: ${hours_to_solve_trt};;
+    drill_fields: [detail*]
+    description: "90 percentile of Total Resolution Time"
+  }
+
   measure: average_hours_to_solve_excluding_pending_tpt {
     label: "Average Hs to Solve w/o Pending (TPT)"
     group_label: "TPT"
@@ -372,6 +402,16 @@ view: zendesk_support_deel__project_beehive_metrics {
     sql: ${hours_to_solve_excluding_pending_tpt} ;;
     drill_fields: [detail*]
     description: "Median Total Processing Time combining L1+l2 Country tickets"
+  }
+
+  measure: hours_to_solve_excluding_pending_tpt_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90 Hs to Solve w/o Pending (TPT)"
+    group_label: "TPT"
+    sql: ${hours_to_solve_trt};;
+    drill_fields: [detail*]
+    description: "90 percentile of Total Processing Time"
   }
 
 #}
