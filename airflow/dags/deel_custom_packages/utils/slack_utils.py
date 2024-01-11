@@ -2,6 +2,7 @@ import os
 import uuid
 import requests
 import logging
+from textwrap import fill
 from datetime import timedelta
 from typing import Any, Dict, List, Tuple
 
@@ -234,6 +235,20 @@ def send_slack_file(
     return requests.post(endpoint, headers=header, data=data).json()
 
 
+def wrap_pandas_text(row):
+    """This function wraps pandas dataframe text to 30 chars, so it looks
+    good on slack.
+    Args:
+        row: A pandas dataframe row.
+    """
+    width = 30
+    if row.name == "message":
+        width = 50
+    return row.map(
+        lambda x: fill(str(x), width=width), na_action="ignore"
+    )  # str(x) to avoid issues wrapping dtypes != str
+
+
 def slack_dbt_error(data, context):
     """
     Notifies the appropriate slack channel
@@ -244,6 +259,7 @@ def slack_dbt_error(data, context):
     msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
         ```\n{table} ```
         """
+    data = data.apply(wrap_pandas_text)
     for slack_channel in set(data["slack_id"]):
         filtered_df = data.loc[
             data["slack_id"] == slack_channel,
@@ -261,6 +277,7 @@ def slack_dbt_error(data, context):
 def send_dbt_failure_alert(context):
     """function to be used with the param on_call_failure on the dbt build tasks"""
     # TODO: Once we have the DBT_TARGET_PATH set, we must take the value from there.
+
     dbt_target = "/tmp/dbt_target"
     ti = context["task_instance"]
     log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
@@ -287,10 +304,13 @@ def send_dbt_failure_alert(context):
     else:
         logging.info(data.head(10))
         try:
+            # need to make the column names uppercase because of snowflake.
+            data.columns = [col.upper() for col in data.columns]
             write_dbt_build_log_parser_snowflake(data, context)
 
         except Exception as err:
             logging.error(f"Write to Snowflake failed. See {err}")
+            data = data.apply(wrap_pandas_text)
             send_slack_message_api(
                 msg.format(
                     reason="Write to Snowflake failed.",
@@ -304,6 +324,7 @@ def send_dbt_failure_alert(context):
 
         except Exception as err:
             logging.error(f"Send Slack about DBT error failed. See {err}")
+            data = data.apply(wrap_pandas_text)
             send_slack_message_api(
                 msg.format(
                     reason="Send Slack about DBT error failed",

@@ -3,7 +3,6 @@ import logging
 
 import pandas as pd
 from deel_custom_packages.utils.dbt_manifest_graph import Manifest
-from textwrap import fill
 
 # we need to add pandas to the requirements.txt file
 
@@ -146,18 +145,9 @@ class JoinDf:
 
 # main function to execute above classes and functions
 class DBTLogParser:
-    def __init__(self, manifest_file_path, run_results_file_path, wrap_text=False):
+    def __init__(self, manifest_file_path, run_results_file_path):
         self.manifest_file_path = manifest_file_path
         self.run_results_file_path = run_results_file_path
-        self.wrap_text = wrap_text
-
-    def _wrap_text(self, row):
-        width = 30
-        if row.name == "message":
-            width = 50
-        return row.map(
-            lambda x: fill(str(x), width=width), na_action="ignore"
-        )  # str(x) to avoid issues wrapping dtypes != str
 
     def dbt_log_parser(self):
         logging.info("Parsing Manifest and run_results!")
@@ -189,14 +179,12 @@ class DBTLogParser:
         j = JoinDf(rr_result, manifest_result)
         final_df = j.join_dataframes()
 
-        if self.wrap_text and not final_df.empty:
-            final_df = final_df.apply(self._wrap_text)
         if final_df.empty:
             logging.info("No errors on the run_results!!")
         return final_df
 
 
 if __name__ == "__main__":
-    parser = DBTLogParser(MANIFEST_FILE_PATH, RUN_RESULTS_FILE_PATH, True)
+    parser = DBTLogParser(MANIFEST_FILE_PATH, RUN_RESULTS_FILE_PATH)
     data = parser.dbt_log_parser()
     print(data.to_markdown())

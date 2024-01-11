@@ -421,12 +421,14 @@ def write_dbt_build_log_parser_snowflake(data, context):
     schema = "AIRFLOW"
     table_name = "DBT_LOG_PARSER"
     logging.info(f"Preparing to insert on: {raw_db}.{schema}.{table_name}...")
-    data["dag_id"] = context["task_instance"].dag_id
-    data["task_id"] = context["task_instance"].task_id
-    data["run_id"] = context["task_instance"].run_id
-    data["duration"] = context["task_instance"].duration
-    data["start_date"] = context["task_instance"].start_date
-    data["end_date"] = context["task_instance"].end_date
+    data["DAG_ID"] = context["task_instance"].dag_id
+    data["TASK_ID"] = context["task_instance"].task_id
+    data["RUN_ID"] = context["task_instance"].run_id
+    data["DURATION"] = context["task_instance"].duration
+    data["START_DATE"] = context["task_instance"].start_date
+    data["END_DATE"] = context["task_instance"].end_date
+    data["RUN_TYPE"] = context["dag_run"].run_type
+    data["DAG_EXECUTION_AT"] = context["dag_run"].execution_date
 
     with snowflake_connection() as conn:
         conn.cursor().execute("use warehouse loading;")

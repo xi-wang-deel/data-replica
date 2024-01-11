@@ -196,6 +196,6 @@ def parse_dbt_run_log(dbt_target):
 
     manifest_file_path = f"{dbt_target}/manifest.json"
     run_results_file_path = f"{dbt_target}/run_results.json"
-    parser = DBTLogParser(manifest_file_path, run_results_file_path, True)
+    parser = DBTLogParser(manifest_file_path, run_results_file_path)
     data = parser.dbt_log_parser()
     return data
