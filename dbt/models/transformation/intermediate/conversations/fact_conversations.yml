@@ -77,13 +77,13 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_close_time") }}
 
-      - name: token_usage
+      - name: routing_cost
         description: |
-          {{ doc("deel_wiki_conversation_content__token_usage") }}
+          {{ doc("deel_wiki_conversation_content__routing_cost") }}
 
-      - name: cost_per_1k_token
+      - name: answer_generation_cost
         description: |
-          {{ doc("deel_wiki_conversation_content__cost_per_1k_token") }}      
+          {{ doc("deel_wiki_conversation_content__answer_generation_cost") }}
 
       - name: cost_per_query
         description: |

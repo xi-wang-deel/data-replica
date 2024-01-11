@@ -32,6 +32,9 @@
         cc.feedback_last_response_time,
         cc.feedback_total_response_time,
         cc.feedback_close_time,
+        cc.routing_cost,
+        cc.answer_generation_cost,
+        cc.cost_per_query,
 
         -- Booleans
         cc.is_reviewed,
