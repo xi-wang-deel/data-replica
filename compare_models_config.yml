@@ -1,13 +1,13 @@
 # Specify the production model to test against
-database: analytics
-schema: DBT_DEEL_WIKI
-model: rpt_deel_user_conversations
+database:
+schema:
+model:
 
 # Specify the development model - this will find the database and schema automatically
-dev_model: rpt_deel_user_conversations
+dev_model:
 
 # Specify the primary key for both models, the naming here needs to be identical
-pk: conversation_content_id
+pk:
 
 # Specify any renamed columns or columns to exclude in the comparison
 #  Enter the renamed columns as key-value pairs in a dictionary - {original column: renamed column}
