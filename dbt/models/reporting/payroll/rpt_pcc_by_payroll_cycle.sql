@@ -13,14 +13,14 @@ with payroll_cycles_agg as (
         payroll_event_id,
         cycle_start,
         cycle_end,
-        count(case when task_state = 'done' then unique_key end) as count_tasks_completed,
-        count(case when task_state = 'done' and date_trunc(day, task_completed_at) <= task_due_at then unique_key end)
+        count(case when task_state in ('done', 'not_applicable') then unique_key end) as count_tasks_completed,
+        count(case when task_state in ('done', 'not_applicable') and date_trunc(day, task_completed_at) <= task_due_at then unique_key end)
             as count_tasks_completed_ontime,
-        count(case when task_state != 'not_applicable' then unique_key end) as count_total_tasks,
-        count(case when task_state = 'done' then unique_key end)
-        / count(case when task_state != 'not_applicable' then unique_key end) as tasks_completion_rate,
-        count(case when task_state = 'done' and date_trunc(day, task_completed_at) <= task_due_at then unique_key end)
-        / count(case when task_state != 'not_applicable' then unique_key end) as tasks_completion_ontime_rate,
+        count(unique_key) as count_total_tasks,
+        count(case when task_state in ('done', 'not_applicable') then unique_key end)
+        / count(unique_key) as tasks_completion_rate,
+        count(case when task_state in ('done', 'not_applicable') and date_trunc(day, task_completed_at) <= task_due_at then unique_key end)
+        / count(unique_key) as tasks_completion_ontime_rate,
         max(case when task_template_id = 5 then task_completed_at end) as last_client_submission_timestamp,
         max(case when task_template_id = 9 then task_completed_at end) as last_upload_icp_g2n_timestamp,
         max(case when task_template_id = 19 then task_completed_at end) as last_prm_published_package_timestamp,
@@ -28,6 +28,7 @@ with payroll_cycles_agg as (
         max(case when task_template_id = 28 then task_completed_at end) as last_payment_released_timestamp,
         max(case when task_template_id = 28 then task_due_at end) as payment_released_due_at
     from {{ ref('fact_pcc_tasks') }}
+    where task_template_id not in (1, 2, 3, 4)
     group by 1, 2, 3
 ),
 

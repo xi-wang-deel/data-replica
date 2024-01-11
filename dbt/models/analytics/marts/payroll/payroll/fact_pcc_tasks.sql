@@ -24,6 +24,7 @@ with all_tasks as (
         id.tasks_label as task_label,
         t.state as task_state,
         t.due_at as task_due_at,
+        t.created_at as task_created_at,
         t.started_at as task_started_at,
         t.completed_at as task_completed_at,
         t.assigned_to,
@@ -32,7 +33,7 @@ with all_tasks as (
         ide.job_title as completed_by_title,
         ide.department,
         ide.is_prm,
-        row_number() over (partition by c.cycle_id, t.template_id order by t.completed_at desc nulls last, t.started_at desc nulls last) as rank_task
+        row_number() over (partition by c.cycle_id, t.template_id order by t.completed_at desc nulls last, t.created_at desc nulls last) as rank_task
     from {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }} as c
         left join {{ ref('stg_deel_payroll_control_center__payroll_tracking_phases') }} as p
             on c.pcc_payroll_tracking_cycles_id = p.payroll_tracking_id
@@ -44,6 +45,7 @@ with all_tasks as (
             on t.completed_by = pro.user_id
         left join {{ ref('int_deel_employees') }} as ide
             on pro.profile_id = ide.deel_profile_id
+    where t.cycle_version = c.cyclecurrentversion
 ),
 
 final as (
@@ -63,6 +65,7 @@ final as (
         task_label,
         task_state,
         task_due_at,
+        task_created_at,
         task_started_at,
         task_completed_at,
         assigned_to,
