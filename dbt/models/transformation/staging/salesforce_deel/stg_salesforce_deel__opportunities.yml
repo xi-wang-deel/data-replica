@@ -131,6 +131,6 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
 
-        - name: qualifying_source_type
+        - name: qualifying_source_category
           description: |
-            {{ doc("stg_salesforce_deel_opportunities__qualifying_source_type") }}
+            {{ doc("stg_salesforce_deel_opportunities__qualifying_source_category") }}

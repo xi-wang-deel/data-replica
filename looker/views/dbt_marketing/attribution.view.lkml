@@ -308,11 +308,11 @@ view: attribution {
     sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
   }
 
-  dimension: qualifying_source_type {
+  dimension: qualifying_source_category {
     group_label: "Opportunity Details"
-    description: "If value is set as 'Inbound' by Rev Ops team. It is masked as Marketing Direct. All other values expect null are masked as Marketing Influenced"
+    description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
-    sql: ${TABLE}."QUALIFYING_SOURCE_TYPE" ;;
+    sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
   }
 
   dimension: salesforce_campaign_name {

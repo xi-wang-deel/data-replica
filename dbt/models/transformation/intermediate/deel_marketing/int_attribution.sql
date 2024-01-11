@@ -61,7 +61,7 @@ select
     opportunities.opportunity_type,
     opportunities.stage_name,
     opportunities.product_code_list,
-    opportunities.qualifying_source_type,
+    opportunities.qualifying_source_category,
 
     -- Numerics
     prospects.days_since_last_touch,
