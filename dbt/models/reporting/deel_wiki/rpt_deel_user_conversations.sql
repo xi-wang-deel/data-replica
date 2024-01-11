@@ -13,7 +13,7 @@ with final as (
         c.organization_id,
         c.conversation_content_id,
         c.conversation_id,
-        c.user_ref as user_id,
+        c.user_id,
 
         -- Strings
         c.question,
