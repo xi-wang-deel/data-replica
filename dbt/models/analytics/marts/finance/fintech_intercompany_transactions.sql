@@ -19,6 +19,7 @@ with buyer as (
         trans.fee as buyer_fixed_fee_lc,
         trans.provider_rate as buyer_provider_rate,
         trans.market_fx_rate as buyer_market_fx_rate,
+        recon.type as buyer_type,
         trans.counter_party_amount as buyer_counter_party_amount,
         trans.description as buyer_description,
         trans.account_no as buyer_account_no,
@@ -42,14 +43,13 @@ with buyer as (
         recon.type in ('Inter-Account', 'Inter-Company')
         and recon.receiver_id is not null
         and trans.direction = 'OUTGOING'
-        and trans.financial_account_id not in ('9')
 ),
 
 receiver as (
     select
         recon.reconciliation_id,
         recon.receiver_id,
-        recon.type,
+        recon.type as receiver_type,
         trans.description as receiver_description,
         trans.provider as receiver_provider,
         trans.financial_account_id as receiver_account,
@@ -78,7 +78,6 @@ receiver as (
         recon.type in ('Inter-Account', 'Inter-Company')
         and recon.receiver_id is not null
         and trans.direction = 'INCOMING'
-        and trans.financial_account_id not in ('9')
 ),
 
 final as (
@@ -97,6 +96,7 @@ final as (
         buyer.buyer_legal_entity_id,
         buyer.buyer_display_name,
         buyer.buyer_name,
+        buyer.buyer_type,
         receiver.receiver_account_name,
         receiver.receiver_currency_type,
         receiver.receiver_provider,
@@ -105,6 +105,7 @@ final as (
         receiver.receiver_legal_entity_id,
         receiver.receiver_display_name,
         receiver.receiver_name,
+        receiver.receiver_type,
         coalesce(substr(receiver.receiver_account_name, 0, 4) = 'Wise' or substr(buyer.buyer_account_name, 0, 4) = 'Wise', false) as is_wise,
         buyer.buyer_currency,
         receiver.receiver_currency,
@@ -131,7 +132,7 @@ final as (
         iff(
             buyer.buyer_currency = receiver.receiver_currency,
             1,
-            (receiver.receiver_amount + receiver.receiver_fixed_fee_lc) / (buyer.buyer_amount - buyer.buyer_fixed_fee_lc)
+            (receiver.receiver_amount + receiver.receiver_fixed_fee_lc) / nullif(buyer.buyer_amount - buyer.buyer_fixed_fee_lc, 0)
         ) as recalculated_provider_fx_rate,
         round(iff(
             buyer.buyer_currency = receiver.receiver_currency,
