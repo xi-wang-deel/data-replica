@@ -29,10 +29,8 @@ opportunities as (
         opportunity_type,
         stage_name,
         product_code_list,
-        case
-            when qualifying_source_category in ('Marketing Direct', 'Inbound-Product') then 'Marketing Direct'
-            when qualifying_source_category = 'SDR Marketing Influenced' then 'SDR Marketing Influenced'
-        end as qualifying_source_category,
+        iff(qualifying_source_category in ('Marketing Direct', 'SDR Marketing Influenced'), qualifying_source_category, null)
+            as qualifying_source_category,
         opportunity_created_at,
         sales_qualified_date,
         opportunity_close_date,
