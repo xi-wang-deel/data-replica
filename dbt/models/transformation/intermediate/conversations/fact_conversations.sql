@@ -14,6 +14,7 @@
         -- IDs
         conversation_content_id,
         c.conversation_id,
+        sha1(COALESCE(conversation_content_id,'0000')||'01010'||c.conversation_id) as conversation_pk_id,
         c.organization_id,
         c.user_ref as user_id,
 
