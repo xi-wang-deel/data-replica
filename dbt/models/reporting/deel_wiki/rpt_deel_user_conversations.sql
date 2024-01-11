@@ -38,6 +38,7 @@ with final as (
         c.created_at
 
     from {{ ref('dim_organization') }} as o
+        --joining to dim_organization will remove null organization id entries from fact_conversations, thus removing deel internal rows
         left join {{ ref('fact_conversations') }} as c
             on o.organization_id = c.organization_id
         left join {{ ref('dim_profile') }} as p
