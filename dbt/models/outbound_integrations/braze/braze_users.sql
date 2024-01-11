@@ -1,7 +1,7 @@
 -- braze_users.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'incremental',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'braze_cloud_ingestion',
     tags = ['daily']
