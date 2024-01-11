@@ -608,6 +608,13 @@ explore:  deel_mobility_visa_applicants {
         sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
       }
 
+      join: fact_eor_revenues {
+        view_label: "REV EOR Contract Revenues"
+        type: left_outer
+        relationship: one_to_many
+        sql_on: ${fact_eor_revenues.contract_id} = ${contract.contract_id} ;;
+      }
+
       join: deel_vs_legalpad_revenue {
         view_label: "REV Deel vs Legalpad Accounting"
         from: rpt_mobility_deel_vs_legalpad_revenue
@@ -798,6 +805,14 @@ explore:  deel_mobility_visa_applicants {
     relationship: one_to_many
     sql_on: ${visa_applications.contract_id} = ${contract.contract_id} ;;
   }
+
+    join: application_stage_duration {
+      from: deel_mobility_application_stage_duration
+      view_label: "MBP Visa Application Time in Status"
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${visa_applications.visa_application_id} = ${application_stage_duration.id} ;;
+    }
 
   join: visa_quotes {
     from: deel_mobility_visa_quotes
@@ -999,11 +1014,12 @@ explore:  deel_mobility_visa_applicants {
       view_label: "SP Jira Issues"
       type: left_outer
       relationship: one_to_one
-      sql_on: ${all_mobility_tickets.id} = ${fact_jira_issues.id} ;;
+      sql_on: ${all_mobility_tickets.id}::varchar = ${fact_jira_issues.id}::varchar ;;
       sql_where: ${all_mobility_tickets.type} = 'jira';;
       fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_summary, fact_jira_issues.issue_type,
         fact_jira_issues.issue_description, fact_jira_issues.all_countries, fact_jira_issues.gm_country , fact_jira_issues.gm_contract_id ,
-        fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_day_date]
+        fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_day_date,
+        fact_jira_issues.global_mobility_ticket_category, fact_jira_issues.issue_project_key]
     }
 }
 

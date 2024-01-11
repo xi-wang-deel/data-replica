@@ -392,6 +392,13 @@ view: dim_organization {
     description: "To indicate total days until a client payment becomes due, example having 15 days as a value, means that a client payment will be processed early and the client has 15 days to send the money to Deel."
   }
 
+  dimension: number_custom_documents {
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}."NUM_CUSTOM_DOCUMENTS" ;;
+    description: "Number of times the organization has created a custom document using the tool created by the onboarding team"
+  }
+
   #}
 
   ##################
@@ -1312,6 +1319,13 @@ view: dim_organization {
     type: yesno
     sql: ${age_in_months} <= 3 or ${age_in_months} is null;;
     description: "CS Ops definition of new organizaton. If the first payment ever happened less than 3 months ago or if there was no first payment."
+  }
+
+  dimension: is_custom_documents_active {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${deel_hr_enabled} and ${number_custom_documents} > 1;;
+    description: "Onboarding Definition of Active Organization for Custom Documents"
   }
 
 #}
