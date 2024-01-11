@@ -65,7 +65,7 @@ cost for generating the conversation answer
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__cost_per_query %}
-Cost per query based on routing cost and answer_generation cost
+Cost per query based on routing cost and answer_generation cost. The query refers to the conversation content (question/answer pair).
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__reviewed %}
