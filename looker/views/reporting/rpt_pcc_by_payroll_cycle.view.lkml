@@ -40,16 +40,34 @@ view: rpt_pcc_by_payroll_cycle {
     description: "Payroll event id"
   }
 
+  dimension: cycle_start {
+    type: date
+    sql: ${TABLE}.cycle_start ;;
+    description: "Cycle start date"
+  }
+
+  dimension: cycle_end {
+    type: date
+    sql: ${TABLE}.cycle_end ;;
+    description: "Cycle end date"
+  }
+
   dimension: cycle_completed {
     type: yesno
     sql: ${TABLE}.cycle_completed ;;
     description: "Boolean field indicates whether the cycle has all tasks completed"
   }
 
-  dimension: cycle_auto_completed {
+  dimension: cycle_completed_ontime {
     type: yesno
-    sql: ${TABLE}.cycle_auto_completed ;;
-    description: "Boolean field indicates whether the cycle has all automated tasks completed"
+    sql: ${TABLE}.cycle_completed_ontime ;;
+    description: "Boolean field indicates whether cycle is completed with all tasks completed ontime"
+  }
+
+  dimension: payment_released_ontime {
+    type: yesno
+    sql: ${TABLE}.payment_released_ontime ;;
+    description: "Boolean field indicates whether the payment released was before or on due date"
   }
 
 
@@ -82,11 +100,11 @@ view: rpt_pcc_by_payroll_cycle {
     description: "Count of all tasks that are applicable"
   }
 
-  measure: count_automated_tasks {
+  measure: count_tasks_completed_ontime {
     type: average
-    sql: ${TABLE}.count_automated_tasks ;;
+    sql: ${TABLE}.count_tasks_completed_ontime ;;
     value_format: "#.00;(#.00)"
-    description: "Count of all tasks that are not manual"
+    description: "Count of all tasks that are marked as completed before the due date"
   }
 
   measure: tasks_completion_rate {
@@ -96,11 +114,11 @@ view: rpt_pcc_by_payroll_cycle {
     description: "Tasks completion rate overall"
   }
 
-  measure: tasks_auto_completion_rate {
+  measure: tasks_completion_ontime_rate {
     type: average
-    sql: ${TABLE}.tasks_auto_completion_rate ;;
+    sql: ${TABLE}.tasks_completion_ontime_rate ;;
     value_format: "#.00;(#.00)"
-    description: "Tasks completion rate, excluding manual tasks"
+    description: "Tasks completion ontime rate: number of tasks completed ontime/ total tasks"
   }
 
   measure: days_to_upload_g2n {
