@@ -1513,7 +1513,7 @@ models:
 
   - name: int_jira_deel__oshd_tier_mapping
     description: |
-      Data Owner: Daniel Horvath
+      Data Owner: Javier Gamboa
       
       Slack Channel ID: 
 
