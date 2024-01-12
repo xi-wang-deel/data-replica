@@ -1,8 +1,10 @@
+--zendesk_support_deel__tickets_norah_history_fact.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with first_sent_to_norah as (

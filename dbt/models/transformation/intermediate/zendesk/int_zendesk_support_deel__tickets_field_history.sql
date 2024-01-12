@@ -1,7 +1,9 @@
+--int_zendesk_support_deel__tickets_field_history.sql
+
 {{ config(
-    materialized = "table",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with ticket_field_history as (

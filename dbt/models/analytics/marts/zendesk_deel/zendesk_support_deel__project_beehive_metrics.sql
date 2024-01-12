@@ -114,16 +114,33 @@ final as (
             number_of_cx_distinct_groups + l2_number_of_cx_distinct_groups)
             as total_number_of_cx_distinct_groups,
         iff(
-            l2_country_ticket is null, datediff(hour, created_at, last_solved_at),
+            l2_country_ticket is null or coalesce(l2_last_solved_at, l2_first_response_at) < last_solved_at,
+            datediff(hour, created_at, last_solved_at),
             datediff(hour, created_at, coalesce(l2_last_solved_at, l2_first_response_at)))
             as hours_to_solve_trt,
-        round(iff(
-            l2_country_ticket is null, datediff(hour, created_at, last_solved_at),
-            datediff(hour, created_at, coalesce(l2_last_solved_at, l2_first_response_at))
-            - coalesce(pending_status_duration_hours, 0)
-            - coalesce(l2_pending_status_duration_hours, 0)
-        ), 0)
-            as hours_to_solve_excluding_pending_tpt,
+        iff(
+            l2_country_ticket is null or coalesce(l2_last_solved_at, l2_first_response_at) < last_solved_at,
+            datediff(minute, created_at, last_solved_at),
+            datediff(minute, created_at, coalesce(l2_last_solved_at, l2_first_response_at)))
+            as minutes_to_solve_trt,
+        case
+            when
+                round(iff(
+                    l2_country_ticket is null or coalesce(l2_last_solved_at, l2_first_response_at) < last_solved_at,
+                    datediff(hour, created_at, last_solved_at) - coalesce(pending_status_duration_hours, 0),
+                    datediff(hour, created_at, coalesce(l2_last_solved_at, l2_first_response_at))
+                    - coalesce(pending_status_duration_hours, 0)
+                    - coalesce(l2_pending_status_duration_hours, 0)
+                ), 0) > 0
+                then round(iff(
+                    l2_country_ticket is null or coalesce(l2_last_solved_at, l2_first_response_at) < last_solved_at,
+                    datediff(hour, created_at, last_solved_at) - coalesce(pending_status_duration_hours, 0),
+                    datediff(hour, created_at, coalesce(l2_last_solved_at, l2_first_response_at))
+                    - coalesce(pending_status_duration_hours, 0)
+                    - coalesce(l2_pending_status_duration_hours, 0)
+                ), 0)
+            else 0
+        end as hours_to_solve_excluding_pending_tpt,
         iff(is_l1_frt_breached = true or l2_has_tag_frt_is_breached = true, true, false) as is_frt_breached
 
     from

@@ -1,7 +1,9 @@
+-- int_zendesk_support_deel__tickets.sql
+
 {{ config(
-    materialized = "table",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with zd_tickets_field_history as (-- noqa: PRS
@@ -827,7 +829,7 @@ select
         when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
     end as incorrect_level_raise_reason,
     iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
-    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_l2_escalated_to != 0, false, true) as has_tag_l2_slack_consult,
+    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated > 1, false, true) as has_tag_l2_slack_consult,
     case
         when
             tg.tags_auto_closed = 0

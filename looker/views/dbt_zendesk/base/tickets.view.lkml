@@ -348,6 +348,12 @@ view: tickets{
     description: "Is true if a ticket has been escalated to JIRA in ZD. Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
   }
 
+  dimension: is_escalated_to_jira_eng_l4 {
+    type: yesno
+    sql: ${TABLE}.is_escalated_to_jira_eng_l4;;
+    description: "Is true if a ticket has been escalated to JIRA in ZD and the JIRA issue type is (ENG - Escalations or Payments Operations - Escalations). Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
+  }
+
   dimension: is_submitted_during_employee_onboarding {
     type: yesno
     sql: ${TABLE}.is_submitted_during_employee_onboarding ;;

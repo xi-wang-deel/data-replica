@@ -341,6 +341,8 @@ final as (
         equity.count_profiles_w_equity,
         salesforce_accounts.account_initial_mrr,
         org_custom_documents.num_custom_documents,
+        org.count_eor_overdue_invoices,
+        org.total_eor_overdue_invoices_amount,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -394,6 +396,8 @@ final as (
         -- Timestamps
         ocp.churn_predicted_at,
         falpipo.first_due_date,
+        org.max_eor_overdue_invoice_due_at,
+        org.min_eor_overdue_invoice_due_at,
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,

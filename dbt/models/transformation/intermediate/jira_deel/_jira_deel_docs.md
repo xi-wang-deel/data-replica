@@ -962,6 +962,13 @@ Source: JIRA  -customfield_14250 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %} 
 
+{% docs int_jira_deel_issues__opsf_company_trust_rating %}
+POST OPS Feedback Project: Company Trust Rating -
+label: Company Trust Rating - 
+Source: JIRA  -customfield_14251 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
 {% docs int_jira_deel_issues__psd_payroll_root_cause %}
 PSD Payroll Service Desk: Payroll Root Cause -
 label: Payroll Root Cause - 

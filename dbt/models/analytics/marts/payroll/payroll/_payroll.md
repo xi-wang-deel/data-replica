@@ -694,6 +694,10 @@ Order of the task in payroll workflow
 State of the task
 {% enddocs %}
 
+{% docs fact_pcc_tasks__task_created_at %}
+Timestamp the task was created at
+{% enddocs %}
+
 {% docs fact_pcc_tasks__task_completed_at %}
 Timestamp the task was completed at
 {% enddocs %}

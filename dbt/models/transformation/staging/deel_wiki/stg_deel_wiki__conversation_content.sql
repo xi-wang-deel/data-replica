@@ -30,28 +30,9 @@ with final as (
         feedback_last_response_time,
         feedback_total_response_time,
         feedback_close_time,
-        token_usage,
-
-        --GPT 4
-        case
-            when gpt_type = 'gpt-4-1106-preview' then 0.01
-            when gpt_type = 'gpt-4-1106-vision-preview' then 0.01
-            when gpt_type = 'gpt-4' then 0.03
-            when gpt_type = 'gpt-4-0613' then 0.03
-            when gpt_type = 'gpt-4-32k' then 0.06
-            when left(gpt_type, 5) = 'gpt-4' then 0.03
-
-            --GPT 3
-
-            when gpt_type = 'gpt-3.5-turbo-1106' then 0.0010
-            when gpt_type = 'gpt-3.5-turbo-instruct' then 0.0015
-            when left(gpt_type, 7) = 'gpt-3.5' then 0.0010
-
-        end
-            as cost_per_1k_token,
-
-        --GPT 4
-        cost_per_1k_token * div0(token_usage, 1000) as cost_per_query,
+        null as routing_cost, --placeholder for column to be ingested
+        null as answer_generation_cost, --placeholder for column to be ingested
+        routing_cost + answer_generation_cost as cost_per_query,
 
         -- Booleans
         reviewed as is_reviewed,
