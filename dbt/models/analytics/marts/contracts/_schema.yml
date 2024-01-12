@@ -1156,3 +1156,7 @@ models:
       - name: latest_misclassification_signal_created_at
         description: |
           {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("int_contracts__new_or_renewal_payment") }}
