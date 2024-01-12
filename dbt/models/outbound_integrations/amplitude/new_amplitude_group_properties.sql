@@ -127,7 +127,7 @@ final as (
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id,
             'deel_profile_id', profiles.profile_id,
-            'is_organization_churn', organizations.is_churn
+            'is_organization_churned', organizations.is_churn
         ) as group_properties,
         current_timestamp as updated_at
     from
