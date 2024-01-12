@@ -116,7 +116,7 @@ final as (
             'team_status', profiles.team_status,
             'org_status', profiles.org_status,
             'country', profiles.country,
-            'deel_hr_enabled', profiles.deel_hr_enabled,
+            'deel_hr_enabled', profiles.is_deel_hr_enabled,
             'role', profiles.role,
             'onboarding_status', profiles.onboarding_status,
             'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
