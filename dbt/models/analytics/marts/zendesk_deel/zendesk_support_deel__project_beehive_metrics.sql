@@ -37,7 +37,7 @@ with beehive_l1_l2_tickets as (
             on t.ticket_id = tsd.ticket_id
     where
         g.group_category in ('L1 Support', 'L2 Support')
-        and t.is_cx_escalated = 0
+        --and t.is_cx_escalated = 0
         and t.created_at >= '2023-09-01'
         and t.status in ('solved', 'closed')
         and t.inbound_or_outbound = 'inbound'
