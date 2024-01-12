@@ -38,7 +38,7 @@ with final as (
         ea_review_default as ea_review_default_value,
         eor_amendments_v_2_enabled as is_eor_amendments_v2_enabled,
         ea_redlining_allowed as is_ea_redlining_allowed,
-        hris_enabled as is_deel_hr_enabled,
+        hris_enabled as deel_hr_enabled,
         hris_access_status_changed_at as deel_hr_access_status_changed_at,
         offboarding_fee_waived as is_offboarding_fee_waived,
         is_insights_enabled as has_insights_enabled,

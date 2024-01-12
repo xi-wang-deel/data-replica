@@ -91,7 +91,7 @@ models:
         description: |
           {{ doc("deel_public_organization__ea_redlining_allowed") }}
 
-      - name: is_deel_hr_enabled
+      - name: deel_hr_enabled
         description: |
           {{ doc("deel_public_organization__hris_enabled") }}
 
