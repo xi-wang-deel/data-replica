@@ -100,6 +100,7 @@ final as (
         i.employee_has_contractor_profile,
         i.is_deel_community_user,
         i.deel_hr_enabled,
+        i.global_payroll_enabled,
         i.is_eligible_for_advance
     from
         {{ ref('int_profile') }} as i

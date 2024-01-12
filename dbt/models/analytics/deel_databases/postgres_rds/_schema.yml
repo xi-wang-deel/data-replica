@@ -1460,7 +1460,12 @@ models:
           {{ doc("dim_organization__total_arr_saas") }}
 
       - name: deel_hr_enabled
-        description: ''
+        description: |
+          {{ doc("base_organization__deel_hr_enabled") }}
+
+      - name: global_payroll_hr_enabled
+        description: |
+          {{ doc("base_organization__global_payroll_enabled") }}
 
       - name: has_early_invoice_processing
         description: |

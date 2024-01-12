@@ -150,6 +150,14 @@ models:
       - name: is_active_deel_card_user
         description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
 
+      - name: deel_hr_enabled
+        description: |
+          {{ doc("base_organization__deel_hr_enabled") }}
+
+      - name: global_payroll_hr_enabled
+        description: |
+          {{ doc("base_organization__global_payroll_enabled") }}   
+
       - name: total_advances
         description: "Total number of received advances for the profile"
 

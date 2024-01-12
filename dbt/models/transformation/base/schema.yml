@@ -179,6 +179,10 @@ models:
         description: |
           {{ doc("base_organization__deel_hr_enabled") }}
 
+      - name: global_payroll_hr_enabled
+        description: |
+          {{ doc("base_organization__global_payroll_enabled") }}
+
       - name: domain
         description: |
           {{ doc("base_organization__domain") }}
