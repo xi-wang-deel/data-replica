@@ -251,6 +251,14 @@ view: zendesk_support_deel__project_beehive_metrics {
     description: "Total Resolution time: time from L1 created until L2 solved"
   }
 
+  dimension: minutes_to_solve_trt {
+    label: "Minutes to Solve (TRT)"
+    group_label: "Beehive"
+    type: number
+    sql: ${TABLE}.minutes_to_solve_trt ;;
+    description: "Total Resolution time: time from L1 created until L2 solved"
+  }
+
   dimension: hours_to_solve_excluding_pending_tpt {
     label: "Hs to Solve w/o Pending (TPT)"
     group_label: "Beehive"
@@ -381,6 +389,35 @@ view: zendesk_support_deel__project_beehive_metrics {
     label: "p90 Hs to Solve (TRT)"
     group_label: "CX L1 & L2 TRT"
     sql: ${hours_to_solve_trt};;
+    drill_fields: [detail*]
+    description: "90 percentile of Total Resolution Time"
+  }
+
+  measure: average_minutes_to_solve_trt {
+    label: "Average Minutes to Solve (TRT)"
+    group_label: "CX L1 & L2 TRT"
+    type: average
+    sql: ${minutes_to_solve_trt} ;;
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average Total Resolution Time combining L1+l2 Country tickets"
+  }
+
+  measure: median_minutes_to_solve_trt {
+    label: "Median Minutes to Solve (TRT)"
+    group_label: "CX L1 & L2 TRT"
+    type: median
+    sql: ${minutes_to_solve_trt} ;;
+    drill_fields: [detail*]
+    description: "Median Total Resolution Time combining L1+l2 Country tickets"
+  }
+
+  measure: minutes_to_solve_trt_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90 Minutes to Solve (TRT)"
+    group_label: "CX L1 & L2 TRT"
+    sql: ${minutes_to_solve_trt};;
     drill_fields: [detail*]
     description: "90 percentile of Total Resolution Time"
   }
