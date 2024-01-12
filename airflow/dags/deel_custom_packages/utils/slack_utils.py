@@ -302,26 +302,23 @@ def send_dbt_failure_alert(context):
             slack_channel,
         )
     else:
-        logging.info(data.head(10))
         try:
-            # need to make the column names uppercase because of snowflake.
-            data.columns = [col.upper() for col in data.columns]
-            write_dbt_build_log_parser_snowflake(data, context)
-
+            # generate a copy to transform the DF for snowflake purposes without affecting slack.
+            data_copy = data.copy()
+            write_dbt_build_log_parser_snowflake(data_copy, context)
         except Exception as err:
             logging.error(f"Write to Snowflake failed. See {err}")
-            data = data.apply(wrap_pandas_text)
+            data_copy = data_copy.apply(wrap_pandas_text)
             send_slack_message_api(
                 msg.format(
                     reason="Write to Snowflake failed.",
-                    err=data.to_markdown(tablefmt="grid", index=False),
+                    err=data_copy.to_markdown(tablefmt="grid", index=False),
                 ),
                 context,
                 slack_channel,
             )
         try:
             slack_dbt_error(data, context)
-
         except Exception as err:
             logging.error(f"Send Slack about DBT error failed. See {err}")
             data = data.apply(wrap_pandas_text)
