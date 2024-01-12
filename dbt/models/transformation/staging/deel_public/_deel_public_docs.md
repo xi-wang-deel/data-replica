@@ -4301,7 +4301,7 @@ Is organization allowed to request redline changes for EAs
 {% enddocs %}
 
 {% docs deel_public_organization__hris_enabled %}
-Is organization allowed to access HRIS features
+If the organization has Deel HR active or not.
 {% enddocs %}
 
 {% docs deel_public_organization__hris_access_status_changed_at %}
