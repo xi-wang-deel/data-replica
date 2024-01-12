@@ -2,7 +2,7 @@
 
 {{
   config(
-    database = env_var('SNOWFLAKE_ANALYTICS_DB')
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     schema = 'deel_ai',
     tags = ['daily']
