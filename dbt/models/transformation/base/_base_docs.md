@@ -66,11 +66,11 @@ Profile count with equities
 {% enddocs %}
 
 {% docs base_organization__deel_hr_enabled %}
-"Is organization has Global Payroll active or not"
+"If the organization has Deel HR active or not"
 {% enddocs %}
 
 {% docs base_organization__global_payroll_enabled %}
-"Is organization has Global Payroll active or not"
+"If the organization has Global Payroll active or not"
 {% enddocs %}
 
 {% docs base_organization__domain %}
