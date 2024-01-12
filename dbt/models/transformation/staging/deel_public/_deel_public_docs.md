@@ -4054,47 +4054,6 @@ Date when the insurance record was created
 Date of cancellation of the insurance
 {% enddocs %}
 
-# stg_deel_public__invoice_sanity_checks
-
-{% docs deel_public__invoice_sanity_checks__sanity_check_id %}
-Invoice sanity check primary key
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__ran_at %}
-Date when sanity check was started
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__subset %}
-Invoice sanity check subset
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__created_at_from %}
-Minimum backend invoice creation timestamp
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__created_at_to %}
-Maximum backend invoice creation timestamp
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__found_invoice_count %}
-Number of backend invoices found in the check
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__compared_invoice_count %}
-Number of backend/invoicing invoices compared in the check
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__mismatch_count %}
-Number of data mismatches between Backend DB and Invoicing DB
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__mismatch_data %}
-List of objects containing mismatches fields between Backend DB and Invoicing DB
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__missing_ids %}
-List of backend invoice ids that are not present in Invoicing DB
-{% enddocs %}
 
 # stg_deel_public__ba_qualifying_life_events
 
@@ -4201,37 +4160,46 @@ The date when the open enrollment ends. This is used to determine the open enrol
 
 # stg_deel_public__sequencing_books
 
-{% docs deel_public__sequencing_books__sequencing_book_id %}
+{% docs stg_deel_public__sequencing_books__sequencing_book_id %}
 Primary key
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__sequencing_book_index %}
-Index of sequencing book over profile_id
-{% enddocs %}
-
-{% docs deel_public__sequencing_books__invoice_id %}
+{% docs stg_deel_public__sequencing_books__invoice_id %}
 Id of invoice associated with sequencing book
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__deel_invoice_id %}
+{% docs stg_deel_public__sequencing_books__deel_invoice_id %}
 Id of deel invoice associated with sequencing book
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__profile_id %}
+{% docs stg_deel_public__sequencing_books__profile_id %}
 ID of the profile
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__prefix %}
+{% docs stg_deel_public__sequencing_books__prefix %}
 Invoice prefix
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__output_prefix %}
+{% docs stg_deel_public__sequencing_books__output_prefix %}
 Invoice output prefix
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__year %}
+{% docs stg_deel_public__sequencing_books__sequencing_book_index %}
+Index of sequencing book over profile_id
+{% enddocs %}
+
+{% docs stg_deel_public__sequencing_books__year %}
 Year of sequencing book
 {% enddocs %}
+
+{% docs stg_deel_public__sequencing_books__created_at %}
+Timestamp when the sequencing book record was created
+{% enddocs %}
+
+{% docs stg_deel_public__sequencing_books__updated_at %}
+Timestamp when the sequencing book record was last updated
+{% enddocs %}
+
 
 # stg_deel_public__custom_termination_reasons
 
