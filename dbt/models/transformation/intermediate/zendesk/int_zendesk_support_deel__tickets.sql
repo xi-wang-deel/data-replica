@@ -60,7 +60,7 @@ norah_spam_tagged_or_csm as (
                         'l2_escalated_to_mobility',
                         'l2_escalated_to_hrx'
 
-                    )
+                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
                     then 1
                 else 0
             end
@@ -76,7 +76,7 @@ norah_spam_tagged_or_csm as (
                         'escalated_to_employee_exp',
                         'escalate_to_employee_experience_l1',
                         'l2_escalated_to_hrx'
-                    )
+                    ) or tg.tag like '%escalated_to_l3_hrx'
                     then 1
                 else 0
             end
@@ -94,27 +94,31 @@ norah_spam_tagged_or_csm as (
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
                         'l2_escalated_to_hrx'
-                    )
+                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
                     then 1
                 else 0
             end
         ) as tag_cx_escalated_to_l3,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
-        sum(case when tg.tag in ('escalated_to_payroll', 'l2_escalated_to_payroll') then 1 else 0 end) as tag_cx_escalated_to_payroll,
+        sum(case when tg.tag in ('escalated_to_payroll', 'l2_escalated_to_payroll') or tg.tag like '%escalated_to_l3_payroll' then 1 else 0 end)
+            as tag_cx_escalated_to_payroll,
         sum(case when tg.tag like 'jira_%' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
-        sum(case when tg.tag in ('escalated_to_mobility', 'l2_escalated_to_mobility') then 1 else 0 end) as tag_cx_escalated_to_mobility,
+        sum(case when tg.tag in ('escalated_to_mobility', 'l2_escalated_to_mobility') or tg.tag like '%escalated_to_l3_mobility' then 1 else 0 end)
+            as tag_cx_escalated_to_mobility,
         sum(case when tg.tag = 'l2_slack_consult' then 1 else 0 end) as tag_cx_escalated_to_slack_consult,
         sum(case
             when
-                tg.tag in ('l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')
+                tg.tag like 'l2_escalated_to%'
                 then 1
             else 0
         end) as tag_l2_escalated_to,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
-        sum(case when tg.tag like 'client_pod_%' then 1 else 0 end) as tag_client_pod,
+        sum(case when tg.tag like 'client_pod_%' or tg.tag like 'client_phone_support_ticket%' then 1 else 0 end) as tag_client_pod,
+        sum(case when tg.tag like 'cx_core_team%' then 1 else 0 end) as tag_core_pod,
+        sum(case when tg.tag like 'cx_country_team%' then 1 else 0 end) as tag_country_pod,
         sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
         sum(case when tg.tag = 'reopened_by_jira_update' then 1 else 0 end) as tag_reopened_by_jira_update,
         sum(case when tg.tag = 'poa_verification' then 1 else 0 end) as tag_poa,
@@ -213,7 +217,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
-        sum(case when tg.tag like 'cx_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod
+        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod
 
     from
         zd_tickets_tag as tg
@@ -278,7 +282,7 @@ tags_inserted_at as (
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
                         'l2_escalated_to_hrx'
-                    )
+                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
                     then tg.updated
             end
         ) as max_escalated_at,
@@ -331,7 +335,7 @@ tags_inserted_at as (
             'escalated_to_fintech',
             'agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5'
 
-        )
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
         and tg.is_tagged = true
         and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -704,6 +708,8 @@ select
     tg.tag_isaac as is_isaac,
     tg.tag_layla as is_layla,
     tg.tag_client_pod as is_client_pod,
+    tg.tag_core_pod as is_core_pod,
+    tg.tag_country_pod as is_country_pod,
     tg.tag_long_hold_exit as is_long_hold_exit,
     tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
     tg.tags_client_churn_risk as has_tag_client_churn_risk,

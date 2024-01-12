@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'postgres_rds',
+    schema = 'invoices',
     tags = ['hourly', 'transform']
 ) }}
 
@@ -21,6 +21,7 @@ with final as (
         mismatch_count,
 
         -- Booleans
+
         -- Dates
 
         -- Timestamps

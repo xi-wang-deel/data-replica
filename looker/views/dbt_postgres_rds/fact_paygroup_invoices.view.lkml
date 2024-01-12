@@ -1,5 +1,5 @@
 view: fact_paygroup_invoices {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_PAYGROUP_INVOICES" ;;
+  sql_table_name: "DBT_INVOICES"."FACT_PAYGROUP_INVOICES" ;;
 
   ##################
   #---VIEW ADMIN---#

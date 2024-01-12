@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'postgres_rds',
+    schema = 'invoices',
     tags = ['daily', 'transform']
 ) }}
 
@@ -28,7 +28,9 @@ with final as (
         service_reports.count as service_items_count,
         iff(service_reports.type not like 'tax_%', service_reports.amount, 0) as net_amount,
         iff(service_reports.type like 'tax_%', service_reports.amount, 0) as tax_amount,
+
         -- Booleans
+
         -- Dates
 
         -- Timestamps

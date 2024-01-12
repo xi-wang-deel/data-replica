@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__sequencing_books
     description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
 
@@ -14,35 +14,43 @@ models:
     columns:
       - name: sequencing_book_id
         description: |
-          {{ doc("deel_public__sequencing_books__sequencing_book_id") }}
+          {{ doc("stg_deel_public__sequencing_books__sequencing_book_id") }}
         tests:
           - unique
           - not_null
 
-      - name: sequencing_book_index
-        description: |
-          {{ doc("deel_public__sequencing_books__sequencing_book_index") }}
-
       - name: invoice_id
         description: |
-          {{ doc("deel_public__sequencing_books__invoice_id") }}
+          {{ doc("stg_deel_public__sequencing_books__invoice_id") }}
 
       - name: deel_invoice_id
         description: |
-          {{ doc("deel_public__sequencing_books__deel_invoice_id") }}
+          {{ doc("stg_deel_public__sequencing_books__deel_invoice_id") }}
 
       - name: profile_id
         description: |
-          {{ doc("deel_public__sequencing_books__profile_id") }}
+          {{ doc("stg_deel_public__sequencing_books__profile_id") }}
 
       - name: prefix
         description: |
-          {{ doc("deel_public__sequencing_books__prefix") }}
+          {{ doc("stg_deel_public__sequencing_books__prefix") }}
 
       - name: output_prefix
         description: |
-          {{ doc("deel_public__sequencing_books__output_prefix") }}
+          {{ doc("stg_deel_public__sequencing_books__output_prefix") }}
+
+      - name: sequencing_book_index
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__sequencing_book_index") }}
 
       - name: year
         description: |
-          {{ doc("deel_public__sequencing_books__year") }}
+          {{ doc("stg_deel_public__sequencing_books__year") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__updated_at") }}

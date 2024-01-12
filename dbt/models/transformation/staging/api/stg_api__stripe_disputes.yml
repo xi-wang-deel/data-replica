@@ -1,0 +1,86 @@
+version: 2
+
+models:
+
+  - name: stg_api__stripe_disputes
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: 
+
+      Model Description:
+      Staging model for api.stripe_disputes_api_data source.
+      This model is meant to augment stripe data in the psps schema. 
+      More work needs to be on this model to map fields 1:1 with the psps schema disputes model.
+      
+      Link to stripe API docs: https://stripe.com/docs/api/disputes/object 
+
+    columns:
+      - name: stripe_dispute_id
+        description: |
+          {{ doc("stg_api__stripe_disputes__stripe_dispute_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: balance_transaction_id
+        description: |
+          {{ doc("stg_api__stripe_disputes__balance_transaction_id") }}
+
+      - name: stripe_charge_id
+        description: |
+          {{ doc("stg_api__stripe_disputes__stripe_charge_id") }}
+
+      - name: payment_intent_id
+        description: |
+          {{ doc("stg_api__stripe_disputes__payment_intent_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_api__stripe_disputes__status") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_api__stripe_disputes__reason") }}
+
+      - name: object
+        description: |
+          {{ doc("stg_api__stripe_disputes__object") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_api__stripe_disputes__currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_api__stripe_disputes__amount") }}
+
+      - name: livemode
+        description: |
+          {{ doc("stg_api__stripe_disputes__livemode") }}
+
+      - name: is_charge_refundable
+        description: |
+          {{ doc("stg_api__stripe_disputes__is_charge_refundable") }}
+
+      - name: created
+        description: |
+          {{ doc("stg_api__stripe_disputes__created") }}
+
+      - name: balance_transactions
+        description: |
+          {{ doc("stg_api__stripe_disputes__balance_transactions") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_api__stripe_disputes__metadata") }}
+
+      - name: evidence_details
+        description: |
+          {{ doc("stg_api__stripe_disputes__evidence_details") }}
+
+      - name: evidence
+        description: |
+          {{ doc("stg_api__stripe_disputes__evidence") }}
