@@ -52,18 +52,22 @@ view: fact_deel_ai_conversations {
     description: "Score given for provided answer"
   }
 
-  dimension: token_usage {
+  dimension: routing_cost {
     type: number
-    sql: ${TABLE}."TOKEN_USAGE" ;;
-    description: "Number of total token used to answer the question; prices are calculated per 1000 tokens. Token usages can be split into input, output and routing tokens. Currently, the split is not tracked. (ref: https://openai.com/pricing)"
+    sql: ${TABLE}.ROUTING_COST ;;
+    description: "cost for routing the conversation answer"
   }
 
-
+  dimension: answer_generation_cost {
+    type: number
+    sql: ${TABLE}.ANSWER_GENERATION_COST ;;
+    description: "cost for generating the conversation answer"
+  }
 
   dimension: cost_per_query {
     type: number
     sql: ${TABLE}."COST_PER_QUERY" ;;
-    description: "Cost per query based on cost per 1000 tokens X token usage"
+    description: "Cost per query based on routing cost and answer_generation cost. The query refers to the conversation content (question/answer pair)."
   }
 
   dimension: gpt_type {
