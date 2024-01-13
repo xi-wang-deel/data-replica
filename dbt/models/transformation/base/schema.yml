@@ -175,9 +175,13 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
 
-      - name: deel_hr_enabled
+      - name: is_deel_hr_enabled
         description: |
-          {{ doc("base_organization__deel_hr_enabled") }}
+          {{ doc("base_organization__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("base_organization__is_global_payroll_enabled") }}
 
       - name: domain
         description: |
