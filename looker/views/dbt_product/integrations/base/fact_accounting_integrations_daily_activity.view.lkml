@@ -64,18 +64,6 @@ view: fact_accounting_integrations_daily_activity {
     Can be one of: `ats`, `bookkeeping`, `calendar`, `company communications`, `equity`, `expense management`, `hris`, `sso`."
   }
 
-  dimension: is_connected {
-    type: yesno
-    sql: ${TABLE}.integration_connected_at > ${TABLE}.activity_date ;;
-    description: "Flag whether the organization is connected at the activity date for the specific integration."
-  }
-
-  dimension: is_activated {
-    type: yesno
-    sql: ${TABLE}.integration_activated_at > ${TABLE}.activity_date ;;
-    description: "Flag whether the organization is activated at the activity date for the specific integration."
-  }
-
   dimension: is_auto_sync_enabled {
     type: yesno
     sql: ${TABLE}.is_auto_sync_enabled ;;
@@ -173,25 +161,12 @@ view: fact_accounting_integrations_daily_activity {
 
 #{
 
-  measure: count_organization {
-    type: count_distinct
-    sql: ${organization_id} ;;
-    description: "count distinct organizations"
-  }
-
   measure: count_connected_organization {
     type: count_distinct
-    filters: [is_connected: "yes"]
     sql: ${organization_id} ;;
     description: "count distinct connected organizations"
   }
 
-  measure: count_activated_organization {
-    type: count_distinct
-    filters: [is_activated: "yes"]
-    sql: ${organization_id} ;;
-    description: "count distinct activated organizations"
-  }
 
   measure: count_enabled_auto_sync_organization {
     type: count_distinct

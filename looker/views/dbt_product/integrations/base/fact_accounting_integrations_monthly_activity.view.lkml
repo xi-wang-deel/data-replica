@@ -47,6 +47,7 @@ view: fact_accounting_integrations_monthly_activity {
   }
 
   dimension: integration_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.integration_id ;;
     description: "Number ID of the integration."
