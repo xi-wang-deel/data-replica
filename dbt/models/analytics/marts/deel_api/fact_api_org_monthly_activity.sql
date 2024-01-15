@@ -64,6 +64,7 @@ combined_activity as (
     select
         coalesce(api.organization_id::varchar, webhook.organization_id::varchar) as organization_id,
         coalesce(api.activity_month, webhook.activity_month) as activity_month,
+        coalesce(api.is_org_actively_using_api, false) as is_org_actively_using_api,
         coalesce(webhook.is_org_subscribed_to_webhook, false) as is_org_subscribed_to_webhook
     from active_orgs_api_monthly as api
         full join active_orgs_webhooks_monthly as webhook  -- orgs that meet either condition
