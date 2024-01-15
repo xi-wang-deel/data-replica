@@ -1,3 +1,5 @@
+-- database_model_details.sql
+
 {{ config(
     materialized = 'table',
     schema = 'admin',

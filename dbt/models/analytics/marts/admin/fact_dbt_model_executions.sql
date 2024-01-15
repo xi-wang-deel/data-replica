@@ -1,8 +1,8 @@
 {{ config(
-    schema = "admin",
+    schema = 'admin',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    materialized = "table",
-    tags = ["daily"]
+    materialized = 'table',
+    tags = ['daily']
 ) }}
 
 with model_executions as (
@@ -58,10 +58,14 @@ dbt_dims as (
 dbt_queries as (
     select
         *,
-        first_value(case when query_type in ('SELECT', 'CREATE_TABLE_AS_SELECT', 'CREATE_VIEW')
-                    then query_id end ignore nulls)
-            over (partition by dbt_invocation_id, dbt_node_id
-                  order by execution_time_ms desc) as snowflake_query_id
+        first_value(case
+            when query_type in ('SELECT', 'CREATE_TABLE_AS_SELECT', 'CREATE_VIEW')
+                then query_id
+        end ignore nulls)
+            over (
+                partition by dbt_invocation_id, dbt_node_id
+                order by execution_time_ms desc
+            ) as snowflake_query_id
     from {{ ref('dbt_queries') }}
 ),
 
@@ -90,7 +94,7 @@ dbt_queries_aggregated as (
         min(start_time) as query_started_at,
         max(end_time) as query_completed_at
     from dbt_queries
-    group by 1,2
+    group by 1, 2
 )
 
 select
@@ -142,10 +146,12 @@ select
 
 from executions
 
-    join dbt_dims
-        on executions.invocation_id = dbt_dims.invocation_id
-        and executions.node_id = dbt_dims.node_id
+    inner join dbt_dims
+        on
+            executions.invocation_id = dbt_dims.invocation_id
+            and executions.node_id = dbt_dims.node_id
 
     left join dbt_queries_aggregated
-        on executions.invocation_id = dbt_queries_aggregated.invocation_id
-        and executions.node_id = dbt_queries_aggregated.node_id
+        on
+            executions.invocation_id = dbt_queries_aggregated.invocation_id
+            and executions.node_id = dbt_queries_aggregated.node_id
