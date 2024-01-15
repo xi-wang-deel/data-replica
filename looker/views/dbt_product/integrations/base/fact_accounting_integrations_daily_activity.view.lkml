@@ -160,11 +160,6 @@ view: fact_accounting_integrations_daily_activity {
 ##################
 
 #{
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
-  }
 
   measure: count_organization {
     type: count_distinct
@@ -193,7 +188,7 @@ view: fact_accounting_integrations_daily_activity {
     description: "count distinct organizations with auto sync enabled"
   }
 
-  measure: count__enabled_auto_sync_and_synced_within_first_week_organization {
+  measure: count_enabled_auto_sync_and_synced_within_first_week_organization {
     type: count_distinct
     filters: [is_synced_within_first_week_since_created: "yes", is_auto_sync_enabled: "yes"]
     sql: ${organization_id} ;;
