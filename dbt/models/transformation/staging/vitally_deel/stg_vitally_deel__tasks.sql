@@ -1,4 +1,4 @@
--- stg_vitally_deel__tasks
+-- stg_vitally_deel__tasks.sql
 
 {{
   config(
