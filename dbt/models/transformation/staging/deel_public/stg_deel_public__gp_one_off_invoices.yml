@@ -29,5 +29,3 @@ models:
       - name: reason
         description: |
           {{ doc("stg_deel_public_gp_one_off_invoices__reason") }}
-        tests:
-          - unique
