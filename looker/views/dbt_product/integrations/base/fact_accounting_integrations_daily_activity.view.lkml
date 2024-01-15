@@ -209,7 +209,7 @@ view: fact_accounting_integrations_daily_activity {
 
   measure: pct_organization_synced_within_first_week_organization {
     type: number
-    sql: ${count_synced_within_first_week_organization}/${count_connected_organization} ;;
+    sql: ${count_synced_within_first_week_organization}/NULLIF(${count_connected_organization},0} ;;
     description: "Percentage of organization synced within first week of connection"
     value_format_name: "percent_1"
   }
