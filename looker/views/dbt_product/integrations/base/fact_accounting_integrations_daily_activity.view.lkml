@@ -152,24 +152,54 @@ view: fact_accounting_integrations_daily_activity {
     description: "The timestamp when the row was deleted in the source table."
   }
 
+
 #}
 
 ##################
 #----MEASURES----#
 ##################
 
+#{
   measure: count {
     hidden: no
     type: count
     drill_fields: [detail*]
   }
 
-  measure: count_active_connected_organization {
+  measure: count_organization {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "count distinct organizations"
+  }
+
+  measure: count_synced_within_first_week_organization {
     type: count_distinct
     filters: [is_synced_within_first_week_since_created: "yes"]
     sql: ${organization_id} ;;
     description: "count of organizations that was synced an invoice within first week since it was created"
   }
 
+  measure: pct_organization_synced_within_first_week_organization {
+    type: number
+    sql: ${count_synced_within_first_week_organization}/${count_organization} ;;
+    description: "Percentage of organization synced within first week"
+    value_format_name: "percent_1"
+  }
+
+  measure: count_enabled_auto_sync_organization {
+    type: count_distinct
+    filters: [is_auto_sync_enabled: "yes"]
+    sql: ${organization_id} ;;
+    description: "count distinct organizations with auto sync enabled"
+  }
+
+  measure: count__enabled_auto_sync_and_synced_within_first_week_organization {
+    type: count_distinct
+    filters: [is_synced_within_first_week_since_created: "yes", is_auto_sync_enabled: "yes"]
+    sql: ${organization_id} ;;
+    description: "count of organizations that was synced an invoice within first week since it was created and enabled auto sync"
+  }
+
+#}
 
 }
