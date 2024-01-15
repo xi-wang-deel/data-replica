@@ -366,6 +366,15 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  measure: avg_total_hours_as_resolved_on_branch {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_resolved_on_branch} ;;
+    description: "Average hours on status Resolved on Branch"
+    drill_fields: [gsc_details*]
+    value_format_name: duration_hours
+  }
+
   measure: avg_total_business_hours_processing_by_ex {
     group_label: "Hs on a Status - Avg"
     type: average
@@ -565,6 +574,14 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  measure: median_total_hours_as_resolved_on_branch {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: ${total_hours_as_resolved_on_branch} ;;
+    description: "Median hours on status Resolved on Branch"
+    drill_fields: [gsc_details*]
+    value_format_name: duration_hours
+  }
 
   measure: median_hs_to_resolution_minus_pending_customer {
     group_label: "Hs on a Status - Median"
