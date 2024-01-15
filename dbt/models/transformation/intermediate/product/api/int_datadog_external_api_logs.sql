@@ -1,3 +1,5 @@
+-- int_datadog_external_api_logs.sql
+
 {{
   config(
     materialized = 'table',
@@ -20,7 +22,7 @@ new_logs as (
 
 final as (
     select
-         -- IDs
+        -- IDs
         request_id,
         user_id,
         organization_id,
@@ -48,7 +50,7 @@ final as (
     from old_logs
     union
     select
-         -- IDs
+        -- IDs
         request_id,
         user_id,
         organization_id,
