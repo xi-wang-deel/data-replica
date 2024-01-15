@@ -110,7 +110,7 @@ view: dim_looker_users {
     group_label: "Role Dimensions"
     type: number
     sql: ${highest_value_role_price} * 12 ;;
-    value_format: "$0.00"
+    value_format_name: currency_value_format
     description: "Price of the most expensive role the user is assigned, multiplied by 12"
   }
 
@@ -166,7 +166,7 @@ view: dim_looker_users {
 
   measure: sum_role_price {
     type: sum
-    value_format: "$0.00"
+    value_format_name: currency_value_format
     sql: ${TABLE}.highest_value_role_price ;;
     description: "Sum of the price of the most expensive role per user"
     drill_fields: [detail*]
@@ -174,7 +174,7 @@ view: dim_looker_users {
 
   measure: sum_role_price_annualized {
     type: sum
-    value_format: "$0.00"
+    value_format_name: currency_value_format
     sql: ${highest_value_role_price_annualized} ;;
     description: "Sum of the price of the most expensive role per user, muliplied by 12"
     drill_fields: [detail*]
