@@ -1,6 +1,5 @@
 view: fact_deel_ai_conversations {
-  sql_table_name: DBT_DEEL_AI.FACT_DEEL_AI_CONVERSATIONS ;;
-
+  sql_table_name: "DBT_DEEL_AI"."FACT_DEEL_AI_CONVERSATIONS" ;;
 ##################
 #---VIEW ADMIN---#
 ##################
@@ -150,10 +149,10 @@ view: fact_deel_ai_conversations {
     description: "Average / Mean feedback score"
   }
 
-  measure: average_cost_per_query {
+  measure: avg_cost_per_query {
     label: "Average Cost per Query"
     type: average
-    value_format: "$0.0"
+    value_format: "$0.000"
     sql: ${cost_per_query} ;;
     description: "Average Cost per Query in USD"
   }
@@ -161,7 +160,7 @@ view: fact_deel_ai_conversations {
   measure: sum_cost_per_query {
     label: "Sum of Cost per Query"
     type: sum
-    value_format: "$0.0"
+    value_format: "$0.000"
     sql: ${cost_per_query} ;;
     description: "Sum Cost per Query in USD"
   }
