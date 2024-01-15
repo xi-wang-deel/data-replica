@@ -144,6 +144,13 @@ view: deel_hr_hris_profiles {
     description: "User nationality"
   }
 
+  dimension: equity_source {
+    type: string
+    group_label: "Profile equity information"
+    sql: ${TABLE}.equity_source ;;
+    description: "Source of the equity grant. Third party or Deel."
+  }
+
   dimension: is_hris_profile_active {
     type: yesno
     group_label: "Profile contract information"

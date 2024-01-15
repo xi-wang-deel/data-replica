@@ -24,6 +24,7 @@ with final as (
         e.other_information,
         e.value_currency,
         e.exercise_price_currency,
+        e.source,
 
         -- these are only valid for new records, equity_id > 4466
         et.name as equity_type_name,

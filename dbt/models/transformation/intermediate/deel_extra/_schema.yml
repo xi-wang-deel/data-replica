@@ -298,6 +298,10 @@ models:
         description: |
           {{ doc("deel_public_equity_types__name") }}
 
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__equities__source") }}
+
       - name: equity_type_order_number
         description: |
           {{ doc("deel_public_equity_types__order_number") }}
