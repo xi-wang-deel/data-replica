@@ -1,0 +1,158 @@
+version: 2
+
+snapshots:
+  - name: deel_public__hourly_report_snapshot
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Invoicing
+      
+      Model Description:
+      This snapshot is for tracking historical logs from our deel_public.hourly_report data source in PostgreSQL.
+      These records are line items for invoices
+      
+      There is a business case to track changes to hourly report data since the product team is testing and monitoring invoice immutability.
+      Therefore, we track pretty much all hourly report columns.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_hourly_report__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_hourly_report__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_public_hourly_report__invoice_id") }}
+
+      - name: shield_source_invoice_id
+        description: |
+          {{ doc("deel_public_hourly_report__shield_source_invoice_id") }}
+
+      - name: shield_source_contract_id
+        description: |
+          {{ doc("deel_public_hourly_report__shield_source_contract_id") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("deel_public_hourly_report__reporter_id") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("deel_public_hourly_report__reviewer_profile_id") }}
+
+      - name: remover_profile_id
+        description: |
+          {{ doc("deel_public_hourly_report__remover_profile_id") }}
+
+      - name: deposit_id
+        description: |
+          {{ doc("deel_public_hourly_report__deposit_id") }}
+
+      - name: payment_cycle_id
+        description: |
+          {{ doc("deel_public_hourly_report__payment_cycle_id") }}
+
+      - name: recurring_report_id
+        description: |
+          {{ doc("deel_public_hourly_report__recurring_report_id") }}
+
+      - name: invoice_report_category_id
+        description: |
+          {{ doc("deel_public_hourly_report__invoice_report_category_id") }}
+
+      - name: service_report_id
+        description: |
+          {{ doc("deel_public_hourly_report__service_report_id") }}
+
+      - name: when
+        description: |
+          {{ doc("deel_public_hourly_report__when") }}
+
+      - name: confirmed
+        description: |
+          {{ doc("deel_public_hourly_report__confirmed") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_hourly_report__description") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_hourly_report__status") }}
+
+      - name: bonus
+        description: |
+          {{ doc("deel_public_hourly_report__bonus") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_public_hourly_report__amount") }}
+
+      - name: total
+        description: |
+          {{ doc("deel_public_hourly_report__total") }}
+
+      - name: revenue
+        description: |
+          {{ doc("deel_public_hourly_report__revenue") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_public_hourly_report__currency") }}
+
+      - name: filename
+        description: |
+          {{ doc("deel_public_hourly_report__filename") }}
+
+      - name: deel_commission
+        description: |
+          {{ doc("deel_public_hourly_report__deel_commission") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public_hourly_report__title") }}
+
+      - name: review_reason
+        description: |
+          {{ doc("deel_public_hourly_report__review_reason") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("deel_public_hourly_report__reviewed_at") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_hourly_report__type") }}
+
+      - name: accounting_integrations_data
+        description: |
+          {{ doc("deel_public_hourly_report__accounting_integrations_data") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_hourly_report__created_at") }}
+
+      - name: delete_reason
+        description: |
+          {{ doc("deel_public_hourly_report__delete_reason") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_hourly_report__deleted_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_public_hourly_report___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_public_hourly_report___fivetran_synced") }}
