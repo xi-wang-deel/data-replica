@@ -320,6 +320,70 @@ vitally_notes_previous_6_months as ( -- for each org get previous 6 months worth
     group by 1
 ),
 
+gainsight_activity_timeline as ( -- grab Moving to own entity & Client Escalation & Contraction Gainsight notes data per org for each 90 days,120 days,150 days, 180 days interval.
+    select
+        company.organization_id as organization_id,
+        activity.activity_timeline_id as activity_timeline_id,
+        activity.created_date as activity_timeline_created_at,
+        activity.type_name as activity_timeline_category_name,
+        activity.subject as activity_timeline_subject,
+        case
+            when lower(activity.type_name) = 'moving to own entity' then activity.notes_context::varchar
+            when lower(activity.type_name) = 'client escalation' then activity.notes_one_line_description::varchar
+            else activity.notes_plain_text::varchar
+        end as activity_timeline_description
+    from
+        {{ ref('stg_gainsight_deel__activity_timeline') }} as activity
+        left join {{ ref('stg_gainsight_deel__company') }} as company
+            on company.gs_company_id = activity.gs_company_id
+    where
+        lower(activity.type_name) in ('moving to own entity', 'client escalation', 'non-addressable contraction')
+),
+
+gainsight_activity_timeline_previous_3_months as ( -- for each org get previous 3 months worth of gainsight_activity_timeline data based on 1st day of current month.
+    select
+        organization_id,
+        listagg(distinct activity_timeline_category_name, '; ') as activity_timeline_3_month_category_names,
+        listagg(distinct activity_timeline_subject, '; ') as activity_timeline_3_month_subjects,
+        listagg(distinct activity_timeline_description, '; ') as activity_timeline_3_month_descriptions
+    from gainsight_activity_timeline
+    where activity_timeline_created_at between date_trunc('month', current_date()) - interval '3 Months' and current_date()
+    group by 1
+),
+
+gainsight_activity_timeline_previous_4_months as (
+    select
+        organization_id,
+        listagg(distinct activity_timeline_category_name, '; ') as activity_timeline_4_month_category_names,
+        listagg(distinct activity_timeline_subject, '; ') as activity_timeline_4_month_subjects,
+        listagg(distinct activity_timeline_description, '; ') as activity_timeline_4_month_descriptions
+    from gainsight_activity_timeline
+    where activity_timeline_created_at between date_trunc('month', current_date()) - interval '4 Months' and current_date()
+    group by 1
+),
+
+gainsight_activity_timeline_previous_5_months as (
+    select
+        organization_id,
+        listagg(distinct activity_timeline_category_name, '; ') as activity_timeline_5_month_category_names,
+        listagg(distinct activity_timeline_subject, '; ') as activity_timeline_5_month_subjects,
+        listagg(distinct activity_timeline_description, '; ') as activity_timeline_5_month_descriptions
+    from gainsight_activity_timeline
+    where activity_timeline_created_at between date_trunc('month', current_date()) - interval '5 Months' and current_date()
+    group by 1
+),
+
+gainsight_activity_timeline_previous_6_months as (
+    select
+        organization_id,
+        listagg(distinct activity_timeline_category_name, '; ') as activity_timeline_6_month_category_names,
+        listagg(distinct activity_timeline_subject, '; ') as activity_timeline_6_month_subjects,
+        listagg(distinct activity_timeline_description, '; ') as activity_timeline_6_month_descriptions
+    from gainsight_activity_timeline
+    where activity_timeline_created_at between date_trunc('month', current_date()) - interval '6 Months' and current_date()
+    group by 1
+),
+
 final as (
     select
         offboard.completion_month_date,
@@ -368,7 +432,19 @@ final as (
         coalesce(vitally_5.note_5_month_descriptions, 'Empty Note Description') as note_5_month_descriptions,
         coalesce(vitally_6.note_6_month_category_names, 'Empty Category') as note_6_month_category_names,
         coalesce(vitally_6.note_6_month_subjects, 'Empty Note Subject') as note_6_month_subjects,
-        coalesce(vitally_6.note_6_month_descriptions, 'Empty Note Description') as note_6_month_descriptions
+        coalesce(vitally_6.note_6_month_descriptions, 'Empty Note Description') as note_6_month_descriptions,
+        coalesce(gainsight_3.activity_timeline_3_month_category_names, 'Empty Category') as activity_timeline_3_month_category_names,
+        coalesce(gainsight_3.activity_timeline_3_month_subjects, 'Empty Note Subject') as activity_timeline_3_month_subjects,
+        coalesce(gainsight_3.activity_timeline_3_month_descriptions, 'Empty Note Description') as activity_timeline_3_month_descriptions,
+        coalesce(gainsight_4.activity_timeline_4_month_category_names, 'Empty Category') as activity_timeline_4_month_category_names,
+        coalesce(gainsight_4.activity_timeline_4_month_subjects, 'Empty Note Subject') as activity_timeline_4_month_subjects,
+        coalesce(gainsight_4.activity_timeline_4_month_descriptions, 'Empty Note Description') as activity_timeline_4_month_descriptions,
+        coalesce(gainsight_5.activity_timeline_5_month_category_names, 'Empty Category') as activity_timeline_5_month_category_names,
+        coalesce(gainsight_5.activity_timeline_5_month_subjects, 'Empty Note Subject') as activity_timeline_5_month_subjects,
+        coalesce(gainsight_5.activity_timeline_5_month_descriptions, 'Empty Note Description') as activity_timeline_5_month_descriptions,
+        coalesce(gainsight_6.activity_timeline_6_month_category_names, 'Empty Category') as activity_timeline_6_month_category_names,
+        coalesce(gainsight_6.activity_timeline_6_month_subjects, 'Empty Note Subject') as activity_timeline_6_month_subjects,
+        coalesce(gainsight_6.activity_timeline_6_month_descriptions, 'Empty Note Description') as activity_timeline_6_month_descriptions
 
     from ic_eor_offboarding_org_revenue as offboard
         left join organization_csm as org_csm
@@ -389,6 +465,14 @@ final as (
             on offboard.organization_id = vitally_5.organization_id
         left join vitally_notes_previous_6_months as vitally_6
             on offboard.organization_id = vitally_6.organization_id
+        left join gainsight_activity_timeline_previous_3_months as gainsight_3
+            on offboard.organization_id = gainsight_3.organization_id
+        left join gainsight_activity_timeline_previous_4_months as gainsight_4
+            on offboard.organization_id = gainsight_4.organization_id
+        left join gainsight_activity_timeline_previous_5_months as gainsight_5
+            on offboard.organization_id = gainsight_5.organization_id
+        left join gainsight_activity_timeline_previous_6_months as gainsight_6
+            on offboard.organization_id = gainsight_6.organization_id
 )
 
 select *
