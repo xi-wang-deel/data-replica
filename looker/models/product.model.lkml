@@ -361,7 +361,7 @@ explore: fact_accounting_integrations_monthly_activity {
 
 explore: fact_accounting_integrations_daily_activity {
   view_label: "» Daily Accounting Integrations Activity"
-  from: fact_accounting_integrations_monthly_activity
+  from: fact_accounting_integrations_daily_activity
   join: organization {
     from: dim_organization
     type: left_outer
