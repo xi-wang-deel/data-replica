@@ -12,14 +12,17 @@
 
 with contractor_profiles as (
     select
-        profile_id,
-        email,
-        is_contractor_blocked,
-        profile_blocked_at
-    from {{ ref('dim_profile') }}
-    where true
-      and profile_type = 'contractor'
-      and not is_employee
+        contracts.contractor_profile_id,
+        max(contractors_client.client_profile_id) is not null as is_contractor_client
+
+    from {{ ref('fact_contracts_activity') }} as contracts
+        left join {{ ref('fact_contracts') }} as contractors_client
+            on contracts.contractor_profile_id = contractors_client.client_profile_id
+    where
+        contracts.contract_type_main = 'ic'
+    group by all
+    having
+        is_contractor_client = false
 ),
 
 active_contracts as (
@@ -27,8 +30,9 @@ active_contracts as (
         contractor_profile_id,
         listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
     from {{ ref('int_contracts') }}
-    where true
-      and is_active_now
+    where
+        true
+        and is_active_now
     group by 1
 ),
 
@@ -47,7 +51,8 @@ transaction_history as (
 
         created_at
     from {{ ref('fact_transactions') }}
-    where true
+    where
+        true
         and profile_id > 0
 ),
 
@@ -61,10 +66,12 @@ transaction_history_with_cumulative_sums as (
         amount_local_currency,
         amount_usd,
 
-        sum(amount_local_currency) over
-            (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_local_currency,
-        sum(amount_usd) over
-            (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_usd,
+        sum(
+            amount_local_currency) over
+        (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_local_currency,
+        sum(
+            amount_usd) over
+        (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_usd,
 
         created_at
     from transaction_history
@@ -128,7 +135,9 @@ contractor_balances_ranking as (
         -- HELPER FIELDS
         -- Introduce ranking helper ranking logic
         row_number() over (partition by profile_id, transaction_currency order by transaction_id) as rn1,
-        row_number() over (partition by profile_id, transaction_currency, negative_local_currency_balance_occurrence_counter is null order by transaction_id) as rn2
+        row_number()
+            over (partition by profile_id, transaction_currency, negative_local_currency_balance_occurrence_counter is null order by transaction_id)
+            as rn2
     from cumulative_balances
 ),
 
@@ -214,27 +223,29 @@ final as (
         cb.profile_id,
 
         -- Strings
-        cp.email,
+        dp.email,
         {{ generate_admin_link('user', 'cb.profile_id') }} as admin_link_to_profile,
         cb.transaction_type,
         cb.transaction_currency,
 
         -- Numerics
-        cb.amount_local_currency::number(30,2) as amount_local_currency,
-        cb.amount_usd::number(30,2) as amount_usd,
-        cb.cumulative_sum_amount_local_currency::number(30,2) as cumulative_sum_amount_local_currency,
-        cb.cumulative_sum_amount_usd::number(30,2) as cumulative_sum_amount_usd,
+        cb.amount_local_currency::number(30, 2) as amount_local_currency,
+        cb.amount_usd::number(30, 2) as amount_usd,
+        cb.cumulative_sum_amount_local_currency::number(30, 2) as cumulative_sum_amount_local_currency,
+        cb.cumulative_sum_amount_usd::number(30, 2) as cumulative_sum_amount_usd,
 
-        case when cumulative_sum_amount_local_currency < 0 then rank()
-            over (partition by cb.profile_id, cb.transaction_currency, cb.cumulative_sum_amount_local_currency < 0 order by cb.created_at)
-                end as negative_local_currency_balance_occurrence_counter,
+        case
+            when cumulative_sum_amount_local_currency < 0 then rank()
+                over (partition by cb.profile_id, cb.transaction_currency, cb.cumulative_sum_amount_local_currency < 0 order by cb.created_at)
+        end as negative_local_currency_balance_occurrence_counter,
 
         cb.consecutively_negative_balance_in_days,
-        datediff('day', cp.profile_blocked_at, current_timestamp()) as blocked_for_days,
+        datediff('day', dp.profile_blocked_at, current_timestamp()) as blocked_for_days,
 
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
-        cp.is_contractor_blocked,
+        dp.is_contractor_blocked,
+        do.is_trading_company,
         iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
         ac.currently_active_contract_oids, -- String field, but logically belongs here
 
@@ -242,12 +253,16 @@ final as (
 
         -- Timestamps
         cb.created_at,
-        cp.profile_blocked_at
+        dp.profile_blocked_at
 
         -- Semi-structured data
     from contractor_balances_with_consecutive_negative_balance_counter as cb
-        inner join contractor_profiles as cp
-            on cb.profile_id = cp.profile_id
+        inner join contractor_profiles as cpl
+            on cb.profile_id = cpl.contractor_profile_id
+        left join {{ ref('dim_profile') }} as dp
+            on cb.profile_id = dp.profile_id
+        left join {{ ref('dim_organization') }} as do
+            on dp.last_organization_id = do.organization_id
         left join active_contracts as ac
             on cb.profile_id = ac.contractor_profile_id
 )
