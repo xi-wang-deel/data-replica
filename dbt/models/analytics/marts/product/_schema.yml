@@ -20,9 +20,9 @@ models:
 
   - name: webhooks
     description: |
-      Data Owner: Bohdan Karasov, Fintech
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
       
-      Slack Channel ID: C058D578R51
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
 
@@ -86,9 +86,9 @@ models:
 
   - name: data_access_tokens_compliance
     description: |
-      Data Owner: Bohdan Karasov, Fintech
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
       
-      Slack Channel ID: C058D578R51
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
       
@@ -132,9 +132,9 @@ models:
 
   - name: data_clients_compliance
     description: |
-      Data Owner: Bohdan Karasov, Fintech
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
       
-      Slack Channel ID: C058D578R51
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
       
