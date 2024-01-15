@@ -348,6 +348,17 @@ explore: integrations_hris_time_offs {
   from: fact_time_offs_hris
 }
 
+explore: fact_accounting_integrations_monthly_activity {
+  view_label: "» Monthly Accounting Integrations Activity"
+  from: fact_accounting_integrations_monthly_activity
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_accounting_integrations_monthly_activity.organization_id};;
+  }
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   join: dim_profile {
