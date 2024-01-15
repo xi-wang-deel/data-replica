@@ -1476,6 +1476,8 @@ final as ( -- final to combine all CTEs
         end as ops_service_help_desk_subgroup,
         case
             when ilspr.issue_type = 'Legal - EA/Redline' and ilspr.reporter_name = 'Jira Admin' then 'on_platform'
+            when ilspr.issue_type = 'Legal - EA/Redline' and ijc_fields.first_status_updated_by_user in ('Jira Admin', 'Automation for Jira')
+                then 'on_platform'
             when
                 ilspr.issue_type = 'Legal - EA/Redline'
                 and (aifhf.manual_redlines_ea_change_required = 'Yes' or aifhf.manual_redlines_ea_change_required is null)
