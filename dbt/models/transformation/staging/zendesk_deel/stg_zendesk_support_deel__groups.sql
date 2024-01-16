@@ -71,7 +71,8 @@ with final as (
                 'Country team 1',
                 'Country team 4',
                 'Country team 5',
-                'Country team 3'
+                'Country team 3',
+                'Country team ROW'
             ) then 'L1 Support'
             else 'Other'
         end as group_category,
