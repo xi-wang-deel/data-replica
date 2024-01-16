@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_contract_hiring_objectives
+    description: |
+      Data Owner: Javier Gismero, EOR Team
+      
+      Slack Channel ID: C05C6K760TA      
+
+      Staging model for storing the objectives of hiring a given EOR contract
+
+    columns:
+      - name: contract_hiring_objective_id
+        description: |
+          {{ doc("stg_deel_public__eor_contract_hiring_objectives__contract_hiring_objective_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_contract_hiring_objectives__eor_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: hiring_objective
+        description: |
+          {{ doc("stg_deel_public__eor_contract_hiring_objectives__hiring_objective") }}
+        tests:
+          - not_null
+
+      - name: hiring_objective_details
+        description: |
+          {{ doc("stg_deel_public__eor_contract_hiring_objectives__hiring_objective_details") }}
