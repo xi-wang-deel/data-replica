@@ -65,7 +65,7 @@ premium_payables as (
         count(distinct fi.contract_id) as payable_contracts
     from
         {{ ref('fact_invoices') }} as fi
-        left join {{ ref('fact_contracts') }} as c
+        left join {{ ref('int_contracts') }} as c
             on fi.contract_id = c.contract_id
     where
         fi.is_paid

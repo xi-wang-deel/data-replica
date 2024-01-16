@@ -16,7 +16,7 @@ with contractor_profiles as (
         max(contractors_client.client_profile_id) is not null as is_contractor_client
 
     from {{ ref('fact_contracts_activity') }} as contracts
-        left join {{ ref('fact_contracts') }} as contractors_client
+        left join {{ ref('int_contracts') }} as contractors_client
             on contracts.contractor_profile_id = contractors_client.client_profile_id
     where
         contracts.contract_type_main = 'ic'

@@ -4,6 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
+    enabled = false,
     tags = ['hourly', 'postgres_rds_dimensions', 'transform'],
 ) }}
 
