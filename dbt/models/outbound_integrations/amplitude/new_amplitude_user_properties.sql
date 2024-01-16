@@ -11,6 +11,7 @@
 with users as (
     select distinct
         user_uuid as user_id,
+        user_id as internal_user_id,
         iff(
             length(user_id) < 5,
             lpad(user_id, 5, '@'),
@@ -18,6 +19,19 @@ with users as (
         ) as deel_user_id,
         normalized_email
     from {{ ref('dim_user') }}
+),
+
+profiles as (
+    select distinct
+        user_id,
+        phone_number
+    from {{ ref('dim_profile') }}
+    where
+        phone_number is not null
+        {% if is_incremental() %}
+            and created_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+        {% endif %}
+    qualify row_number() over (partition by user_id order by created_at desc) = 1
 ),
 
 amplitude_events as (
@@ -35,11 +49,14 @@ final as (
         users.user_id,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
+            'hashed_phone_number', sha2_binary(profiles.phone_number, 256),
             'deel_user_id', users.deel_user_id
         ) as user_properties,
         current_timestamp as updated_at
     from
         users
+        left join profiles
+            on users.internal_user_id = profiles.user_id
         inner join amplitude_events
             on
                 users.user_id = amplitude_events.user_id
