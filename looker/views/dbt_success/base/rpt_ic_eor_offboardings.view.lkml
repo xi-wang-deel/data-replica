@@ -9,10 +9,10 @@ view: rpt_ic_eor_offboardings {
 ## Updated date:12/08/23
 ## Data Owner: Dennis Luo, Revenue & Growth
 ## Slack Channel ID: D059V4XUXFW
-## This model is for providing eor/ic terminations and associated revenue,jira,vitally and csm org data.
+## This model is for providing eor/ic terminations and associated revenue,jira,vitally,gainsight and csm org data.
 ## Specifically, this model is designed to provide a monthly report in looker on ic & eor terminations to the customer success team for the board slide deck.
 ## A row in this model represents an ic or eor contract data + revenue data.
-## The vitally and jira columns per row represent the contract's organization level jira tickets/vitally notes.
+## The vitally, gainsight and jira columns per row represent the contract's organization level jira tickets/vitally notes.
 
 
 ##################
@@ -340,6 +340,78 @@ view: rpt_ic_eor_offboardings {
     description: "Org level metric - Further detail within the vitally note raised by that organisation in the past 6 completed months explaining the org's requested termination anchored on current month"
   }
 
+  dimension: activity_timeline_3_month_category_names {
+    type: string
+    sql: ${TABLE}.activity_timeline_3_month_category_names ;;
+    description: "Org level metric - The number of category types for Gainsight Activity Timelines raised by that organisation in the past 3 completed months e.g. Client Escalation | Contraction | Moving to own entity anchored on current month"
+  }
+
+  dimension: activity_timeline_3_month_subjects {
+    type: string
+    sql: ${TABLE}.activity_timeline_3_month_subjects ;;
+    description: "Org level metric - The detail within the Gainsight Activity Timelines raised by that organisation in the past 3 completed months explaining the org's requested termination anchored on current month"
+  }
+
+  dimension: activity_timeline_3_month_descriptions {
+    type: string
+    sql: ${TABLE}.activity_timeline_3_month_descriptions ;;
+    description: "Org level metric - Further detail within the Gainsight Activity Timelines raised by that organisation in the past 3 completed months explaining the org's  requested termination anchored on current month"
+  }
+
+  dimension: activity_timeline_4_month_category_names {
+    type: string
+    sql: ${TABLE}.activity_timeline_4_month_category_names ;;
+    description: "Org level metric - The number of category types for Gainsight Activity Timelines raised by that organisation in the past 4 completed months e.g. Client Escalation | Contraction | Moving to own entity anchored on current month"
+  }
+
+  dimension: activity_timeline_4_month_subjects {
+    type: string
+    sql: ${TABLE}.activity_timeline_4_month_subjects ;;
+    description: "Org level metric - The detail within the Gainsight Activity Timelines raised by that organisation in the past 4 completed months explaining the org's requested termination anchored on current month"
+  }
+
+  dimension: activity_timeline_4_month_descriptions {
+    type: string
+    sql: ${TABLE}.note_4_month_descriptions ;;
+    description: "Org level metric - Further detail within the Gainsight Activity Timelines raised by that organisation in the past 4 completed months explaining the org's  requested termination anchored on current month"
+  }
+
+  dimension: activity_timeline_5_month_category_names {
+    type: string
+    sql: ${TABLE}.activity_timeline_5_month_category_names ;;
+    description: "Org level metric - The number of category types for Gainsight Activity Timelines raised by that organisation in the past 5 completed months e.g. Client Escalation | Contraction | Moving to own entity anchored on current month"
+  }
+
+  dimension: activity_timeline_5_month_subjects {
+    type: string
+    sql: ${TABLE}.activity_timeline_5_month_subjects ;;
+    description: "Org level metric - The detail within the Gainsight Activity Timelines raised by that organisation in the past 5 completed months explaining the org's requested termination anchored on current month"
+  }
+
+  dimension: activity_timeline_5_month_descriptions {
+    type: string
+    sql: ${TABLE}.note_5_month_descriptions ;;
+    description: "Org level metric - Further detail within the Gainsight Activity Timelines raised by that organisation in the past 5 completed months explaining the org's  requested termination anchored on current month"
+  }
+
+  dimension: activity_timeline_6_month_category_names {
+    type: string
+    sql: ${TABLE}.activity_timeline_6_month_category_names ;;
+    description: "Org level metric - The number of category types for Gainsight Activity Timelines raised by that organisation in the past 6 completed months e.g. Client Escalation | Contraction | Moving to own entity anchored on current month"
+  }
+
+  dimension: activity_timeline_6_month_subjects {
+    type: string
+    sql: ${TABLE}.activity_timeline_6_month_subjects ;;
+    description: "Org level metric - The detail within the Gainsight Activity Timelines raised by that organisation in the past 6 completed months explaining the org's requested termination anchored on current month"
+  }
+
+  dimension: activity_timeline_6_month_descriptions {
+    type: string
+    sql: ${TABLE}.note_6_month_descriptions ;;
+    description: "Org level metric - Further detail within the Gainsight Activity Timelines raised by that organisation in the past 6 completed months explaining the org's  requested termination anchored on current month"
+  }
+
 ##################
 #----MEASURES----#
 ##################
@@ -467,6 +539,102 @@ view: rpt_ic_eor_offboardings {
     sql: ${TABLE}.organization_id ;;
     description: "The number of orgs with shield offboardings that have missing notes in last 6 months"
     filters: [is_shielded: "yes", note_6_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_eor_offboardings_with_missing_activity_timelines_3month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing gainsight activity timelines in last 3 months"
+    filters: [contract_type: "eor", activity_timeline_3_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type,]
+  }
+
+  measure: count_ic_offboardings_with_missing_activity_timelines_3month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing gainsight activity timelines  in last 3 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", activity_timeline_3_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_activity_timelines_3month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have gainsight activity timelines in last 3 months"
+    filters: [is_shielded: "yes", activity_timeline_3_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_eor_offboardings_with_missing_activity_timelines_4month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing gainsight activity timelines in last 4 months"
+    filters: [contract_type: "eor", activity_timeline_4_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type,]
+  }
+
+  measure: count_ic_offboardings_with_missing_activity_timelines_4month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing gainsight activity timelines in last 4 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", activity_timeline_4_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_activity_timelines_4month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have gainsight activity timelines in last 4 months"
+    filters: [is_shielded: "yes", activity_timeline_4_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_eor_offboardings_with_missing_activity_timelines_5month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing gainsight activity timelines in last 5 months"
+    filters: [contract_type: "eor", activity_timeline_5_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_ic_offboardings_with_missing_activity_timelines_5month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing gainsight activity timelines in last 5 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", activity_timeline_5_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_activity_timelines_5month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have gainsight activity timelines in last 5 months"
+    filters: [is_shielded: "yes", activity_timeline_5_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_eor_offboardings_with_missing_activity_timelines_6month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with eor offboardings that have missing gainsight activity timelines in last 6 months"
+    filters: [contract_type: "eor", activity_timeline_6_month_descriptions: "NULL, Empty Note Description" ]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_ic_offboardings_with_missing_activity_timelines_6month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with ic offboardings that have missing gainsight activity timelines in last 6 months"
+    filters: [contract_type: "payg_tasks, ongoing_time_based, pay_as_you_go_time_based, payg_milestones", activity_timeline_6_month_descriptions: "NULL, Empty Note Description"]
+    drill_fields: [organization_id, organization_name, contract_id, contract_type]
+  }
+
+  measure: count_shield_offboardings_with_missing_activity_timelines_6month_org {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "The number of orgs with shield offboardings that have gainsight activity timelines in last 6 months"
+    filters: [is_shielded: "yes", activity_timeline_6_month_descriptions: "NULL, Empty Note Description"]
     drill_fields: [organization_id, organization_name, contract_id, contract_type]
   }
 
