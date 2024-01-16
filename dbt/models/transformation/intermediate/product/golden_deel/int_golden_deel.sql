@@ -100,7 +100,7 @@ custom_fields as (
         max(dhr.active_count) as active_workers,
         count(distinct case when cf.field_value is not null then cf.deel_hr_custom_usage_id end)
             as active_workers_using_custom_fields_with_value,
-        active_workers_using_custom_fields_with_value / active_workers as pct_active_workers_with_custom_field_value
+        active_workers_using_custom_fields_with_value / active_workers as percentage_active_workers_with_custom_field_value
     from {{ ref('deel_hr_custom_field_usage') }} as cf
         inner join {{ ref('stg_deel_hr__usage') }}
             as dhr on cf.organization_id = dhr.organization_id
@@ -433,7 +433,7 @@ aggregates as (
         end as roles_usage_level,
 
         -- custom field
-        coalesce(cf.pct_active_workers_with_custom_field_value, 0) as pct_active_workers_with_custom_field_value,
+        coalesce(cf.percentage_active_workers_with_custom_field_value, 0) as pct_active_workers_with_custom_field_value,
         coalesce(cf.active_workers_using_custom_fields_with_value, 0) as active_workers_using_custom_fields_with_value,
         '% of active workers with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%'
             as custom_field_threshold_definition,
