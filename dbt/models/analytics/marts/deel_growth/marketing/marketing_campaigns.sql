@@ -23,7 +23,7 @@ paid_platform_campaigns as (
         max(traffic_date) as last_seen_at,
         1 as priority
     from {{ ref('int_paid_platforms') }}
-    group by 1,2,3,4,5,8
+    group by 1, 2, 3, 4, 5, 8
 ),
 
 utm_campaigns as (
@@ -55,8 +55,10 @@ google_campaigns_fixed as (
 deduped as (
     select *
     from google_campaigns_fixed
-    qualify row_number() over (partition by corrected_utm_source, corrected_utm_medium, lower(campaign_join_key)
-                               order by priority asc, last_seen_at desc) = 1
+    qualify row_number() over (
+        partition by corrected_utm_source, corrected_utm_medium, lower(campaign_join_key)
+        order by priority asc, last_seen_at desc
+    ) = 1
 ),
 
 with_extracted_fields as (

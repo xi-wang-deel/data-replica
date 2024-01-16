@@ -22,7 +22,7 @@ final as (
         min(case when email_event = 'Opted Out' then created_at end) as opted_out_at,
         min(case when email_event = 'Marked Spam' then created_at end) as marked_spam_at
     from email_events
-    group by 1,2,3
+    group by 1, 2, 3
 )
 
 select * from final

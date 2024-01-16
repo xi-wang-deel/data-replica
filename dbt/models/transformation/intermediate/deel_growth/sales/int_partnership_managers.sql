@@ -17,7 +17,8 @@ opportunities as (
 users as (
     select *
     from {{ ref('int_salesforce_users_daily') }}
-    where department = 'Partnerships'
+    where
+        department = 'Partnerships'
         and partition_date = current_date - 1
 ),
 
@@ -40,11 +41,14 @@ opportunity_team as (
         opportunity_team_members.opportunity_id
     from
         opportunity_team_members
-        join opportunities
+        inner join opportunities
             on opportunity_team_members.opportunity_id = opportunities.opportunity_id
-    qualify row_number() over (partition by opportunities.account_id
-                               order by opportunities.opportunity_created_at asc,
-                                   opportunity_team_members.opportunity_team_member_created_at desc) = 1
+    qualify row_number() over (
+        partition by opportunities.account_id
+        order by
+            opportunities.opportunity_created_at asc,
+            opportunity_team_members.opportunity_team_member_created_at desc
+    ) = 1
 ),
 
 ref_codes as (
@@ -62,17 +66,25 @@ ref_codes as (
 final as (
     select
         accounts.account_id,
-        coalesce(users.user_id,
-                 ref_codes.ref_code_partnership_manager) as partnership_manager_id,
-        coalesce(accounts.partner_priority,
-                 ref_codes.ref_code_partner_priority) as partner_priority,
+        coalesce(
+            users.user_id,
+            ref_codes.ref_code_partnership_manager
+        ) as partnership_manager_id,
+        coalesce(
+            accounts.partner_priority,
+            ref_codes.ref_code_partner_priority
+        ) as partner_priority,
         opportunity_team.opportunity_id as partnership_team_opportunity_id,
-        coalesce(opportunity_team.opportunity_team_member_id,
-                 users.user_id,
-                 ref_codes.ref_code_partnership_manager) as opportunity_team_partnership_manager_id,
+        coalesce(
+            opportunity_team.opportunity_team_member_id,
+            users.user_id,
+            ref_codes.ref_code_partnership_manager
+        ) as opportunity_team_partnership_manager_id,
         account_team.account_team_member_id as account_team_partnership_manager_id,
-        coalesce(opportunity_team_partnership_manager_id,
-                 partnership_manager_id) as true_partner_manager_id,
+        coalesce(
+            opportunity_team_partnership_manager_id,
+            partnership_manager_id
+        ) as true_partner_manager_id,
         ref_codes.ref_code_partner_priority
     from
         accounts

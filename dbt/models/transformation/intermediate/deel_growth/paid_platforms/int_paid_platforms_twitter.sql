@@ -39,8 +39,8 @@ final as (
         null as num_platform_video_views,
         null as num_platform_video_views_75
     from campaign_stats
-    left join current_names
-        on campaign_stats.campaign_id = current_names.campaign_id
+        left join current_names
+            on campaign_stats.campaign_id = current_names.campaign_id
 )
 
 select * from final

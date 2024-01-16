@@ -22,7 +22,8 @@ with base as (
         {{ source('google_search_console', 'keyword_page_report') }} as search_console
         left join {{ ref('dim_country') }} as country
             on search_console.country = lower(country.alpha_3)
-    {{ dbt_utils.group_by(7)}}),
+    {{ dbt_utils.group_by(7) }}
+),
 
 bing_costs as (
     select
@@ -42,7 +43,7 @@ google_costs as (
         keyword,
         sum(cost) as cost
     from {{ ref('stg_paid_platforms__google_keyword_view') }}
-    group by 1,2
+    group by 1, 2
 ),
 
 ad_costs as (
@@ -61,9 +62,10 @@ ad_costs as (
     from
         google_costs
         full outer join bing_costs
-            on google_costs.traffic_date = bing_costs.traffic_date
-            and google_costs.keyword = bing_costs.keyword
-    {{ dbt_utils.group_by(n=7)}}
+            on
+                google_costs.traffic_date = bing_costs.traffic_date
+                and google_costs.keyword = bing_costs.keyword
+    {{ dbt_utils.group_by(n=7) }}
 ),
 
 unioned as (

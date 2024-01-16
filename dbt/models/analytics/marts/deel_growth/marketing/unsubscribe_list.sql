@@ -26,9 +26,8 @@ with raw_union as (
     where
         false
         {% for column in hubspot_contact_columns %}
-            {% if column.startswith('PROPERTY_HS_EMAIL_OPTOUT') %}
-                or {{ column }} = true
-            {% endif %}
+        {% if column.startswith('PROPERTY_HS_EMAIL_OPTOUT') %} or {{ column }} = true --noqa
+        {% endif %}
         {% endfor %}
 
     group by 1
