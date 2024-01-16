@@ -86,6 +86,7 @@ explore: fact_external_api_logs {
 
 explore: fact_api_org_monthly_activity {
   label: "API Usage"
+  view_label: "» Fact API Org Monthly Activity"
   description: "This table returns active months organizations using API. One row per organization_id per month. Active implies that organization is actively using Deel API or has a webhook subscription in a given month."
   join: dim_organization {
     type: left_outer

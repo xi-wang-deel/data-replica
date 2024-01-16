@@ -42,16 +42,20 @@ view: fact_api_org_monthly_activity {
   dimension_group: activity_month {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
       month,
       quarter,
       year
     ]
+    datatype: date
     sql: ${TABLE}.activity_month ;;
     description: "The month of activity."
+  }
+
+  dimension: primary_key {
+    hidden: yes
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.organization_id||${TABLE}.activity_month ;;
   }
 
   dimension: is_org_actively_using_api {
