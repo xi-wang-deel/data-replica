@@ -717,12 +717,15 @@ view: +tickets {
     type: string
     sql: case
           when ${is_norah} = true then 'norah'
-          when ${is_layla} = true then 'people'
-          when ${is_isaac} = true then 'payments'
           when ${is_client_pod} = true then 'client'
-          when ${is_platform} = true then 'platform'
+          when ${is_layla} = true then 'country'
+          when ${is_country_pod} = true then 'country'
+          when ${is_isaac} = true then 'core'
+          when ${is_core_pod} = true then 'core'
+          when ${is_platform} = true then 'core'
+          when ${is_rewiews_and_complaints_pod} = true then 'R&C'
         end;;
-    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
+    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4', 'cx_core_team', 'cx_country_team', 'cx_country_team_l2', 'reviews_ticket'"
   }
 
   measure: average_minutes_agent_work_time {
