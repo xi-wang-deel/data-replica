@@ -334,7 +334,7 @@ aggregates_contract_level as (
         left join equipments_per_contract as epc
             on ac.contract_id = epc.contract_id
         left join autopay_per_team as apt
-            on ac.team_id = apt.team_id and ac.contract_type_main = 'ic' -- Only IC
+            on ac.team_id = apt.team_id and ac.contract_type_main in ('ic', 'eor') -- Only IC and EOR
         left join documents_engagement_per_contract as dpc
             on ac.contract_id = dpc.contract_id
         left join travel_insurance_per_profile as tipp
@@ -467,10 +467,10 @@ aggregates as (
             when pct_active_contracts_with_equipment >= 0.1 then 'adopted'
         end as equipment_usage_level,
 
-        -- autopay - only IC contracts
+        -- autopay - only IC and EOR contracts
         acl.active_contracts_with_autopay,
-        coalesce(acl.active_contracts_with_autopay / nullif(active_ic_contracts, 0), 0) as pct_active_contracts_with_autopay,
-        '% of active contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%'
+        coalesce(acl.active_contracts_with_autopay / nullif(active_ic_contracts + active_eor_contracts, 0), 0) as pct_active_contracts_with_autopay,
+        '% of active contracts (IC and EOR) with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%'
             as autopay_threshold_definition,
         case
             when pct_active_contracts_with_autopay = 0 then 'no_adoption'

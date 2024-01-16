@@ -158,7 +158,7 @@ view: golden_deel {
     type: string
     group_label: "Feature: Autopay"
     sql: ${TABLE}.autopay_usage_level ;;
-    description: "Usage level of autopay feature - % of active IC contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%"
+    description: "Usage level of autopay feature - % of active IC and EOR contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -737,7 +737,7 @@ view: golden_deel {
     group_label: "Feature: Autopay"
     sql: ${TABLE}.pct_active_contracts_with_autopay ;;
     value_format_name: percent_2
-    description: "Ratio of currently active contracts that have at least one autopay invoice out of all active IC contracts"
+    description: "Ratio of currently active contracts that have at least one autopay invoice out of all active IC and EOR contracts"
   }
 
   dimension: pct_active_contracts_with_documents {

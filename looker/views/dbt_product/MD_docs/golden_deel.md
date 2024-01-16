@@ -51,7 +51,7 @@ navigation:
 
 <br><br><strong>Autopay:</strong>
 <br>Explanation: Tracks automated invoice payments per contract. Measures the percentage of active contracts with at least one invoice paid with automation out of all active contracts.
-<br>Relevant contract types: IC (Independent Contractor)
+<br>Relevant contract types: IC (Independent Contractor) and EOR
 <br>Thresholds:
   <li>no_adoption: 0%</li>
   <li>early_adoption: Less than 30% of contracts</li>
