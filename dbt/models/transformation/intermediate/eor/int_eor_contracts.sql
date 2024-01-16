@@ -309,6 +309,16 @@ time_tracking as (
 
 ),
 
+hiring_objectives as (
+
+    select
+        eor_contract_id,
+        hiring_objective,
+        hiring_objective_details
+    from {{ ref('stg_deel_public__eor_contract_hiring_objectives') }}
+
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -628,7 +638,11 @@ final as (
         -- Redline Request Fields
         rr.eor_contract_id is not null as has_redline_request,
         rr.first_redline_requested_at,
-        rr.redline_request_count
+        rr.redline_request_count,
+
+        -- Hiring Objectives Fields
+        ho.hiring_objective,
+        ho.hiring_objective_details
 
     from
         -- Primary Joins
@@ -709,6 +723,8 @@ final as (
             on ec.eor_contract_id = rr.eor_contract_id
         left join time_tracking as tt
             on ec.contract_id = tt.contract_id
+        left join hiring_objectives as ho
+            on ec.eor_contract_id = ho.eor_contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 )
@@ -789,6 +805,8 @@ select
     step_signing_bonus,
     proof_of_work_status,
     severance_accrual_status,
+    hiring_objective,
+    hiring_objective_details,
 
     -- Numerics
     first_month_employer_cost,
