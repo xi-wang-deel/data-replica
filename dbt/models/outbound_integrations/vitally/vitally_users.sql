@@ -45,16 +45,6 @@ select
     count_waiting_for_client_sign_contracts,
     count_waiting_for_contractor_sign_contracts,
     count_waiting_for_employee_sign_contracts,
-    mrr,
-    eor_mrr,
-    contractor_mrr,
-    shield_mrr,
-    other_mrr,
-    total_revenue,
-    total_eor_revenue,
-    total_contractor_revenue,
-    total_shield_revenue,
-    total_other_revenue,
     dbt_updated_at as updated_at
 from
     {{ ref('vitally_users_history') }}

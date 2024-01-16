@@ -943,6 +943,14 @@ models:
         description: |
           {{ doc("dim_organization__last_month_revenue") }}
 
+      - name: last_month_revenue_gp
+        description: |
+          {{ doc("dim_organization__last_month_revenue_gp") }}
+
+      - name: last_month_revenue_peo
+        description: |
+          {{ doc("dim_organization__last_month_revenue_peo") }}          
+
       - name: last_month_revenue_saas
         description: |
           {{ doc("dim_organization__last_month_revenue_saas") }}
