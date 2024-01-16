@@ -444,6 +444,18 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: hiring_objective {
+    type: string
+    sql: ${TABLE}.hiring_objective ;;
+    description: "Reason for hiring the given EOR contract"
+  }
+
+  dimension: hiring_objective_details {
+    type: string
+    sql: ${TABLE}.hiring_objective_details ;;
+    description: "Extended details on the reason for hiring the given EOR contract (nullable field)"
+  }
+
   dimension: first_month_employer_cost {
     type: number
     sql: ${TABLE}.first_month_employer_cost ;;
