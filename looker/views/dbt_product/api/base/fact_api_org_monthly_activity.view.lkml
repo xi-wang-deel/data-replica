@@ -1,0 +1,113 @@
+view: fact_api_org_monthly_activity {
+  sql_table_name: dbt_deel_api.fact_api_org_monthly_activity ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'MARCO_MONG' ;;
+## Created date:01/16/24;;
+## Updated date:01/16/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
+  }
+
+  dimension_group: activity_month {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.activity_month ;;
+    description: "The month of activity."
+  }
+
+  dimension: is_org_actively_using_api {
+    type: yesno
+    sql: ${TABLE}.is_org_actively_using_api ;;
+    description: "Flag whether the organization has actively used Deel API in a given month.
+    Active usage implies that organization making at least 1 post, patch, put or delete request or 4 get request in a given month."
+  }
+
+  dimension: is_org_subscribed_to_webhook {
+    type: yesno
+    sql: ${TABLE}.is_org_subscribed_to_webhook ;;
+    description: "Flag whether the organization has subscribed to a webhook in a given month.
+    Active subscription implies that the webhook status must be enabled and not deleted."
+  }
+
+  dimension: is_api_adopted {
+    type: yesno
+    sql: ${is_org_actively_using_api} OR ${is_org_subscribed_to_webhook};;
+    description: "Organization that has is_org_actively_using_api OR is_org_subscribed_to_webhook"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_active_using_api_organization {
+    type: count_distinct
+    filters: [is_org_actively_using_api: "yes"]
+    sql: ${organization_id} ;;
+    description: "count of organizations that are actively using API; Active usage implies that organization making at least 1 post, patch, put or delete request or 4 get request in a given month."
+  }
+
+  measure: count_webhook_subscribed_organization {
+    type: count_distinct
+    filters: [is_org_subscribed_to_webhook: "yes"]
+    sql: ${organization_id} ;;
+    description: "count of organizations that subscribed to webhook"
+  }
+
+  measure: count_api_adopted_organization {
+    type: count_distinct
+    filters: [is_api_adopted: "yes"]
+    sql: ${organization_id} ;;
+    description: "count of organizations that are either actively using API or subscribed to webhook"
+  }
+#}
+
+}
