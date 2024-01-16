@@ -739,9 +739,9 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}  
 
-      - name: opsf_support_fast_lane_what_happened
+      - name: opsf_case_summary
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_happened") }}   
+          {{ doc("int_jira_deel_issues__opsf_case_summary") }}   
 
       - name: opsf_support_fast_lane_what_went_wrong
         description: |

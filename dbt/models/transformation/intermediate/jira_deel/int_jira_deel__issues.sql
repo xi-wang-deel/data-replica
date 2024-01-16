@@ -456,6 +456,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13753', field_opt.field_option_name, null)) as opsf_escalation_outcome,
         min(iff(active_fh.field_id = 'customfield_10513', jira_user3.user_name, null)) as opsf_employee_full_name,
         min(iff(active_fh.field_id = 'customfield_14167', field_opt.field_option_name, null)) as opsf_driver,
+        min(iff(active_fh.field_id = 'customfield_14248', active_fh.value, null)) as opsf_case_summary,
         --ops_feedback_project -NPS
         min(iff(active_fh.field_id = 'customfield_12944', active_fh.value, null)) as opsf_simplesat_id,
         min(iff(active_fh.field_id = 'customfield_14289', active_fh.value::integer, null)) as opsf_simplesat_survey_id,
@@ -477,7 +478,6 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10761', active_fh.value, null)) as opsf_support_fast_lane_customer_email,
         min(iff(active_fh.field_id = 'customfield_14243', jira_user3.user_name, null)) as opsf_support_fast_lane_awaiting_action_from,
         min(iff(active_fh.field_id = 'customfield_14237', active_fh.value, null)) as opsf_support_fast_lane_decline_reason,
-        min(iff(active_fh.field_id = 'customfield_14248', active_fh.value, null)) as opsf_support_fast_lane_what_happened,
         min(iff(active_fh.field_id = 'customfield_10978', active_fh.value, null)) as opsf_support_fast_lane_what_went_wrong,
         min(iff(active_fh.field_id = 'customfield_14236', jira_user3.user_name, null)) as opsf_support_fast_lane_rc_contributor,
         --ops_feedback_project -GTM Fast Lane
@@ -1154,7 +1154,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_support_fast_lane_customer_email,
         aifhf.opsf_support_fast_lane_awaiting_action_from,
         aifhf.opsf_support_fast_lane_decline_reason,
-        aifhf.opsf_support_fast_lane_what_happened,
+        aifhf.opsf_case_summary,
         aifhf.opsf_support_fast_lane_what_went_wrong,
         aifhf.opsf_support_fast_lane_rc_contributor,
         --ops_feedback_project -- GTM Fast Lane

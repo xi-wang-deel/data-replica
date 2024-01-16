@@ -61,6 +61,18 @@ with final as (
             when lower(name) like '%do not use%' then 'DO NOT USE'
             when lower(name) like '%sorted%' then 'Sorted'
             when name = 'Temp - GP Klarna Penny Tests' then 'Other'
+            when name in (
+                'People Email',
+                'Payments Email',
+                'Platform Emails',
+                'Country team 2',
+                'Core - Chats',
+                'Core - Phone',
+                'Country team 1',
+                'Country team 4',
+                'Country team 5',
+                'Country team 3'
+            ) then 'L1 Support'
             else 'Other'
         end as group_category,
 
