@@ -658,6 +658,32 @@ final as (
         base_termination_flows.active_termination_step,
         base_termination_flows.hrx_actionable_step,
         steps_duration.last_confirmed_step,
+        case
+            when base_termination_flows.unenrollment_step__confirmed_at is not null then 'Confirmed'
+            else 'Not confirmed'
+        end as unenrollment_status,
+        case
+            when base_termination_flows.deposit_refund_step__confirmed_at is not null then 'Confirmed'
+            else 'Not confirmed'
+        end as deposit_refund_status,
+        case
+            when
+                base_termination_flows.status in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING')
+                and steps_duration.active_step_documents_duration_business_days > 10
+                then 'Documents being processed longer than 10 b-days.'
+            when
+                base_termination_flows.status in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING')
+                and datediff('hour', base_termination_flows.created_at, current_timestamp()) / 24 > 14
+                then 'Requested over 14 days ago.'
+        end as aged_or_expired_category,
+        case
+            when base_termination_flows.fee_and_adjustments_step__confirmed_at is not null then 'Confirmed'
+            else 'Not confirmed'
+        end as fees_and_adjustments_status,
+        case
+            when base_termination_flows.off_cycle_step__confirmed_at is not null then 'Confirmed'
+            else 'Not confirmed'
+        end as off_cycle_status,
 
         --numerics
         base_termination_flows.severance_amount,
@@ -734,6 +760,29 @@ final as (
             0
         ) as employee_experience_processing_time_business_hours,
         steps_duration.active_step_documents_duration_business_days,
+        datediff('hour', base_termination_flows.end_date, current_timestamp()) / 24 as days_since_end_date,
+        datediff('hour', base_termination_flows.created_at, base_termination_flows.documents_step__confirmed_at)
+            as time_from_created_to_documents_confirmed,
+        case
+            when base_termination_flows.offboarding_payments_step__confirmed_at is null then 'Not confirmed'
+            when
+                base_termination_flows.severance_amount is not null
+                and base_termination_flows.offboarding_payments_step__is_severance_confirmed
+                then base_termination_flows.severance_amount::varchar
+            when
+                base_termination_flows.offboarding_payments_step__confirmed_at is not null
+                and base_termination_flows.severance_amount is null
+                and base_termination_flows.severance_state = 'TBD'
+                and base_termination_flows.legal_review_step__severance_type = 'CASH'
+                then
+                    case
+                        when base_termination_flows.type = 'TERMINATION' then base_termination_flows.severance_amount::varchar
+                        when base_termination_flows.type = 'RESIGNATION' then base_termination_flows.severance_amount::varchar
+                        else 'Not confirmed'
+                    end
+            else 'Not confirmed'
+        end as confirmed_severance_amount,
+        datediff('hour', base_termination_flows.created_at, current_timestamp()) / 24 as days_since_created,
 
         --booleans
         base_termination_flows.is_sensitive,
@@ -745,6 +794,24 @@ final as (
         base_termination_flows.offboarding_payments_step__is_severance_confirmed,
         base_termination_flows.has_client_provided_consent_to_get_hired,
         base_termination_flows.is_employee_staying_with_deel,
+        case
+            when base_termination_flows.type = 'TERMINATION' and base_termination_flows.documents_step__is_employee_informed then true
+            when base_termination_flows.type = 'TERMINATION' then false
+        end as is_employee_notified_by_client,
+        fees_and_adjustments_status = 'Confirmed' or off_cycle_status = 'Confirmed' as is_final_invoice_confirmed,
+        base_termination_flows.status in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING')
+        and steps_duration.active_step_documents_duration_business_days > 10
+        or datediff('hour', base_termination_flows.created_at, current_timestamp()) / 24 > 14 as is_aged_or_expired,
+        base_termination_flows.type = 'TERMINATION'
+        and hours_from_request_to_unenrollment_confirmed > 10 * 24 as is_termination_general_duration_sla_breached,
+        base_termination_flows.type = 'TERMINATION' and employee_experience_processing_time_hours > 72 as is_termination_ex_duration_sla_breached,
+        base_termination_flows.type = 'RESIGNATION'
+        and hours_from_request_to_unenrollment_confirmed > 5 * 24 as is_resignation_general_duration_sla_breached,
+        base_termination_flows.type = 'RESIGNATION' and employee_experience_processing_time_hours > 48 as is_resignation_ex_duration_sla_breached,
+        base_termination_flows.type = 'TERMINATION'
+        and employee_experience_processing_time_business_hours > 72 as is_termination_ex_duration_excluding_weekends_sla_breached,
+        base_termination_flows.type = 'RESIGNATION'
+        and employee_experience_processing_time_business_hours > 48 as is_resignation_ex_duration_excluding_weekends_sla_breached,
 
         --dates
         base_termination_flows.desired_end_date,
@@ -768,6 +835,48 @@ final as (
         base_termination_flows.deposit_refund_step__confirmed_at,
         base_termination_flows.deposit_refund_step__sent_at,
         steps_duration.last_step_confirmed_at,
+        coalesce(base_termination_flows.fee_and_adjustments_step__confirmed_at, base_termination_flows.off_cycle_step__confirmed_at)
+            as off_cycle_or_fee_and_adjustments_step__confirmed,
+        case
+            when base_termination_flows.offboarding_payments_step__confirmed_at is null then 'Not confirmed'
+            when
+                base_termination_flows.offboarding_payments_step__confirmed_at is not null
+                and base_termination_flows.severance_amount is null
+                and base_termination_flows.severance_state = 'TBD'
+                and base_termination_flows.legal_review_step__severance_type != 'CASH'
+                and base_termination_flows.legal_review_step__severance_type is not null
+                then
+                    case
+                        when
+                            base_termination_flows.type = 'TERMINATION'
+                            then
+                                concat(
+                                    base_termination_flows.severance_amount::varchar, ' ', base_termination_flows.legal_review_step__severance_type
+                                )
+                        when
+                            base_termination_flows.type = 'RESIGNATION'
+                            then
+                                concat(
+                                    base_termination_flows.severance_amount::varchar, ' ', base_termination_flows.legal_review_step__severance_type
+                                )
+                    end
+            else 'Not confirmed'
+        end as confirmed_severance_time,
+        case
+            when
+                confirmed_severance_time ilike '%day%'
+                then dateadd('day', split_part(confirmed_severance_time, ' ', 0), base_termination_flows.end_date)
+            when
+                confirmed_severance_time ilike '%week%'
+                then dateadd('week', split_part(confirmed_severance_time, ' ', 0), base_termination_flows.end_date)
+            when
+                confirmed_severance_time ilike '%month%'
+                then dateadd('month', split_part(confirmed_severance_time, ' ', 0), base_termination_flows.end_date)
+            when
+                confirmed_severance_time ilike '%year%'
+                then dateadd('year', split_part(confirmed_severance_time, ' ', 0), base_termination_flows.end_date)
+            else base_termination_flows.end_date
+        end as notice_end,
 
         --semi structured data
         base_termination_flows.request_step__time_off_used_in_days_by_year,
