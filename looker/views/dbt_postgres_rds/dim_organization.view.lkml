@@ -827,6 +827,13 @@ view: dim_organization {
     description: "Default boolean value as to whether reviewing the EA before sending to the employee is allowed or not"
   }
 
+  dimension: is_eor_amendments_v2_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_EOR_AMENDMENTS_V2_ENABLED" ;;
+    description: "Boolean value showing whether or not Amendments V2 is enabled for the organization"
+  }
+
   dimension: has_entity_in_nam {
     group_label: "2) Organization Booleans"
     type: yesno
