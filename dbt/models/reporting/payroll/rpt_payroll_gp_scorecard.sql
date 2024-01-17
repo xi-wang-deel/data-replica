@@ -52,28 +52,53 @@ onboarding as (
     group by 1
 ),
 
-active_entities_contracts as (
+active_contracts as (
     select
-        date_trunc(month, activity_date) as month,
-        count(distinct payroll_legal_entity_id) as active_entities,
-        count(distinct contract_oid) as active_contracts
-    from {{ ref('fact_gp_employments_activity') }}
+        date_trunc(month, a.activity_date) as month,
+        count(
+            distinct case
+                when
+                    e.has_embedded_payroll_enabled = false
+                    and e.is_soft_gp_enabled = false
+                    and o.is_deel_peo_enabled = false
+                    then a.contract_oid
+            end
+        ) as active_contracts
+    from {{ ref('fact_gp_employments_activity') }} as a
+        left join {{ ref('dim_gp_entities') }} as e
+            on a.payroll_legal_entity_id = e.payroll_legal_entity_id
+        left join {{ ref('dim_organization') }} as o
+            on e.organization_id = o.organization_id
+    where a.activity_date >= '2023-06-01'
+    group by 1
+),
+
+active_entities as (
+    select
+        date_trunc(month, a.date) as month,
+        count(distinct a.payroll_legal_entity_id) as active_entities
+    from {{ ref('fact_payroll_entities_activity') }} as a
     where
-        (is_parallel_payroll is null or is_parallel_payroll = false)
-        and activity_date >= '2023-06-01'
+        a.date >= '2023-06-01'
+        and a.has_embedded_payroll_enabled = false
+        and a.is_soft_gp_enabled = false
+        and a.experience_type = 'GP'
     group by 1
 ),
 
 churned as (
     select
-        date_trunc(month, a.activity_date) as month,
+        date_trunc(month, a.date) as month,
         count(distinct a.payroll_legal_entity_id) as churned_entities
-    from {{ ref('fact_gp_employments_activity') }} as a
+    from {{ ref('fact_payroll_entities_activity') }} as a
+        left join {{ ref('dim_legal_entity') }} as e
+            on a.payroll_legal_entity_id = e.legal_entity_id
         left join {{ ref('dim_organization') }} as o
-            on a.organization_id = o.organization_id
+            on e.organization_id = o.organization_id
     where
         (o.is_churn = true or o.is_organization_churned_vitally = true)
-        and a.activity_date >= '2023-06-01'
+        and a.date >= '2023-06-01'
+        and a.experience_type = 'GP'
     group by 1
 ),
 
@@ -125,14 +150,22 @@ jira_tickets as (
     select
         date_trunc(month, created_at) as month,
         count(distinct case when project_key = 'OSHD' and oshd_request_type2 = 'Global Payroll Bugs' then issue_id end) as oshd_tickets,
-        count(distinct case when project_key = 'RR' and rr_team in ('Global Payroll', 'GP & US Embedded Payroll Business Unit') then issue_id end)
-            as risks_tickets,
+        count(
+            distinct case
+                when
+                    project_key = 'RR'
+                    and rr_team in ('Global Payroll', 'GP & US Embedded Payroll Business Unit')
+                    and rr_final_risk_event_score is not null
+                    and status_category is not null
+                    and (rr_risk_owner_name not in ('Nicolas Nemni', 'André Barros Braga', 'Zak Smith-Sanga') or rr_risk_owner_name is null)
+                    then issue_id
+            end
+        ) as risks_tickets,
         count(
             distinct case
                 when
                     project_key = 'POST'
                     and issue_type = 'Success Ops Feedback'
-                    and rr_department = 'Product'
                     and opsf_business_unit = 'Global Payroll (Non-US)'
                     then issue_id
             end
@@ -142,19 +175,27 @@ jira_tickets as (
                 when
                     project_key = 'POST'
                     and issue_type = 'Client Escalation'
-                    and rr_department = 'Product'
                     and opsf_business_unit = 'Global Payroll (Non-US)'
                     then issue_id
             end
         ) as escalation_tickets,
-        avg(case when project_key = 'RR' and rr_team in ('Global Payroll', 'GP & US Embedded Payroll Business Unit') then hours_to_resolution end)
-            as avg_risks_resolution_hours,
+        avg(
+            case
+                when
+                    project_key = 'RR'
+                    and rr_team in ('Global Payroll', 'GP & US Embedded Payroll Business Unit')
+                    and rr_final_risk_event_score is not null
+                    and status_category is not null
+                    -- Risk Owners for Global Payroll 
+                    and (rr_risk_owner_name not in ('Nicolas Nemni', 'André Barros Braga', 'Zak Smith-Sanga') or rr_risk_owner_name is null)
+                    then hours_to_resolution
+            end
+        ) as avg_risks_resolution_hours,
         avg(
             case
                 when
                     project_key = 'POST'
                     and issue_type = 'Success Ops Feedback'
-                    and rr_department = 'Product'
                     and opsf_business_unit = 'Global Payroll (Non-US)'
                     then hours_to_resolution
             end
@@ -164,7 +205,6 @@ jira_tickets as (
                 when
                     project_key = 'POST'
                     and issue_type = 'Client Escalation'
-                    and rr_department = 'Product'
                     and opsf_business_unit = 'Global Payroll (Non-US)'
                     then hours_to_resolution
             end
@@ -203,7 +243,7 @@ final as (
         w.closed_won,
         o.median_days_to_onboard,
         e.active_entities,
-        e.active_contracts,
+        a.active_contracts,
         co.countries_enabled,
 
         -- Experience Metrics
@@ -233,7 +273,9 @@ final as (
             on d.month = w.month
         left join onboarding as o
             on d.month = o.month
-        left join active_entities_contracts as e
+        left join active_contracts as a
+            on d.month = a.month
+        left join active_entities as e
             on d.month = e.month
         left join churned as c
             on d.month = c.month
