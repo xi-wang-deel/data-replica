@@ -52,7 +52,6 @@ with final as (
         _fivetran_synced
     from
         {{ source('deel_public', 'hourly_report') }}
-    where 1=2
 )
 
 select *
