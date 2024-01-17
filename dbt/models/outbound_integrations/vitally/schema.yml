@@ -157,46 +157,6 @@ models:
         description: |
           {{ doc("vitally_users_history__count_waiting_for_employee_sign_contracts") }}
 
-      - name: mrr
-        description: |
-          {{ doc("vitally_users_history__mrr") }}
-
-      - name: eor_mrr
-        description: |
-          {{ doc("vitally_users_history__eor_mrr") }}
-
-      - name: contractor_mrr
-        description: |
-          {{ doc("vitally_users_history__contractor_mrr") }}
-
-      - name: shield_mrr
-        description: |
-          {{ doc("vitally_users_history__shield_mrr") }}
-
-      - name: other_mrr
-        description: |
-          {{ doc("vitally_users_history__other_mrr") }}
-
-      - name: total_revenue
-        description: |
-          {{ doc("vitally_users_history__total_revenue") }}
-
-      - name: total_eor_revenue
-        description: |
-          {{ doc("vitally_users_history__total_eor_revenue") }}
-
-      - name: total_contractor_revenue
-        description: |
-          {{ doc("vitally_users_history__total_contractor_revenue") }}
-
-      - name: total_shield_revenue
-        description: |
-          {{ doc("vitally_users_history__total_shield_revenue") }}
-
-      - name: total_other_revenue
-        description: |
-          {{ doc("vitally_users_history__total_other_revenue") }}
-
       - name: updated_at
         description: |
           {{ doc("export_gainsight_profiles__updated_at") }}

@@ -1345,12 +1345,20 @@ view: tickets{
     description: "Tickets handled by Country POD in ZD. True if tickets have the following tags: 'cx_country_team', 'cx_country_team_l2'"
   }
 
+  dimension: is_rewiews_and_complaints_pod {
+    group_label: "CX dimensions"
+    label: "Is R&C POD tickets"
+    type: yesno
+    sql: ${TABLE}.is_reviews_pod = 1   ;;
+    description: "Tickets handled by Reviews & Complaints POD in ZD. True if tickets have the following tags: 'reviews_ticket'"
+  }
+
   dimension: is_platform {
     group_label: "CX dimensions"
     label: "Is Platform tickets"
     type: yesno
-    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false and ${is_client_pod} = false and ${is_core_pod} = false and ${is_country_pod} = false;;
-    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD. True if tickets don't have the following tags : 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1'"
+    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false and ${is_client_pod} = false and ${is_core_pod} = false and ${is_country_pod} = false and ${is_rewiews_and_complaints_pod} = false;;
+    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD. True if tickets don't have the following tags : 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'reviews_ticket'"
   }
 
   dimension: is_long_hold_exit {

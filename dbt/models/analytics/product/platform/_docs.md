@@ -47,5 +47,9 @@ a continuous series of dates used to ensure every date in the last 30 days
 {% enddocs %}
 
 {% docs historical_users_2fa__is_backup_email_verified %}
-boolean value to check if the backup email has been verified or not.
+boolean value that checks if the backup email was verified on that day, or any subsequent days until it was unverified
+{% enddocs %}
+
+{% docs historical_users_2fa__backup_updated_date %}
+a date at which a backup email was either verified, or unverified
 {% enddocs %}

@@ -98,6 +98,14 @@ models:
         description: |
             {{ doc("historical_users_2fa__is_backup_email_verified") }}
 
+      - name: backup_updated_date
+        description: |
+          {{ doc("historical_users_2fa__backup_updated_date") }}
+  
+      - name: is_backup_email_verified
+        description: |
+          {{ doc("historical_users_2fa__is_backup_email_verified") }}
+
   - name: fact_compliance_documents
     description: |
       Data Owner: Elijah Evans, Analytics Engineering
