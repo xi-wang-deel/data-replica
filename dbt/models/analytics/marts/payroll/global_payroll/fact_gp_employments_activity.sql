@@ -117,8 +117,11 @@ gp_active_contracts as (
 
 parallel_entities as (
     select
-        -- IDs
-        {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'parallel_entity_no_contract.payroll_legal_entity_id']) }} as _surrogate_key,
+            -- IDs
+        {{ dbt_utils.generate_surrogate_key(['dim_date.date',
+                                             'parallel_entity_no_contract.payroll_legal_entity_id',
+                                             'parallel_entity_no_contract.payroll_event_id']) }}
+            as _surrogate_key,
         null as employment_id,
         null as contract_oid,
         parallel_entity_no_contract.payroll_event_id,
