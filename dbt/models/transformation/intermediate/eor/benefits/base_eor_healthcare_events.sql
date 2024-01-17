@@ -99,11 +99,11 @@ healthcare_enrollments_monthly as (
         -- first created_at field on '2023-01-09'
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on ecb.eor_contract_id = ec.eor_contract_id
-        left join {{ ref('stg_deel_public__provider_plans') }} as pp
+        left join {{ ref('dim_provider_plans') }} as pp
             on ecb.client_selected_plan_id = pp.provider_plan_id
-        left join {{ ref('stg_deel_public__benefit_providers') }} as bp
+        left join {{ ref('dim_benefit_providers') }} as bp
             on pp.benefit_provider_id = bp.benefit_provider_id
-        left join {{ ref('stg_deel_public__benefits') }} as ben
+        left join {{ ref('dim_benefits') }} as ben
             on bp.benefit_id = ben.benefit_id
         inner join dates
     where
