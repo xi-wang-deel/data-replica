@@ -9,8 +9,8 @@ view: dim_eor_contracts {
 
 ## Owner:'ALAIN_ALAFRIZ' ;;
 ## Created date:11/30/23;;
-## Updated date:11/30/23;;
-## Description:'';;
+## Updated date:01/17/24;;
+## Description:'This model consolidates all data that exists at EOR Contract granularity';;
 
 #}
 
@@ -3269,6 +3269,36 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: termination_unenrollment_status {
+    type: string
+    sql: ${TABLE}.termination_unenrollment_status ;;
+    description: ""
+  }
+
+  dimension: termination_deposit_refund_status {
+    type: string
+    sql: ${TABLE}.termination_deposit_refund_status ;;
+    description: ""
+  }
+
+  dimension: termination_aged_or_expired_category {
+    type: string
+    sql: ${TABLE}.termination_aged_or_expired_category ;;
+    description: ""
+  }
+
+  dimension: termination_fees_and_adjustments_status {
+    type: string
+    sql: ${TABLE}.termination_fees_and_adjustments_status ;;
+    description: ""
+  }
+
+  dimension: termination_off_cycle_status {
+    type: string
+    sql: ${TABLE}.termination_off_cycle_status ;;
+    description: ""
+  }
+
   dimension: termination_severance_amount {
     type: number
     sql: ${TABLE}.termination_severance_amount ;;
@@ -3296,6 +3326,30 @@ view: dim_eor_contracts {
   dimension: termination_request_step__severance_amount {
     type: number
     sql: ${TABLE}.termination_request_step__severance_amount ;;
+    description: ""
+  }
+
+  dimension: termination_days_since_end_date {
+    type: number
+    sql: ${TABLE}.termination_days_since_end_date ;;
+    description: ""
+  }
+
+  dimension: termination_time_from_created_to_documents_confirmed {
+    type: number
+    sql: ${TABLE}.termination_time_from_created_to_documents_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_confirmed_severance_amount {
+    type: number
+    sql: ${TABLE}.termination_confirmed_severance_amount ;;
+    description: ""
+  }
+
+  dimension: termination_days_since_created {
+    type: number
+    sql: ${TABLE}.termination_days_since_created ;;
     description: ""
   }
 
@@ -3440,6 +3494,66 @@ view: dim_eor_contracts {
   dimension: termination_has_client_provided_consent_to_get_hired {
     type: yesno
     sql: ${TABLE}.termination_has_client_provided_consent_to_get_hired ;;
+    description: ""
+  }
+
+  dimension: termination_is_employee_staying_with_deel {
+    type: yesno
+    sql: ${TABLE}.termination_is_employee_staying_with_deel ;;
+    description: ""
+  }
+
+  dimension: termination_is_employee_notified_by_client {
+    type: yesno
+    sql: ${TABLE}.termination_is_employee_notified_by_client ;;
+    description: ""
+  }
+
+  dimension: termination_is_final_invoice_confirmed {
+    type: yesno
+    sql: ${TABLE}.termination_is_final_invoice_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_is_aged_or_expired {
+    type: yesno
+    sql: ${TABLE}.termination_is_aged_or_expired ;;
+    description: ""
+  }
+
+  dimension: termination_is_termination_general_duration_sla_breached {
+    type: yesno
+    sql: ${TABLE}.termination_is_termination_general_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_termination_ex_duration_sla_breached {
+    type: yesno
+    sql: ${TABLE}.termination_is_termination_ex_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_resignation_general_duration_sla_breached {
+    type: yesno
+    sql: ${TABLE}.termination_is_resignation_general_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_resignation_ex_duration_sla_breached {
+    type: yesno
+    sql: ${TABLE}.termination_is_resignation_ex_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_termination_ex_duration_excluding_weekends_sla_breached {
+    type: yesno
+    sql: ${TABLE}.termination_is_termination_ex_duration_excluding_weekends_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_resignation_ex_duration_excluding_weekends_sla_breached {
+    type: yesno
+    sql: ${TABLE}.termination_is_resignation_ex_duration_excluding_weekends_sla_breached ;;
     description: ""
   }
 
@@ -3725,6 +3839,42 @@ view: dim_eor_contracts {
       year
     ]
     sql: ${TABLE}.termination_last_step_confirmed_at ;;
+    description: ""
+  }
+
+  dimension_group: termination_off_cycle_or_fee_and_adjustments_step__confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_off_cycle_or_fee_and_adjustments_step__confirmed ;;
+    description: ""
+  }
+
+  dimension_group: termination_notice_end {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_notice_end ;;
+    description: ""
+  }
+
+  dimension: termination_confirmed_severance_time {
+    type: string
+    sql: ${TABLE}.termination_confirmed_severance_time ;;
     description: ""
   }
 
