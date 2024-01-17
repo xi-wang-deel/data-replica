@@ -17,10 +17,10 @@ opportunity_line_items as (
     select
         opportunity_id,
         -- note: MAX on booleans will result in True if one of the rows have a True value, False otherwise
-        max(product_code = 'GP') as has_gp,
+        max(product_code like 'GP%') as has_gp,
         sum(case when product_code = 'IC' then line_item_quantity end) as ic_quantity,
         sum(case when product_code = 'EOR' then line_item_quantity end) as eor_quantity,
-        sum(case when product_code = 'GP' then line_item_quantity end) as gp_quantity,
+        sum(case when product_code like 'GP%' then line_item_quantity end) as gp_quantity,
         sum(case when product_code = 'SHD' then line_item_quantity end) as shd_quantity,
         sum(case when product_code = 'DHR' then line_item_quantity end) as dhr_quantity,
         listagg(distinct product_code, ' | ') within group (order by product_code) as product_code_list
