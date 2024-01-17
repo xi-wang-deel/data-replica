@@ -8,7 +8,6 @@
   )
 }}
 
--- stg_deel_public__worker_document_requirements.sql
 
 {{
   config(
