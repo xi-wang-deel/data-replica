@@ -109,9 +109,9 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__is_advanced") }}
 
-      - name: is_cached_question
+      - name: is_cached
         description: |
-          {{ doc("deel_wiki_conversation_content__is_cached_question") }}
+          {{ doc("deel_wiki_conversation_content__is_cached") }}
 
       - name: feedback_opened_at
         description: |
@@ -123,4 +123,4 @@ models:
 
       - name: slack_message_ts
         description: |
-          {{ doc("deel_wiki_conversation_content__slack_message_ts") }}
+          {{ doc("deel_wiki_conversation_content__slack_message_sent_at") }}

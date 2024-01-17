@@ -40,14 +40,14 @@ with final as (
         reviewed as is_reviewed,
         answered_question as is_answered,
         is_advanced,
-        is_cached_question,
+        is_cached_question as is_cached,
 
         -- Dates
 
         -- Timestamps
         feedback_opened_at,
         created_at,
-        slack_message_ts
+        slack_message_ts as slack_message_sent_at
 
     from {{ source('wiki_deel', 'conversation_content') }}
     where not _fivetran_deleted

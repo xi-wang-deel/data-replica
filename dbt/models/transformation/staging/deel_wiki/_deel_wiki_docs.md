@@ -88,7 +88,7 @@ Whether the question is answered
 Whether the question is_advanced
 {% enddocs %}
 
-{% docs deel_wiki_conversation_content__is_cached_question %}
+{% docs deel_wiki_conversation_content__is_cached %}
 Whether the question is cached and has been asked before
 {% enddocs %}
 
@@ -100,7 +100,7 @@ Timestamp when feedback is opened
 Timestamp when the conversation is created
 {% enddocs %}
 
-{% docs deel_wiki_conversation_content__slack_message_ts %}
+{% docs deel_wiki_conversation_content__slack_message_sent_at %}
 Timestamp when the slack message is sent
 {% enddocs %}
 
