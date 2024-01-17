@@ -115,4 +115,3 @@ Email of the user
 Timestamp when the conversation was created
 {% enddocs %}
 
-

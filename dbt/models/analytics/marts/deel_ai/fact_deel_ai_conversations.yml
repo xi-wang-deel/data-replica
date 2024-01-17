@@ -45,6 +45,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_type") }}
 
+      - name: feedback_group
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_group") }}
+
       - name: resolution
         description: |
           {{ doc("deel_wiki_conversation_content__resolution") }}
@@ -60,6 +64,10 @@ models:
       - name: gpt_type
         description: |
           {{ doc("deel_wiki_conversation_content__gpt_type") }}
+
+      - name: ai_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__ai_type") }}
 
       - name: feedback_score
         description: |
@@ -97,6 +105,14 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__is_answered") }}
 
+      - name: is_advanced
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_advanced") }}
+
+      - name: is_cached_question
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_cached_question") }}
+
       - name: feedback_opened_at
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_opened_at") }}
@@ -104,3 +120,7 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}
+
+      - name: slack_message_ts
+        description: |
+          {{ doc("deel_wiki_conversation_content__slack_message_ts") }}
