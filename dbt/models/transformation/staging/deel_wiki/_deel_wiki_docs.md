@@ -24,6 +24,10 @@ Answer text
 Type of feedback
 {% enddocs %}
 
+{% docs deel_wiki_conversation_content__feedback_group %}
+feedback options: amazing, not_enough_details , irrelevant , no_answer
+{% enddocs %}
+
 {% docs deel_wiki_conversation_content__resolution %}
 Current resolution of the state
 {% enddocs %}
@@ -38,6 +42,10 @@ Type of answer given
 
 {% docs deel_wiki_conversation_content__gpt_type %}
 Gpt type to answer the question
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__ai_type %}
+AI type to answer the question: default, follow_up, gpt, greeting, etc
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_score %}
@@ -57,15 +65,15 @@ Time to close the feedback
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__routing_cost %}
-cost for routing the conversation answer
+cost for routing the conversation answer in USD
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__answer_generation_cost %}
-cost for generating the conversation answer
+cost for generating the conversation answer in USD
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__cost_per_query %}
-Cost per query based on routing cost and answer_generation cost. The query refers to the conversation content (question/answer pair).
+Cost per query based on routing cost and answer_generation cost in USD. The query refers to the conversation content (question/answer pair).
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__reviewed %}
@@ -76,6 +84,14 @@ Whether the feedback is reviewed
 Whether the question is answered
 {% enddocs %}
 
+{% docs deel_wiki_conversation_content__is_advanced %}
+Whether the question is_advanced
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__is_cached_question %}
+Whether the question is cached and has been asked before
+{% enddocs %}
+
 {% docs deel_wiki_conversation_content__feedback_opened_at %}
 Timestamp when feedback is opened
 {% enddocs %}
@@ -84,6 +100,9 @@ Timestamp when feedback is opened
 Timestamp when the conversation is created
 {% enddocs %}
 
+{% docs deel_wiki_conversation_content__slack_message_ts %}
+Timestamp when the slack message is sent
+{% enddocs %}
 
 # stg_deel_wiki__conversations
 
