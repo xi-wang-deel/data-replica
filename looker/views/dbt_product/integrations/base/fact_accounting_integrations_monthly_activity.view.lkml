@@ -33,10 +33,15 @@ view: fact_accounting_integrations_monthly_activity {
 
 #{
 
-  dimension: activity_month {
-    type: date
+  dimension_group: activity_month {
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
+    datatype: date
     sql: ${TABLE}.activity_month ;;
-    allow_fill: no
     description: "The month of activity."
   }
 
