@@ -121,6 +121,6 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}
 
-      - name: slack_message_ts
+      - name: slack_message_sent_at
         description: |
           {{ doc("deel_wiki_conversation_content__slack_message_sent_at") }}
