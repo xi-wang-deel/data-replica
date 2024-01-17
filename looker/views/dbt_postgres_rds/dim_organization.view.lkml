@@ -207,6 +207,7 @@ view: dim_organization {
     type: string
     description: "This is a field for CS team to tier/segment accounts based on ARR and company size."
     sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
+    alias: [organization.csm_tier, dim_organization.csm_tier]
   }
 
   dimension: industry {
@@ -255,12 +256,6 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."SF_STAGE" ;;
-  }
-
-  dimension: csm_tier {
-    group_label: "1) Organization Dimensions"
-    type: string
-    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
   }
 
   dimension: main_poc_territory {
@@ -1428,7 +1423,7 @@ view: dim_organization {
       field: is_ea_redlining_allowed
       value: "yes"
     }
-    drill_fields: [id, legal_company_name, company_name, csm, csm_tier, is_ea_redlining_allowed]
+    drill_fields: [id, legal_company_name, company_name, csm, is_ea_redlining_allowed]
   }
 
 #}

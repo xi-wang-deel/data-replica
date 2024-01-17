@@ -33,7 +33,7 @@ explore: misclassification_assessments {
     view_label: "Organizations"
     type: left_outer
     relationship: one_to_one
-    fields: [dim_organization.organization_id,dim_organization.account_name,dim_organization.account_owner,dim_organization.account_owner_email,dim_organization.company_name,dim_organization.csm,dim_organization.csm_tier,dim_organization.admin_org_link]
+    fields: [dim_organization.organization_id,dim_organization.account_name,dim_organization.account_owner,dim_organization.account_owner_email,dim_organization.company_name,dim_organization.csm,dim_organization.admin_org_link]
     sql_on: ${dim_organization.organization_id} = ${misclassification_assessments.organization_id} ;;
   }
 }
