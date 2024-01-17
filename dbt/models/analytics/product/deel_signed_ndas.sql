@@ -13,18 +13,20 @@ with document_data as (
         wdf.profile_id,
         wdf.created_at,
         f.original_file_name
-    from {{ ref('stg_deel_public__worker_document_files') }} wdf
-    inner join {{ ref('stg_deel_public__files') }} f
-        on f.file_id = wdf.file_id
-    inner join {{ ref('stg_deel_public__worker_document_requirements') }} wdr
-        on wdr.worker_document_requirement_id = wdf.worker_document_requirement_id
-            and wdr.organization_id = 3536
+    from {{ ref('stg_deel_public__worker_document_files') }} as wdf
+        inner join {{ ref('stg_deel_public__files') }} as f
+            on wdf.file_id = f.file_id
+        inner join {{ ref('int_worker_document_requirements_templates') }} as wdr
+            on
+                wdf.worker_document_requirement_id = wdr.worker_document_requirement_id
+                and wdr.organization_id = 3536
 ),
 
 custom_fields_data as (
     select custom_field_id
     from {{ ref('stg_deel_public__custom_fields') }}
-    where organization_id = 3536
+    where
+        organization_id = 3536
         and name = 'Employee ID'
 ),
 
@@ -32,23 +34,23 @@ contracts_custom_fields as (
     select
         ccf.*,
         cfd.custom_field_id as general_custom_field_id
-    from {{ ref('stg_deel_public__contract_custom_fields') }} ccf
-    inner join custom_fields_data cfd on cfd.custom_field_id = ccf.custom_field_id
+    from {{ ref('stg_deel_public__contract_custom_fields') }} as ccf
+        inner join custom_fields_data as cfd on ccf.custom_field_id = cfd.custom_field_id
 ),
 
 contracts_data as (
     select *
-    from {{ source('deel_public', 'contract') }} fc
-    where fc.status not in ('cancelled', 'user_cancelled', 'completed', 'rejected')
+    from {{ source('deel_public', 'contract') }}
+    where status not in ('cancelled', 'user_cancelled', 'completed', 'rejected')
 ),
 
 users_profiles_data as (
     select
         du.user_id,
         dp.profile_id
-    from {{ ref('dim_user') }} du
-    inner join {{ ref('dim_profile') }} dp
-        on dp.user_id = du.user_id
+    from {{ ref('dim_user') }} as du
+        inner join {{ ref('dim_profile') }} as dp
+            on du.user_id = dp.user_id
 )
 
 select distinct
@@ -70,17 +72,23 @@ select distinct
 from
     {{ ref('stg_deel_public__hris_profiles') }} as hp
     left join users_profiles_data as upd
-        on (upd.user_id = hp.user_id
-        and hp.user_id is not null)
-    inner join contracts_data cd
-        on cd.hris_profile_id = hp.hris_profile_id
-    left join contracts_custom_fields ccf
-        on (ccf.contract_id = cd.id
-            and ccf.general_custom_field_id is not null)
-    left join document_data dd
-        on (dd.hris_profile_id = hp.hris_profile_id
-            or dd.profile_id = upd.profile_id)
+        on (
+            hp.user_id = upd.user_id
+            and hp.user_id is not null
+        )
+    inner join contracts_data as cd
+        on hp.hris_profile_id = cd.hris_profile_id
+    left join contracts_custom_fields as ccf
+        on (
+            cd.id = ccf.contract_id
+            and ccf.general_custom_field_id is not null
+        )
+    left join document_data as dd
+        on (
+            hp.hris_profile_id = dd.hris_profile_id
+            or upd.profile_id = dd.profile_id
+        )
 where
     hp.organization_id = 3536
-qualify row_number() over (partition by hp.hris_profile_id order by (case when worker_number is null then 100 else 0 end),custom_document_name) = 1 -- getting the first row if they have a worker_number and if they don't then whatever they have.
+qualify row_number() over (partition by hp.hris_profile_id order by (case when worker_number is null then 100 else 0 end), custom_document_name) = 1 -- getting the first row if they have a worker_number and if they don't then whatever they have.
 order by hp.hris_profile_id asc

@@ -74,7 +74,7 @@
             month_date,
             organization_id,
             saas_revenue_in_usd as saas_revenue_previous_3months
-        from {{ ref('organization_revenues_monthly') }}
+        from {{ ref('int_organization_revenues_monthly') }}
         where month_date = date_trunc(month, current_date) - interval '3 Month'
     ),
 
@@ -83,7 +83,7 @@
             month_date,
             organization_id,
             saas_revenue_in_usd as saas_revenue_previous_6months
-        from {{ ref('organization_revenues_monthly') }}
+        from {{ ref('int_organization_revenues_monthly') }}
         where month_date = date_trunc(month, current_date) - interval '6 Month'
     ),
 

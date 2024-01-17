@@ -56,7 +56,7 @@ active_direct_employee_contracts as (
     select
         contractor_profile_id as profile_id,
         count(distinct contract_id) as num_active_direct_employee_contracts
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where
         contract_type = 'global_payroll'
     group by 1
@@ -66,7 +66,7 @@ active_hris_direct_employee_contracts as (
     select
         contractor_profile_id as profile_id,
         count(distinct contract_id) as num_active_hris_direct_employee_contracts
-    from {{ ref('fact_contracts') }}
+    from {{ ref('int_contracts') }}
     where
         contract_type = 'hris_direct_employee'
     group by 1
@@ -127,7 +127,8 @@ final as (
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id,
             'deel_profile_id', profiles.profile_id,
-            'is_organization_churned', organizations.is_churn
+            'is_organization_churned', organizations.is_churn,
+            'global_payroll_enabled', profiles.is_global_payroll_enabled
         ) as group_properties,
         current_timestamp as updated_at
     from

@@ -1,4 +1,4 @@
--- stg_vitally_deel__accounts
+-- stg_vitally_deel__accounts.sql
 
 {{
   config(

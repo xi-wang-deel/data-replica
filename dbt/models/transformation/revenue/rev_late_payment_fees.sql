@@ -101,7 +101,7 @@ final as (
         'late_payment_fee' as type,
         lpf.late_payment_fee,
         lpf.fx_rate,
-        lpf.late_payment_fee / coalesce(lpf.fx_rate, 0) as late_payment_fee_usd
+        lpf.late_payment_fee / nullif(lpf.fx_rate, 0) as late_payment_fee_usd
     from
         late_payment_fee as lpf
 )

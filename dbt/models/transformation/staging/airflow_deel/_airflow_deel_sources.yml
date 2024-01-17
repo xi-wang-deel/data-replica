@@ -2,6 +2,7 @@ version: 2
 
 sources:
   - name: airflow
-    database: "{{ var('raw_db') }}"
+    database: RAW
     tables:
       - name: tasks
+      - name: dbt_log_parser

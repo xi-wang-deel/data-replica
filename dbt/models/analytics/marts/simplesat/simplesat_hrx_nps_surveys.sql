@@ -16,8 +16,8 @@ with jira_nps_promoters_to_filter_out as (
     from
         {{ ref('int_jira_deel__issues') }}
     where
-        opsf_nps_user_turned_promoter = 'Yes'
-        and opsf_customer_email != 'tester@example.com'
+        opsf_customer_email != 'tester@example.com'
+    qualify row_number() over (partition by opsf_simplesat_survey_id order by issue_key desc) = 1 -- to prevent duplicate errors from OPS side breaking the pipeline, we only display the last record ilnked to an NPS
 ),
 
 final as (

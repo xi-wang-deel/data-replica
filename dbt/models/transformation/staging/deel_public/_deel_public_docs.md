@@ -5562,6 +5562,10 @@ Quantity of the granted Equity
 The number of month tranches the Equity grant is divided in
 {% enddocs %}
 
+{% docs stg_deel_public__equities__source %}
+Source of the equity grant. Third party or Deel.
+{% enddocs %}
+
 {% docs stg_deel_public__equities__value %}
 Total value of the granted Equity
 {% enddocs %}

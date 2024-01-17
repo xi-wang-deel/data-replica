@@ -328,7 +328,7 @@ final as (
         issues.opsf_support_fast_lane_customer_email,
         issues.opsf_support_fast_lane_awaiting_action_from,
         issues.opsf_support_fast_lane_decline_reason,
-        issues.opsf_support_fast_lane_what_happened,
+        issues.opsf_case_summary,
         issues.opsf_support_fast_lane_what_went_wrong,
         issues.opsf_support_fast_lane_rc_contributor,
         issues.opsf_gtm_fast_lane_customer_type,

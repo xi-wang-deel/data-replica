@@ -263,7 +263,7 @@ org_custom_documents as (
         organization_id,
         count(distinct worker_document_requirement_id) as num_custom_documents
     from
-        {{ ref('stg_deel_public__worker_document_requirements') }}
+        {{ ref('int_worker_document_requirements_templates') }}
     group by
         1
 ),

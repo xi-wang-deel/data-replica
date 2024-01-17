@@ -315,24 +315,62 @@ view: attribution {
     sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
   }
 
+#salesforce_campaigns{
   dimension: salesforce_campaign_name {
-    group_label: "Salesforce Campaign Details"
+    view_label: "Salesforce Campaigns"
     type: string
     sql: LOWER(${TABLE}."SALESFORCE_CAMPAIGN_NAME") ;;
   }
 
-  dimension: salesforce_campaign_group {
-    group_label: "Salesforce Campaign Details"
+  dimension: campaign_year {
+    view_label: "Salesforce Campaigns"
     type: string
-    sql: case when split_part(lower(${TABLE}."SALESFORCE_CAMPAIGN_NAME"), '_', 3) = 'global' then 'Global Webinar'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tss' escape '^' then 'Tradeshow - Sponsorship'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tsa' escape '^' then 'Tradeshow - Attendee'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_dhe' escape '^' then 'Hosted Deel Event'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_pse' escape '^' then 'Partner Sponsored Event'
-        end ;;
+    sql: split_part(${salesforce_campaign_name}, '_', 1) ;;
   }
+
+  dimension: campaign_quarter {
+    view_label: "Salesforce Campaigns"
+    type: string
+    sql: split_part(${salesforce_campaign_name}, '_', 2) ;;
+  }
+
+  dimension: campaign_region {
+    view_label: "Salesforce Campaigns"
+    type: string
+    sql: split_part(${salesforce_campaign_name}, '_', 3) ;;
+  }
+
+  dimension: campaign_subregion_or_country {
+    label: "Campaign Subregion or Country"
+    view_label: "Salesforce Campaigns"
+    type: string
+    sql: split_part(${salesforce_campaign_name}, '_', 4) ;;
+  }
+
+  dimension: campaign_team {
+    view_label: "Salesforce Campaigns"
+    type: string
+    sql: split_part(${salesforce_campaign_name}, '_', 5) ;;
+  }
+
+  dimension: campaign_format {
+    view_label: "Salesforce Campaigns"
+    type: string
+    sql: split_part(${salesforce_campaign_name}, '_', 6) ;;
+  }
+
+  dimension: campaign_free_text_areas {
+    view_label: "Salesforce Campaigns"
+    type: string
+    sql: split_part(${salesforce_campaign_name}, '_', 7) ;;
+  }
+
+  dimension: campaign_type {
+    view_label: "Salesforce Campaigns"
+    type: string
+    sql: split_part(${salesforce_campaign_name}, '_', 8) ;;
+  }
+#}
 
   dimension: gated_content_name {
     group_label: "Salesforce Campaign Details"

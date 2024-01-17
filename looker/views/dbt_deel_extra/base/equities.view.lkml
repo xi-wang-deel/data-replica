@@ -83,6 +83,13 @@ view: equities {
     description: "The displayable name of Equity Grant"
   }
 
+  dimension: source {
+    type: string
+    group_label: "Equity"
+    sql: ${TABLE}.source ;;
+    description: "Source of the equity grant. Third party or Deel."
+  }
+
   dimension: grant_status {
     type: string
     group_label: "Equity"

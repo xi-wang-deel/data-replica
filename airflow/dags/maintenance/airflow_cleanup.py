@@ -64,7 +64,7 @@ ENABLE_DELETE = True
 OBJECTS_TO_CLEAN = [
     # {BaseJob,BaseJob.latest_heartbeat],
     [DagModel, DagModel.last_parsed_time],
-    [DagRun, DagRun.execution_date],
+    [DagRun, DagRun.start_date],
     [ImportError, ImportError.timestamp],
     [Log, Log.dttm],
     [SlaMiss, SlaMiss.execution_date],

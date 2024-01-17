@@ -51,7 +51,7 @@ Usage level of equipment feature - % of active contracts with at least one equip
 {% enddocs %}
 
 {% docs int_golden_deel__autopay_usage_level %}
-Usage level of autopay feature - % of active IC contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%
+Usage level of autopay feature - % of active IC and EOR contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%
 {% enddocs %}
 
 {% docs int_golden_deel__documents_usage_level %}

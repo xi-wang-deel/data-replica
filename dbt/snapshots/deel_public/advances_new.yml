@@ -1,0 +1,78 @@
+version: 2
+
+snapshots:
+  - name: deel_public__advances_snapshot
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Advance
+      
+      Model Description:
+      This snapshot is for tracking historical logs from our deel_public.advances data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_advances__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profileid
+        description: |
+          {{ doc("deel_public_advances__profileid") }}
+
+      - name: automationruleid
+        description: |
+          {{ doc("deel_public_advances__automationruleid") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_advances__status") }}
+
+      - name: approvalrequiredreason
+        description: |
+          {{ doc("deel_public_advances__approvalrequiredreason") }}
+
+      - name: agreedat
+        description: |
+          {{ doc("deel_public_advances__agreedat") }}
+
+      - name: pendingat
+        description: |
+          {{ doc("deel_public_advances__pendingat") }}
+
+      - name: approvedat
+        description: |
+          {{ doc("deel_public_advances__approvedat") }}
+
+      - name: settledat
+        description: |
+          {{ doc("deel_public_advances__settledat") }}
+
+      - name: declinedat
+        description: |
+          {{ doc("deel_public_advances__declinedat") }}
+
+      - name: duedate
+        description: |
+          {{ doc("deel_public_advances__duedate") }}
+
+      - name: createdat
+        description: |
+          {{ doc("deel_public_advances__createdat") }}
+
+      - name: updatedat
+        description: |
+          {{ doc("deel_public_advances__updatedat") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_public_advances___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_public_advances___fivetran_synced") }}

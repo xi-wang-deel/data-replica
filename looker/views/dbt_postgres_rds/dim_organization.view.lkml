@@ -560,6 +560,22 @@ view: dim_organization {
     sql:  ${TABLE}.last_month_revenue ;;
   }
 
+  dimension: last_month_revenue_gp {
+    group_label: "4) Revenue Dimensions"
+    description: "Revenue recorded in the last completed month, including only Global Payroll revenue category"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.last_month_revenue_gp ;;
+  }
+
+  dimension: last_month_revenue_peo {
+    group_label: "4) Revenue Dimensions"
+    description: "Revenue recorded in the last completed month, including only PEO revenue category"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.last_month_revenue_peo ;;
+  }
+
   dimension: last_month_revenue_saas {
     group_label: "4) Revenue Dimensions"
     description: "Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month"
@@ -614,6 +630,22 @@ view: dim_organization {
     type: number
     value_format_name: usd
     sql:  ${TABLE}.total_revenue_shield ;;
+  }
+
+  dimension: total_revenue_gp {
+    group_label: "4) Revenue Dimensions"
+    description: "Total revenue for Global Payroll revenue category, collected through organization's existence"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.total_revenue_gp ;;
+  }
+
+  dimension: total_revenue_peo {
+    group_label: "4) Revenue Dimensions"
+    description: "Total revenue for PEO revenue category, collected through organization's existence"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.total_revenue_peo ;;
   }
 
   dimension: total_revenue_other {
@@ -1675,6 +1707,22 @@ view: dim_organization {
     type: sum
     value_format_name: usd
     sql:  ${other_mrr} ;;
+  }
+
+  measure: sum_last_month_revenue_gp {
+    description: "Sum of revenue mapped recorded in the last completed month. Only for Glocal Payroll revenue category."
+    group_label: "MRR Measures"
+    type: sum
+    value_format_name: usd
+    sql:  ${last_month_revenue_gp} ;;
+  }
+
+  measure: sum_last_month_revenue_peo {
+    description: "Sum of revenue mapped recorded in the last completed month. Only for PEO revenue category"
+    group_label: "MRR Measures"
+    type: sum
+    value_format_name: usd
+    sql:  ${last_month_revenue_peo} ;;
   }
 
 

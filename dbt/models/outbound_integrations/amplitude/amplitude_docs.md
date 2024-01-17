@@ -44,6 +44,8 @@ associated with it. This is only used in the back-end of the app
 A dictionary to map status to value, based on dim_user:
 {
     hashed_email: hashed_email
+    hashed_phone_number: hashed_phone_number,
+    deel_user_id: user_id
 }
 {% enddocs %}
 
@@ -68,7 +70,7 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     team_status: team_status,
     org_status: org_status,
     country: country,
-    deel_hr_enabled: deel_hr_enabled,
+    deel_hr_enabled: is_deel_hr_enabled,
     role: role,
     onboarding_status: onboarding_status,
     num_active_contractor_contracts: num_active_contractor_contracts,
@@ -79,7 +81,8 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     created_at: created_at,
     organization_id: organization_id,
     deel_profile_id: profile_id,
-    is_organization_churned: is_churn
+    is_organization_churned: is_churn,
+    global_payroll_enabled: is_global_payroll_enabled
 }
 {% enddocs %}
 

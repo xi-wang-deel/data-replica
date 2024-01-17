@@ -474,3 +474,7 @@ models:
       - name: is_equity_enabled_eor_profile
         description: |
           {{ doc("int_deel_hr_hris_profiles__is_equity_enabled_eor_profile") }}
+
+      - name: equity_source
+        description: |
+          {{ doc("stg_deel_public__equities__source") }}

@@ -24,7 +24,7 @@
               identifier = 'fact_contracts') -%}
 
         -- Set new relation
-        {% set tested_relation = ref('fact_contracts') %}
+        {% set tested_relation = ref('int_contracts') %}
 
     {% else %}
 

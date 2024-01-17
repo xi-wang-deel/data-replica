@@ -1,4 +1,4 @@
--- stg_vitally_deel__projects.sql
+-- stg_vitally_deel__projects
 
 {{
   config(

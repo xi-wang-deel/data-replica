@@ -459,6 +459,7 @@ select
     t.is_client_pod,
     t.is_core_pod,
     t.is_country_pod,
+    t.is_reviews_pod,
     t.is_long_hold_exit,
     t.is_reopened_by_jira_update,
     t.has_tag_client_churn_risk,
