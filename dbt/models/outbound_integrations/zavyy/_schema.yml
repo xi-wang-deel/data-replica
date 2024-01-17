@@ -1,0 +1,30 @@
+version: 2
+
+models:
+
+  - name: zavyy_okrs
+    description: |
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: 
+      
+      Model Description: This model is for outputing our weekly OKR metrics for the Zavyy integration. This table is ingested into the external UI and queried through Zavyy.
+      
+      This model is powered by a Google Sheet connection, ingested into JIRA. Owner for this process: andrii.osipov@deel.com.
+      
+      Link to Google Sheet: https://docs.google.com/spreadsheets/d/1eej9HC_4j9N4OGqPlN4s9DGBInHg9pALWAE86nc2j24/edit?pli=1#gid=0
+    columns:
+      - name: created_at
+        description: 'N/A'
+        tests:
+          - unique
+          - not_null
+
+      - name: bop_sla_trt_pct
+        description: 'N/A'
+
+      - name: bop_sla_quality_pct
+        description: 'N/A'
+
+      - name: onb_sla_qc_pct
+        description: 'N/A'
