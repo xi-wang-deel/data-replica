@@ -33,7 +33,6 @@ with final as (
         _fivetran_synced
     from
         {{ source('deel_public', 'advances') }}
-    where 1=2
 )
 
 select *
