@@ -32,8 +32,8 @@ with final as (
         feedback_last_response_time,
         feedback_total_response_time,
         feedback_close_time,
-        json_extract_path_text(costs, 'routing')::float as routing_cost,
-        json_extract_path_text(costs, 'answer_generation')::float as answer_generation_cost,
+        costs:routing::float as routing_cost,
+        costs:answer_generation::float as answer_generation_cost,
         routing_cost + answer_generation_cost as cost_per_query,
 
         -- Booleans
