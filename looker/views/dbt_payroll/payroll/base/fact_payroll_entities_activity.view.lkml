@@ -96,15 +96,9 @@ view: fact_payroll_entities_activity {
     description: "TRUE if the organization has enabled embedded payroll"
   }
 
-  # dimension: date {
-  #   type: date
-  #   sql: ${TABLE}.date ;;
-  #   description: "Calendar date with the number of entities with payroll on that date"
-  # }
-
   dimension_group: date {
-    hidden: yes
-    description: "Time period selected to identify active gp contracts"
+    description: "Calendar daateto identify acitve gp entity"
+    label: "Date"
     type: time
     timeframes: [
       date,
