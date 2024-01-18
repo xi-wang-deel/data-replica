@@ -61,7 +61,9 @@ with final as (
         deleted_at,
         benefit_enrollment_window_starts_at,
         benefit_enrollment_window_ends_at,
-        first_billing_date as first_billing_at
+        first_billing_date as first_billing_at,
+        coverage_start_date as coverage_start_at,
+        billing_ended_at
     -- Semi-structured data
     from {{ source('deel_public', 'ba_contract_benefits') }}
     where _fivetran_deleted = false

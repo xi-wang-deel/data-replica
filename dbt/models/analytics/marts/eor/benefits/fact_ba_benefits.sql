@@ -67,6 +67,8 @@ with final as (
         benefit_enrollment_window_starts_at,
         benefit_enrollment_window_ends_at,
         first_billing_at,
+        coverage_start_at,
+        billing_ended_at,
         has_admin_benefit_change,
         is_admin_benefit_change_pre_contract_start_date
 
