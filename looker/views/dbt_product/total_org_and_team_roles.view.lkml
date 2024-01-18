@@ -14,12 +14,6 @@ view: total_org_and_team_roles {
     sql: ${TABLE}."ROLE_TYPE" ;;
   }
 
-  dimension: org_tier {
-    type: string
-    description: "Organization CS tier"
-    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
-  }
-
   dimension: orgs_with_role {
     hidden: yes
     type: number

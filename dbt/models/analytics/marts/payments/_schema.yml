@@ -815,6 +815,14 @@ models:
         description: |
           {{ doc("int_client_balance_transactions__amount_usd") }}
 
+      - name: notional_credit_base_rate
+        description: |
+          {{ doc("stg_api__notional_interest_rates__credit_base_rate") }}
+
+      - name: notional_debit_base_rate
+        description: |
+          {{ doc("stg_api__notional_interest_rates__debit_base_rate") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__client_balance_transactions__created_at") }}

@@ -175,13 +175,6 @@ explore: revenues {
     relationship: many_to_one
   }
 
-  join: health_plan_employee_selection {
-    from: dim_provider_plans
-    type: left_outer
-    sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${health_plan_employee_selection.provider_plan_id} ;;
-    relationship: many_to_one
-  }
-
   join: revenue_contracts {
     from: fact_contracts
     fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group]

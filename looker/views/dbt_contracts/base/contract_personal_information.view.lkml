@@ -65,6 +65,18 @@ view: contract_personal_information {
     sql: ${TABLE}.ssn  ;;
   }
 
+  dimension: passport_number {
+    description:" Worker's passport number"
+    type: string
+    sql: ${TABLE}.passport_number  ;;
+  }
+
+  dimension: id_number {
+    description: "Worker's ID number"
+    type: string
+    sql: ${TABLE}.id_number  ;;
+  }
+
   dimension: email {
     description:"Worker's email"
     type: string
@@ -190,6 +202,20 @@ view: contract_personal_information {
     group_label: "Bank Data"
     type: string
     sql: ${TABLE}.bank_information_bank_name ;;
+  }
+
+  dimension: bank_information_tax_id {
+    description:"Worker's Tax ID"
+    group_label: "Bank Data"
+    type: string
+    sql: ${TABLE}.bank_information_tax_id ;;
+  }
+
+  dimension: bank_information_tax_id_type {
+    description:"Worker's Tax ID type"
+    group_label: "Bank Data"
+    type: string
+    sql: ${TABLE}.bank_information_tax_id_type ;;
   }
 
   dimension: marital_status {

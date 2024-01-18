@@ -73,70 +73,6 @@ models:
         description: |
           {{ doc("export_gainsight_profiles__country_code") }}
 
-      - name: count_days_eor_outstanding
-        description: |
-          {{ doc("export_gainsight_profiles__count_days_eor_outstanding") }}
-
-      - name: count_invoices_eor_outstanding
-        description: |
-          {{ doc("export_gainsight_profiles__count_invoices_eor_outstanding") }}
-
-      - name: total_amount_usd_invoices_eor_outstanding
-        description: |
-          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_eor_outstanding") }}
-
-      - name: count_days_outstanding
-        description: |
-          {{ doc("export_gainsight_profiles__count_days_outstanding") }}
-
-      - name: count_invoices_outstanding
-        description: |
-          {{ doc("export_gainsight_profiles__count_invoices_outstanding") }}
-
-      - name: total_amount_usd_invoices_outstanding
-        description: |
-          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_outstanding") }}
-
-      - name: count_days_pending
-        description: |
-          {{ doc("export_gainsight_profiles__count_days_pending") }}
-
-      - name: count_invoices_pending
-        description: |
-          {{ doc("export_gainsight_profiles__count_invoices_pending") }}
-
-      - name: total_amount_usd_invoices_pending
-        description: |
-          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_pending") }}
-
-      - name: count_days_processing
-        description: |
-          {{ doc("export_gainsight_profiles__count_days_processing") }}
-
-      - name: count_invoices_processing
-        description: |
-          {{ doc("export_gainsight_profiles__count_invoices_processing") }}
-
-      - name: total_amount_usd_invoices_processing
-        description: |
-          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_processing") }}
-
-      - name: min_invoice_eor_outstanding_at
-        description: |
-          {{ doc("export_gainsight_profiles__min_invoice_eor_outstanding_at") }}
-
-      - name: min_invoice_outstanding_at
-        description: |
-          {{ doc("export_gainsight_profiles__min_invoice_outstanding_at") }}
-
-      - name: min_invoice_pending_at
-        description: |
-          {{ doc("export_gainsight_profiles__min_invoice_pending_at") }}
-
-      - name: min_invoice_processing_at
-        description: |
-          {{ doc("export_gainsight_profiles__min_invoice_processing_at") }}
-
       - name: created_at
         description: |
           {{ doc("export_gainsight_profiles__created_at") }}
@@ -398,51 +334,11 @@ models:
 
       - name: count_invoices_eor_outstanding
         description: |
-          {{ doc("export_gainsight_organizations__count_invoices_eor_outstanding") }}
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
 
       - name: total_amount_usd_invoices_eor_outstanding
         description: |
-          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_eor_outstanding") }}
-
-      - name: count_days_outstanding
-        description: |
-          {{ doc("export_gainsight_organizations__count_days_outstanding") }}
-
-      - name: count_invoices_outstanding
-        description: |
-          {{ doc("export_gainsight_organizations__count_invoices_outstanding") }}
-
-      - name: total_amount_usd_invoices_outstanding
-        description: |
-          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_outstanding") }}
-
-      - name: count_days_pending
-        description: |
-          {{ doc("export_gainsight_organizations__count_days_pending") }}
-
-      - name: count_invoices_pending
-        description: |
-          {{ doc("export_gainsight_organizations__count_invoices_pending") }}
-
-      - name: total_amount_usd_invoices_pending
-        description: |
-          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_pending") }}
-
-      - name: count_days_processing
-        description: |
-          {{ doc("export_gainsight_organizations__count_days_processing") }}
-
-      - name: count_invoices_processing
-        description: |
-          {{ doc("export_gainsight_organizations__count_invoices_processing") }}
-
-      - name: total_amount_usd_invoices_processing
-        description: |
-          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_processing") }}
-
-      - name: has_early_invoice_processing
-        description: |
-          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
+          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}
 
       - name: has_insights_enabled
         description: |
@@ -494,19 +390,7 @@ models:
 
       - name: min_invoice_eor_outstanding_at
         description: |
-          {{ doc("export_gainsight_organizations__min_invoice_eor_outstanding_at") }}
-
-      - name: min_invoice_outstanding_at
-        description: |
-          {{ doc("export_gainsight_organizations__min_invoice_outstanding_at") }}
-
-      - name: min_invoice_pending_at
-        description: |
-          {{ doc("export_gainsight_organizations__min_invoice_pending_at") }}
-
-      - name: min_invoice_processing_at
-        description: |
-          {{ doc("export_gainsight_organizations__min_invoice_processing_at") }}
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}
 
       - name: onboarding_check_list_completed_at
         description: |

@@ -84,6 +84,18 @@ explore: fact_external_api_logs {
   }
 }
 
+explore: fact_api_org_monthly_activity {
+  label: "API Organization Monthly Activity"
+  view_label: "» Fact API Org Monthly Activity"
+  description: "This table returns active months organizations using API. One row per organization_id per month. Active implies that organization is actively using Deel API or has a webhook subscription in a given month."
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_api_org_monthly_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+}
+
 explore: data_access_tokens_compliance  {
   label: "OAuth Usage"
   join: dim_organization {
@@ -346,6 +358,36 @@ explore: integrations_ats_draft_contracts {
 explore: integrations_hris_time_offs {
   hidden: yes
   from: fact_time_offs_hris
+}
+
+explore: fact_accounting_integrations_monthly_activity {
+  view_label: "» Monthly Accounting Integrations Activity"
+  description: "This table returns active months of integrations per organization per month.
+Active refers that an integration synced an invoice in a given month or has auto-sync enabled. If no invoice synced in a given month, is_active will be false.
+Active months span from when the integration was first activated until it is deleted or the current month."
+
+  from: fact_accounting_integrations_monthly_activity
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_accounting_integrations_monthly_activity.organization_id};;
+  }
+}
+
+explore: fact_accounting_integrations_daily_activity {
+  view_label: "» Daily Accounting Integrations Activity"
+  description: "This table returns active integrations per organization per day.
+Active refers that an integration synced an invoice once or has auto-sync enabled.
+Active days span from when the integration was first activated until it is deleted, or the current date."
+
+  from: fact_accounting_integrations_daily_activity
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_accounting_integrations_daily_activity.organization_id};;
+  }
 }
 
 explore: dim_custom_data_reports {
@@ -996,6 +1038,13 @@ explore: contract {
       type:  left_outer
       relationship: one_to_many
       sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+    }
+
+    join: rpt_platform_product_adoption {
+      view_label: "SP Product Adoption"
+      type:  left_outer
+      relationship: one_to_many
+      sql_on:  ${dim_organization.organization_id} = ${rpt_platform_product_adoption.organization_id};;
     }
 
   join: dim_profile {

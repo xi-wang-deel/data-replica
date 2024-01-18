@@ -588,16 +588,16 @@ view: +churn_and_retention {
     link: {label: "Logo Churn by CSM"  url: "{{ csm_logo_churn_details._link }}&sorts=churn_and_retention.logo_churn+desc"}
     link: {label: "Logo Churn by Organization"  url: "{{ org_logo_churn_details._link }}&sorts=churn_and_retention.logo_churn+desc"}
     link: {
-      label: "Logo Churn by CS Tier"
+      label: "Logo Churn by Account CSM Segment"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
-      {{ orgs_churn_by_cs_tier._link }}&vis_config={{ vis_config | encode_uri }}&sorts=dim_organization.csm_tier+desc&toggle=dat,pik,vis&limit=20"
+      {{ orgs_churn_by_account_csm_segment._link }}&vis_config={{ vis_config | encode_uri }}&sorts=dim_organization.account_csm_segment+desc&toggle=dat,pik,vis&limit=20"
     }
     link: {label: "Churned Organization MRR Details"      url: "{{ organization_mrr_details._link }}&f[churn_and_retention.organization_activity_type]=\"churn\"&sorts=churn_and_retention.sum_mrr_no_payment+asc"}
   }
 
-  measure: orgs_churn_by_cs_tier {
-    drill_fields: [dim_organization.csm_tier, count_orgs_churned]
+  measure: orgs_churn_by_account_csm_segment {
+    drill_fields: [dim_organization.account_csm_segment, count_orgs_churned]
     hidden:yes
     sql: 1=1 ;;
   }
@@ -1424,7 +1424,7 @@ view: +churn_and_retention {
     description: "Parameter utilized to switch beteen various dimensions based on CS use case."
     type: unquoted
     allowed_value: {label: "Aggregate" value: "none"}
-    allowed_value: {label: "CS Tier" value: "cs_tier"}
+    allowed_value: {label: "Account CSM Segment" value: "account_csm_segment"}
     allowed_value: {label: "Company Segment" value: "org_segment"}
     allowed_value: {label: "Company Size" value: "org_size"}
     allowed_value: {label: "CSM" value: "csm"}
@@ -1478,8 +1478,8 @@ view: +churn_and_retention {
             ${dim_organization.company_segment}
           {% elsif grouping._parameter_value == 'org_size' %}
             ${dim_organization.company_size}
-          {% elsif grouping._parameter_value == 'cs_tier' %}
-            ${dim_organization.csm_tier}
+          {% elsif grouping._parameter_value == 'account_csm_segment' %}
+            ${dim_organization.account_csm_segment}
           {% elsif grouping._parameter_value == 'none' %}
             'Aggregate'
           {% else %}

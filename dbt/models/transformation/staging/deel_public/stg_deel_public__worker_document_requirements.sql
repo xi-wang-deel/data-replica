@@ -8,6 +8,15 @@
   )
 }}
 
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
 with final as (
     select
 
@@ -24,13 +33,16 @@ with final as (
         hiring_types,
         action_required,
         document_type,
+        submission_type,
         ip,
+        client_signature,
 
         -- Numerics
         expected_quantity_of_files,
 
         -- Booeleans
         is_required,
+        is_client_signature_required,
 
         -- Dates
 

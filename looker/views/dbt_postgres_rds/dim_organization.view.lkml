@@ -207,6 +207,7 @@ view: dim_organization {
     type: string
     description: "This is a field for CS team to tier/segment accounts based on ARR and company size."
     sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
+    alias: [organization.csm_tier, dim_organization.csm_tier]
   }
 
   dimension: industry {
@@ -255,12 +256,6 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."SF_STAGE" ;;
-  }
-
-  dimension: csm_tier {
-    group_label: "1) Organization Dimensions"
-    type: string
-    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
   }
 
   dimension: main_poc_territory {
@@ -347,6 +342,20 @@ view: dim_organization {
     type: string
     sql: ${TABLE}."NETX_TYPE" ;;
     description: "To indicate the type of payment terms set,"
+  }
+
+  dimension: churn_predicted_probability {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.churn_predicted_probability ;;
+    description: "Prediction whether an organization is going to churn in an upcoming month, either 1 or 0 (not a probability anymore)"
+  }
+
+  dimension: churn_predicted_at {
+    group_label: "1) Organization Dimensions"
+    type: date_time
+    sql: ${TABLE}.churn_predicted_at ;;
+    description: "Timestamp that the predicted churn status was recorded in our database"
   }
 
 #}
@@ -560,6 +569,22 @@ view: dim_organization {
     sql:  ${TABLE}.last_month_revenue ;;
   }
 
+  dimension: last_month_revenue_gp {
+    group_label: "4) Revenue Dimensions"
+    description: "Revenue recorded in the last completed month, including only Global Payroll revenue category"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.last_month_revenue_gp ;;
+  }
+
+  dimension: last_month_revenue_peo {
+    group_label: "4) Revenue Dimensions"
+    description: "Revenue recorded in the last completed month, including only PEO revenue category"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.last_month_revenue_peo ;;
+  }
+
   dimension: last_month_revenue_saas {
     group_label: "4) Revenue Dimensions"
     description: "Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month"
@@ -614,6 +639,22 @@ view: dim_organization {
     type: number
     value_format_name: usd
     sql:  ${TABLE}.total_revenue_shield ;;
+  }
+
+  dimension: total_revenue_gp {
+    group_label: "4) Revenue Dimensions"
+    description: "Total revenue for Global Payroll revenue category, collected through organization's existence"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.total_revenue_gp ;;
+  }
+
+  dimension: total_revenue_peo {
+    group_label: "4) Revenue Dimensions"
+    description: "Total revenue for PEO revenue category, collected through organization's existence"
+    type: number
+    value_format_name: usd
+    sql:  ${TABLE}.total_revenue_peo ;;
   }
 
   dimension: total_revenue_other {
@@ -793,6 +834,13 @@ view: dim_organization {
     type: yesno
     sql: ${TABLE}."EA_REVIEW_DEFAULT_VALUE" ;;
     description: "Default boolean value as to whether reviewing the EA before sending to the employee is allowed or not"
+  }
+
+  dimension: is_eor_amendments_v2_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_EOR_AMENDMENTS_V2_ENABLED" ;;
+    description: "Boolean value showing whether or not Amendments V2 is enabled for the organization"
   }
 
   dimension: has_entity_in_nam {
@@ -1389,7 +1437,7 @@ view: dim_organization {
       field: is_ea_redlining_allowed
       value: "yes"
     }
-    drill_fields: [id, legal_company_name, company_name, csm, csm_tier, is_ea_redlining_allowed]
+    drill_fields: [id, legal_company_name, company_name, csm, is_ea_redlining_allowed]
   }
 
 #}
@@ -1675,6 +1723,22 @@ view: dim_organization {
     type: sum
     value_format_name: usd
     sql:  ${other_mrr} ;;
+  }
+
+  measure: sum_last_month_revenue_gp {
+    description: "Sum of revenue mapped recorded in the last completed month. Only for Glocal Payroll revenue category."
+    group_label: "MRR Measures"
+    type: sum
+    value_format_name: usd
+    sql:  ${last_month_revenue_gp} ;;
+  }
+
+  measure: sum_last_month_revenue_peo {
+    description: "Sum of revenue mapped recorded in the last completed month. Only for PEO revenue category"
+    group_label: "MRR Measures"
+    type: sum
+    value_format_name: usd
+    sql:  ${last_month_revenue_peo} ;;
   }
 
 

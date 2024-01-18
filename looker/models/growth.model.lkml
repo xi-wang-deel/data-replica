@@ -278,6 +278,16 @@ explore: salesforce_opportunity_line_items {
   }
 }
 
+explore: sales_activities_daily {
+  hidden: yes
+  join: salesforce_users_daily {
+    view_label: "Owner"
+    relationship: one_to_one
+    sql_on: ${sales_activities_daily.owner_id} = ${salesforce_users_daily.user_id}
+      and ${sales_activities_daily.activity_date} = ${salesforce_users_daily.partition_date} ;;
+  }
+}
+
 explore: gtm_funnel_action_date {
   join: dim_client_country {
     type: left_outer

@@ -348,6 +348,12 @@ view: tickets{
     description: "Is true if a ticket has been escalated to JIRA in ZD. Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
   }
 
+  dimension: is_escalated_to_jira_eng_l4 {
+    type: yesno
+    sql: ${TABLE}.is_escalated_to_jira_eng_l4;;
+    description: "Is true if a ticket has been escalated to JIRA in ZD and the JIRA issue type is (ENG - Escalations or Payments Operations - Escalations). Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
+  }
+
   dimension: is_submitted_during_employee_onboarding {
     type: yesno
     sql: ${TABLE}.is_submitted_during_employee_onboarding ;;
@@ -1320,15 +1326,39 @@ view: tickets{
     label: "Is Client POD tickets"
     type: yesno
     sql: ${TABLE}.is_client_pod = 1   ;;
-    description: "Tickets handled by Client POD in ZD. True if tickets have the following tags: 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
+    description: "Tickets handled by Client POD in ZD. True if tickets have the following tags: 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'or any 'client_phone_support_ticket"
+  }
+
+  dimension: is_core_pod {
+    group_label: "CX dimensions"
+    label: "Is Core POD tickets"
+    type: yesno
+    sql: ${TABLE}.is_core_pod = 1   ;;
+    description: "Tickets handled by Core POD in ZD. True if tickets have the following tags: 'cx_core_team'"
+  }
+
+  dimension: is_country_pod {
+    group_label: "CX dimensions"
+    label: "Is Country POD tickets"
+    type: yesno
+    sql: ${TABLE}.is_country_pod = 1   ;;
+    description: "Tickets handled by Country POD in ZD. True if tickets have the following tags: 'cx_country_team', 'cx_country_team_l2'"
+  }
+
+  dimension: is_rewiews_and_complaints_pod {
+    group_label: "CX dimensions"
+    label: "Is R&C POD tickets"
+    type: yesno
+    sql: ${TABLE}.is_reviews_pod = 1   ;;
+    description: "Tickets handled by Reviews & Complaints POD in ZD. True if tickets have the following tags: 'reviews_ticket'"
   }
 
   dimension: is_platform {
     group_label: "CX dimensions"
     label: "Is Platform tickets"
     type: yesno
-    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false and ${is_client_pod} = false;;
-    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD. True if tickets don't have the following tags : 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1'"
+    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false and ${is_client_pod} = false and ${is_core_pod} = false and ${is_country_pod} = false and ${is_rewiews_and_complaints_pod} = false;;
+    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD. True if tickets don't have the following tags : 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'reviews_ticket'"
   }
 
   dimension: is_long_hold_exit {
@@ -1751,7 +1781,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${first_escalated_date} is not null ;;
-    description: "Tickets Escalated by CX to any L3 team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', l2_escalated_to_hrx'"
+    description: "Tickets Escalated by CX to any L3 team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX'"
   }
 
   dimension: is_cx_escalated_to_fincrime {
@@ -1837,7 +1867,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_L3" >= 1 ;;
-    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
+    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX'"
   }
 
   dimension: is_norah {

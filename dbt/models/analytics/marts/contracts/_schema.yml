@@ -1156,3 +1156,27 @@ models:
       - name: latest_misclassification_signal_created_at
         description: |
           {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("int_contracts__new_or_renewal_payment") }}
+
+      - name: has_nda_active
+        description: |
+          {{ doc("int_contracts__has_nda_active") }}
+
+      - name: has_dpa_active
+        description: |
+          {{ doc("int_contracts__has_dpa_active") }}
+
+      - name: has_hofy_active
+        description: |
+          {{ doc("int_contracts__has_hofy_active") }}
+
+      - name: has_travel_insurance_active
+        description: |
+          {{ doc("int_contracts__has_travel_insurance_active") }}
+
+      - name: has_wework_active
+        description: |
+          {{ doc("int_contracts__has_wework_active") }}

@@ -1,7 +1,9 @@
+--int_zendesk_support_deel__tickets_abandoned_chats.sql
+
 {{ config(
-    materialized = "table",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with chat_interactions as ( --we wanna see abandoned chats after initial response and enduser-max response

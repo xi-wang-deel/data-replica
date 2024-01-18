@@ -25,6 +25,7 @@ with final as (
         other_information,
         value_currency,
         exercise_price_currency,
+        source,
 
         -- Numerics
         value,

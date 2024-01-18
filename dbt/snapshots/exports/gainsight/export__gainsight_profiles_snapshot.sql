@@ -37,12 +37,6 @@ with users as ( -- Todo: keeping legacy code from vitally - need to revisit our 
         and p.email not ilike '%_archived%'
 ),
 
---------- Import custom invoice reporting for profiles model ---------
-invoice_report_profile as (
-    select *
-    from {{ ref('int_invoice_report_profile') }}
-),
-
 --------- Import organizations model ---------
 organizations as (
     select
@@ -73,25 +67,7 @@ final as (
         u.domain_type,
         u.country_code,
 
-    -- Numbers
-        datediff(day, cast(irp.min_eor_overdue_start as date), current_date) as count_days_eor_outstanding,
-        irp.count_eor_overdue_invoices as count_invoices_eor_outstanding,
-        irp.usd_amount_eor_overdue_invoices as total_amount_usd_invoices_eor_outstanding,
-        datediff(day, cast(irp.min_overdue_start as date), current_date) as count_days_outstanding,
-        irp.count_overdue_invoices as count_invoices_outstanding,
-        irp.usd_amount_overdue_invoices as total_amount_usd_invoices_outstanding,
-        datediff(day, cast(irp.min_pending_start as date), current_date) as count_days_pending,
-        irp.count_pending_invoices as count_invoices_pending,
-        irp.usd_amount_pending_invoices as total_amount_usd_invoices_pending,
-        datediff(day, cast(irp.min_processing_start as date), current_date) as count_days_processing,
-        irp.count_processing_invoices as count_invoices_processing,
-        irp.usd_amount_processing_invoices as total_amount_usd_invoices_processing,
-
     -- Timestamps
-        irp.min_eor_overdue_start as min_invoice_eor_outstanding_at,
-        irp.min_overdue_start as min_invoice_outstanding_at,
-        irp.min_pending_start as min_invoice_pending_at,
-        irp.min_processing_start as min_invoice_processing_at,
         u.created_at,
         u.max_invoice_paid_at,
         u.max_login_at
@@ -100,9 +76,6 @@ final as (
         users as u
         left join organizations as o
             on o.organization_id = u.organization_id
-        left join invoice_report_profile as irp
-            on irp.profile_id = u.profile_id
-            and irp.organization_id = u.organization_id
 
     where u.organization_id is not null
 

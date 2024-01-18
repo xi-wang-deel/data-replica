@@ -717,12 +717,15 @@ view: +tickets {
     type: string
     sql: case
           when ${is_norah} = true then 'norah'
-          when ${is_layla} = true then 'people'
-          when ${is_isaac} = true then 'payments'
           when ${is_client_pod} = true then 'client'
-          when ${is_platform} = true then 'platform'
+          when ${is_layla} = true then 'country'
+          when ${is_country_pod} = true then 'country'
+          when ${is_isaac} = true then 'core'
+          when ${is_core_pod} = true then 'core'
+          when ${is_platform} = true then 'core'
+          when ${is_rewiews_and_complaints_pod} = true then 'R&C'
         end;;
-    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
+    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4', 'cx_core_team', 'cx_country_team', 'cx_country_team_l2', 'reviews_ticket'"
   }
 
   measure: average_minutes_agent_work_time {
@@ -1950,6 +1953,23 @@ view: +tickets {
     drill_fields: [ticket_escalated_detail*]
   }
 
+  measure: count_jira_escalated_to_engineering_l4 {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_escalated_to_jira_eng_l4} = 'Yes' then ${id} end ;;
+    filters: [is_escalated_to_jira_eng_l4: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: pct_jira_escalated_to_engineering_l4 {
+    type: number
+    label: " % JIRA Escalated to Eng (L4)"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_to_engineering_l4}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
   measure: count_jira_escalated_and_internally_breached {
     type: count_distinct
     group_label: "CX measures"
@@ -2008,7 +2028,7 @@ view: +tickets {
     sql: case when ${is_cx_escalated_to_slack} = 'Yes' then ${id} end ;;
     filters: [is_cx_escalated_to_slack: "Yes"]
     drill_fields: [ticket_escalated_detail*]
-    description: "Count tickets Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any of these: 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', l2_escalated_to_hrx'
+    description: "Count tickets Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any other escalation tags ( to prevent gaps in escalation flows)'
                   Business Owner: Hamdy Mohamed."
   }
 

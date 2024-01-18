@@ -1,5 +1,5 @@
 view: fact_invoice_sanity_checks {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_INVOICE_SANITY_CHECKS" ;;
+  sql_table_name: "DBT_INVOICES"."FACT_INVOICE_SANITY_CHECKS" ;;
 
   #########################
   #---    DIMENSIONS   ---#

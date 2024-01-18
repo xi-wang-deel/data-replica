@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fact_api_org_monthly_activity
+    description: '{{ doc("fact_api_org_monthly_activity") }}'
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - activity_month
+            - organization_id
+
+    columns:
+      - name: activity_month
+        description: '{{ doc("common_fields__activity_month") }}'
+
+      - name: organization_id
+        description: '{{ doc("deel_public_organization__id") }}'       
+
+      - name: is_org_actively_using_api
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_actively_using_api") }}'
+
+      - name: is_org_subscribed_to_webhook
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_subscribed_to_webhook") }}'

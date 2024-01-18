@@ -12,7 +12,7 @@ view: +fact_integrations_activity {
     label: "Count Unique Organization Id"
     type: count_distinct
     sql: ${organization_id} ;;
-    drill_fields: [organization.account_name, organization.csm, organization.csm_tier, organization.organization_admin_emails, integration_id, type, status]
+    drill_fields: [organization.account_name, organization.csm, organization.organization_admin_emails, integration_id, type, status]
     link: {label: "Organizations by CSM" url: "{{ drill_organizations_by_csm._link }}&sorts=fact_integrations_activity.organization_count+desc"}
     }
 

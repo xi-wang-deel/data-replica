@@ -739,9 +739,9 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}  
 
-      - name: opsf_support_fast_lane_what_happened
+      - name: opsf_case_summary
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_happened") }}   
+          {{ doc("int_jira_deel_issues__opsf_case_summary") }}   
 
       - name: opsf_support_fast_lane_what_went_wrong
         description: |
@@ -777,7 +777,11 @@ models:
 
       - name: opsf_company_trust_severity
         description: |
-          {{ doc("int_jira_deel_issues__opsf_company_trust_severity") }} 
+          {{ doc("int_jira_deel_issues__opsf_company_trust_severity") }}
+
+      - name: opsf_company_trust_rating
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }} 
 
       - name: psd_payroll_root_cause
         description: |
@@ -1509,7 +1513,7 @@ models:
 
   - name: int_jira_deel__oshd_tier_mapping
     description: |
-      Data Owner: Daniel Horvath
+      Data Owner: Javier Gamboa
       
       Slack Channel ID: 
 

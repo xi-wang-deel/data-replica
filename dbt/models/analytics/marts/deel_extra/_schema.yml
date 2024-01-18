@@ -882,6 +882,10 @@ models:
         description: |
           {{ doc("stg_deel_public__equities__updated_at") }}
 
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__equities__source") }}
+
   - name: equities_with_contracts
     description: |
       Data Owner: Isin Pesch, Contractors

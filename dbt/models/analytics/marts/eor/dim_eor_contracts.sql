@@ -318,7 +318,7 @@ final as (
         iff(t.status in ('AWAITING_REFUND', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as termination_is_in_progress,
         iff(t.status in ('COMPLETED'), 1, 0) as termination_is_completed,
         iff(t.created_at < ec.end_of_probation_period, true, false) as termination_has_requested_during_probation_period,
-        {{ dbt_utils.star(from=ref('eor_termination_flows'), except=['eor_contract_id'],
+        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
 
         -- To consider: Should we add organization-level fields?

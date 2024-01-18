@@ -15,7 +15,9 @@ with jira_nps_promoters_to_filter_out as (
         is_opsf_nps_ai_response_related_to_phone_support
     from
         {{ ref('int_jira_deel__issues') }}
-    where opsf_nps_user_turned_promoter = 'Yes'
+    where
+        opsf_customer_email != 'tester@example.com'
+    qualify row_number() over (partition by opsf_simplesat_survey_id order by issue_key desc) = 1 -- to prevent duplicate errors from OPS side breaking the pipeline, we only display the last record ilnked to an NPS
 ),
 
 final as (
@@ -57,6 +59,7 @@ final as (
         s.is_primary,
         s.is_converted_customer,
         n.is_opsf_nps_ai_response_related_to_phone_support,
+        n.opsf_nps_user_turned_promoter,
 
         -- Dates
 
@@ -77,7 +80,7 @@ final as (
                 s.customer_email = n.opsf_customer_email
                 and s.rating = n.opsf_nps_score
                 or s.survey_id = n.opsf_simplesat_survey_id
-    where n.opsf_customer_email is null
+--where n.opsf_customer_email is null
 )
 
 select *

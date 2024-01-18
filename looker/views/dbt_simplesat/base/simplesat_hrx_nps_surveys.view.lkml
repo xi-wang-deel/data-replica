@@ -188,13 +188,24 @@ view: simplesat_hrx_nps_surveys {
 
   dimension: is_opsf_nps_ai_response_related_to_phone_support {
     type: yesno
-    label: "NPS Related to Phone Suppoer?"
+    label: "NPS Related to Phone Support?"
     group_label: "OPS Feedback"
-    sql: ${TABLE}.is_opsf_nps_ai_response_related_to_phone_support ;;
+    sql: ${TABLE}.is_opsf_nps_ai_response_related_to_phone_support = 'Y';;
     description: "POST OPS Feedback Project: NPS Is Related to Phone Support? -
                 label: NPS Is Related to Phone Support? -
                 Source: JIRA  -customfield_14291 -
                 Business Owner: jakub.lupa@deel.com."
+  }
+
+  dimension: opsf_nps_user_turned_promoter {
+    type: yesno
+    label: "NPS User Turned Promoter?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_nps_user_turned_promoter = 'Yes';;
+    description: "POST OPS Feedback Project: NPS User decided to revert negative score after OPS reached out -
+    label: NPS turned promoter -
+    Source: JIRA  -customfield_14242 -
+    Business Owner: jakub.lupa@deel.com."
   }
 
   dimension_group: created {

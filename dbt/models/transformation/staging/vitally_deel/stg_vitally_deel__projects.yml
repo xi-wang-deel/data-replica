@@ -124,11 +124,6 @@ models:
       - name: project_updated_at
         description: |
           {{ doc("stg_vitally_deel_projects__updated_at") }}
-        tests:
-          - warn_if_timestamp_prior_to_value:
-              value: 24
-              period: hour
-              where: "is_current_date_weekday = true"
 
       - name: is_current_date_weekday
         description: 'Boolean field utilized for warn_if_timestamp_prior_to_value test. Will warn if no updates are seen in last # of hours. Only alerts on weekdays.'

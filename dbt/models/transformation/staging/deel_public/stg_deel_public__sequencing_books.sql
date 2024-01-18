@@ -12,7 +12,6 @@ with final as (
     select
         -- IDs
         id as sequencing_book_id,
-        index as sequencing_book_index,
         invoiceid as invoice_id,
         deelinvoiceid as deel_invoice_id,
         profileid as profile_id,
@@ -22,6 +21,7 @@ with final as (
         outputprefix as output_prefix,
 
         -- Numerics
+        index as sequencing_book_index,
         year,
         -- Booleans
         -- Dates

@@ -30,6 +30,8 @@ with final as (
         notes,
         user_name,
         subject,
+        ant_csm_context_c as notes_context,
+        ant_one_line_description_c as notes_one_line_description,
 
         -- Booleans
         ant_client_visit_request_approval_c,

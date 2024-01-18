@@ -1505,14 +1505,7 @@ view: dim_contracts {
     description: "CSM email pulled from the SF_CSM_EMAIL in Salesforce          "
   }
 
-  dimension: cs_customer_tier {
-    type: string
-    group_label: "Salesforce"
-    sql: ${TABLE}.cs_customer_tier ;;
-    description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
-  }
-
-    dimension: account_owner_user_name {
+  dimension: account_owner_user_name {
     type: string
     group_label: "Salesforce"
     sql: ${TABLE}.account_owner_user_name ;;

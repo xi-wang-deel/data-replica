@@ -892,9 +892,9 @@ Source: JIRA  -customfield_14237 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}   
 
-{% docs int_jira_deel_issues__opsf_support_fast_lane_what_happened %}
-POST OPS Feedback Project: Support Fast Lane What Happened? -
-label: Support Fast Lane  What Happened? - 
+{% docs int_jira_deel_issues__opsf_case_summary %}
+POST OPS Feedback Project: Case Summary -
+label: Case Summary - 
 Source: JIRA  -customfield_14248 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
@@ -959,6 +959,13 @@ Business Owner: Jaafar Al Tell.
 POST OPS Feedback Project: Company Trust Severity -
 label: Company Trust Severity - 
 Source: JIRA  -customfield_14250 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__opsf_company_trust_rating %}
+POST OPS Feedback Project: Company Trust Rating -
+label: Company Trust Rating - 
+Source: JIRA  -customfield_14251 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %} 
 

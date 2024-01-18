@@ -73,13 +73,13 @@
                             'customfield_14243', 'customfield_14237', 'customfield_14248', 'customfield_10978', 'customfield_14236',
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
-                            'customfield_14249', 'customfield_14250') %}
+                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
                                          'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444',
                                          'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705',
-                                         'customfield_14032', 'customfield_13954', 'customfield_11275') %}
+                                         'customfield_14032', 'customfield_13954', 'customfield_11275', 'customfield_13132') %}
 
 {% set l2_and_l3_main_or_sub_category_field_id_list = ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213',
                                                        'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980',
@@ -456,6 +456,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13753', field_opt.field_option_name, null)) as opsf_escalation_outcome,
         min(iff(active_fh.field_id = 'customfield_10513', jira_user3.user_name, null)) as opsf_employee_full_name,
         min(iff(active_fh.field_id = 'customfield_14167', field_opt.field_option_name, null)) as opsf_driver,
+        min(iff(active_fh.field_id = 'customfield_14248', active_fh.value, null)) as opsf_case_summary,
         --ops_feedback_project -NPS
         min(iff(active_fh.field_id = 'customfield_12944', active_fh.value, null)) as opsf_simplesat_id,
         min(iff(active_fh.field_id = 'customfield_14289', active_fh.value::integer, null)) as opsf_simplesat_survey_id,
@@ -477,7 +478,6 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10761', active_fh.value, null)) as opsf_support_fast_lane_customer_email,
         min(iff(active_fh.field_id = 'customfield_14243', jira_user3.user_name, null)) as opsf_support_fast_lane_awaiting_action_from,
         min(iff(active_fh.field_id = 'customfield_14237', active_fh.value, null)) as opsf_support_fast_lane_decline_reason,
-        min(iff(active_fh.field_id = 'customfield_14248', active_fh.value, null)) as opsf_support_fast_lane_what_happened,
         min(iff(active_fh.field_id = 'customfield_10978', active_fh.value, null)) as opsf_support_fast_lane_what_went_wrong,
         min(iff(active_fh.field_id = 'customfield_14236', jira_user3.user_name, null)) as opsf_support_fast_lane_rc_contributor,
         --ops_feedback_project -GTM Fast Lane
@@ -489,6 +489,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14247', active_fh.value, null)) as opsf_company_trust_customer_joined_date,
         min(iff(active_fh.field_id = 'customfield_14249', active_fh.value, null)) as opsf_company_trust_escalation_topic,
         min(iff(active_fh.field_id = 'customfield_14250', field_opt.field_option_name, null)) as opsf_company_trust_severity,
+        min(iff(active_fh.field_id = 'customfield_14251', active_fh.value, null)) as opsf_company_trust_rating,
         --payroll_service_desk
         min(iff(active_fh.field_id = 'customfield_11210', field_opt.field_option_name, null)) as psd_payroll_root_cause,
         min(iff(active_fh.field_id = 'customfield_10940', field_opt.field_option_name, null)) as psd_initial_ticket_quality,
@@ -1153,7 +1154,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_support_fast_lane_customer_email,
         aifhf.opsf_support_fast_lane_awaiting_action_from,
         aifhf.opsf_support_fast_lane_decline_reason,
-        aifhf.opsf_support_fast_lane_what_happened,
+        aifhf.opsf_case_summary,
         aifhf.opsf_support_fast_lane_what_went_wrong,
         aifhf.opsf_support_fast_lane_rc_contributor,
         --ops_feedback_project -- GTM Fast Lane
@@ -1165,6 +1166,7 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.opsf_company_trust_customer_joined_date) as opsf_company_trust_customer_joined_date,
         aifhf.opsf_company_trust_escalation_topic,
         aifhf.opsf_company_trust_severity,
+        aifhf.opsf_company_trust_rating,
         --payroll_project
         aifhf.psd_payroll_root_cause,
         aifhf.psd_initial_ticket_quality,
@@ -1474,6 +1476,8 @@ final as ( -- final to combine all CTEs
         end as ops_service_help_desk_subgroup,
         case
             when ilspr.issue_type = 'Legal - EA/Redline' and ilspr.reporter_name = 'Jira Admin' then 'on_platform'
+            when ilspr.issue_type = 'Legal - EA/Redline' and ijc_fields.first_status_updated_by_user in ('Jira Admin', 'Automation for Jira')
+                then 'on_platform'
             when
                 ilspr.issue_type = 'Legal - EA/Redline'
                 and (aifhf.manual_redlines_ea_change_required = 'Yes' or aifhf.manual_redlines_ea_change_required is null)

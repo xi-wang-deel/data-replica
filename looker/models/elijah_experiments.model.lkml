@@ -10,6 +10,7 @@ include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_core/base/*.view.lkml"
 include: "../views/dbt_core/refined/*.view.lkml"
+include: "../views/dbt_admin/*/*.view.lkml"
 
 # # Select the views that should be a part of this model,
 # # and define the joins that connect them together.
@@ -106,6 +107,12 @@ explore: fact_organization_monthly {
   }
   join: parameters {}
 }
+
+explore: snowflake_account_usage_daily {}
+
+explore: snowflake_warehouse_usage_daily {}
+
+explore: airflow_runs_daily {}
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"

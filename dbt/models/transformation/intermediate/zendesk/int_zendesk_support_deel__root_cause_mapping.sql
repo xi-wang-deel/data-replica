@@ -1,7 +1,9 @@
+--int_zendesk_support_deel__root_cause_mapping.sql
+
 {{ config(
-    materialized = "table",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with labels_mapping as (

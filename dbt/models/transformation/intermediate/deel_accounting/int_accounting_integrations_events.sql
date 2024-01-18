@@ -74,7 +74,12 @@ final as (
         integrations.integration_connected_at,
 
         -- coalescing with integration_connected_at as proxy of auto-sync enabled time
-        min(case when is_integration_used = true then coalesce(resources.resource_created_at, integrations.integration_connected_at) end)
+        min(case
+            when
+                is_integration_used = true
+                and integrations.integration_connected_at is not null
+                then coalesce(resources.resource_created_at, integrations.integration_connected_at)
+        end)
             over (partition by integrations.integration_id)
             as integration_activated_at,
         integrations.integration_deleted_at

@@ -165,13 +165,6 @@ explore: eor_contracts_base {
     relationship: many_to_one
   }
 
-  join: provider_plan_employee_selection {
-    from: dim_provider_plans
-    type: left_outer
-    sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${provider_plan_employee_selection.provider_plan_id} ;;
-    relationship: many_to_one
-  }
-
   join: in_previous_payroll {
     type: left_outer
     relationship: one_to_one

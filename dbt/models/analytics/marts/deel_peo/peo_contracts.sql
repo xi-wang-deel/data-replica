@@ -127,6 +127,8 @@ with final as (
         created_at,
         updated_at,
         employee_profile_created_at,
+        i9_section_1_approved_at,
+        i9_section_1_rejected_at,
 
         employee_accepted_electronic_consent_fill_at,
         employee_acknowledged_wse_notice_at,

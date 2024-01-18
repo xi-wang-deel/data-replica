@@ -17,13 +17,51 @@ with recursive date_spine as (
     where spine_date < current_date
 ),
 
+user_snapshot as (
+    select *
+    from {{ ref('user_snapshot') }}
+),
+
+verified_and_unverified_backup_emails as (
+    -- backup email is verified and getting only the latest verified date
+    select
+        user_id,
+        backup_email,
+        is_backup_email_verified,
+        backup_email_verified_at::date as backup_updated_date
+    from user_snapshot
+    where backup_email is not null and backup_email_verified_at is not null and is_backup_email_verified = true
+
+    union all
+
+    -- backup email was verified but now is no longer verified, setting backup_email_verified_at as the date it was unverified
+    select
+        user_id,
+        backup_email,
+        is_backup_email_verified,
+        coalesce(backup_email_verified_at, updated_at)::date as backup_updated_date
+    from user_snapshot
+    where backup_email is not null and backup_email_verified_at is null and is_backup_email_verified = false
+),
+
+verified_emails_deduped as (
+    select distinct
+        user_id,
+        backup_email,
+        is_backup_email_verified,
+        backup_updated_date
+    from verified_and_unverified_backup_emails
+    -- if a user has a verified and unverified event on the same day, we want to take the verified one
+    qualify row_number() over (partition by user_id, backup_updated_date order by case when is_backup_email_verified then 0 else 1 end) = 1
+),
+
 distinct_users as (
     select distinct
         user_snapshot.user_id,
         user_snapshot.updated_at::date as updated_at,
         user_snapshot.totp_secret,
         user_snapshot.email
-    from {{ ref('user_snapshot') }} as user_snapshot
+    from user_snapshot
     where
         user_snapshot.lastlogindata is not null
         -- we have some users which didn't have a login, but have a totp enabled - we want to catch them as well
@@ -92,14 +130,29 @@ final_logic_for_trusted_devices as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['user_id', 'spine_date']) }} as historical_user_2fa_id,
-        spine_date,
-        user_id,
-        is_2fa_enabled,
-        is_90_day_active_user,
-        is_7_day_trusted_user_device,
-        is_personal_email
-    from final_logic_for_trusted_devices
+        {{ dbt_utils.generate_surrogate_key(['trusted_devices.user_id', 'trusted_devices.spine_date']) }} as historical_user_2fa_id,
+        trusted_devices.spine_date,
+        trusted_devices.user_id,
+        trusted_devices.is_2fa_enabled,
+        trusted_devices.is_90_day_active_user,
+        trusted_devices.is_7_day_trusted_user_device,
+        trusted_devices.is_personal_email,
+        -- coalesce so that the first lag value isn't null
+        coalesce(
+            lag(verified_emails_deduped.is_backup_email_verified) ignore nulls
+                over (partition by trusted_devices.user_id order by trusted_devices.spine_date),
+            verified_emails_deduped.is_backup_email_verified
+        ) as is_backup_email_verified,
+        coalesce(
+            lag(verified_emails_deduped.backup_updated_date) ignore nulls
+                over (partition by trusted_devices.user_id order by trusted_devices.spine_date),
+            verified_emails_deduped.backup_updated_date
+        ) as backup_updated_date
+    from final_logic_for_trusted_devices as trusted_devices
+        left join verified_emails_deduped
+            on
+                trusted_devices.user_id = verified_emails_deduped.user_id
+                and trusted_devices.spine_date = verified_emails_deduped.backup_updated_date
 )
 
 select *

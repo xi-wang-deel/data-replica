@@ -129,6 +129,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__is_opsf_nps_ai_response_related_to_phone_support") }}
 
+      - name: opsf_nps_user_turned_promoter
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_user_turned_promoter") }}
+
       - name: created
         description: |
           {{ doc("stg_simplesat_simplesat__created") }}

@@ -27,9 +27,9 @@ other_org_info as (
         o.screening_status,
         dc.rating as country_risk_rating
     from
-        {{ source('deel_public', 'organizations') }} o
-    left join {{ ref('dim_country') }} dc
-        on dc.alpha_2 = o.headquarters_country
+        {{ source('deel_public', 'organizations') }} as o
+        left join {{ ref('dim_country') }} as dc
+            on o.headquarters_country = dc.alpha_2
 ),
 
 blocked_admin_info as (
@@ -38,11 +38,11 @@ blocked_admin_info as (
         max(u.is_blocked) as is_admin_blocked,
         max(u.created_at) as latest_admin_profile_created_at
     from
-        {{ ref('dim_organization') }} o
-    left join {{ ref('dim_profile') }} p
-        on p.email = o.organization_admin_emails
-    left join {{ ref('dim_user') }} u
-        on p.user_id = u.user_id
+        {{ ref('dim_organization') }} as o
+        left join {{ ref('dim_profile') }} as p
+            on o.organization_admin_emails = p.email
+        left join {{ ref('dim_user') }} as u
+            on p.user_id = u.user_id
     group by
         o.organization_id
 ),
@@ -52,16 +52,16 @@ blocked_ic_info as (
         o.organization_id,
         sum(case when u.is_blocked = true then 1 else 0 end) as number_of_blocked_ic
     from
-        {{ ref('dim_organization') }} o
-    left join
-        {{ ref('base_profile_organization_contract_mapping') }} mp
-        on o.organization_id = mp.organization_id
-    left join
-        {{ ref('dim_profile') }} p
-        on mp.profile_id = p.profile_id
-    left join
-        {{ ref('dim_user') }} u
-        on p.user_id = u.user_id
+        {{ ref('dim_organization') }} as o
+        left join
+            {{ ref('base_profile_organization_contract_mapping') }} as mp
+            on o.organization_id = mp.organization_id
+        left join
+            {{ ref('dim_profile') }} as p
+            on mp.profile_id = p.profile_id
+        left join
+            {{ ref('dim_user') }} as u
+            on p.user_id = u.user_id
     where
         mp.profile_type = 'contractor'
     group by
@@ -89,14 +89,14 @@ salseforce_info as (
 ),
 
 edd1_info as (
-    select 
+    select
         last_organization_id as organization_id,
         status as edd1_review_status,
         case when status = 'rejected' then comment end as edd1_reject_reason,
         coalesce(company_linkedin_url is not null, false) as company_linkedin_url_provided,
         coalesce(personal_linkedin_url is not null, false) as personal_linkedin_url_provided,
         coalesce(company_website_url is not null, false) as company_website_url_provided,
-        row_number() over (partition by last_organization_id order by date_of_screening desc) as row_num 
+        row_number() over (partition by last_organization_id order by date_of_screening desc) as row_num
     from
         {{ ref('fact_edd1_screenings') }}
     qualify row_num = 1
@@ -107,7 +107,7 @@ edd2_info as (
         organization_id,
         status as edd2_review_status,
         case when status = 'rejected' then comment end as edd2_reject_reason,
-        row_number() over (partition by organization_id order by createdat desc) as row_num 
+        row_number() over (partition by organization_id order by createdat desc) as row_num
     from
         {{ source('deel_public', 'edd2screenings') }}
     qualify row_num = 1
@@ -117,7 +117,7 @@ revenue_info as (
     select
         organization_id,
         arr_in_usd
-    from {{ ref('organization_revenues_monthly') }}
+    from {{ ref('int_organization_revenues_monthly') }}
     where is_latest_month = true
 ),
 
@@ -127,23 +127,29 @@ contract_info as (
         count(c.status) as total_number_of_contracts,
         sum(case when c.status = 'in_progress' then 1 else 0 end) as number_of_active_contracts,
         sum(case when c.status in ('user_cancelled', 'cancelled', 'rejected') then 1 else 0 end) as number_of_aborted_contracts,
-        case when count(c.status) > 0 then -- To avoid division by 0
-            sum(case when c.status = 'in_progress' then 1 else 0 end) / count(c.status)
+        case
+            when count(c.status) > 0
+                then -- To avoid division by 0
+                    sum(case when c.status = 'in_progress' then 1 else 0 end) / count(c.status)
             else 0
         end as rate_of_eor_contracts,
-        case when count(c.status) > 0 then -- To avoid division by 0
-            sum(case when c.description is null then 1 else 0 end) / count(c.status)
+        case
+            when count(c.status) > 0
+                then -- To avoid division by 0
+                    sum(case when c.description is null then 1 else 0 end) / count(c.status)
             else 0
         end as rate_of_null_scopes,
-        case when count(c.status) > 0 then -- To avoid division by 0
-            sum(case when c.payment_cycle_status = 'overdue' then 1 else 0 end) / count(c.status)
+        case
+            when count(c.status) > 0
+                then -- To avoid division by 0
+                    sum(case when c.payment_cycle_status = 'overdue' then 1 else 0 end) / count(c.status)
             else 0
         end as rate_of_overdue_payment_cycles
         -- c.payment_cycle_scale
     from
-        {{ ref('base_profile_organization_contract_mapping') }} mp
-    left join {{ ref('int_contracts') }} c
-        on mp.contract_id = c.contract_id
+        {{ ref('base_profile_organization_contract_mapping') }} as mp
+        left join {{ ref('int_contracts') }} as c
+            on mp.contract_id = c.contract_id
     group by mp.organization_id
 ),
 
@@ -168,12 +174,12 @@ select
     oo.screening_status,
     ba.is_admin_blocked,
     ba.latest_admin_profile_created_at,
-    ifnull(bc.number_of_blocked_ic, 0) as number_of_blocked_ic,
+    coalesce(bc.number_of_blocked_ic, 0) as number_of_blocked_ic,
     sf.salesforce_company_tier,
     sf.has_account_onboarding_manager,
     sf.has_account_owner,
     sf.account_company_size,
-    ifnull(sf.has_salesforce_account, false) as has_salesforce_account,
+    coalesce(sf.has_salesforce_account, false) as has_salesforce_account,
     edd1.edd1_review_status,
     edd1.edd1_reject_reason,
     edd1.company_linkedin_url_provided,
@@ -182,30 +188,30 @@ select
     edd2.edd2_review_status,
     edd2.edd2_reject_reason,
     ri.arr_in_usd,
-    ifnull(co.total_number_of_contracts, 0) as total_number_of_contracts,
-    ifnull(co.number_of_active_contracts, 0) as number_of_active_contracts,
-    ifnull(co.number_of_aborted_contracts, 0) as number_of_aborted_contracts,
+    coalesce(co.total_number_of_contracts, 0) as total_number_of_contracts,
+    coalesce(co.number_of_active_contracts, 0) as number_of_active_contracts,
+    coalesce(co.number_of_aborted_contracts, 0) as number_of_aborted_contracts,
     co.rate_of_eor_contracts,
     co.rate_of_null_scopes,
     co.rate_of_overdue_payment_cycles,
-    ifnull(le.number_of_linked_legal_entities, 0) as number_of_linked_legal_entities
+    coalesce(le.number_of_linked_legal_entities, 0) as number_of_linked_legal_entities
 from
-    dim_org_info do
-    left join other_org_info oo
+    dim_org_info as do
+    left join other_org_info as oo
         on do.organization_id = oo.organization_id
-    left join blocked_admin_info ba
+    left join blocked_admin_info as ba
         on do.organization_id = ba.organization_id
-    left join blocked_ic_info bc
+    left join blocked_ic_info as bc
         on do.organization_id = bc.organization_id
-    left join salseforce_info sf
+    left join salseforce_info as sf
         on do.organization_id = sf.organization_id
-    left join edd1_info edd1
+    left join edd1_info as edd1
         on do.organization_id = edd1.organization_id
-    left join edd2_info edd2
+    left join edd2_info as edd2
         on do.organization_id = edd2.organization_id
-    left join revenue_info ri
+    left join revenue_info as ri
         on do.organization_id = ri.organization_id
-    left join contract_info co
+    left join contract_info as co
         on do.organization_id = co.organization_id
-    left join legal_entity_info le
+    left join legal_entity_info as le
         on do.organization_id = le.organization_id

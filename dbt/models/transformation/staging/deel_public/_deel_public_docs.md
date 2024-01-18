@@ -1756,6 +1756,24 @@ Timestamp of provided equipment contract creation
 Timestamp of provided equipment contract creation
 {% enddocs %}
 
+# stg_deel_public__eor_contract_hiring_objectives
+
+{% docs stg_deel_public__eor_contract_hiring_objectives__contract_hiring_objective_id %}
+ID of the hiring objective related to the EOR contract
+{% enddocs %}
+
+{% docs stg_deel_public__eor_contract_hiring_objectives__eor_contract_id %}
+ID related to the EOR contract.
+{% enddocs %}
+
+{% docs stg_deel_public__eor_contract_hiring_objectives__hiring_objective %}
+Reason for hiring the given EOR contract
+{% enddocs %}
+
+{% docs stg_deel_public__eor_contract_hiring_objectives__hiring_objective_details %}
+Extended details on the reason for hiring the given EOR contract (nullable field)
+{% enddocs %}
+
 
 # stg_deel_public__eor_country_data
 
@@ -3534,6 +3552,14 @@ Flag indicating if benefit will cover dependents
 Type of contract e.g. gp/eor etc.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefits__coverage_start_at %}
+The time when the employee benefit coverage started.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__billing_ended_at %}
+The time when the employee benefit billing ended.
+{% enddocs %}
+
 # stg_deel_public__ba_contract_benefit_dependents
 
 {% docs  stg_deel_public__ba_contract_benefit_dependents__ba_contract_benefit_dependent_id %}
@@ -4054,47 +4080,6 @@ Date when the insurance record was created
 Date of cancellation of the insurance
 {% enddocs %}
 
-# stg_deel_public__invoice_sanity_checks
-
-{% docs deel_public__invoice_sanity_checks__sanity_check_id %}
-Invoice sanity check primary key
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__ran_at %}
-Date when sanity check was started
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__subset %}
-Invoice sanity check subset
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__created_at_from %}
-Minimum backend invoice creation timestamp
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__created_at_to %}
-Maximum backend invoice creation timestamp
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__found_invoice_count %}
-Number of backend invoices found in the check
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__compared_invoice_count %}
-Number of backend/invoicing invoices compared in the check
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__mismatch_count %}
-Number of data mismatches between Backend DB and Invoicing DB
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__mismatch_data %}
-List of objects containing mismatches fields between Backend DB and Invoicing DB
-{% enddocs %}
-
-{% docs deel_public__invoice_sanity_checks__missing_ids %}
-List of backend invoice ids that are not present in Invoicing DB
-{% enddocs %}
 
 # stg_deel_public__ba_qualifying_life_events
 
@@ -4201,37 +4186,46 @@ The date when the open enrollment ends. This is used to determine the open enrol
 
 # stg_deel_public__sequencing_books
 
-{% docs deel_public__sequencing_books__sequencing_book_id %}
+{% docs stg_deel_public__sequencing_books__sequencing_book_id %}
 Primary key
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__sequencing_book_index %}
-Index of sequencing book over profile_id
-{% enddocs %}
-
-{% docs deel_public__sequencing_books__invoice_id %}
+{% docs stg_deel_public__sequencing_books__invoice_id %}
 Id of invoice associated with sequencing book
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__deel_invoice_id %}
+{% docs stg_deel_public__sequencing_books__deel_invoice_id %}
 Id of deel invoice associated with sequencing book
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__profile_id %}
+{% docs stg_deel_public__sequencing_books__profile_id %}
 ID of the profile
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__prefix %}
+{% docs stg_deel_public__sequencing_books__prefix %}
 Invoice prefix
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__output_prefix %}
+{% docs stg_deel_public__sequencing_books__output_prefix %}
 Invoice output prefix
 {% enddocs %}
 
-{% docs deel_public__sequencing_books__year %}
+{% docs stg_deel_public__sequencing_books__sequencing_book_index %}
+Index of sequencing book over profile_id
+{% enddocs %}
+
+{% docs stg_deel_public__sequencing_books__year %}
 Year of sequencing book
 {% enddocs %}
+
+{% docs stg_deel_public__sequencing_books__created_at %}
+Timestamp when the sequencing book record was created
+{% enddocs %}
+
+{% docs stg_deel_public__sequencing_books__updated_at %}
+Timestamp when the sequencing book record was last updated
+{% enddocs %}
+
 
 # stg_deel_public__custom_termination_reasons
 
@@ -4333,7 +4327,7 @@ Is organization allowed to request redline changes for EAs
 {% enddocs %}
 
 {% docs deel_public_organization__hris_enabled %}
-Is organization allowed to access HRIS features
+If the organization has Deel HR active or not.
 {% enddocs %}
 
 {% docs deel_public_organization__hris_access_status_changed_at %}
@@ -4352,11 +4346,29 @@ Determines whether this organization have enabled access to insights (deel IQ)
 Whether the organization has early invoices enabled for its EOR employees
 {% enddocs %}
 
+{% docs deel_public_organization__count_eor_overdue_invoices %}
+Total number of overdue invoices for EOR contracts
+{% enddocs %}
+
+{% docs deel_public_organization__total_eor_overdue_invoices_amount %}
+Total overdue amount in USD for EOR contracts
+{% enddocs %}
+
+{% docs deel_public_organization__max_eor_overdue_invoice_due_at %}
+Most recent due_date across current overdue invoices for EOR contacts
+{% enddocs %}
+
+{% docs deel_public_organization__min_eor_overdue_invoice_due_at %}
+Earliest due_date across current overdue invoices for EOR contacts
+{% enddocs %}
+
 {% docs deel_public_organization__createdat %}
 {% enddocs %}
 
 {% docs deel_public_organization__updatedat %}
 {% enddocs %}
+
+
 
 # stg_deel_public__ba_benefit_provider_plan_contribution_rules
 
@@ -5574,6 +5586,10 @@ Quantity of the granted Equity
 
 {% docs stg_deel_public__equities__tranches %}
 The number of month tranches the Equity grant is divided in
+{% enddocs %}
+
+{% docs stg_deel_public__equities__source %}
+Source of the equity grant. Third party or Deel.
 {% enddocs %}
 
 {% docs stg_deel_public__equities__value %}

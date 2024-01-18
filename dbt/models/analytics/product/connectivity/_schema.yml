@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_connectivity_org_activity
     description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
   
       Slack Channel ID: C05BE04PLTF
   

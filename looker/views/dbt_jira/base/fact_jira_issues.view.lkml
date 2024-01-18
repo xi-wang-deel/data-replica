@@ -3102,6 +3102,17 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell"
   }
 
+  dimension: opsf_case_summary {
+    type: string
+    label: "Case Summary"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_case_summary ;;
+    description: "POST OPS Feedback Project: Case Summary -
+    label: Case Summary -
+    Source: JIRA  -customfield_14248 -
+    Business Owner: Jaafar Al Tell."
+  }
+
   dimension: opsf_simplesat_id {
     type: string
     label: "Simplesat ID"
@@ -3285,17 +3296,6 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell."
   }
 
-  dimension: opsf_support_fast_lane_what_happened {
-    type: string
-    label: "Fast Lane What Happened?"
-    group_label: "OPS Feedback - Support Fast Lane"
-    sql: ${TABLE}.opsf_support_fast_lane_what_happened ;;
-    description: "POST OPS Feedback Project: Support Fast Lane What Happened? -
-    label: Support Fast Lane  What Happened? -
-    Source: JIRA  -customfield_14248 -
-    Business Owner: Jaafar Al Tell."
-  }
-
   dimension: opsf_support_fast_lane_what_went_wrong {
     type: string
     label: "Fast Lane What went Wrong?"
@@ -3392,6 +3392,17 @@ dimension_group: sla_start_timer{
     description: "POST OPS Feedback Project: Company Trust Severity -
     label: Company Trust Severity -
     Source: JIRA  -customfield_14250 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsf_company_trust_rating {
+    type: string
+    label: "Company Trust Rating"
+    group_label: "OPS Feedback - Company Trust"
+    sql: ${TABLE}.opsf_company_trust_rating ;;
+    description: "POST OPS Feedback Project: Company Trust Rating -
+    label: Company Trust Rating -
+    Source: JIRA  -customfield_14251 -
     Business Owner: Jaafar Al Tell."
   }
 

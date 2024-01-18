@@ -27,7 +27,7 @@ with all_documents as (
         disabled_at as requirement_disabled_at,
         created_at as requirement_created_at,
         updated_at as requirement_updated_at
-    from {{ ref('stg_deel_public__worker_document_requirements') }}
+    from {{ ref('int_worker_document_requirements_templates') }}
 ),
 
 -- if client adds document from a template

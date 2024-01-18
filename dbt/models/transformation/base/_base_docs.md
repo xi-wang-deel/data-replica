@@ -65,8 +65,12 @@ Profile count with equities
 "Tier value captured in the sfdc.CS_Customer_Tier__c field"
 {% enddocs %}
 
-{% docs base_organization__deel_hr_enabled %}
-"Is organization allowed to access HRIS features"
+{% docs base_organization__is_deel_hr_enabled %}
+"If the organization has Deel HR active or not"
+{% enddocs %}
+
+{% docs base_organization__is_global_payroll_enabled %}
+"If the organization has Global Payroll active or not"
 {% enddocs %}
 
 {% docs base_organization__domain %}

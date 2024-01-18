@@ -35,8 +35,8 @@ ndas as (
         fact_ndas.nda_id::string as product_id,
         'nda' as product_type,
         'one_off' as service_type,
-        null as is_active,
-        fact_ndas.created_at::timestamp_ntz as activated_at,
+        coalesce(current_date > greatest(fact_ndas.client_signed_at, fact_ndas.contractor_signed_at), false) as is_active,
+        greatest(fact_ndas.client_signed_at::timestamp_ntz, fact_ndas.contractor_signed_at::timestamp_ntz) as activated_at,
         null as deactivated_at
     from
         {{ ref('stg_deel_public__ndas') }} as fact_ndas
@@ -47,6 +47,30 @@ ndas as (
     where fact_ndas.contract_id is not null
 ),
 
+dpas as (
+    select
+        legal_ent.organization_id::string as organization_id,
+        contract.contractor_profile_id::string as profile_id,
+        contract.contract_id,
+        fact_dpas.dpa_agreement_id::string as product_id,
+        'dpa' as product_type,
+        'ongoing' as service_type,
+        iff(
+            current_date between fact_dpas.contractor_signed_at and iff(fact_dpas.status = 'cancelled', fact_dpas.updated_at, current_date),
+            true,
+            false
+        ) as is_active,
+        fact_dpas.contractor_signed_at::timestamp_ntz as activated_at,
+        iff(fact_dpas.status = 'cancelled', fact_dpas.updated_at::date, current_date)::timestamp_ntz as deactivated_at
+    from
+        {{ ref('stg_deel_public__dpa_agreements') }} as fact_dpas
+        left join {{ ref('stg_deel_public__contract') }} as contract
+            on fact_dpas.contract_id = contract.contract_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
+            on contract.client_legal_entity_id = legal_ent.legal_entity_id
+    where fact_dpas.contract_id is not null
+),
+
 hofy as (
     select
         legal_ent.organization_id::string as organization_id,
@@ -55,9 +79,9 @@ hofy as (
         fact_hofy.hofy_equipment_id::string as product_id,
         'hofy' as product_type,
         'ongoing' as service_type,
-        null as is_active,
-        fact_hofy.created_at::timestamp_ntz as activated_at,
-        null as deactivated_at
+        coalesce(current_date > fact_hofy.delivered_at and fact_hofy.collection_requested_at is null, false) as is_active,
+        fact_hofy.delivered_at::timestamp_ntz as activated_at,
+        fact_hofy.collection_requested_at::timestamp_ntz as deactivated_at
     from
         {{ ref('stg_deel_public__hofy_equipment') }} as fact_hofy
         left join {{ ref('stg_deel_public__contract') }} as contract
@@ -65,6 +89,28 @@ hofy as (
         left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
             on contract.client_legal_entity_id = legal_ent.legal_entity_id
     where fact_hofy.contract_id is not null
+),
+
+--todo: add provided equipment as well
+
+travel_insurance as (
+    select
+        legal_ent.organization_id::string as organization_id,
+        contract.contractor_profile_id::string as profile_id,
+        contract.contract_id,
+        fact_travel_ins.travel_insurance_id::string as product_id,
+        'travel_insurance' as product_type,
+        'ongoing' as service_type,
+        coalesce(current_date > fact_travel_ins.activated_at and fact_travel_ins.cancelled_at is null, false) as is_active,
+        fact_travel_ins.activated_at::timestamp_ntz as activated_at,
+        fact_travel_ins.cancelled_at::timestamp_ntz as deactivated_at
+    from
+        {{ ref('stg_deel_public__travel_insurances') }} as fact_travel_ins
+        left join {{ ref('stg_deel_public__contract') }} as contract
+            on fact_travel_ins.contract_id = contract.contract_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
+            on contract.client_legal_entity_id = legal_ent.legal_entity_id
+    where fact_travel_ins.contract_id is not null
 ),
 
 background_checks as (
@@ -75,7 +121,7 @@ background_checks as (
         fact_bc.background_check_id::string as product_id,
         'background_check' as product_type,
         'one_off' as service_type,
-        null as is_active,
+        coalesce(current_date > fact_bc.created_at, false) as is_active,
         fact_bc.created_at::timestamp_ntz as activated_at,
         null as deactivated_at
     from
@@ -93,7 +139,7 @@ benefits as (
         benefits.ba_contract_benefit_id::string as product_id,
         'benefits' as product_type,
         'ongoing' as service_type,
-        coalesce(benefits.end_at is null or benefits.end_at > current_date, false) as is_active,
+        coalesce(benefits.end_at is null and current_date > benefits.start_at, false) as is_active,
         benefits.start_at::timestamp_ntz as activated_at,
         benefits.end_at::timestamp_ntz as deactivated_at
     from
@@ -110,10 +156,10 @@ shield as (
         legal_ent.organization_id::string as organization_id,
         contract.contractor_profile_id::string as profile_id,
         contract.contract_id,
-        shield.shield_agreement_datum_id::string as product_id,
+        shield.contract_id::string as product_id,
         'shield' as product_type,
         'ongoing' as service_type,
-        coalesce(shield.ended_at is null, false) as is_active,
+        coalesce(shield.ended_at is null and current_date > shield.activated_at, false) as is_active,
         shield.activated_at::timestamp_ntz as activated_at,
         shield.ended_at::timestamp_ntz as deactivated_at
     from
@@ -138,7 +184,17 @@ unioned_addons as (
     union all
 
     select *
+    from dpas
+
+    union all
+
+    select *
     from hofy
+
+    union all
+
+    select *
+    from travel_insurance
 
     union all
 
@@ -160,10 +216,7 @@ unioned_addons as (
 final as (
     select
         *,
-        case
-            when service_type = 'ongoing' then coalesce(deactivated_at, current_date())
-            when service_type = 'one_off' then activated_at
-        end as deactivated_at_clean
+        coalesce(deactivated_at, current_date()) as deactivated_at_clean
     from unioned_addons
 )
 
