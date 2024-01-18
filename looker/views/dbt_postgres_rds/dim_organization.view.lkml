@@ -344,6 +344,20 @@ view: dim_organization {
     description: "To indicate the type of payment terms set,"
   }
 
+  dimension: churn_predicted_probability {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.churn_predicted_probability ;;
+    description: "Prediction whether an organization is going to churn in an upcoming month, either 1 or 0 (not a probability anymore)"
+  }
+
+  dimension: churn_predicted_at {
+    group_label: "1) Organization Dimensions"
+    type: date_time
+    sql: ${TABLE}.churn_predicted_at ;;
+    description: "Timestamp that the predicted churn status was recorded in our database"
+  }
+
 #}
 
 ##################
