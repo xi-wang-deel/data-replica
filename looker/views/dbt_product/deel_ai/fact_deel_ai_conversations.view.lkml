@@ -4,9 +4,9 @@ view: fact_deel_ai_conversations {
 #---VIEW ADMIN---#
 ##################
 
-## Owner: Analyst Name
+## Owner: Marco Mong
 ## Created date: 2024-01-12
-## Updated date: 2024-01-12
+## Updated date: 2024-01-18
 ## Description: This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations.
 
 ############
@@ -125,19 +125,80 @@ view: fact_deel_ai_conversations {
     description: "Yes if score is given"
   }
 
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Id of the organization"
+  }
+
+  dimension: feedback_group {
+    type: string
+    sql: ${TABLE}.feedback_group ;;
+    description: "feedback options: amazing, not_enough_details , irrelevant , no_answer"
+  }
+
+  dimension: ai_type {
+    type: string
+    sql: ${TABLE}.ai_type ;;
+    description: "AI type to answer the question: default, follow_up, gpt, greeting, etc"
+  }
+
+  dimension: is_advanced {
+    type: yesno
+    sql: ${TABLE}.is_advanced ;;
+    description: "Whether the user chose to use advanced ai model (gpt 4) and quick ai model (gpt 3.5)"
+  }
+
+  dimension: is_cached {
+    type: yesno
+    sql: ${TABLE}.is_cached ;;
+    description: "Whether the question is cached and has been asked before"
+  }
+
+  dimension_group: slack_message_sent_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.slack_message_sent_at ;;
+    description: "Timestamp when the slack message is sent"
+  }
+
+
 #################
 #--- MEASURES ---#
 #################
 
-  measure: count {
-    type: count
-    description: "Count of number of rows"
+  measure: count_question_answer_pair {
+    type: count_distinct
+    sql: ${conversation_content_id} ;;
+    description: "Count of question/answer"
+  }
+
+  measure: count_conversation {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    description: "Count of conversations. 1 conversation can contain multiple questions/answers"
   }
 
   measure: count_unique_user {
     type: count_distinct
+    group_label: "User"
     sql: ${user_id}  ;;
     description: "Count of unique user_id"
+  }
+
+  measure: count_unique_organization {
+    type: count_distinct
+    group_label: "User"
+    sql: ${organization_id}  ;;
+    description: "Count of unique organizations. Only Deel users (clients) have associated organizations"
   }
 
   measure: avg_feedback_score {
@@ -150,7 +211,8 @@ view: fact_deel_ai_conversations {
   }
 
   measure: avg_cost_per_query {
-    label: "Average Cost per Query"
+    label: "» Average Cost per Query"
+    group_label: "Cost"
     type: average
     value_format: "$0.000"
     sql: ${cost_per_query} ;;
@@ -158,10 +220,47 @@ view: fact_deel_ai_conversations {
   }
 
   measure: sum_cost_per_query {
-    label: "Sum of Cost per Query"
+    label: "» Sum of Cost per Query"
+    group_label: "Cost"
     type: sum
     value_format: "$0.000"
     sql: ${cost_per_query} ;;
     description: "Sum Cost per Query in USD"
+  }
+
+  measure: avg_routing_cost_per_query {
+    label: "Average Routing Cost per Query"
+    group_label: "Cost"
+    type: average
+    value_format: "$0.000"
+    sql: ${routing_cost} ;;
+    description: "Average Routing Cost per Query in USD"
+  }
+
+  measure: sum_routing_cost_per_query {
+    label: "Sum of Routing Cost per Query"
+    group_label: "Cost"
+    type: sum
+    value_format: "$0.000"
+    sql: ${routing_cost}} ;;
+    description: "Sum Routing Cost per Query in USD"
+  }
+
+  measure: avg_answer_generation_cost_per_query {
+    label: "Average Answer Generation Cost per Query"
+    group_label: "Cost"
+    type: average
+    value_format: "$0.000"
+    sql: ${routing_cost} ;;
+    description: "Average Answer Generation Cost per Query in USD"
+  }
+
+  measure: sum_answer_generation_cost_per_query {
+    label: "Sum of Answer Generation Cost per Query"
+    group_label: "Cost"
+    type: sum
+    value_format: "$0.000"
+    sql: ${routing_cost}} ;;
+    description: "Sum Answer Generation Cost per Query in USD"
   }
 }
