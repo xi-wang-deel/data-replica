@@ -20,14 +20,11 @@ view: fact_deel_ai_conversations {
 #---DIMENSIONS---#
 ##################
 
-  dimension: answer {
-    type: string
-    sql: ${TABLE}."ANSWER" ;;
-    description: "Answer text"
-  }
+
 
   dimension: conversation_content_id {
     primary_key: yes
+    group_label: "Ids"
     type: string
     sql: ${TABLE}."CONVERSATION_CONTENT_ID" ;;
     description: "PK of the table"
@@ -35,42 +32,84 @@ view: fact_deel_ai_conversations {
 
   dimension: conversation_id {
     type: number
+    group_label: "Ids"
     sql: ${TABLE}."CONVERSATION_ID" ;;
     description: "Id for the conversation, link to the conversations table "
   }
 
+  dimension: user_id {
+    type: number
+    group_label: "Ids"
+    sql: ${TABLE}."USER_ID" ;;
+    description: "Id of the user who submits question"
+  }
+
+  dimension: organization_id {
+    type: number
+    group_label: "Ids"
+    sql: ${TABLE}.organization_id ;;
+    description: "Id of the organization"
+  }
+
+  dimension: question {
+    type: string
+    group_label: "Conversation content"
+    sql: ${TABLE}."QUESTION" ;;
+    description: "Question text"
+  }
+
+  dimension: answer {
+    type: string
+    group_label: "Conversation content"
+    sql: ${TABLE}."ANSWER" ;;
+    description: "Answer text"
+  }
+
   dimension: feedback {
     type: string
+    group_label: "Feedback info"
     sql: ${TABLE}."FEEDBACK" ;;
     description: "Feedback text"
   }
 
   dimension: feedback_score {
     type: number
+    group_label: "Feedback info"
     sql: ${TABLE}."FEEDBACK_SCORE" ;;
     description: "Score given for provided answer"
   }
 
+  dimension: feedback_group {
+    type: string
+    group_label: "Feedback info"
+    sql: ${TABLE}.feedback_group ;;
+    description: "feedback options: amazing, not_enough_details , irrelevant , no_answer"
+  }
+
   dimension: routing_cost {
     type: number
+    group_label: "Cost"
     sql: ${TABLE}.ROUTING_COST ;;
     description: "cost for routing the conversation answer"
   }
 
   dimension: answer_generation_cost {
     type: number
+    group_label: "Cost"
     sql: ${TABLE}.ANSWER_GENERATION_COST ;;
     description: "cost for generating the conversation answer"
   }
 
   dimension: cost_per_query {
     type: number
+    group_label: "Cost"
     sql: ${TABLE}."COST_PER_QUERY" ;;
     description: "Cost per query based on routing cost and answer_generation cost. The query refers to the conversation content (question/answer pair)."
   }
 
   dimension: gpt_type {
     type: string
+    group_label: "AI / Engine info"
     sql: ${TABLE}."GPT_TYPE" ;;
     description: "GPT type used to generate the answer. NULL if OpenAI was not used to generate the answer"
   }
@@ -87,22 +126,10 @@ view: fact_deel_ai_conversations {
     description: "Whether the question is answered"
   }
 
-  dimension: question {
-    type: string
-    sql: ${TABLE}."QUESTION" ;;
-    description: "Question text"
-  }
-
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
     description: "Status of the conversation"
-  }
-
-  dimension: user_id {
-    type: number
-    sql: ${TABLE}."USER_ID" ;;
-    description: "Id of the user who submits question"
   }
 
   dimension: user_type {
@@ -125,26 +152,16 @@ view: fact_deel_ai_conversations {
     description: "Yes if score is given"
   }
 
-  dimension: organization_id {
-    type: number
-    sql: ${TABLE}.organization_id ;;
-    description: "Id of the organization"
-  }
-
-  dimension: feedback_group {
-    type: string
-    sql: ${TABLE}.feedback_group ;;
-    description: "feedback options: amazing, not_enough_details , irrelevant , no_answer"
-  }
-
   dimension: ai_type {
     type: string
+    group_label: "AI / Engine info"
     sql: ${TABLE}.ai_type ;;
     description: "AI type to answer the question: default, follow_up, gpt, greeting, etc"
   }
 
   dimension: is_advanced {
     type: yesno
+    group_label: "AI / Engine info"
     sql: ${TABLE}.is_advanced ;;
     description: "Whether the user chose to use advanced ai model (gpt 4) and quick ai model (gpt 3.5)"
   }
@@ -178,13 +195,13 @@ view: fact_deel_ai_conversations {
   measure: count_question_answer_pair {
     type: count_distinct
     sql: ${conversation_content_id} ;;
-    description: "Count of question/answer"
+    description: "» Count of question/answer"
   }
 
   measure: count_conversation {
     type: count_distinct
     sql: ${conversation_id} ;;
-    description: "Count of conversations. 1 conversation can contain multiple questions/answers"
+    description: "» Count of conversations. 1 conversation can contain multiple questions/answers"
   }
 
   measure: count_unique_user {
