@@ -287,6 +287,12 @@ view: +dim_eor_contracts {
     end;;
   }
 
+  measure: avg_days_from_termination_requested_to_documents_confirmed {
+    group_label: "Termination details"
+    type: average
+    sql: ${days_termination_time_from_created_to_documents_confirmed} ;;
+  }
+
   measure: median_days_from_unenrollment_to_refund_sent_step {
     group_label: "Termination details"
     description: "Median days from benefits unernollment to deposit refund sent to client"

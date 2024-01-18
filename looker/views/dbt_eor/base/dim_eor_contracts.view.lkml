@@ -3397,11 +3397,13 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: termination_time_from_created_to_documents_confirmed {
+  dimension_group: termination_time_from_created_to_documents_confirmed {
     group_label: "Termination details"
-    type: number
-    sql: ${TABLE}.termination_time_from_created_to_documents_confirmed ;;
-    description: ""
+    type: duration
+    intervals: [hour, day]
+    sql_start: ${termination_created_at_time} ;;
+    sql_end: ${termination_documents_step__confirmed_at_time} ;;
+    description: "Time between request created and documents confirmed"
   }
 
   dimension: termination_confirmed_severance_amount {
