@@ -3552,6 +3552,14 @@ Flag indicating if benefit will cover dependents
 Type of contract e.g. gp/eor etc.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefits__coverage_start_at %}
+The time when the employee benefit coverage started.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__billing_ended_at %}
+The time when the employee benefit billing ended.
+{% enddocs %}
+
 # stg_deel_public__ba_contract_benefit_dependents
 
 {% docs  stg_deel_public__ba_contract_benefit_dependents__ba_contract_benefit_dependent_id %}

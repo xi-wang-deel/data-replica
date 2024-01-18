@@ -308,6 +308,15 @@ contracts_w_misclassification_signal as (
     group by 1
 ),
 
+contract_addons as (
+    select
+        contract_id,
+        product_type,
+        is_active
+    from {{ ref('int_contract_addon_activation_dates') }}
+    qualify row_number() over (partition by contract_id order by activated_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -425,6 +434,11 @@ final as (
         iff(salary_missing_seniority.job_title is not null, true, false) as is_only_missing_seniority,
         iff(salary_missing_jobtitle.seniority_level is not null, true, false) as is_only_missing_jobtitle,
         iff(ms.contract_id is not null, true, false) as has_misclassification_signal,
+        iff(addons.is_active and addons.product_type = 'nda', true, false) as has_nda_active,
+        iff(addons.is_active and addons.product_type = 'dpa', true, false) as has_dpa_active,
+        iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
+        iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
+        iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
 
         -- Dates
         contracts.signed_completion_date,
@@ -438,7 +452,6 @@ final as (
         start_date_buffer.start_date_buffer as eor_start_date_buffer,
 
         -- Timestamps
-
         contracts.first_sign,
         contracts.contractor_signed_at,
         contracts.client_signed_at,
@@ -456,7 +469,7 @@ final as (
         last_stat_change.last_status_updated_at,
         ms.latest_misclassification_signal_created_at,
 
-        -- Joins for dim_contracts, these fields are not surfaced in fact_contracts
+        -- Joins for dim_contracts
         -- Organizations
         org.name as company_name,
         org.legal_company_name_clean,
@@ -670,6 +683,8 @@ final as (
                 and contracts.contract_type in ('eor', 'employee')
         left join contracts_w_misclassification_signal as ms
             on contracts.contract_id = ms.contract_id
+        left join contract_addons as addons
+            on contracts.contract_id = addons.contract_id
 )
 
 select *
