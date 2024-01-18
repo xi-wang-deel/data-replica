@@ -503,6 +503,7 @@ final as (
             sow_effective_date
         ) as salary_effective_timezone,
         iff(salary_effective_timezone < actual_start_date, actual_start_date, salary_effective_timezone) as salary_effective_at,
+        ec.is_consultant_contract,
 
         -- MSA Data
         msa.msa_template_name,
@@ -875,6 +876,7 @@ select
     has_redline_request,
     is_early_invoice_enabled,
     is_hourly,
+    is_consultant_contract,
 
     -- Dates
     created_at,

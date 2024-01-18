@@ -435,6 +435,10 @@ models:
         description: |
           {{ doc("deel_public_eor_contracts__is_early_invoice_enabled") }}
 
+      - name: is_consultant_contract
+        description: |
+          {{ doc("deel_public_eor_contracts__is_consultant_contract") }}
+
       - name: is_ex_onhold
         description: |
           {{ doc("dim_eor_contracts__is_ex_onhold") }}

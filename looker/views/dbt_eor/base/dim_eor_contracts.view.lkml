@@ -894,6 +894,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: is_consultant_contract {
+    type: yesno
+    sql: ${TABLE}.IS_CONSULTANT_CONTRACT ;;
+    description: "Determines whether EOR is employed by Deel to provide consultancy services to the client."
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [

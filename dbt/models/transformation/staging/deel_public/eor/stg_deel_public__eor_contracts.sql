@@ -66,6 +66,7 @@ with final as (
         cancellation_message,
         is_employee_onboarding_delayed,
         is_early_invoice_enabled,
+        is_consultant_contract,
 
         --Health insurance enrollment dimensions
         healthallowance as health_allowance,
