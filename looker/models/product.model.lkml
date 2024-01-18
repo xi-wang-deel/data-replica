@@ -1040,6 +1040,13 @@ explore: contract {
       sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
     }
 
+    join: rpt_platform_product_adoption {
+      view_label: "SP Product Adoption"
+      type:  left_outer
+      relationship: one_to_many
+      sql_on:  ${dim_organization.organization_id} = ${rpt_platform_product_adoption.organization_id};;
+    }
+
   join: dim_profile {
     view_label: "SP Profile"
     type:  full_outer

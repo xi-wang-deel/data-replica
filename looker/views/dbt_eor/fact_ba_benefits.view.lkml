@@ -191,6 +191,7 @@ view: fact_ba_benefits {
   }
   dimension_group: ended {
     type: time
+    label: "Benefit Coverage End"
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."ENDED_AT" AS TIMESTAMP_NTZ) ;;
   }
@@ -201,8 +202,23 @@ view: fact_ba_benefits {
   }
   dimension_group: first_billing {
     type: time
+    label: "Benefit Billing Start"
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."FIRST_BILLING_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension_group: coverage_start {
+    type: time
+    label: "Benefit Coverage Start"
+    timeframes: [date, week, month]
+    sql: CAST(${TABLE}.coverage_start_at AS TIMESTAMP_NTZ) ;;
+    description: "The time when the employee benefit coverage started."
+  }
+  dimension_group: billing_ended {
+    type: time
+    label: "Benefit Billing End"
+    timeframes: [time, date, week, month]
+    sql: CAST(${TABLE}.billing_ended_at AS TIMESTAMP_NTZ) ;;
+    description: "The time when the employee benefit billing ended."
   }
   dimension: has_admin_benefit_change {
     description: "Whether the contract have an admin benefit change"

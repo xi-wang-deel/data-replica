@@ -239,6 +239,41 @@ view: fact_contracts_activity {
       description: "Hiring country"
     }
 
+    dimension: has_nda_active {
+      group_label: "Addon/Feature"
+      type: yesno
+      sql: ${TABLE}."HAS_NDA_ACTIVE" ;;
+      description: "Shows whether there is any ndas active related to this contract"
+    }
+
+    dimension: has_dpa_active {
+      group_label: "Addon/Feature"
+      type: yesno
+      sql: ${TABLE}."HAS_DPA_ACTIVE" ;;
+      description: "Shows whether there is any dpa active related to this contracte"
+    }
+
+    dimension: has_hofy_active {
+      group_label: "Addon/Feature"
+      type: yesno
+      sql: ${TABLE}."HAS_HOFY_ACTIVE" ;;
+      description: "TShows whether there is any hofy equipment active related to this contract"
+    }
+
+    dimension: has_travel_insurance_active {
+      group_label: "Addon/Feature"
+      type: yesno
+      sql: ${TABLE}."HAS_TRAVEL_INSURANCE_ACTIVE" ;;
+      description: "Shows whether there is any travel_insurance active related to this contract"
+    }
+
+    dimension: has_wewwork_active {
+      group_label: "Addon/Feature"
+      type: yesno
+      sql: ${TABLE}."HAS_WEWORK_ACTIVE" ;;
+      description: "Shows whether there is any wework access active related to this contract"
+    }
+
     dimension: employment_country {
       type: string
       group_label: "Contract Activity"

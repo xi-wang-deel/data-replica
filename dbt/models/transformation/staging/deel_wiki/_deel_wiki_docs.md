@@ -85,7 +85,7 @@ Whether the question is answered
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__is_advanced %}
-Whether the question is_advanced
+Whether the user chose to use advanced ai model (gpt 4) and quick ai model (gpt 3.5)
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__is_cached %}

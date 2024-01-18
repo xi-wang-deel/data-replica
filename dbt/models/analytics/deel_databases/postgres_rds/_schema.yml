@@ -2143,3 +2143,23 @@ models:
       - name: is_contract_payable_current_month
         description: |
             {{ doc("dim_contracts__is_contract_payable_current_month") }}
+
+      - name: has_nda_active
+        description: |
+          {{ doc("int_contracts__has_nda_active") }}
+
+      - name: has_dpa_active
+        description: |
+          {{ doc("int_contracts__has_dpa_active") }}
+
+      - name: has_hofy_active
+        description: |
+          {{ doc("int_contracts__has_hofy_active") }}
+
+      - name: has_travel_insurance_active
+        description: |
+          {{ doc("int_contracts__has_travel_insurance_active") }}
+
+      - name: has_wework_active
+        description: |
+          {{ doc("int_contracts__has_wework_active") }}

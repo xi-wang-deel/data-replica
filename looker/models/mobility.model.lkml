@@ -610,7 +610,7 @@ explore:  deel_mobility_visa_applicants {
 
       join: fact_eor_revenues {
         view_label: "REV EOR Contract Revenues"
-        type: left_outer
+        type: full_outer
         relationship: one_to_many
         sql_on: ${fact_eor_revenues.contract_id} = ${contract.contract_id} ;;
       }
