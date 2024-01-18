@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: front_deel
+    database: RAW
+    tables:
+      - name: attachment
+      - name: channel
+      - name: comment
+      - name: comment_mention
+      - name: contact
+      - name: contact_handle
+      - name: conversation
+      - name: conversation_inbox
+      - name: conversation_status_history
+      - name: conversation_tag
+      - name: conversation_tag_history
+      - name: fivetran_audit
+      - name: follower
+      - name: inbox
+      - name: inbox_channel
+      - name: message
+      - name: message_recipient
+      - name: rule
+      - name: rule_action
+      - name: tag
+      - name: team
+      - name: teammate
+      - name: team_inbox
+      - name: team_teammate

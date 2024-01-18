@@ -1,0 +1,35 @@
+version: 2
+
+models:
+
+  - name: stg_front_deel__team
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      Teams are known as Workspaces in the product. The API refers to the resources as Teams for historical reasons. Workspaces are a way to divide up your inboxes into separate spaces with their own workflows, analytics and resources such as tags or message templates. Teammates can be given access to one or more Workspaces.      
+      Front documentation link: https://dev.frontapp.com/reference/teams
+
+    columns:
+
+      - name: team_id
+        description: |
+          {{ doc("front_deel_team__team_id") }}
+        tests:
+          - not_null
+
+      - name: team_name
+        description: |
+          {{ doc("front_deel_team__team_name") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("front_deel_inbox__fivetran_synced") }}
+
+      - name: fivetran_deleted
+        description: |
+          {{ doc("front_deel_inbox__fivetran_deleted") }}
+

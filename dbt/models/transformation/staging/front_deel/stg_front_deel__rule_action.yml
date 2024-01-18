@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_front_deel__rule_action
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      Actions linked to each rule. 
+      Front documentation link: https://dev.frontapp.com/reference/rules
+
+    columns:
+
+      - name: rule_id
+        description: |
+          {{ doc("front_deel_rule__rule_id") }}
+        tests:
+          - not_null
+
+      - name: rule_action
+        description: |
+          {{ doc("front_deel_rule_action__rule_action") }}
+
+      - name: rule_index
+        description: |
+          {{ doc("front_deel_rule_action__rule_index") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("front_deel_inbox__fivetran_synced") }}
+
+      - name: fivetran_deleted
+        description: |
+          {{ doc("front_deel_inbox__fivetran_deleted") }}
+

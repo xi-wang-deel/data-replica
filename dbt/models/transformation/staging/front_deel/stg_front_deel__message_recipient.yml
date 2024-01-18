@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: stg_front_deel__message_recipient
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      List with all message recipients. 
+      Front documentation link: https://dev.frontapp.com/reference/messages
+
+    columns:
+
+      - name: message_id
+        description: |
+          {{ doc("front_deel_message__message_id") }}
+        tests:
+          - not_null
+
+      - name: contact_id
+        description: |
+          {{ doc("front_deel_message_recipient__contact_id") }}
+
+      - name: message_recipient_account
+        description: |
+          {{ doc("front_deel_message_recipient__message_recipient_account") }}
+
+      - name: message_recipient_role
+        description: |
+          {{ doc("front_deel_message_recipient__message_recipient_role") }}
+
+      - name: message_recipient_index
+        description: |
+          {{ doc("front_deel_message_recipient__message_recipient_index") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("front_deel_inbox__fivetran_synced") }}
+
