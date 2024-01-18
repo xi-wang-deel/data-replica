@@ -97,7 +97,7 @@ view: fact_payroll_entities_activity {
   }
 
   dimension_group: date {
-    description: "Calendar daateto identify acitve gp entity"
+    description: "Calendar date to identify active gp entity"
     label: "Date"
     type: time
     timeframes: [
