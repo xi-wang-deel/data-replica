@@ -111,7 +111,9 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         left join {{ ref('int_zendesk_support_deel__users') }} as zu
             on org.deel_work_email = zu.email
         left join {{ ref('stg_gainsight_deel__user') }} as gu
-            on org.deel_work_email = gu.email
+            on
+                org.deel_work_email = gu.email
+                and gu.is_active_user
         left join profile_contract as pc
             on org.deel_work_email = pc.work_email
 )
