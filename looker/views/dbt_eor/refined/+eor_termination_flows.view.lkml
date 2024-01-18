@@ -289,6 +289,7 @@ view: +dim_eor_contracts {
 
   measure: avg_days_from_termination_requested_to_documents_confirmed {
     group_label: "Termination details"
+    hidden: yes
     type: average
     sql: ${days_termination_time_from_created_to_documents_confirmed} ;;
   }
@@ -305,6 +306,7 @@ view: +dim_eor_contracts {
 
   measure: count_termination_general_duration_sla_breached {
     type: count_distinct
+    hidden: yes
     group_label: "Termination details"
     label: "Count terminations with general SLA breached (10d)"
     sql: ${termination_termination_id} ;;
@@ -314,6 +316,7 @@ view: +dim_eor_contracts {
 
   measure: count_termination_ex_duration_sla_breached {
     type: count_distinct
+    hidden: yes
     group_label: "Termination details"
     label: "Count terminations with HRX processing time SLA breached (72h)"
     sql: ${termination_termination_id} ;;
@@ -323,6 +326,7 @@ view: +dim_eor_contracts {
 
   measure: count_resignation_general_duration_sla_breached {
     type: count_distinct
+    hidden: yes
     group_label: "Termination details"
     label: "Count resignations with general SLA breached (5d)"
     sql: ${termination_termination_id} ;;
@@ -332,6 +336,7 @@ view: +dim_eor_contracts {
 
   measure: count_resignation_ex_duration_sla_breached {
     type: count_distinct
+    hidden: yes
     group_label: "Termination details"
     label: "Count resignations with HRX processing time SLA breached (48h)"
     sql: ${termination_termination_id} ;;
