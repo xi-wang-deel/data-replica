@@ -19,6 +19,52 @@ models:
           - unique
           - not_null
 
+      - name: date
+        description: |
+          {{ doc("int_contract_addon_daily__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_contract_addon_daily__is_month_last_day_or_now") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_contract_addon_activation_dates__product_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_contract_addon_daily__business_unit") }}
+
+      - name: product_type
+        description: |
+          {{ doc("int_contract_addon_activation_dates__product_type") }}
+
+      - name: service_type
+        description: |
+          {{ doc("int_contract_addon_activation_dates__service_type") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_contract_addon_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_contract_addon_activation_dates__deactivated_at") }}
+          
+
+
   - name: int_contract_migrations_daily
     description: |
       Data Owner: Analytics Engineering Team
