@@ -1,0 +1,252 @@
+version: 2
+
+models:
+
+  - name: dim_eor_healthcare_enrolments
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about health enrollments per contract, personal info required by provider and unisure columns. Each new enrollment (followed by status change) and unenrollment is captured.
+
+    columns:
+      - name: contract_id
+        description: "Contract ID."
+
+      - name: contract_oid
+        description: "Contract OID."
+
+      - name: health_plan_id
+        description: "ID of a health plan offered by a client."
+
+      - name: employment_country
+        description: "Country of the employment."
+
+      - name: eor_type
+        description: "Type of an EOR - deel, partner or affiliate."
+
+      - name: eor_name
+        description: "EOR (employer of record) name."
+
+      - name: company_name
+        description: "Client's company name."
+
+      - name: health_provider
+        description: "Health provider name."
+
+      - name: health_plan
+        description: "Health plan name."
+
+      - name: benefit_start_date
+        description: "Date when health benefit starts to be active."
+
+      - name: confirmed_benefit_end_date
+        description: "End Date of offered health benefit."
+
+      - name: is_insurer_list
+        description: "T/F - contract is on one of the statuses: 'in_progress', 'processing_payment', 'waiting_for_client_payment', 'completed', 'cancelled', 'user_cancelled'."
+
+      - name: status
+        description: "Enrollment status - active, inactive, terminated."
+
+      - name: employee_legal_name
+        description: "Employee's legal name."
+
+      - name: first_name
+        description: "Employee's first name."
+
+      - name: last_name
+        description: "Employee's last name."
+
+      - name: birth_date
+        description: "Employee's date of birth."
+
+      - name: street
+        description: "Employee's address - street."
+
+      - name: zip
+        description: "Employee's address - zip code."
+
+      - name: city
+        description: "Employee's address - city."
+
+      - name: employee_email
+        description: "Employee's email."
+
+      - name: phone_number
+        description: "Employee's phone number."
+
+      - name: job_title
+        description: "Employee's job title."
+
+      - name: gender
+        description: "Employee's gender."
+
+      - name: mother_maiden_name
+        description: "Employee's mother maiden name."
+
+      - name: employee_personal_id
+        description: "Employee's personal ID."
+
+      - name: social_security
+        description: "Employee's social security number."
+
+      - name: employment_type
+        description: "Employment type."
+
+      - name: currency
+        description: "Currency of a contract."
+
+      - name: salary
+        description: "Annual salary in contract's currency."
+
+      - name: salary_effective_at
+        description: "Salary effective date."
+
+      - name: working_province
+        description: "Employee's address - province."
+
+      - name: working_country
+        description: "Employee's address - country."
+
+      - name: legal_company_name_clean
+        description: "Legal client's company name."
+
+      - name: health_allowance
+        description: "Enrollment details section: Standard monthly client contribution in local currency."
+
+      - name: health_setting_cover_all
+        description: "Health benefit client's selection section: Cover 100%? - T/F"
+
+      - name: health_setting_cover_dependents
+        description: "Health benefit client's selection section: Cover dependent? - T/F"
+
+  - name: fact_eor_health_providers
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table links eor profiles with health providers.
+    columns:
+      - name: eor_id
+        description: "ID of an EOR."
+
+      - name: health_provider_id
+        description: "ID of a health provider."
+
+  - name: dim_health_plan
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains all health plans across all health plan groups from all providers.
+    columns:
+      - name: health_plan_id
+        description: "Unique ID of a health plan."
+        tests:
+          - unique
+          - not_null
+
+      - name: health_plan_group_id
+        description: "Health plan group ID."
+
+      - name: name
+        description: "Health plan name."
+
+      - name: price
+        description: "Health plan price."
+
+      - name: currency
+        description: "Price currency."
+
+      - name: index
+        description: "Health plan index number per group."
+
+      - name: is_enabled
+        description: "T/F - is enabled to use?"
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+  - name: dim_health_plan_groups
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about health plan groups.
+    columns:
+      - name: health_plan_group_id
+        description: "Unique health plan group ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: health_provider_id
+        description: "Health provider ID."
+
+      - name: name
+        description: "Group name."
+
+      - name: index
+        description: "Health group index number per provider."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+  - name: dim_health_provider
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about health providers.
+    columns:
+      - name: health_provider_id
+        description: "Unique health provider ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: "Health provider name."
+
+      - name: currency
+        description: "Currency of health plans."
+
+      - name: type
+        description: "Health plan type - PLAN, ALLOWANCE, TAXABLE_ALLOWANCE."
+
+      - name: ending_rule
+        description: "Health plan ending rule - INSTANTLY, END_OF_MONTH, AMOUNT_OF_DAYS."
+
+      - name: days_to_cancel
+        description: "Days to cancel health plan - applicable when ending_rule = AMOUNT_OF_DAYS."
+
+      - name: employee_editing_message
+        description: "Employee editing message."
+
+      - name: pricing_info_link
+        description: "Link to the pricing."
+
+      - name: home_page_url
+        description: "Health provider homepage."
+
+      - name: client_info_banner
+        description: "Client info banner."
+
+      - name: is_fixed_price
+        description: "T/F - is a health plan price fixed?"
+
+      - name: is_unisure
+        description: "T/F - is Unisure?"
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."

@@ -137,7 +137,7 @@ final as (
         iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
         insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
         hiar.date_month,
-        coalesce(hprov.name, bp.name) as health_provider_name
+        bp.name as health_provider_name
         -- Elijah removed the revenue_premium_share_usd logic from this model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
     from invoice_data as inv
         inner join {{ ref('stg_deel_public__contract') }} as c
@@ -154,12 +154,6 @@ final as (
             on
                 inv.contract_id = hiar.contract_id
                 and hiar.date_month = date_trunc(month, inv.invoice_issued_at)
-        left join {{ ref('dim_health_plan') }} as hp
-            on hiar.employee_selected_health_plan_id = hp.health_plan_id
-        left join {{ ref('dim_health_plan_groups') }} as hpg
-            on hp.health_plan_group_id = hpg.health_plan_group_id
-        left join {{ ref('dim_health_provider') }} as hprov
-            on hpg.health_provider_id = hprov.health_provider_id
         left join {{ ref('dim_provider_plans') }} as pp
             on hiar.employee_selected_health_plan_id = pp.provider_plan_id
         left join {{ ref('dim_benefit_providers') }} as bp
