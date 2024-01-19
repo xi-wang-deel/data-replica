@@ -50,7 +50,9 @@ final as (
         left join gp_integrations as gi
             on le.legal_entity_id = gi.legal_entity_id
         left join {{ ref('stg_deel_public__legal_entity_settings') }} as les
-            on le.legal_entity_id = les.legal_entity_id
+            on
+                le.legal_entity_id = les.legal_entity_id
+                and les.key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS' -- add filter to avoid duplicates, a second key value was added on 1/16/24
 )
 
 select *

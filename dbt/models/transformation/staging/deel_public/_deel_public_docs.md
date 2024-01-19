@@ -2563,6 +2563,10 @@ Old termination field
 {% docs deel_public_eor_contracts__resignation_letter_signed_at %}
 {% enddocs %}
 
+{% docs deel_public_eor_contracts__refunded_off_platform_at %}
+Timestamp when deposit was refunded off platform
+{% enddocs %}
+
 
 # stg_deel_public__abandoned_contracts
 

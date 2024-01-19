@@ -274,7 +274,10 @@ models:
         - name: line_item_last_modified_at
           description: |
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}
-    
+
+        - name: first_invoice_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}   
 
     - name: salesforce_opportunities
       description: |
@@ -387,6 +390,9 @@ models:
           description: |
             {{ doc("salesforce_opportunities__opportunity_sdr_owner_id_opportunity_creation") }}
 
+        - name: first_invoice_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}  
 
     - name: tmp_salesforce_activities
       description: |

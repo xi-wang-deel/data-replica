@@ -76,6 +76,7 @@ payroll_events as (
 final as (
     select
         --IDS
+        {{ dbt_utils.generate_surrogate_key(['ttc.contract_oid', 's.shift_id', 'pe.payroll_event_id']) }} as deel_time_tracking_id,
         ttc.contract_oid,
         ttc.employee_contract_id,
         ttc.client_profile_id,
@@ -123,17 +124,8 @@ final as (
         left join payroll_events as pe
             on ttc.contract_oid = pe.contract_oid
     where
-        s.shift_start_at::date >= pe.cycle_start_date
-        and s.shift_end_at::date <= pe.cycle_end_date
-
-        and ( -- filter to remove a record causing a duplicated on 12/19/2023 -- Todo: revisit cause of dupe and remodel as needed
-            ttc.contract_oid = '3pgyp42'
-            and pe.payroll_event_id = 'clqc4su3809v5tt01yoq6rx0n'
-        ) = false
-        and ( -- filter to remove a record causing a duplicated on 01/11/2024 -- Todo: revisit cause of dupe and remodel as needed
-            ttc.contract_oid = 'm97x86r'
-            and pe.payroll_event_id = 'clr9fa6xa00xlx701syo7gy8m'
-        ) = false
+        s.shift_start_at::date >= pe.cycle_start_date --noqa: CV11
+        and s.shift_end_at::date <= pe.cycle_end_date --noqa: CV11
 )
 
 select *

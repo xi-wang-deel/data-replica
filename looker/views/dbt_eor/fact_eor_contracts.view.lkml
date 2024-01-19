@@ -176,7 +176,7 @@ view: fact_eor_contracts {
       quarter,
       year
     ]
-    sql: coalesce(${eor_termination_flows.end_date_raw}, ${end_raw}) ;;
+    sql: coalesce(${dim_eor_contracts.termination_end_date_raw}, ${end_raw}) ;;
   }
 
   dimension_group: duration_from_start_to_end_date_or_now {
@@ -228,9 +228,9 @@ view: fact_eor_contracts {
       date,
     ]
     sql: case
-          when ${eor_termination_flows.status} = 'CANCELLED' then null
-          when ${end_raw} < current_date() then coalesce(${eor_termination_flows.end_date_raw}, ${end_raw})
-          else coalesce(${eor_termination_flows.end_date_raw}, ${contract.completed_at_time})
+          when ${dim_eor_contracts.termination_status} = 'CANCELLED' then null
+          when ${end_raw} < current_date() then coalesce(${dim_eor_contracts.termination_end_date_raw}, ${end_raw})
+          else coalesce(${dim_eor_contracts.termination_end_date_raw}, ${contract.completed_at_time})
         end
         ;;
   }
@@ -1831,7 +1831,7 @@ dimension: is_quote_sitting {
   dimension: is_termination_solved {
     type: yesno
     label: "Is Terminated"
-    sql:  case when ${eor_termination_flows.status} = 'COMPLETED'
+    sql:  case when ${dim_eor_contracts.termination_status} = 'COMPLETED'
       then true else false  end;;
   }
 

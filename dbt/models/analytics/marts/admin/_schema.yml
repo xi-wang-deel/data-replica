@@ -343,12 +343,11 @@ models:
       - name: max_login_at
         description: |
           {{ doc("stg_looker_deel_users__max_login_at") }}
+
   - name: fact_airflow_runs
     description:  |
       Data Owner: Analytics Engineering Team
-      
-      Slack Channel ID: 
-        
+              
       Model Description: This model will output a row per dag run and error message. We can utilize this table to role up daily metrics per dag run.
     columns:
       - name: unique_key
@@ -360,9 +359,7 @@ models:
   - name: airflow_runs_daily
     description:  |
       Data Owner: Analytics Engineering Team
-      
-      Slack Channel ID: 
-        
+              
       Model Description: This model aggregates our airflow run data to show counts by DAG by day. For each day we will provide the summary report for DAG runs and their performance.
     columns:
       - name: unique_key
@@ -374,6 +371,7 @@ models:
   - name: snowflake_account_usage_daily
     description: |
       Data Owner: Analytics Engineering Team
+      
       This model is designed to output a row per day.
       The columns show remaining credit balance, daily credit usage, and daily spend across various categories.
     columns:
@@ -386,8 +384,35 @@ models:
   - name: snowflake_warehouse_usage_daily
     description: |
       Data Owner: Analytics Engineering Team
+      
       This model is designed to output a row per day per warehouse.
       The columns show credit usage and computed spend across warehouses.
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fivetran_destination_usage_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model will output usage metrics per month for our Fivetran connection. 
+      The granularity for this table is Fivetran destinations and month.
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
+  - name: fivetran_table_usage_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model will output usage metrics per month and table for our Fivetran connection. 
+      The granularity for this table is a Fivetran table and month.
     columns:
       - name: unique_key
         description: "Unique key"

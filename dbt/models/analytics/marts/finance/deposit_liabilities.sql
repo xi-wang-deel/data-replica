@@ -42,7 +42,8 @@ eor as (
         deposit_currency,
         invoice_amount,
         transaction_type,
-        transacted_date
+        transacted_date,
+        is_contract_refunded_off_platform
     from {{ ref('int_eor_deposit_liabilities') }}
 ),
 
@@ -62,7 +63,8 @@ shield as (
         deposit_currency,
         invoice_amount,
         transaction_type,
-        transacted_date
+        transacted_date,
+        false as is_contract_refunded_off_platform
     from {{ ref('int_shield_deposit_liabilities') }}
 ),
 
@@ -82,7 +84,8 @@ gp as (
         deposit_currency,
         invoice_amount,
         transaction_type,
-        transacted_date
+        transacted_date,
+        null as is_contract_refunded_off_platform
     from {{ ref('int_gp_deposit_liabilities') }}
 ),
 
@@ -126,6 +129,7 @@ final as (
         round((u.invoice_amount / fx.fx_rate), 2) as invoice_amount_usd_todays_fx_rate,
         fx.fx_rate,
         -- Booleans
+        u.is_contract_refunded_off_platform,
 
         -- Dates
         u.transacted_date

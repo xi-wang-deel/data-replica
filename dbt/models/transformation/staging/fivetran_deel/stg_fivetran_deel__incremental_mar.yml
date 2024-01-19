@@ -5,4 +5,4 @@ models:
     description: |
       Data Owner: Analytics Engineering Team
 
-      This model is for 
+      This model is for staging data from our fivetran_log.incremental_mar source.

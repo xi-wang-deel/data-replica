@@ -1,0 +1,283 @@
+view: fact_deel_ai_conversations {
+  sql_table_name: "DBT_DEEL_AI"."FACT_DEEL_AI_CONVERSATIONS" ;;
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Marco Mong
+## Created date: 2024-01-12
+## Updated date: 2024-01-18
+## Description: This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations.
+
+############
+#---SETS---#
+############
+
+#{
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+
+
+  dimension: conversation_content_id {
+    primary_key: yes
+    group_label: "Ids"
+    type: string
+    sql: ${TABLE}."CONVERSATION_CONTENT_ID" ;;
+    description: "PK of the table"
+  }
+
+  dimension: conversation_id {
+    type: number
+    group_label: "Ids"
+    sql: ${TABLE}."CONVERSATION_ID" ;;
+    description: "Id for the conversation, link to the conversations table "
+  }
+
+  dimension: user_id {
+    type: number
+    group_label: "Ids"
+    sql: ${TABLE}."USER_ID" ;;
+    description: "Id of the user who submits question"
+  }
+
+  dimension: organization_id {
+    type: number
+    group_label: "Ids"
+    sql: ${TABLE}.organization_id ;;
+    description: "Id of the organization"
+  }
+
+  dimension: question {
+    type: string
+    group_label: "Conversation content"
+    sql: ${TABLE}."QUESTION" ;;
+    description: "Question text"
+  }
+
+  dimension: answer {
+    type: string
+    group_label: "Conversation content"
+    sql: ${TABLE}."ANSWER" ;;
+    description: "Answer text"
+  }
+
+  dimension: feedback {
+    type: string
+    group_label: "Feedback info"
+    sql: ${TABLE}."FEEDBACK" ;;
+    description: "Feedback text"
+  }
+
+  dimension: feedback_score {
+    type: number
+    group_label: "Feedback info"
+    sql: ${TABLE}."FEEDBACK_SCORE" ;;
+    description: "Score given for provided answer"
+  }
+
+  dimension: feedback_group {
+    type: string
+    group_label: "Feedback info"
+    sql: ${TABLE}.feedback_group ;;
+    description: "feedback options: amazing, not_enough_details , irrelevant , no_answer"
+  }
+
+  dimension: routing_cost {
+    type: number
+    group_label: "Cost"
+    sql: ${TABLE}.ROUTING_COST ;;
+    description: "cost for routing the conversation answer"
+  }
+
+  dimension: answer_generation_cost {
+    type: number
+    group_label: "Cost"
+    sql: ${TABLE}.ANSWER_GENERATION_COST ;;
+    description: "cost for generating the conversation answer"
+  }
+
+  dimension: cost_per_query {
+    type: number
+    group_label: "Cost"
+    sql: ${TABLE}."COST_PER_QUERY" ;;
+    description: "Cost per query based on routing cost and answer_generation cost. The query refers to the conversation content (question/answer pair)."
+  }
+
+  dimension: gpt_type {
+    type: string
+    group_label: "AI / Engine info"
+    sql: ${TABLE}."GPT_TYPE" ;;
+    description: "GPT type used to generate the answer. NULL if OpenAI was not used to generate the answer"
+  }
+
+  dimension: is_reviewed {
+    type: yesno
+    sql: ${TABLE}."IS_REVIEWED" ;;
+    description: "Whether the feedback is reviewed"
+  }
+
+  dimension: is_answered {
+    type: yesno
+    sql: ${TABLE}."IS_ANSWERED" ;;
+    description: "Whether the question is answered"
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+    description: "Status of the conversation"
+  }
+
+  dimension: user_type {
+    type: string
+    sql: ${TABLE}."USER_TYPE" ;;
+    description: " User type of who submits question"
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."CREATED_AT" ;;
+    description: " created timestamp of the question"
+  }
+
+  dimension: is_score_given_flag  {
+    type: yesno
+    hidden: yes
+    sql: ${feedback_score} >= 1  ;;
+    description: "Yes if score is given"
+  }
+
+  dimension: ai_type {
+    type: string
+    group_label: "AI / Engine info"
+    sql: ${TABLE}.ai_type ;;
+    description: "AI type to answer the question: default, follow_up, gpt, greeting, etc"
+  }
+
+  dimension: is_advanced {
+    type: yesno
+    group_label: "AI / Engine info"
+    sql: ${TABLE}.is_advanced ;;
+    description: "Whether the user chose to use advanced ai model (gpt 4) and quick ai model (gpt 3.5)"
+  }
+
+  dimension: is_cached {
+    type: yesno
+    sql: ${TABLE}.is_cached ;;
+    description: "Whether the question is cached and has been asked before"
+  }
+
+  dimension_group: slack_message_sent_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.slack_message_sent_at ;;
+    description: "Timestamp when the slack message is sent"
+  }
+
+
+#################
+#--- MEASURES ---#
+#################
+
+  measure: count_question_answer_pair {
+    type: count_distinct
+    sql: ${conversation_content_id} ;;
+    description: "» Count of question/answer"
+  }
+
+  measure: count_conversation {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    description: "» Count of conversations. 1 conversation can contain multiple questions/answers"
+  }
+
+  measure: count_unique_user {
+    type: count_distinct
+    group_label: "User"
+    sql: ${user_id}  ;;
+    description: "Count of unique user_id"
+  }
+
+  measure: count_unique_organization {
+    type: count_distinct
+    group_label: "User"
+    sql: ${organization_id}  ;;
+    description: "Count of unique organizations. Only Deel users (clients) have associated organizations"
+  }
+
+  measure: avg_feedback_score {
+    label: "Avg Feedback Score"
+    type: average
+    value_format: "0.0"
+    filters: [is_score_given_flag: "yes"]
+    sql: ${feedback_score} ;;
+    description: "Average / Mean feedback score"
+  }
+
+  measure: avg_cost_per_query {
+    label: "» Average Cost per Query"
+    group_label: "Cost"
+    type: average
+    value_format: "$0.000"
+    sql: ${cost_per_query} ;;
+    description: "Average Cost per Query in USD"
+  }
+
+  measure: sum_cost_per_query {
+    label: "» Sum of Cost per Query"
+    group_label: "Cost"
+    type: sum
+    value_format: "$0.000"
+    sql: ${cost_per_query} ;;
+    description: "Sum Cost per Query in USD"
+  }
+
+  measure: avg_routing_cost_per_query {
+    label: "Average Routing Cost per Query"
+    group_label: "Cost"
+    type: average
+    value_format: "$0.000"
+    sql: ${routing_cost} ;;
+    description: "Average Routing Cost per Query in USD"
+  }
+
+  measure: sum_routing_cost_per_query {
+    label: "Sum of Routing Cost per Query"
+    group_label: "Cost"
+    type: sum
+    value_format: "$0.000"
+    sql: ${routing_cost}} ;;
+    description: "Sum Routing Cost per Query in USD"
+  }
+
+  measure: avg_answer_generation_cost_per_query {
+    label: "Average Answer Generation Cost per Query"
+    group_label: "Cost"
+    type: average
+    value_format: "$0.000"
+    sql: ${answer_generation_cost} ;;
+    description: "Average Answer Generation Cost per Query in USD"
+  }
+
+  measure: sum_answer_generation_cost_per_query {
+    label: "Sum of Answer Generation Cost per Query"
+    group_label: "Cost"
+    type: sum
+    value_format: "$0.000"
+    sql: ${answer_generation_cost} ;;
+    description: "Sum Answer Generation Cost per Query in USD"
+  }
+}

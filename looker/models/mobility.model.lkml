@@ -691,16 +691,6 @@ explore:  deel_mobility_visa_applicants {
         fields: [start_date_raw]
       }
 
-      join: eor_termination_flows {
-        from: eor_termination_flows
-        view_label: "EOR SP Termination Flows - To be deprecated"
-        type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_termination_flows.eor_contract_id}
-          and ${eor_termination_flows.status} != 'CANCELLED' ;;
-        relationship: one_to_many
-        fields: [status, end_date_time]
-      }
-
       join: dim_eor_contracts {
         from: dim_eor_contracts
         view_label: "EOR SP Termination Flows"
