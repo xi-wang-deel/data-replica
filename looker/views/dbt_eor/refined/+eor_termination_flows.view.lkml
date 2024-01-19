@@ -476,7 +476,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step HRX review is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."EX_REVIEW_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_EX_REVIEW_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -485,7 +485,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step CSM review is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."CSM_REVIEW_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_CSM_REVIEW_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -494,7 +494,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step legal review is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."LEGAL_REVIEW_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_LEGAL_REVIEW_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -503,7 +503,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step legal review is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."END_DETAILS_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_END_DETAILS_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -512,7 +512,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step offboarding payments is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."OFFBOARDING_PAYMENTS_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_OFFBOARDING_PAYMENTS_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -521,7 +521,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step documents is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."DOCUMENTS_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_DOCUMENTS_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -530,7 +530,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step unenrollment is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."UNENROLLMENT_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_UNENROLLMENT_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -539,7 +539,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step offcycle invoice is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."OFFCYCLE_INVOICE_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_OFFCYCLE_INVOICE_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -548,7 +548,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step fee and adjustments is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."FEE_AND_ADJUSTMENTS_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_FEE_AND_ADJUSTMENTS_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -557,7 +557,7 @@ view: +dim_eor_contracts {
     label: "Avg hours to step deposit refund is completed"
     group_label: "Termination details"
     value_format_name: duration_hours
-    sql: ${TABLE}."DEPOSIT_HOURS_TO_CONFIRMED" ;;
+    sql: ${TABLE}."TERMINATION_DEPOSIT_HOURS_TO_CONFIRMED" ;;
     drill_fields: [detail*]
   }
 
@@ -566,7 +566,7 @@ view: +dim_eor_contracts {
     label: "Avg days of offboarding process - ongoing or completed"
     group_label: "Termination details"
     value_format_name: duration_days
-    sql: datediff(hour, ${created_at_time}, ${termination_deposit_refund_step__confirmed_at_time}time}) / 24;;
+    sql: datediff(hour, ${created_at_time}, ${termination_deposit_refund_step__confirmed_at_time}) / 24;;
     drill_fields: [detail*]
   }
 
