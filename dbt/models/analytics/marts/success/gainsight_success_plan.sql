@@ -33,6 +33,7 @@ final as (
 
         -- Strings
         success_plan.success_plan_name,
+        success_plan.success_plan_country,
         success_plan_type.picklist_name as success_plan_type,
         success_plan_status.picklist_name as success_plan_status,
 
@@ -43,6 +44,7 @@ final as (
         success_plan.open_task_count,
         success_plan.total_objective_count,
         success_plan.closed_task_count,
+        success_plan.count_gp_employees_onboarded,
 
         -- Booleans
         success_plan.is_overdue,
@@ -51,6 +53,7 @@ final as (
         success_plan.start_date,
         success_plan.due_date,
         success_plan.created_date,
+        success_plan.actual_go_live_date,
 
         -- Timestamps
         success_plan.created_at,

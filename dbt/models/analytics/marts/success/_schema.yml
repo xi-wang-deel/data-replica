@@ -1540,6 +1540,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_won_objective_count") }}
 
+      - name: count_gp_employees_onboarded
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__count_gp_employees_onboarded") }}   
+
       - name: is_overdue
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
@@ -1556,6 +1560,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
 
+      - name: success_plan_country
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_country") }}
+
       - name: total_objective_count
         description: |
           {{ doc("stg_gainsight_deel__success_plan__total_objective_count") }}
@@ -1567,6 +1575,10 @@ models:
       - name: created_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: actual_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__actual_go_live_date") }}
 
       - name: due_date
         description: |
