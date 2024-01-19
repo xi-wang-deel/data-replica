@@ -3126,6 +3126,7 @@ view: dim_eor_contracts {
 
   dimension: termination_requester_id {
     group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_requester_id ;;
     description: ""
@@ -3133,6 +3134,7 @@ view: dim_eor_contracts {
 
   dimension: termination_ex_assignee_id {
     group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_ex_assignee_id ;;
     description: ""
@@ -3140,6 +3142,7 @@ view: dim_eor_contracts {
 
   dimension: termination_old_termination_id {
     group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_old_termination_id ;;
     description: ""
@@ -3147,6 +3150,7 @@ view: dim_eor_contracts {
 
   dimension: termination_xstate_template_id {
     group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_xstate_template_id ;;
     description: ""
@@ -3154,6 +3158,7 @@ view: dim_eor_contracts {
 
   dimension: termination_resignation_template_id {
     group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_resignation_template_id ;;
     description: ""
@@ -3161,6 +3166,7 @@ view: dim_eor_contracts {
 
   dimension: termination_prm_status {
     group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_prm_status ;;
     description: ""
@@ -3168,6 +3174,7 @@ view: dim_eor_contracts {
 
   dimension: termination_severance_state {
     group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_severance_state ;;
     description: ""
@@ -3182,6 +3189,7 @@ view: dim_eor_contracts {
 
   dimension: termination_pto_state {
     group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_pto_state ;;
     description: ""
@@ -3196,6 +3204,7 @@ view: dim_eor_contracts {
 
   dimension: termination_triggered_by {
     group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_triggered_by ;;
     description: ""
@@ -3357,6 +3366,7 @@ view: dim_eor_contracts {
 
   dimension: termination_severance_amount {
     group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_severance_amount ;;
     description: ""
@@ -3364,6 +3374,7 @@ view: dim_eor_contracts {
 
   dimension: termination_pto_amount {
     group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_pto_amount ;;
     description: ""
@@ -3378,6 +3389,7 @@ view: dim_eor_contracts {
 
   dimension: termination_time_off_used_in_days {
     group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_time_off_used_in_days ;;
     description: ""
@@ -3397,11 +3409,13 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: termination_time_from_created_to_documents_confirmed {
+  dimension_group: termination_time_from_created_to_documents_confirmed {
     group_label: "Termination details"
-    type: number
-    sql: ${TABLE}.termination_time_from_created_to_documents_confirmed ;;
-    description: ""
+    type: duration
+    intervals: [hour, day]
+    sql_start: ${termination_created_at_time} ;;
+    sql_end: ${termination_documents_step__confirmed_at_time} ;;
+    description: "Time between request created and documents confirmed"
   }
 
   dimension: termination_confirmed_severance_amount {
@@ -3532,6 +3546,7 @@ view: dim_eor_contracts {
 
   dimension: termination_is_sensitive {
     group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_is_sensitive ;;
     description: ""
@@ -3546,6 +3561,7 @@ view: dim_eor_contracts {
 
   dimension: termination_ex_review_step__is_csm_input_required {
     group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_ex_review_step__is_csm_input_required ;;
     description: ""
@@ -3553,6 +3569,7 @@ view: dim_eor_contracts {
 
   dimension: termination_ex_review_step__is_legal_input_required {
     group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_ex_review_step__is_legal_input_required ;;
     description: ""
@@ -3567,6 +3584,7 @@ view: dim_eor_contracts {
 
   dimension: termination_is_migrated {
     group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_is_migrated ;;
     description: ""
@@ -3581,6 +3599,7 @@ view: dim_eor_contracts {
 
   dimension: termination_has_client_provided_consent_to_get_hired {
     group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_has_client_provided_consent_to_get_hired ;;
     description: ""
