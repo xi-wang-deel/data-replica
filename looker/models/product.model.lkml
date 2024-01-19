@@ -10,6 +10,7 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
+include: "../views/dbt_product/deel_ai/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
@@ -1309,6 +1310,11 @@ explore: fact_deel_ai_users_activity {
     view_label: "Deel AI Users Activity"
 }
 
+explore: fact_deel_ai_conversations {
+  label: "Deel AI conversations"
+  view_label: "Deel AI conversations"
+  description: "This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations"
+}
 
 # VALUE FORMATS
 
