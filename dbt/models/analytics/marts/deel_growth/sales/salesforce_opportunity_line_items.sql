@@ -25,6 +25,9 @@ with final as (
         oli.line_item_unit_price,
         oli.line_item_list_price,
 
+        -- Dates
+        oli.first_invoice_date,
+
         -- Timestamps
         oli.line_item_created_at,
         oli.line_item_last_modified_at
