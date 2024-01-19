@@ -38,7 +38,7 @@ with final as (
         start_date::date as start_date,
         due_date::date as due_date,
         created_date::date as created_date,
-        actual_go_live_date_gc ::date as actual_go_live_date,
+        actual_go_live_date_gc::date as actual_go_live_date,
 
 
         -- Timestamps
