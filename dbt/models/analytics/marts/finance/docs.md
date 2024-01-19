@@ -613,6 +613,14 @@ date timestamp of transaction payout
 "deposit of refund"
 {% enddocs %}
 
+{% docs deposit_liabilities__is_contract_refunded_off_platform %}
+Whether or not the contract for the given deposit/refund was refunded off platform.
+
+We currently only evaluate if EOR contracts are refunded off platform.
+Shield contracts are not refunded off platform.
+GP are refunded off platform, but we have plans to refund on platform. Thus, this field is `null` for GP to indicate the flag is not definitive.
+{% enddocs %}
+
 {% docs deposit_liabilities__type %}
 "this will be helpful for downstream models - set to GP for all EOR related deposits and refunds"
 {% enddocs %}

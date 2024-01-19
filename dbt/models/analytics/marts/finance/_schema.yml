@@ -934,6 +934,10 @@ models:
         description: |
           {{ doc("deposit_liabilities__transacted_date") }}
 
+      - name: is_contract_refunded_off_platform
+        description: |
+          {{ doc("deposit_liabilities__is_contract_refunded_off_platform") }}
+
       - name: organization_id
         description: |
           {{ doc("int_shield_deposit_liabilities__organization_id") }}

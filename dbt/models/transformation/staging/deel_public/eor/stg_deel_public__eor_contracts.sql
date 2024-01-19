@@ -84,7 +84,8 @@ with final as (
 
         iff(was_migrated_to_gp = true, coalesce(migrated_at, updatedat), null) as migrated_to_gp_at,
         createdat as created_at,
-        updatedat as updated_at
+        updatedat as updated_at,
+        refunded_off_platform_at
 
     from {{ source('deel_public', 'eorcontracts') }}
     where _fivetran_deleted = false
