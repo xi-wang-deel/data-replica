@@ -112,6 +112,10 @@ explore: snowflake_account_usage_daily {}
 
 explore: snowflake_warehouse_usage_daily {}
 
+explore: fivetran_destination_usage_monthly {}
+
+explore: fivetran_table_usage_monthly {}
+
 explore: airflow_runs_daily {}
 
 named_value_format: currency_value_format {
