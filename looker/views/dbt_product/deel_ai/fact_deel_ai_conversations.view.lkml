@@ -268,7 +268,7 @@ view: fact_deel_ai_conversations {
     group_label: "Cost"
     type: average
     value_format: "$0.000"
-    sql: ${routing_cost} ;;
+    sql: ${answer_generation_cost} ;;
     description: "Average Answer Generation Cost per Query in USD"
   }
 
@@ -277,7 +277,7 @@ view: fact_deel_ai_conversations {
     group_label: "Cost"
     type: sum
     value_format: "$0.000"
-    sql: ${routing_cost}} ;;
+    sql: ${answer_generation_cost} ;;
     description: "Sum Answer Generation Cost per Query in USD"
   }
 }
