@@ -16,7 +16,7 @@
 with salesforce_users as (
     select *
     from {{ ref('int_salesforce_users_daily') }}
-    where partition_date = current_date - 1
+    where partition_date = max_partition_date
 ),
 
 

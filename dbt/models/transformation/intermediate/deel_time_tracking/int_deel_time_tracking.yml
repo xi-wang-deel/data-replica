@@ -11,6 +11,13 @@ models:
       Table storing transformed Deel Time Tracking Data.
 
     columns:
+      - name: deel_time_tracking_id
+        description: |
+          {{ doc("int_deel_time_tracking__deel_time_tracking_id") }}
+        tests:
+          - unique
+          - not_null
+
       - name: contract_oid
         description: |
           {{ doc("int_deel_time_tracking__contract_oid") }}
@@ -20,9 +27,6 @@ models:
       - name: shift_id
         description: |
           {{ doc("int_deel_time_tracking__shift_id") }}
-        tests:
-          - unique
-          - not_null
 
       - name: employee_contract_id
         description: |

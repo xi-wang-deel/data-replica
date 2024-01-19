@@ -7,12 +7,12 @@ models:
     columns:
       - name: integration_base_id
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_base_id") }}'
-
-      - name: integration_uuid
-        description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
         tests:
           - unique
           - not_null
+
+      - name: integration_uuid
+        description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
 
       - name: organization_uuid
         description: '{{ doc("deel_public_organization__organization_uuid") }}'

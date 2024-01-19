@@ -218,7 +218,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
-        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod
+        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
+        sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201
 
     from
         zd_tickets_tag as tg
@@ -975,6 +976,7 @@ from
         on t.ticket_id = fef.ticket_id
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
+where tg.tags_sunshine_error1201 = 0
 
 
 

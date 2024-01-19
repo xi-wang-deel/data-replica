@@ -967,7 +967,7 @@ explore: tax_form_summaries {
   join: contracts {
     from: fact_contracts
     type: left_outer
-    fields: [contracts.is_shielded]
+    fields: [contracts.is_shielded, contracts.csm, contracts.csm_email]
     relationship: many_to_one
     sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
   }
@@ -1039,6 +1039,13 @@ explore: contract {
       type:  left_outer
       relationship: one_to_many
       sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+    }
+
+    join: rpt_platform_product_adoption {
+      view_label: "SP Product Adoption"
+      type:  left_outer
+      relationship: one_to_many
+      sql_on:  ${dim_organization.organization_id} = ${rpt_platform_product_adoption.organization_id};;
     }
 
   join: dim_profile {
