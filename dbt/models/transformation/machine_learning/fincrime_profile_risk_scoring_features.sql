@@ -34,10 +34,10 @@ with country_info as (
 -- Deel advance
 advances_historical_overdue_info as (
     select
-        profile_id,
-        count(distinct advance_id) as num_of_overdue_advances
+        profileid as profile_id,
+        count(distinct id) as num_of_overdue_advances
     from
-        {{ ref('advances_snapshot') }}
+        {{ ref('deel_public__advances_snapshot') }}
     where
         status = 'overdue'
     group by

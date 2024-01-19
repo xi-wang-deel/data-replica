@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'zavyy',
-    tags = ['daily', 'zavyy']
+    tags = ['zavyy']
 ) }}
 
 -- Description:

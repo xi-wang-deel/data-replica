@@ -16,6 +16,7 @@ with opportunities as (
 opportunity_line_items as (
     select
         opportunity_id,
+        min(first_invoice_date) as first_invoice_date,
         -- note: MAX on booleans will result in True if one of the rows have a True value, False otherwise
         max(product_code like 'GP%') as has_gp,
         sum(case when product_code = 'IC' then line_item_quantity end) as ic_quantity,
@@ -124,6 +125,7 @@ select
         when opportunities.stage_name = 'Closed Won'
             then opportunities.opportunity_close_date
     end as closed_won_date,
+    opportunity_line_items.first_invoice_date,
 
     -- Timestamps
     opportunities.opportunity_created_at

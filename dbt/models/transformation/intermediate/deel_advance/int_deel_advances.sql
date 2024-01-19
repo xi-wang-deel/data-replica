@@ -55,10 +55,10 @@ revenue as (
 
 advance_timestamps as (
     select
-        advance_id,
-        min(case when status = 'overdue' then updated_at end) as first_overdue_at, -- This is redundant, since we have due_date already. but we want to track the overdue status...
-        min(case when status = 'paid' then settled_at end) as first_settled_at
-    from {{ ref('advances_snapshot') }}
+        id as advance_id,
+        min(case when status = 'overdue' then updatedat end) as first_overdue_at, -- This is redundant, since we have due_date already. but we want to track the overdue status...
+        min(case when status = 'paid' then settledat end) as first_settled_at
+    from {{ ref('deel_public__advances_snapshot') }}
     group by 1
 ),
 
