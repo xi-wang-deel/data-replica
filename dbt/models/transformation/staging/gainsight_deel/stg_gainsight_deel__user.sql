@@ -42,7 +42,8 @@ with final as (
     where
         _fivetran_deleted = false
         and is_active_user = true
-    qualify row_number() over (partition by email order by created_at asc) = 1 -- this is added to remove errors downstream - we need to review with CS on user properties
+        and email not in ('revops.ps@deel.com', 'success@deel.com') -- remove users that are not associated with an individual CS user
+    qualify row_number() over (partition by email order by created_at desc) = 1 -- ensure only latest record per user is retrieved
 )
 
 select *
