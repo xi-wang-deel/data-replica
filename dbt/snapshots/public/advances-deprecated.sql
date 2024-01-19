@@ -6,8 +6,11 @@
     unique_key = 'advance_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as advance_id,
