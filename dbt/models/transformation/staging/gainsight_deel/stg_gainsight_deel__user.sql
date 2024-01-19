@@ -39,7 +39,10 @@ with final as (
         _fivetran_synced
 
     from {{ source('gainsight_customer_success', 'user') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and is_active_user = true
+    qualify row_number() over (partition by email order by created_at asc) = 1 -- this is added to remove errors downstream - we need to review with CS on user properties
 )
 
 select *
