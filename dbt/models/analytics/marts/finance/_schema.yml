@@ -73,9 +73,17 @@ models:
         description: |
           {{ doc("contractor_balances__is_current_balance") }}
 
+      - name: is_eod_balance
+        description: |
+          {{ doc("contractor_balances__is_eod_balance") }}          
+
       - name: is_contractor_blocked
         description: |
           {{ doc("contractor_balances__is_contractor_blocked") }}
+
+      - name: is_deel_internal
+        description: |
+          {{ doc("contractor_balances__is_deel_internal") }}                    
 
       - name: has_currently_active_contract
         description: |
@@ -92,6 +100,42 @@ models:
       - name: profile_blocked_at
         description: |
           {{ doc("contractor_balances__profile_blocked_at") }}
+
+  - name: contractor_balances_daily
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Mart table for tracking contractor balances daily. Each row is the contractors end of day balance
+
+    columns:
+      - name: contractor_balances_daily_id
+        description: |
+          {{ doc("contractor_balances_daily__contractor_balances_daily_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description:  |
+          {{ doc("contractor_balances_daily__profile_id") }}
+
+      - name: balance_eod_usd
+        description:  |
+          {{ doc("contractor_balances_daily__balance_eod_usd") }}
+
+      - name: is_last_day_month
+        description:  |
+          {{ doc("contractor_balances_daily__is_last_day_month") }}
+
+      - name: is_deel_internal
+        description: |
+          {{ doc("contractor_balances__is_deel_internal") }}          
+
+      - name: balance_date
+        description:  |
+          {{ doc("contractor_balances_daily__balance_date") }}                  
 
   - name: fintech__margin_payin
     description: |
