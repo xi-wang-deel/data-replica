@@ -966,7 +966,7 @@ explore: tax_form_summaries {
   join: contracts {
     from: fact_contracts
     type: left_outer
-    fields: [contracts.is_shielded]
+    fields: [contracts.is_shielded, contracts.csm, contracts.csm_email]
     relationship: many_to_one
     sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
   }
