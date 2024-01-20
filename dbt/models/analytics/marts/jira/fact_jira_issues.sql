@@ -489,6 +489,7 @@ final as (
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.duration_min_of_escalated_tickets
         end as oshd_duration_min_of_escalated_tickets,
         issues.timespent_on_ticket,
+        issues.issue_urgency,
 
         -- Booleans
         issues.was_escalated,

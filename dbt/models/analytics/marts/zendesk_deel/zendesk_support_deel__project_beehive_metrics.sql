@@ -39,9 +39,9 @@ with beehive_l1_l2_tickets as (
         g.group_category in ('L1 Support', 'L2 Support')
         --and t.is_cx_escalated = 0
         and t.created_at >= '2023-09-01'
-        and t.status in ('solved', 'closed')
-        and t.inbound_or_outbound = 'inbound'
-        and t.custom_root_cause_support != 'other__random/spam__random/spam'  -- filtering out the spam
+        --and t.status in ('solved', 'closed')
+        --and t.inbound_or_outbound = 'inbound'
+        --and t.custom_root_cause_support != 'other__random/spam__random/spam'  -- filtering out the spam
         --and t.all_tags_aggregated not like '%alicia^_auto^_closed%' escape '^'
         --and (t.all_tags_aggregated) not like '%ex^_email^_auto^_closed%' escape '^'
         --and (t.all_tags_aggregated) not like '%email^_auto^_closed%' escape '^'

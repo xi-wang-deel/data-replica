@@ -51,7 +51,7 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -87,13 +87,21 @@ norah_spam_tagged_or_csm as (
                     tg.tag in (
                         'escalated_to_payroll',
                         'escalated_to_employee_exp',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
                         'l2_slack_consult',
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx'
+                        'l2_escalated_to_hrx',
+                        'escalate_to_kyc',
+                        'escalate_to_emp_exp',
+                        'sent_to_exp',
+                        'escalate_to_employee_experience_l1',
+                        'escalate_to_sales',
+                        'escalate_to_csm',
+                        'sent_to_csm',
+                        'pop_request_dlocal'
                     ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
                     then 1
                 else 0
@@ -276,7 +284,7 @@ tags_inserted_at as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created',-- 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -311,7 +319,7 @@ tags_inserted_at as (
         tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
             'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult',
-            'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+            'jira_escalated', 'jira_created',
             'escalated_to_mobility', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx',
             'support_internal_sla_breach',
             'escalated_to_l2_support',
@@ -360,7 +368,7 @@ first_escalated_at as (
             'escalate_to_csm',
             'sent_to_csm',
             'escalated_to_payroll',
-            'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+            'jira_escalated', 'jira_created',
             'pop_request_dlocal',
             'escalated_to_mobility',
             'escalated_to_fintech',
@@ -368,7 +376,7 @@ first_escalated_at as (
             'l2_escalated_to_payroll',
             'l2_escalated_to_mobility',
             'l2_escalated_to_hrx'
-        )
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
         and tg.is_tagged = true
     group by 1
 ),

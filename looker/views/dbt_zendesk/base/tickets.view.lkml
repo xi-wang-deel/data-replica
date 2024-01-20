@@ -1867,7 +1867,8 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_L3" >= 1 ;;
-    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX'"
+    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX', 'escalate_to_kyc',
+                        'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal'"
   }
 
   dimension: is_norah {

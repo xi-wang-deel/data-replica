@@ -1973,6 +1973,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__timespent_on_ticket") }}
 
+        - name: issue_urgency
+          description: |
+            {{ doc("int_jira_deel_issues__issue_urgency") }}
+
         - name: has_linked_dr_issues
           description: |
             {{ doc("int_jira_deel_issues__has_linked_dr_issues") }}

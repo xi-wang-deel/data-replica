@@ -1178,6 +1178,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Eugene Shulitskyi."
   }
 
+  dimension: issue_urgency {
+    label: "Urgency"
+    type: string
+    sql: ${TABLE}.issue_urgency;;
+    description: "Service Desk: GPKTLO  -
+                  label: Time tracking
+                  Source: JIRA  -customfield_14193-
+                  Business Owner: louis.tissot@deel.com."
+  }
+
 
   dimension: amount_to_be_refunded {
     type: string

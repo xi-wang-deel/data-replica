@@ -1830,6 +1830,13 @@ Source: JIRA  -timespent-
 Business Owner: Penko Atanaschev.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__issue_urgency %}
+Service Desk: GPKTLO  - 
+label: Time tracking
+Source: JIRA  -customfield_14193- 
+Business Owner: louis.tissot@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
