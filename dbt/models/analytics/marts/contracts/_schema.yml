@@ -418,6 +418,68 @@ models:
         description: |
           {{ doc("deel_public_abandoned_contracts__updated_at") }}
 
+  - name: contract_movements_daily
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N      
+
+      This table shows the daily movements between contracts types and the effect on revenue.
+
+    columns:
+      - name: unique_key
+        description: 'Unique id'
+        tests:
+          - unique
+          - not_null
+
+      - name: activation_month
+        description: |
+          {{ doc("contract_movements__activation_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: num_converted_contracts_to_ic
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_ic") }}
+
+      - name: num_converted_contracts_to_eor
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_eor") }}
+
+      - name: num_converted_contracts_to_gp
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_gp") }}
+
+      - name: num_converted_contracts_to_hris
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_hris") }}
+
+      - name: num_converted_contracts_to_peo
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_peo") }}
+
+      - name: avg_monthly_revenue_change_usd
+        description: |
+          {{ doc("contract_movements__avg_monthly_revenue_change_usd") }}
+
+      - name: total_revenue_change_usd
+        description: |
+          {{ doc("contract_movements__total_revenue_change_usd") }}
+
+      - name: avg_days_to_reactivate
+        description: |
+          {{ doc("contract_movements__avg_days_to_reactivate") }}
 
 
   - name: contract_personal_informations
@@ -1180,3 +1242,43 @@ models:
       - name: has_wework_active
         description: |
           {{ doc("int_contracts__has_wework_active") }}
+
+      - name: is_activated_before_reactivation
+        description: |
+          {{ doc("int_contract_movements__is_activated_before_reactivation") }}
+
+      - name: avg_monthly_revenue_next
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
+
+      - name: contract_id_next
+        description: |
+          {{ doc("int_contract_movements__contract_id_next") }}
+
+      - name: contract_type_group_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_group_next") }}
+
+      - name: contract_type_main_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_main_next") }}
+
+      - name: days_to_reactivate
+        description: |
+          {{ doc("int_contract_movements__days_to_reactivate") }}
+
+      - name: activated_at_next
+        description: |
+          {{ doc("int_contract_movements__deactivated_at_next") }}      
+
+      - name: deactivated_at_next
+        description: |
+          {{ doc("int_contract_movements__deactivated_at_next") }}
+
+      - name: reactivation_is_within_abs90_days
+        description: |
+          {{ doc("int_contract_movements__reactivation_is_within_abs90_days") }}
+
+      - name: total_revenue_diff
+        description: |
+          {{ doc("int_contract_movements__total_revenue_diff") }}
