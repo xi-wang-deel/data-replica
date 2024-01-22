@@ -1,4 +1,4 @@
---contract_movements_daily.sql
+--contract_movements_monthly.sql
 
 {{
   config(
