@@ -49,6 +49,7 @@ final as (
             when base_url = '/scim/v2' then 'scim'
             when base_url = '/rest/v1/candidates' then 'onboarding'
             when base_url = '/rest/v1/gp/workers' then 'gp'
+            when contains(raw_endpoint, '/gp') then 'gp'
             when contains(raw_endpoint, 'eor') then 'eor'
             when contains(raw_endpoint, 'tasks') then 'tasks'
             when contains(raw_endpoint, 'timesheets') then 'timesheets'

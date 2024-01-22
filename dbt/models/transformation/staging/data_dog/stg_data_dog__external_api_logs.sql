@@ -63,6 +63,8 @@ final as (
             when contains(raw_endpoint, 'webhooks')
                 then 'webhooks'
             -- contracts or contract_templates
+            when contains(raw_endpoint, '/gp')
+                then 'gp'
             when contains(raw_endpoint, 'contract')
                 then 'contracts'
         end as resource,
