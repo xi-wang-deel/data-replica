@@ -572,7 +572,7 @@ The number of Tasks that are closed in a success plan (Closed tasks from all obj
 The number of objectives of status Closed Won in a success plan
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__count_gp_employees_onboarded %}
+{% docs stg_gainsight_deel__success_plan__gp_employees_onboarded %}
 Number of GP employees onboarded
 {% enddocs %}
 

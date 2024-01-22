@@ -29,7 +29,7 @@ with final as (
         open_task_count,
         total_objective_count,
         closed_task_count,
-        of_gp_gc as count_gp_employees_onboarded,
+        of_gp_gc as gp_employees_onboarded,
 
         -- Booleans
         is_overdue,

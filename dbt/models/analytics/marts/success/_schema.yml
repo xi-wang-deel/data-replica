@@ -1540,9 +1540,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_won_objective_count") }}
 
-      - name: count_gp_employees_onboarded
+      - name: gp_employees_onboarded
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__count_gp_employees_onboarded") }}   
+          {{ doc("stg_gainsight_deel__success_plan__gp_employees_onboarded") }}   
 
       - name: is_overdue
         description: |
