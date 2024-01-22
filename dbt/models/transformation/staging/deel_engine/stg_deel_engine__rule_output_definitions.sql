@@ -40,13 +40,7 @@ with final as (
 
         -- Timestamps
         created_at,
-        updated_at,
-
-        -- Semi structured data
-        possible_values,
-        sort,
-        possible_units,
-        visibility_condition
+        updated_at
 
     from {{ source('deel_deel_engine', 'rule_output_definitions') }}
     where _fivetran_deleted = false
