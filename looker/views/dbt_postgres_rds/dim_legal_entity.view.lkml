@@ -58,6 +58,7 @@ view: dim_legal_entity {
 
   dimension: country_code {
     type: string
+    map_layer_name: countries
     sql: ${TABLE}."COUNTRY_CODE" ;;
   }
 

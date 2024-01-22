@@ -59,6 +59,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
 
+        - name: first_invoice_date
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
+
         - name: line_item_last_modified_at
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}

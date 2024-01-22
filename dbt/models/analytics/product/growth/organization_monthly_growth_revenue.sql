@@ -14,7 +14,7 @@ with base_org_revenues as (
         orm.organization_revenues_monthly_id,
         orm.month_date,
         orm.organization_id,
-        ifnull(o.cs_customer_tier, 'Other') as customer_tier,
+        coalesce(o.cs_customer_tier, 'Other') as customer_tier,
         o.first_payment_date,
         datediff('day', date_trunc(month, o.first_payment_date), orm.month_date) as possible_days,
         datediff('month', o.first_payment_date, orm.month_date) as month_tenure,
@@ -26,9 +26,9 @@ with base_org_revenues as (
         orm.revenue_in_usd,
         orm.revenue_in_usd - orm.previous_revenue_in_usd as monthly_rev_growth
     from
-        {{ ref('organization_revenues_monthly') }} as orm
+        {{ ref('int_organization_revenues_monthly') }} as orm
         left join {{ ref('dim_organization') }} as o
-            on o.organization_id = orm.organization_id
+            on orm.organization_id = o.organization_id
     where possible_days >= 365 and orm.month_date >= dateadd(year, -1, current_date())
 ),
 

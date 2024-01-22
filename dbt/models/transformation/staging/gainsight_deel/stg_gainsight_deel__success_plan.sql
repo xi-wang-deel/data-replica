@@ -20,6 +20,7 @@ with final as (
 
         -- Strings
         name as success_plan_name,
+        country_gc as success_plan_country,
 
         -- Numbers
         closed_won_objective_count,
@@ -28,6 +29,7 @@ with final as (
         open_task_count,
         total_objective_count,
         closed_task_count,
+        of_gp_gc as gp_employees_onboarded,
 
         -- Booleans
         is_overdue,
@@ -36,6 +38,8 @@ with final as (
         start_date::date as start_date,
         due_date::date as due_date,
         created_date::date as created_date,
+        actual_go_live_date_gc::date as actual_go_live_date,
+
 
         -- Timestamps
         created_date as created_at,

@@ -92,14 +92,14 @@ invoices_joined as (
 
 line_items as (
     select distinct
-        hr.hourly_report_id,
+        hr.id as hourly_report_id,
         hr.invoice_id,
         hr.status::varchar as status,
         hr.amount::varchar as amount,
         hr.description::varchar as description,
         hr.dbt_valid_from::timestamp_ntz as snapshot_at
     from
-        {{ ref('hourly_report_snapshot') }} as hr
+        {{ ref('deel_public__hourly_report_snapshot') }} as hr
         inner join invoice_issuance as i
             on hr.invoice_id = i.invoice_id
     where coalesce(hr.dbt_valid_to, to_timestamp_ntz('9999-12-31 00:00:00')) >= i.issuance_at

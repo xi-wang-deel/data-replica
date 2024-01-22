@@ -1583,7 +1583,6 @@ view: fact_eor_employee_onboarding_flows {
       eor_contracts_base.actual_start_date,
       organization.organization_id,
       organization.company_name,
-      organization.csm_tier,
       organization.csm_email,
       organization.account_owner,
       organization.account_owner_email,

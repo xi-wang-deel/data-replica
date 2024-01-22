@@ -34,7 +34,7 @@ view: eor_employee_onboarding_funnel_and_cohorts {
     allowed_value: { label: "Employment Country" value: "employment_country"}
     allowed_value: { label: "Employment Region" value: "employment_region"}
     allowed_value: { label: "Organization" value: "organization"}
-    allowed_value: { label: "CSM Tier" value: "csm_tier"}
+    allowed_value: { label: "Account CSM Segment" value: "account_csm_segment"}
     #default_value: "onboarding_created_month"
   }
 
@@ -293,8 +293,8 @@ view: eor_employee_onboarding_funnel_and_cohorts {
         ${country.deel_region}
       {% elsif row_dimension_parameter._parameter_value == 'organization' %}
         ${organization.company_name}
-      {% elsif row_dimension_parameter._parameter_value == 'csm_tier' %}
-        ${organization.csm_tier}
+      {% elsif row_dimension_parameter._parameter_value == 'account_csm_segment' %}
+        ${organization.account_csm_segment}
       {% else %}
         NULL
       {% endif %} ;;
@@ -324,7 +324,7 @@ view: eor_employee_onboarding_funnel_and_cohorts {
     link: {label: "Country Aggregation"  url: "{{ agg_country._link }}"}
     link: {label: "Region Aggregation"  url: "{{ agg_region._link }}"}
     link: {label: "Organization Aggregation"  url: "{{ agg_organization._link }}"}
-    link: {label: "CSM Tier Aggregation"  url: "{{ agg_csm_tier._link }}"}
+    link: {label: "CSM Tier Aggregation"  url: "{{ agg_account_csm_segment._link }}"}
   }
 
 # ------------------------------------------------------------------------------------------
@@ -1140,7 +1140,7 @@ view: eor_employee_onboarding_funnel_and_cohorts {
     link: {label: "Country Aggregation"  url: "{{ agg_country._link }}"}
     link: {label: "Region Aggregation"  url: "{{ agg_region._link }}"}
     link: {label: "Organization Aggregation"  url: "{{ agg_organization._link }}"}
-    link: {label: "CSM Tier Aggregation"  url: "{{ agg_csm_tier._link }}"}
+    link: {label: "CSM Tier Aggregation"  url: "{{ agg_account_csm_segment._link }}"}
   }
 
   measure: count_cancelled {
@@ -1300,7 +1300,7 @@ view: eor_employee_onboarding_funnel_and_cohorts {
       country.country,
       country.deel_region,
       organization.company_name,
-      organization.csm_tier,
+      organization.account_csm_segment,
       eor.eor_name,
       eor_contracts_base.start_date,
       eor_contracts_base.actual_start_date,
@@ -1341,8 +1341,8 @@ view: eor_employee_onboarding_funnel_and_cohorts {
     sql: 1=1 ;;
   }
 
-  measure: agg_csm_tier {
-    drill_fields: [organization.csm_tier, count]
+  measure: agg_account_csm_segment {
+    drill_fields: [organization.account_csm_segment, count]
     hidden:yes
     sql: 1=1 ;;
   }

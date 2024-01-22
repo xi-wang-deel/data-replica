@@ -20,6 +20,18 @@ view: client_balance_transactions {
     sql: ${TABLE}."AMOUNT_USD" ;;
   }
 
+  dimension: notional_credit_base_rate {
+    description: "Notional interest rate for credit balances for the given day and currency"
+    type: number
+    sql: ${TABLE}."NOTIONAL_CREDIT_BASE_RATE" ;;
+  }
+
+  dimension: notional_debit_base_rate {
+    description: "Notional interest rate for debit balances for the given day and currency"
+    type: number
+    sql: ${TABLE}."NOTIONAL_DEBIT_BASE_RATE" ;;
+  }
+
   dimension_group: cancelled {
     type: time
     timeframes: [

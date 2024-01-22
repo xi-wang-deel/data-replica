@@ -493,8 +493,16 @@ How many days since the contractor profile has been blocked
 Boolean flag that is true if it's the latest cumulative sum of the balance of the contractor for a particular local currency
 {% enddocs %}
 
+{% docs contractor_balances__is_eod_balance %}
+Boolean flag if the balance is the end of day balance, in case the contractor had multiple transactions on the same day.  
+{% enddocs %}
+
 {% docs contractor_balances__is_contractor_blocked %}
 Blocked contractors can't access their accounts, sign contracts, add withdrawal methods etc., and they can't withdraw their funds
+{% enddocs %}
+
+{% docs contractor_balances__is_deel_internal %}
+Boolean to flag if contractor_profile_id is internal [organization_name = 'Deel HQ']
 {% enddocs %}
 
 {% docs contractor_balances__has_currently_active_contract %}
@@ -511,6 +519,28 @@ Timestamp when the transaction was created
 
 {% docs contractor_balances__profile_blocked_at %}
 Timestamp when the contractor profile was blocked
+{% enddocs %}
+
+## contractor balances daily
+
+{% docs contractor_balances_daily__contractor_balances_daily_id %}
+Unique key for model
+{% enddocs %}
+
+{% docs contractor_balances_daily__profile_id %}
+Contractor profile ID
+{% enddocs %}
+
+{% docs contractor_balances_daily__balance_eod_usd %}
+Contractor balance at the end of day
+{% enddocs %}
+
+{% docs contractor_balances_daily__is_last_day_month %}
+boolean, true if balance_date is last day of month
+{% enddocs %}
+
+{% docs contractor_balances_daily__balance_date %}
+Balance reference date
 {% enddocs %}
 
 ## fintech_margin_failed_payin
@@ -611,6 +641,14 @@ date timestamp of transaction payout
 
 {% docs deposit_liabilities__transaction_type %}
 "deposit of refund"
+{% enddocs %}
+
+{% docs deposit_liabilities__is_contract_refunded_off_platform %}
+Whether or not the contract for the given deposit/refund was refunded off platform.
+
+We currently only evaluate if EOR contracts are refunded off platform.
+Shield contracts are not refunded off platform.
+GP are refunded off platform, but we have plans to refund on platform. Thus, this field is `null` for GP to indicate the flag is not definitive.
 {% enddocs %}
 
 {% docs deposit_liabilities__type %}

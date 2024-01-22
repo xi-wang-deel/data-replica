@@ -105,13 +105,7 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.employment_country} = ${eor_country_data.country_code} and ${eor_contracts_base.country_data_version_id} = ${eor_country_data.country_data_id};;
     relationship: many_to_one
   }
-  join: eor_termination_flows {
-    from: eor_termination_flows
-    type: left_outer
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_termination_flows.eor_contract_id}
-      and ${eor_termination_flows.status} != 'CANCELLED' ;;
-    relationship: one_to_many
-  }
+
   join: time_off_requests {
     from: time_off_requests
     type: left_outer
@@ -162,13 +156,6 @@ explore: eor_contracts_base {
     from:  fact_eor_contract_benefits
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
-    relationship: many_to_one
-  }
-
-  join: provider_plan_employee_selection {
-    from: dim_provider_plans
-    type: left_outer
-    sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${provider_plan_employee_selection.provider_plan_id} ;;
     relationship: many_to_one
   }
 

@@ -610,7 +610,7 @@ explore:  deel_mobility_visa_applicants {
 
       join: fact_eor_revenues {
         view_label: "REV EOR Contract Revenues"
-        type: left_outer
+        type: full_outer
         relationship: one_to_many
         sql_on: ${fact_eor_revenues.contract_id} = ${contract.contract_id} ;;
       }
@@ -691,14 +691,14 @@ explore:  deel_mobility_visa_applicants {
         fields: [start_date_raw]
       }
 
-      join: eor_termination_flows {
-        from: eor_termination_flows
+      join: dim_eor_contracts {
+        from: dim_eor_contracts
         view_label: "EOR SP Termination Flows"
         type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_termination_flows.eor_contract_id}
-          and ${eor_termination_flows.status} != 'CANCELLED' ;;
+        sql_on: ${eor_contracts_base.eor_contract_id} = ${dim_eor_contracts.eor_contract_id}
+          and ${dim_eor_contracts.termination_status} != 'CANCELLED' ;;
         relationship: one_to_many
-        fields: [status, end_date_raw]
+        fields: [termination_status, termination_end_date_time]
       }
 
       join: contract_hourly_report {
@@ -737,15 +737,6 @@ explore:  deel_mobility_visa_applicants {
         relationship: many_to_one
         fields: [ended_raw]
       }
-
-        join: provider_plan {
-          from: dim_provider_plans
-          view_label: "EOR SP Provider Plan"
-          type: left_outer
-          sql_on: ${eor_contract_benefits.client_selected_plan_id} = ${provider_plan.provider_plan_id} ;;
-          relationship: many_to_one
-          fields: [name]
-        }
 
       join: i9_sections_1 {
         from: i9_sections_1

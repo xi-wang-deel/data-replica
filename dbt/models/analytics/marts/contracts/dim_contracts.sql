@@ -92,6 +92,11 @@ with final as (
         contracts.country_specific_check_items_done,
         contracts.ic_paid_work_last_complete_month,
         contracts.has_misclassification_signal,
+        contracts.has_nda_active,
+        contracts.has_dpa_active,
+        contracts.has_hofy_active,
+        contracts.has_travel_insurance_active,
+        contracts.has_wework_active,
         contracts.latest_misclassification_signal_created_at,
         contracts.last_status_updated_at,
         contracts.activated_at,
@@ -213,7 +218,20 @@ with final as (
         contracts.latest_edd1_updated_at,
         contracts.latest_edd2_status,
         contracts.latest_edd2_created_at,
-        contracts.latest_edd2_updated_at
+        contracts.latest_edd2_updated_at,
+
+        -- Contract movements
+        movements.contract_id_next,
+        movements.contract_type_group_next,
+        movements.contract_type_main_next,
+        movements.avg_monthly_revenue_next,
+        movements.total_revenue_diff,
+        movements.days_to_reactivate,
+        movements.reactivation_is_within_abs90_days,
+        movements.is_activated_before_reactivation,
+        movements.deactivated_at_next,
+        movements.activated_at_next
+
 
     from
         {{ ref('int_contracts') }} as contracts
@@ -221,7 +239,8 @@ with final as (
             on
                 contracts.contract_id = cpm.contract_id
                 and date_trunc('month', current_date) = cpm.issued_month
-
+        left join {{ ref('int_contract_movements') }} as movements
+            on contracts.contract_id = movements.contract_id
 )
 
 select *

@@ -248,5 +248,6 @@ sources:
       - name: auto_publish_settings
       - name: contract_requirement_product_types
       - name: prm_mappings
+      - name: eor_contract_hiring_objectives
 
 

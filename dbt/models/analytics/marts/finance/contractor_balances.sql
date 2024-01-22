@@ -244,8 +244,12 @@ final as (
 
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
+        row_number()
+            over (partition by cb.profile_id, cb.created_at::date order by cb.created_at desc, abs(cumulative_sum_amount_local_currency) asc)
+        = 1 as is_eod_balance,
         dp.is_contractor_blocked,
         do.is_trading_company,
+        do.name = 'Deel HQ' as is_deel_internal,
         iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
         ac.currently_active_contract_oids, -- String field, but logically belongs here
 

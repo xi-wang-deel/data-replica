@@ -9,8 +9,8 @@ view: dim_eor_contracts {
 
 ## Owner:'ALAIN_ALAFRIZ' ;;
 ## Created date:11/30/23;;
-## Updated date:11/30/23;;
-## Description:'';;
+## Updated date:01/17/24;;
+## Description:'This model consolidates all data that exists at EOR Contract granularity';;
 
 #}
 
@@ -442,6 +442,18 @@ view: dim_eor_contracts {
     type: string
     sql: ${TABLE}.severance_accrual_status ;;
     description: ""
+  }
+
+  dimension: hiring_objective {
+    type: string
+    sql: ${TABLE}.hiring_objective ;;
+    description: "Reason for hiring the given EOR contract"
+  }
+
+  dimension: hiring_objective_details {
+    type: string
+    sql: ${TABLE}.hiring_objective_details ;;
+    description: "Extended details on the reason for hiring the given EOR contract (nullable field)"
   }
 
   dimension: first_month_employer_cost {
@@ -880,6 +892,12 @@ view: dim_eor_contracts {
     type: yesno
     sql: ${TABLE}.IS_HOURLY ;;
     description: ""
+  }
+
+  dimension: is_consultant_contract {
+    type: yesno
+    sql: ${TABLE}.IS_CONSULTANT_CONTRACT ;;
+    description: "Determines whether EOR is employed by Deel to provide consultancy services to the client."
   }
 
   dimension_group: created_at {
@@ -3072,378 +3090,593 @@ view: dim_eor_contracts {
   }
 
   dimension: has_termination_details {
+    group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.has_termination_details ;;
     description: ""
   }
 
   dimension: termination_is_in_progress {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_is_in_progress ;;
     description: ""
   }
 
   dimension: termination_is_completed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_is_completed ;;
     description: ""
   }
 
   dimension: termination_has_requested_during_probation_period {
+    group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_has_requested_during_probation_period ;;
     description: ""
   }
 
   dimension: termination_termination_id {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_termination_id ;;
     description: ""
   }
 
   dimension: termination_requester_id {
+    group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_requester_id ;;
     description: ""
   }
 
   dimension: termination_ex_assignee_id {
+    group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_ex_assignee_id ;;
     description: ""
   }
 
   dimension: termination_old_termination_id {
+    group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_old_termination_id ;;
     description: ""
   }
 
   dimension: termination_xstate_template_id {
+    group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_xstate_template_id ;;
     description: ""
   }
 
   dimension: termination_resignation_template_id {
+    group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_resignation_template_id ;;
     description: ""
   }
 
   dimension: termination_prm_status {
+    group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_prm_status ;;
     description: ""
   }
 
   dimension: termination_severance_state {
+    group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_severance_state ;;
     description: ""
   }
 
   dimension: termination_final_invoice_type {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_final_invoice_type ;;
     description: ""
   }
 
   dimension: termination_pto_state {
+    group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_pto_state ;;
     description: ""
   }
 
   dimension: termination_legal_fee_state {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_legal_fee_state ;;
     description: ""
   }
 
   dimension: termination_triggered_by {
+    group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_triggered_by ;;
     description: ""
   }
 
   dimension: termination_cancelled_by {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_cancelled_by ;;
     description: ""
   }
 
   dimension: termination_type {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_type ;;
     description: ""
   }
 
   dimension: termination_status {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_status ;;
     description: ""
   }
 
   dimension: termination_csm_review_step__status {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_csm_review_step__status ;;
     description: ""
   }
 
   dimension: termination_legal_review_step__status {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_legal_review_step__status ;;
     description: ""
   }
 
   dimension: termination_deposit_refund_step__status {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_deposit_refund_step__status ;;
     description: ""
   }
 
   dimension: termination_end_details_step__status {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_end_details_step__status ;;
     description: ""
   }
 
   dimension: termination_documents_step__status {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_documents_step__status ;;
     description: ""
   }
 
   dimension: termination_legal_review_step__severance_type {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_legal_review_step__severance_type ;;
     description: ""
   }
 
   dimension: termination_request_step__reason {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_request_step__reason ;;
     description: ""
   }
 
   dimension: termination_request_step__additional_reason {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_request_step__additional_reason ;;
     description: ""
   }
 
   dimension: termination_request_step__reason_detail {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_request_step__reason_detail ;;
     description: ""
   }
 
   dimension: termination_request_step__severance_type {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_request_step__severance_type ;;
     description: ""
   }
 
   dimension: termination_ex_assignee_email {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_ex_assignee_email ;;
     description: ""
   }
 
   dimension: termination_active_termination_step {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_active_termination_step ;;
     description: ""
   }
 
   dimension: termination_hrx_actionable_step {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_hrx_actionable_step ;;
     description: ""
   }
 
   dimension: termination_last_confirmed_step {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_last_confirmed_step ;;
     description: ""
   }
 
+  dimension: termination_unenrollment_status {
+    group_label: "Termination details"
+    type: string
+    sql: ${TABLE}.termination_unenrollment_status ;;
+    description: ""
+  }
+
+  dimension: termination_deposit_refund_status {
+    group_label: "Termination details"
+    type: string
+    sql: ${TABLE}.termination_deposit_refund_status ;;
+    description: ""
+  }
+
+  dimension: termination_aged_or_expired_category {
+    group_label: "Termination details"
+    type: string
+    sql: ${TABLE}.termination_aged_or_expired_category ;;
+    description: ""
+  }
+
+  dimension: termination_fees_and_adjustments_status {
+    group_label: "Termination details"
+    type: string
+    sql: ${TABLE}.termination_fees_and_adjustments_status ;;
+    description: ""
+  }
+
+  dimension: termination_off_cycle_status {
+    group_label: "Termination details"
+    type: string
+    sql: ${TABLE}.termination_off_cycle_status ;;
+    description: ""
+  }
+
   dimension: termination_severance_amount {
+    group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_severance_amount ;;
     description: ""
   }
 
   dimension: termination_pto_amount {
+    group_label: "Termination details"
+    hidden: yes
     type: number
     sql: ${TABLE}.termination_pto_amount ;;
     description: ""
   }
 
   dimension: termination_legal_fee_amount {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_legal_fee_amount ;;
     description: ""
   }
 
   dimension: termination_time_off_used_in_days {
+    group_label: "Termination details"
+    hidden: yes
     type: string
     sql: ${TABLE}.termination_time_off_used_in_days ;;
     description: ""
   }
 
   dimension: termination_request_step__severance_amount {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_request_step__severance_amount ;;
     description: ""
   }
 
+  dimension: termination_days_since_end_date {
+    group_label: "Termination details"
+    type: number
+    sql: ${TABLE}.termination_days_since_end_date ;;
+    description: ""
+  }
+
+  dimension_group: termination_time_from_created_to_documents_confirmed {
+    group_label: "Termination details"
+    type: duration
+    intervals: [hour, day]
+    sql_start: ${termination_created_at_time} ;;
+    sql_end: ${termination_documents_step__confirmed_at_time} ;;
+    description: "Time between request created and documents confirmed"
+  }
+
+  dimension: termination_confirmed_severance_amount {
+    group_label: "Termination details"
+    type: number
+    sql: ${TABLE}.termination_confirmed_severance_amount ;;
+    description: ""
+  }
+
+  dimension: termination_days_since_created {
+    group_label: "Termination details"
+    type: number
+    sql: ${TABLE}.termination_days_since_created ;;
+    description: ""
+  }
+
   dimension: termination_request_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_request_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_ex_review_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_ex_review_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_csm_review_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_csm_review_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_legal_review_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_legal_review_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_resignation_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_resignation_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_end_details_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_end_details_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_offboarding_payments_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_offboarding_payments_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_documents_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_documents_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_unenrollment_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_unenrollment_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_offcycle_invoice_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_offcycle_invoice_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_fee_and_adjustments_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_fee_and_adjustments_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_deposit_hours_to_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_deposit_hours_to_confirmed ;;
     description: ""
   }
 
   dimension: termination_hours_from_request_to_unenrollment_confirmed {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_hours_from_request_to_unenrollment_confirmed ;;
     description: ""
   }
 
   dimension: termination_employee_experience_processing_time_hours {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_employee_experience_processing_time_hours ;;
     description: ""
   }
 
   dimension: termination_employee_experience_processing_time_business_hours {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_employee_experience_processing_time_business_hours ;;
     description: ""
   }
 
   dimension: termination_active_step_documents_duration_business_days {
+    group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_active_step_documents_duration_business_days ;;
     description: ""
   }
 
   dimension: termination_is_sensitive {
+    group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_is_sensitive ;;
     description: ""
   }
 
   dimension: termination_is_addressable {
+    group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_is_addressable ;;
     description: ""
   }
 
   dimension: termination_ex_review_step__is_csm_input_required {
+    group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_ex_review_step__is_csm_input_required ;;
     description: ""
   }
 
   dimension: termination_ex_review_step__is_legal_input_required {
+    group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_ex_review_step__is_legal_input_required ;;
     description: ""
   }
 
   dimension: termination_documents_step__is_employee_informed {
+    group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_documents_step__is_employee_informed ;;
     description: ""
   }
 
   dimension: termination_is_migrated {
+    group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_is_migrated ;;
     description: ""
   }
 
   dimension: termination_offboarding_payments_step__is_severance_confirmed {
+    group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_offboarding_payments_step__is_severance_confirmed ;;
     description: ""
   }
 
   dimension: termination_has_client_provided_consent_to_get_hired {
+    group_label: "Termination details"
+    hidden: yes
     type: yesno
     sql: ${TABLE}.termination_has_client_provided_consent_to_get_hired ;;
     description: ""
   }
 
+  dimension: termination_is_employee_staying_with_deel {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_employee_staying_with_deel ;;
+    description: ""
+  }
+
+  dimension: termination_is_employee_notified_by_client {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_employee_notified_by_client ;;
+    description: ""
+  }
+
+  dimension: termination_is_final_invoice_confirmed {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_final_invoice_confirmed ;;
+    description: ""
+  }
+
+  dimension: termination_is_aged_or_expired {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_aged_or_expired ;;
+    description: ""
+  }
+
+  dimension: termination_is_termination_general_duration_sla_breached {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_termination_general_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_termination_ex_duration_sla_breached {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_termination_ex_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_resignation_general_duration_sla_breached {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_resignation_general_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_resignation_ex_duration_sla_breached {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_resignation_ex_duration_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_termination_ex_duration_excluding_weekends_sla_breached {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_termination_ex_duration_excluding_weekends_sla_breached ;;
+    description: ""
+  }
+
+  dimension: termination_is_resignation_ex_duration_excluding_weekends_sla_breached {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_is_resignation_ex_duration_excluding_weekends_sla_breached ;;
+    description: ""
+  }
+
   dimension_group: termination_desired_end_date {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3459,6 +3692,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_end_date {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3474,6 +3708,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_cancelled_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3489,6 +3724,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_created_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3504,6 +3740,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_updated_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3519,6 +3756,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_request_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3534,6 +3772,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_ex_review_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3549,6 +3788,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_csm_review_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3564,6 +3804,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_legal_review_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3579,6 +3820,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_resignation_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3594,6 +3836,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_end_details_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3609,6 +3852,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_offboarding_payments_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3624,6 +3868,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_documents_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3639,6 +3884,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_unenrollment_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3654,6 +3900,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_off_cycle_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3669,6 +3916,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_fee_and_adjustments_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3684,6 +3932,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_deposit_refund_step__confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3699,6 +3948,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_deposit_refund_step__sent_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3714,6 +3964,7 @@ view: dim_eor_contracts {
   }
 
   dimension_group: termination_last_step_confirmed_at {
+    group_label: "Termination details"
     type: time
     timeframes: [
       raw,
@@ -3728,13 +3979,54 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension_group: termination_off_cycle_or_fee_and_adjustments_step__confirmed {
+    group_label: "Termination details"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_off_cycle_or_fee_and_adjustments_step__confirmed ;;
+    description: ""
+  }
+
+  dimension_group: termination_notice_end {
+    group_label: "Termination details"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_notice_end ;;
+    description: ""
+  }
+
+  dimension: termination_confirmed_severance_time {
+    group_label: "Termination details"
+    type: string
+    sql: ${TABLE}.termination_confirmed_severance_time ;;
+    description: ""
+  }
+
   dimension: termination_request_step__time_off_used_in_days_by_year {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_request_step__time_off_used_in_days_by_year ;;
     description: ""
   }
 
   dimension: termination_current_statuses_array {
+    group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_current_statuses_array ;;
     description: ""

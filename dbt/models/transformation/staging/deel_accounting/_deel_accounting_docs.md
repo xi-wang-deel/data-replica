@@ -43,7 +43,7 @@ The ID of the invoice associated with the resource synced.
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__resource_type %}
-The type of resource synced. e.g. `bill`, `bill_payment`, `invoice_pdf` and more.
+The type of resource associated with sync attempt. e.g. `bill`, `bill_payment`, `invoice_pdf` and more.
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__plugin %}
@@ -51,7 +51,7 @@ The plugin or module associated with the resource synced. Can be one of: `docume
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__resource_status %}
-The status of the resource.  
+The status of the sync attempt.  
 Can be one of: `dismissed`, `error`, `failed`, `ignored`, `pending`, `succeeded`.
 {% enddocs %}
 

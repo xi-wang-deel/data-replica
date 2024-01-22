@@ -43,7 +43,7 @@ view: +eor_onboarding_obstacle_flags {
       eor_contracts_base.actual_start_date,
       organization.organization_id,
       organization.company_name,
-      organization.csm_tier,
+      organization.account_csm_segment,
       organization.csm_email,
       organization.account_owner,
       organization.account_owner_email,

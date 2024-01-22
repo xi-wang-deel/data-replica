@@ -1,0 +1,55 @@
+version: 2
+
+models:
+
+  - name: stg_front_deel__conversation_tag_history
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      History List of tags associated to a conversation.
+      Front documentation link: https://dev.frontapp.com/reference/conversations
+
+    columns:
+
+      - name: conversation_id
+        description: |
+          {{ doc("front_deel_conversation__conversation_id") }}
+        tests:
+          - not_null
+
+      - name: tag_id
+        description: |
+          {{ doc("front_deel_conversation_tag__tag_id") }}
+
+      - name: target_teammate_id
+        description: |
+          {{ doc("front_deel_conversation_status_history__target_teammate_id") }}
+
+      - name: source_teammate_id
+        description: |
+          {{ doc("front_deel_conversation_status_history__source_teammate_id") }}
+
+      - name: source_rule_id
+        description: |
+          {{ doc("front_deel_conversation_status_history__source_rule_id") }}
+
+      - name: tag_source_type
+        description: |
+          {{ doc("front_deel_conversation_tag_history__tag_source_type") }}
+
+      - name: tag_event_type
+        description: |
+          {{ doc("front_deel_conversation_tag_history__tag_event_type") }}
+
+      - name: tag_updated_at
+        description: |
+          {{ doc("front_deel_conversation_tag_history__tag_updated_at") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("front_deel_conversation__fivetran_synced") }}
+

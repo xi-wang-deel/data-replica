@@ -23,17 +23,17 @@ with final as (
         destination_name,
 
         -- Numerics
-        free_monthly_active_rows,
-        paid_monthly_active_rows,
-        total_monthly_active_rows,
+        free_monthly_active_rows as active_rows_free_monthly,
+        paid_monthly_active_rows as active_rows_paid_monthly,
+        total_monthly_active_rows as active_rows_total_monthly,
 
         -- Booleans
 
         -- Dates
-        measured_month,
+        measured_month as date_month
 
-        -- timestamps
-        last_measured_at
+        -- Timestamps
+
         -- Semi-structured data
 
     from {{ source('fivetran_log_fivetran_platform', 'fivetran_platform__mar_table_history') }}

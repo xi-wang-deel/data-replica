@@ -1178,6 +1178,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Eugene Shulitskyi."
   }
 
+  dimension: issue_urgency {
+    label: "Urgency"
+    type: string
+    sql: ${TABLE}.issue_urgency;;
+    description: "Service Desk: GPKTLO  -
+                  label: Time tracking
+                  Source: JIRA  -customfield_14193-
+                  Business Owner: louis.tissot@deel.com."
+  }
+
 
   dimension: amount_to_be_refunded {
     type: string
@@ -3102,6 +3112,17 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell"
   }
 
+  dimension: opsf_case_summary {
+    type: string
+    label: "Case Summary"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_case_summary ;;
+    description: "POST OPS Feedback Project: Case Summary -
+    label: Case Summary -
+    Source: JIRA  -customfield_14248 -
+    Business Owner: Jaafar Al Tell."
+  }
+
   dimension: opsf_simplesat_id {
     type: string
     label: "Simplesat ID"
@@ -3282,17 +3303,6 @@ dimension_group: sla_start_timer{
     description: "POST OPS Feedback Project: Support Fast Lane Decline Reason -
     label: Support Fast Lane Decline Reason -
     Source: JIRA  -customfield_14237 -
-    Business Owner: Jaafar Al Tell."
-  }
-
-  dimension: opsf_support_fast_lane_what_happened {
-    type: string
-    label: "Fast Lane What Happened?"
-    group_label: "OPS Feedback - Support Fast Lane"
-    sql: ${TABLE}.opsf_support_fast_lane_what_happened ;;
-    description: "POST OPS Feedback Project: Support Fast Lane What Happened? -
-    label: Support Fast Lane  What Happened? -
-    Source: JIRA  -customfield_14248 -
     Business Owner: Jaafar Al Tell."
   }
 

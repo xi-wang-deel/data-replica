@@ -73,7 +73,7 @@
                             'customfield_14243', 'customfield_14237', 'customfield_14248', 'customfield_10978', 'customfield_14236',
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
-                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132') %}
+                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -456,6 +456,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13753', field_opt.field_option_name, null)) as opsf_escalation_outcome,
         min(iff(active_fh.field_id = 'customfield_10513', jira_user3.user_name, null)) as opsf_employee_full_name,
         min(iff(active_fh.field_id = 'customfield_14167', field_opt.field_option_name, null)) as opsf_driver,
+        min(iff(active_fh.field_id = 'customfield_14248', active_fh.value, null)) as opsf_case_summary,
         --ops_feedback_project -NPS
         min(iff(active_fh.field_id = 'customfield_12944', active_fh.value, null)) as opsf_simplesat_id,
         min(iff(active_fh.field_id = 'customfield_14289', active_fh.value::integer, null)) as opsf_simplesat_survey_id,
@@ -477,7 +478,6 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10761', active_fh.value, null)) as opsf_support_fast_lane_customer_email,
         min(iff(active_fh.field_id = 'customfield_14243', jira_user3.user_name, null)) as opsf_support_fast_lane_awaiting_action_from,
         min(iff(active_fh.field_id = 'customfield_14237', active_fh.value, null)) as opsf_support_fast_lane_decline_reason,
-        min(iff(active_fh.field_id = 'customfield_14248', active_fh.value, null)) as opsf_support_fast_lane_what_happened,
         min(iff(active_fh.field_id = 'customfield_10978', active_fh.value, null)) as opsf_support_fast_lane_what_went_wrong,
         min(iff(active_fh.field_id = 'customfield_14236', jira_user3.user_name, null)) as opsf_support_fast_lane_rc_contributor,
         --ops_feedback_project -GTM Fast Lane
@@ -662,7 +662,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10429', field_opt.field_option_name, null)) as is_oshd_request_related_to_zd_ticket,
         min(iff(active_fh.field_id = 'customfield_13819', field_opt.field_option_name, null)) as is_oshd_related_to_gp_onboarding_hris,
         min(iff(active_fh.field_id = 'customfield_13923', field_opt.field_option_name, null)) as oshd_select_type_of_ticket,
-        min(iff(active_fh.field_id = 'timespent', active_fh.value, null)) as timespent_on_ticket
+        min(iff(active_fh.field_id = 'timespent', active_fh.value, null)) as timespent_on_ticket,
+        min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency
 
 
     from
@@ -1154,7 +1155,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_support_fast_lane_customer_email,
         aifhf.opsf_support_fast_lane_awaiting_action_from,
         aifhf.opsf_support_fast_lane_decline_reason,
-        aifhf.opsf_support_fast_lane_what_happened,
+        aifhf.opsf_case_summary,
         aifhf.opsf_support_fast_lane_what_went_wrong,
         aifhf.opsf_support_fast_lane_rc_contributor,
         --ops_feedback_project -- GTM Fast Lane
@@ -1325,6 +1326,9 @@ final as ( -- final to combine all CTEs
         aimfhf.data_action_taken,
         aimfhf.data_stakeholder_team,
         aifhf.timespent_on_ticket,
+
+        -----GPKTLO_project
+        aifhf.issue_urgency,
 
         -----issue_field_history_fields
         ifhfds.first_assigned_at,

@@ -66,6 +66,10 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
 
+      - name: is_contract_refunded_off_platform
+        description: |
+          {{ doc("int_shield_deposit_liabilities__is_contract_refunded_off_platform") }}
+
   - name: int_gp_deposit_liabilities
     description:  |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team

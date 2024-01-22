@@ -25,18 +25,19 @@ with integrations as (
 
 ),
 
+-- resource sync attempts
 resources as (
 
     select
-        resource_id,
+        sync_attempt_id,
         integration_id,
         invoice_id,
-        resource_type,
-        resource_status,
+        sync_resource_type,
+        sync_attempt_status,
         plugin,
         is_invoice_synced,
         is_error,
-        resource_created_at
+        sync_attempt_created_at
 
     from {{ ref('stg_deel_accounting__tmp_resources') }}
 
@@ -47,13 +48,13 @@ final as (
     select
         integrations.integration_id,
         integrations.organization_id,
-        resources.resource_id,
+        resources.sync_attempt_id,
         resources.invoice_id,
 
         integrations.integration_name,
         integrations.integration_category,
-        resources.resource_type,
-        resources.resource_status,
+        resources.sync_resource_type,
+        resources.sync_attempt_status,
         resources.plugin,
 
         resources.is_error,
@@ -65,9 +66,9 @@ final as (
         ) as is_integration_used,
         integrations.is_auto_sync_enabled,
 
-        resources.resource_created_at,
-        iff(resources.is_invoice_synced = true, resources.resource_created_at, null) as invoice_synced_at,
-        min(case when resources.is_invoice_synced = true then resources.resource_created_at end)
+        resources.sync_attempt_created_at,
+        iff(resources.is_invoice_synced = true, resources.sync_attempt_created_at, null) as invoice_synced_at,
+        min(case when resources.is_invoice_synced = true then resources.sync_attempt_created_at end)
             over (partition by integrations.integration_id)
             as first_invoice_synced_at,
         integrations.integration_created_at,
@@ -78,7 +79,7 @@ final as (
             when
                 is_integration_used = true
                 and integrations.integration_connected_at is not null
-                then coalesce(resources.resource_created_at, integrations.integration_connected_at)
+                then coalesce(resources.sync_attempt_created_at, integrations.integration_connected_at)
         end)
             over (partition by integrations.integration_id)
             as integration_activated_at,

@@ -25,6 +25,8 @@ select
     -- Numerics
     amount,
     amount_usd,
+    notional_credit_base_rate,
+    notional_debit_base_rate,
 
     -- Booleans
 

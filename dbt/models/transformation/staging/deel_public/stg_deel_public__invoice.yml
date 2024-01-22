@@ -3,13 +3,13 @@ version: 2
 models:
   - name: stg_deel_public__invoice
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
+      Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
       
       Slack Channel ID: C04SEHYPA85
 
       DEV Owner: 
 
-      Staging model for deel_public.invoice source.
+      Model Description: Staging model for deel_public.invoice source.
 
     columns:
       - name: invoice_id
@@ -103,9 +103,109 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__shield_msa_invoice_id") }}
 
-      - name: user_rates
+      - name: external_transaction_id
         description: |
-          {{ doc("stg_deel_public__invoice__user_rates") }}
+          {{ doc("stg_deel_public__invoice__external_transaction_id") }}
+
+      - name: refund_for
+        description: |
+          {{ doc("stg_deel_public__invoice__refund_for") }}
+
+      - name: source_of_revenue
+        description: |
+          {{ doc("stg_deel_public__invoice__source_of_revenue") }}
+
+      - name: skipped_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__skipped_reason") }}
+
+      - name: credit_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__credit_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: shield_shielded_status
+        description: |
+          {{ doc("stg_deel_public__invoice__shield_shielded_status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__invoice__currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_currency") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__approval_required_reason") }}
+
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public__invoice__filename") }}
+
+      - name: ref
+        description: |
+          {{ doc("stg_deel_public__invoice__ref") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__invoice__description") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__cancellation_reason") }}
+
+      - name: shield_exchange_fee
+        description: |
+          {{ doc("stg_deel_public__invoice__shield_exchange_fee") }}
+
+      - name: sub_total
+        description: |
+          {{ doc("stg_deel_public__invoice__sub_total") }}
+
+      - name: total_tax
+        description: |
+          {{ doc("stg_deel_public__invoice__total_tax") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__invoice__amount") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_amount") }}
+
+      - name: actual_amount_paid
+        description: |
+          {{ doc("stg_deel_public__invoice__actual_amount_paid") }}
+
+      - name: exchange_fee
+        description: |
+          {{ doc("stg_deel_public__invoice__exchange_fee") }}
+
+      - name: fee
+        description: |
+          {{ doc("stg_deel_public__invoice__fee") }}
+
+      - name: deel_fee
+        description: |
+          {{ doc("stg_deel_public__invoice__deel_fee") }}
+
+      - name: adjustment
+        description: |
+          {{ doc("stg_deel_public__invoice__adjustment") }}
 
       - name: is_parent_invoice
         description: |
@@ -114,10 +214,6 @@ models:
       - name: preserve
         description: |
           {{ doc("stg_deel_public__invoice__preserve") }}
-
-      - name: source_of_revenue
-        description: |
-          {{ doc("stg_deel_public__invoice__source_of_revenue") }}
 
       - name: is_auto
         description: |
@@ -139,137 +235,17 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__sharing_enabled") }}
 
-      - name: shield_exchange_fee
-        description: |
-          {{ doc("stg_deel_public__invoice__shield_exchange_fee") }}
-
       - name: can_release_funds
         description: |
           {{ doc("stg_deel_public__invoice__can_release_funds") }}
-
-      - name: skipped_reason
-        description: |
-          {{ doc("stg_deel_public__invoice__skipped_reason") }}
 
       - name: is_organization_payment
         description: |
           {{ doc("stg_deel_public__invoice__is_organization_payment") }}
 
-      - name: sub_total
-        description: |
-          {{ doc("stg_deel_public__invoice__sub_total") }}
-
-      - name: total_tax
-        description: |
-          {{ doc("stg_deel_public__invoice__total_tax") }}
-
-      - name: type
-        description: |
-          {{ doc("stg_deel_public__invoice__type") }}
-
-      - name: status
-        description: |
-          {{ doc("stg_deel_public__invoice__status") }}
-
-      - name: shield_shielded_status
-        description: |
-          {{ doc("stg_deel_public__invoice__shield_shielded_status") }}
-
-      - name: amount
-        description: |
-          {{ doc("stg_deel_public__invoice__amount") }}
-
-      - name: payment_amount
-        description: |
-          {{ doc("stg_deel_public__invoice__payment_amount") }}
-
-      - name: actual_amount_paid
-        description: |
-          {{ doc("stg_deel_public__invoice__actual_amount_paid") }}
-
-      - name: currency
-        description: |
-          {{ doc("stg_deel_public__invoice__currency") }}
-
-      - name: payment_currency
-        description: |
-          {{ doc("stg_deel_public__invoice__payment_currency") }}
-
-      - name: exchange_fee
-        description: |
-          {{ doc("stg_deel_public__invoice__exchange_fee") }}
-
-      - name: fee
-        description: |
-          {{ doc("stg_deel_public__invoice__fee") }}
-
-      - name: deel_fee
-        description: |
-          {{ doc("stg_deel_public__invoice__deel_fee") }}
-
-      - name: payment_method_fees
-        description: |
-          {{ doc("stg_deel_public__invoice__payment_method_fees") }}
-
-      - name: payment_method
-        description: |
-          {{ doc("stg_deel_public__invoice__payment_method") }}
-
-      - name: external_transaction_id
-        description: |
-          {{ doc("stg_deel_public__invoice__external_transaction_id") }}
-
-      - name: approval_required_reason
-        description: |
-          {{ doc("stg_deel_public__invoice__approval_required_reason") }}
-
-      - name: refund_for
-        description: |
-          {{ doc("stg_deel_public__invoice__refund_for") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_deel_public__invoice__due_date") }}
-
-      - name: issued_at
-        description: |
-          {{ doc("stg_deel_public__invoice__issued_at") }}
-
-      - name: paid_at
-        description: |
-          {{ doc("stg_deel_public__invoice__paid_at") }}
-
       - name: is_paid
         description: |
           {{ doc("stg_deel_public__invoice__is_paid") }}
-
-      - name: released_by_date
-        description: |
-          {{ doc("stg_deel_public__invoice__released_by_date") }}
-
-      - name: beneficiary_details
-        description: |
-          {{ doc("stg_deel_public__invoice__beneficiary_details") }}
-
-      - name: money_received_at
-        description: |
-          {{ doc("stg_deel_public__invoice__money_received_at") }}
-
-      - name: period_end
-        description: |
-          {{ doc("stg_deel_public__invoice__period_end") }}
-
-      - name: period_start
-        description: |
-          {{ doc("stg_deel_public__invoice__period_start") }}
-
-      - name: payment_processed_at
-        description: |
-          {{ doc("stg_deel_public__invoice__payment_processed_at") }}
-
-      - name: processed_at
-        description: |
-          {{ doc("stg_deel_public__invoice__processed_at") }}
 
       - name: is_early_paid
         description: |
@@ -283,37 +259,85 @@ models:
         description: |
           {{ doc("stg_deel_public_invoice__is_written_off") }}
 
-      - name: adjustment
+      - name: terminate_contract_after_payment
         description: |
-          {{ doc("stg_deel_public__invoice__adjustment") }}
+          {{ doc("stg_deel_public__invoice__terminate_contract_after_payment") }}
 
-      - name: filename
+      - name: _fivetran_deleted
         description: |
-          {{ doc("stg_deel_public__invoice__filename") }}
+          {{ doc("stg_deel_public__invoice___fivetran_deleted") }}
 
-      - name: ref
+      - name: released_by_date
         description: |
-          {{ doc("stg_deel_public__invoice__ref") }}
+          {{ doc("stg_deel_public__invoice__released_by_date") }}
+
+      - name: period_end
+        description: |
+          {{ doc("stg_deel_public__invoice__period_end") }}
+
+      - name: period_start
+        description: |
+          {{ doc("stg_deel_public__invoice__period_start") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__invoice__due_date") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("stg_deel_public__invoice__money_received_at") }}
+
+      - name: payment_processed_at
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_processed_at") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("stg_deel_public__invoice__processed_at") }}
 
       - name: charge_back
         description: |
           {{ doc("stg_deel_public__invoice__charge_back") }}
 
-      - name: terminate_contract_after_payment
-        description: |
-          {{ doc("stg_deel_public__invoice__terminate_contract_after_payment") }}
-
-      - name: description
-        description: |
-          {{ doc("stg_deel_public__invoice__description") }}
-
-      - name: cancellation_reason
-        description: |
-          {{ doc("stg_deel_public__invoice__cancellation_reason") }}
-
       - name: cancelled_at
         description: |
           {{ doc("stg_deel_public__invoice__cancelled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__invoice__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__invoice__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__invoice__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__invoice___fivetran_synced") }}
+
+      - name: user_rates
+        description: |
+          {{ doc("stg_deel_public__invoice__user_rates") }}
+
+      - name: payment_method_fees
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method_fees") }}
+
+      - name: beneficiary_details
+        description: |
+          {{ doc("stg_deel_public__invoice__beneficiary_details") }}
 
       - name: currency_rates
         description: |
@@ -330,23 +354,3 @@ models:
       - name: fx_fees_params
         description: |
           {{ doc("stg_deel_public__invoice__fx_fees_params") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_deel_public__invoice__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_deel_public__invoice__updated_at") }}
-
-      - name: deleted_at
-        description: |
-          {{ doc("stg_deel_public__invoice__deleted_at") }}
-
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("stg_deel_public__invoice___fivetran_deleted") }}
-
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_deel_public__invoice___fivetran_synced") }}

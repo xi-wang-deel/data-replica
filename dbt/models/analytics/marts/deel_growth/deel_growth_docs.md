@@ -256,3 +256,8 @@ means that the sum of ARR for all opportunities under the owner for that row whe
 "The date when the activity happened. Note: for Events, this is the date of the created_at timestamp, but the Task 
 object has its own field (also called activity_date) which is used here, and can deviate from created_at"
 {% enddocs %}
+
+# salesforce_users
+{% docs salesforce_users__manager_name %}
+Name of the user's manager, based on manager_id in Salesforce
+{% enddocs %}

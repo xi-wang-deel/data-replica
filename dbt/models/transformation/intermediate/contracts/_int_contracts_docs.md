@@ -497,6 +497,27 @@ Timestamp of creation of the last edd1 screening
 Timestamp of update of the last edd1 screening
 {% enddocs %}
 
+{% docs int_contracts__has_nda_active %}
+Shows whether there is any ndas active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_dpa_active %}
+Shows whether there is any dpa active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_hofy_active %}
+Shows whether there is any hofy equipment active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_travel_insurance_active %}
+Shows whether there is any travel_insurance active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_wework_active %}
+Shows whether there is any wework access active related to this contract
+{% enddocs %}
+
+
 # int_all_contracts_activity
 
 {% docs int_all_contracts_activity__unique_key %}

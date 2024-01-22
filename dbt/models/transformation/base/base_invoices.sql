@@ -205,6 +205,7 @@ parent_paid_invoice_number_per_client as (
     where
         i.is_parent_invoice = true
         and i.status = 'paid'
+        and i.type != 'REFUND_STATEMENT' -- don't include parent refund statements
 ),
 
 -- Deel Internal Fees aggregated by type

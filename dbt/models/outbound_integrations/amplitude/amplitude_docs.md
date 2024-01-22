@@ -44,6 +44,8 @@ associated with it. This is only used in the back-end of the app
 A dictionary to map status to value, based on dim_user:
 {
     hashed_email: hashed_email
+    hashed_phone_number: hashed_phone_number,
+    deel_user_id: user_id
 }
 {% enddocs %}
 

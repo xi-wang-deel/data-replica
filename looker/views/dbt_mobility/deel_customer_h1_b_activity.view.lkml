@@ -22,11 +22,6 @@ view: deel_customer_h1_b_activity {
     sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
   }
 
-  dimension: cs_customer_tier {
-    type: string
-    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
-  }
-
   dimension: csm {
     type: string
     sql: ${TABLE}."CSM" ;;

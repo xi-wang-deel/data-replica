@@ -24,6 +24,9 @@ with final as (
         unit_price as line_item_unit_price,
         list_price as line_item_list_price,
 
+        -- Dates
+        first_invoice_date_c as first_invoice_date,
+
         -- Timestamps
         created_date as line_item_created_at,
         last_modified_date as line_item_last_modified_at
@@ -31,7 +34,8 @@ with final as (
     from -- raw.salesforce.opportunity_line_items
         {{ source('salesforce', 'opportunity_line_item') }}
 
-    where not is_deleted
+    where
+        not is_deleted
         and not _fivetran_deleted
 )
 

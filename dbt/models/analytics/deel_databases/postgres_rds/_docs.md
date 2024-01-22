@@ -51,8 +51,17 @@ Revenue mapped to revenue streams where is_mrr is true, and recorded in the last
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for shielded contracts or shield revenue stream.
 {% enddocs %}
 
+
 {% docs dim_organization__last_month_revenue %}
 Revenue recorded in the last completed month, including all streams
+{% enddocs %}
+
+{% docs dim_organization__last_month_revenue_gp %}
+Revenue recorded in the last completed month, including only Global Payroll revenue category
+{% enddocs %}
+
+{% docs dim_organization__last_month_revenue_peo %}
+Revenue recorded in the last completed month, including only PEO revenue category
 {% enddocs %}
 
 {% docs dim_organization__last_month_revenue_non_saas %}
@@ -110,6 +119,14 @@ Total revenue for revenue steams where is_saas is true, collected through organi
 
 {% docs dim_organization__total_revenue_shield %}
 Total revenue for Shield revenue category, collected through organization's existence
+{% enddocs %}
+
+{% docs dim_organization__total_revenue_gp %}
+Total revenue for Global payroll revenue category, collected through organization's existence
+{% enddocs %}
+
+{% docs dim_organization__total_revenue_peo %}
+Total revenue for PEO revenue category, collected through organization's existence
 {% enddocs %}
 
 {% docs dim_organization__count_total_contracts_active %}
@@ -365,5 +382,3 @@ Start date of the employee/contractor
 {% docs int_profile__onboarding_status %}
 The onboarding status of each user profile.
 {% enddocs %}
-
-

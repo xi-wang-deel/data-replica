@@ -7,3 +7,67 @@ models:
       Data Owner: Elijah Evans, Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
 
+  - name: rpt_platform_product_adoption
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C053J8H89K2
+        Dev Owner: None
+        
+        This model is for storing the number of platform products activated over time for active organizations. 
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("rpt_platform_product_adoption__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_platform_product_adoption__organization_id") }}
+
+      - name: month
+        description: |
+          {{ doc("rpt_platform_product_adoption__month") }}
+
+      - name: num_background_checks
+        description: |
+          {{ doc("rpt_platform_product_adoption__num_background_checks") }}
+
+      - name: num_custom_documents
+        description: |
+          {{ doc("rpt_platform_product_adoption__num_custom_documents") }}
+
+      - name: num_registration_submissions
+        description: |
+          {{ doc("rpt_platform_product_adoption__num_registration_submissions") }}
+
+      - name: num_sv_files
+        description: |
+          {{ doc("rpt_platform_product_adoption__num_sv_files") }}
+
+      - name: num_termination_reasons
+        description: |
+          {{ doc("rpt_platform_product_adoption__num_termination_reasons") }}
+
+      - name: total_background_checks
+        description: |
+          {{ doc("rpt_platform_product_adoption__total_background_checks") }}
+
+      - name: total_custom_documents
+        description: |
+          {{ doc("rpt_platform_product_adoption__total_custom_documents") }}
+
+      - name: total_registration_submissions
+        description: |
+          {{ doc("rpt_platform_product_adoption__total_registration_submissions") }}
+
+      - name: total_sv_files
+        description: |
+          {{ doc("rpt_platform_product_adoption__total_sv_files") }}
+
+      - name: total_termination_reasons
+        description: |
+          {{ doc("rpt_platform_product_adoption__total_termination_reasons") }}

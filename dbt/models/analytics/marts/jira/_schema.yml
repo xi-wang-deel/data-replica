@@ -1205,9 +1205,9 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}  
 
-        - name: opsf_support_fast_lane_what_happened
+        - name: opsf_case_summary
           description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_happened") }}   
+            {{ doc("int_jira_deel_issues__opsf_case_summary") }}   
 
         - name: opsf_support_fast_lane_what_went_wrong
           description: |
@@ -1972,6 +1972,10 @@ models:
         - name: timespent_on_ticket
           description: |
             {{ doc("int_jira_deel_issues__timespent_on_ticket") }}
+
+        - name: issue_urgency
+          description: |
+            {{ doc("int_jira_deel_issues__issue_urgency") }}
 
         - name: has_linked_dr_issues
           description: |

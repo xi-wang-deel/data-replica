@@ -755,110 +755,117 @@ active_contracts_input as (
     where fca.is_month_last_day_or_now = 1
     group by 1, 2, 3
     order by 1, 2
+),
+
+
+final as (
+-- second full outer
+    select
+        coalesce(ffo.date, bipa.date, aci.date) as date,
+        coalesce(ffo.organization_id, bipa.organization_id, aci.organization_id) as organization_id,
+        coalesce(ffo.account_owner_id, bipa.account_owner_id, aci.account_owner_id) as account_owner_id,
+        iff(sum(ffo.total_eor_contracts_payable) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false)
+            as ever_had_eor_contracts_payable,
+        iff(sum(ffo.contractor_contracts_payable) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false)
+            as ever_had_contractor_contracts_payable,
+        ffo.new_or_existing_company,
+        ffo.total_invoices_paid,
+        -- Contracts payable
+        ffo.total_contracts_payable,
+        ffo.total_eor_contracts_payable,
+        ffo.deel_eor_contracts_payable,
+        ffo.partner_eor_contracts_payable,
+        ffo.affiliate_eor_contracts_payable,
+        ffo.free_eor_contracts_payable,
+        ffo.contractor_contracts_payable,
+        ffo.shield_contracts_payable,
+        -- Contracts payable MTD
+        ffo.total_contracts_payable_mtd,
+        ffo.total_eor_contracts_payable_mtd,
+        ffo.deel_eor_contracts_payable_mtd,
+        ffo.partner_eor_contracts_payable_mtd,
+        ffo.affiliate_eor_contracts_payable_mtd,
+        ffo.free_eor_contracts_payable_mtd,
+        ffo.contractor_contracts_payable_mtd,
+        ffo.shield_contracts_payable_mtd,
+        -- New contracts payable
+        ffo.new_total_contracts_payable,
+        ffo.new_total_eor_contracts_payable,
+        ffo.new_deel_eor_contracts_payable,
+        ffo.new_partner_eor_contracts_payable,
+        ffo.new_affiliate_eor_contracts_payable,
+        ffo.new_free_eor_contracts_payable,
+        ffo.new_contractor_contracts_payable,
+        ffo.new_shield_contracts_payable,
+        -- New contracts payable MTD
+        ffo.new_total_contracts_payable_mtd,
+        ffo.new_total_eor_contracts_payable_mtd,
+        ffo.new_deel_eor_contracts_payable_mtd,
+        ffo.new_partner_eor_contracts_payable_mtd,
+        ffo.new_affiliate_eor_contracts_payable_mtd,
+        ffo.new_free_eor_contracts_payable_mtd,
+        ffo.new_contractor_contracts_payable_mtd,
+        ffo.new_shield_contracts_payable_mtd,
+        -- Contracts active
+        aci.total_contracts_active,
+        aci.total_eor_contracts_active,
+        aci.deel_eor_contracts_active,
+        aci.partner_eor_contracts_active,
+        aci.affiliate_eor_contracts_active,
+        aci.free_eor_contracts_active,
+        aci.contractor_contracts_active,
+        aci.shield_contracts_active,
+        aci.total_contracts_w_work_visa_active,
+        aci.total_contracts_w_mob_mgmt_fee_subscription_active,
+        aci.eor_contracts_w_work_visa_active,
+        aci.eor_contracts_w_mob_mgmt_fee_subscription_active,
+        -- Revenues
+        ffo.total_revenue,
+        ffo.total_revenue_mtd,
+        ffo.fintech_revenue,
+        ffo.fintech_revenue_mtd,
+        ffo.eor_revenue,
+        ffo.eor_revenue_mtd,
+        ffo.contractor_revenue,
+        ffo.contractor_revenue_mtd,
+        ffo.shield_revenue,
+        ffo.shield_revenue_mtd,
+        ffo.equipment_revenue,
+        ffo.equipment_revenue_mtd,
+        ffo.dpa_revenue,
+        ffo.dpa_revenue_mtd,
+        ffo.premium_revenue,
+        ffo.premium_revenue_mtd,
+        ffo.other_revenue,
+        ffo.other_revenue_mtd,
+        -- Invoices
+        coalesce(bipa.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
+        coalesce(bipa.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
+        coalesce(bipa.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
+        coalesce(bipa.count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,
+        coalesce(bipa.sum_contractor_fx_invoices_paid_at_usd, 0) as sum_contractor_fx_invoices_paid_at_usd,
+        coalesce(bipa.count_deel_invoices_paid_at, 0) as count_deel_invoices_paid_at,
+        coalesce(bipa.sum_deel_invoices_paid_at_usd, 0) as sum_deel_invoices_paid_at_usd,
+        coalesce(bipa.count_deel_fx_invoices_paid_at, 0) as count_deel_fx_invoices_paid_at,
+        coalesce(bipa.sum_deel_fx_invoices_paid_at_usd, 0) as sum_deel_fx_invoices_paid_at_usd,
+        coalesce(bipa.count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
+        coalesce(bipa.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
+        coalesce(bipa.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
+        coalesce(bipa.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
+
+    from
+        first_full_outer as ffo
+        full outer join base_invoices_paid_at as bipa
+            on
+                ffo.date = bipa.date
+                and ffo.organization_id = bipa.organization_id
+                and ffo.account_owner_id = bipa.account_owner_id
+        full outer join active_contracts_input as aci
+            on
+                ffo.date = aci.date
+                and ffo.organization_id = aci.organization_id
+                and ffo.account_owner_id = aci.account_owner_id
 )
 
--- second full outer
-select
-    coalesce(ffo.date, bipa.date, aci.date) as date,
-    coalesce(ffo.organization_id, bipa.organization_id, aci.organization_id) as organization_id,
-    coalesce(ffo.account_owner_id, bipa.account_owner_id, aci.account_owner_id) as account_owner_id,
-    iff(sum(ffo.total_eor_contracts_payable) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false)
-        as ever_had_eor_contracts_payable,
-    iff(sum(ffo.contractor_contracts_payable) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false)
-        as ever_had_contractor_contracts_payable,
-    ffo.new_or_existing_company,
-    ffo.total_invoices_paid,
-    -- Contracts payable
-    ffo.total_contracts_payable,
-    ffo.total_eor_contracts_payable,
-    ffo.deel_eor_contracts_payable,
-    ffo.partner_eor_contracts_payable,
-    ffo.affiliate_eor_contracts_payable,
-    ffo.free_eor_contracts_payable,
-    ffo.contractor_contracts_payable,
-    ffo.shield_contracts_payable,
-    -- Contracts payable MTD
-    ffo.total_contracts_payable_mtd,
-    ffo.total_eor_contracts_payable_mtd,
-    ffo.deel_eor_contracts_payable_mtd,
-    ffo.partner_eor_contracts_payable_mtd,
-    ffo.affiliate_eor_contracts_payable_mtd,
-    ffo.free_eor_contracts_payable_mtd,
-    ffo.contractor_contracts_payable_mtd,
-    ffo.shield_contracts_payable_mtd,
-    -- New contracts payable
-    ffo.new_total_contracts_payable,
-    ffo.new_total_eor_contracts_payable,
-    ffo.new_deel_eor_contracts_payable,
-    ffo.new_partner_eor_contracts_payable,
-    ffo.new_affiliate_eor_contracts_payable,
-    ffo.new_free_eor_contracts_payable,
-    ffo.new_contractor_contracts_payable,
-    ffo.new_shield_contracts_payable,
-    -- New contracts payable MTD
-    ffo.new_total_contracts_payable_mtd,
-    ffo.new_total_eor_contracts_payable_mtd,
-    ffo.new_deel_eor_contracts_payable_mtd,
-    ffo.new_partner_eor_contracts_payable_mtd,
-    ffo.new_affiliate_eor_contracts_payable_mtd,
-    ffo.new_free_eor_contracts_payable_mtd,
-    ffo.new_contractor_contracts_payable_mtd,
-    ffo.new_shield_contracts_payable_mtd,
-    -- Contracts active
-    aci.total_contracts_active,
-    aci.total_eor_contracts_active,
-    aci.deel_eor_contracts_active,
-    aci.partner_eor_contracts_active,
-    aci.affiliate_eor_contracts_active,
-    aci.free_eor_contracts_active,
-    aci.contractor_contracts_active,
-    aci.shield_contracts_active,
-    aci.total_contracts_w_work_visa_active,
-    aci.total_contracts_w_mob_mgmt_fee_subscription_active,
-    aci.eor_contracts_w_work_visa_active,
-    aci.eor_contracts_w_mob_mgmt_fee_subscription_active,
-    -- Revenues
-    ffo.total_revenue,
-    ffo.total_revenue_mtd,
-    ffo.fintech_revenue,
-    ffo.fintech_revenue_mtd,
-    ffo.eor_revenue,
-    ffo.eor_revenue_mtd,
-    ffo.contractor_revenue,
-    ffo.contractor_revenue_mtd,
-    ffo.shield_revenue,
-    ffo.shield_revenue_mtd,
-    ffo.equipment_revenue,
-    ffo.equipment_revenue_mtd,
-    ffo.dpa_revenue,
-    ffo.dpa_revenue_mtd,
-    ffo.premium_revenue,
-    ffo.premium_revenue_mtd,
-    ffo.other_revenue,
-    ffo.other_revenue_mtd,
-    -- Invoices
-    coalesce(bipa.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
-    coalesce(bipa.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
-    coalesce(bipa.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
-    coalesce(bipa.count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,
-    coalesce(bipa.sum_contractor_fx_invoices_paid_at_usd, 0) as sum_contractor_fx_invoices_paid_at_usd,
-    coalesce(bipa.count_deel_invoices_paid_at, 0) as count_deel_invoices_paid_at,
-    coalesce(bipa.sum_deel_invoices_paid_at_usd, 0) as sum_deel_invoices_paid_at_usd,
-    coalesce(bipa.count_deel_fx_invoices_paid_at, 0) as count_deel_fx_invoices_paid_at,
-    coalesce(bipa.sum_deel_fx_invoices_paid_at_usd, 0) as sum_deel_fx_invoices_paid_at_usd,
-    coalesce(bipa.count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
-    coalesce(bipa.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
-    coalesce(bipa.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
-    coalesce(bipa.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
-from
-    first_full_outer as ffo
-    full outer join base_invoices_paid_at as bipa
-        on
-            ffo.date = bipa.date
-            and ffo.organization_id = bipa.organization_id
-            and ffo.account_owner_id = bipa.account_owner_id
-    full outer join active_contracts_input as aci
-        on
-            ffo.date = aci.date
-            and ffo.organization_id = aci.organization_id
-            and ffo.account_owner_id = aci.account_owner_id
+select *
+from final

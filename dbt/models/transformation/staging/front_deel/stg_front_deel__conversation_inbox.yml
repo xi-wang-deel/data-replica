@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: stg_front_deel__conversation_inbox
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      List the conversations in an inbox.
+      Front documentation link: https://dev.frontapp.com/reference/get_inboxes-inbox-id-conversations
+
+    columns:
+
+      - name: conversation_id
+        description: |
+          {{ doc("front_deel_conversation__conversation_id") }}
+        tests:
+          - not_null
+
+      - name: inbox_id
+        description: |
+          {{ doc("front_deel_conversation_inbox__inbox_id") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("front_deel_conversation_inbox__fivetran_synced") }}
+

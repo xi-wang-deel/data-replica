@@ -163,6 +163,14 @@ explore: gross_to_net_payroll_reports {
     relationship: many_to_many
     sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
   }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+    fields: [dim_gp_entities.is_soft_gp_enabled]
+  }
 }
 
 explore: fact_payslips {

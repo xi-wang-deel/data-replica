@@ -33,6 +33,8 @@ include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_workbench/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
+include: "../views/dbt_contracts/base/*.view.lkml"
+include: "../views/dbt_contracts/refined/*.view.lkml"
 
 
 access_grant: can_access_pii_data {
@@ -1606,6 +1608,10 @@ explore: prepaid_billing_client_contracts {
 
 explore: fact_paygroup_invoices {
   label: "Paygroup Invoices"
+}
+
+explore: contract_movements_monthly {
+  label: ">> Contract movements"
 }
 
 explore: dim_shareholders {

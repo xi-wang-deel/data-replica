@@ -10,6 +10,7 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
+include: "../views/dbt_product/deel_ai/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
@@ -82,6 +83,18 @@ explore: fact_external_api_logs {
     sql_on: ${fact_external_api_logs.resource_id} = ${fact_hourly_report.hourly_report_id}
       and ${fact_external_api_logs.resource} = 'timesheets';;
   }
+}
+
+explore: fact_api_org_monthly_activity {
+  label: "API Organization Monthly Activity"
+  view_label: "» Fact API Org Monthly Activity"
+  description: "This table returns active months organizations using API. One row per organization_id per month. Active implies that organization is actively using Deel API or has a webhook subscription in a given month."
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_api_org_monthly_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
 }
 
 explore: data_access_tokens_compliance  {
@@ -954,7 +967,7 @@ explore: tax_form_summaries {
   join: contracts {
     from: fact_contracts
     type: left_outer
-    fields: [contracts.is_shielded]
+    fields: [contracts.is_shielded, contracts.csm, contracts.csm_email]
     relationship: many_to_one
     sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
   }
@@ -1026,6 +1039,13 @@ explore: contract {
       type:  left_outer
       relationship: one_to_many
       sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+    }
+
+    join: rpt_platform_product_adoption {
+      view_label: "SP Product Adoption"
+      type:  left_outer
+      relationship: one_to_many
+      sql_on:  ${dim_organization.organization_id} = ${rpt_platform_product_adoption.organization_id};;
     }
 
   join: dim_profile {
@@ -1290,6 +1310,11 @@ explore: fact_deel_ai_users_activity {
     view_label: "Deel AI Users Activity"
 }
 
+explore: fact_deel_ai_conversations {
+  label: "Deel AI conversations"
+  view_label: "Deel AI conversations"
+  description: "This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations"
+}
 
 # VALUE FORMATS
 

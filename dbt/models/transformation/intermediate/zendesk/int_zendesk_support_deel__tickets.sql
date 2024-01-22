@@ -51,7 +51,7 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -87,13 +87,21 @@ norah_spam_tagged_or_csm as (
                     tg.tag in (
                         'escalated_to_payroll',
                         'escalated_to_employee_exp',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
                         'l2_slack_consult',
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx'
+                        'l2_escalated_to_hrx',
+                        'escalate_to_kyc',
+                        'escalate_to_emp_exp',
+                        'sent_to_exp',
+                        'escalate_to_employee_experience_l1',
+                        'escalate_to_sales',
+                        'escalate_to_csm',
+                        'sent_to_csm',
+                        'pop_request_dlocal'
                     ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
                     then 1
                 else 0
@@ -119,6 +127,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag like 'client_pod_%' or tg.tag like 'client_phone_support_ticket%' then 1 else 0 end) as tag_client_pod,
         sum(case when tg.tag like 'cx_core_team%' then 1 else 0 end) as tag_core_pod,
         sum(case when tg.tag like 'cx_country_team%' then 1 else 0 end) as tag_country_pod,
+        sum(case when tg.tag like 'reviews_ticket' then 1 else 0 end) as tag_reviews_pod,
         sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
         sum(case when tg.tag = 'reopened_by_jira_update' then 1 else 0 end) as tag_reopened_by_jira_update,
         sum(case when tg.tag = 'poa_verification' then 1 else 0 end) as tag_poa,
@@ -217,7 +226,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
-        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod
+        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
+        sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201
 
     from
         zd_tickets_tag as tg
@@ -274,7 +284,7 @@ tags_inserted_at as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created',-- 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -309,7 +319,7 @@ tags_inserted_at as (
         tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
             'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult',
-            'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+            'jira_escalated', 'jira_created',
             'escalated_to_mobility', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx',
             'support_internal_sla_breach',
             'escalated_to_l2_support',
@@ -358,7 +368,7 @@ first_escalated_at as (
             'escalate_to_csm',
             'sent_to_csm',
             'escalated_to_payroll',
-            'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+            'jira_escalated', 'jira_created',
             'pop_request_dlocal',
             'escalated_to_mobility',
             'escalated_to_fintech',
@@ -366,7 +376,7 @@ first_escalated_at as (
             'l2_escalated_to_payroll',
             'l2_escalated_to_mobility',
             'l2_escalated_to_hrx'
-        )
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
         and tg.is_tagged = true
     group by 1
 ),
@@ -710,6 +720,7 @@ select
     tg.tag_client_pod as is_client_pod,
     tg.tag_core_pod as is_core_pod,
     tg.tag_country_pod as is_country_pod,
+    tg.tag_reviews_pod as is_reviews_pod,
     tg.tag_long_hold_exit as is_long_hold_exit,
     tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
     tg.tags_client_churn_risk as has_tag_client_churn_risk,
@@ -973,6 +984,7 @@ from
         on t.ticket_id = fef.ticket_id
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
+where tg.tags_sunshine_error1201 = 0
 
 
 

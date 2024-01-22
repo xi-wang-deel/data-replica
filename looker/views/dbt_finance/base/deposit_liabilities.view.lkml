@@ -9,7 +9,7 @@ view: deposit_liabilities {
 
 ## Owner:'AARON_HOCKEY' ;;
 ## Created date:11/22/23;;
-## Updated date:11/22/23;;
+## Updated date:01/18/24;;
 ## Description:'';;
 
 #}
@@ -159,6 +159,12 @@ view: deposit_liabilities {
     type: string
     sql: ${TABLE}.contract_status ;;
     description: "status of contract"
+  }
+
+  dimension: is_contract_refunded_off_platform {
+    type: yesno
+    sql: ${TABLE}.is_contract_refunded_off_platform ;;
+    description: "whether or not the contract for the deposit/refund was refunded off platform"
   }
 
   dimension_group: transacted {

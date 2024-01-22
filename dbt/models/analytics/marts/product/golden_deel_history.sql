@@ -22,6 +22,8 @@ final as (
     where
         ver.is_valid
         and hist.observed_at between ver.version_date and ver.version_end_date
+    -- Only keep the most recent record per day
+    qualify row_number() over (partition by hist.organization_id, hist.observed_at::date order by hist.observed_at desc) = 1
 )
 
 select *

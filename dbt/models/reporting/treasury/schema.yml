@@ -142,3 +142,38 @@ models:
         description: |
           {{ doc("rpt_treasury_financial_accounts__treasury_transactions_before_opening_date") }}
 
+  - name: rpt_false_positive_reconciliations
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: None
+      Dev Owner: None
+      
+      Table description : Model to list all cases of false positive reconcilitions - transactions that are reconciled with errors
+
+    columns:
+      - name: false_positive_reconciliation_id
+        description: |
+          {{ doc("rpt_false_positive_reconciliations__false_positive_reconciliation_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: id
+        description: |
+          {{ doc("rpt_false_positive_reconciliations__id") }}
+
+      - name: id_type
+        description: |
+          {{ doc("rpt_false_positive_reconciliations__id_type") }}
+
+      - name: false_positive_tag
+        description: |
+          {{ doc("rpt_false_positive_reconciliations__false_positive_type") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("rpt_false_positive_reconciliations__usd_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("rpt_false_positive_reconciliations__created_at") }}

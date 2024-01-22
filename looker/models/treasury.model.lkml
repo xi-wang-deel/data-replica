@@ -230,7 +230,11 @@ explore: financial_account {
       type: left_outer
       sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
     }
+  }
 
+  explore: rpt_false_positive_reconciliations {
+    label: "» False Positive Reconciliations"
+    description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/rpt_false_positive_reconciliations.md"
   }
 
 #

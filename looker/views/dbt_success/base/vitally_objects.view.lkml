@@ -314,14 +314,6 @@ view: vitally_objects {
   }
 
 
-  dimension: cs_customer_tier {
-    group_label: "Organization Dimensions"
-    description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
-    type: string
-    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
-  }
-
-
   dimension: leaderboard_type {
     description: "Type of leaderboard record, based on sub-department in salesforce. Either csm or obm value."
     type: string

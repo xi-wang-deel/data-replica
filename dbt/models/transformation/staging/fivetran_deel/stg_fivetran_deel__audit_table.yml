@@ -5,5 +5,4 @@ models:
     description: |
       Data Owner: Analytics Engineering Team
 
-      This model is for 
-
+      This model is for staging data from the fivetran_log_fivetran_platform.fivetran_platform__audit_table source.

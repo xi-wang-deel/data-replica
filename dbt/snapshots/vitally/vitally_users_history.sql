@@ -77,18 +77,6 @@
         group by 1, 2
     ),
 
-    current_revenue_stats as ( -- pull in latest month for running total revenues
-        select *
-        from {{ ref('client_revenues_monthly') }}
-        where is_latest_month = true
-    ),
-
-    previous_month_revenue_comparison as ( -- pull in previous month for comparison revenue values
-        select *
-        from {{ ref('client_revenues_monthly') }}
-        where month_date = date_trunc(month, current_date) - interval '1 Month'
-    ),
-
     int_csat_typeform_profile_latest as (
         select *
         from {{ ref('int_csat_typeform_profile_latest') }}
@@ -238,19 +226,6 @@
         ocs.count_waiting_for_contractor_sign_contracts,
         ocs.count_waiting_for_employee_sign_contracts,
 
-        -- METRICS FROM REVENUE
-        coalesce(pmrc.mrr_in_usd, 0) as mrr,
-        coalesce(pmrc.eor_mrr_in_usd, 0) as eor_mrr,
-        coalesce(pmrc.fixed_mrr_in_usd + pmrc.milestone_mrr_in_usd + pmrc.payg_mrr_in_usd, 0) as contractor_mrr,
-        coalesce(pmrc.shield_mrr_in_usd, 0) as shield_mrr,
-        coalesce(pmrc.other_mrr_in_usd, 0) as other_mrr,
-
-        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
-        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
-        round(cmrs.total_contractor_revenue_in_usd, 2) as total_contractor_revenue,
-        round(cmrs.total_shield_revenue_in_usd, 2) as total_shield_revenue,
-        round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
-
         u.is_active,
         null::timestamp as deleted_at -- noqa: L067
 
@@ -273,14 +248,6 @@
                 u.profile_id = ocs.profile_id
                 and u.user_type = ocs.user_type
                 and u.organization_id = ocs.organization_id
-        left join current_revenue_stats as cmrs
-            on
-                u.profile_id = cmrs.profile_id
-                and u.organization_id = cmrs.organization_id
-        left join previous_month_revenue_comparison as pmrc
-            on
-                u.profile_id = pmrc.profile_id
-                and u.organization_id = pmrc.organization_id
 
         left join int_csat_typeform_profile_latest as cctpl
             on
