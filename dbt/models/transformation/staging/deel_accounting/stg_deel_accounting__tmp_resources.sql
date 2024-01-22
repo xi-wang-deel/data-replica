@@ -6,7 +6,7 @@
     tags = ['hourly']
 ) }}
 
--- mapping resource types to plugins
+-- mapping sync resource types to plugins
 {% set resource_types_mapping = {
     'invoice_sync': "'bill', 'shield_invoice'",
     'payment_sync': "'bill_payment', 'invoice_payment', 'shield_invoice_payment'",
@@ -18,16 +18,16 @@ with final as (
 
     select
         -- IDs
-        id as resource_id,
+        id as sync_attempt_id,
         integration_id::varchar as integration_id,
         iff(contains(reference, 'deel'), replace(reference, 'deel'), null) as invoice_id,
 
         -- Strings
-        lower(type) as resource_type,
-        lower(data:status)::varchar as resource_status,
+        lower(type) as sync_resource_type,
+        lower(data:status)::varchar as sync_attempt_status,
         case
             {% for key, value in resource_types_mapping.items() -%}
-                when resource_type in ({{ value }}) then '{{ key }}'
+                when sync_resource_type in ({{ value }}) then '{{ key }}'
             {% endfor -%}
         end as plugin,
 
@@ -35,8 +35,8 @@ with final as (
         is_synced,
         iff(
             invoice_id is not null
-            and resource_type in ('bill', 'shield_invoice')
-            and resource_status = 'succeeded',
+            and sync_resource_type in ('bill', 'shield_invoice')
+            and sync_attempt_status = 'succeeded',
             true, false
         ) as is_invoice_synced,
         iff(
@@ -46,8 +46,8 @@ with final as (
         ) as is_error,
 
         -- Timestamps
-        created_at::timestamp as resource_created_at,
-        updated_at::timestamp as resource_updated_at,
+        created_at::timestamp as sync_attempt_created_at,
+        updated_at::timestamp as sync_attempt_updated_at,
         _fivetran_synced::timestamp as fivetran_synced_at,
 
         -- Semi-structured data

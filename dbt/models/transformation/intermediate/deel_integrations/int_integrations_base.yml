@@ -18,7 +18,7 @@ models:
           - unique
           - not_null
 
-      - name: integration_uuid
+      - name: integration_id
         description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
 
       - name: organization_uuid

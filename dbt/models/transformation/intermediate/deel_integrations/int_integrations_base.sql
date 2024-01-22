@@ -38,7 +38,7 @@ final as (
     select
         -- IDs
         integration_base_id,
-        integration_uuid,
+        integration_id,
         organization_uuid,
         organization_id,
 

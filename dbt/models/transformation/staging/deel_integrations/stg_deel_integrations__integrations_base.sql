@@ -13,7 +13,7 @@ with final as (
     select
         -- IDs
         id as integration_base_id,
-        integration_id as integration_uuid,
+        integration_id,
         organization_id as organization_uuid,
 
         -- Strings

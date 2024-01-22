@@ -134,7 +134,7 @@ Number ID of the integration resource.
 {% enddocs %}
 
 {% docs stg_deel_integrations__resources__resource_uuid %}
-UUID of the integration resource.
+UUID of the integration sync attempt.
 {% enddocs %}
 
 {% docs stg_deel_integrations__resources__resource_type %}
