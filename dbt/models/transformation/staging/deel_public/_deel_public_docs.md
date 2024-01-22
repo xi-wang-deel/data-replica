@@ -5870,68 +5870,27 @@ References public.files.id
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__shield_msa_invoice_id %}
-
+Shield msa invoice id. References public.invoice.id.
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__user_rates %}
-exchange rates that will cover/hide exchange fees
+{% docs stg_deel_public__invoice__external_transaction_id %}
+External payment system transaction id from stripe | paypal | wire transfer ref
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__is_parent_invoice %}
-Whether or not the invoice is considered a parent invoice. 
-A parent invoice is an invoice whose contract ID is -223 or -200 (Engineering's definition) or -218 (refund statement, we add this contract id for analytics purposes).
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__preserve %}
-when true this invoice won’t be invalidated
+{% docs stg_deel_public__invoice__refund_for %}
+this invoice refunds the invoice with the mentioned id
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__source_of_revenue %}
 If revenue is from invoice total or only certain items on it
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__is_auto %}
-
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__skip_releasing_balance %}
-Whether or not to skip releasing balance
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__is_sealed %}
-Whether or not the invoice is sealed
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__shield_is_prepared %}
-Whether or not shield is prepared
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__sharing_enabled %}
-boolean to specify whether the payment sharing feature is enabled
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__shield_exchange_fee %}
-shield exchange fee determined by payment method currency
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__can_release_funds %}
-boolean to specify whether the invoice funds can be released to the invoice beneficiary
-{% enddocs %}
-
 {% docs stg_deel_public__invoice__skipped_reason %}
 The reason why an invoice was skipped
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__is_organization_payment %}
-to easily filter root invoices containing only global organization invoices and are not related to any specific team
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__sub_total %}
-sum of the amounts of hourly and service reports
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__total_tax %}
-sum of line level taxes associated with hourly and service reports (in line_item_taxes table)
+{% docs stg_deel_public__invoice__credit_reason %}
+Reason for a credit note to be created
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__type %}
@@ -5957,6 +5916,50 @@ invoice status:
 
 {% enddocs %}
 
+{% docs stg_deel_public__invoice__currency %}
+currency to use for invoice (contract currency)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_currency %}
+currency to use for receipts (client paid)
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_method %}
+method used to pay for this invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__approval_required_reason %}
+Reason for approval being required
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__filename %}
+custom filename to use
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__ref %}
+external invoice reference
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__description %}
+Extra text description to show in list
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__cancellation_reason %}
+Reason for invoice cancellation
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__shield_exchange_fee %}
+shield exchange fee determined by payment method currency
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__sub_total %}
+sum of the amounts of hourly and service reports
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__total_tax %}
+sum of line level taxes associated with hourly and service reports (in line_item_taxes table)
+{% enddocs %}
+
 {% docs stg_deel_public__invoice__amount %}
 subTotal + totalTax: sum of the hourly and service report amounts and corresponding line level taxes
 {% enddocs %}
@@ -5967,14 +5970,6 @@ payment amount in the payment currency
 
 {% docs stg_deel_public__invoice__actual_amount_paid %}
 amount received in the payment currency
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__currency %}
-currency to use for invoice (contract currency)
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__payment_currency %}
-currency to use for receipts (client paid)
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__exchange_fee %}
@@ -5989,68 +5984,49 @@ fee related to Invoice->payment_method, setting on pay for invoice (one of Invoi
 fees to pay to deel (in USD)
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__payment_method_fees %}
-Fees associated with payment method
+{% docs stg_deel_public__invoice__adjustment %}
+extra amount adjustment
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__payment_method %}
-method used to pay for this invoice
+{% docs stg_deel_public__invoice__is_parent_invoice %}
+Whether or not the invoice is considered a parent invoice. 
+A parent invoice is an invoice whose contract ID is -223 or -200 (Engineering's definition) or -218 (refund statement, we add this contract id for analytics purposes).
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__external_transaction_id %}
-External payment system transaction id from stripe | paypal | wire transfer ref
+{% docs stg_deel_public__invoice__preserve %}
+when true this invoice won’t be invalidated
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__approval_required_reason %}
-Reason for approval being required
+{% docs stg_deel_public__invoice__is_auto %}
+
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__refund_for %}
-this invoice refunds the invoice with the mentioned id
+{% docs stg_deel_public__invoice__skip_releasing_balance %}
+Whether or not to skip releasing balance
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__due_date %}
-timestamp when invoice is due
+{% docs stg_deel_public__invoice__is_sealed %}
+Whether or not the invoice is sealed
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__issued_at %}
-Timestamp when the invoice was issued
+{% docs stg_deel_public__invoice__shield_is_prepared %}
+Whether or not shield is prepared
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__paid_at %}
-timestamp when client paid
+{% docs stg_deel_public__invoice__sharing_enabled %}
+boolean to specify whether the payment sharing feature is enabled
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__can_release_funds %}
+boolean to specify whether the invoice funds can be released to the invoice beneficiary
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__is_organization_payment %}
+to easily filter root invoices containing only global organization invoices and are not related to any specific team
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__is_paid %}
 Whether or not the invoice is paid
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__released_by_date %}
-when the contractor money is released
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__beneficiary_details %}
-Details of the beneficiary
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__money_received_at %}
-timestamp when we received actual payment
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__period_end %}
-End of the period
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__period_start %}
-Start of the period
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__payment_processed_at %}
-timestamp when we moved the invoice to paid but it is possible that deel has not received the money yet
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__processed_at %}
-date when the invoice was processed, it can happen when the invoice is paid or before Deel receives the funds if it is trusted to receive the money later on. The invoice processing step means that any business logic to release the invoice goods is triggered, it usually means allowing releasing the invoice funds when the invoice is due regardless of client payment status
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__is_early_paid %}
@@ -6065,36 +6041,84 @@ true when money from invoice payment paid to contractor
 Flag to indicate if an invoice has been written off
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__adjustment %}
-extra amount adjustment
+{% docs stg_deel_public__invoice__terminate_contract_after_payment %}
+indicate whethere to terminate contarct after payment or not
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__filename %}
-custom filename to use
+{% docs stg_deel_public__invoice___fivetran_deleted %}
+Whether or not the record is deleted via Fivetran
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__ref %}
-external invoice reference
+{% docs stg_deel_public__invoice__released_by_date %}
+when the contractor money is released
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__period_end %}
+End of the period
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__period_start %}
+Start of the period
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__due_date %}
+timestamp when invoice is due
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__issued_at %}
+Timestamp when the invoice was issued
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__paid_at %}
+timestamp when client paid
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__money_received_at %}
+timestamp when we received actual payment
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_processed_at %}
+timestamp when we moved the invoice to paid but it is possible that deel has not received the money yet
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__processed_at %}
+date when the invoice was processed, it can happen when the invoice is paid or before Deel receives the funds if it is trusted to receive the money later on. The invoice processing step means that any business logic to release the invoice goods is triggered, it usually means allowing releasing the invoice funds when the invoice is due regardless of client payment status
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__charge_back %}
 Timestamp of charge back
 {% enddocs %}
 
-{% docs stg_deel_public__invoice__terminate_contract_after_payment %}
-indicate whethere to terminate contarct after payment or not
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__description %}
-Extra text description to show in list
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__cancellation_reason %}
-Reason for invoice cancellation
-{% enddocs %}
-
 {% docs stg_deel_public__invoice__cancelled_at %}
 Timestamp when the invoice was cancelled
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__created_at %}
+Timestamp when the invoice record was created
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__updated_at %}
+Timestamp when the invoice record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__deleted_at %}
+Timestamp when the invoice record was soft-deleted
+{% enddocs %}
+
+{% docs stg_deel_public__invoice___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__user_rates %}
+exchange rates that will cover/hide exchange fees
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__payment_method_fees %}
+Fees associated with payment method
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__beneficiary_details %}
+Details of the beneficiary
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__currency_rates %}
@@ -6111,26 +6135,6 @@ list of all payment exchange fees
 
 {% docs stg_deel_public__invoice__fx_fees_params %}
 Exchange fees parameters
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__created_at %}
-Timestamp when the invoice record was created
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__updated_at %}
-Timestamp when the invoice record was last updated
-{% enddocs %}
-
-{% docs stg_deel_public__invoice__deleted_at %}
-Timestamp when the invoice record was soft-deleted
-{% enddocs %}
-
-{% docs stg_deel_public__invoice___fivetran_deleted %}
-Whether or not the record is deleted via Fivetran
-{% enddocs %}
-
-{% docs stg_deel_public__invoice___fivetran_synced %}
-Timestamp of when the record was synced via Fivetran
 {% enddocs %}
 
 

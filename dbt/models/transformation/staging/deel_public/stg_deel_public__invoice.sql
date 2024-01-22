@@ -11,11 +11,11 @@
 
 with final as (
     select
+        -- IDs
         id as invoice_id,
         contract_id,
         contractor_id as contractor_profile_id,
         user_id as profile_id,
-
         root_invoice_id,
         internal_tx_id as transaction_id,
         contractor_tx_id,
@@ -24,7 +24,6 @@ with final as (
         eor_team_id,
         payment_method_id,
         organization_payment_terms_id,
-
         reactivated_id as reactivated_invoice_id,
         automation_rule_id,
         autopay_rule_id,
@@ -35,78 +34,84 @@ with final as (
         sender_legal_entity_id,
         proof_of_payment_file_id,
         shield_msa_invoice_id,
+        tx_id as external_transaction_id,
+        refund_for,
 
-        user_rates,
+        -- Strings
+        source_of_revenue,
+        skipped_reason,
+        credit_reason,
+        type,
+        status,
+        shield_shielded_status,
+        currency,
+        payment_currency,
+        payment_method,
+        approval_required_reason,
+        filename,
+        ref,
+        description,
+        cancellation_reason,
+
+        -- Numerics
+        shield_exchange_fee,
+        sub_total,
+        total_tax,
+        amount,
+        payment_amount,
+        actual_amount_paid,
+        exchange_fee,
+        fee,
+        deel_fee,
+        adjustment,
+
+        -- Booleans
         coalesce(contract_id in (-200, -223, -218), false) as is_parent_invoice,
         preserve,
-        source_of_revenue,
         is_auto,
         skip_releasing_balance,
         is_sealed,
         shield_is_prepared,
         sharing_enabled,
-        shield_exchange_fee,
         can_release_funds,
-        skipped_reason,
-        credit_reason,
         is_organization_payment,
-        sub_total,
-        total_tax,
-
-        type,
-        status,
-        shield_shielded_status,
-        amount,
-        payment_amount,
-        actual_amount_paid,
-        currency,
-        payment_currency,
-        exchange_fee,
-        fee,
-        deel_fee,
-        payment_method_fees,
-        payment_method,
-        tx_id as external_transaction_id,
-        approval_required_reason,
-        refund_for,
-
-        due_date,
-        issued_at,
-        paid_at,
         (
             status in ('paid', 'processing')
             and (paid_at is not null or processed_at is not null)
         ) as is_paid, -- single field for PAID invoice logic
-        released_by_date,
-        beneficiary_details,
-        money_received_at,
-        period_end,
-        period_start,
-        payment_processed_at,
-        processed_at,
-
         is_early_paid,
         is_paid_to_contractor,
         coalesce(is_written_off, false) as is_written_off,
-        adjustment,
-        filename,
-        ref,
-
-        charge_back,
         terminate_contract_after_payment,
-        description,
-        cancellation_reason,
-        cancelled_at,
+        _fivetran_deleted,
 
-        rates as currency_rates,
-        payment_fees as payment_fees,
-        exchange_fees as exchange_fees,
-        fx_fees_params,
+        -- Dates
+        released_by_date,
+        period_end,
+        period_start,
+
+        -- Timestamps
+        due_date,
+        issued_at,
+        paid_at,
+        money_received_at,
+        payment_processed_at,
+        processed_at,
+        charge_back,
+        cancelled_at,
         created_at,
         updated_at,
         deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        _fivetran_synced,
+
+        -- Semi-structured data
+        user_rates,
+        payment_method_fees,
+        beneficiary_details,
+        rates as currency_rates,
+        payment_fees as payment_fees,
+        exchange_fees as exchange_fees,
+        fx_fees_params
     from {{ source('deel_public', 'invoice') }}
     where
         true
