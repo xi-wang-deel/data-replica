@@ -635,8 +635,6 @@ select
     t.custom_other_feedback,
     t.custom_agent_csat_followup,
     t.custom_agent_csat_score,
-    t.custom_deel_cs_csat_score,
-    t.custom_agent_empathy_score,
     t.core_ops_program,
     t.custom_timezone,
     t.was_manager_involved,
@@ -655,6 +653,7 @@ select
     t.reason_for_incident_and_action,
     t.incident_comment,
     t.what_action_is_required_from_payroll,
+    t.choose_the_stakeholder,
 
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
@@ -851,14 +850,14 @@ select
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
-            and t.custom_root_cause_support != 'other__random/spam__random/spam'
+            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever in ('L1 Support', 'L2 Support')
             and tg.tag_cx_escalated = 0
             then 'L1+L2'
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
-            and t.custom_root_cause_support != 'other__random/spam__random/spam'
+            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever not in ('L1 Support', 'L2 Support')
             and tg.tags_escalated_from_support >= 1
             then 'L3'
