@@ -44,6 +44,7 @@ final as (
 
         -- Strings
         integration_name,
+        integration_category,
         integration_built_by,
 
         -- Booleans

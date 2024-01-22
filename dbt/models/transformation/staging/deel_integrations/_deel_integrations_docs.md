@@ -109,7 +109,7 @@ Flag indicating whether a notification plugin was enabled.
 
 {% docs stg_deel_integrations__integrations__integration_category %}
 The category of the integration.  
-Can be one of: `ats`, `bookkeeping`, `calendar`, `company communications`, `equity`, `expense management`, `hris`, `sso`.
+Can be one of: `ats`, `accounting`, `calendar`, `company communications`, `equity`, `expense management`, `hris`, `sso` or `unknown`.
 {% enddocs %}
 
 
