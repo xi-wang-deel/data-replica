@@ -207,6 +207,14 @@ explore: revenues {
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
   }
 
+  join: contracts_activity {
+    from: fact_contracts_activity
+    fields: [contracts_activity.is_contract_payable_current_month]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.contract_id} = ${contracts_activity.contract_id} ;;
+  }
+
   join: saas_fees_details {
     from: fact_saas_fees
     type: left_outer
