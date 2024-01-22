@@ -351,9 +351,15 @@ models:
     description: >
       Main invoices table, contains both child and parent invoices.
 
-      - [parent_invoice_id=false] Child invoices have contract id != -200 or -223
+      - [parent_invoice_id=false] Child invoices have contract id != -200 or -223 or -218
 
-      - [parent_invoice_id=true] Parent invoices have contract id = -200 or -223
+      - [parent_invoice_id=true] Parent invoices have contract id = -200 or -223 or -218
+      
+      Engineering's definition of a parent invoice is an invoice with contract id = -200 or -223.
+      For analytics, we expand this definition and also label invoices with contract id = -218 (refund statements) as parent invoices.
+      
+      Note, child credit note invoices don't need to have a refund statement parent invoice. 
+      If the original invoice being credited wasn't paid (i.e. was in pending status when credit note was issued to cancel the original invoice) then there is no refund involved.
 
     columns:
       - name: invoice_id

@@ -5798,8 +5798,11 @@ References public.profile.id
 {% docs stg_deel_public__invoice__root_invoice_id %}
 When not null, this is the root invoice when part of a mass-payment invoice.
 
-Typically (most of the time), the root invoice corresponds to what we define as a parent invoice (i.e. a wrapper invoice for mass payments).
-However, sometimes the root invoice is a refund statement invoice (contract id = -218)
+Typically (most of the time), the root invoice corresponds to what Engineering defines as a parent invoice (i.e. a wrapper invoice for mass payments).
+However, the root invoice for child credit note invoices is a refund statement invoice. For analytics purposes, we also consider refund statements to be parent invoices.
+Also note, refund statements are only issued for child credit notes when the original invoice was paid by the client (and wasn't credited while in pending status)
+
+See the definition for is_parent_invoice for more information.
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__transaction_id %}
@@ -5875,7 +5878,8 @@ exchange rates that will cover/hide exchange fees
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__is_parent_invoice %}
-Whether or not the invoice is considered a parent. A parent invoice is one whose contract ID is -223 or -200.
+Whether or not the invoice is considered a parent invoice. 
+A parent invoice is an invoice whose contract ID is -223 or -200 (Engineering's definition) or -218 (refund statement, we add this contract id for analytics purposes).
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__preserve %}

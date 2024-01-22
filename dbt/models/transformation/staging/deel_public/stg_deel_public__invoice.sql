@@ -37,7 +37,7 @@ with final as (
         shield_msa_invoice_id,
 
         user_rates,
-        coalesce(contract_id in (-200, -223), false) as is_parent_invoice,
+        coalesce(contract_id in (-200, -223, -218), false) as is_parent_invoice,
         preserve,
         source_of_revenue,
         is_auto,
