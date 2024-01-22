@@ -22,6 +22,12 @@ view: dim_dbt_models {
 
   set: detail {
     fields: [
+      table_reference,
+      model_type,
+      materialization_type,
+      is_described,
+      is_primary_key_tested,
+      is_enabled
     ]
   }
 
