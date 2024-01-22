@@ -6,7 +6,6 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_business_control/*.view.lkml"
 include: "../views/dbt_business_control/refined/*.view.lkml"
-include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
 include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 
 # -- utilize named_value_format to declare a custom format
@@ -95,15 +94,15 @@ explore: fact_activation_revenue_contributors {
   view_label: "» Revenue Contributor Activations"
   description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_business_control/explore_activation_revenue_contributors.md"
 
-  join: dim_contracts {
+  join: fact_contracts {
     view_label: "Contracts"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_activation_revenue_contributors.contract_id} = ${dim_contracts.contract_id} ;;
-    fields: [dim_contracts.contract_type,
-      dim_contracts.created_at_date, dim_contracts.created_at_month,
-      dim_contracts.effective_date_date, dim_contracts.effective_date_month,
-      dim_contracts.completed_at_date, dim_contracts.completed_at_month]
+    sql_on: ${fact_activation_revenue_contributors.contract_id} = ${fact_contracts.contract_id} ;;
+    fields: [fact_contracts.contract_type,
+      fact_contracts.created_at_date, fact_contracts.created_at_month,
+      fact_contracts.effective_date_date, fact_contracts.effective_date_month,
+      fact_contracts.completed_at_date, fact_contracts.completed_at_month]
   }
 
   join: dim_revenue_stream {
