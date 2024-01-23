@@ -55,3 +55,11 @@ monthly number of GET requests per organization
 Flag whether the organization has actively used Deel API in a given month.  
 Active usage implies that organization making at least 1 post, patch, put or delete request or 4 get request in a given month.
 {% enddocs %} 
+
+{% docs fact_api_org_daily_activity__monthly_unique_resource_used_array %}
+array of number of resource used in text
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__monthly_unique_resource_used_count %}
+monthly unique number of resource used
+{% enddocs %}

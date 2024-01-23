@@ -47,5 +47,11 @@ models:
       - name: org_monthly_get_counts
         description: '{{ doc("fact_api_org_daily_activity__org_monthly_get_counts") }}'
 
+      - name: monthly_unique_resource_used_array
+        description: '{{ doc("fact_api_org_daily_activity__monthly_unique_resource_used_array") }}'
+
+      - name: monthly_unique_resource_used_count
+        description: '{{ doc("fact_api_org_daily_activity__monthly_unique_resource_used_count") }}'
+
       - name: is_org_monthly_active
         description: '{{ doc("fact_api_org_daily_activity__org_monthly_is_org_monthly_active") }}'
