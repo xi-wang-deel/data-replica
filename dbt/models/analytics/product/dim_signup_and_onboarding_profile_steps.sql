@@ -10,10 +10,15 @@
 
 with final as (
     select
-        *,
-        lag(current_step) over (partition by profile_id order by current_step_completed_at) as previous_step,
-        lag(current_step_completed_at) over (partition by profile_id order by current_step_completed_at) as previous_step_completed_at,
-        round(datediff(minute, previous_step_completed_at, current_step_completed_at) / 60, 2) as minutes_spent_at_each_step,
+        int_signup_and_onboarding.*,
+        lag(int_signup_and_onboarding.current_step)
+            over (partition by int_signup_and_onboarding.profile_id order by int_signup_and_onboarding.current_step_completed_at)
+            as previous_step,
+        lag(int_signup_and_onboarding.current_step_completed_at)
+            over (partition by int_signup_and_onboarding.profile_id order by int_signup_and_onboarding.current_step_completed_at)
+            as previous_step_completed_at,
+        round(datediff(minute, previous_step_completed_at, int_signup_and_onboarding.current_step_completed_at) / 60, 2)
+            as minutes_spent_at_each_step,
         case
             when minutes_spent_at_each_step >= 0 and minutes_spent_at_each_step <= 10 then '<10m'
             when minutes_spent_at_each_step > 10 and minutes_spent_at_each_step <= 20 then '10m-20m'
@@ -45,8 +50,18 @@ with final as (
             when groups_minutes_spent_on_each_step = '5d-6d' then 12
             when groups_minutes_spent_on_each_step = '6d-7d' then 13
             when groups_minutes_spent_on_each_step = '7d<' then 14
-        end as groups_minutes_spent_on_each_step_number
-    from {{ ref('int_signup_and_onboarding') }}
+        end as groups_minutes_spent_on_each_step_number,
+        case
+            when
+                int_signup_and_onboarding.current_step_completed_at > int_signup_and_onboarding_pivoted.profile_completed
+                or previous_step_completed_at > int_signup_and_onboarding_pivoted.profile_completed
+                then 'onboarding step'
+            else 'signup step'
+        end as signup_or_onboarding_step
+    from {{ ref('int_signup_and_onboarding') }} as int_signup_and_onboarding
+        inner join {{ ref('int_signup_and_onboarding_pivoted') }} as int_signup_and_onboarding_pivoted
+            on int_signup_and_onboarding.profile_id = int_signup_and_onboarding_pivoted.profile_id
+
 )
 
 select * from final

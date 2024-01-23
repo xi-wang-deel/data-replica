@@ -431,19 +431,25 @@ screening_info as (
 ),
 
 -- Onboarding scoring
-onboarding_info as (
+profile_onboarding_info as (
     select
         profile_id,
-        funnel_steps_number,
-        current_step as onboarding_current_step,
-        row_number()
-            over (partition by profile_id order by funnel_steps_number desc)
-            as row_num
+        current_step as onboarding_current_step
     from
-        {{ ref('dim_signup_and_onboarding_steps') }}
+        {{ ref('int_signup_and_onboarding_pivoted') }}
     where
         profile_type in ('contractor', 'client')
-    qualify row_num = 1 -- for every onboarding status keep the last one
+),
+
+profile_steps_onboarding_info as (
+    select
+        count(profile_id) as number_of_steps_completed,
+        profile_id
+    from
+        {{ ref('int_signup_and_onboarding') }}
+    where
+        profile_type in ('contractor', 'client')
+    group by profile_id, profile_type
 ),
 
 -- Profile scoring
@@ -536,7 +542,7 @@ select
     p.citizen_country_risk,
 
     -- Client
-    coalesce(o.funnel_steps_number, 0) as funnel_steps_number,
+    coalesce(os.number_of_steps_completed, 0) as number_of_steps_completed,
     coalesce(s.score_screening_type, 0) as score_screening_type,
 
     -- Contracts
@@ -608,8 +614,10 @@ select
     coalesce(ai.num_of_overdue_advances, 0) as num_of_overdue_advances
 from
     profile_pre_combined_info as p
-    left join onboarding_info as o
+    left join profile_onboarding_info as o
         on p.profile_id = o.profile_id
+    left join profile_steps_onboarding_info as os
+        on p.profile_id = os.profile_id
     left join screening_info as s
         on p.profile_id = s.entity_id
     left join contract_info as c
