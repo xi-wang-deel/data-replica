@@ -1273,6 +1273,13 @@ explore: contract_doc {
       relationship: one_to_many
     }
 
+    join: dim_profile_document_submissions {
+      view_label: "DOC Profile Submissions"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${dim_profile_document_submissions.profile_id} ;;
+      relationship: one_to_many
+    }
+
       join: fact_gp_employments_activity {
         view_label: "DOC GP Employments Activity"
         type: left_outer
