@@ -32,7 +32,8 @@ view: gainsight_call_to_action {
       due_date,
       is_closed,
       is_overdue,
-      created_date
+      created_date,
+      cta_gsid_url
     ]
   }
 
@@ -157,6 +158,13 @@ view: gainsight_call_to_action {
     description: "Value selected for the CTA status                  "
   }
 
+  dimension: cta_gsid_url {
+    group_label: "CTA Dimensions"
+    type: string
+    sql: ${TABLE}.cta_gsid_url ;;
+    description: "Link to the CTA in Gainsight                 "
+  }
+
   dimension: days_past_due_date {
     group_label: "CTA Dimensions"
     type: number
@@ -256,6 +264,14 @@ view: gainsight_call_to_action {
   measure: count {
     hidden: no
     type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_overdue_ctas {
+    label: "Count total overdue CTAs"
+    type: count_distinct
+    sql: ${cta_id} ;;
+    filters: [is_overdue: "yes"]
     drill_fields: [detail*]
   }
 
