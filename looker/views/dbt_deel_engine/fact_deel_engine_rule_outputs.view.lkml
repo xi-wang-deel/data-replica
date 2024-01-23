@@ -39,14 +39,14 @@ view: fact_deel_engine_rule_outputs {
 #{
 
   dimension: rule_output_id {
-    group_item_label: "IDs"
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.rule_output_id ;;
     description: "Table PK"
   }
 
   dimension: definition_id {
-    group_item_label: "IDs"
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.definition_id ;;
     description: "Reference to the output''s definition"
@@ -54,56 +54,56 @@ view: fact_deel_engine_rule_outputs {
 
   dimension: rule_id {
     type: string
-    group_item_label: "IDs"
+    group_label: "IDs"
     sql: ${TABLE}.rule_id ;;
     description: "Reference to the rule"
   }
 
   dimension: type_id {
     type: string
-    group_item_label: "IDs"
+    group_label: "IDs"
     sql: ${TABLE}.type_id ;;
     description: "Rule''s type the output definition belongs to"
   }
 
   dimension: rule_output_value {
     type: string
-    group_item_label: "Rule Output Information"
+    group_label: "Rule Output Information"
     sql: ${TABLE}.rule_output_value ;;
     description: "Output''s default value definied during creation flow"
   }
 
   dimension: rule_output_definition_name {
     type: string
-    group_item_label: "Rule Output Information"
+    group_label: "Rule Output Information"
     sql: ${TABLE}.rule_output_definition_name ;;
     description: "Reference to the parent output definition"
   }
 
   dimension: rule_output_definition_label {
     type: string
-    group_item_label: "Rule Output Information"
+    group_label: "Rule Output Information"
     sql: ${TABLE}.rule_output_definition_label ;;
     description: "Label of output definition to display on UI"
   }
 
   dimension: is_required {
     type: yesno
-    group_item_label: "Rule Output Information"
+    group_label: "Rule Output Information"
     sql: ${TABLE}.is_required ;;
     description: "Defines if the output is required or no"
   }
 
   dimension: is_currency {
     type: yesno
-    group_item_label: "Rule Output Information"
+    group_label: "Rule Output Information"
     sql: ${TABLE}.is_currency ;;
     description: "Defines if the output should be amount + currency or no"
   }
 
   dimension: is_overridable {
     type: yesno
-    group_item_label: "Rule Output Information"
+    group_label: "Rule Output Information"
     sql: ${TABLE}.is_overridable ;;
     description: "Defines if the output value could be overwritten by condition"
   }
@@ -143,7 +143,7 @@ view: fact_deel_engine_rule_outputs {
 #{
 
   measure: count {
-    group_item_label: "Rule Metrics"
+    group_label: "Rule Metrics"
     description: "Count of distinct rule output"
     label: "Count of Rule Outputs"
     type: count
@@ -151,7 +151,7 @@ view: fact_deel_engine_rule_outputs {
   }
 
   measure: count_rule {
-    group_item_label: "Rule Metrics"
+    group_label: "Rule Metrics"
     label: "Count of Rules"
     description: "Count of distinct rules"
     type: count_distinct
