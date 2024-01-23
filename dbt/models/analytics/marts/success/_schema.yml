@@ -1292,6 +1292,10 @@ models:
         description: |
           {{ doc("gainsight_call_to_action__cta_status") }}                  
 
+      - name: cta_gsid_url
+        description: |
+          {{ doc("gainsight_call_to_action__cta_gsid_url") }}   
+
       - name: age
         description: |
           {{ doc("stg_gainsight_deel__call_to_action__age") }}
