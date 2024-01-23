@@ -16,10 +16,13 @@ with final as (
         applicant_id,
         background_check_account_id,
         organization_id,
+        invoicing_legal_entity_id,
 
         -- Strings
         status,
         application_url,
+        candidate_country,
+        requested_check,
 
         -- Numerics
         -- Booleans

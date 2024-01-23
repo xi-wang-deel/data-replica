@@ -1127,6 +1127,18 @@ Timestamp of the creation of the record
 The timestamp at which the record was updated
 {% enddocs %}
 
+{% docs deel_public_background_checks__requested_check %}
+what type of check will be performed
+{% enddocs %}
+
+{% docs deel_public_background_checks__candidate_country %}
+the candidates country
+{% enddocs %}
+
+{% docs deel_public_background_checks__invoicing_legal_entity_id %}
+id for the requesting legal entity
+{% enddocs %}
+
 
 # stg_deel_public__shield_agreements
 
