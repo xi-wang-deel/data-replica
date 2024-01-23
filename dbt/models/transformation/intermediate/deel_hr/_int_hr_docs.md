@@ -24,3 +24,11 @@ Boolean returns true if hris profile is an eor equity enabled hris profile
 {% docs int_deel_hr_hris_profiles__eor_equity_enabled_at %}
 Timestamp when the profile became equity enabled.
 {% enddocs %}
+
+{% docs int_deel_hr_hris_profiles__has_manual_equity %}
+Shows whether the source of the equity is manual
+{% enddocs %}
+
+{% docs int_deel_hr_hris_profiles__has_equity_from_carta %}
+Shows whether the source of the equity is Carta
+{% enddocs %}
