@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_api',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 -- active orgs using API per day
