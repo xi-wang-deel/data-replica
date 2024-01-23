@@ -20,7 +20,11 @@ with final as (
         -- IDs
         id as sync_attempt_id,
         integration_id::varchar as integration_id,
-        iff(contains(reference, 'deel'), replace(reference, 'deel'), null) as invoice_id,
+        reference::varchar as reference_id,
+        case
+            when lower(type) in ('bill', 'shield_invoice') and contains(reference, 'deel') then replace(reference, 'deel')
+            when lower(type) in ('bill', 'shield_invoice') then reference
+        end as invoice_id,
 
         -- Strings
         lower(type) as sync_resource_type,
@@ -34,9 +38,8 @@ with final as (
         -- Booleans
         is_synced,
         iff(
-            invoice_id is not null
-            and sync_resource_type in ('bill', 'shield_invoice')
-            and sync_attempt_status = 'succeeded',
+            sync_resource_type in ('bill', 'shield_invoice')
+            and is_synced = true,
             true, false
         ) as is_invoice_synced,
         iff(
@@ -44,6 +47,7 @@ with final as (
             and (check_json(data['result']) is not null or check_json(data['error']) is not null),
             true, false
         ) as is_error,
+        _fivetran_deleted as is_fivetran_deleted,
 
         -- Timestamps
         created_at::timestamp as sync_attempt_created_at,
@@ -54,7 +58,6 @@ with final as (
         data as data_json
 
     from {{ source('deel_accounting', 'resources') }}
-    where _fivetran_deleted = false
 
 )
 

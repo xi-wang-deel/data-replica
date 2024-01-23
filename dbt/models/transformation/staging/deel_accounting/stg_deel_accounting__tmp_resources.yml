@@ -14,6 +14,9 @@ models:
       - name: integration_id
         description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
 
+      - name: reference_id
+        description: '{{ doc("stg_deel_integrations__resources__reference_id") }}'      
+
       - name: invoice_id
         description: '{{ doc("stg_deel_accounting__resources__invoice_id") }}'
 
@@ -34,6 +37,9 @@ models:
 
       - name: is_error
         description: '{{ doc("stg_deel_accounting__resources__is_error") }}'
+
+      - name: is_fivetran_deleted
+        description: '{{ doc("common_fields__is_fivetran_deleted") }}'        
 
       - name: sync_attempt_created_at
         description: '{{ doc("common_fields__created_at") }}'

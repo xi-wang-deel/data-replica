@@ -160,6 +160,11 @@ The status of the resource. Can one one of:
 Raw data of the resource used to the sync.
 {% enddocs %}
 
+{% docs stg_deel_integrations__resources__reference_id %}
+The external ID associated with the sync attempt, reference to other entitites in Deel e.g. invoice, payslip etc.
+{% enddocs %}
+
+
 # stg_deel_integrations__integrations_base
 
 {% docs stg_deel_integrations__integrations_base %}
