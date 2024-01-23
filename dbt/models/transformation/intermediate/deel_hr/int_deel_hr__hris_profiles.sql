@@ -81,7 +81,6 @@ misclassification_assesment_eligible_profiles as (
     group by 1
 ),
 
-
 final as (
     select distinct
         -- IDs
@@ -110,6 +109,8 @@ final as (
         maep.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         eeep.is_equity_enabled_eor_profile,
+        iff(e.source is not null and e.source = 'manual', true, false) as has_manual_equity,
+        iff(e.source is not null and e.source = 'carta', true, false) as has_equity_from_carta,
 
         -- Dates
         hp.date_of_birth,
@@ -132,6 +133,8 @@ final as (
             on hp.hris_profile_id = ma.hris_profile_id
         left join equity_enabled_eor_profiles as eeep
             on hp.hris_profile_id = eeep.hris_profile_id
+        left join {{ ref('int_equities') }} as e
+            on ahp.hris_profile_id = e.hris_profile_id
 )
 
 select *

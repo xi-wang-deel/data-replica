@@ -44,6 +44,8 @@ associated with it. This is only used in the back-end of the app
 A dictionary to map status to value, based on dim_user:
 {
     hashed_email: hashed_email
+    hashed_phone_number: hashed_phone_number,
+    deel_user_id: user_id
 }
 {% enddocs %}
 
@@ -63,12 +65,12 @@ If a specific worker profile is of the employee type or not.
 {% enddocs %}
 
 {% docs new_amplitude_users__group_properties %}
-A dictionary to map status to value, based on dim_profile and fact_contracts data:
+A dictionary to map status to value, based on dim_profile, dim_organization and fact_contracts data:
 {
     team_status: team_status,
     org_status: org_status,
     country: country,
-    deel_hr_enabled: deel_hr_enabled,
+    deel_hr_enabled: is_deel_hr_enabled,
     role: role,
     onboarding_status: onboarding_status,
     num_active_contractor_contracts: num_active_contractor_contracts,
@@ -77,7 +79,10 @@ A dictionary to map status to value, based on dim_profile and fact_contracts dat
     num_active_hris_direct_employee_contracts: num_active_hris_direct_employee_contracts,
     num_active_client_contracts: num_active_client_contracts,
     created_at: created_at,
-    organization_id: organization_id
+    organization_id: organization_id,
+    deel_profile_id: profile_id,
+    is_organization_churned: is_churn,
+    global_payroll_enabled: is_global_payroll_enabled
 }
 {% enddocs %}
 

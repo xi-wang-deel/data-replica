@@ -28,6 +28,21 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE" ;;
   }
 
+  dimension_group: first_invoice {
+    type: time
+    description: "Date of the opportunity's first invoice, according to Salesforce"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_INVOICE_DATE" ;;
+  }
+
   dimension_group: opportunity_created {
     type: time
     timeframes: [

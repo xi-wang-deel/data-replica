@@ -1,0 +1,110 @@
+version: 2
+
+models:
+
+  - name: stg_google_sheets_deel__sales_attainment_quotas
+    description:  |
+        Data Owner: Petter Premberg, Growth & Revenue
+        Slack Channel ID: C04SEHYPA85
+        Dev Owner: None
+        
+        This table contains three categories of information based on this spreadsheet:
+          https://docs.google.com/spreadsheets/d/1PXKv8CxZYeuSywXGM0_CzuIGqtleHFehEpGtLa8nTCQ/edit#gid=0
+        
+        1. User information over time, which has been updated with corrected values where Salesforce's User object has 
+          been outdated
+        2. Sales targets for opportunities and attainment
+        3. Sales attainment based on internal processes, which can be compared to actual revenue data to assess accuracy
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__user_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__email") }}
+
+      - name: expansion_credited_rev
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__expansion_credited_rev") }}
+
+      - name: expansion_quota
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__expansion_quota") }}
+
+      - name: fully_ramped
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__fully_ramped") }}
+
+      - name: manager
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__manager") }}
+
+      - name: months_in_deel
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__months_in_deel") }}
+
+      - name: new_biz_credited_rev
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__new_biz_credited_rev") }}
+
+      - name: new_biz_quota
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__new_biz_quota") }}
+
+      - name: on_leave
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__on_leave") }}
+
+      - name: quota_month
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__quota_month") }}
+
+      - name: ramp_percentage
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__ramp_percentage") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__region") }}
+
+      - name: role
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__role") }}
+
+      - name: sales_team
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__sales_team") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__segment") }}
+
+      - name: subregion
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__subregion") }}
+
+      - name: total_quota
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__total_quota") }}
+
+      - name: total_revenue_credited
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__total_revenue_credited") }}
+
+      - name: user_name
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__user_name") }}
+
+      - name: current_role_start_date
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__current_role_start_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__start_date") }}
+
+      - name: termination_date
+        description: |
+          {{ doc("stg_google_sheets_deel__sales_attainment_quotas__termination_date") }}

@@ -29,12 +29,12 @@ with time_tracking_contracts as (
         left join {{ ref('stg_deel_public__contract') }} as pc
             on c.contract_oid = pc.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
-            on eorc.contract_id = pc.contract_id
+            on pc.contract_id = eorc.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow
             on eorc.eor_contract_id = sow.eor_contract_id
         left join {{ ref('stg_deel_employment__employments') }} as emp
             on c.contract_oid = emp.contract_oid
-        where sow.status = 'active'
+    where sow.status = 'active'
 
 ),
 
@@ -68,7 +68,7 @@ payroll_events as (
         pe.cycle_lock_at,
         datediff(day, pe.cycle_start_date, pe.cycle_end_date) as days_in_cycle,
         {{ datediff_hours_excluding_weekends('pe.cycle_start_date', 'pe.cycle_end_date') }} / 24 as weekdays_in_cycle,
-        dateadd(day,1,cycle_end_date) as submission_cut_off_date
+        dateadd(day, 1, pe.cycle_end_date) as submission_cut_off_date
     from
         {{ ref('int_deel_employment_payroll_events_joined') }} as pe
 ),
@@ -76,6 +76,7 @@ payroll_events as (
 final as (
     select
         --IDS
+        {{ dbt_utils.generate_surrogate_key(['ttc.contract_oid', 's.shift_id', 'pe.payroll_event_id']) }} as deel_time_tracking_id,
         ttc.contract_oid,
         ttc.employee_contract_id,
         ttc.client_profile_id,
@@ -117,19 +118,14 @@ final as (
         pe.payroll_event_created_at,
         pe.cycle_lock_at,
         ttc.contract_created_at
-    from time_tracking_contracts ttc
-        left join shifts s
+    from time_tracking_contracts as ttc
+        left join shifts as s
             on ttc.contract_oid = s.contract_oid
-        left join payroll_events pe
+        left join payroll_events as pe
             on ttc.contract_oid = pe.contract_oid
     where
-        s.shift_start_at::date >= pe.cycle_start_date
-        and s.shift_end_at::date <= pe.cycle_end_date
-
-        and ( -- filter to remove a record causing a duplicated on 12/19/2023 -- Todo: revisit cause of dupe and remodel as needed
-            ttc.contract_oid = '3pgyp42'
-            and pe.payroll_event_id = 'clqc4su3809v5tt01yoq6rx0n'
-        ) = false
+        s.shift_start_at::date >= pe.cycle_start_date --noqa: CV11
+        and s.shift_end_at::date <= pe.cycle_end_date --noqa: CV11
 )
 
 select *

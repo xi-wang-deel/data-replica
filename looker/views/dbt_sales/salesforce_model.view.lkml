@@ -649,12 +649,6 @@ view: salesforce_model {
     sql: ${TABLE}."CSM_ID" ;;
   }
 
-  dimension: cs_customer_tier {
-    group_label: "Accounts"
-    type: string
-    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
-  }
-
   dimension: experience_owner {
     group_label: "Accounts"
     type: string

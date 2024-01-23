@@ -130,6 +130,12 @@ view: contractor_balances {
     sql: ${TABLE}."IS_CURRENT_BALANCE" ;;
   }
 
+  dimension: is_deel_internal {
+    type: yesno
+    sql: ${TABLE}.is_deel_internal ;;
+    description: "Boolean to flag if contractor_profile_id is internal [organization_name = 'Deel HQ']          "
+  }
+
   dimension: has_currently_active_contract {
     type: yesno
     sql: ${TABLE}."HAS_CURRENTLY_ACTIVE_CONTRACT" ;;

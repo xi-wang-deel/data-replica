@@ -23,10 +23,25 @@ view: salesforce_opportunity_line_items {
     sql: CAST(${TABLE}."LINE_ITEM_LAST_MODIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  measure: line_item_list_price {
-    type: sum
+  measure: avg_line_item_list_price {
+    type: average
     sql: ${TABLE}."LINE_ITEM_LIST_PRICE" ;;
     value_format_name: usd
+  }
+
+  dimension_group: first_invoice {
+    type: time
+    description: "Date of the line item's first invoice, according to Salesforce"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_INVOICE_DATE" ;;
   }
 
   dimension: line_item_name {
@@ -49,8 +64,8 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" ;;
   }
 
-  measure: line_item_unit_price {
-    type: sum
+  measure: avg_line_item_unit_price {
+    type: average
     sql: ${TABLE}."LINE_ITEM_UNIT_PRICE" ;;
     value_format_name: usd
   }
@@ -64,6 +79,12 @@ view: salesforce_opportunity_line_items {
   measure: total_unit_price {
     type: sum
     sql: ${TABLE}."LINE_ITEM_UNIT_PRICE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
+    value_format_name: usd
+  }
+
+  measure: total_list_price {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_LIST_PRICE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
     value_format_name: usd
   }
 

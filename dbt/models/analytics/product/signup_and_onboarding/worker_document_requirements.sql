@@ -39,7 +39,7 @@ final as (
         df.created_at,
         df.updated_at
     from
-        {{ ref('stg_deel_public__worker_document_requirements') }} as df
+        {{ ref('int_worker_document_requirements_templates') }} as df
         left join uploaded_files as uf
             on df.worker_document_requirement_id = uf.worker_document_requirement_id
 )

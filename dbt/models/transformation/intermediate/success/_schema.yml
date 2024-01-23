@@ -962,45 +962,23 @@ models:
         description: |
           {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
 
-# Invoice Report for Vitally Traits
-  - name: int_invoice_report_base
-    description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
-      
-      {{ doc("invoice_report_description") }}
-    columns:
-      - name: invoice_report_base_id
-        description: 'Primary key'
-        tests:
-          - unique
-          - not_null
 
-  - name: int_invoice_report_profile
+  - name: int_gainsight_churn_reasons
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
-      
-      This model is part of the invoice project that powers our Vitally traits, with a focus to align with the customer platform. This model is for outputting Vitally traits needed at the profile level.
-    columns:
-      - name: invoice_report_profile_id
-        description: 'Primary key'
-        tests:
-          - unique
-          - not_null
+            
+      This model is for tracking churn reasons from the Gainsight Company api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. A row in this model respresents an organization and month in which there was a churn.
 
-  - name: int_invoice_report_organization
-    description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
-      
-      This model is part of the invoice project that powers our Vitally traits, with a focus to align with the customer platform. This model is for outputting Vitally traits needed at the organization level.
+      We store an incremental model outputting the Gainsight Company records each day within the transformation layer of our database. With this we can track the churn reasons manually entered in Gainsight when an organization churns.
+
+      We store a few critical values from the Gainsight API, that we will explain further below around how they are utilized.
+
+      * `last_churn_month`
+      * `churned_reason`, `churned_sub_reason`, `churned_reason_addressable`    
+
     columns:
-      - name: organization_id
-        description: 'Primary key'
+      - name: gainsight_churn_reasons_id
+        description: ''
         tests:
           - unique
           - not_null

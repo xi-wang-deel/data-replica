@@ -1,4 +1,4 @@
--- stg_vitally_deel__notes.sql
+-- stg_vitally_deel__notes
 
 {{
   config(

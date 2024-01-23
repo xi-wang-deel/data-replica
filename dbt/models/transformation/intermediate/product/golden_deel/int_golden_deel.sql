@@ -100,7 +100,7 @@ custom_fields as (
         max(dhr.active_count) as active_workers,
         count(distinct case when cf.field_value is not null then cf.deel_hr_custom_usage_id end)
             as active_workers_using_custom_fields_with_value,
-        active_workers_using_custom_fields_with_value / active_workers as pct_active_workers_with_custom_field_value
+        active_workers_using_custom_fields_with_value / active_workers as percentage_active_workers_with_custom_field_value
     from {{ ref('deel_hr_custom_field_usage') }} as cf
         inner join {{ ref('stg_deel_hr__usage') }}
             as dhr on cf.organization_id = dhr.organization_id
@@ -334,7 +334,7 @@ aggregates_contract_level as (
         left join equipments_per_contract as epc
             on ac.contract_id = epc.contract_id
         left join autopay_per_team as apt
-            on ac.team_id = apt.team_id and ac.contract_type_main = 'ic' -- Only IC
+            on ac.team_id = apt.team_id and ac.contract_type_main in ('ic', 'eor') -- Only IC and EOR
         left join documents_engagement_per_contract as dpc
             on ac.contract_id = dpc.contract_id
         left join travel_insurance_per_profile as tipp
@@ -433,7 +433,7 @@ aggregates as (
         end as roles_usage_level,
 
         -- custom field
-        coalesce(cf.pct_active_workers_with_custom_field_value, 0) as pct_active_workers_with_custom_field_value,
+        coalesce(cf.percentage_active_workers_with_custom_field_value, 0) as pct_active_workers_with_custom_field_value,
         coalesce(cf.active_workers_using_custom_fields_with_value, 0) as active_workers_using_custom_fields_with_value,
         '% of active workers with at least one custom field value applied; no_adoption =0%; early_adoption <10%; adopted >=10%'
             as custom_field_threshold_definition,
@@ -467,10 +467,10 @@ aggregates as (
             when pct_active_contracts_with_equipment >= 0.1 then 'adopted'
         end as equipment_usage_level,
 
-        -- autopay - only IC contracts
+        -- autopay - only IC and EOR contracts
         acl.active_contracts_with_autopay,
-        coalesce(acl.active_contracts_with_autopay / nullif(active_ic_contracts, 0), 0) as pct_active_contracts_with_autopay,
-        '% of active contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%'
+        coalesce(acl.active_contracts_with_autopay / nullif(active_ic_contracts + active_eor_contracts, 0), 0) as pct_active_contracts_with_autopay,
+        '% of active contracts (IC and EOR) with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%'
             as autopay_threshold_definition,
         case
             when pct_active_contracts_with_autopay = 0 then 'no_adoption'

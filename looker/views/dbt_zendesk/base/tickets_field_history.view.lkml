@@ -806,7 +806,7 @@ view: tickets_field_history {
 
  measure: count_rt_breach_higher_2m {
    type: sum
-   label: "Count Breach RT in Chats (More than 2hs) "
+   label: "Count Breach RT in Chats (More than 2m) "
    group_label: "CX Breach measures"
    filters:  [is_cx_volume_rt_higher_2m: "Yes"]
   sql:case when  ${is_cx_volume_rt_higher_2m} = 'Yes' then 1 end;;
@@ -826,7 +826,7 @@ view: tickets_field_history {
 
   measure: count_new_tickets_rt_breach_higher_2m {
     type: sum
-    label: "Count New Tickets Breach RT in Chats (More than 2hs) "
+    label: "Count New Tickets Breach RT in Chats (More than 2m) "
     group_label: "CX Breach measures"
     filters:  [is_cx_volume_new_tickets_rt_higher_2m: "Yes"]
     sql:case when  ${is_cx_volume_new_tickets_rt_higher_2m} = 'Yes' then 1 end;;

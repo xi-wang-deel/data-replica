@@ -28,60 +28,6 @@ Has the shareholder been blocked from the platform
 The date time the shareholder profile was created
 {% enddocs %}
 
-# fact_paygroup_invoices
-
-{% docs fact_paygroup_invoices__invoice_number %}
-Client invoice number
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__bill_to_legal_entity_name %}
-The name of the invoice recipient legal entity
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__bill_from_legal_entity_name %}
-The name of the invoice sender legal entity
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__description %}
-Description from service reports
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__currency %}
-Invoice currency
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__service_report_type %}
-Service report type
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__service_period %}
-Month of service
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__service_items_count %}
-Payslip number
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__net_amount %}
-Line item net amount w/o taxes
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__issued_at %}
-Timestamp when invoice was issued
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__due_date %}
-Timestamp with due date after adding the payment term to invoice date
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__invoice_status %}
-The current invoice status
-{% enddocs %}
-
-{% docs fact_paygroup_invoices__tax_amount %}
-Total amount of tax per invoice
-{% enddocs %}
-
 
 # dim_organization
 
@@ -105,8 +51,17 @@ Revenue mapped to revenue streams where is_mrr is true, and recorded in the last
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for shielded contracts or shield revenue stream.
 {% enddocs %}
 
+
 {% docs dim_organization__last_month_revenue %}
 Revenue recorded in the last completed month, including all streams
+{% enddocs %}
+
+{% docs dim_organization__last_month_revenue_gp %}
+Revenue recorded in the last completed month, including only Global Payroll revenue category
+{% enddocs %}
+
+{% docs dim_organization__last_month_revenue_peo %}
+Revenue recorded in the last completed month, including only PEO revenue category
 {% enddocs %}
 
 {% docs dim_organization__last_month_revenue_non_saas %}
@@ -164,6 +119,14 @@ Total revenue for revenue steams where is_saas is true, collected through organi
 
 {% docs dim_organization__total_revenue_shield %}
 Total revenue for Shield revenue category, collected through organization's existence
+{% enddocs %}
+
+{% docs dim_organization__total_revenue_gp %}
+Total revenue for Global payroll revenue category, collected through organization's existence
+{% enddocs %}
+
+{% docs dim_organization__total_revenue_peo %}
+Total revenue for PEO revenue category, collected through organization's existence
 {% enddocs %}
 
 {% docs dim_organization__count_total_contracts_active %}
@@ -419,5 +382,3 @@ Start date of the employee/contractor
 {% docs int_profile__onboarding_status %}
 The onboarding status of each user profile.
 {% enddocs %}
-
-

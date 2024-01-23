@@ -54,3 +54,15 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_background_checks__updated_at") }}
+
+      - name: requested_check
+        description: |
+          {{ doc("deel_public_background_checks__requested_check") }}
+
+      - name: candidate_country
+        description: |
+          {{ doc("deel_public_background_checks__candidate_country") }}
+
+      - name: invoicing_legal_entity_id
+        description: |
+          {{ doc("deel_public_background_checks__invoicing_legal_entity_id") }}

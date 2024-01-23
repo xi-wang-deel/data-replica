@@ -250,6 +250,12 @@ models:
       - name: i9_section1_status
         description: "I9 section 1 status"
 
+      - name: i9_section_1_approved_at
+        description: "I9 section 1 approval timestamp (For PEO clients have the option to reject or approve an I9 if they choose to or if data is wrong)"
+
+      - name: i9_section_1_rejected_at
+        description: "I9 section 1 rejection timestamp (For PEO clients have the option to reject or approve an I9 if they choose to or if data is wrong)"
+
       - name: i9_section2_status
         description: "I9 section 2 status"
 

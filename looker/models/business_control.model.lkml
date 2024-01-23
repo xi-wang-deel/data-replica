@@ -5,7 +5,8 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_business_control/*.view.lkml"
-
+include: "../views/dbt_business_control/refined/*.view.lkml"
+include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 
 # -- utilize named_value_format to declare a custom format
 named_value_format: currency_value_format {
@@ -85,6 +86,30 @@ explore: fintech_invoice_monthly_checks {
     }
   }
 
-
-
 explore: contractor_failed_reactivated_invoices_paid_to_contractors  {}
+
+explore: fact_activation_revenue_contributors {
+  view_name: fact_activation_revenue_contributors
+  label: "Revenue Contributor Activations"
+  view_label: "» Revenue Contributor Activations"
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_business_control/explore_activation_revenue_contributors.md"
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_activation_revenue_contributors.contract_id} = ${fact_contracts.contract_id} ;;
+    fields: [fact_contracts.contract_type,
+      fact_contracts.created_at_date, fact_contracts.created_at_month,
+      fact_contracts.effective_date_date, fact_contracts.effective_date_month,
+      fact_contracts.completed_at_date, fact_contracts.completed_at_month]
+  }
+
+  join: dim_revenue_stream {
+    view_label: "Revenue Streams"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_activation_revenue_contributors.revenue_stream_id} = ${dim_revenue_stream.revenue_stream_id} ;;
+    fields: [dim_revenue_stream.revenue_category, dim_revenue_stream.revenue_stream]
+    }
+}

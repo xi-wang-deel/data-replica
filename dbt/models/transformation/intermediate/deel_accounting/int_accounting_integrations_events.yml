@@ -20,7 +20,7 @@ models:
       - name: organization_id
         description: '{{ doc("deel_public_organization__id") }}'
 
-      - name: resource_id
+      - name: sync_attempt_id
         description: '{{ doc("stg_deel_integrations__resources__resource_uuid") }}'
         tests:
           - unique
@@ -34,13 +34,13 @@ models:
       - name: integration_category
         description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
 
-      - name: resource_type
+      - name: sync_resource_type
         description: '{{ doc("stg_deel_accounting__resources__resource_type") }}'
 
       - name: plugin
         description: '{{ doc("stg_deel_accounting__resources__plugin") }}'
 
-      - name: resource_status
+      - name: sync_attempt_status
         description: '{{ doc("stg_deel_accounting__resources__resource_status") }}'
 
       - name: is_invoice_synced
@@ -55,7 +55,7 @@ models:
       - name: is_auto_sync_enabled
         description: '{{ doc("stg_deel_accounting__integrations__is_auto_sync_enabled") }}'
 
-      - name: resource_created_at
+      - name: sync_attempt_created_at
         description: '{{ doc("common_fields__created_at") }}'
 
       - name: invoice_synced_at

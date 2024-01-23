@@ -94,7 +94,7 @@ organization_saas_revenue_latest_6months as ( -- saas revenue in usd generated i
     select
         organization_id,
         round(sum(saas_revenue_in_usd), 2) as saas_revenue_latest_6months
-    from {{ ref('organization_revenues_monthly') }}
+    from {{ ref('int_organization_revenues_monthly') }}
     where
         month_date >= date_trunc(month, current_date) - interval '6 Month'
         and month_date < date_trunc(month, current_date)
@@ -103,13 +103,13 @@ organization_saas_revenue_latest_6months as ( -- saas revenue in usd generated i
 
 organization_revenues_monthly_previous as ( -- pull in previous month for comparison revenue values
     select *
-    from {{ ref('organization_revenues_monthly') }}
+    from {{ ref('int_organization_revenues_monthly') }}
     where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
 organization_revenues_monthly_current as ( -- pull in latest month for running total revenues
     select *
-    from {{ ref('organization_revenues_monthly') }}
+    from {{ ref('int_organization_revenues_monthly') }}
     where is_latest_month = true
 ),
 
@@ -333,6 +333,10 @@ final as (
         base_organization.churn_predicted_probability,
         base_organization.num_custom_documents,
 
+        -- Invoices
+        base_organization.count_eor_overdue_invoices,
+        base_organization.total_eor_overdue_invoices_amount,
+
         -- Equity Counts
         base_organization.count_equities,
         base_organization.count_profiles_w_equity,
@@ -379,6 +383,8 @@ final as (
         organization_revenues_monthly_previous.latest_revenue_change as latest_revenue_change,
         organization_revenues_monthly_previous.revenue_in_usd as last_month_revenue,
         organization_revenues_monthly_previous.saas_revenue_in_usd as last_month_revenue_saas,
+        organization_revenues_monthly_previous.gp_revenue_in_usd as last_month_revenue_gp,
+        organization_revenues_monthly_previous.peo_revenue_in_usd as last_month_revenue_peo,
         organization_revenues_monthly_previous.non_saas_revenue_in_usd as last_month_revenue_non_saas,
         organization_saas_revenue_latest_6months.saas_revenue_latest_6months as saas_revenue_latest_6months,
         organization_revenues_monthly_current.total_revenue_in_usd as total_revenue,
@@ -386,6 +392,8 @@ final as (
         organization_revenues_monthly_current.total_eor_revenue_in_usd as total_revenue_eor,
         organization_revenues_monthly_current.total_contractor_revenue_in_usd as total_revenue_contractor,
         organization_revenues_monthly_current.total_shield_revenue_in_usd as total_revenue_shield,
+        organization_revenues_monthly_current.total_gp_revenue_in_usd as total_revenue_gp,
+        organization_revenues_monthly_current.total_peo_revenue_in_usd as total_revenue_peo,
         organization_revenues_monthly_current.total_other_revenue_in_usd as total_revenue_other,
         -- ARR
         organization_revenues_monthly_previous.arr_in_usd as total_arr,
@@ -441,6 +449,8 @@ final as (
         -- Timestamps
         base_organization.deel_hr_access_status_changed_at,
         base_organization.first_due_date,
+        base_organization.max_eor_overdue_invoice_due_at,
+        base_organization.min_eor_overdue_invoice_due_at,
         base_organization.ea_redlining_enabled_date,
         base_organization.msa_client_first_signature_timestamp,
         base_organization.pts_target_first_payment_date,

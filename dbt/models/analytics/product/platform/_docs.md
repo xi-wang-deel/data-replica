@@ -1,3 +1,88 @@
+ # fact_background_checks
+
+{% docs fact_background_checks__applicant_id %}
+"Related profile id for background check applicant"
+{% enddocs %}
+
+{% docs fact_background_checks__background_check_account_id %}
+"TBD"
+{% enddocs %}
+
+{% docs fact_background_checks__background_check_id %}
+"Id for each record"
+{% enddocs %}
+
+{% docs fact_background_checks__contract_id %}
+"Numerical contract D from Deel platform"
+{% enddocs %}
+
+{% docs fact_background_checks__contract_oid %}
+"Hashed ID for the contract, used on Deel Platform."
+{% enddocs %}
+
+{% docs fact_background_checks__invoicing_legal_entity_id %}
+"id for the requesting legal entity"
+{% enddocs %}
+
+{% docs fact_background_checks__organization_id %}
+"Related id to organization table"
+{% enddocs %}
+
+{% docs fact_background_checks__application_url %}
+"Url to background check"
+{% enddocs %}
+
+{% docs fact_background_checks__candidate_country %}
+"the candidates country"
+{% enddocs %}
+
+{% docs fact_background_checks__is_standalone %}
+"boolean for whether the bgc has a contract or not"
+{% enddocs %}
+
+{% docs fact_background_checks__requested_check %}
+"what type of check will be performed"
+{% enddocs %}
+
+{% docs fact_background_checks__status %}
+"Current contract status. One of the following values: 
+
+| status                            | definition                                       |
+|-----------------------------------|--------------------------------------------------|
+| new                               |                                                  |
+| under_review                      |                                                  |
+| waiting_for_employee_contract     |                                                  |
+| waiting_for_client_sign           |                                                  |
+| waiting_for_contractor_sign       |                                                  |
+| waiting_for_eor_sign              |                                                  |
+| waiting_for_employee_sign         |                                                  |
+| processing_payment                |                                                  |
+| awaiting_deposit_paymen           |                                                  |
+| in_progress                       |                                                  |
+| rejected                          |                                                  |
+| waiting_for_client_payment        |                                                  |
+| user_cancelled                    |                                                  |
+| cancelled                         |                                                  |
+| completed                         |                                                  |"
+{% enddocs %}
+
+{% docs fact_background_checks__time_since_contract_creation %}
+"how long it takes from the contract creation date to the bgc creation date"
+{% enddocs %}
+
+{% docs fact_background_checks__contract_created_at %}
+"timestamp for contract creation"
+{% enddocs %}
+
+{% docs fact_background_checks__created_at %}
+"timestamp for bgc creation"
+{% enddocs %}
+
+{% docs fact_background_checks__updated_at %}
+"timestamp for bgc last update"
+{% enddocs %}
+
+
 # manual_vs_product_background_checks
 
 {% docs  manual_vs_product_background_checks__background_check_id %}
@@ -47,5 +132,9 @@ a continuous series of dates used to ensure every date in the last 30 days
 {% enddocs %}
 
 {% docs historical_users_2fa__is_backup_email_verified %}
-boolean value to check if the backup email has been verified or not.
+boolean value that checks if the backup email was verified on that day, or any subsequent days until it was unverified
+{% enddocs %}
+
+{% docs historical_users_2fa__backup_updated_date %}
+a date at which a backup email was either verified, or unverified
 {% enddocs %}

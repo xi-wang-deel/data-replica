@@ -4,7 +4,7 @@ models:
 
   - name: stg_deel_public__ba_contract_benefits
     description: |
-      Data Owner: Charles Verrell, EOR
+      Data Owner: Maciej Szturo, EOR
       
       Slack Channel ID: C05C6K760TA
 
@@ -87,5 +87,13 @@ models:
       - name: contract_type
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__contract_type") }}
+
+      - name: coverage_start_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__coverage_start_at") }}
+
+      - name: billing_ended_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__billing_ended_at") }}
 
       

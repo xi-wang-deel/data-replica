@@ -97,7 +97,9 @@ peo_employees as (
 i9_section1 as (
     select
         contract_id,
-        status as i9_section1_status
+        status as i9_section1_status,
+        approved_at as i9_section_1_approved_at,
+        rejected_at as i9_section_1_rejected_at
 
     from {{ ref('stg_deel_public__i9_sections_1') }}
 ),
@@ -367,6 +369,8 @@ final as (
         base_contracts.created_at,
         base_contracts.updated_at,
         base_contracts.employee_profile_created_at,
+        i9sec1.i9_section_1_approved_at,
+        i9sec1.i9_section_1_rejected_at,
 
         peo_employees.employee_accepted_electronic_consent_fill_at,
         peo_employees.employee_acknowledged_wse_notice_at,

@@ -572,6 +572,10 @@ The number of Tasks that are closed in a success plan (Closed tasks from all obj
 The number of objectives of status Closed Won in a success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__gp_employees_onboarded %}
+Number of GP employees onboarded
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
 Flag that indicates whether a success plan is past the due date (True/False).
 {% enddocs %}
@@ -588,6 +592,10 @@ The number of Tasks currently in an ‘Open’ state in a success plan (Open tas
 Name of the success plan in Gainsight
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__success_plan_country %}
+Country of onboarding project for the success plan
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__total_objective_count %}
 The total number of objectives in a success plan (Open Objective count + Closed Lost Objective Count + Closed Won Objective Count).
 {% enddocs %}
@@ -598,6 +606,10 @@ Timestamp of creation for the success plan
 
 {% docs stg_gainsight_deel__success_plan__created_date %}
 Creation date of the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__actual_go_live_date %}
+Actual go live date of success plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__due_date %}

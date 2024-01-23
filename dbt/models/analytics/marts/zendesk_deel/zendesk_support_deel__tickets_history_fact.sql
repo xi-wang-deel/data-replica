@@ -1,3 +1,5 @@
+--zendesk_support_deel__tickets_history_fact.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

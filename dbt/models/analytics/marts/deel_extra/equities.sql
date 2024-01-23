@@ -24,6 +24,7 @@ with final as (
         other_information,
         value_currency,
         exercise_price_currency,
+        source,
 
         -- these are only valid for new records, equity_id > 4466
         equity_type_name,

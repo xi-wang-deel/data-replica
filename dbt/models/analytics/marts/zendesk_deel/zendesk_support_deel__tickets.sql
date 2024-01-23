@@ -1,8 +1,10 @@
+--zendesk_support_deel__tickets.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with zd_tickets as (
@@ -26,7 +28,9 @@ zd_tickets_comments as (
 ),
 
 zd_jira_links as (
-    select *
+    select
+        *,
+        iff(team_owning_the_request is not null, rank() over (partition by ticket_id order by jira_link_updated_at asc), null) as team_owner_order_asc
     from {{ ref('int_zendesk_support_deel__jira_links') }}
 ),
 
@@ -100,33 +104,17 @@ last_comment as (
     group by 1
 ),
 
-zd_jira_incorrectly_escalated as (
+zd_jira_datapoints as (
     select
         jl.ticket_id,
-        jl.was_incorrectly_escalated
-    from
-        zd_jira_links as jl
-    where jl.was_incorrectly_escalated = 'true'
-    group by 1, 2
-),
+        min(iff(jl.team_owning_the_request is not null and jl.team_owner_order_asc = 1, jl.team_owning_the_request, null)) as team_owning_the_request,
+        sum(case when jl.status_category != 'Done' then 1 else 0 end) as zd_has_active_jira_issues,
+        max(case when jl.was_incorrectly_escalated = 'true' then jl.was_incorrectly_escalated end) as was_incorrectly_escalated,
+        max(case when jl.issue_type in ('ENG - Escalations', 'Payments Operations - Escalations') then true end) as has_jira_l4_escalation
 
-zd_with_jira_done as (
-    select
-        jl.ticket_id,
-        sum(case when jl.status_category != 'Done' then 1 else 0 end) as zd_has_active_jira_issues
     from
         zd_jira_links as jl
     group by 1
-),
-
-zd_jira_team_owner as (
-    select
-        jl.ticket_id,
-        jl.team_owning_the_request
-    from
-        zd_jira_links as jl
-    where jl.team_owning_the_request is not null
-    qualify row_number() over (partition by jl.ticket_id order by jl.jira_link_updated_at asc) = 1
 ),
 
 zd_all_metrics_events as (
@@ -368,6 +356,7 @@ select
     t.reason_for_incident_and_action,
     t.incident_comment,
     t.what_action_is_required_from_payroll,
+    t.choose_the_stakeholder,
     ur7.name as agent_filling_ticket_name,
     ur7.support_team_lead as agent_filling_ticket_team,
     ur7.pod_affiliation as agent_filling_ticket_pod,
@@ -387,7 +376,8 @@ select
     iff(rci.root_cause_domain_mapping = 'Payroll Calulations', 'Payroll Calculations', rci.root_cause_domain_mapping) as custom_domain,
     rci.domain_product_team_mapping,
     rci.program_mapping,
-    jto.team_owning_the_request as jira_escalated_team_owner,
+    jid.team_owning_the_request as jira_escalated_team_owner,
+    iff(jid.has_jira_l4_escalation >= 1 and t.jira_escalated_at is not null, true, false) as is_escalated_to_jira_eng_l4,
     coalesce(t.custom_root_cause_support, ti.custom_root_cause_support) as custom_root_cause_support,
     ti2.status as escalated_side_ticket_status,
     ti2.priority as escalated_side_ticket_priority,
@@ -468,6 +458,9 @@ select
     t.is_isaac,
     t.is_layla,
     t.is_client_pod,
+    t.is_core_pod,
+    t.is_country_pod,
+    t.is_reviews_pod,
     t.is_long_hold_exit,
     t.is_reopened_by_jira_update,
     t.has_tag_client_churn_risk,
@@ -502,8 +495,8 @@ select
     iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
-    iff(t.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
-    iff(t.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
+    iff(t.tags_deescalate_to_support = 1 or jid.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
+    iff(t.status = 'hold' and jid.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
     iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false)
         as is_submitted_during_employee_onboarding,
     ab.enduser_abandoned_after_5m_frt,
@@ -513,7 +506,7 @@ select
     case
         when
             t.form_name = 'Support Internal requests'
-            and iff(ti.tags_deescalate_to_support = 1 or zdes2.was_incorrectly_escalated = 'true', true, false)
+            and iff(ti.tags_deescalate_to_support = 1 or jid.was_incorrectly_escalated = 'true', true, false)
             then true
     end as original_ticket_was_incorrectly_escalated,
     iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
@@ -564,7 +557,6 @@ select
     t.tag_escalated_to_phone_support_at,
     t.tag_l1_incident_at,
     t.tag_l1_incident_reviewed_at,
-    coalesce(t.tag_agent_csat_at, cocx.created_at, cocx2.created_at) as cx_csat_inserted_at,
     rpt.requester_previous_ticket_created_at,
 
     t.first_escalated_at,
@@ -602,26 +594,15 @@ select
     coalesce(cocx.csat_other_feedback, cocx2.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
     coalesce(cocx.csat_followup_answer, cocx2.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
     coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score, t.custom_agent_csat_score) as custom_agent_csat_score,
-    coalesce(
-        ss.deel_csat,
-        iff(t.custom_deel_cs_csat_score = 'agent_csat_1', 1, null),
-        iff(t.custom_deel_cs_csat_score = 'agent_csat_2', 2, null),
-        iff(t.custom_deel_cs_csat_score = 'agent_csat_3', 3, null),
-        iff(t.custom_deel_cs_csat_score = 'agent_csat_4', 4, null),
-        iff(t.custom_deel_cs_csat_score = 'agent_csat_5', 5, null)
-    )::int as custom_deel_cs_csat_score,
-    coalesce(
-        ss.agent_empathy_score,
-        iff(t.custom_agent_empathy_score = 'agent_csat_1', 1, null),
-        iff(t.custom_agent_empathy_score = 'agent_csat_2', 2, null),
-        iff(t.custom_agent_empathy_score = 'agent_csat_3', 3, null),
-        iff(t.custom_agent_empathy_score = 'agent_csat_4', 4, null),
-        iff(t.custom_agent_empathy_score = 'agent_csat_5', 5, null)
-    )::int as custom_agent_empathy_score,
     coalesce(cocx.resolution_question1_seen, cocx2.resolution_question1_seen) as resolution_question1_seen,
     coalesce(cocx.resolution_question1_answer, cocx2.resolution_question1_answer) as resolution_question1_answer,
     coalesce(cocx.resolution_question2_seen, cocx2.resolution_question2_seen) as resolution_question2_seen,
     coalesce(cocx.resolution_question2_answer, cocx2.resolution_question2_answer) as resolution_question2_answer,
+    iff(
+        coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score, t.custom_agent_csat_score) is not null,
+        coalesce(t.tag_agent_csat_at, cocx.created_at, cocx2.created_at),
+        null
+    ) as cx_csat_inserted_at,
     case
         when coalesce(cocx.csat_status, cocx2.csat_status, cohrx.csat_status, cohrx2.csat_status) is not null then 'Cohere'
         when coalesce(ss.agent_csat_score, sshrx.agent_csat_score) is not null then 'Simplesat'
@@ -631,11 +612,13 @@ select
     coalesce(cocx.channel, cocx2.channel) as cohere_channel,
     coalesce(cocx.enduser_profile_type, cocx2.enduser_profile_type) as cohere_enduser_profile_type,
 
-    ---Simplesat HRX & ZD integration
-    coalesce(cohrx.csat_score, cohrx2.csat_score, sshrx.agent_csat_score) as hrx_csat_score,
-    coalesce(cohrx.csat_followup_answer, cohrx2.csat_followup_answer, sshrx.follow_up_answer) as hrx_csat_follow_up_answer,
-    coalesce(ur6.name, sshrx.ticket_team_member_name) as hrx_csat_agent_name,
-    coalesce(ur6.email, sshrx.ticket_team_member_email) as hrx_csat_agent_email
+    ---Simplesat L3 (HRX/Payroll) & ZD integration
+    coalesce(cohrx.csat_score, cohrx2.csat_score, sshrx.agent_csat_score) as l3_csat_score,
+    coalesce(cohrx.csat_followup_answer, cohrx2.csat_followup_answer, sshrx.follow_up_answer) as l3_csat_follow_up_answer,
+    coalesce(ur6.name, sshrx.ticket_team_member_name) as l3_csat_agent_name,
+    coalesce(ur6.email, sshrx.ticket_team_member_email) as l3_csat_agent_email,
+    iff(l3_csat_score is not null, coalesce(t.tag_agent_csat_at, cohrx.created_at, cohrx2.created_at, sshrx.survey_created_at), null)
+        as l3_csat__inserted_at
 
 
 from
@@ -660,12 +643,6 @@ from
         on t.ticket_id = rci.ticket_id
     left join zd_all_metrics_events as ame
         on t.ticket_id = ame.ticket_id
-    left join zd_jira_incorrectly_escalated as zdes
-        on t.ticket_id = zdes.ticket_id
-    left join zd_with_jira_done as zdji
-        on t.ticket_id = zdji.ticket_id
-    left join zd_jira_team_owner as jto
-        on t.ticket_id = jto.ticket_id
     left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
         on t.submitter_email = eodi.invited_employee_email and t.inbound_or_outbound = 'inbound'
     left join zd_tickets as ti
@@ -676,8 +653,8 @@ from
         on ti2.assignee_id = zdu.user_id
     left join zd_tickets as ti3
         on t.custom_ticket_escalated_from = ti3.ticket_id
-    left join zd_jira_incorrectly_escalated as zdes2
-        on ti.ticket_id = zdes2.ticket_id
+    left join zd_jira_datapoints as jid
+        on coalesce(ti.ticket_id, t.ticket_id) = jid.ticket_id
     left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocx
         on
             t.ticket_id = cocx.zendesk_ticket_id

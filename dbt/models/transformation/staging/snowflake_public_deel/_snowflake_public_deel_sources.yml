@@ -21,15 +21,18 @@ sources:
     schema: INFORMATION_SCHEMA
     tables:
       - name: tables
+      - name: columns
 
   - name: transformation_information_schema
     database: TRANSFORMATION
     schema: INFORMATION_SCHEMA
     tables:
       - name: tables
+      - name: columns
 
   - name: analytics_information_schema
     database: ANALYTICS
     schema: INFORMATION_SCHEMA
     tables:
       - name: tables
+      - name: columns

@@ -193,6 +193,30 @@ explore: rpt_net_revenue_retention_agg {
   }
 }
 
+explore: gainsight_call_to_action {
+  label: "CS GS All Call to Action (Testing)"
+  view_label: "Call to Action"
+  join: dim_organization {
+    view_label: "Call to Action Organization"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gainsight_call_to_action.company_id} = ${dim_organization.gs_company_id} ;;
+  }
+  join: dim_salesforce_user_cta {
+    from: dim_salesforce_user
+    view_label: "Call to Action Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gainsight_call_to_action.owner_id} = ${dim_salesforce_user_cta.gs_user_id} ;;
+  }
+  join: gainsight_task {
+    view_label: "Task"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gainsight_call_to_action.cta_id} = ${gainsight_task.cta_id} ;;
+  }
+}
+
 explore: gainsight_success_plan {
   label: "CS GS Integration (Testing)"
   view_label: "Success Plan"

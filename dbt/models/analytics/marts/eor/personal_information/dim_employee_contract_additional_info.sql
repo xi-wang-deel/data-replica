@@ -38,7 +38,8 @@ with final as (
             c.data['additionalInfo']['socialInsurance']::varchar,
             c.data['additionalInfo']['insuranceNumber']::varchar,
             c.data['additionalInfo']['cprSocialSecurityNumber']::varchar,
-            c.data['additionalInfo']['nationalInsuranceNumber']::varchar
+            c.data['additionalInfo']['nationalInsuranceNumber']::varchar,
+            c.data['additionalInfo']['inszNumber']::varchar
         ) as social_security,
         social_security as social_insurance, -- to be deleted in the future, logic moved to social_security
         social_security as national_insurance_number, -- to be deleted in the future, logic moved to social_security

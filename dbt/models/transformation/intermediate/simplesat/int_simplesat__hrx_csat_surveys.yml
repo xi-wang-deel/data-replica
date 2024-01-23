@@ -18,6 +18,10 @@ models:
         description: |
           {{ doc("stg_simplesat_simplesat__id") }}
 
+      - name: created_at
+        description: |
+          {{ doc("stg_simplesat_simplesat__created") }}
+
       - name: survey_name
         description: |
           {{ doc("stg_simplesat_simplesat__survey_name") }}

@@ -85,6 +85,15 @@ contract_salaries as (
             on c.contract_id = i.contract_id
 ),
 
+contract_addons as (
+    select
+        date,
+        contract_id,
+        product_id,
+        product_type
+    from {{ ref('int_contract_addon_daily') }}
+    qualify row_number() over (partition by contract_id order by activated_at desc) = 1
+),
 
 active_contracts as (
     select
@@ -160,6 +169,11 @@ active_contracts as (
         end as is_background_check_eligible,
         coalesce(bc.contract_id is not null, false) as has_background_check,
         iff(c.contract_type in ('employee', 'shield_msa'), true, false) as is_msa,
+        iff(addons.contract_id is not null and addons.product_type = 'nda', true, false) as has_nda_active,
+        iff(addons.contract_id is not null and addons.product_type = 'dpa', true, false) as has_dpa_active,
+        iff(addons.contract_id is not null and addons.product_type = 'hofy', true, false) as has_hofy_active,
+        iff(addons.contract_id is not null and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
+        iff(addons.contract_id is not null and addons.product_type = 'we_work', true, false) as has_wework_active,
         aca.activated_at,
         aca.deactivated_at
     from
@@ -198,6 +212,10 @@ active_contracts as (
             on
                 aca.contract_id = cpm.contract_id
                 and date_trunc('month', aca.date) = cpm.issued_month
+        left join contract_addons as addons
+            on
+                aca.contract_id = addons.contract_id
+                and aca.date = addons.date
     where
         aca.contract_id > 0
 )
@@ -261,6 +279,11 @@ select
     end as is_activated_or_deactivated,
     is_effective,
     is_contract_payable_current_month,
+    has_nda_active,
+    has_dpa_active,
+    has_hofy_active,
+    has_travel_insurance_active,
+    has_wework_active,
 
     -- Numbers
     annual_salary_usd,

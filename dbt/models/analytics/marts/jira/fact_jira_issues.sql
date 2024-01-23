@@ -328,7 +328,7 @@ final as (
         issues.opsf_support_fast_lane_customer_email,
         issues.opsf_support_fast_lane_awaiting_action_from,
         issues.opsf_support_fast_lane_decline_reason,
-        issues.opsf_support_fast_lane_what_happened,
+        issues.opsf_case_summary,
         issues.opsf_support_fast_lane_what_went_wrong,
         issues.opsf_support_fast_lane_rc_contributor,
         issues.opsf_gtm_fast_lane_customer_type,
@@ -337,6 +337,7 @@ final as (
         issues.opsf_company_trust_status_category,
         issues.opsf_company_trust_escalation_topic,
         issues.opsf_company_trust_severity,
+        issues.opsf_company_trust_rating,
         issues.psd_payroll_root_cause,
         issues.psd_initial_ticket_quality,
         issues.psd_quality_label_reason,
@@ -488,6 +489,7 @@ final as (
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.duration_min_of_escalated_tickets
         end as oshd_duration_min_of_escalated_tickets,
         issues.timespent_on_ticket,
+        issues.issue_urgency,
 
         -- Booleans
         issues.was_escalated,

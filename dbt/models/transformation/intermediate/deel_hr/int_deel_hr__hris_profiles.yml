@@ -108,6 +108,10 @@ models:
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
 
-      - name: eor_equity_enabled_at
+      - name: has_manual_equity
         description: |
-          {{ doc("int_deel_hr_hris_profiles__eor_equity_enabled_at") }}
+          {{ doc("int_deel_hr_hris_profiles__has_manual_equity") }}
+
+      - name: has_equity_from_carta
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__has_equity_from_carta") }}

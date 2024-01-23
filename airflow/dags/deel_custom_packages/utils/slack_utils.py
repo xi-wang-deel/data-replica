@@ -192,13 +192,21 @@ def send_slack_file(
     """
     Send a file to a slack channel
 
-    connections: It can be a list of channels as a string separated by spaces.
-                 Make sure to add the wanted channel to the Airflow variable ``slack_channels``.
+    connections: It can be a list of channels of channel IDs or keys in Airflow variable ``slack_channels``.
     """
+    channels_input = connections.split()
+    channel_ids = []
+    channel_names = []
+    for input in channels_input:
+        if len(input) == 11 and (input.startswith("C") or input.startswith("U")):
+            channel_ids.append(input)
+        else:
+            channel_names.append(input)
+
     slack_channels: dict = Variable.get("slack_channels", {}, deserialize_json=True)
-    channels = " ".join(
-        [v for k, v in slack_channels.items() if k in connections.split()]
-    )
+    channels_ids_parsed = [v for k, v in slack_channels.items() if k in channel_names]
+    channel_ids_list = channels_ids_parsed + channel_ids
+    channels = " ".join(channel_ids_list)
 
     if not channels.strip():
         raise ValueError(
@@ -302,26 +310,23 @@ def send_dbt_failure_alert(context):
             slack_channel,
         )
     else:
-        logging.info(data.head(10))
         try:
-            # need to make the column names uppercase because of snowflake.
-            data.columns = [col.upper() for col in data.columns]
-            write_dbt_build_log_parser_snowflake(data, context)
-
+            # generate a copy to transform the DF for snowflake purposes without affecting slack.
+            data_copy = data.copy()
+            write_dbt_build_log_parser_snowflake(data_copy, context)
         except Exception as err:
             logging.error(f"Write to Snowflake failed. See {err}")
-            data = data.apply(wrap_pandas_text)
+            data_copy = data_copy.apply(wrap_pandas_text)
             send_slack_message_api(
                 msg.format(
                     reason="Write to Snowflake failed.",
-                    err=data.to_markdown(tablefmt="grid", index=False),
+                    err=data_copy.to_markdown(tablefmt="grid", index=False),
                 ),
                 context,
                 slack_channel,
             )
         try:
             slack_dbt_error(data, context)
-
         except Exception as err:
             logging.error(f"Send Slack about DBT error failed. See {err}")
             data = data.apply(wrap_pandas_text)

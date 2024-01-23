@@ -1,0 +1,234 @@
+version: 2
+
+models:
+
+  - name: stg_api__stripe_charges
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: 
+
+      Model Description:
+      Staging model for api.stripe_charges_api_data source.
+      This model is meant to augment stripe data in the psps schema. 
+      More work needs to be on this model to map fields 1:1 with the psps schema charges model.
+      
+      Link to stripe API docs: https://stripe.com/docs/api/charges/object 
+
+    columns:
+      - name: stripe_charge_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_charge_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: stripe_balance_transaction_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_balance_transaction_id") }}
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_customer_id") }}
+
+      - name: stripe_dispute_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_dispute_id") }}
+
+      - name: stripe_failure_balance_transaction_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_failure_balance_transaction_id") }}
+
+      - name: stripe_invoice_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_invoice_id") }}
+
+      - name: stripe_payment_intent_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_payment_intent_id") }}
+
+      - name: stripe_payment_method_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_payment_method_id") }}
+
+      - name: stripe_review_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_review_id") }}
+
+      - name: stripe_source_transfer_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_source_transfer_id") }}
+
+      - name: stripe_transfer_id
+        description: |
+          {{ doc("stg_api__stripe_charges__stripe_transfer_id") }}
+
+      - name: object
+        description: |
+          {{ doc("stg_api__stripe_charges__object") }}
+
+      - name: application
+        description: |
+          {{ doc("stg_api__stripe_charges__application") }}
+
+      - name: application_fee
+        description: |
+          {{ doc("stg_api__stripe_charges__application_fee") }}
+
+      - name: calculated_statement_descriptor
+        description: |
+          {{ doc("stg_api__stripe_charges__calculated_statement_descriptor") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_api__stripe_charges__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_api__stripe_charges__description") }}
+
+      - name: destination
+        description: |
+          {{ doc("stg_api__stripe_charges__destination") }}
+
+      - name: failure_code
+        description: |
+          {{ doc("stg_api__stripe_charges__failure_code") }}
+
+      - name: failure_message
+        description: |
+          {{ doc("stg_api__stripe_charges__failure_message") }}
+
+      - name: network_failure_code
+        description: |
+          {{ doc("stg_api__stripe_charges__network_failure_code") }}
+
+      - name: outcome_network_status
+        description: |
+          {{ doc("stg_api__stripe_charges__outcome_network_status") }}
+
+      - name: outcome_reason
+        description: |
+          {{ doc("stg_api__stripe_charges__outcome_reason") }}
+
+      - name: outcome_risk_level
+        description: |
+          {{ doc("stg_api__stripe_charges__outcome_risk_level") }}
+
+      - name: outcome_seller_message
+        description: |
+          {{ doc("stg_api__stripe_charges__outcome_seller_message") }}
+
+      - name: outcome_type
+        description: |
+          {{ doc("stg_api__stripe_charges__outcome_type") }}
+
+      - name: receipt_email
+        description: |
+          {{ doc("stg_api__stripe_charges__receipt_email") }}
+
+      - name: receipt_number
+        description: |
+          {{ doc("stg_api__stripe_charges__receipt_number") }}
+
+      - name: receipt_url
+        description: |
+          {{ doc("stg_api__stripe_charges__receipt_url") }}
+
+      - name: statement_descriptor
+        description: |
+          {{ doc("stg_api__stripe_charges__statement_descriptor") }}
+
+      - name: statement_descriptor_suffix
+        description: |
+          {{ doc("stg_api__stripe_charges__statement_descriptor_suffix") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_api__stripe_charges__status") }}
+
+      - name: transfer_group
+        description: |
+          {{ doc("stg_api__stripe_charges__transfer_group") }}
+
+      - name: charges_order
+        description: |
+          {{ doc("stg_api__stripe_charges__charges_order") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_api__stripe_charges__amount") }}
+
+      - name: amount_captured
+        description: |
+          {{ doc("stg_api__stripe_charges__amount_captured") }}
+
+      - name: amount_refunded
+        description: |
+          {{ doc("stg_api__stripe_charges__amount_refunded") }}
+
+      - name: application_fee_amount
+        description: |
+          {{ doc("stg_api__stripe_charges__application_fee_amount") }}
+
+      - name: captured
+        description: |
+          {{ doc("stg_api__stripe_charges__captured") }}
+
+      - name: disputed
+        description: |
+          {{ doc("stg_api__stripe_charges__disputed") }}
+
+      - name: livemode
+        description: |
+          {{ doc("stg_api__stripe_charges__livemode") }}
+
+      - name: on_behalf_of
+        description: |
+          {{ doc("stg_api__stripe_charges__on_behalf_of") }}
+
+      - name: paid
+        description: |
+          {{ doc("stg_api__stripe_charges__paid") }}
+
+      - name: refunded
+        description: |
+          {{ doc("stg_api__stripe_charges__refunded") }}
+
+      - name: created
+        description: |
+          {{ doc("stg_api__stripe_charges__created") }}
+
+      - name: billing_details
+        description: |
+          {{ doc("stg_api__stripe_charges__billing_details") }}
+
+      - name: fraud_details
+        description: |
+          {{ doc("stg_api__stripe_charges__fraud_details") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_api__stripe_charges__metadata") }}
+
+      - name: payment_method_details
+        description: |
+          {{ doc("stg_api__stripe_charges__payment_method_details") }}
+
+      - name: refunds
+        description: |
+          {{ doc("stg_api__stripe_charges__refunds") }}
+
+      - name: shipping
+        description: |
+          {{ doc("stg_api__stripe_charges__shipping") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_api__stripe_charges__source") }}
+
+      - name: transfer_data
+        description: |
+          {{ doc("stg_api__stripe_charges__transfer_data") }}

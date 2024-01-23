@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'vitally',
-    tags = ['hourly', 'vitally']
+    tags = ['daily']
 ) }}
 
 -- Description:
@@ -45,36 +45,11 @@ select
     count_waiting_for_client_sign_contracts,
     count_waiting_for_contractor_sign_contracts,
     count_waiting_for_employee_sign_contracts,
-    min_eor_outstanding_start,
-    count_days_eor_outstanding,
-    count_eor_outstanding_invoices,
-    total_invoice_amount_usd_eor_outstanding_invoices,
-    min_outstanding_start,
-    count_days_outstanding,
-    count_outstanding_invoices,
-    total_invoice_amount_usd_outstanding_invoices,
-    min_pending_start,
-    count_days_pending,
-    count_pending_invoices,
-    usd_amount_pending_invoices,
-    min_processing_start,
-    count_days_processing,
-    count_processing_invoices,
-    usd_amount_processing_invoices,
-    mrr,
-    eor_mrr,
-    contractor_mrr,
-    shield_mrr,
-    other_mrr,
-    total_revenue,
-    total_eor_revenue,
-    total_contractor_revenue,
-    total_shield_revenue,
-    total_other_revenue,
     dbt_updated_at as updated_at
 from
     {{ ref('vitally_users_history') }}
-where dbt_valid_to is null
+where
+    dbt_valid_to is null
     and is_active = true
     and deleted_at is null
     and vitally_accounts_id is not null

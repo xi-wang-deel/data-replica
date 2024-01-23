@@ -18,7 +18,6 @@ with date_base as ( -- import date values for date spine
 contract_addons as ( -- import contract addon object contains date range start and end per profile/product
     select *
     from {{ ref('int_contract_addon_activation_dates') }}
-    where organization_id is not null
     qualify row_number() over (partition by profile_id, contract_id, product_type, is_active, product_id order by activated_at desc) = 1
 ),
 
@@ -39,7 +38,7 @@ final as ( -- use date spine to create table with record per day that a contract
     from
         date_base as d
         left join contract_addons as ca
-            on d.date between ca.activated_at and ca.deactivated_at_clean::date
+            on d.date between ca.activated_at and cast(ca.deactivated_at_clean as date)
             -- use both activation and deactivation date so that we have a record for each day active
     where ca.product_type is not null
 )

@@ -1,3 +1,5 @@
+--int_zendesk_support_deel__users.sql
+
 {{ config(
     materialized = 'table',
     schema = 'zendesk_support',

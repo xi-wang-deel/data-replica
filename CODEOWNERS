@@ -63,3 +63,6 @@
 /dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @matt-chequers-deel
 /dbt/models/transformation/base/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @matt-chequers-deel
 /dbt/models/analytics/deel_databases/postgres_rds/fact_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @matt-chequers-deel
+
+# All Looker view changes to EOR require EOR Data Analytics approval
+/looker/views/dbt_eor/ @letsdeel/eor-data-analytics

@@ -26,7 +26,8 @@ deduping_organization_profile as (
         ops.organization_id,
         ops.role,
         bo.creator_profile_id,
-        bo.deel_hr_enabled
+        bo.is_deel_hr_enabled,
+        bo.is_global_payroll_enabled
     from
         {{ ref('stg_deel_public__organization_profiles') }} as ops
         left join {{ ref('base_organization') }} as bo
@@ -391,7 +392,8 @@ select distinct
     bp.archived_at,
     ebp.employee_has_contractor_profile,
     dc.profile_id is not null as is_deel_community_user,
-    dop.deel_hr_enabled,
+    dop.is_deel_hr_enabled,
+    dop.is_global_payroll_enabled,
     ea.contractor_id is not null as is_eligible_for_advance
 from
     {{ ref('stg_deel_public__profile') }} as bp

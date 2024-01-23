@@ -55,7 +55,9 @@ with ba_contract_benefits as (
         ba_contract_benefit.deleted_at,
         ba_contract_benefit.benefit_enrollment_window_starts_at,
         ba_contract_benefit.benefit_enrollment_window_ends_at,
-        ba_contract_benefit.first_billing_at
+        ba_contract_benefit.first_billing_at,
+        ba_contract_benefit.coverage_start_at,
+        ba_contract_benefit.billing_ended_at
         -- Semi-structured data
 
     from {{ ref('stg_deel_public__ba_contract_benefits') }} as ba_contract_benefit
@@ -254,6 +256,8 @@ final as (
         ba_contract_benefits.benefit_enrollment_window_starts_at,
         ba_contract_benefits.benefit_enrollment_window_ends_at,
         ba_contract_benefits.first_billing_at,
+        ba_contract_benefits.coverage_start_at,
+        ba_contract_benefits.billing_ended_at,
         iff(
             max(ba_contract_benefits.deleted_at) over (
                 partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name

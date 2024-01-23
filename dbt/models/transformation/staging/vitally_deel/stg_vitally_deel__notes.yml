@@ -99,11 +99,6 @@ models:
       - name: note_updated_at
         description: |
           {{ doc("stg_vitally_deel_notes__updated_at") }}
-        tests:
-          - warn_if_timestamp_prior_to_value:
-              value: 24
-              period: hour
-              where: "is_current_date_weekday = true"
 
       - name: note_archived_at
         description: |

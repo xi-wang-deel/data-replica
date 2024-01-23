@@ -144,6 +144,21 @@ view: deel_hr_hris_profiles {
     description: "User nationality"
   }
 
+  dimension: has_manual_equity {
+    type: yesno
+    group_label: "Profile equity information"
+    sql: ${TABLE}.has_manual_equity ;;
+    description: "Shows whether the source of the equity is manual."
+  }
+
+  dimension: has_equity_from_carta {
+    type: yesno
+    group_label: "Profile equity information"
+    sql: ${TABLE}.has_equity_from_carta ;;
+    description: "Shows whether the source of the equity is Carta"
+  }
+
+
   dimension: is_hris_profile_active {
     type: yesno
     group_label: "Profile contract information"

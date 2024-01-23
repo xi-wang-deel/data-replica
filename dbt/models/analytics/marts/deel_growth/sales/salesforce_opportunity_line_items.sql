@@ -1,0 +1,41 @@
+-- salesforce_opportunity_line_items
+
+{{ config(
+    schema = "marketing",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    materialized = "table",
+    tags = ["salesforce"]
+) }}
+
+with final as (
+    select
+        -- IDs
+        oli.opportunity_id,
+        oli.line_item_id,
+
+        -- Strings
+        oli.product_code,
+        oli.line_item_name,
+        pn.product_name,
+        oli.line_item_country_name,
+
+        -- Numerics
+        oli.line_item_quantity,
+        oli.line_item_quantity_first_pay_cycle,
+        oli.line_item_unit_price,
+        oli.line_item_list_price,
+
+        -- Dates
+        oli.first_invoice_date,
+
+        -- Timestamps
+        oli.line_item_created_at,
+        oli.line_item_last_modified_at
+
+    from
+        {{ ref('stg_salesforce_deel__opportunity_line_items') }} as oli
+        left join {{ ref('stg_salesforce_deel__product_info') }} as pn
+            on pn.product_code = oli.product_code
+)
+
+select * from final

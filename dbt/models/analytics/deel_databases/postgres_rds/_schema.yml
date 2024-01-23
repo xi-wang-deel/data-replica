@@ -312,475 +312,6 @@ models:
             - contractor_id
             - organization_id
 
-  - name: fact_contracts
-    description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0609TD9C6N
-
-      DEV Owner: TBD
-
-      This model is for storing contract data. A row represent a single contract.
-
-    columns:
-      - name: contract_id
-        description: |
-          {{ doc("stg_deel_public__contract__contract_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: contract_oid
-        description: |
-          {{ doc("stg_deel_public__contract__contract_oid") }}
-
-      - name: client_profile_id
-        description: |
-          {{ doc("stg_deel_public__contract__client_profile_id") }}
-
-      - name: contractor_profile_id
-        description: |
-          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
-
-      - name: creator_profile_id
-        description: |
-          {{ doc("stg_deel_public__contract__creator_profile_id") }}
-
-      - name: hris_profile_id
-        description: |
-          {{ doc("stg_deel_public__contract__hris_profile_id") }}
-
-      - name: employee_profile_id
-        description: |
-          {{ doc("dim_eor_contracts__employee_profile_id") }}
-
-      - name: organization_id
-        description: |
-          {{ doc("deel_public_hris_profiles__organization_id") }}
-
-      - name: client_legal_entity_id
-        description: |
-          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
-
-      - name: eor_team_id
-        description: |
-          {{ doc("stg_deel_public__contract__eor_team_id") }}
-
-      - name: team_id
-        description: |
-          {{ doc("stg_deel_public__contract__team_id") }}
-
-      - name: owner_id
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
-
-      - name: job_title_id
-        description: |
-          {{ doc("stg_deel_public__contract__job_title_id") }}
-
-      - name: seniority_id
-        description: |
-          {{ doc("stg_deel_public__contract__seniority_id") }}
-
-      - name: template_id
-        description: |
-          {{ doc("stg_deel_public__contract__template_id") }}
-
-      - name: custom_template_id
-        description: |
-          {{ doc("stg_deel_public__contract__custom_template_id") }}
-
-      - name: shield_msa_contract_id
-        description: |
-          {{ doc("deel_public_shield_agreements__msa_contract_id") }}
-
-      - name: national_register_number
-        description: |
-          {{ doc("stg_deel_public__contract__national_register_number") }}
-
-      - name: admin_dash_link
-        description: |
-          {{ doc("stg_deel_public__contract__admin_dash_link") }}
-
-      - name: name
-        description: |
-          {{ doc("stg_deel_public__contract__name") }}
-
-      - name: employee_or_contractor_name
-        description: |
-
-      - name: job_title_name
-        description: |
-          {{ doc("stg_deel_public__contract__job_title_name") }}
-
-      - name: seniority_name
-        description: |
-          {{ doc("int_contracts__seniority_name") }}
-
-      - name: contract_type_main
-        description: |
-          {{ doc("stg_deel_public__contract__contract_type_main") }}
-
-      - name: contract_type_group
-        description: |
-          {{ doc("stg_deel_public__contract__contract_type_group") }}
-
-      - name: contract_type
-        description: |
-          {{ doc("stg_deel_public__contract__contract_type") }}
-
-      - name: status
-        description: |
-          {{ doc("stg_deel_public__contract__status") }}
-
-      - name: people_list_status
-        description: |
-          {{ doc("int_contracts__people_list_status") }}
-
-      - name: currency
-        description: |
-          {{ doc("stg_deel_public__contract__currency") }}
-
-      - name: state
-        description: |
-          {{ doc("stg_deel_public__contract__state") }}
-
-      - name: country
-        description: |
-          {{ doc("stg_deel_public__contract__country") }}
-
-      - name: timezone
-        description: |
-          {{ doc("stg_deel_public__contract__timezone") }}
-
-      - name: who_reports
-        description: |
-          {{ doc("stg_deel_public__contract__who_reports") }}
-
-      - name: invited_client_email
-        description: |
-          {{ doc("stg_deel_public__contract__invited_client_email") }}
-
-      - name: invited_contractor_email
-        description: |
-          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
-
-      - name: invited_employee_or_contractor_email
-        description: |
-          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
-
-      - name: note
-        description: |
-          {{ doc("stg_deel_public__contract__note") }}
-
-      - name: description
-        description: |
-          {{ doc("stg_deel_public__contract__description") }}
-
-      - name: special_clause
-        description: |
-          {{ doc("stg_deel_public__contract__special_clause") }}
-
-      - name: pdf
-        description: |
-          {{ doc("stg_deel_public__contract__pdf") }}
-
-      - name: attachment
-        description: |
-          {{ doc("stg_deel_public__contract__attachment") }}
-
-      - name: current_tags
-        description: |
-          {{ doc("int_contracts__current_tags") }}
-
-      - name: confidence
-        description: |
-          {{ doc("int_contracts__confidence") }}
-
-      - name: i9_sections_1_status
-        description: |
-          {{ doc("int_contracts__i9_sections_1_status") }}
-
-      - name: i9_sections_2_status
-        description: |
-          {{ doc("int_contracts__i9_sections_2_status") }}
-
-      - name: new_or_renewal_payment
-        description: |
-          {{ doc("int_contracts__new_or_renewal_payment") }}
-
-      - name: payment_cycle_scale
-        description: |
-          {{ doc("int_contracts__payment_cycle_scale") }}
-
-      - name: payment_cycle_status
-        description: |
-          {{ doc("int_contracts__payment_cycle_status") }}
-
-      - name: created_date_category
-        description: |
-          {{ doc("int_contracts__created_date_category") }}
-
-      - name: client_signature
-        description: |
-          {{ doc("stg_deel_public__contract__client_signature") }}
-
-      - name: contractor_signature
-        description: |
-          {{ doc("stg_deel_public__contract__contractor_signature") }}
-
-      - name: days_to_start_bucket
-        description: |
-          {{ doc("stg_deel_public__contract__days_to_start_bucket") }}
-
-      - name: termination_notice_days_group
-        description: |
-          {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
-
-      - name: contract_po_number
-        description: |
-          {{ doc("int_contracts__contract_po_number") }}
-
-      - name: seniority_level
-        description: |
-          {{ doc("int_contracts__seniority_level") }}
-
-      - name: time_to_countersign
-        description: |
-          {{ doc("stg_deel_public__contract__time_to_countersign") }}
-
-      - name: days_to_start
-        description: |
-          {{ doc("stg_deel_public__contract__days_to_start") }}
-
-      - name: termination_notice_days
-        description: |
-          {{ doc("stg_deel_public__contract__termination_notice_days") }}
-
-      - name: withholding_tax_percentage
-        description: |
-          {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
-
-      - name: approves
-        description: |
-          {{ doc("stg_deel_public__contract__approves") }}
-
-      - name: rate
-        description: |
-          {{ doc("int_contracts__rate") }}
-
-      - name: month_scaling
-        description: |
-          {{ doc("int_contracts__month_scaling") }}
-
-      - name: salary_histogram_bucket
-        description: |
-          {{ doc("int_contracts__salary_histogram_bucket") }}
-
-      - name: is_active_now
-        description: |
-          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
-
-      - name: is_main_income
-        description: |
-          {{ doc("stg_deel_public__contract__is_main_income") }}
-
-      - name: is_contractor_invited
-        description: |
-          {{ doc("stg_deel_public__contract__is_contractor_invited") }}
-
-      - name: is_shielded
-        description: |
-          {{ doc("int_contracts__is_shielded") }}
-
-      - name: is_premium
-        description: |
-          {{ doc("int_contracts__is_premium") }}
-
-      - name: is_latest_contract_for_contractor
-        description: |
-          {{ doc("int_contracts__is_latest_contract_for_contractor") }}
-
-      - name: may_have_equity
-        description: |
-          {{ doc("stg_deel_public__contract__may_have_equity") }}
-
-      - name: has_work_visa
-        description: |
-          {{ doc("int_contracts__has_work_visa") }}
-
-      - name: has_mobility_management_fee_subscription
-        description: |
-          {{ doc("int_contracts__has_mobility_management_fee_subscription") }}
-
-      - name: has_benefits
-        description: |
-          {{ doc("int_contracts__has_benefits") }}
-
-      - name: was_in_mass_upload
-        description: |
-          {{ doc("int_contracts__was_in_mass_upload") }}
-
-      - name: has_background_check
-        description: |
-          {{ doc("int_contracts__has_background_check") }}
-
-      - name: has_pending_ws
-        description: |
-           {{ doc("int_contracts__has_pending_ws") }}
-
-      - name: is_eligible_for_advance
-        description: |
-            {{ doc("int_contracts__is_eligible_for_advance") }}
-
-      - name: has_work_submitted_payg
-        description: |
-          {{ doc("int_contracts__has_work_submitted_payg") }}
-
-      - name: is_salary_insight_match
-        description: |
-            {{ doc("int_contracts__is_salary_insight_match") }}
-
-      - name: has_misclassification_signal
-        description: |
-            {{ doc("int_contracts__has_misclassification_signal") }}
-
-      - name: is_w9_tax_form_required
-        description: |
-            {{ doc("int_contracts__is_w9_tax_form_required") }}
-
-      - name: has_w9_tax_form_uploaded
-        description: |
-            {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
-
-      - name: has_start_date_on_creation
-        description: |
-          { { doc("int_contracts__has_start_date_on_creation") } }
-
-      - name: has_end_date_on_creation
-        description: |
-          { { doc("int_contracts__has_end_date_on_creation") } }
-
-      - name: is_only_missing_country
-        description: |
-            {{ doc("int_contracts__is_only_missing_country") }}
-
-      - name: is_only_missing_seniority
-        description: |
-            {{ doc("int_contracts__is_only_missing_seniority") }}
-
-      - name: is_only_missing_jobtitle
-        description: |
-            {{ doc("int_contracts__is_only_missing_jobtitle") }}
-
-      - name: country_specific_check_items_done
-        description: |
-          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
-
-      - name: contractor_signed_at_updated_date
-        description: |
-          {{ doc("int_contracts__contractor_signed_at_updated_date") }} 
-
-      - name: signed_completion_date
-        description: |
-          {{ doc("stg_deel_public__contract__signed_completion_date") }}
-
-      - name: initial_effective_date
-        description: |
-          {{ doc("stg_deel_public__contract__initial_effective_date") }}
-
-      - name: effective_date
-        description: |
-          {{ doc("stg_deel_public__contract__effective_date") }}
-
-      - name: gp_start_date
-        description: |
-          {{ doc("int_contracts__gp_start_date") }}
-
-      - name: completion_date
-        description: |
-          {{ doc("stg_deel_public__contract__completion_date") }}
-
-      - name: eor_expected_pay_date
-        description: |
-          {{ doc("deel_employment__dim_deel_employment_employments__eor_expected_pay_date") }}
-
-      - name: ic_paid_work_last_complete_month
-        description: |
-          {{ doc("int_contracts__ic_paid_work_last_complete_month") }}
-
-      - name: contractor_invited_at
-        description: |
-          {{ doc("int_contracts__contractor_invited_at") }}
-
-      - name: client_invited_at
-        description: |
-          {{ doc("int_contracts__client_invited_at") }}
-
-      - name: first_sign
-        description: |
-          {{ doc("stg_deel_public__contract__first_sign") }}
-
-      - name: contractor_signed_at
-        description: |
-          {{ doc("stg_deel_public__contract__contractor_signed_at") }}
-
-      - name: client_signed_at
-        description: |
-          {{ doc("stg_deel_public__contract__client_signed_at") }}
-
-      - name: additional_information_reviewed_at
-        description: |
-          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
-
-      - name: activated_at
-        description: |
-          {{ doc("int_all_contracts_activation_dates__activated_at") }}
-
-      - name: deactivated_at
-        description: |
-          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
-
-      - name: completed_at
-        description: |
-          {{ doc("stg_deel_public__contract__completed_at") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_deel_public__contract__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_deel_public__contract__updated_at") }}
-
-      - name: first_payment_at
-        description: |
-          {{ doc("int_contracts__first_payment_at") }}
-
-      - name: last_payment_at
-        description: |
-          {{ doc("int_contracts__last_payment_at") }}
-
-      - name: next_payment_due_at
-        description: |
-          {{ doc("int_contracts__next_payment_due_at") }}
-
-      - name: last_status_updated_at
-        description: |
-          {{ doc("int_contracts__last_status_updated_at") }}
-
-      - name: latest_misclassification_signal_created_at
-        description: |
-          {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
-
-      - name: eor_start_date_buffer
-        description: |
-          {{ doc("int_contracts__eor_start_date_buffer") }}
-
-      - name: is_contract_payable_current_month
-        description: |
-            {{ doc("dim_contracts__is_contract_payable_current_month") }}
-  
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"
@@ -817,12 +348,25 @@ models:
         description: "Contract draft deletion date"
 
   - name: fact_invoices
-    description: >
+    description: |
+      Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
+      
+      Slack Channel ID: C04SEHYPA85
+
+      DEV Owner: 
+      
+      Model description:
       Main invoices table, contains both child and parent invoices.
 
-      - [parent_invoice_id=false] Child invoices have contract id != -200 or -223
+      - [parent_invoice_id=false] Child invoices have contract id != -200 or -223 or -218
 
-      - [parent_invoice_id=true] Parent invoices have contract id = -200 or -223
+      - [parent_invoice_id=true] Parent invoices have contract id = -200 or -223 or -218
+      
+      Engineering's definition of a parent invoice is an invoice with contract id = -200 or -223.
+      For analytics, we expand this definition and also label invoices with contract id = -218 (refund statements) as parent invoices.
+      
+      Note, child credit note invoices don't need to have a refund statement parent invoice. 
+      If the original invoice being credited wasn't paid (i.e. was in pending status when credit note was issued to cancel the original invoice) then there is no refund involved.
 
     columns:
       - name: invoice_id
@@ -832,19 +376,513 @@ models:
           - unique
           - not_null
 
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contract_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contractor_profile_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__invoice__profile_id") }}
+
       - name: parent_invoice_id
         description: |
           {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__invoice__transaction_id") }}
+
+      - name: contractor_tx_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contractor_tx_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("stg_deel_public__invoice__eor_team_id") }}
+
+      - name: payment_method_id
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method_id") }}
+
+      - name: organization_payment_terms_id
+        description: |
+          {{ doc("stg_deel_public__invoice__organization_payment_terms_id") }}
+
+      - name: reactivated_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__reactivated_invoice_id") }}
+
+      - name: automation_rule_id
+        description: |
+          {{ doc("stg_deel_public__invoice__automation_rule_id") }}
+
+      - name: autopay_rule_id
+        description: |
+          {{ doc("stg_deel_public__invoice__autopay_rule_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_oid") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__invoice__recipient_legal_entity_id") }}
+
+      - name: shield_msa_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__shield_msa_invoice_id") }}
+
+      - name: external_transaction_id
+        description: |
+          {{ doc("stg_deel_public__invoice__external_transaction_id") }}
+
+      - name: refund_for
+        description: |
+          {{ doc("stg_deel_public__invoice__refund_for") }}
+
+      - name: team_id
+        description: |
+          {{ doc("base_invoices__team_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_invoices__organization_id") }}
+
+      - name: sender_legal_entity_id
+        description: |
+          {{ doc("base_invoices__sender_legal_entity_id") }}
+
+      - name: transformed_contract_oid
+        description: |
+          {{ doc("base_invoices__transformed_contract_oid") }}
+
+      - name: outstanding_balance_payment_id
+        description: |
+          {{ doc("base_invoices__outstanding_balance_payment_id") }}
+
+      - name: transformed_contractor_profile_id
+        description: |
+          {{ doc("base_invoices__transformed_contractor_profile_id") }}
+
+      - name: transformed_client_profile_id
+        description: |
+          {{ doc("base_invoices__transformed_client_profile_id") }}
+
+      - name: saas_fees_contract_id
+        description: |
+          {{ doc("base_invoices__saas_fees_contract_id") }}
+
+      - name: skipped_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__skipped_reason") }}
+
+      - name: credit_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__credit_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: shield_shielded_status
+        description: |
+          {{ doc("stg_deel_public__invoice__shield_shielded_status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__invoice__currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_currency") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__approval_required_reason") }}
+
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public__invoice__filename") }}
+
+      - name: ref
+        description: |
+          {{ doc("stg_deel_public__invoice__ref") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__invoice__description") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("stg_deel_public__invoice__cancellation_reason") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("base_invoices__admin_dash_link") }}
+
+      - name: gp_one_off_invoice_reason
+        description: |
+          {{ doc("base_invoices__gp_one_off_invoice_reason") }}
+
+      - name: po_number
+        description: |
+          {{ doc("base_invoices__po_number") }}
+
+      - name: admin_invoice_cycle_type
+        description: |
+          {{ doc("base_invoices__admin_invoice_cycle_type") }}
+
+      - name: refunded_invoice_admin_dash_link
+        description: |
+          {{ doc("base_invoices__refunded_invoice_admin_dash_link") }}
+
+      - name: refunded_invoice_type
+        description: |
+          {{ doc("base_invoices__refunded_invoice_type") }}
+
+      - name: invoice_pdf_document_label
+        description: |
+          {{ doc("base_invoices__invoice_pdf_document_label") }}
+
+      - name: netx_description
+        description: |
+          {{ doc("base_invoices__netx_description") }}
+
+      - name: netx_type
+        description: |
+          {{ doc("base_invoices__netx_type") }}
+
+      - name: initial_receivable_status
+        description: |
+          {{ doc("base_invoices__initial_receivable_status") }}
+
+      - name: receivable_status
+        description: |
+          {{ doc("base_invoices__receivable_status") }}
+
+      - name: saas_fees_contract_type
+        description: |
+          {{ doc("base_invoices__saas_fees_contract_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__invoice__amount") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_amount") }}
+
+      - name: actual_amount_paid
+        description: |
+          {{ doc("stg_deel_public__invoice__actual_amount_paid") }}
+
+      - name: exchange_fee
+        description: |
+          {{ doc("stg_deel_public__invoice__exchange_fee") }}
+
+      - name: fee
+        description: |
+          {{ doc("stg_deel_public__invoice__fee") }}
+
+      - name: deel_fee
+        description: |
+          {{ doc("stg_deel_public__invoice__deel_fee") }}
+
+      - name: adjustment
+        description: |
+          {{ doc("stg_deel_public__invoice__adjustment") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("base_invoices__fx_rate") }}
+
+      - name: fx_rate_payment
+        description: |
+          {{ doc("base_invoices__fx_rate_payment") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("base_invoices__amount_usd") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("base_invoices__payment_amount_usd") }}
+
+      - name: severance_accrual_amount
+        description: |
+          {{ doc("base_invoices__severance_accrual_amount") }}
+
+      - name: management_fee_amount
+        description: |
+          {{ doc("base_invoices__management_fee_amount") }}
+
+      - name: pro_rata
+        description: |
+          {{ doc("base_invoices__pro_rata") }}
+
+      - name: pro_rata_percentage
+        description: |
+          {{ doc("base_invoices__pro_rata_percentage") }}
+
+      - name: total_saas_fee_local_currency
+        description: |
+          {{ doc("base_invoices__total_saas_fee_local_currency") }}
+
+      - name: total_custom_domain_fee_local_currency
+        description: |
+          {{ doc("base_invoices__total_custom_domain_fee_local_currency") }}
+
+      - name: total_equipment_fee_local_currency
+        description: |
+          {{ doc("base_invoices__total_equipment_fee_local_currency") }}
+
+      - name: total_dpa_fee_local_currency
+        description: |
+          {{ doc("base_invoices__total_dpa_fee_local_currency") }}
+
+      - name: total_outstanding_balance_local_currency
+        description: |
+          {{ doc("base_invoices__total_outstanding_balance_local_currency") }}
+
+      - name: total_deel_premium_fee_local_currency
+        description: |
+          {{ doc("base_invoices__total_deel_premium_fee_local_currency") }}
+
+      - name: total_contractor_services_local_currency
+        description: |
+          {{ doc("base_invoices__total_contractor_services_local_currency") }}
+
+      - name: total_deel_fees_local_currency
+        description: |
+          {{ doc("base_invoices__total_deel_fees_local_currency") }}
+
+      - name: total_saas_fee_usd
+        description: |
+          {{ doc("base_invoices__total_saas_fee_usd") }}
+
+      - name: total_custom_domain_fee_usd
+        description: |
+          {{ doc("base_invoices__total_custom_domain_fee_usd") }}
+
+      - name: total_equipment_fee_usd
+        description: |
+          {{ doc("base_invoices__total_equipment_fee_usd") }}
+
+      - name: total_dpa_fee_usd
+        description: |
+          {{ doc("base_invoices__total_dpa_fee_usd") }}
+
+      - name: total_outstanding_balance_usd
+        description: |
+          {{ doc("base_invoices__total_outstanding_balance_usd") }}
+
+      - name: total_deel_premium_fee_usd
+        description: |
+          {{ doc("base_invoices__total_deel_premium_fee_usd") }}
+
+      - name: total_deel_fees_usd
+        description: |
+          {{ doc("base_invoices__total_deel_fees_usd") }}
+
+      - name: total_contractor_services_usd
+        description: |
+          {{ doc("base_invoices__total_contractor_services_usd") }}
+
+      - name: netx_days_until_payment_due
+        description: |
+          {{ doc("base_invoices__netx_days_until_payment_due") }}
+
+      - name: early_payout_fee
+        description: |
+          {{ doc("base_invoices__early_payout_fee") }}
+
+      - name: early_payout_fee_usd
+        description: |
+          {{ doc("base_invoices__early_payout_fee_usd") }}
+
+      - name: fx_exchange_fee_local_currency
+        description: |
+          {{ doc("base_invoices__fx_exchange_fee_local_currency") }}
+
+      - name: fx_exchange_fee_usd
+        description: |
+          {{ doc("base_invoices__fx_exchange_fee_usd") }}
 
       - name: is_parent_invoice
         description: |
           {{ doc("stg_deel_public__invoice__is_parent_invoice") }}
 
-      - name: payment_processed_at
-        description: Timestamp when the invoice was moved to paid status (regardless if deel received the funds or not).
+      - name: is_paid
+        description: |
+          {{ doc("stg_deel_public__invoice__is_paid") }}
 
-      - name: saas_fees_contract_id
-        description: The correct contract ID for SaaS fees, as they still set to be -207 and -208 originally.
+      - name: is_early_paid
+        description: |
+          {{ doc("stg_deel_public__invoice__is_early_paid") }}
+
+      - name: is_paid_to_contractor
+        description: |
+          {{ doc("stg_deel_public__invoice__is_paid_to_contractor") }}
+
+      - name: is_written_off
+        description: |
+          {{ doc("stg_deel_public_invoice__is_written_off") }}
+
+      - name: terminate_contract_after_payment
+        description: |
+          {{ doc("stg_deel_public__invoice__terminate_contract_after_payment") }}
+
+      - name: is_one_off_invoice
+        description: |
+          {{ doc("base_invoices__is_one_off_invoice") }}
+
+      - name: is_gp_one_off_invoice
+        description: |
+          {{ doc("base_invoices__is_gp_one_off_invoice") }}
+
+      - name: is_severance_accrual
+        description: |
+          {{ doc("base_invoices__is_severance_accrual") }}
+
+      - name: is_management_fee
+        description: |
+          {{ doc("base_invoices__is_management_fee") }}
+
+      - name: is_full_refund
+        description: |
+          {{ doc("base_invoices__is_full_refund") }}
+
+      - name: is_first_time_parent_invoice_per_client
+        description: |
+          {{ doc("base_invoices__is_first_time_parent_invoice_per_client") }}
+
+      - name: was_ever_first_time_parent_invoice_per_client
+        description: |
+          {{ doc("base_invoices__was_ever_first_time_parent_invoice_per_client") }}
+
+      - name: is_eor_invoice
+        description: |
+          {{ doc("base_invoices__is_eor_invoice") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("base_invoices__is_overdue") }}
+
+      - name: does_credit_note_amount_match_severance_accrual
+        description: |
+          {{ doc("base_invoices__does_credit_note_amount_match_severance_accrual") }}
+
+      - name: does_credit_note_amount_match_mgmt_fee
+        description: |
+          {{ doc("base_invoices__does_credit_note_amount_match_mgmt_fee") }}
+
+      - name: released_by_date
+        description: |
+          {{ doc("stg_deel_public__invoice__released_by_date") }}
+
+      - name: period_end
+        description: |
+          {{ doc("stg_deel_public__invoice__period_end") }}
+
+      - name: period_start
+        description: |
+          {{ doc("stg_deel_public__invoice__period_start") }}
+
+      - name: saas_fee_service_report_period
+        description: |
+          {{ doc("base_invoices__saas_fee_service_report_period") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__invoice__due_date") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("stg_deel_public__invoice__money_received_at") }}
+
+      - name: payment_processed_at
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_processed_at") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("stg_deel_public__invoice__processed_at") }}
+
+      - name: charge_back
+        description: |
+          {{ doc("stg_deel_public__invoice__charge_back") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public__invoice__cancelled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__invoice__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__invoice__updated_at") }}
+
+      - name: netx_due_date
+        description: |
+          {{ doc("base_invoices__netx_due_date") }}
+
+      - name: first_due_date
+        description: |
+          {{ doc("base_invoices__first_due_date") }}
+
+      - name: last_due_date
+        description: |
+          {{ doc("base_invoices__last_due_date") }}
+
+      - name: first_processing_at_status
+        description: |
+          {{ doc("base_invoices__first_processing_at_status") }}
+
+      - name: payment_method_fees
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method_fees") }}
+
+      - name: beneficiary_details
+        description: |
+          {{ doc("stg_deel_public__invoice__beneficiary_details") }}
+
+      - name: currency_rates
+        description: |
+          {{ doc("stg_deel_public__invoice__currency_rates") }}
+
+      - name: payment_fees
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_fees") }}
+
+      - name: exchange_fees
+        description: |
+          {{ doc("stg_deel_public__invoice__exchange_fees") }}
+
+      - name: fx_fees_params
+        description: |
+          {{ doc("stg_deel_public__invoice__fx_fees_params") }}
 
 
   - name: fact_saas_fees
@@ -1248,6 +1286,13 @@ models:
         description: |
           {{ doc("base_organization__count_entities") }}
 
+      - name: count_eor_overdue_invoices
+        description: |
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}   
+
+      - name: total_eor_overdue_invoices_amount
+        description: |
+          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}   
 
       - name: org_age_in_months
         description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
@@ -1405,6 +1450,14 @@ models:
         description: |
           {{ doc("dim_organization__last_month_revenue") }}
 
+      - name: last_month_revenue_gp
+        description: |
+          {{ doc("dim_organization__last_month_revenue_gp") }}
+
+      - name: last_month_revenue_peo
+        description: |
+          {{ doc("dim_organization__last_month_revenue_peo") }}          
+
       - name: last_month_revenue_saas
         description: |
           {{ doc("dim_organization__last_month_revenue_saas") }}
@@ -1452,8 +1505,13 @@ models:
         description: |
           {{ doc("dim_organization__total_arr_saas") }}
 
-      - name: deel_hr_enabled
-        description: ''
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("base_organization__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("base_organization__is_global_payroll_enabled") }}
 
       - name: has_early_invoice_processing
         description: |
@@ -1641,6 +1699,14 @@ models:
       - name: org_equity_enabled_at
         description: |
           {{ doc("dim_organization__org_equity_enabled_at") }}
+
+      - name: max_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}   
+
+      - name: min_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}            
 
   - name: dim_profile
     description: |
@@ -2136,122 +2202,7 @@ models:
     columns:
       - name: running_30d_active_contractors
         description: "The number of unique active contractors in the last 30 days"
-
-  - name: fact_invoice_sanity_checks
-    description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
-
-      Final model for storing results from the sanity check comparing data between Backend DB and Invoicing DB.
-
-    columns:
-      - name: sanity_check_id
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__sanity_check_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: ran_at
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__ran_at") }}
-
-      - name: subset
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__subset") }}
-
-      - name: created_at_from
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__created_at_from") }}
-
-      - name: created_at_to
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__created_at_to") }}
-
-      - name: found_invoice_count
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__found_invoice_count") }}
-
-      - name: compared_invoice_count
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__compared_invoice_count") }}
-
-      - name: mismatch_count
-        description: |
-          {{ doc("deel_public__invoice_sanity_checks__mismatch_count") }}
-
-  - name: fact_paygroup_invoices
-
-    description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
-
-      Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel.
-
-    columns:
-      - name: invoice_number
-        description: |
-          {{ doc("fact_paygroup_invoices__invoice_number") }}
-        tests:
-          - not_null
-
-      - name: invoice_id
-        description: |
-          {{ doc("stg_deel_public__invoice__invoice_id") }}
-
-      - name: bill_to_legal_entity_name
-        description: |
-          {{ doc("fact_paygroup_invoices__bill_to_legal_entity_name") }}
-
-      - name: bill_from_legal_entity_name
-        description: |
-          {{ doc("fact_paygroup_invoices__bill_from_legal_entity_name") }}
-
-      - name: description
-        description: |
-          {{ doc("fact_paygroup_invoices__description") }}
-
-      - name: currency
-        description: |
-          {{ doc("fact_paygroup_invoices__currency") }}
-
-      - name: service_report_type
-        description: |
-          {{ doc("fact_paygroup_invoices__service_report_type") }}
-
-      - name: service_period
-        description: |
-          {{ doc("fact_paygroup_invoices__service_period") }}
-
-      - name: service_items_count
-        description: |
-          {{ doc("fact_paygroup_invoices__service_items_count") }}
-
-      - name: net_amount
-        description: |
-          {{ doc("fact_paygroup_invoices__net_amount") }}
-
-      - name: issued_at
-        description: |
-          {{ doc("fact_paygroup_invoices__issued_at") }}
-
-      - name: due_date
-        description: |
-          {{ doc("fact_paygroup_invoices__due_date") }}
-
-      - name: invoice_status
-        description: |
-          {{ doc("fact_paygroup_invoices__invoice_status") }}
-
-      - name: tax_amount
-        description: |
-          {{ doc("fact_paygroup_invoices__tax_amount") }}    
+  
 
   - name: dim_shareholders
     description:  |
@@ -2699,3 +2650,23 @@ models:
       - name: is_contract_payable_current_month
         description: |
             {{ doc("dim_contracts__is_contract_payable_current_month") }}
+
+      - name: has_nda_active
+        description: |
+          {{ doc("int_contracts__has_nda_active") }}
+
+      - name: has_dpa_active
+        description: |
+          {{ doc("int_contracts__has_dpa_active") }}
+
+      - name: has_hofy_active
+        description: |
+          {{ doc("int_contracts__has_hofy_active") }}
+
+      - name: has_travel_insurance_active
+        description: |
+          {{ doc("int_contracts__has_travel_insurance_active") }}
+
+      - name: has_wework_active
+        description: |
+          {{ doc("int_contracts__has_wework_active") }}

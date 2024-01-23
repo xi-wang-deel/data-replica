@@ -48,6 +48,12 @@ with final as (
         active_termination_step,
         hrx_actionable_step,
         last_confirmed_step,
+        unenrollment_status,
+        deposit_refund_status,
+        aged_or_expired_category,
+        fees_and_adjustments_status,
+        off_cycle_status,
+
 
         --numerics
         severance_amount,
@@ -55,6 +61,10 @@ with final as (
         legal_fee_amount,
         time_off_used_in_days,
         request_step__severance_amount,
+        days_since_end_date,
+        time_from_created_to_documents_confirmed,
+        confirmed_severance_amount,
+        days_since_created,
 
         -- Processing time - hours
         request_hours_to_confirmed,
@@ -84,6 +94,15 @@ with final as (
         offboarding_payments_step__is_severance_confirmed,
         has_client_provided_consent_to_get_hired,
         is_employee_staying_with_deel,
+        is_employee_notified_by_client,
+        is_final_invoice_confirmed,
+        is_aged_or_expired,
+        is_termination_general_duration_sla_breached,
+        is_termination_ex_duration_sla_breached,
+        is_resignation_general_duration_sla_breached,
+        is_resignation_ex_duration_sla_breached,
+        is_termination_ex_duration_excluding_weekends_sla_breached,
+        is_resignation_ex_duration_excluding_weekends_sla_breached,
 
         --dates
         desired_end_date,
@@ -107,6 +126,9 @@ with final as (
         deposit_refund_step__confirmed_at,
         deposit_refund_step__sent_at,
         last_step_confirmed_at,
+        off_cycle_or_fee_and_adjustments_step__confirmed,
+        confirmed_severance_time,
+        notice_end,
 
         --semi structured data
         request_step__time_off_used_in_days_by_year,

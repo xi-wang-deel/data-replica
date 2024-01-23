@@ -23,7 +23,7 @@ with active_integrations as (
         integration_deleted_at
 
     from {{ ref('int_accounting_integrations_events') }}
-    where is_integration_used = true
+    where integration_activated_at is not null
     qualify
         row_number() over (partition by integration_id order by integration_created_at) = 1
 

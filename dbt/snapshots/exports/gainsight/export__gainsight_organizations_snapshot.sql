@@ -45,6 +45,8 @@
             total_revenue_contractor,
             total_revenue_saas,
             total_revenue_shield,
+            total_revenue_gp,
+            total_revenue_peo,
             total_revenue_other,
             sum_mrr,
             sum_eor_mrr,
@@ -68,11 +70,14 @@
             count_total_contracts_active_w_premium,
             count_countries_five_eor,
             count_countries_three_eor,
+            count_eor_overdue_invoices,
+            total_eor_overdue_invoices_amount,
             has_early_invoice_processing,
             first_payment_date as min_payment_date,
             last_payment_date as max_payment_date,
             last_saas_revenue_date as max_saas_revenue_date,
             min_integration_date,
+            min_eor_overdue_invoice_due_at,
             max_churn_month,
             max_discount_ic_end_at,
             churn_predicted_at,
@@ -95,7 +100,7 @@
             month_date,
             organization_id,
             saas_revenue_in_usd as saas_revenue_previous_3months
-        from {{ ref('organization_revenues_monthly') }}
+        from {{ ref('int_organization_revenues_monthly') }}
         where month_date = date_trunc(month, current_date) - interval '3 Month'
     ),
 
@@ -104,14 +109,8 @@
             month_date,
             organization_id,
             saas_revenue_in_usd as saas_revenue_previous_6months
-        from {{ ref('organization_revenues_monthly') }}
+        from {{ ref('int_organization_revenues_monthly') }}
         where month_date = date_trunc(month, current_date) - interval '6 Month'
-    ),
-
-    --------- Import CS specific invoice reporting records ---------
-    invoice_report_organization as (
-        select *
-        from {{ ref('int_invoice_report_organization') }}
     ),
 
     --------- Import contract core model ---------
@@ -251,18 +250,10 @@
             round(o.total_arr_saas, 2) as total_arr_saas,
             round(o.total_arr_non_saas, 2) as total_arr_non_saas,
             -- Invoices
-            datediff(day, iro.min_eor_overdue_start::date, current_date) as count_days_eor_outstanding,
-            iro.count_eor_overdue_invoices as count_invoices_eor_outstanding,
-            iro.usd_amount_eor_overdue_invoices as total_amount_usd_invoices_eor_outstanding,
-            datediff(day, iro.min_overdue_start::date, current_date) as count_days_outstanding,
-            iro.count_overdue_invoices as count_invoices_outstanding,
-            iro.usd_amount_overdue_invoices as total_amount_usd_invoices_outstanding,
-            datediff(day, iro.min_pending_start::date, current_date) as count_days_pending,
-            iro.count_pending_invoices as count_invoices_pending,
-            iro.usd_amount_pending_invoices as total_amount_usd_invoices_pending,
-            datediff(day, iro.min_processing_start::date, current_date) as count_days_processing,
-            iro.count_processing_invoices as count_invoices_processing,
-            iro.usd_amount_processing_invoices as total_amount_usd_invoices_processing,
+
+            datediff(day, o.min_eor_overdue_invoice_due_at::date, current_date) as count_days_eor_outstanding,
+            o.count_eor_overdue_invoices as count_invoices_eor_outstanding,
+            o.total_eor_overdue_invoices_amount as total_amount_usd_invoices_eor_outstanding,
 
             -- Booleans
             o.has_early_invoice_processing,
@@ -282,10 +273,7 @@
             o.max_churn_month,
 
             -- Timestamps
-            iro.min_eor_overdue_start as min_invoice_eor_outstanding_at,
-            iro.min_overdue_start as min_invoice_outstanding_at,
-            iro.min_pending_start as min_invoice_pending_at,
-            iro.min_processing_start as min_invoice_processing_at,
+            o.min_eor_overdue_invoice_due_at as min_invoice_eor_outstanding_at,
             oo.onboarding_check_list_completed_at,
             o.churn_predicted_at
 
@@ -303,8 +291,6 @@
                 on o.organization_id = lsmac.organization_id
             left join current_payg_no_work_submitted as nws
                 on o.organization_id = nws.organization_id
-            left join invoice_report_organization as iro
-                on o.organization_id = iro.organization_id
             left join organization_onboarding as oo
                 on o.organization_id = oo.organization_id
     )

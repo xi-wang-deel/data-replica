@@ -38,12 +38,13 @@ final as (
     select
         -- IDs
         integration_base_id,
-        integration_uuid,
+        integration_id,
         organization_uuid,
         organization_id,
 
         -- Strings
         integration_name,
+        integration_category,
         integration_built_by,
 
         -- Booleans

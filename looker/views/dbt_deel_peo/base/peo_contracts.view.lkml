@@ -729,6 +729,28 @@ view: peo_contracts {
     description: "Timestamp when all mandatory compliance documents were submitted."
   }
 
+  dimension_group: i9_section_1_approved_at {
+    type: time
+    group_label: "I9 details"
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: ${TABLE}.i9_section_1_approved_at ;;
+    description: "TI9 section 1 approval timestamp (PEO clients have the option to reject or approve an I9 if they choose to or if data is wrong)"
+  }
+
+  dimension_group: i9_section_1_rejected_at {
+    type: time
+    group_label: "I9 details"
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: ${TABLE}.i9_section_1_rejected_at ;;
+    description: "I9 section 1 rejection timestamp (PEO clients have the option to reject or approve an I9 if they choose to or if data is wrong)"
+  }
+
 
 #}
 

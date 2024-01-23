@@ -43,7 +43,7 @@ The ID of the invoice associated with the resource synced.
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__resource_type %}
-The type of resource synced. e.g. `bill`, `bill_payment`, `invoice_pdf` and more.
+The type of resource associated with sync attempt. e.g. `bill`, `bill_payment`, `invoice_pdf` and more.
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__plugin %}
@@ -51,7 +51,7 @@ The plugin or module associated with the resource synced. Can be one of: `docume
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__resource_status %}
-The status of the resource.  
+The status of the sync attempt.  
 Can be one of: `dismissed`, `error`, `failed`, `ignored`, `pending`, `succeeded`.
 {% enddocs %}
 
@@ -64,5 +64,26 @@ Flag whether the invoice was synced.
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__is_error %}
-Flag whether the resource didn't sync or had error.
+Flag whether the sync attempt failed and had an error.
+{% enddocs %}
+
+# stg_deel_accounting__bills
+
+{% docs stg_deel_accounting__bills %}
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech
+**Slack Channel ID:** C05BE04PLTF  
+**DEV Owner:** Integrations
+**Model description:** This table returns invoice sync attempts for some accounting integrations. Should be only used for `xero` integration.
+{% enddocs %}
+
+{% docs stg_deel_accounting__bills__is_error %}
+Flag whether the sync attempt failed.
+{% enddocs %}
+
+{% docs stg_deel_accounting__bills__sync_resource_type %}
+The type of resource associated with sync attempt e.g. `bill`
+{% enddocs %}
+
+{% docs stg_deel_accounting__bills__sync_attempt_status %}
+The status of the sync attempt e.g. `failed`, `succeeded`, `pending` etc.
 {% enddocs %}

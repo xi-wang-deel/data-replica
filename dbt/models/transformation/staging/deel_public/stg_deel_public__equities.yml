@@ -79,6 +79,10 @@ models:
         description: |
           {{ doc("stg_deel_public__equities__tranches") }}
 
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__equities__source") }}
+
       - name: value
         description: |
           {{ doc("stg_deel_public__equities__value") }}

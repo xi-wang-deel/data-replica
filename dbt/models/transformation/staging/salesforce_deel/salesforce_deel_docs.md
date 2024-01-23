@@ -469,6 +469,10 @@ The time when the line item was created
 The last time the line item was modified
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunity_line_items__first_invoice_date %}
+The date of the first invoice for each line item 
+{% enddocs %}
+
 # stg_salesforce_deel_events / stg_salesforce_deel_tasks
 {% docs stg_salesforce_deel_activities__activity_id %}
 Identifier for an event or a task
@@ -584,3 +588,5 @@ Stage of a referral:
 {% docs stg_salesforce_deel_referrals__referral_created_at %}
 Time when a referral was created
 {% enddocs %} 
+
+

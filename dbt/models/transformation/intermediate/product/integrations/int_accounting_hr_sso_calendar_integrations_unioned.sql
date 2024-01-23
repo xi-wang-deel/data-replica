@@ -44,7 +44,7 @@ integrations_from_integrations_service as (
 
 carta as (
     select
-        integration_uuid,
+        integration_id,
         organization_id,
         integration_name as type,
         'equity' as category,
@@ -191,7 +191,7 @@ int_union as (
     from integrations_from_integrations_service
     union all
     select
-        integration_uuid::varchar as integration_id,
+        integration_id::varchar as integration_id,
         null as creator_profile_id,
         organization_id,
         type,

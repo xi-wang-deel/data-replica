@@ -48,7 +48,7 @@ Volume of off cycles tickets
 Volume of TPT breachs in zendesk tickets
 {% enddocs %}
 
-{% docs global_payroll_rpt_prm_workload__avg_hrx_csat_score_positive %}
+{% docs global_payroll_rpt_prm_workload__avg_l3_csat_score_positive %}
 Average of 4 and 5 CSAT tickets, divided by the total number of tickets
 {% enddocs %}
 
