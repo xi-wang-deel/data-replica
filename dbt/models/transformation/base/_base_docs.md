@@ -37,7 +37,7 @@ Contract internal client profile id or invoice (client) profile id
 {% enddocs %}
 
 {% docs base_invoices__saas_fees_contract_id %}
-SaaS fees contract id
+The correct contract ID for SaaS fees, as they still set to be -207 and -208 originally.
 {% enddocs %}
 
 {% docs base_invoices__admin_dash_link %}
