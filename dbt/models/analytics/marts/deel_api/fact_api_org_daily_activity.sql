@@ -8,7 +8,7 @@
 ) }}
 
 -- active orgs using API per day
-
+WITH final as (
     select
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
@@ -30,3 +30,19 @@
         is_success = true
         and method in ('post', 'patch', 'delete', 'put', 'get')
     group by 1,2,3,4
+)
+
+    select
+        activity_date,
+        organization_id,
+        resource,
+        count_post,
+        count_patch,
+        count_delete,
+        count_put,
+        count_get,
+        org_monthly_write_counts,
+        org_monthly_get_counts,
+        is_org_monthly_active
+
+    from final

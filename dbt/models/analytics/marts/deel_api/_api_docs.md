@@ -17,3 +17,41 @@ Active usage implies that organization making at least 1 post, patch, put or del
 Flag whether the organization has subscribed to a webhook in a given month.  
 Active subscription implies that the webhook status must be enabled and not deleted.
 {% enddocs %}
+
+# fact_api_org_daily_activity
+{% docs fact_api_org_daily_activity__resource %}
+platform resource the request is using
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_post %}
+number of requests that are using POST request type
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_patch %}
+number of requests that are using PATCH request type
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_delete %}
+number of requests that are using DELETE request type
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_put %}
+number of requests that are using PUT request type
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_get %}
+number of requests that are using GET request type
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__org_monthly_write_counts %}
+monthly number of write requests per organization  
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__org_monthly_get_counts %}
+monthly number of GET requests per organization
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__org_monthly_is_org_monthly_active %}
+Flag whether the organization has actively used Deel API in a given month.  
+Active usage implies that organization making at least 1 post, patch, put or delete request or 4 get request in a given month.
+{% enddocs %} 
