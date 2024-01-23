@@ -21,28 +21,29 @@ with final as (
         count(iff(method = 'get', request_id, null)) as count_get,
 
         -- has at least one write activity or get has >= 4 in a month is considered active
-        sum(count_post+count_patch+count_delete+count_put) OVER (partition by activity_month,organization_id) as org_monthly_write_counts,
-        sum(count_get) OVER (partition by activity_month,organization_id) as org_monthly_get_counts,
-        iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >=4, true, false) as is_org_monthly_active
+        sum(count_post + count_patch + count_delete + count_put) over (partition by activity_month, organization_id) as org_monthly_write_counts,
+        sum(count_get) over (partition by activity_month, organization_id) as org_monthly_get_counts,
+        iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >= 4, true, false) as is_org_monthly_active
 
     from {{ ref('int_datadog_external_api_logs') }}
     where
         is_success = true
         and method in ('post', 'patch', 'delete', 'put', 'get')
-    group by 1,2,3,4
+
+    group by 1, 2, 3, 4
 )
 
-    select
-        activity_date,
-        organization_id,
-        resource,
-        count_post,
-        count_patch,
-        count_delete,
-        count_put,
-        count_get,
-        org_monthly_write_counts,
-        org_monthly_get_counts,
-        is_org_monthly_active
+select
+    activity_date,
+    organization_id,
+    resource,
+    count_post,
+    count_patch,
+    count_delete,
+    count_put,
+    count_get,
+    org_monthly_write_counts,
+    org_monthly_get_counts,
+    is_org_monthly_active
 
-    from final
+from final
