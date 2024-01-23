@@ -42,11 +42,13 @@ invoice_amt_conversion as (
         i.contract_id,
         i.root_invoice_id,
         i.amount,
+        round(i.exchange_fees[i.payment_currency], 2) as fx_exchange_fee_local_currency,
         iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][i.currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
         iff(i.payment_currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][i.payment_currency], c2.fx_rate))::numeric(38, 8)
             as payment_conversion_rate,
         i.amount / conversion_rate as amount_usd,
-        i.payment_amount / payment_conversion_rate as payment_amount_usd
+        i.payment_amount / payment_conversion_rate as payment_amount_usd,
+        round(fx_exchange_fee_local_currency / conversion_rate, 2) as fx_exchange_fee_usd
     from
         invoices as i
         left join conversion as c
@@ -411,6 +413,8 @@ final as (
         iac.payment_amount_usd,
         i.payment_amount,
         i.actual_amount_paid,
+        iac.fx_exchange_fee_local_currency,
+        iac.fx_exchange_fee_usd,
         i.currency,
         i.payment_currency,
         i.exchange_fee,

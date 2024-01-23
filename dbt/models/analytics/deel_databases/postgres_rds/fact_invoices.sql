@@ -130,6 +130,7 @@ with final as (
         invoices.total_deel_premium_fee_local_currency,
         invoices.total_contractor_services_local_currency,
         invoices.total_deel_fees_local_currency,
+        invoices.fx_exchange_fee_local_currency,
         invoices.total_saas_fee_usd,
         invoices.total_custom_domain_fee_usd,
         invoices.total_equipment_fee_usd,
@@ -138,6 +139,7 @@ with final as (
         invoices.total_deel_premium_fee_usd,
         invoices.total_deel_fees_usd,
         invoices.total_contractor_services_usd,
+        invoices.fx_exchange_fee_usd,
 
         -- Invoice flags
         invoices.is_eor_invoice,
