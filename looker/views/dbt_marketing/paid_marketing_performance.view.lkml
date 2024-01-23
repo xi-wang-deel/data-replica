@@ -50,33 +50,6 @@ view: paid_marketing_performance {
     type: string
     sql: LOWER(${TABLE}."UTM_CONTENT") ;;
   }
-
-  dimension: utm_okr_reporting_grouping {
-    group_label: "UTM Parameters"
-    description: "This grouping is created for Paid Marketing Team's OKR reporting. Gsheet link: https://docs.google.com/spreadsheets/d/1mJAueSimaQZaVQ9-ZiA3lmOfXHOvKuty8vGwVhkd_Fs/edit#gid=2003389523"
-    type: string
-    sql: case --acq
-            when ${utm_source} in ('google', 'youtube') and ${marketing_campaigns.campaign_group} in ('acq', 'Acq') then 'Acq - Google/YT'
-            when ${utm_source} = 'bing' and ${marketing_campaigns.campaign_group} in ('acq', 'Acq') then 'Acq - Bing'
-            when ${utm_source} = 'facebook' and ${marketing_campaigns.campaign_group} in ('acq', 'Acq') then 'Acq - Meta'
-            when ${utm_source} = 'linkedin' and ${marketing_campaigns.campaign_group} in ('acq', 'Acq') then 'Acq - LinkedIn'
-            when ${utm_medium} in ('paid-listicle', 'paid-lead-buy', 'paid-company-listing') and ${marketing_campaigns.campaign_group} in ('acq', 'Acq') then 'Acq - ReviewSites/PaidListicle/LeadBuy'
-            when ${marketing_campaigns.campaign_group} in ('acq', 'Acq') then 'Acq - TestChannels'
-            --aware
-            when ${utm_source} = 'facebook' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Meta'
-            when ${utm_source} = 'linkedin' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - LinkedIn'
-            when ${utm_source} = 'tiktok' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Tiktok'
-            when ${utm_source} in ('google', 'youtube') and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Google/YT'
-            --consider
-            when ${utm_source} = 'facebook' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - Meta'
-            when ${utm_source} = 'linkedin' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - LinkedIn'
-            when ${utm_source} in ('google', 'youtube') and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - Google/YT'
-            when ${utm_medium} = 'sponsored-newsletter' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - Newsletter'
-            when ${utm_medium} = 'paid-content-syndication' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - ContentSync'
-            when ${utm_medium} = 'sponsored-post' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - SponsoredPost'
-            when ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - TestChannels'
-        end ;;
-  }
 #}
 
 #marketing_contents{
