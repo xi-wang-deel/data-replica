@@ -8,7 +8,7 @@
 ) }}
 
 -- active orgs using API per day
-WITH final as (
+with final as (
     select
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
