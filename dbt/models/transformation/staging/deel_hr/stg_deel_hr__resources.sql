@@ -28,25 +28,31 @@ with final as (
             data:msg
         )::string as message,
         lower(data:provisioning:status::string) as provisioning_status,
-        iff(provisioning_status = 'account_created', true, false) as is_provisioning_enabled,
 
         -- Numerics
 
         -- Booleans
+        iff(provisioning_status = 'account_created', true, false) as is_provisioning_enabled,
         is_synced,
+        iff(
+            is_synced = false
+            and (check_json(data['error']) is not null or check_json(data['message']) is not null),
+            true, false
+        ) as is_error,
         iff(is_synced = true and lower(type) in ('scheduled_slack_notification', 'slack_notification'), true, false) as is_slack_notification_synced,
         _fivetran_deleted,
         -- Dates
 
         -- Timestamps
-        updated_at,
         created_at,
+        updated_at,
+        iff(_fivetran_deleted = true, _fivetran_synced, null) as deleted_at,
         _fivetran_synced,
+
         -- Semi-structured data
         data
 
     from {{ source('deel_hr', 'resources') }}
 )
 
-select *
-from final
+select * from final
