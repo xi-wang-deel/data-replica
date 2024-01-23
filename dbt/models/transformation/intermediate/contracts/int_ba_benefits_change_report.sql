@@ -39,7 +39,9 @@ with benefit_base as (
         client_dependent_contribution_type,
         client_employee_contribution_value,
         client_dependent_contribution_value,
-        enrolled_at
+        enrolled_at,
+        coverage_start_at,
+        billing_ended_at
 
     from {{ ref('int_ba_benefits') }}
 ),
@@ -204,7 +206,9 @@ ba_contract_benefit_base as (
         null as qle_event,
         null as qle_date,
         null as qle_status,
-        benefit_base.enrolled_at
+        benefit_base.enrolled_at,
+        benefit_base.coverage_start_at,
+        benefit_base.billing_ended_at
 
     from benefit_base
         left join contract_base
@@ -271,7 +275,9 @@ ba_benefit_dependent_base as (
         null as qle_event,
         null as qle_date,
         null as qle_status,
-        null as enrolled_at
+        contract_dependent.enrolled_date as enrolled_at,
+        contract_dependent.coverage_start_date as coverage_start_at,
+        null as billing_ended_at
 
     from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as contract_dependent
         left join {{ ref('stg_deel_public__ba_benefit_dependents') }} as dependent
@@ -350,7 +356,10 @@ final as (
         end_at,
         created_at,
         updated_at,
-        enrolled_at
+        enrolled_at,
+        coverage_start_at,
+        billing_ended_at
+
 
     from ba_contract_benefit_base
 
@@ -423,7 +432,9 @@ final as (
         end_at,
         created_at,
         updated_at,
-        enrolled_at
+        enrolled_at,
+        coverage_start_at,
+        billing_ended_at
 
     from ba_benefit_dependent_base
 

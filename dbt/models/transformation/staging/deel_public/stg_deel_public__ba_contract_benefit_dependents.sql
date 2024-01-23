@@ -9,22 +9,25 @@
 }}
 
 with final as (
-	select
+    select
     -- IDs
-    id as ba_contract_benefit_dependent_id,
-    dependent_id,
-    contract_benefit_id as ba_contract_benefit_id,
-    -- Strings
-    -- Numerics
-    -- Booleans
-    -- Dates
-    -- Timestamps
-    created_at,
-    updated_at
+        id as ba_contract_benefit_dependent_id,
+        dependent_id,
+        contract_benefit_id as ba_contract_benefit_id,
+        -- Strings
+        -- Numerics
+        -- Booleans
+        -- Dates
+        coverage_start_date,
+
+        -- Timestamps
+        created_at,
+        updated_at,
+        enrolled_date
     -- Semi-structured data
-	from
-	  {{ source('deel_public', 'ba_contract_benefit_dependents') }}
-  where _fivetran_deleted = false
+    from
+        {{ source('deel_public', 'ba_contract_benefit_dependents') }}
+    where _fivetran_deleted = false
 )
 
 select *

@@ -16,7 +16,7 @@ select
     IFF(eor_contract.contract_id is not null, 'eor', c.contract_type) as contract_type,
     us_employee_profile.first_name as first_name,
     us_employee_profile.last_name as last_name,
-    c.data:additionalInfo:gender::text as gender,
+    c.gender as gender,
     c.data:additionalInfo:socialSecurity::text as ssn,
     c.data:additionalInfo:nameChinese::text as name_chinese,
     c.data:additionalInfo:passportNumber::text as passport_number,
