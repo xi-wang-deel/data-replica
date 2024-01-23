@@ -41,84 +41,84 @@ view: fact_deel_engine_rules {
 
   dimension: rule_id {
     type: string
-    group_item_label: "IDs"
+    group_label: "IDs"
     sql: ${TABLE}.rule_id ;;
     description: "Identifier of the rule table PK"
   }
 
   dimension: rule_type_id {
     type: string
-    group_item_label: "IDs"
+    group_label: "IDs"
     sql: ${TABLE}.rule_type_id ;;
     description: "Rule Type Identifier table PK"
   }
 
   dimension: last_updated_by_id {
     type: number
-    group_item_label: "IDs"
+    group_label: "IDs"
     sql: ${TABLE}.last_updated_by_id ;;
     description: "Profile identifier of last update"
   }
 
   dimension: rule_name {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.rule_name ;;
     description: "Name of the rule displayed on UI"
   }
 
   dimension: rule_type {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.rule_type ;;
     description: "Name of the rule displayed on UI"
   }
 
   dimension: code {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.code ;;
     description: "Rule code"
   }
 
   dimension: country_code {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.country_code ;;
     description: "Country code of the rule"
   }
 
   dimension: currency {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.currency ;;
     description: "Rule currency"
   }
 
   dimension: status {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.status ;;
     description: "Rule status"
   }
 
   dimension: version {
     type: number
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.version ;;
     description: "Rule version"
   }
 
   dimension: is_latest_version {
     type: yesno
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.is_latest_version ;;
     description: "Is this rule instance the latest version"
   }
 
   dimension: is_migrated_to_engine {
     type: yesno
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.is_migrated_to_engine ;;
     description: "Is this rule migrated to Deel Engine from another source?"
   }
@@ -190,21 +190,21 @@ view: fact_deel_engine_rules {
 
   dimension: user_types {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.user_types ;;
     description: "User types rule can be applied to"
   }
 
   dimension: region_codes {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.region_codes ;;
     description: "Rule’s regions"
   }
 
   dimension: notes {
     type: string
-    group_item_label: "Rule Information"
+    group_label: "Rule Information"
     sql: ${TABLE}.notes ;;
     description: "Outputs’ notes"
   }
@@ -218,6 +218,8 @@ view: fact_deel_engine_rules {
 #{
 
   measure: count {
+    label: "Count of Rules"
+    group_label: "Rule Metrics"
     description: "Count of distinct rules"
     type: count
     drill_fields: [detail*]
@@ -225,6 +227,7 @@ view: fact_deel_engine_rules {
 
   measure: count_rule_type {
     description: "Count of distinct rule types"
+    group_label: "Rule Metrics"
     type: count_distinct
     sql: ${rule_type_id} ;;
     drill_fields: [detail*]
