@@ -16,7 +16,7 @@ with active_orgs_api_monthly as (
         is_org_monthly_active as is_org_actively_using_api
 
     from {{ ref('fact_api_org_daily_activity') }}
-
+    where is_org_monthly_active
 ),
 
 all_months as (
