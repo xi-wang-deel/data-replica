@@ -1174,7 +1174,7 @@ explore: contract {
 
   join: fact_background_checks {
     view_label: "VER BGC"
-    type: left_outer
+    type: full_outer
     sql_on: ${contract.contract_id} = ${fact_background_checks.contract_id} ;;
     relationship: one_to_one
   }
