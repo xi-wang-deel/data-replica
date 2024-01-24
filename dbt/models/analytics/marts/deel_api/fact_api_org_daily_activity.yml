@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: fact_api_org_daily_activity
-    description: '    description: |
+    description: |
       Data Owner: Kadir Senkaya, Marco Mong, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
@@ -10,7 +10,7 @@ models:
       DEV Owner: API
 
       This table returns one row per organization per day per resource on successful API usage.
-      '
+
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
