@@ -1,13 +1,13 @@
 # Specify the production model to test against
-database: ANALYTICS
-schema: DBT_POSTGRES_RDS
-model: RUNNING_30d_ACTIVE_CLIENTS
+database:
+schema:
+model:
 
 # Specify the development model - this will find the database and schema automatically
-dev_model: running_active_clients
+dev_model:
 
 # Specify the primary key for both models, the naming here needs to be identical
-pk: window_start_date
+pk:
 
 # Specify any renamed columns or columns to exclude in the comparison
 #  Enter the renamed columns as key-value pairs in a dictionary - {original column: renamed column}
