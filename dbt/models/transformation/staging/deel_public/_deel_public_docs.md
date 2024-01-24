@@ -7038,3 +7038,102 @@ registry creation date
 {% docs stg_deel_public__contract_requirement_product_types__updated_at %}
 registry update date
 {% enddocs %}
+
+# stg_deel_public__customer_deliverable_document_types
+
+{% docs stg_deel_public__customer_deliverable_document_types__customer_deliverable_document_type_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__description %}
+Name of the deliverable in local language
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__label %}
+Label of customer deliverable document type
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__created_at %}
+Date the customer document type was created
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__updated_at %}
+Last update date the customer document type was created
+{% enddocs %}
+
+# stg_deel_public__customer_deliverable_legal_entities
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__deliverable_id %}
+foreign key reference to customer deliverable
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__legal_entity_id %}
+foreign key reference to legal entity
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__unique_key %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__created_at %}
+Date when the legal entity created the payroll document 
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__updated_at %}
+""
+{% enddocs %}
+
+# stg_deel_public__customer_deliverables
+
+{% docs stg_deel_public__customer_deliverables__customer_deliverable_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__document_type_id %}
+foreign key reference to document type
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__cadence %}
+Deliverable cadence one of MONTHLY, PER_CYCLE
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__country_code %}
+Country code (e.g US, CA, CN)
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__days_after_approval %}
+number of days after the approval date of the current cycle to deliver the document, null means delivery is part of payroll package
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__delivery_method %}
+Delivery method one of DEEL
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__description %}
+A short description of this deliverable
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__document_status %}
+Document status one of STATUTORY, CUSTOM
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__name %}
+Name of the deliverable
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__name_locale %}
+Name of the deliverable in local language
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__region_code %}
+Region code (e.g NY, ON, CN-BJ)
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__created_at %}
+Creation date of the deliverable. It identifies when the document for a specific country was created but do not identify when a specific entity created the document
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__updated_at %}
+Last update date of the deliverable
+{% enddocs %}
+
