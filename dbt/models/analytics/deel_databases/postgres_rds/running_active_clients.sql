@@ -1,4 +1,4 @@
--- running_30d_active_clients.sql
+-- running_active_clients.sql
 
 {{
   config(
