@@ -107,9 +107,9 @@ The category of integration in HR integrations table.
 # stg_deel_hr__resources
 
 {% docs stg_deel_hr__resources %}
-**Data Owner:** Kadir Senkaya, Connectivity & Fintech
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID:** C05BE04PLTF  
-**DEV Owner:** Integrations
+**DEV Owner:** Integrations  
 **Model description:** This table returns resource sync attempts against HRIS integrations. One row per sync attempt.
 {% enddocs %}
 

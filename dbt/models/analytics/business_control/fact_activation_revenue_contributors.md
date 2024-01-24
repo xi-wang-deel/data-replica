@@ -1,3 +1,7 @@
+{% docs fact_activation_revenue_contributors__revenue_activation_key %}
+Surrogate key using date_month, contract_id and revenue stream id as to have a primary key avoiding duplicates
+{% enddocs %}
+
 {% docs fact_activation_revenue_contributors__revenue_month %}
 Month of revenue contribution based on the revenue date 
 {% enddocs %}

@@ -211,6 +211,13 @@ models:
       Data Owner: Kevyn Borges
       This model is responsible for concentrating the activation/deactivation of revenue contributors
     columns:
+      - name: revenue_activation_key
+        description: | 
+          {{ doc("fact_activation_revenue_contributors__revenue_activation_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: revenue_month
         description: |
           {{ doc("fact_activation_revenue_contributors__revenue_month") }}

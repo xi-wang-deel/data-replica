@@ -27,3 +27,7 @@ The day of activity.
 {% docs common_fields__activity_month %}
 The month of activity.
 {% enddocs %}
+
+{% docs common_fields__pk %}
+The primary key of the table, uniquely identifying each row.
+{% enddocs %}

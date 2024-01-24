@@ -36,7 +36,10 @@ with final as (
         is_synced,
         iff(
             is_synced = false
-            and (check_json(data['error']) is not null or check_json(data['message']) is not null),
+            and (
+                (data:error is not null and data:error::varchar != '{}')
+                or (data:message is not null and data:message::varchar != '{}')
+            ),
             true, false
         ) as is_error,
         iff(is_synced = true and lower(type) in ('scheduled_slack_notification', 'slack_notification'), true, false) as is_slack_notification_synced,
