@@ -332,6 +332,7 @@ select
     t.first_group_ever,
     t.second_group_ever,
     t.last_group_ever,
+    t.last_group_category_ever,
     t.escalated_ticket_last_group_ever,
     t.last_group_ever_incl_escalated_ticket,
     t.zd_profile_type,
@@ -593,13 +594,16 @@ select
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
     coalesce(cocx.csat_other_feedback, cocx2.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
     coalesce(cocx.csat_followup_answer, cocx2.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
-    coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score, t.custom_agent_csat_score) as custom_agent_csat_score,
+    iff(
+        t.last_group_category_ever in ('L1 Support', 'L2 Support'),
+        coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score, t.custom_agent_csat_score), null
+    ) as cx_csat_score,
     coalesce(cocx.resolution_question1_seen, cocx2.resolution_question1_seen) as resolution_question1_seen,
     coalesce(cocx.resolution_question1_answer, cocx2.resolution_question1_answer) as resolution_question1_answer,
     coalesce(cocx.resolution_question2_seen, cocx2.resolution_question2_seen) as resolution_question2_seen,
     coalesce(cocx.resolution_question2_answer, cocx2.resolution_question2_answer) as resolution_question2_answer,
     iff(
-        coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score, t.custom_agent_csat_score) is not null,
+        cx_csat_score is not null,
         coalesce(t.tag_agent_csat_at, cocx.created_at, cocx2.created_at),
         null
     ) as cx_csat_inserted_at,
@@ -613,12 +617,15 @@ select
     coalesce(cocx.enduser_profile_type, cocx2.enduser_profile_type) as cohere_enduser_profile_type,
 
     ---Simplesat L3 (HRX/Payroll) & ZD integration
-    coalesce(cohrx.csat_score, cohrx2.csat_score, sshrx.agent_csat_score) as l3_csat_score,
+    iff(
+        t.last_group_category_ever not in ('L1 Support', 'L2 Support'),
+        coalesce(cohrx.csat_score, cohrx2.csat_score, sshrx.agent_csat_score, t.custom_agent_csat_score), null
+    ) as l3_csat_score,
     coalesce(cohrx.csat_followup_answer, cohrx2.csat_followup_answer, sshrx.follow_up_answer) as l3_csat_follow_up_answer,
     coalesce(ur6.name, sshrx.ticket_team_member_name) as l3_csat_agent_name,
     coalesce(ur6.email, sshrx.ticket_team_member_email) as l3_csat_agent_email,
     iff(l3_csat_score is not null, coalesce(t.tag_agent_csat_at, cohrx.created_at, cohrx2.created_at, sshrx.survey_created_at), null)
-        as l3_csat__inserted_at
+        as l3_csat_inserted_at
 
 
 from
