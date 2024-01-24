@@ -51,6 +51,8 @@ select
     count_get,
     org_monthly_write_counts,
     org_monthly_get_counts,
-    is_org_monthly_active
+    is_org_monthly_active,
+    monthly_unique_resource_used_array,
+    monthly_unique_resource_used_count
 
 from final
