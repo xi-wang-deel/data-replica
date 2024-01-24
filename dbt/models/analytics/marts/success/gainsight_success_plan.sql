@@ -45,6 +45,9 @@ final as (
         success_plan.total_objective_count,
         success_plan.closed_task_count,
         success_plan.gp_employees_onboarded,
+        success_plan.eor_employees_onboarded,
+        success_plan.hris_employees_onboarded,
+        success_plan.ic_employees_onboarded,
 
         -- Booleans
         success_plan.is_overdue,

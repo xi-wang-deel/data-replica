@@ -576,6 +576,18 @@ The number of objectives of status Closed Won in a success plan
 Number of GP employees onboarded
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__eor_employees_onboarded %}
+Number of EOR employees onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__hris_employees_onboarded %}
+Number of HRIS direct workers onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__ic_employees_onboarded %}
+Number of ICs onboarded
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
 Flag that indicates whether a success plan is past the due date (True/False).
 {% enddocs %}

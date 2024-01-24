@@ -55,6 +55,18 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__gp_employees_onboarded") }}        
 
+      - name: eor_employees_onboarded
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__eor_employees_onboarded") }}   
+
+      - name: hris_employees_onboarded
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__hris_employees_onboarded") }}   
+
+      - name: ic_employees_onboarded
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__ic_employees_onboarded") }}   
+
       - name: is_overdue
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}

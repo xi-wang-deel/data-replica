@@ -30,6 +30,10 @@ with final as (
         total_objective_count,
         closed_task_count,
         of_gp_gc as gp_employees_onboarded,
+        of_eors_gc as eor_employees_onboarded,
+        of_hris_gc as hris_employees_onboarded,
+        of_ics_gc as ic_employees_onboarded,
+
 
         -- Booleans
         is_overdue,
