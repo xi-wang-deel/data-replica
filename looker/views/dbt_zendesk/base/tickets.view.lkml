@@ -1986,7 +1986,7 @@ view: tickets{
   dimension: agent_csat_score {
     group_label: "CX CSAT"
     type: number
-    sql: ${TABLE}.custom_agent_csat_score ;;
+    sql: ${TABLE}.cx_csat_score ;;
     description: "Score given by customer to agent"
   }
 
@@ -2022,9 +2022,9 @@ view: tickets{
     group_label: "CX CSAT"
     type: number
     sql: case
-            when ${TABLE}.custom_agent_csat_score in ('1','2') then 'Negative'
-            when ${TABLE}.custom_agent_csat_score in ('3') then 'Neutral'
-            when ${TABLE}.custom_agent_csat_score in ('4','5') then 'Positive'
+            when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
+            when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
+            when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
             end;;
     description: "Defines Negative, Neutral & Positive Categories for CSAT"
   }
@@ -2212,7 +2212,7 @@ view: tickets{
       day_of_month,
       month_name
     ]
-    sql: ${TABLE}.l3_csat_inserted_at ;;
+    sql: ${TABLE}.l3_csat__inserted_at ;;
     description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
   }
 
