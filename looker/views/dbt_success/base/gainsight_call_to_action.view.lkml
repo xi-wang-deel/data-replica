@@ -33,7 +33,7 @@ view: gainsight_call_to_action {
       is_closed,
       is_overdue,
       created_date,
-      cta_gsid_url
+      cta_url
     ]
   }
 
@@ -158,11 +158,14 @@ view: gainsight_call_to_action {
     description: "Value selected for the CTA status                  "
   }
 
-  dimension: cta_gsid_url {
+  dimension: cta_url {
     group_label: "CTA Dimensions"
     type: string
     sql: ${TABLE}.cta_gsid_url ;;
-    description: "Link to the CTA in Gainsight                 "
+    link: {
+      label: "Link to the CTA in Gainsight"
+      url: "{{ value }}"
+    }
   }
 
   dimension: days_past_due_date {
