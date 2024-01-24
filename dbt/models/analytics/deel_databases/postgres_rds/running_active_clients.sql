@@ -67,8 +67,7 @@ c7d as (
 final as (
 
     select
-        dd.date,
-        c30d.window_end_date,
+        dd.date as window_end_date,
         c7d.window_start_date_7d,
         c7d.running_7d_active_clients,
         c14d.window_start_date_14d,
