@@ -130,3 +130,49 @@ payroll event id
 {% docs int_payroll_events__payroll_event_created_at %}
 ""
 {% enddocs %}
+
+# int_deel_master_country_teams
+
+{% docs int_deel_master_country_teams__unique_key %}
+"Table PK"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__cfm %}
+"CFM e-mail. Each country can have more than one CFM assigned to it"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__country_code %}
+"2 letter country code"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__country_name %}
+"Country name, string literal"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__prm %}
+"PRM e-mail. Each country can have more than one PRM assigned to it"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__prm_backup %}
+"PRM backup e-mail. Each country can have more than one PRM backup assigned to it"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__region %}
+"Region"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__sub_region %}
+"Sub-region"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__cfm_deel_profile_id %}
+"CFM Deel Profile ID"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__prm_backup_deel_profile_id %}
+"PRM backup Deel Profile ID"
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__prm_deel_profile_id %}
+"PRM Deel Profile ID"
+{% enddocs %}
