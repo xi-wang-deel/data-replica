@@ -30,12 +30,15 @@ final as (
         success_plan.success_plan_type_id,
         success_plan.company_id,
         success_plan.status_id,
+        success_plan.entity_id,
 
         -- Strings
         success_plan.success_plan_name,
         success_plan.success_plan_country,
         success_plan_type.picklist_name as success_plan_type,
         success_plan_status.picklist_name as success_plan_status,
+        success_plan.entity_name,
+        'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan.success_plan_id as success_plan_url,
 
         -- Numbers
         success_plan.closed_won_objective_count,
@@ -48,6 +51,7 @@ final as (
         success_plan.eor_employees_onboarded,
         success_plan.hris_employees_onboarded,
         success_plan.ic_employees_onboarded,
+        success_plan.percent_complete,
 
         -- Booleans
         success_plan.is_overdue,
@@ -57,6 +61,7 @@ final as (
         success_plan.due_date,
         success_plan.created_date,
         success_plan.actual_go_live_date,
+        success_plan.planned_go_live_date,
 
         -- Timestamps
         success_plan.created_at,

@@ -89,3 +89,7 @@ Value selected for the Success Plan type
 {% docs gainsight_success_plan__success_plan_status %}
 Value selected for the Success Plan status
 {% enddocs %}
+
+{% docs gainsight_success_plan__success_plan_url %}
+Link to Success Plan
+{% enddocs %}
