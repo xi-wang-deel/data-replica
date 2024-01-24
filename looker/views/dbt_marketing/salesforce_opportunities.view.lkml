@@ -210,6 +210,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_LEAD_SOURCE" ;;
   }
 
+  dimension: qualifying_source_category {
+    description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
+    type: string
+    sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
+  }
+
   dimension: lost_reason {
     group_label: "Loss Reason/Details"
     type: string
@@ -912,6 +918,7 @@ view: salesforce_opportunities {
       opportunity_name,
       opportunity_type,
       opportunity_lead_source,
+      qualifying_source_category,
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,
