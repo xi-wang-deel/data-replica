@@ -1528,6 +1528,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_type_id") }}
 
+      - name: current_status
+        description: |
+          {{ doc("gainsight_success_plan__success_current_status") }}
+
       - name: success_plan_status
         description: |
           {{ doc("gainsight_success_plan__success_plan_status") }}
