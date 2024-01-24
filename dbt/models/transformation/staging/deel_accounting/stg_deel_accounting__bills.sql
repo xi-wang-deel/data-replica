@@ -21,17 +21,16 @@ with final as (
         -- Booleans
         iff(sync_attempt_status = 'failed', true, false) as is_error,
         iff(sync_attempt_status = 'succeeded', true, false) as is_synced,
-        _fivetran_deleted as is_fivetran_deleted,
 
         -- Timestamps
         createdat::timestamp as sync_attempt_created_at,
         updatedat::timestamp as sync_attempt_updated_at,
-        iff(_fivetran_deleted = true, _fivetran_synced, null) as sync_attempt_deleted_at,
         _fivetran_synced::timestamp as fivetran_synced_at
 
         -- Semi-structured data
 
     from {{ source('deel_accounting', 'bills') }}
+    where _fivetran_deleted = false
 
 )
 

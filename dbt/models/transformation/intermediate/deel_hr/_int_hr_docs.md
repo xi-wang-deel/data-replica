@@ -32,3 +32,13 @@ Shows whether the source of the equity is manual
 {% docs int_deel_hr_hris_profiles__has_equity_from_carta %}
 Shows whether the source of the equity is Carta
 {% enddocs %}
+
+
+# int_hr_integrations_sync_attempts
+
+{% docs int_hr_integrations_sync_attempts %}
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID:** C05BE04PLTF  
+**DEV Owner:** Integrations  
+**Model description:** This table returns sync attempts against HRIS integrations. One row per sync attempt.
+{% enddocs %}

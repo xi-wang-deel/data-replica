@@ -36,10 +36,7 @@ models:
         description: '{{ doc("stg_deel_accounting__resources__is_invoice_synced") }}'
 
       - name: is_error
-        description: '{{ doc("stg_deel_accounting__resources__is_error") }}'
-
-      - name: is_fivetran_deleted
-        description: '{{ doc("common_fields__is_fivetran_deleted") }}'        
+        description: '{{ doc("stg_deel_accounting__resources__is_error") }}'     
 
       - name: sync_attempt_created_at
         description: '{{ doc("common_fields__created_at") }}'
