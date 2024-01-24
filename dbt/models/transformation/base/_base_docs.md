@@ -54,7 +54,7 @@ When null we use the PR number attached to the contract custom fields.
 {% enddocs %}
 
 {% docs base_invoices__admin_invoice_cycle_type %}
-The cycle type of the invoice as viewed in admin: one_off, internal_data, cycle
+Type of Invoice Cycle as shows up on Contract Details - Payment Cycles modal in admin: one_off, internal_data, cycle
 {% enddocs %}
 
 {% docs base_invoices__refunded_invoice_admin_dash_link %}
@@ -86,7 +86,7 @@ Logic based on invoice type and final_invoice_contract_type to derive product bu
 {% enddocs %}
 
 {% docs base_invoices__netx_description %}
-Most recent active organization payment terms description
+Most recent active organization payment terms description, example Net 30, Net 15.
 {% enddocs %}
 
 {% docs base_invoices__netx_type %}
@@ -98,7 +98,9 @@ First iteration of a receivable status, used in calculating receivable_status
 {% enddocs %}
 
 {% docs base_invoices__receivable_status %}
-So-called recievable status, based on contract type attached to invoice and initial_receivable_status
+So-called receivable status, based on contract type attached to invoice and initial_receivable_status
+
+Real invoice status (pending / processing / overdue) that matches what client sees in the platform
 {% enddocs %}
 
 {% docs base_invoices__saas_fees_contract_type %}
@@ -203,6 +205,9 @@ Total contractor services in USD for parent invoice, aggregated over child invoi
 
 {% docs base_invoices__netx_days_until_payment_due %}
 Days until next payment according to the most recent active organization payment terms
+
+To indicate total days until a client payment becomes due.
+Example: having 15 days as a value, means that a client payment will be processed early and the client has 15 days to send the money to Deel.
 {% enddocs %}
 
 {% docs base_invoices__early_payout_fee %}
@@ -277,7 +282,7 @@ Otherwise, it is the timestamp when the record was (soft) deleted.
 {% enddocs %}
 
 {% docs base_invoices__netx_due_date %}
-Due date according to the organization payment terms
+Due date accounting for the NetX terms
 {% enddocs %}
 
 {% docs base_invoices__first_due_date %}
@@ -320,7 +325,7 @@ Profile ID of the creator
 {% enddocs %}
 
 {% docs base_organization__organization_payment_terms_id %}
-Id of prganization payment terms
+Id of organization payment terms
 {% enddocs %}
 
 {% docs base_organization__poc_profile_id %}

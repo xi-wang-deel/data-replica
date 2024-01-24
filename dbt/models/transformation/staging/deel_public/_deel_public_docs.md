@@ -5910,6 +5910,8 @@ Invoice type
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__status %}
+Original status of the invoice in deel admin, won't match the client platform, so use receivable status for any reporting
+
 invoice status: 
  * cancelled - cancelled invoice
  * credited
@@ -5985,7 +5987,7 @@ amount received in the payment currency
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__exchange_fee %}
-exchange fee detrmined by invoice and payment currencies
+exchange fee determined by invoice and payment currencies
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__fee %}
@@ -6054,7 +6056,7 @@ Flag to indicate if an invoice has been written off
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__terminate_contract_after_payment %}
-indicate whethere to terminate contarct after payment or not
+indicates whether to terminate contarct after payment or not
 {% enddocs %}
 
 {% docs stg_deel_public__invoice___fivetran_deleted %}
