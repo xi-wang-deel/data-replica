@@ -385,7 +385,7 @@ The onboarding status of each user profile.
 
 # running_active_clients
 
-{% doc running_active_clients %}
+{% docs running_active_clients %}
 **Data Owner**: Kadir Senkaya, Marco Mong
 **Model description**: This table returns one row per day on running 30, 14, 7 days of unique active clients.
 {% enddocs %}
