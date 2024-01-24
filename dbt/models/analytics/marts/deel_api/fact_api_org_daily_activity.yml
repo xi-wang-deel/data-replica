@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_api_org_daily_activity
     description: '    description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
+      Data Owner: Kadir Senkaya, Marco Mong, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
