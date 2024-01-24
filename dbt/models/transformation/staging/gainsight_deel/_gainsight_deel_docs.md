@@ -516,6 +516,10 @@ Sub department of the GS user
 Job title of the GS user
 {% enddocs %}
 
+{% docs stg_gainsight_deel__user__calendar_link %}
+Calendar link for the GS user, most often on format: https://cal.com/NAME/15min
+{% enddocs %}
+
 {% docs stg_gainsight_deel__user__created_at %}
 Timestamp of creation for the GS user
 {% enddocs %}
