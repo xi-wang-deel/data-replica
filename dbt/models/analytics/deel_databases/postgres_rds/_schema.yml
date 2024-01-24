@@ -1682,17 +1682,16 @@ models:
 
   - name: running_active_clients
     description: |
-      Running number of active clients (last 30 days) measure for specific OKR-related data models.
+      Data Owner: Kadir Senkaya, Marco Mong
+      This table returns one row per day on running 30, 14, 7 days of unique active clients.
 
     columns:
       - name: running_30d_active_clients
         description: "The number of unique active clients in the last 30 days"
 
-    columns:
       - name: running_14d_active_clients
         description: "The number of unique active clients in the last 14 days"
 
-    columns:
       - name: running_7d_active_clients
         description: "The number of unique active clients in the last 7 days"
 
