@@ -21,14 +21,16 @@ with gp_integrations as (
 
 final as (
     select
+        -- IDs
         le.legal_entity_id,
         le.organization_id,
+        le.vat_id,
+
+        -- Strings
         le.name as legal_entity_name,
         le.legal_type,
         le.entity_type,
         le.registration_number,
-        le.vat_id,
-        le.is_deel_shield,
         le.country_code,
         le.province,
         le.city,
@@ -36,23 +38,41 @@ final as (
         le.zip,
         le.phone as phone_number,
         le.payment_method,
+
+        -- Numerics
+        row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
+
+        -- Booleans
+        le.is_deel_shield,
         le.was_onboarded_with_existing_payroll_provider,
-        coalesce(les.legal_entity_setting_id is not null, false) as has_allowed_gp_employee_app_access,
+        coalesce(gp_app.legal_entity_setting_id is not null, false) as has_allowed_gp_employee_app_access,
+        coalesce(gp_doc.legal_entity_setting_id is not null, false) as is_gp_customer_deliverables_enabled,
         le.is_gp_expenses_enabled,
         coalesce(gi.is_gp_plugin_enabled, false) as is_gp_plugin_enabled,
+
+        -- Timestamps
         gi.gp_plugin_enabled_at,
         le.created_at,
         le.updated_at,
         le.deleted_at,
-        row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org
+        gp_app.created_at as gp_employee_app_access_allowed_at,
+        gp_doc.created_at as gp_customer_deliverables_enabled_at
+
+
     from
         {{ ref('stg_deel_public__legal_entities') }} as le
         left join gp_integrations as gi
             on le.legal_entity_id = gi.legal_entity_id
-        left join {{ ref('stg_deel_public__legal_entity_settings') }} as les
+        left join {{ ref('stg_deel_public__legal_entity_settings') }} as gp_app
             on
-                le.legal_entity_id = les.legal_entity_id
-                and les.key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS' -- add filter to avoid duplicates, a second key value was added on 1/16/24
+                le.legal_entity_id = gp_app.legal_entity_id
+                and gp_app.key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS'
+                and gp_app.value
+        left join {{ ref('stg_deel_public__legal_entity_settings') }} as gp_doc
+            on
+                le.legal_entity_id = gp_doc.legal_entity_id
+                and gp_doc.key = 'IS_GP_CUSTOMER_DELIVERABLES_ENABLED'
+                and gp_doc.value
 )
 
 select *

@@ -67,6 +67,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__is_won") }}
 
+        - name: is_no_show
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__is_no_show") }}
+
         - name: lost_reason
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
@@ -102,6 +106,10 @@ models:
         - name: forecasting_category
           description: |
             {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }} 
+
+        - name: loss_stage
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__loss_stage") }} 
 
         - name: num_expected_ic
           description: | 

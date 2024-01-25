@@ -74,6 +74,12 @@ final as (
         max(is_active_today) over (
             partition by spined.user_id
             order by spined.date_day
+            rows between 13 preceding and current row
+        ) as is_active_l14_days,
+
+        max(is_active_today) over (
+            partition by spined.user_id
+            order by spined.date_day
             rows between 29 preceding and current row
         ) as is_active_l30_days
 

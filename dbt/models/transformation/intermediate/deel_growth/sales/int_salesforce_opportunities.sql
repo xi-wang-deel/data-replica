@@ -96,9 +96,11 @@ select
     opportunities.main_value,
     opportunities.main_challenge,
     opportunities.qualifying_source_category,
+    opportunities.loss_stage,
 
     -- Booleans
     opportunities.is_won,
+    opportunities.is_no_show,
     opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
 
     -- Numeric

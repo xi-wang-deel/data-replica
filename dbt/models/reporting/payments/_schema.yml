@@ -53,3 +53,49 @@ models:
       - name: paid_revenue_amount
         description: |
           {{ doc("rpt_pending_revenue_forecast__paid_revenue_amount") }}
+
+  - name: rpt_currency_balance_daily
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-in
+
+      Mart table for tracking clients currency balances daily. Each row is the currency end of day balance. The main goal of this table is to calculate projected balance revenue to assess Pay-Ins 2024 Q1 O1KR2.
+
+    columns:
+      - name: currency_balance_daily_id
+        description: |
+          {{ doc("rpt_currency_balance_daily__currency_balance_daily_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("rpt_currency_balance_daily__currency") }}
+
+      - name: days_interest_currency
+        description: |
+          {{ doc("rpt_currency_balance_daily__days_interest_currency") }}
+
+      - name: notional_credit_base_rate
+        description: |
+          {{ doc("rpt_currency_balance_daily__notional_credit_base_rate") }}
+
+      - name: eod_net_position_usd
+        description: |
+          {{ doc("rpt_currency_balance_daily__eod_net_position_usd") }}
+
+      - name: eod_balance_usd
+        description: |
+          {{ doc("rpt_currency_balance_daily__eod_balance_usd") }}
+
+      - name: projected_interest_revenue_usd
+        description: |
+          {{ doc("rpt_currency_balance_daily__projected_interest_revenue_usd") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("rpt_currency_balance_daily__balance_date") }}
