@@ -1560,21 +1560,21 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_won_objective_count") }}
 
-      - name: gp_employees_onboarded
+      - name: employees_onboarded_gp
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__gp_employees_onboarded") }} 
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_gp") }} 
 
-      - name: eor_employees_onboarded
+      - name: employees_onboarded_eor
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__eor_employees_onboarded") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_eor") }}   
 
-      - name: hris_employees_onboarded
+      - name: employees_onboarded_hris
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__hris_employees_onboarded") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_hris") }}   
 
-      - name: ic_employees_onboarded
+      - name: employees_onboarded_ic
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__ic_employees_onboarded") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_ic") }}   
 
       - name: percent_complete
         description: |

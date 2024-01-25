@@ -31,10 +31,10 @@ with final as (
         open_task_count,
         total_objective_count,
         closed_task_count,
-        of_gp_gc as gp_employees_onboarded,
-        of_eors_gc as eor_employees_onboarded,
-        of_hris_gc as hris_employees_onboarded,
-        of_ics_gc as ic_employees_onboarded,
+        of_gp_gc as employees_onboarded_gp,
+        of_eors_gc as employees_onboarded_eor,
+        of_hris_gc as employees_onboarded_hris,
+        of_ics_gc as employees_onboarded_ics,
         percent_complete as percent_complete,
 
         -- Booleans
