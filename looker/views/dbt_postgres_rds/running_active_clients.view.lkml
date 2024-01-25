@@ -3,16 +3,19 @@ view: active_clients {
 
   dimension: running_30d_active_clients {
     type: number
+    description: "The number of unique active clients in the last 30 days, from 'window_start_30d' to 'window_end' date"
     sql: ${TABLE}."RUNNING_30D_ACTIVE_CLIENTS" ;;
   }
 
   dimension: running_14d_active_clients {
     type: number
+    description: "The number of unique active clients in the last 14 days, from 'window_start_14d' to 'window_end' date"
     sql: ${TABLE}."RUNNING_14D_ACTIVE_CLIENTS" ;;
   }
 
   dimension: running_7d_active_clients {
     type: number
+    description: "The number of unique active clients in the last 7 days, from 'window_start_7d' to 'window_end' date"
     sql: ${TABLE}."RUNNING_7D_ACTIVE_CLIENTS" ;;
   }
 
