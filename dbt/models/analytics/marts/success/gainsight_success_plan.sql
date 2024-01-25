@@ -27,7 +27,7 @@ call_to_action_latest as ( -- for each success plan get the latest non completed
         due_date,
         cta_name
     from {{ ref('gainsight_call_to_action') }}
-    where cta_status = 'Work In Progress'
+    where cta_status in ('Work In Progress', 'New')
     qualify row_number() over (partition by success_plan_id order by due_date, cta_name) = 1
 ),
 
