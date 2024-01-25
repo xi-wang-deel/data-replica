@@ -9,6 +9,7 @@
 
 with final as (
     select
+        revenue_activation_key,
         date_month,
         contract_id,
         revenue_stream_id,

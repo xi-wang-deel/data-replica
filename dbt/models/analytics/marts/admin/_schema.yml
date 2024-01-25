@@ -419,3 +419,15 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: dim_dbt_models
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model will output a summary report for our dbt_project_evaluator package. We utilize this model to roll up stats from the specific fct_ output tables.
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

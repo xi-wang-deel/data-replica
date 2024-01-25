@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_engine__rule_outputs
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Staging model for the database with the deel engine rule outputs
+
+    columns:
+      - name: definition_id
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__definition_id") }}
+
+      - name: formula_id
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__formula_id") }}
+
+      - name: parent_id
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__parent_id") }}
+
+      - name: rule_id
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__rule_id") }}
+
+      - name: rule_output_id
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__rule_output_id") }}
+
+      - name: rule_output_value
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__rule_output_value") }}
+
+      - name: unit
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__unit") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engine__rule_outputs__updated_at") }}

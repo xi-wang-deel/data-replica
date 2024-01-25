@@ -16,3 +16,19 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: deliverable_id
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__deliverable_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__legal_entity_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__updated_at") }}

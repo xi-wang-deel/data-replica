@@ -262,36 +262,6 @@ view: fact_ba_change_report {
     description: "Benefit enrollment status"
   }
 
-  dimension_group: benefit_effective_date {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.benefit_effective_date ;;
-    description: "Effective date of the benefit"
-  }
-
-  dimension_group: benefit_end_date {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.benefit_end_date ;;
-    description: "Benefit end date as per benefts admin table"
-  }
-
   dimension: benefit_type {
     type: string
     sql: ${TABLE}.benefit_type ;;
@@ -408,7 +378,21 @@ view: fact_ba_change_report {
 
   dimension_group: enrolled {
     type: time
-    description: "Timestamp of when worjer was enrolled to benefit"
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}.enrolled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: coverage_start {
+    type: time
+    label: "Benefit Coverage Start"
+    timeframes: [date, week, month]
+    sql: CAST(${TABLE}.coverage_start_at AS TIMESTAMP_NTZ) ;;
+    description: "The time when the employee benefit coverage started."
+  }
+
+  dimension_group: benefit_end_date {
+    type: time
+    label: "Benefit Coverage End"
     timeframes: [
       raw,
       time,
@@ -418,7 +402,32 @@ view: fact_ba_change_report {
       quarter,
       year
     ]
-    sql: ${TABLE}.enrolled_at ;;
+    sql: ${TABLE}.benefit_end_date ;;
+    description: "Benefit end date as per benefits admin table"
+  }
+
+  dimension_group: benefit_effective_date {
+    type: time
+    label: "Benefit Billing Start"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.benefit_effective_date ;;
+    description: "The time when the employee benefit billing started."
+  }
+
+  dimension_group: billing_ended {
+    type: time
+    label: "Benefit Billing End"
+    timeframes: [time, date, week, month]
+    sql: CAST(${TABLE}.billing_ended_at AS TIMESTAMP_NTZ) ;;
+    description: "The time when the employee benefit billing ended."
   }
 
   dimension_group: updated_at {

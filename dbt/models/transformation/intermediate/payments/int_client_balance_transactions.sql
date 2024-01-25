@@ -32,7 +32,8 @@ notional_interest_daily_rates as (
         date,
         currency,
         credit_base_rate::float as notional_credit_base_rate,
-        debit_base_rate::float as notional_debit_base_rate
+        debit_base_rate::float as notional_debit_base_rate,
+        max(date) over (partition by currency) = date as is_last_rate
     from {{ ref('stg_api__notional_interest_rates') }}
 ),
 
@@ -61,8 +62,8 @@ final as (
         -- Numerics
         cbt.amount,
         div0null(cbt.amount, c.fx_rate) as amount_usd,
-        nidr.notional_credit_base_rate,
-        nidr.notional_debit_base_rate,
+        coalesce(nidr.notional_credit_base_rate, nidrm.notional_credit_base_rate) / 100 as notional_credit_base_rate,
+        coalesce(nidr.notional_debit_base_rate, nidrm.notional_debit_base_rate) / 100 as notional_debit_base_rate,
 
         -- Booleans
 
@@ -80,8 +81,13 @@ final as (
                 and cbt.currency = c.to_currency
         left join notional_interest_daily_rates as nidr
             on
-                cbt.created_at::date = nidr.date
-                and cbt.currency = nidr.currency
+                cbt.currency = nidr.currency
+                and cbt.created_at::date = nidr.date
+        left join notional_interest_daily_rates as nidrm
+            on
+                cbt.currency = nidrm.currency
+                and cbt.created_at::date > nidrm.date
+                and nidrm.is_last_rate = true
 )
 
 select * from final

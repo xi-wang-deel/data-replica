@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: stg_deel_engine__rule_output_definitions
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Contains output definitions, metadata 
+
+    columns:
+      - name: rule_output_definition_id
+        description: |
+            {{ doc("stg_deel_engine__rule_output_definitions__rule_output_definition_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: main_field_definition_id
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__main_field_definition_id") }}
+
+      - name: parent_id
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__parent_id") }}
+
+      - name: type_id
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__type_id") }}
+
+      - name: ui_group_id
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__ui_group_id") }}
+
+      - name: hint
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__hint") }}
+
+      - name: is_currency
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__is_currency") }}
+
+      - name: is_overridable
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__is_overridable") }}
+
+      - name: is_required
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__is_required") }}
+
+      - name: max_value
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__max_value") }}
+
+      - name: min_length
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__min_length") }}
+
+      - name: min_value
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__min_value") }}
+
+      - name: possible_units
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__possible_units") }}
+
+      - name: possible_values
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__possible_values") }}
+
+      - name: prefix
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__prefix") }}
+
+      - name: regex
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__regex") }}
+
+      - name: rule_output_definition_label
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__rule_output_definition_label") }}
+
+      - name: rule_output_definition_name
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__rule_output_definition_name") }}
+
+      - name: sort
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__sort") }}
+
+      - name: suffix
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__suffix") }}
+
+      - name: text_row_count
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__text_row_count") }}
+
+      - name: ts_type
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__ts_type") }}
+
+      - name: ui_column
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__ui_column") }}
+
+      - name: ui_order
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__ui_order") }}
+
+      - name: value_label
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__value_label") }}
+
+      - name: value_type
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__value_type") }}
+
+      - name: visibility_condition
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__visibility_condition") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engine__rule_output_definitions__updated_at") }}

@@ -67,9 +67,9 @@ aggregated as (
             on attribution.prospect_country_name = dim_country.name
     where
         attribution.utm_medium in (
-            'article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle',
-            'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter',
-            'sponsored-post', 'print-ad'
+            'article', 'ctv', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle',
+            'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'print-ad', 'sponsored-newsletter',
+            'sponsored-post'
         )
     {{ dbt_utils.group_by(n=6) }}
 ),

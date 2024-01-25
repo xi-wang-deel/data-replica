@@ -28,3 +28,6 @@ models:
 
       - name: onb_sla_qc_pct
         description: 'N/A'
+
+      - name: onb_sla_pct
+        description: 'N/A'

@@ -16,3 +16,19 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__description") }}
+
+      - name: label
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__label") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__updated_at") }}

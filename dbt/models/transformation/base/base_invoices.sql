@@ -6,7 +6,7 @@
     tags = ['hourly', 'invoices'],
 ) }}
 
--- Importing cte for invoices from source, testing this instead of building stg as table
+-- Just select * here since most, if not all, columns are used in this base model
 with invoices as (
     select *
     from {{ ref('stg_deel_public__invoice') }}
@@ -42,11 +42,13 @@ invoice_amt_conversion as (
         i.contract_id,
         i.root_invoice_id,
         i.amount,
+        round(i.exchange_fees[i.payment_currency], 2) as fx_exchange_fee_local_currency,
         iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][i.currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
         iff(i.payment_currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][i.payment_currency], c2.fx_rate))::numeric(38, 8)
             as payment_conversion_rate,
         i.amount / conversion_rate as amount_usd,
-        i.payment_amount / payment_conversion_rate as payment_amount_usd
+        i.payment_amount / payment_conversion_rate as payment_amount_usd,
+        round(fx_exchange_fee_local_currency / conversion_rate, 2) as fx_exchange_fee_usd
     from
         invoices as i
         left join conversion as c
@@ -68,7 +70,13 @@ shield_contracts as (
 -- importing CTE for contract stg file
 contracts as (
     select
-        c.*,
+        c.contract_id,
+        c.contract_oid,
+        c.contractor_profile_id,
+        c.client_profile_id,
+        c.team_id,
+        c.contract_type,
+        c.contract_type_main,
         coalesce(scs.contract_id is not null, false) as is_contract_shielded
     from {{ ref('stg_deel_public__contract') }} as c
         left join shield_contracts as scs
@@ -95,7 +103,9 @@ base_team as (
 ),
 
 base_team_without_team_id as (
-    select *
+    select
+        team_id,
+        organization_id
     from base_team
     where team_id is null
 ),
@@ -205,6 +215,7 @@ parent_paid_invoice_number_per_client as (
     where
         i.is_parent_invoice = true
         and i.status = 'paid'
+        and i.type != 'REFUND_STATEMENT' -- don't include parent refund statements
 ),
 
 -- Deel Internal Fees aggregated by type
@@ -410,6 +421,8 @@ final as (
         iac.payment_amount_usd,
         i.payment_amount,
         i.actual_amount_paid,
+        iac.fx_exchange_fee_local_currency,
+        iac.fx_exchange_fee_usd,
         i.currency,
         i.payment_currency,
         i.exchange_fee,
@@ -735,5 +748,170 @@ final as (
 
 )
 
-select *
+select
+    -- IDs
+    invoice_id,
+    contract_id,
+    contractor_profile_id,
+    client_profile_id,
+    parent_invoice_id,
+    transaction_id,
+    contractor_tx_id,
+    eor_team_id,
+    payment_method_id,
+    organization_payment_terms_id,
+    reactivated_invoice_id,
+    automation_rule_id,
+    autopay_rule_id,
+    invoice_oid,
+    autopilot_root_invoice_id,
+    recipient_legal_entity_id,
+    moved_to_processing_by_user_id,
+    proof_of_payment_file_id,
+    shield_msa_invoice_id,
+    external_transaction_id,
+    refund_for,
+    team_id,
+    contract_team_id,
+    organization_id,
+    sender_legal_entity_id,
+    transformed_contract_oid,
+    outstanding_balance_payment_id,
+    transformed_contractor_profile_id,
+    transformed_client_profile_id,
+    saas_fees_contract_id,
+
+    -- Strings
+    source_of_revenue,
+    skipped_reason,
+    credit_reason,
+    type,
+    status,
+    shield_shielded_status,
+    currency,
+    payment_currency,
+    payment_method,
+    approval_required_reason,
+    filename,
+    ref,
+    description,
+    cancellation_reason,
+    admin_dash_link,
+    gp_one_off_invoice_reason,
+    po_number,
+    admin_invoice_cycle_type,
+    refunded_invoice_admin_dash_link,
+    refunded_invoice_type,
+    invoice_pdf_document_label,
+    contract_type_main,
+    invoice_contract_type,
+    internal_invoice_contract_type,
+    final_invoice_contract_type,
+    business_unit,
+    netx_description,
+    netx_type,
+    initial_receivable_status,
+    receivable_status,
+    saas_fees_contract_type,
+
+    -- Numerics
+    shield_exchange_fee,
+    sub_total,
+    total_tax,
+    amount,
+    payment_amount,
+    actual_amount_paid,
+    exchange_fee,
+    fee,
+    deel_fee,
+    adjustment,
+    fx_rate,
+    fx_rate_payment,
+    amount_usd,
+    payment_amount_usd,
+    severance_accrual_amount,
+    management_fee_amount,
+    pro_rata,
+    pro_rata_percentage,
+    total_saas_fee_local_currency,
+    total_custom_domain_fee_local_currency,
+    total_equipment_fee_local_currency,
+    total_dpa_fee_local_currency,
+    total_outstanding_balance_local_currency,
+    total_deel_premium_fee_local_currency,
+    total_contractor_services_local_currency,
+    total_deel_fees_local_currency,
+    total_saas_fee_usd,
+    total_custom_domain_fee_usd,
+    total_equipment_fee_usd,
+    total_dpa_fee_usd,
+    total_outstanding_balance_usd,
+    total_deel_premium_fee_usd,
+    total_deel_fees_usd,
+    total_contractor_services_usd,
+    netx_days_until_payment_due,
+    early_payout_fee,
+    early_payout_fee_usd,
+    fx_exchange_fee_local_currency,
+    fx_exchange_fee_usd,
+
+    -- Booleans
+    is_parent_invoice,
+    preserve,
+    is_auto,
+    skip_releasing_balance,
+    is_sealed,
+    shield_is_prepared,
+    sharing_enabled,
+    can_release_funds,
+    is_organization_payment,
+    is_paid,
+    is_early_paid,
+    is_paid_to_contractor,
+    is_written_off,
+    terminate_contract_after_payment,
+    is_one_off_invoice,
+    is_gp_one_off_invoice,
+    is_severance_accrual,
+    is_management_fee,
+    is_full_refund,
+    is_first_time_parent_invoice_per_client,
+    was_ever_first_time_parent_invoice_per_client,
+    is_eor_invoice,
+    is_overdue,
+    does_credit_note_amount_match_severance_accrual,
+    does_credit_note_amount_match_mgmt_fee,
+
+    -- Dates
+    released_by_date,
+    period_end,
+    period_start,
+    saas_fee_service_report_period,
+
+    -- Timestamps
+    due_date,
+    issued_at,
+    paid_at,
+    money_received_at,
+    payment_processed_at,
+    processed_at,
+    charge_back,
+    cancelled_at,
+    created_at,
+    updated_at,
+    deleted_at,
+    netx_due_date,
+    first_due_date,
+    last_due_date,
+    first_processing_at_status,
+    first_frontend_pending_at,
+
+    -- Semi-structured data
+    user_rates,
+    payment_method_fees,
+    beneficiary_details,
+    currency_rates,
+    payment_fees,
+    exchange_fees,
+    fx_fees_params
 from final

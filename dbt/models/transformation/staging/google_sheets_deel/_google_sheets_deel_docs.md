@@ -415,3 +415,9 @@ Date when the user started in Deel
 {% docs stg_google_sheets_deel__sales_attainment_quotas__termination_date %}
 The user's last day in Deel
 {% enddocs %}
+
+# stg_google_sheets_deel__mkt_country_tier
+
+{% docs google_sheets_deel__mkt_country_tier__mkt_region_tier %}
+Region tier of countries that are set by marketing team
+{% enddocs %}

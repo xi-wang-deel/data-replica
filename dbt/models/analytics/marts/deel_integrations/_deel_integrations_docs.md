@@ -38,3 +38,15 @@ Activity refers to the integration synced an invoice in a given month or has aut
 {% docs fact_accounting_integrations_monthly_activity__is_first_active_month %}
 Flag whether the month is the first active month for the integration.
 {% enddocs %}
+
+
+# fact_integration_sync_attempts
+
+{% docs fact_integration_sync_attempts %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Integrations  
+**Model description**: This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt.  
+Note that `sync_attempt_id` is not unique, due to combining two upstream sources having ID as increment number.
+Consider counting on `pk` field when distinct count is needed.
+{% enddocs %}
