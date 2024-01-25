@@ -176,7 +176,7 @@ view: fact_eor_contracts {
       quarter,
       year
     ]
-    sql: coalesce(${dim_eor_contracts.termination_end_date_raw}, ${end_raw}) ;;
+    sql: coalesce(${dim_eor_contracts.termination_end_raw}, ${end_raw}) ;;
   }
 
   dimension_group: duration_from_start_to_end_date_or_now {
@@ -229,8 +229,8 @@ view: fact_eor_contracts {
     ]
     sql: case
           when ${dim_eor_contracts.termination_status} = 'CANCELLED' then null
-          when ${end_raw} < current_date() then coalesce(${dim_eor_contracts.termination_end_date_raw}, ${end_raw})
-          else coalesce(${dim_eor_contracts.termination_end_date_raw}, ${contract.completed_at_time})
+          when ${end_raw} < current_date() then coalesce(${dim_eor_contracts.termination_end_raw}, ${end_raw})
+          else coalesce(${dim_eor_contracts.termination_end_raw}, ${contract.completed_at_time})
         end
         ;;
   }

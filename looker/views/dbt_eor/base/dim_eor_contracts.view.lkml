@@ -147,6 +147,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: eor_type_order {
+    type: number
+    sql: ${TABLE}.eor_type_order ;;
+    description: ""
+  }
+
   dimension: contract_admin_dash_link {
     type: string
     sql: ${TABLE}.contract_admin_dash_link ;;
@@ -186,6 +192,12 @@ view: dim_eor_contracts {
   dimension: employment_state {
     type: string
     sql: ${TABLE}.employment_state ;;
+    description: ""
+  }
+
+  dimension: employment_state_name {
+    type: string
+    sql: ${TABLE}.employment_state_name ;;
     description: ""
   }
 
@@ -462,12 +474,6 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: first_month_salary {
-    type: number
-    sql: ${TABLE}.first_month_salary ;;
-    description: ""
-  }
-
   dimension: signing_bonus {
     type: number
     sql: ${TABLE}.signing_bonus ;;
@@ -519,18 +525,6 @@ view: dim_eor_contracts {
   dimension: employer_cost {
     type: number
     sql: ${TABLE}.employer_cost ;;
-    description: ""
-  }
-
-  dimension: salary {
-    type: number
-    sql: ${TABLE}.salary ;;
-    description: ""
-  }
-
-  dimension: salary_usd {
-    type: string
-    sql: ${TABLE}.salary_usd ;;
     description: ""
   }
 
@@ -756,6 +750,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: is_registered_by_icp {
+    type: yesno
+    sql: ${TABLE}.is_registered_by_icp ;;
+    description: ""
+  }
+
   dimension: registered_by_icp {
     type: yesno
     sql: ${TABLE}.registered_by_icp ;;
@@ -847,14 +847,20 @@ view: dim_eor_contracts {
   }
 
   dimension: is_deel_covered_country {
-    type: number
+    type: yesno
     sql: ${TABLE}.is_deel_covered_country ;;
     description: ""
   }
 
   dimension: is_active_payroll {
-    type: number
+    type: yesno
     sql: ${TABLE}.is_active_payroll ;;
+    description: ""
+  }
+
+  dimension: is_active_payslip {
+    type: yesno
+    sql: ${TABLE}.is_active_payslip ;;
     description: ""
   }
 
@@ -898,6 +904,30 @@ view: dim_eor_contracts {
     type: yesno
     sql: ${TABLE}.IS_CONSULTANT_CONTRACT ;;
     description: "Determines whether EOR is employed by Deel to provide consultancy services to the client."
+  }
+
+  dimension: is_insurer_full_file {
+    type: yesno
+    sql: ${TABLE}.is_insurer_full_file ;;
+    description: ""
+  }
+
+  dimension: is_employment_country_different_from_nationality {
+    type: yesno
+    sql: ${TABLE}.is_employment_country_different_from_nationality ;;
+    description: ""
+  }
+
+  dimension: has_up_to_date_bank_info {
+    type: yesno
+    sql: ${TABLE}.has_up_to_date_bank_info ;;
+    description: ""
+  }
+
+  dimension: has_nonoptional_missing_contract_requirements {
+    type: yesno
+    sql: ${TABLE}.has_nonoptional_missing_contract_requirements ;;
+    description: ""
   }
 
   dimension_group: created_at {
@@ -945,7 +975,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: start_date {
+  dimension_group: start {
     type: time
     timeframes: [
       raw,
@@ -960,7 +990,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: late_start_date {
+  dimension_group: late_start {
     type: time
     timeframes: [
       raw,
@@ -975,7 +1005,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: actual_start_date {
+  dimension_group: actual_start {
     type: time
     timeframes: [
       raw,
@@ -987,6 +1017,12 @@ view: dim_eor_contracts {
       year
     ]
     sql: ${TABLE}.actual_start_date ;;
+    description: ""
+  }
+
+  dimension: actual_start_date_dd_mm_yyyy {
+    type: string
+    sql: ${TABLE}.actual_start_date_dd_mm_yyyy ;;
     description: ""
   }
 
@@ -1005,7 +1041,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: end_date {
+  dimension_group: end {
     type: time
     timeframes: [
       raw,
@@ -1026,7 +1062,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: benefit_reporting_end_date {
+  dimension_group: benefit_reporting_end {
     type: time
     timeframes: [
       raw,
@@ -1116,7 +1152,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: sow_effective_date {
+  dimension_group: sow_effective {
     type: time
     timeframes: [
       raw,
@@ -1131,7 +1167,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: msa_effective_date {
+  dimension_group: msa_effective {
     type: time
     timeframes: [
       raw,
@@ -1146,7 +1182,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: termination_completed_end_date {
+  dimension_group: termination_completed_end {
     type: time
     timeframes: [
       raw,
@@ -1161,7 +1197,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: proof_of_work_expiration_date {
+  dimension_group: proof_of_work_expiration {
     type: time
     timeframes: [
       raw,
@@ -1566,6 +1602,12 @@ view: dim_eor_contracts {
   dimension: bank_info_payload {
     type: string
     sql: ${TABLE}.bank_info_payload ;;
+    description: ""
+  }
+
+  dimension: ammendments_count {
+    type: number
+    sql: ${TABLE}.ammendments_count ;;
     description: ""
   }
 
@@ -3096,24 +3138,54 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: termination_is_in_progress {
+  dimension: is_termination_in_progress {
     group_label: "Termination details"
     type: number
-    sql: ${TABLE}.termination_is_in_progress ;;
+    sql: ${TABLE}.is_termination_in_progress ;;
     description: ""
   }
 
-  dimension: termination_is_completed {
+  dimension: is_termination_completed {
     group_label: "Termination details"
     type: number
-    sql: ${TABLE}.termination_is_completed ;;
+    sql: ${TABLE}.is_termination_completed ;;
     description: ""
   }
 
-  dimension: termination_has_requested_during_probation_period {
+  dimension: has_termination_requested_during_probation_period {
     group_label: "Termination details"
-    type: yesno
-    sql: ${TABLE}.termination_has_requested_during_probation_period ;;
+    type: number
+    sql: ${TABLE}.has_termination_requested_during_probation_period ;;
+    description: ""
+  }
+
+  dimension_group: requested_termination_timezone {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.requested_termination_timezone ;;
+    description: ""
+  }
+
+  dimension_group: amended_start_timezone {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.amended_start_timezone ;;
     description: ""
   }
 
@@ -3675,7 +3747,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: termination_desired_end_date {
+  dimension_group: termination_desired_end {
     group_label: "Termination details"
     type: time
     timeframes: [
@@ -3691,7 +3763,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: termination_end_date {
+  dimension_group: termination_end {
     group_label: "Termination details"
     type: time
     timeframes: [
@@ -4161,6 +4233,45 @@ view: dim_eor_contracts {
       year
     ]
     sql: ${TABLE}.start_end_date_updated_at ;;
+    description: ""
+  }
+
+  dimension: i9_deadline {
+    type: date
+    sql: ${TABLE}.i9_deadline ;;
+    description: ""
+  }
+
+  dimension: i9_days_left_before_deadline {
+    type: number
+    sql: ${TABLE}.i9_days_left_before_deadline ;;
+    description: ""
+  }
+
+  dimension_group: contract_anticipated_or_realized_end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_anticipated_or_realized_end_date ;;
+    description: ""
+  }
+
+  dimension: benefit_effective_date {
+    type: date
+    sql: ${TABLE}.benefit_effective_date ;;
+    description: ""
+  }
+
+  dimension: salary_end_date {
+    type: date
+    sql: ${TABLE}.salary_end_date ;;
     description: ""
   }
 
