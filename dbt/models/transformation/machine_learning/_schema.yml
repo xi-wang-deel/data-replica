@@ -1,6 +1,19 @@
 version: 2
 
 models:
+
+  - name: deposit_scoring_existing_orgs
+    description: |
+      Owner: Katarzyna Dyl
+
+      Table storing deposit scoring for existing organizations.
+
+  - name: deposit_scoring_new_orgs
+    description: |
+      Owner: Katarzyna Dyl
+
+      Table storing deposit scoring for new organizations.
+
   - name: fincrime_duplicate_profiles_input
     description: |
       Owner: Panayiotis Kattides
@@ -73,3 +86,71 @@ models:
         description: "Primary key"
         tests:
           - not_null
+
+  - name: org_history
+    description: |
+      Owner: Julien Denes
+
+      Table storing input features for the org churn predictive model, based on several sources of available 
+      information about their activity and its evolution.
+
+    columns:
+
+      - name: id
+        description: |
+          Unique key representing an organization per month.
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          Organization for which those features were computed.
+        tests:
+          - not_null
+
+      - name: analysed_month
+        description: |
+          Month for which those features were computed.
+        tests:
+          - not_null
+
+      - name: churned_short
+        description: |
+          Activity at analysed_month + 1, if available (label for model).
+
+      - name: churned_long
+        description: |
+          Activity at analysed_month + 2, if available (label for model).
+
+  - name: zd_tickets_org_mapping
+    description: |
+      Owner: Julien Denes
+
+      A fuzzy matching between tickets and organizations through submitters email. This table contains one row per 
+      "possible match", so for instance if an email is associated with one client profile and two contractors profiles,
+      there will be 3 rows for this ticket.
+      
+      Please note this is quite fuzzy as a ticket can be mapped to several organizations if the submitter is client 
+      or contractor through several contracts. Its usage should only be for highly aggregated indicators, for instance 
+      an average ticket sentiment score per org.
+
+    columns:
+
+      - name: ticket_id
+        description: |
+          Note that it is NOT UNIQUE in this table by definition.
+        tests:
+          - not_null
+
+      - name: profile_id
+        description: |
+          Profile of the ticket submitter.
+
+      - name: organization_id
+        description: |
+          Organization associated to this submitter.
+
+      - name: organization_relation
+        description: |
+          Whether the submitter is a owning the contract ('client') or an employee/contractor ('contractor').
