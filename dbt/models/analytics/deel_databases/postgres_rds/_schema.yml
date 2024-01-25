@@ -2187,13 +2187,30 @@ models:
       - name: next_or_current_effective_date
         description: "Payment cycle can be changed in the contract, so this field shows till what date payment cycle is valid"
 
-  - name: running_30d_active_clients
-    description: |
-      Running number of active clients (last 30 days) measure for specific OKR-related data models.
+  - name: running_active_clients
+    description: '{{ doc("running_active_clients") }}'
 
     columns:
       - name: running_30d_active_clients
-        description: "The number of unique active clients in the last 30 days"
+        description: '{{ doc("running_active_clients__running_30d_active_clients") }}'
+
+      - name: running_14d_active_clients
+        description: '{{ doc("running_active_clients__running_14d_active_clients") }}'
+
+      - name: running_7d_active_clients
+        description: '{{ doc("running_active_clients__running_7d_active_clients") }}'
+
+      - name: window_start_date_30d
+        description: '{{ doc("running_active_clients__window_start_date_30d") }}'
+
+      - name: window_start_date_14d
+        description: '{{ doc("running_active_clients__window_start_date_14d") }}'
+
+      - name: window_start_date_7d
+        description: '{{ doc("running_active_clients__window_start_date_7d") }}'
+
+      - name: window_end_date
+        description: '{{ doc("running_active_clients__window_end_date") }}'
 
   - name: running_30d_active_contractors
     description: |
