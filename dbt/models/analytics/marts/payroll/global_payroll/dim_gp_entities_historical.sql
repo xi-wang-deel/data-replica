@@ -113,6 +113,7 @@ final as (
         settings.is_soft_gp_enabled,
         entities.was_onboarded_with_existing_payroll_provider,
         entities.has_allowed_gp_employee_app_access,
+        entities.is_gp_customer_deliverables_enabled,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         active_payroll_event.payroll_legal_entity_id is not null as has_active_payroll_events,
         settings.deactivated_at is not null as is_deactivated_entity,
@@ -127,6 +128,8 @@ final as (
         cd.count_customer_deliverables,
 
         -- Timestamps
+        entities.gp_employee_app_access_allowed_at,
+        entities.gp_customer_deliverables_enabled_at,
         payment_method_update.switched_to_deel_payment_at,
         settings.created_at as gp_enabled_at,
         first_cycle.first_payroll_cycle_generated_at,
@@ -153,7 +156,7 @@ final as (
         coalesce(row_num >= round(0.9 * entity_count.total_entities, 0), false) as is_p90
 
     from gp_entity_settings as settings
-        left join entities
+        inner join entities
             on settings.payroll_legal_entity_id = entities.legal_entity_id
         left join active_entities
             on settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id

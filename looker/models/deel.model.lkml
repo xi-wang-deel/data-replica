@@ -89,10 +89,10 @@ explore: client_activity {
     relationship: many_to_one
   }
 
-  join: active_clients_30d {
-    from: active_clients_30d
+  join: active_clients {
+    from: active_clients
     relationship: many_to_one
-    sql_on: ${client_activity.day_date} = ${active_clients_30d.date} ;;
+    sql_on: ${client_activity.day_date} = ${active_clients.date} ;;
   }
 }
 

@@ -396,7 +396,23 @@ models:
 
       - name: has_customer_deliverable_document
         description: |
-          TRUE when the entity has at least one document uploaded by feature payroll customer deliverable  
+          TRUE when the entity has at least one document uploaded by feature payroll customer deliverable
+
+      - name: has_allowed_gp_employee_app_access
+        description: |
+          TRUE if legal entity has allowed gp employee app access
+
+      - name: is_gp_customer_deliverables_enabled
+        description: |
+          TRUE if legal entity has enabled gp customer deliverables
+
+      - name: gp_employee_app_access_allowed_at
+        description: |
+          Time when legal entity allowed GP employee app access
+
+      - name: gp_customer_deliverables_enabled_at
+        description: |
+          Time when legal entity enabled GP customer deliverables
 
   - name: dim_gp_smoke_test_logs
     description: |
