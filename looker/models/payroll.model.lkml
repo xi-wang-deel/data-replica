@@ -680,3 +680,10 @@ explore: rpt_pcc_by_payroll_cycle {
   }
 
 }
+
+explore: fact_gp_customer_deliverables {
+  label: "Global Payroll Customer Deliverables"
+  view_label: "» GP Documents"
+  description: "Explore with detailed information for all payroll customer deliverables for each country and entity"
+
+}
