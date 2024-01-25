@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: braze_users_organization
+  - name: braze_users_organizations
     description: |
         Data Owner: Petter Premberg, Revenue & Growth
       
@@ -27,8 +27,7 @@ models:
           {{ doc("stg_deel_public__profile__profile_id") }}
 
       - name: organization_id
-        description: |
-          {{ doc("deel_public__organization_id") }}
+        description: ''
 
       - name: first_name
         description: |
@@ -39,16 +38,14 @@ models:
           {{ doc("stg_deel_public__profile__email") }}
 
       - name: role
-        description: |
-          {{ doc("") }}
+        description: ''
 
       - name: profile_type
         description: |
           {{ doc("stg_deel_public__profile__profile_type") }}
 
       - name: is_eligible_for_deel_advance
-        description: |
-          {{ doc("") }}
+        description: ''
 
       - name: poc_last_name
         description: |
@@ -87,36 +84,29 @@ models:
           {{ doc("stg_salesforce_deel_contacts__email") }}
 
       - name: num_eors_last_30_days
-        description: |
-          {{ doc("") }}
+        description: ''
 
       - name: max_num_eors_by_country
-        description: |
-          {{ doc("") }}
+        description: ''
 
       - name: has_had_timeoff_request
-        description: |
-          {{ doc("") }}
+        description: ''
 
       - name: has_used_workflows
-        description: |
-          {{ doc("") }}
+        description: ''
 
       - name: deel_hr_enabled
         description: |
           {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}  
           
       - name: has_active_eor
-        description: |
-          {{ doc("") }} 
+        description: '' 
 
       - name: first_contractor_start_date
-        description: |
-          {{ doc("") }}
+        description: ''
 
       - name: first_shield_contractor_start_date
-        description: |
-          {{ doc("") }}  
+        description: ''  
 
       - name: profile_type_changed
         description: |

@@ -482,7 +482,7 @@ models:
           {{ doc("contract_movements__avg_days_to_reactivate") }}
 
 
-  - name: contract_personal_informations
+  - name: contract_personal_information
     description: |
       Data Owner: Mikael Alafriz, Contractor Data Team
       

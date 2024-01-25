@@ -1,6 +1,6 @@
 version: 2
 
-snapshots:
+models:
   - name: stg_deel_public__user_devices
     description: |
       Data Owner: Elijah Evans, Platform Team

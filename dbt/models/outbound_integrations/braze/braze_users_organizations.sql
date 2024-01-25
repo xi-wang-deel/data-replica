@@ -1,4 +1,4 @@
--- braze_users.sql
+-- braze_users
 
 {{ config(
     materialized = 'incremental',
