@@ -1,4 +1,4 @@
--- stg_gainsight_deel__user.sql
+-- stg_gainsight_deel__user
 
 {{
   config(

@@ -1009,6 +1009,20 @@ view: dim_organization {
     sql: ${TABLE}."IS_ORG_EQUITY_ENABLED" ;;
   }
 
+  dimension: is_hris_gender_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Gender field enabled."
+    sql: ${TABLE}."IS_HRIS_GENDER_FIELD_ENABLED" ;;
+  }
+
+  dimension: is_hris_ethnicity_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Ethnicity field enabled."
+    sql: ${TABLE}."IS_HRIS_ETHNICITY_FIELD_ENABLED" ;;
+  }
+
 #}
 
 ##################

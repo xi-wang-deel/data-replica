@@ -30,7 +30,7 @@ models:
           description: |
             {{ doc("jira_deel_issue__id") }}
 
-    - name: dim_jira_issue_labels
+    - name: dim_jira_issues_labels
       description:  |
         Data Owner: Javier Gamboa
       

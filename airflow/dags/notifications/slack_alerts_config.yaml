@@ -16,3 +16,40 @@
     What's the procedure?
     Everybody stay calm!
   query_path: alert_queries/example_2.sql
+
+- name: gp_missing_price
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 0 * * *'
+  channel: C060NDGGN7M
+  message: |
+    There are results found with missing pricing.
+    For expanded results, see the below csv.
+  query_path: alert_queries/gp_missing_price_query.sql
+
+- name: high_volume_payouts
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 */2 * * *'
+  channel: C05D7EYDFNH
+  message: 'EOR - Contract created above $300K per year'
+  query_path: alert_queries/high_volume_payouts_query.sql
+
+- name: risky_payment
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C06E8Q1SF1R # C05LP08MY2E
+  message: |
+    These contracts have been created today, meeting the following criteria: 
+      - annual salary / contract rate greater than $300k USD
+  query_path: alert_queries/risky_payment_query.sql
+  dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
+
+- name: wf_new_payroll_entity
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 9 * * *'
+  channel: C05FR1B6220
+  message: 'List of new entities (EOR/GP)'
+  query_path: alert_queries/wf_new_payroll_entity_query.sql
