@@ -1,5 +1,5 @@
 view: gainsight_success_plan {
-  sql_table_name: DEV_ANALYTICS.dbt_success.gainsight_success_plan ;;
+  sql_table_name: dbt_success.gainsight_success_plan ;;
 
 ##################
 #---VIEW ADMIN---#
