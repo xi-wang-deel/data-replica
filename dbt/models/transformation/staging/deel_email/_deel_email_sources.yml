@@ -33,6 +33,11 @@ sources:
       - name: events_p2023_10
       - name: events_p2023_11
       - name: events_p2023_12
+      - name: events_p2024_01
+      - name: events_p2024_02
+      - name: events_p2024_03
+      - name: events_p2024_04
+      - name: events_p2024_05
       - name: sent_mails_p2022_06
       - name: sent_mails_p2022_07
       - name: sent_mails_p2022_08
@@ -53,6 +58,10 @@ sources:
       - name: sent_mails_p2023_11
       - name: sent_mails_p2023_12
       - name: sent_mails_p2024_01
+      - name: sent_mails_p2024_02
+      - name: sent_mails_p2024_03
+      - name: sent_mails_p2024_04
+      - name: sent_mails_p2024_05
       - name: template
 
   - name: sendgrid
