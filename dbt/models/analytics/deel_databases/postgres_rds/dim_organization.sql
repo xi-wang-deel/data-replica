@@ -422,6 +422,8 @@ final as (
         base_organization.is_using_api,
         org_ent_nam.organization_id is not null as has_entity_in_nam,
         base_organization.is_trading_company,
+        base_organization.is_hris_gender_field_enabled,
+        base_organization.is_hris_ethnicity_field_enabled,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,

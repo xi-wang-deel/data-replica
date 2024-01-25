@@ -44,6 +44,8 @@ with final as (
         is_insights_enabled as has_insights_enabled,
         is_api_enabled as has_api_enabled,
         is_eor_early_invoice_enabled,
+        hris_demographic_gender_enabled as is_hris_gender_field_enabled,
+        hris_demographic_ethnicity_enabled as is_hris_ethnicity_field_enabled,
 
         -- Dates
 
