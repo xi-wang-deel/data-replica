@@ -136,13 +136,6 @@ view: dim_gp_entities {
     sql: ${TABLE}."HAS_ALLOWED_GP_EMPLOYEE_APP_ACCESS" ;;
   }
 
-  dimension: is_gp_customer_deliverables_enabled {
-    group_label: "Entity Information"
-    description: "Indicates if this entity enabled GP customer deliverables"
-    type: yesno
-    sql: ${TABLE}."IS_GP_CUSTOMER_DELIVERABLES_ENABLED" ;;
-  }
-
   dimension: has_active_payroll_events {
     group_label: "Entity Information"
     description: "Indicates if this GP entity has a LOCK or OPEN payroll cycle"
@@ -178,7 +171,6 @@ view: dim_gp_entities {
     type: number
     sql: ${time_since_first_payroll_cycle_days}/30 ;;
   }
-
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"
@@ -193,36 +185,6 @@ view: dim_gp_entities {
       year
     ]
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: gp_employee_app_access_allowed_at {
-    group_label: "Date Fields"
-    label: "GP App Access Enabled"
-    description: "Time when legal entity allowed GP employee app access"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."GP_EMPLOYEE_APP_ACCESS_ALLOWED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-   dimension_group: gp_customer_deliverables_enabled_at {
-    group_label: "Date Fields"
-    label: "GP Customer Deliverables Enabled"
-    description: "Time when legal entity enabled GP customer deliverables"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."GP_CUSTOMER_DELIVERABLES_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: updated {
