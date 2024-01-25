@@ -2191,6 +2191,18 @@ Source: JIRA  - Many -
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__long_process_category %}
+Service Desk:  Custom Categorization to track Long Processes -
+Source: JIRA  - Many - 
+Business Owner: mateus.meneghini@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__long_process_team %}
+Service Desk:  Custom Categorization to track Long Processes -
+Source: JIRA  - Many - 
+Business Owner: mateus.meneghini@deel.com.
+{% enddocs %}
+
 # int_jira_deel_oshd_tier_mapping
 
 {% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team %}
