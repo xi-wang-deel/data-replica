@@ -109,7 +109,8 @@ final as (
         maep.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         eeep.is_equity_enabled_eor_profile,
-        e.source as equity_source,
+        iff(e.source is not null and e.source = 'manual', true, false) as has_manual_equity,
+        iff(e.source is not null and e.source = 'carta', true, false) as has_equity_from_carta,
 
         -- Dates
         hp.date_of_birth,

@@ -165,3 +165,141 @@ models:
       - name: hiring_types
         description: |
           {{ doc("custom_termination_reasons__hiring_types") }}
+
+  - name: manual_screenings_per_active_contractor
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Model Description: This table captures the number of manual screenings per active contractor per month
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__month") }}
+
+      - name: new_contractors_and_eor
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__new_contractors_and_eor") }}
+
+      - name: total_active_contractors
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__total_active_contractors") }}
+
+      - name: total_screenings
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__total_screenings") }}
+
+  - name: weekly_onboarding_and_activation_metrics
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description: This table captures the number of manual screenings per active contractor per month
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: count_activated
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_activated") }}
+
+      - name: count_onboarded
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_onboarded") }}
+
+      - name: count_signed_up
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_signed_up") }}
+
+      - name: count_signup_completed
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_signup_completed") }}
+
+      - name: date_week
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__date_week") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__profile_type") }}
+
+      - name: tier
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__tier") }}
+
+  - name: onboarding_kyc_status
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description: This table captures the onboarding kyc status of each contractor
+
+    columns:
+      - name: signup_profile_id
+        description: |
+          {{ doc("onboarding_kyc_status__signup_profile_id") }}
+
+      - name: verification_profile_id
+        description: |
+          {{ doc("onboarding_kyc_status__verification_profile_id") }}
+
+      - name: filter_30_days
+        description: |
+          {{ doc("onboarding_kyc_status__filter_30_days") }}
+
+      - name: final_kyc_status
+        description: |
+          {{ doc("onboarding_kyc_status__final_kyc_status") }}
+
+      - name: final_manual_verification_status
+        description: |
+          {{ doc("onboarding_kyc_status__final_manual_verification_status") }}
+
+      - name: final_veriff_status
+        description: |
+          {{ doc("onboarding_kyc_status__final_veriff_status") }}
+
+      - name: manual_verification_status
+        description: |
+          {{ doc("onboarding_kyc_status__manual_verification_status") }}
+
+      - name: manual_verification_time_from_signup
+        description: |
+          {{ doc("onboarding_kyc_status__manual_verification_time_from_signup") }}
+
+      - name: pending_verification_time_from_signup
+        description: |
+          {{ doc("onboarding_kyc_status__pending_verification_time_from_signup") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("onboarding_kyc_status__profile_type") }}
+
+      - name: signup_completed_timestamp
+        description: |
+          {{ doc("onboarding_kyc_status__signup_completed_timestamp") }}
+
+      - name: veriff_screening_status
+        description: |
+          {{ doc("onboarding_kyc_status__veriff_screening_status") }}
+
+      - name: veriff_verification_time_from_signup
+        description: |
+          {{ doc("onboarding_kyc_status__veriff_verification_time_from_signup") }}
+
+      - name: manual_verification_screening_at
+        description: |
+          {{ doc("onboarding_kyc_status__manual_verification_screening_at") }}
+
+      - name: veriff_screening_screening_at
+        description: |
+          {{ doc("onboarding_kyc_status__veriff_screening_screening_at") }}

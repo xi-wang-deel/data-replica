@@ -1174,7 +1174,7 @@ explore: contract {
 
   join: fact_background_checks {
     view_label: "VER BGC"
-    type: left_outer
+    type: full_outer
     sql_on: ${contract.contract_id} = ${fact_background_checks.contract_id} ;;
     relationship: one_to_one
   }
@@ -1270,6 +1270,13 @@ explore: contract_doc {
       view_label: "DOC Uploaded Files"
       type: full_outer
       sql_on: ${organization.organization_id} = ${dim_public_files.organization_id} ;;
+      relationship: one_to_many
+    }
+
+    join: dim_profile_document_submissions {
+      view_label: "DOC Profile Submissions"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${dim_profile_document_submissions.profile_id} ;;
       relationship: one_to_many
     }
 

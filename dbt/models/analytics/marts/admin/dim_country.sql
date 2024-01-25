@@ -28,10 +28,13 @@ with final as (
         r.sales_region,
         r.sales_subregion,
         r.sales_tier,
-        r.sales_team
-    from {{ ref('countries') }} c
-    left join {{ ref('stg_google_sheets_deel__revops_country_tier') }} r
-        on c.alpha_2 = r.alpha_2
+        r.sales_team,
+        m.mkt_region_tier
+    from {{ ref('countries') }} as c
+        left join {{ ref('stg_google_sheets_deel__revops_country_tier') }} as r
+            on c.alpha_2 = r.alpha_2
+        left join {{ ref('stg_google_sheets_deel__mkt_country_tier') }} as m
+            on c.alpha_2 = m.alpha_2
     order by 1
 )
 

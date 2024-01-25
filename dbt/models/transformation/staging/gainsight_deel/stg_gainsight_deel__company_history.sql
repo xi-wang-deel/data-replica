@@ -1,0 +1,29 @@
+-- stg_gainsight_deel__company_history.sql
+
+{{
+  config(
+    materialized = 'incremental',
+    on_schema_change='append_new_columns',
+    schema = 'gainsight_deel',
+    tags = ['daily'],
+    full_refresh = false
+  )
+}}
+
+-- This table is for building a daily perspective into Gainsight Company API data over time
+-- We append each day so that we can track things like churn reasons historically
+
+with final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['gsid', 'current_date()']) }} as unique_key,
+        current_date() as partition_date,
+        *
+    from {{ source('gainsight_customer_success', 'company') }}
+    where
+        _fivetran_deleted = false
+        and organization_id_2_gc is not null -- remove salesforce accounts that are filtered from gainsight
+)
+
+select *
+from final

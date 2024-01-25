@@ -82,7 +82,7 @@ with signals as (
         is_blocked,
 
         -- Onboarding
-        case when funnel_steps_number >= 3 then -1 else 0 end as score_user_verified, -- step 3 = USER_VERIFIED
+        case when number_of_steps_completed >= 3 then -1 else 0 end as score_user_verified, -- step 3 = USER_VERIFIED
         case when onboarding_current_step = 'ONBOARDING_COMPLETED' then -1 else 0 end as score_onboarding_completed,
 
         -- Profile
@@ -97,7 +97,7 @@ with signals as (
             when citizen_country_risk = 'Max' then 2
             else 0
         end as score_citizen_country,
-    
+
         -- Duplicate profiles
         case when num_of_duplicate_ic > 0 then 1 else 0 end as score_duplicate_ic,
         case when num_of_duplicate_eor > 0 then 1 else 0 end as score_duplicate_eor,
@@ -126,7 +126,7 @@ with signals as (
             else 0
         end as score_successful_payments_contract_ratio,
         -- div0null(number_of_paid_invoices, number_of_active_contracts) as score_successful_payments_contract_ratio,
-        
+
         -- Periodic variables
         round(has_automation_rule_last_month + has_automation_rule_last_6months + has_automation_rule_lifetime, 1) as score_periodic_automation_rule,
         round(has_failed_last_month + has_failed_last_6months + has_failed_lifetime, 1) as score_periodic_failed_invoices,
@@ -139,9 +139,10 @@ with signals as (
         case when total_number_of_contracts > 5 then 1 else 0 end as score_number_of_active_contracts,
         case when number_of_aborted_contracts > 1 then 1 else 0 end as score_aborted_contracts,
         -- Rates | avoid devision by zero
-        case when total_number_of_contracts > 0 then number_of_aborted_contracts / total_number_of_contracts else 0 end as score_aborted_contracts_rate,
+        case when total_number_of_contracts > 0 then number_of_aborted_contracts / total_number_of_contracts else 0 end
+            as score_aborted_contracts_rate,
 
-        
+
         -- Blocked
         score_ever_blocked,
 
@@ -173,6 +174,3 @@ select
     {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["is_blocked", "score_citizen_country"]) }}
 from
     signals
-
-
-

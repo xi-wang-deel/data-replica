@@ -42,3 +42,18 @@ seeds:
       - name: version_date
         description: |
           {{ doc("dbt_seed__inc_versions__version_date") }}
+
+  - name: integration_categories
+    description:  |
+        Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+        Slack Channel ID: C05BE04PLTF
+
+        This seed maps integration names to integration categories.
+
+    columns:
+      - name: integration_category
+        description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
+
+      - name: integration_name
+        description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'

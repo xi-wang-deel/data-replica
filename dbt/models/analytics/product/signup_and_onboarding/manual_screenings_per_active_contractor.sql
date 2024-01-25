@@ -18,7 +18,6 @@ with screenings as (
         and fs.status in ('passed', 'failed', 'pending', 'approved', 'rejected')
         and fs.type = 'customVerification'
     group by 1
-    order by 1
 ),
 
 active_contractors_and_eor as (
@@ -34,22 +33,24 @@ active_contractors_and_eor as (
 
 new_contractors_and_eor as ( -- we define the new ones as who finished the sign up process
     select
-        date_trunc(month, current_step_completed_datetime) as signup_completed_at,
-        count(distinct profile_id) as new_contractors_and_eor
-    from {{ ref('dim_signup_and_onboarding_steps') }}
+        date_trunc(month, current_step_completed_at) as signup_completed_at,
+        count(profile_id) as new_contractors_and_eor
+    from {{ ref('int_signup_and_onboarding_pivoted') }}
     where
         current_step = 'PROFILE_COMPLETED'
         and profile_type in ('contractor', 'eor')
     group by 1
-    order by 1
+),
+
+final as (
+    select
+        coalesce(sc.month, ac.month, nce.signup_completed_at) as month,
+        sc.total_screenings,
+        ac.total_active_contractors,
+        nce.new_contractors_and_eor
+    from active_contractors_and_eor as ac
+        full outer join screenings as sc on ac.month = sc.month
+        full outer join new_contractors_and_eor as nce on ac.month = nce.signup_completed_at
 )
 
-select
-    coalesce(sc.month, ac.month, nce.signup_completed_at) as month,
-    sc.total_screenings,
-    ac.total_active_contractors,
-    nce.new_contractors_and_eor
-from active_contractors_and_eor as ac
-    full outer join screenings as sc on ac.month = sc.month
-    full outer join new_contractors_and_eor as nce on ac.month = nce.signup_completed_at
-order by 1
+select * from final

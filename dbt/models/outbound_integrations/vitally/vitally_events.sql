@@ -4,7 +4,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = "vitally",
-    tags = ["hourly", "vitally"]
+    tags = ["daily"]
 ) }}
 
 /*
@@ -22,11 +22,13 @@ with all_events as (
         cl.created_at as timestamp,
         cl.organization_id as account_id,
         cl.owner_id as user_id,
-        object_construct('Team name', cl.name,
-                         'Fee %', cl.deel_fee_percent,
-                         'Auto pay enabled?', cl.is_auto_pay_enabled,
-                         'Deel shield?', cl.is_deel_shield) as meta_data
-    from {{ ref('dim_team') }} cl
+        object_construct(
+            'Team name', cl.name,
+            'Fee %', cl.deel_fee_percent,
+            'Auto pay enabled?', cl.is_auto_pay_enabled,
+            'Deel shield?', cl.is_deel_shield
+        ) as meta_data
+    from {{ ref('dim_team') }} as cl
 
     union all
 
@@ -35,11 +37,13 @@ with all_events as (
         fc.created_at as timestamp,
         coalesce(fc.organization_id, t.organization_id) as account_id,
         fc.client_profile_id as user_id,
-        object_construct('Name', fc.name,
-                         'Contract type', fc.contract_type) as meta_data
-    from {{ ref('int_contracts') }} fc
-    left join {{ ref('dim_team') }} t
-        on t.team_id = fc.team_id
+        object_construct(
+            'Name', fc.name,
+            'Contract type', fc.contract_type
+        ) as meta_data
+    from {{ ref('int_contracts') }} as fc
+        left join {{ ref('dim_team') }} as t
+            on fc.team_id = t.team_id
 
     union all
 
@@ -57,13 +61,13 @@ with all_events as (
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
-            ) as meta_data
+        ) as meta_data
     from
-        {{ ref('eor_termination_flows') }} ft
-        join {{ ref('fact_eor_contracts') }} fec
-            on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = fec.contract_id
+        {{ ref('eor_termination_flows') }} as ft
+        inner join {{ ref('fact_eor_contracts') }} as fec
+            on ft.eor_contract_id = fec.eor_contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on fec.contract_id = fc.contract_id
 
     union all
 
@@ -81,11 +85,11 @@ with all_events as (
             'Start date', eor.start_date
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-        join {{ ref('dim_profile') }} cli
-            on coalesce(fc.client_profile_id,fc.creator_profile_id) = cli.profile_id
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
+        inner join {{ ref('dim_profile') }} as cli
+            on coalesce(fc.client_profile_id, fc.creator_profile_id) = cli.profile_id
             -- add coalesce here as some eor contracts are not signed during the request period
     where
         eor.quote_requested_at is not null
@@ -104,10 +108,10 @@ with all_events as (
             'Employee nationality', eor.employee_nationality
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-        join {{ ref('dim_profile') }} cli
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
+        inner join {{ ref('dim_profile') }} as cli
             on fc.client_profile_id = cli.profile_id
     where
         coalesce(eor.quote_responded_at, fc.contractor_signed_at) is not null
@@ -126,10 +130,10 @@ with all_events as (
             'Deposit amount', eor.total_deposit_paid_usd
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-        join {{ ref('dim_profile') }} cli
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
+        inner join {{ ref('dim_profile') }} as cli
             on fc.client_profile_id = cli.profile_id
     where
         eor.first_deposit_paid_at is not null
@@ -151,15 +155,15 @@ with all_events as (
             -- TODO: Employee Specialist Assigned or actioning
         ) as meta_data
     from
-        {{ ref('contract_snapshot') }} cs
-        join {{ ref('fact_eor_contracts') }} eor
-            on eor.contract_id = cs.contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
+        {{ ref('contract_snapshot') }} as cs
+        inner join {{ ref('fact_eor_contracts') }} as eor
+            on cs.contract_id = eor.contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
     where
         cs.contract_type = 'employee'
         and cs.status = 'new'
-        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+    qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
 
     union all
 
@@ -178,15 +182,15 @@ with all_events as (
             -- TODO: Employee Specialist Assigned or actioning
         ) as meta_data
     from
-        {{ ref('contract_snapshot') }} cs
-        join {{ ref('fact_eor_contracts') }} eor
-            on eor.contract_id = cs.contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
+        {{ ref('contract_snapshot') }} as cs
+        inner join {{ ref('fact_eor_contracts') }} as eor
+            on cs.contract_id = eor.contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
     where
         cs.contract_type = 'employee'
         and cs.status = 'under_review'
-        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+    qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
 
     union all
 
@@ -205,15 +209,15 @@ with all_events as (
             -- TODO: Employee Specialist Assigned or actioning
         ) as meta_data
     from
-        {{ ref('contract_snapshot') }} cs
-        join {{ ref('fact_eor_contracts') }} eor
-            on eor.contract_id = cs.contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
+        {{ ref('contract_snapshot') }} as cs
+        inner join {{ ref('fact_eor_contracts') }} as eor
+            on cs.contract_id = eor.contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
     where
         cs.contract_type = 'employee'
         and cs.status = 'waiting_for_employee_contract'
-        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+    qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
 
     union all
 
@@ -232,15 +236,15 @@ with all_events as (
             -- TODO: Employee Specialist Assigned or actioning
         ) as meta_data
     from
-        {{ ref('contract_snapshot') }} cs
-        join {{ ref('fact_eor_contracts') }} eor
-            on eor.contract_id = cs.contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
+        {{ ref('contract_snapshot') }} as cs
+        inner join {{ ref('fact_eor_contracts') }} as eor
+            on cs.contract_id = eor.contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
     where
         cs.contract_type = 'employee'
         and cs.status = 'waiting_for_employee_sign'
-        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+    qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
 
     union all
 
@@ -259,15 +263,15 @@ with all_events as (
             -- TODO: Employee Specialist Assigned or actioning
         ) as meta_data
     from
-        {{ ref('contract_snapshot') }} cs
-        join {{ ref('fact_eor_contracts') }} eor
-            on eor.contract_id = cs.contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
+        {{ ref('contract_snapshot') }} as cs
+        inner join {{ ref('fact_eor_contracts') }} as eor
+            on cs.contract_id = eor.contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
     where
         cs.contract_type = 'employee'
         and cs.status = 'waiting_for_employee_sign'
-        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+    qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
 
     union all
 
@@ -284,9 +288,9 @@ with all_events as (
             -- TODO: EX Specialist assigned
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
     where
         fc.contract_type = 'employee'
         and fc.contractor_signed_at is not null
@@ -306,11 +310,11 @@ with all_events as (
             'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-        join {{ ref('fact_eor_sow') }} eor_sow
-            on eor_sow.eor_contract_id = eor.eor_contract_id
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
+        inner join {{ ref('fact_eor_sow') }} as eor_sow
+            on eor.eor_contract_id = eor_sow.eor_contract_id
     where
         eor_sow.created_at is not null
 
@@ -329,11 +333,11 @@ with all_events as (
             'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-        join {{ ref('fact_eor_sow') }} eor_sow
-            on eor_sow.eor_contract_id = eor.eor_contract_id
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
+        inner join {{ ref('fact_eor_sow') }} as eor_sow
+            on eor.eor_contract_id = eor_sow.eor_contract_id
     where
         eor_sow.updated_at is not null
         and eor_sow.status = 'waiting_for_eor_sign'
@@ -353,15 +357,15 @@ with all_events as (
             'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-        join {{ ref('fact_eor_sow') }} eor_sow
-            on eor_sow.eor_contract_id = eor.eor_contract_id
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
+        inner join {{ ref('fact_eor_sow') }} as eor_sow
+            on eor.eor_contract_id = eor_sow.eor_contract_id
     where
         eor_sow.client_signed_at is not null
 
-        union all
+    union all
 
     select
         'Amendment signed by employee' as event,
@@ -376,15 +380,15 @@ with all_events as (
             'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
         ) as meta_data
     from
-        {{ ref('fact_eor_contracts') }} eor
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-        join {{ ref('fact_eor_sow') }} eor_sow
-            on eor_sow.eor_contract_id = eor.eor_contract_id
+        {{ ref('fact_eor_contracts') }} as eor
+        inner join {{ ref('int_contracts') }} as fc
+            on eor.contract_id = fc.contract_id
+        inner join {{ ref('fact_eor_sow') }} as eor_sow
+            on eor.eor_contract_id = eor_sow.eor_contract_id
     where
         eor_sow.employee_signed_at is not null
 
-        union all
+    union all
 
     select
         'Jira Ticket Submitted' as event,
@@ -400,14 +404,15 @@ with all_events as (
             'Assignee', ji.assignee_name
         ) as meta_data
     from
-        {{ ref('fact_jira_issues') }} ji
-        inner join {{ ref('dim_profile') }} dc
-            on ji.deel_user_profile_id = dc.profile_id::text
-            and dc.profile_type = 'client'
+        {{ ref('fact_jira_issues') }} as ji
+        inner join {{ ref('dim_profile') }} as dc
+            on
+                ji.deel_user_profile_id = dc.profile_id::text
+                and dc.profile_type = 'client'
 
     union all
 
-     select
+    select
         'Jira Ticket Submitted' as event,
         ji.created_at as timestamp,
         dcn.last_organization_id as account_id,
@@ -421,10 +426,11 @@ with all_events as (
             'Assignee', ji.assignee_name
         ) as meta_data
     from
-        {{ ref('fact_jira_issues') }} ji
-        inner join {{ ref('dim_profile') }} dcn
-            on ji.deel_user_profile_id = dcn.profile_id::text
-            and dcn.profile_type = 'contractor'
+        {{ ref('fact_jira_issues') }} as ji
+        inner join {{ ref('dim_profile') }} as dcn
+            on
+                ji.deel_user_profile_id = dcn.profile_id::text
+                and dcn.profile_type = 'contractor'
 
     union all
 
@@ -442,13 +448,13 @@ with all_events as (
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
-            ) as meta_data
+        ) as meta_data
     from
-        {{ ref('eor_termination_flows') }} ft
-        join {{ ref('fact_eor_contracts') }} fec
-            on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = fec.contract_id
+        {{ ref('eor_termination_flows') }} as ft
+        inner join {{ ref('fact_eor_contracts') }} as fec
+            on ft.eor_contract_id = fec.eor_contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on fec.contract_id = fc.contract_id
 
     where
         ft.status = 'COMPLETED'
@@ -467,13 +473,13 @@ with all_events as (
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
-            ) as meta_data
+        ) as meta_data
     from
-        {{ ref('eor_termination_flows') }} ft
-        join {{ ref('fact_eor_contracts') }} fec
-            on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = fec.contract_id
+        {{ ref('eor_termination_flows') }} as ft
+        inner join {{ ref('fact_eor_contracts') }} as fec
+            on ft.eor_contract_id = fec.eor_contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on fec.contract_id = fc.contract_id
     where
         ft.status = 'CANCELLED'
 
@@ -491,18 +497,19 @@ with all_events as (
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
-            ) as meta_data
+        ) as meta_data
     from
-        {{ ref('eor_termination_flows') }} ft
-        join {{ ref('fact_eor_contracts') }} fec
-            on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = fec.contract_id
+        {{ ref('eor_termination_flows') }} as ft
+        inner join {{ ref('fact_eor_contracts') }} as fec
+            on ft.eor_contract_id = fec.eor_contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on fec.contract_id = fc.contract_id
     where
-        ft.active_termination_step like any(
+        ft.active_termination_step like any (
             'CSM review step',
             'EX review step',
-            'Legal review step')
+            'Legal review step'
+        )
 
     union all
 
@@ -518,15 +525,15 @@ with all_events as (
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
-            ) as meta_data
+        ) as meta_data
     from
-        {{ ref('eor_termination_flows') }} ft
-        join {{ ref('fact_eor_contracts') }} fec
-            on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = fec.contract_id
+        {{ ref('eor_termination_flows') }} as ft
+        inner join {{ ref('fact_eor_contracts') }} as fec
+            on ft.eor_contract_id = fec.eor_contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on fec.contract_id = fc.contract_id
     where
-        ft.hrx_actionable_step like any(
+        ft.hrx_actionable_step like any (
             'AWAITING_EX_REVIEW',
             'AWAITING_EMPLOYEE_SIGNATURE',
             'CONFIRMED_EMPLOYEE_SIGNED',
@@ -535,7 +542,7 @@ with all_events as (
             'AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION',
             'AWAITING_END_DETAILS_CONFIRMATION',
             'AWAITING_UNENROLLMENT_CONFIRMATION'
-)
+        )
 
     union all
 
@@ -551,18 +558,19 @@ with all_events as (
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
-            ) as meta_data
+        ) as meta_data
     from
-        {{ ref('eor_termination_flows') }} ft
-        join {{ ref('fact_eor_contracts') }} fec
-            on fec.eor_contract_id = ft.eor_contract_id
-        join {{ ref('int_contracts') }} fc
-            on fc.contract_id = fec.contract_id
+        {{ ref('eor_termination_flows') }} as ft
+        inner join {{ ref('fact_eor_contracts') }} as fec
+            on ft.eor_contract_id = fec.eor_contract_id
+        inner join {{ ref('int_contracts') }} as fc
+            on fec.contract_id = fc.contract_id
     where
-        ft.active_termination_step like any(
+        ft.active_termination_step like any (
             'Fee and adjustments step',
             'Off cycle step',
-            'Deposit refund step')
+            'Deposit refund step'
+        )
 
     union all
 
@@ -571,15 +579,16 @@ with all_events as (
         ccts.submitted_at as timestamp,
         ccts.organization_id as account_id,
         ccts.profile_id as user_id,
-        object_construct('1) ' || ccts.question1, ccts.answer1,
-                         '2) ' || ccts.question2, ccts.answer2,
-                         '3) ' || ccts.question3, ccts.answer3,
-                         '4) ' || ccts.question4, ccts.answer4,
-                         '5) ' || ccts.question5, ccts.answer5,
-                         'CSM', csm_email,
-                         'Survey ID', survey_id
-                         ) as meta_data
-    from {{ ref('int_csat_typeform_surveys') }} ccts
+        object_construct(
+            '1) ' || ccts.question1, ccts.answer1,
+            '2) ' || ccts.question2, ccts.answer2,
+            '3) ' || ccts.question3, ccts.answer3,
+            '4) ' || ccts.question4, ccts.answer4,
+            '5) ' || ccts.question5, ccts.answer5,
+            'CSM', csm_email,
+            'Survey ID', survey_id
+        ) as meta_data
+    from {{ ref('int_csat_typeform_surveys') }} as ccts
     where survey_score = 'Scale CSAT (-)'
 
     union all
@@ -589,33 +598,35 @@ with all_events as (
         ccts.submitted_at as timestamp,
         ccts.organization_id as account_id,
         ccts.profile_id as user_id,
-        object_construct('1) ' || ccts.question1, ccts.answer1,
-                         '2) ' || ccts.question2, ccts.answer2,
-                         '3) ' || ccts.question3, ccts.answer3,
-                         '4) ' || ccts.question4, ccts.answer4,
-                         '5) ' || ccts.question5, ccts.answer5,
-                         'CSM', csm_email,
-                         'Survey ID', survey_id
-                         ) as meta_data
-    from {{ ref('int_csat_typeform_surveys') }} ccts
+        object_construct(
+            '1) ' || ccts.question1, ccts.answer1,
+            '2) ' || ccts.question2, ccts.answer2,
+            '3) ' || ccts.question3, ccts.answer3,
+            '4) ' || ccts.question4, ccts.answer4,
+            '5) ' || ccts.question5, ccts.answer5,
+            'CSM', csm_email,
+            'Survey ID', survey_id
+        ) as meta_data
+    from {{ ref('int_csat_typeform_surveys') }} as ccts
     where survey_score = 'Scale CSAT (+)'
 
     union all
 
-        select
+    select
         'CSM CSAT (Bad)' as event,
         ccts.submitted_at as timestamp,
         ccts.organization_id as account_id,
         ccts.profile_id as user_id,
-        object_construct('1) ' || ccts.question1, ccts.answer1,
-                         '2) ' || ccts.question2, ccts.answer2,
-                         '3) ' || ccts.question3, ccts.answer3,
-                         '4) ' || ccts.question4, ccts.answer4,
-                         '5) ' || ccts.question5, ccts.answer5,
-                         'CSM', csm_email,
-                         'Survey ID', survey_id
-                         ) as meta_data
-    from {{ ref('int_csat_typeform_surveys') }} ccts
+        object_construct(
+            '1) ' || ccts.question1, ccts.answer1,
+            '2) ' || ccts.question2, ccts.answer2,
+            '3) ' || ccts.question3, ccts.answer3,
+            '4) ' || ccts.question4, ccts.answer4,
+            '5) ' || ccts.question5, ccts.answer5,
+            'CSM', csm_email,
+            'Survey ID', survey_id
+        ) as meta_data
+    from {{ ref('int_csat_typeform_surveys') }} as ccts
     where survey_score = 'CSM CSAT (-)'
 
     union all
@@ -625,33 +636,35 @@ with all_events as (
         ccts.submitted_at as timestamp,
         ccts.organization_id as account_id,
         ccts.profile_id as user_id,
-        object_construct('1) ' || ccts.question1, ccts.answer1,
-                         '2) ' || ccts.question2, ccts.answer2,
-                         '3) ' || ccts.question3, ccts.answer3,
-                         '4) ' || ccts.question4, ccts.answer4,
-                         '5) ' || ccts.question5, ccts.answer5,
-                         'CSM', csm_email,
-                         'Survey ID', survey_id
-                         ) as meta_data
-    from {{ ref('int_csat_typeform_surveys') }} ccts
+        object_construct(
+            '1) ' || ccts.question1, ccts.answer1,
+            '2) ' || ccts.question2, ccts.answer2,
+            '3) ' || ccts.question3, ccts.answer3,
+            '4) ' || ccts.question4, ccts.answer4,
+            '5) ' || ccts.question5, ccts.answer5,
+            'CSM', csm_email,
+            'Survey ID', survey_id
+        ) as meta_data
+    from {{ ref('int_csat_typeform_surveys') }} as ccts
     where survey_score = 'CSM CSAT (+)'
 
     union all
 
-        select
+    select
         'OBM CSAT (Bad)' as event,
         ccts.submitted_at as timestamp,
         ccts.organization_id as account_id,
         ccts.profile_id as user_id,
-        object_construct('1) ' || ccts.question1, ccts.answer1,
-                         '2) ' || ccts.question2, ccts.answer2,
-                         '3) ' || ccts.question3, ccts.answer3,
-                         '4) ' || ccts.question4, ccts.answer4,
-                         '5) ' || ccts.question5, ccts.answer5,
-                         'OBM', obm_email,
-                         'Survey ID', survey_id
-                         ) as meta_data
-    from {{ ref('int_csat_typeform_surveys') }} ccts
+        object_construct(
+            '1) ' || ccts.question1, ccts.answer1,
+            '2) ' || ccts.question2, ccts.answer2,
+            '3) ' || ccts.question3, ccts.answer3,
+            '4) ' || ccts.question4, ccts.answer4,
+            '5) ' || ccts.question5, ccts.answer5,
+            'OBM', obm_email,
+            'Survey ID', survey_id
+        ) as meta_data
+    from {{ ref('int_csat_typeform_surveys') }} as ccts
     where survey_score = 'OBM CSAT (-)'
 
     union all
@@ -661,24 +674,25 @@ with all_events as (
         ccts.submitted_at as timestamp,
         ccts.organization_id as account_id,
         ccts.profile_id as user_id,
-        object_construct('1) ' || ccts.question1, ccts.answer1,
-                         '2) ' || ccts.question2, ccts.answer2,
-                         '3) ' || ccts.question3, ccts.answer3,
-                         '4) ' || ccts.question4, ccts.answer4,
-                         '5) ' || ccts.question5, ccts.answer5,
-                         'OBM', obm_email,
-                         'Survey ID', survey_id
-                         ) as meta_data
-    from {{ ref('int_csat_typeform_surveys') }} ccts
+        object_construct(
+            '1) ' || ccts.question1, ccts.answer1,
+            '2) ' || ccts.question2, ccts.answer2,
+            '3) ' || ccts.question3, ccts.answer3,
+            '4) ' || ccts.question4, ccts.answer4,
+            '5) ' || ccts.question5, ccts.answer5,
+            'OBM', obm_email,
+            'Survey ID', survey_id
+        ) as meta_data
+    from {{ ref('int_csat_typeform_surveys') }} as ccts
     where survey_score = 'OBM CSAT (+)'
 
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['md.event', 'md.timestamp', 'md.account_id', 'md.user_id', 'md.meta_data']) }} as message_id,
-    md.event,
-    md.timestamp,
-    md.account_id,
-    md.user_id,
-    md.meta_data
-from all_events md
+    {{ dbt_utils.generate_surrogate_key(['event', 'timestamp', 'account_id', 'user_id', 'meta_data']) }} as message_id,
+    event,
+    timestamp,
+    account_id,
+    user_id,
+    meta_data
+from all_events

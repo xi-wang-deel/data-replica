@@ -6,3 +6,5 @@ sources:
     tables:
       - name: rules
       - name: rule_types
+      - name: rule_outputs
+      - name: rule_output_definitions

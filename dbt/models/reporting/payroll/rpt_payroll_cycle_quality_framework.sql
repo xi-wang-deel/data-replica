@@ -76,6 +76,16 @@ payslips_by_cycle_month as (
     group by 1, 2
 ),
 
+g2n_by_cycle as (
+    select
+        payroll_event_external_id as payroll_event_id,
+        count(distinct g2n_report_id) as count_g2n,
+        count(case when has_blocking_errors = true then g2n_report_id end) as count_block_errors_g2n,
+        count(case when deleted_at is not null then g2n_report_id end) as count_deleted_g2n
+    from {{ ref('stg_deel_public__g2n_report') }}
+    group by 1
+),
+
 tickets_per_payslip_by_month_country as (
     select
         p.cycle_month,
@@ -151,9 +161,9 @@ adjustments_per_payslip as (
     select
         i.payroll_event_id,
         sum(case
-            when coalesce(dateadd(day, 7, i.last_updated_at) > fp.expected_payslips_published_date, false) = true then 1
+            when coalesce(i.last_updated_at > fp.expected_payslips_published_date, false) = true then 1
             else 0
-        end) as count_payslips_with_items_adjusted_within_7_day_window,
+        end) as count_payslips_with_items_adjusted_after_publishing_date,
         sum(i.items_adjusted_on_payslip) as count_items_adjusted_on_payslip
     from
         {{ ref('fact_payslips') }} as fp
@@ -198,13 +208,16 @@ quality as (
         coalesce(pc.count_payslips_deleted_after_publishing, 0) as count_payslips_deleted_after_publishing,
 
         -- Payroll Package Metrics
+        g2n.count_g2n,
+        g2n.count_block_errors_g2n,
+        g2n.count_deleted_g2n,
         cpp.count_payslip_packages,
         cpp.count_corrected_payslip_packages,
         cpp.total_payroll_packages,
         cpp.count_corrected_payroll_packages,
 
         -- Adjustment Metrics
-        coalesce(adj.count_payslips_with_items_adjusted_within_7_day_window, 0) as count_payslips_with_items_adjusted_within_7_day_window,
+        coalesce(adj.count_payslips_with_items_adjusted_after_publishing_date, 0) as count_payslips_with_items_adjusted_after_publishing_date,
         coalesce(adj.count_items_adjusted_on_payslip, 0) as count_items_adjusted_on_payslip,
 
         -- PCC Metrics
@@ -218,9 +231,10 @@ quality as (
         coalesce(pc.count_payslips = pc.count_payslips_published_on_time, false) as was_cycle_ontime,
         coalesce(
             coalesce(pc.count_payslips_deleted_after_publishing, 0) = 0
-            and coalesce(adj.count_payslips_with_items_adjusted_within_7_day_window, 0) = 0,
+            and coalesce(adj.count_payslips_with_items_adjusted_after_publishing_date, 0) = 0,
             false
         ) as was_cycle_accurate,
+        coalesce(g2n.count_g2n = 1, false) as is_single_g2n_upload,
         coalesce(pcc.error_pcc_messages_per_cycle > 0, false) as has_customer_contact
 
     from
@@ -235,6 +249,8 @@ quality as (
                 and pc.country_code = zd_tickets.country
         left join corrected_payslip_packages as cpp
             on pc.payroll_event_id = cpp.payroll_event_external_id
+        left join g2n_by_cycle as g2n
+            on pc.payroll_event_id = g2n.payroll_event_id
 ),
 
 -- Payroll Cycle Processing Status
@@ -293,7 +309,7 @@ payroll_process_status as (
         q.was_cycle_ontime,
         q.was_cycle_accurate,
         q.has_customer_contact,
-        q.count_payslips_with_items_adjusted_within_7_day_window,
+        q.count_payslips_with_items_adjusted_after_publishing_date,
         q.count_payslips_deleted_after_publishing,
         q.count_pcc_messages_per_cycle,
         q.count_payslips,
@@ -325,12 +341,24 @@ accuracy_status as (
         cycle_end_date,
         case
             when
-                count_payslips_with_items_adjusted_within_7_day_window > 0 and count_payslips_deleted_after_publishing > 0
+                count_payslips_with_items_adjusted_after_publishing_date > 0 and count_payslips_deleted_after_publishing > 0
                 then 'items_adjusted_and_payslips_deleted'
-            when count_payslips_with_items_adjusted_within_7_day_window > 0 and count_payslips_deleted_after_publishing = 0 then 'items_adjusted'
-            when count_payslips_with_items_adjusted_within_7_day_window = 0 and count_payslips_deleted_after_publishing > 0 then 'payslips_deleted'
-            when count_payslips_with_items_adjusted_within_7_day_window = 0 and count_payslips_deleted_after_publishing = 0 then 'N/A'
+            when count_payslips_with_items_adjusted_after_publishing_date > 0 and count_payslips_deleted_after_publishing = 0 then 'items_adjusted'
+            when count_payslips_with_items_adjusted_after_publishing_date = 0 and count_payslips_deleted_after_publishing > 0 then 'payslips_deleted'
+            when count_payslips_with_items_adjusted_after_publishing_date = 0 and count_payslips_deleted_after_publishing = 0 then 'N/A'
         end as accuracy_status
+    from quality
+),
+
+g2n_status as (
+    select
+        payroll_event_id,
+        cycle_start_date,
+        cycle_end_date,
+        case
+            when is_single_g2n_upload = false and coalesce(count_g2n, 0) = 0 then 'no g2n uploaded'
+            when is_single_g2n_upload = false and coalesce(count_g2n, 0) > 1 then 'multiple g2n uploaded'
+        end as g2n_status
     from quality
 ),
 
@@ -398,9 +426,22 @@ final as (
         rpt.cycle_end_date,
         pc.experience_type,
         -- Payroll cycle quality metrics
+        case
+            when
+                rpt.was_cycle_ontime = true
+                and rpt.was_cycle_accurate = true
+                and rpt.is_single_g2n_upload = true
+                and rpt.has_customer_contact = false
+                then 1
+            else 0
+        end as perfect_cycle,
         rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
+        rpt.is_single_g2n_upload,
         rpt.has_customer_contact,
+        rpt.count_g2n,
+        rpt.count_block_errors_g2n,
+        rpt.count_deleted_g2n,
         rpt.count_payslips,
         rpt.count_payslips_published_on_time,
         rpt.total_payroll_packages,
@@ -411,7 +452,8 @@ final as (
         -- Payroll Cycle Quality Key Drivers
         case
             when rpt.was_cycle_ontime = false then coalesce(concat(p.stage, ':', p.status), '5.late_payslips')
-            when rpt.was_cycle_accurate = false then accuracy_status
+            when rpt.is_single_g2n_upload = false then g2n.g2n_status
+            when rpt.was_cycle_accurate = false then a.accuracy_status
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
             else 'perfect_cycle'
         end as key_driver,
@@ -423,6 +465,9 @@ final as (
         case
             when rpt.was_cycle_accurate = false then a.accuracy_status
         end as accuracy_status,
+        case
+            when rpt.is_single_g2n_upload = false then g2n.g2n_status
+        end as g2n_status,
         case
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
         end as customer_contact_topic,
@@ -439,6 +484,8 @@ final as (
             on rpt.payroll_event_id = cc.payroll_event_id
         left join accuracy_status as a
             on p.payroll_event_id = a.payroll_event_id
+        left join g2n_status as g2n
+            on rpt.payroll_event_id = g2n.payroll_event_id
         left join last_pcc as pcc
             on p.payroll_event_id = pcc.payroll_event_id
         left join last_pcc_error as er

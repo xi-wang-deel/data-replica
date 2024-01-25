@@ -1,7 +1,7 @@
 {% snapshot vitally_accounts_history %} --noqa: PRS
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['daily'],
     target_schema = 'dbt_vitally',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     unique_key = 'organization_id',

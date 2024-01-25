@@ -494,9 +494,9 @@ support_tickets as (
         m.organization_id,
         t.created_at,
         s.ticket_sentiment as sentiment,
-        t.custom_agent_csat_score,
-        t.custom_deel_cs_csat_score,
-        t.custom_agent_empathy_score,
+        t.cx_csat_score,
+        --t.custom_deel_cs_csat_score,
+        --t.custom_agent_empathy_score,
         t.count_requester_wait_time,
         t.last_chat_load_root_cause,
         sum(case when co.comment_author_role = 'Requester' then 1 else 0 end) as count_user_comments,
@@ -524,7 +524,7 @@ support_tickets as (
         and t.last_chat_load_root_cause not like '%other__internal_email'
         and t.last_chat_load_root_cause not like '%other__random/spam__random/spam'
         and t.last_chat_load_root_cause not like '%other__duplicate_conversation__duplicate_conversation'
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9
+    group by 1, 2, 3, 4, 5, 6, 7
 ),
 
 support_tickets_metrics as (
@@ -539,18 +539,18 @@ support_tickets_metrics as (
             as avg_sentiment_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.sentiment end)
             as avg_sentiment_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.cx_csat_score end)
             as avg_user_csat_score_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.cx_csat_score end)
             as avg_user_csat_score_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_deel_cs_csat_score end)
-            as avg_qa_csat_score_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_deel_cs_csat_score end)
-            as avg_qa_csat_score_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_empathy_score end)
-            as avg_qa_empathy_score_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_empathy_score end)
-            as avg_qa_empathy_score_3_months,
+        --avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_deel_cs_csat_score end)
+        --  as avg_qa_csat_score_1_month,
+        --avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_deel_cs_csat_score end)
+        --   as avg_qa_csat_score_3_months,
+        --avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_empathy_score end)
+        --    as avg_qa_empathy_score_1_month,
+        --avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_empathy_score end)
+        --    as avg_qa_empathy_score_3_months,
         avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.count_requester_wait_time end)
             as avg_wait_times_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.count_requester_wait_time end)
@@ -575,9 +575,9 @@ support_tickets_onboarding_metrics as (
             as avg_sentiment_onboarding_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.sentiment end)
             as avg_sentiment_onboarding_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.cx_csat_score end)
             as avg_user_csat_score_onboarding_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.cx_csat_score end)
             as avg_user_csat_score_onboarding_3_months
     from
         org_monthly_analysis as oma
@@ -605,9 +605,9 @@ support_tickets_payroll_metrics as (
             as avg_sentiment_payroll_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.sentiment end)
             as avg_sentiment_payroll_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.cx_csat_score end)
             as avg_user_csat_score_payroll_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.cx_csat_score end)
             as avg_user_csat_score_payroll_3_months
     from
         org_monthly_analysis as oma
@@ -831,10 +831,10 @@ final as (
         coalesce(stm.avg_sentiment_3_months, 0.21) as avg_sentiment_3_months,
         coalesce(stm.avg_user_csat_score_1_month, 4.5) as avg_user_csat_score_1_month,
         coalesce(stm.avg_user_csat_score_3_months, 4.5) as avg_user_csat_score_3_months,
-        coalesce(stm.avg_qa_csat_score_1_month, 4.5) as avg_qa_csat_score_1_month,
-        coalesce(stm.avg_qa_csat_score_3_months, 4.5) as avg_qa_csat_score_3_months,
-        coalesce(stm.avg_qa_empathy_score_1_month, 4.5) as avg_qa_empathy_score_1_month,
-        coalesce(stm.avg_qa_empathy_score_3_months, 4.5) as avg_qa_empathy_score_3_months,
+        --coalesce(stm.avg_qa_csat_score_1_month, 4.5) as avg_qa_csat_score_1_month,
+        --coalesce(stm.avg_qa_csat_score_3_months, 4.5) as avg_qa_csat_score_3_months,
+        --coalesce(stm.avg_qa_empathy_score_1_month, 4.5) as avg_qa_empathy_score_1_month,
+        --coalesce(stm.avg_qa_empathy_score_3_months, 4.5) as avg_qa_empathy_score_3_months,
         coalesce(stm.avg_wait_times_1_month, 0.9) as avg_wait_times_1_month,
         coalesce(stm.avg_wait_times_3_months, 0.9) as avg_wait_times_3_months,
         coalesce(stfm.tickets_fastlane_created_1_month, 0) as tickets_fastlane_created_1_month,

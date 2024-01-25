@@ -79,7 +79,9 @@ with final as (
         coalesce(pii.employment_end_date, ben.end_at) as employment_end,
         ben.created_at,
         ben.updated_at,
-        ben.enrolled_at
+        ben.enrolled_at,
+        ben.coverage_start_at,
+        ben.billing_ended_at
 
     from {{ ref('int_ba_benefits_change_report') }} as ben
         left join {{ ref('int_contract_personal_information') }} as pii
