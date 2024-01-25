@@ -1060,6 +1060,17 @@ models:
       - name: gp_plugin_enabled_at
         description: "Time when legal entity enabled GP plugin integration"
 
+      - name: has_allowed_gp_employee_app_access
+        description: "TRUE if legal entity has allowed gp employee app access"
+
+      - name: is_gp_customer_deliverables_enabled
+        description: "TRUE if legal entity has enabled gp customer deliverables"
+
+      - name: gp_employee_app_access_allowed_at
+        description: "Time when legal entity allowed GP employee app access"
+
+      - name: is_gp_customer_deliverables_enabled
+        description: "Time when legal entity enabled GP customer deliverables"
 
   - name: dim_organization
     description:  |
