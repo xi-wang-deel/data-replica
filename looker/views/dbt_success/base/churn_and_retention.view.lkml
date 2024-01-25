@@ -170,6 +170,7 @@ view: churn_and_retention {
 
   dimension: has_benefits {
     group_label: "Contract Dimensions"
+    description: "Boolean that displays if a the contract has benefits associated."
     type: yesno
     sql: ${TABLE}."HAS_BENEFITS" ;;
   }
