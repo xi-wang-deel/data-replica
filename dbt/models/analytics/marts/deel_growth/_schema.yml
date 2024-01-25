@@ -402,6 +402,10 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__is_won") }}
 
+        - name: is_no_show
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__is_no_show") }}
+
         - name: opportunity_name
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
@@ -421,6 +425,10 @@ models:
         - name: lost_sub_reason
           description: |
             {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+        - name: loss_stage
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__loss_stage") }}
 
         - name: opportunity_lead_source
           description: |
