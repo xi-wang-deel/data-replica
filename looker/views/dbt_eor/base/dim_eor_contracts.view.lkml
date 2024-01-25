@@ -756,12 +756,6 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: registered_by_icp {
-    type: yesno
-    sql: ${TABLE}.registered_by_icp ;;
-    description: ""
-  }
-
   dimension: was_migrated_to_gp {
     type: yesno
     sql: ${TABLE}.was_migrated_to_gp ;;
@@ -1122,6 +1116,21 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension_group: contract_end {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_end_date ;;
+    description: ""
+  }
+
   dimension_group: ending_documents_confirmed_at {
     type: time
     timeframes: [
@@ -1467,7 +1476,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: step_signup_at {
+  dimension_group: employee_signup_at {
     type: time
     timeframes: [
       raw,
@@ -4272,6 +4281,12 @@ view: dim_eor_contracts {
   dimension: salary_end_date {
     type: date
     sql: ${TABLE}.salary_end_date ;;
+    description: ""
+  }
+
+  dimension: salary_number_2dp {
+    type: string
+    sql: ${TABLE}.salary_number_2dp ;;
     description: ""
   }
 
