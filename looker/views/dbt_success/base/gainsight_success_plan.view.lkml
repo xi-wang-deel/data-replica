@@ -136,6 +136,7 @@ view: gainsight_success_plan {
     group_label: "Success Plan Dimensions"
     type: string
     sql: ${TABLE}.success_plan_url ;;
+    description: "Link to Success Plan"
     link: {
       label: "Link to Success Plan"
       url: "{{ value }}"
