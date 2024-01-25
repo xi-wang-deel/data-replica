@@ -862,6 +862,7 @@ select
             and tg.tags_escalated_from_support >= 1
             then 'L3'
     end as ticket_absorbed_by,
+    leg.last_group_category_ever,
     iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,
     iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
     iff(tg.tags_smb = 0, false, true) as has_smb_tag,

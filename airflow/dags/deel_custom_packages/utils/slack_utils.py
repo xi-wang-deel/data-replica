@@ -192,13 +192,21 @@ def send_slack_file(
     """
     Send a file to a slack channel
 
-    connections: It can be a list of channels as a string separated by spaces.
-                 Make sure to add the wanted channel to the Airflow variable ``slack_channels``.
+    connections: It can be a list of channels of channel IDs or keys in Airflow variable ``slack_channels``.
     """
+    channels_input = connections.split()
+    channel_ids = []
+    channel_names = []
+    for input in channels_input:
+        if len(input) == 11 and (input.startswith("C") or input.startswith("U")):
+            channel_ids.append(input)
+        else:
+            channel_names.append(input)
+
     slack_channels: dict = Variable.get("slack_channels", {}, deserialize_json=True)
-    channels = " ".join(
-        [v for k, v in slack_channels.items() if k in connections.split()]
-    )
+    channels_ids_parsed = [v for k, v in slack_channels.items() if k in channel_names]
+    channel_ids_list = channels_ids_parsed + channel_ids
+    channels = " ".join(channel_ids_list)
 
     if not channels.strip():
         raise ValueError(

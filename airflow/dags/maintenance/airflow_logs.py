@@ -74,6 +74,14 @@ def airflow_logs():
                 "start_date": task.dag_run.start_date,
                 "end_date": task.dag_run.end_date,
                 "run_type": task.dag_run.run_type,
+                "run_id": task.run_id,
+                "map_index": task.map_index,
+                "task_start_date": task.start_date,
+                "task_end_date": task.end_date,
+                "duration": task.duration,
+                "try_number": task.try_number,
+                "max_tries": task.max_tries,
+                "operator": task.operator,
             }
             for task in results
         ]
@@ -94,7 +102,7 @@ def airflow_logs():
             con.cursor().execute(f"truncate table {target_table}")
 
             for i in range(0, len(rows), 16300):
-                con.cursor().executemany(query, rows[i: i + 16300])
+                con.cursor().executemany(query, rows[i : i + 16300])
 
         return "Loaded {} records into {}".format(len(records), target_table)
 

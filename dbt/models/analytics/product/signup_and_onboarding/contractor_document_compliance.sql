@@ -18,9 +18,11 @@ with requirement_spine as (
     qualify row_number() over (partition by contract_requirement_id, profile_id order by contract_created_at desc) = 1
 ),
 
-signup_and_onboarding as (
-    select *
-    from {{ ref('signup_and_onboarding') }}
+signup_and_onboarding_profiles as (
+    select
+        profile_id,
+        onboarding_completed
+    from {{ ref('int_signup_and_onboarding_pivoted') }}
 ),
 
 profiles as (
@@ -54,13 +56,13 @@ int_contractor_document_requirement_spine as (
         sum(iff(rs.has_file_upload = true, 1, 0)) as count_documents_uploaded,
         max(rs.created_at) as last_file_uploaded_at,
         max(rs.approved_at) as last_file_approved_at,
-        max(so.onboarding_completed_datetime) as onboarding_completed_datetime,
+        max(sop.onboarding_completed) as onboarding_completed_datetime,
         max(w.first_withdrawal_paid_at) as first_withdrawal_paid_at,
         max(w.created_at) as contractor_created_at
     from
         requirement_spine as rs
-        left join signup_and_onboarding as so
-            on rs.profile_id = so.profile_id
+        left join signup_and_onboarding_profiles as sop
+            on rs.profile_id = sop.profile_id
         left join withdrawal_first_paid_at as w
             on rs.profile_id = w.contractor_profile_id
     group by 1, 2, 3

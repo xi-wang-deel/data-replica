@@ -64,7 +64,9 @@ Value selected for the CTA priority
 Value selected for the CTA status
 {% enddocs %}
 
-
+{% docs gainsight_call_to_action__cta_gsid_url %}
+Link to the CTA in Gainsight
+{% enddocs %}
 
 {% docs gainsight_task__task_type %}
 Value selected for the Task type

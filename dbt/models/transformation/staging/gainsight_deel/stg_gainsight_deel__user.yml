@@ -69,6 +69,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__user__sub_department") }}
 
+      - name: calendar_link
+        description: |
+          {{ doc("stg_gainsight_deel__user__calendar_link") }}
+
       - name: title
         description: |
           {{ doc("stg_gainsight_deel__user__title") }}
