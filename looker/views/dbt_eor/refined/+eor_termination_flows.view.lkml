@@ -84,7 +84,7 @@ view: +dim_eor_contracts {
       organization.company_name,
       organization.csm,
       termination_final_invoice_type,
-      end_date_date
+      end_date
     ]
   }
 #}
