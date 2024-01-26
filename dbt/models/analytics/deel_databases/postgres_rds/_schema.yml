@@ -1316,6 +1316,10 @@ models:
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
 
+      - name: payment_settings_late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
+
       - name: count_total_contracts_active
         description: |
           {{ doc("dim_organization__count_total_contracts_active") }}
