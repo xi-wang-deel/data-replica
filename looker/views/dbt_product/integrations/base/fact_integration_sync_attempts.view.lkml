@@ -86,7 +86,7 @@ view: fact_integration_sync_attempts {
   dimension: is_error {
     type: yesno
     sql: ${TABLE}.is_error ;;
-    description: "Flag whether the sync attempt failed."
+    description: "Flag whether the sync attempt failed with an error. Note that sync failures might occur without an error, if certain configurations (like email or employee name) aren't set by the client."
   }
 
   dimension_group: sync_attempt_created_at {
