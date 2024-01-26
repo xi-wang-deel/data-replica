@@ -129,6 +129,11 @@ view: dim_country {
     sql: ${TABLE}."SALES_TEAM" ;;
   }
 
+  dimension: is_european_union {
+    type: yesno
+    sql: case when ${alpha_2} in ('AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK') then true else false end ;;
+  }
+
   measure: count {
     type: count
   }

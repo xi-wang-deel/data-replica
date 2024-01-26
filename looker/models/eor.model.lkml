@@ -557,6 +557,20 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_redline_requests.eor_contract_id} ;;
   }
+  join: work_authorization_verifications {
+    from: deel_mobility_work_authorization_verifications
+    view_label: "MBP WAV (Work Authorization Verifications)"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${contract.contract_oid} = ${work_authorization_verifications.contract_oid};;
+  }
+  join: wav_agent_profile {
+    from: dim_profile
+    view_label: "MBP WAV Agent Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${wav_agent_profile.profile_id} = ${work_authorization_verifications.agent_profile_id} ;;
+  }
 
 }
 
