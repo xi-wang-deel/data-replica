@@ -2,6 +2,34 @@ include: "/looker/views/dbt_treasury/base/dim_treasury_account.view.lkml"
 
 view: +dim_treasury_account {
 
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Henrique Akio
+## Created date: 2024-01-24
+## Updated date: 2024-01-24
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+#}
+
+############
+#---SETS---#
+############
+
+#{
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
   dimension: is_investment_account {
     type: yesno
     sql: iff(${account_use} in ('Investment - Long term', 'Investment - Short term', 'Corporate Account'), true, false) ;;
@@ -38,5 +66,22 @@ view: +dim_treasury_account {
           else 'Others'
         end ;;
   }
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+
+
 
 }

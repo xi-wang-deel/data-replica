@@ -10,7 +10,7 @@ view: fact_treasury_account_balance_diffs {
 ## Owner:'HENRIQUE_MIYAMOTO' ;;
 ## Created date:12/13/23;;
 ## Updated date:12/13/23;;
-## Description:'';;
+## Description:'Capturing treasury account balance differences';;
 
 #}
 
