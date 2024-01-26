@@ -58,7 +58,7 @@
   owner: Trevor
   type: send_query_results
   schedule_interval: '@weekly'
-  channel: U03800LM7QD
+  channel: C06FPFFQKS9
   message: 'Warning, run-time might be high! See below for a list of top 10, longest running models:'
   query_path: alert_queries/data_platform/dbt_worst_performers.sql
 
@@ -66,14 +66,14 @@
   owner: Trevor
   type: send_query_results
   schedule_interval: '@hourly'
-  channel: U03800LM7QD
-  message: 'See below for Fivetran tables that have refreshed in the last 3 hours:'
+  channel: C06FPFFQKS9
+  message: 'See below for DEEL Fivetran tables that have NOT refreshed in the last 3 hours:'
   query_path: alert_queries/data_platform/dbt_model_freshness.sql
 
 - name: fivetran_mar_delta_over_25_perc
   owner: Trevor
   type: send_query_results
   schedule_interval: '@daily'
-  channel: U03800LM7QD
-  message: 'See below for changes in daily Fivetran MAR intake. Only considering changes over 25% (50K MAR minimum)'
+  channel: C06FPFFQKS9
+  message: 'See below for changes in daily Fivetran MAR intake. Only considering positive changes over 25% (30K MAR minimum)'
   query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
