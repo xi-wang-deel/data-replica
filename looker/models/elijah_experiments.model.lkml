@@ -118,6 +118,8 @@ explore: fivetran_table_usage_monthly {}
 
 explore: airflow_runs_daily {}
 
+explore: dim_dbt_models {}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

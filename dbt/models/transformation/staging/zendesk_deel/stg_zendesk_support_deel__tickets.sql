@@ -196,6 +196,7 @@ with final as (
         tic.custom_reason_for_incident_action as reason_for_incident_and_action,
         tic.custom_incident_comment as incident_comment,
         tic.custom_what_action_is_required_from_payroll_ as what_action_is_required_from_payroll,
+        tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
 
         -- Numerics
 

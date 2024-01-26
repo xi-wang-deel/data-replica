@@ -9,7 +9,8 @@
 with edd1_screenings as (
     select
         profile_id,
-        case when status = 'approved' then -1
+        case
+            when status = 'approved' then -1
             when status = 'rejected' then 1
             else 0
         end as score_edd1_status
@@ -21,7 +22,8 @@ with edd1_screenings as (
 edd2_screenings as (
     select
         profile_id,
-        case when status = 'approved' then -1
+        case
+            when status = 'approved' then -1
             when status = 'rejected' then 1
             else 0
         end as score_edd2_status
@@ -33,7 +35,8 @@ edd2_screenings as (
 profile_info as (
     select
         profile_id,
-        case when first_time_invoice_review_status = 'approved' then -1
+        case
+            when first_time_invoice_review_status = 'approved' then -1
             when first_time_invoice_review_status = 'rejected' then 1
             else 0
         end as score_first_invoice_review
@@ -72,11 +75,11 @@ payment_methods as (
         profile_id,
         count(distinct payment_method) as number_of_payment_methods, -- distinct because there are duplicates due to payload
         max(case
-                when payment_method in ('stripe_card', 'stripe_ach', 'stripe_sepa_debit', 'stripe_bacs_debit', 'go_cardless', 'go_cardless_becs') then 1
-                when payment_method in ('transferwise', 'coinbase', 'brex') then 0.5
-                when payment_method in ('bank_transfer', 'merury_wire') then -1
-                else 0
-             end) as score_payment_methods_risk
+            when payment_method in ('stripe_card', 'stripe_ach', 'stripe_sepa_debit', 'stripe_bacs_debit', 'go_cardless', 'go_cardless_becs') then 1
+            when payment_method in ('transferwise', 'coinbase', 'brex') then 0.5
+            when payment_method in ('bank_transfer', 'merury_wire') then -1
+            else 0
+        end) as score_payment_methods_risk
     from
         {{ ref('fact_payment_methods') }}
     where
@@ -89,8 +92,10 @@ invoice_info as (
     select
         i.client_profile_id as profile_id,
         -- Periodic automation rule
-        min(case when i.automation_rule_id is not null and i.issued_at > dateadd(month, -1, current_date()) then -0.33 else 0 end) as has_automation_rule_last_month,
-        min(case when i.automation_rule_id is not null and i.issued_at > dateadd(month, -6, current_date()) then -0.33 else 0 end) as has_automation_rule_last_6months,
+        min(case when i.automation_rule_id is not null and i.issued_at > dateadd(month, -1, current_date()) then -0.33 else 0 end)
+            as has_automation_rule_last_month,
+        min(case when i.automation_rule_id is not null and i.issued_at > dateadd(month, -6, current_date()) then -0.33 else 0 end)
+            as has_automation_rule_last_6months,
         min(case when i.automation_rule_id is not null then -0.33 else 0 end) as has_automation_rule_lifetime,
         -- Periodic Failed
         max(case when i.status = 'failed' and i.issued_at > dateadd(month, -1, current_date()) then 0.33 else 0 end) as has_failed_last_month,
@@ -111,10 +116,10 @@ invoice_info as (
         sum(case when oc.invoice_id is not null and i.amount_usd > 7000 then 1 else 0 end) as number_of_large_offcycles,
         min(case when i.status = 'paid' then i.issued_at end) as first_successfull_payment
     from
-        {{ ref('fact_invoices') }} i
-    left join
-        {{ ref('stg_deel_public__off_cycles') }} oc
-    on i.invoice_id = oc.invoice_id
+        {{ ref('fact_invoices') }} as i
+        left join
+            {{ ref('stg_deel_public__off_cycles') }} as oc
+            on i.invoice_id = oc.invoice_id
     group by
         i.client_profile_id
 ),
@@ -146,7 +151,7 @@ monthly_invoice_info_aggregated as (
 select
     prs.profile_id,
     prs.is_blocked,
-    prs.funnel_steps_number,
+    prs.number_of_steps_completed,
     prs.score_recent,
     prs.score_login_recent,
     prs.citizen_country_risk,
@@ -163,40 +168,40 @@ select
     prs.score_changed_email_last_week,
     prs.score_changed_password_last_week,
     prs.score_changed_name_after_kyc,
-    ifnull(edd1.score_edd1_status, 0) as score_edd1_status,
-    ifnull(edd2.score_edd2_status, 0) as score_edd2_status,
-    ifnull(pi.score_first_invoice_review, 0) as score_first_invoice_review,
-    ifnull(ac.number_of_aborted_contracts, 0) as number_of_aborted_contracts,
-    ifnull(ac.number_of_active_contracts, 0) as number_of_active_contracts,
-    ifnull(ac.total_number_of_contracts, 0) as total_number_of_contracts,
-    ifnull(pm.number_of_payment_methods, 0) as number_of_payment_methods,
-    ifnull(pm.score_payment_methods_risk, 0) as score_payment_methods_risk,
-    ifnull(ii.has_automation_rule_last_month, 0) as has_automation_rule_last_month,
-    ifnull(ii.has_automation_rule_last_6months, 0) as has_automation_rule_last_6months,
-    ifnull(ii.has_automation_rule_lifetime, 0) as has_automation_rule_lifetime,
-    ifnull(ii.has_failed_last_month, 0) as has_failed_last_month,
-    ifnull(ii.has_failed_last_6months, 0) as has_failed_last_6months,
-    ifnull(ii.has_failed_lifetime, 0) as has_failed_lifetime,
-    ifnull(ii.has_canceled_last_month, 0) as has_canceled_last_month,
-    ifnull(ii.has_canceled_last_6months, 0) as has_canceled_last_6months,
-    ifnull(ii.has_canceled_lifetime, 0) as has_canceled_lifetime,
-    ifnull(ii.number_of_paid_invoices, 0) as number_of_paid_invoices,
-    ifnull(ii.number_of_failed_invoices, 0) as number_of_failed_invoices,
-    ifnull(ii.number_of_canceled_invoices, 0) as number_of_canceled_invoices,
-    ifnull(ii.total_number_of_invoices, 0) as total_number_of_invoices,
-    ifnull(ii.successful_payments_last_month, 0) as successful_payments_last_month,
-    ifnull(ii.number_of_dued_payments, 0) as number_of_dued_payments,
-    ifnull(ii.number_of_chargebacks, 0) as number_of_chargebacks,
-    ifnull(ii.number_of_large_offcycles, 0) as number_of_large_offcycles,
+    coalesce(edd1.score_edd1_status, 0) as score_edd1_status,
+    coalesce(edd2.score_edd2_status, 0) as score_edd2_status,
+    coalesce(pi.score_first_invoice_review, 0) as score_first_invoice_review,
+    coalesce(ac.number_of_aborted_contracts, 0) as number_of_aborted_contracts,
+    coalesce(ac.number_of_active_contracts, 0) as number_of_active_contracts,
+    coalesce(ac.total_number_of_contracts, 0) as total_number_of_contracts,
+    coalesce(pm.number_of_payment_methods, 0) as number_of_payment_methods,
+    coalesce(pm.score_payment_methods_risk, 0) as score_payment_methods_risk,
+    coalesce(ii.has_automation_rule_last_month, 0) as has_automation_rule_last_month,
+    coalesce(ii.has_automation_rule_last_6months, 0) as has_automation_rule_last_6months,
+    coalesce(ii.has_automation_rule_lifetime, 0) as has_automation_rule_lifetime,
+    coalesce(ii.has_failed_last_month, 0) as has_failed_last_month,
+    coalesce(ii.has_failed_last_6months, 0) as has_failed_last_6months,
+    coalesce(ii.has_failed_lifetime, 0) as has_failed_lifetime,
+    coalesce(ii.has_canceled_last_month, 0) as has_canceled_last_month,
+    coalesce(ii.has_canceled_last_6months, 0) as has_canceled_last_6months,
+    coalesce(ii.has_canceled_lifetime, 0) as has_canceled_lifetime,
+    coalesce(ii.number_of_paid_invoices, 0) as number_of_paid_invoices,
+    coalesce(ii.number_of_failed_invoices, 0) as number_of_failed_invoices,
+    coalesce(ii.number_of_canceled_invoices, 0) as number_of_canceled_invoices,
+    coalesce(ii.total_number_of_invoices, 0) as total_number_of_invoices,
+    coalesce(ii.successful_payments_last_month, 0) as successful_payments_last_month,
+    coalesce(ii.number_of_dued_payments, 0) as number_of_dued_payments,
+    coalesce(ii.number_of_chargebacks, 0) as number_of_chargebacks,
+    coalesce(ii.number_of_large_offcycles, 0) as number_of_large_offcycles,
     ii.first_successfull_payment,
-    ifnull(mii.average_monthly_successful_payments, 0) as average_monthly_successful_payments
+    coalesce(mii.average_monthly_successful_payments, 0) as average_monthly_successful_payments
 from
-    {{ ref('fincrime_profile_risk_scoring_features') }} prs
-    left join edd1_screenings edd1 on prs.profile_id = edd1.profile_id
-    left join edd2_screenings edd2 on prs.profile_id = edd2.profile_id
-    left join profile_info pi on prs.profile_id = pi.profile_id
-    left join contracts_info ac on prs.profile_id = ac.profile_id
-    left join payment_methods pm on prs.profile_id = pm.profile_id
-    left join invoice_info ii on prs.profile_id = ii.profile_id
-    left join monthly_invoice_info_aggregated mii on prs.profile_id = mii.profile_id
+    {{ ref('fincrime_profile_risk_scoring_features') }} as prs
+    left join edd1_screenings as edd1 on prs.profile_id = edd1.profile_id
+    left join edd2_screenings as edd2 on prs.profile_id = edd2.profile_id
+    left join profile_info as pi on prs.profile_id = pi.profile_id
+    left join contracts_info as ac on prs.profile_id = ac.profile_id
+    left join payment_methods as pm on prs.profile_id = pm.profile_id
+    left join invoice_info as ii on prs.profile_id = ii.profile_id
+    left join monthly_invoice_info_aggregated as mii on prs.profile_id = mii.profile_id
 where prs.profile_type = 'client'

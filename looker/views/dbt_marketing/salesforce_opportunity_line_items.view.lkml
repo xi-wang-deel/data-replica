@@ -29,6 +29,21 @@ view: salesforce_opportunity_line_items {
     value_format_name: usd
   }
 
+  dimension_group: first_invoice {
+    type: time
+    description: "Date of the line item's first invoice, according to Salesforce"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_INVOICE_DATE" ;;
+  }
+
   dimension: line_item_name {
     type: string
     sql: ${TABLE}."LINE_ITEM_NAME" ;;

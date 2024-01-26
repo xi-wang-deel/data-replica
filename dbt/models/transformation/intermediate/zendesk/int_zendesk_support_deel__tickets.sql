@@ -227,7 +227,19 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
         sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
-        sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201
+        sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201,
+        sum(case when tg.tag = 'fintech_rfi' then 1 else 0 end) as tags_fintech_rfi,
+        sum(case when tg.tag = 'tax_advice_marketplace' then 1 else 0 end) as tags_tax_advice_marketplace,
+        sum(case when tg.tag = 'outbound_ticket' then 1 else 0 end) as tags_outbound_ticket,
+        sum(case when tg.tag = 'auto_comms_termination_client' then 1 else 0 end) as tags_auto_comms_termination_client,
+        sum(case when tg.tag = 'employee_onboarding' then 1 else 0 end) as tags_employee_onboarding,
+        sum(case when tg.tag = 'eor_onboarding_2.0' then 1 else 0 end) as tags_eor_onboarding_2,
+        sum(case when tg.tag = 'inbound_mobility' then 1 else 0 end) as tags_inbound_mobility,
+        sum(case when tg.tag = 'outbound_mobility' then 1 else 0 end) as tags_outbound_mobility,
+        sum(case when tg.tag = 'pay-in_notifications' then 1 else 0 end) as tags_pay_in_notifications,
+        sum(case when tg.tag = 'pay_in_overdue_invoices' then 1 else 0 end) as tags_pay_in_overdue_invoices,
+        sum(case when tg.tag = 'document_dropoff' then 1 else 0 end) as tags_document_dropoff,
+        sum(case when tg.tag = 'multi_country_l1_ticket' then 1 else 0 end) as tags_multi_country_l1_ticket
 
     from
         zd_tickets_tag as tg
@@ -635,8 +647,6 @@ select
     t.custom_other_feedback,
     t.custom_agent_csat_followup,
     t.custom_agent_csat_score,
-    t.custom_deel_cs_csat_score,
-    t.custom_agent_empathy_score,
     t.core_ops_program,
     t.custom_timezone,
     t.was_manager_involved,
@@ -655,6 +665,7 @@ select
     t.reason_for_incident_and_action,
     t.incident_comment,
     t.what_action_is_required_from_payroll,
+    t.choose_the_stakeholder,
 
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
@@ -845,24 +856,61 @@ select
         when tg.tags_incorrect_level_raise_master_ticket >= 1 then 'Not Linked to Master'
         when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
     end as incorrect_level_raise_reason,
+    case
+        when t.group_id = '5788425565329' then 'Credit Control Client Chasers'
+        when t.group_id = '1900001077433' and tg.tags_fintech_rfi >= 1 then 'RFIs'
+        when t.group_id = '19609455137297' then 'Mobility Sales Processes'
+        when t.group_id = '10029852602001' and tg.tags_tax_advice_marketplace >= 1 then 'Tax Advisor Requests'
+        when tg.tags_outbound_ticket >= 1 then 'Outbound'
+        when
+            req.email like '%people20%' or req.email like '%goglobalgeo%' or req.email like '%lemonde-apres%'
+            then 'Partner operation with (GoGlobal,LMA, captal)'
+        when req.email like '%Automation for Jira%' and leg.last_group_category_ever = 'CSM Scale' then 'Terminations - Scale'
+        when tia.tag_jira_escalated_at is not null and leg.last_group_category_ever = 'CSM Scale' then 'Scale - JIRA Escalations'
+        when tg.tags_auto_comms_termination_client >= 1 then 'Terminations'
+        when tg.tags_employee_onboarding >= 1 or tg.tags_eor_onboarding_2 >= 1 then 'Onboarding'
+        when tg.tags_inbound_mobility >= 1 or tg.tags_outbound_mobility >= 1 then 'On Going Visa Comms'
+        when tg.tags_pay_in_notifications >= 1 or tg.tags_pay_in_overdue_invoices >= 1 then 'Client Reconciliations'
+        when tg.tags_document_dropoff >= 1 then 'Document Dropoff'
+        when tg.tags_multi_country_l1_ticket >= 1 then 'Multi Country tickets'
+        when tg.tag_cx_escalated >= 1 then 'Support Escalations'
+    end as long_process_category,
+    case
+        when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
+        when long_process_category = 'RFIs' then 'FinCrime Ops'
+        when long_process_category = 'Mobility Sales Processes' then 'Mobility'
+        when long_process_category = 'Tax Advisor Requests' then 'Sorted'
+        when long_process_category = 'Outbound' then 'Outbound'
+        when long_process_category = 'Partner operation with (GoGlobal,LMA, captal)' then 'Scale'
+        when long_process_category = 'Terminations - Scale' then 'Scale'
+        when long_process_category = 'Scale - JIRA Escalations' then 'Scale'
+        when long_process_category = 'Terminations' then 'HRX'
+        when long_process_category = 'Onboarding' then 'HRX'
+        when long_process_category = 'On Going Visa Comms' then 'Mobility'
+        when long_process_category = 'Client Reconciliations' then 'Payment Ops'
+        when long_process_category = 'Document Dropoff' then 'Payroll'
+        when long_process_category = 'Multi Country tickets' then 'Support L1'
+        when long_process_category = 'Support Escalations' then 'Support L1'
+    end as long_process_team,
     iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
     iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated > 1, false, true) as has_tag_l2_slack_consult,
     case
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
-            and t.custom_root_cause_support != 'other__random/spam__random/spam'
+            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever in ('L1 Support', 'L2 Support')
             and tg.tag_cx_escalated = 0
             then 'L1+L2'
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
-            and t.custom_root_cause_support != 'other__random/spam__random/spam'
+            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever not in ('L1 Support', 'L2 Support')
             and tg.tags_escalated_from_support >= 1
             then 'L3'
     end as ticket_absorbed_by,
+    leg.last_group_category_ever,
     iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,
     iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
     iff(tg.tags_smb = 0, false, true) as has_smb_tag,
@@ -946,6 +994,8 @@ from
         on t.custom_escalator_id = ur4.user_id
     left join zd_users as ur
         on t.submitter_id = ur.user_id
+    left join zd_users as req
+        on t.requester_id = req.user_id
     left join zd_profile_type as pt
         on t.ticket_id = pt.ticket_id
     left join admin_tag as atg

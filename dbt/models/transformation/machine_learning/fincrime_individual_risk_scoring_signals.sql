@@ -23,7 +23,7 @@ select
     score_auto_approve_withdrawal,
 
     -- Onboarding
-    case when funnel_steps_number >= 3 then -1 else 0 end as score_user_verified, -- step 3 = USER_VERIFIED
+    case when number_of_steps_completed >= 3 then -1 else 0 end as score_user_verified, -- step 3 = USER_VERIFIED
     case when onboarding_current_step = 'ONBOARDING_COMPLETED' then -1 else 0 end as score_onboarding_completed,
 
     -- Screening
@@ -65,8 +65,8 @@ select
     end as score_payment_cycles,
     used_risky_payment_method_last_7_months as score_risky_payment_method_used,
     case -- if more than 2 aborted in that period
-            when num_of_aborted_payments_last_7_months > 3 then 1
-            else 0
+        when num_of_aborted_payments_last_7_months > 3 then 1
+        else 0
     end as score_aborted_payments,
     case when num_of_off_cycles_last_7_months > 0 then 1 else 0 end as score_off_cycles,
 

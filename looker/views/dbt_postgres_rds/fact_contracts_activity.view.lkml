@@ -267,11 +267,19 @@ view: fact_contracts_activity {
       description: "Shows whether there is any travel_insurance active related to this contract"
     }
 
-    dimension: has_wewwork_active {
+    dimension: has_wework_active {
       group_label: "Addon/Feature"
       type: yesno
       sql: ${TABLE}."HAS_WEWORK_ACTIVE" ;;
       description: "Shows whether there is any wework access active related to this contract"
+    }
+
+    dimension: is_contract_payable_current_month {
+      group_label: "Contract Activity"
+      type: yesno
+      sql: ${TABLE}.is_contract_payable_current_month ;;
+      description: "Booelan flag for showing whether the contract is payable at this month.
+      A contract is payable if it has any invoice issued in a given month (open, pending, processing, paid)."
     }
 
     dimension: employment_country {

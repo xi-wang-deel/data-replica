@@ -84,6 +84,14 @@ chart_accounts as (
     group by 1
 ),
 
+customer_deliverables as (
+    select
+        legal_entity_id,
+        count(distinct customer_deliverable_id) as count_customer_deliverables
+    from {{ ref('int_gp_customer_deliverables') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -99,11 +107,13 @@ final as (
         entities.payment_method,
 
         -- Booleans
+        cd.count_customer_deliverables is not null as has_customer_deliverable_document,
         settings.is_payroll_entity_setting_active,
         settings.has_embedded_payroll_enabled,
         settings.is_soft_gp_enabled,
         entities.was_onboarded_with_existing_payroll_provider,
         entities.has_allowed_gp_employee_app_access,
+        entities.is_gp_customer_deliverables_enabled,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         active_payroll_event.payroll_legal_entity_id is not null as has_active_payroll_events,
         settings.deactivated_at is not null as is_deactivated_entity,
@@ -115,8 +125,11 @@ final as (
         -- Numerics
         active_payroll_event.open_payroll_events,
         coalesce(chart_accounts.number_chart_account, 0) as number_chart_account,
+        cd.count_customer_deliverables,
 
         -- Timestamps
+        entities.gp_employee_app_access_allowed_at,
+        entities.gp_customer_deliverables_enabled_at,
         payment_method_update.switched_to_deel_payment_at,
         settings.created_at as gp_enabled_at,
         first_cycle.first_payroll_cycle_generated_at,
@@ -143,7 +156,7 @@ final as (
         coalesce(row_num >= round(0.9 * entity_count.total_entities, 0), false) as is_p90
 
     from gp_entity_settings as settings
-        left join entities
+        inner join entities
             on settings.payroll_legal_entity_id = entities.legal_entity_id
         left join active_entities
             on settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
@@ -160,6 +173,8 @@ final as (
             on settings.payroll_legal_entity_id = fpce.payroll_legal_entity_id
         left join first_regular_cycle_date_by_entity as frce
             on settings.payroll_legal_entity_id = frce.payroll_legal_entity_id
+        left join customer_deliverables as cd
+            on settings.payroll_legal_entity_id = cd.legal_entity_id
 )
 
 select * exclude row_num

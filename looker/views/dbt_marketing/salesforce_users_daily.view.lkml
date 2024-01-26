@@ -28,8 +28,16 @@ view: salesforce_users_daily {
   }
 
   dimension: manager {
+    hidden: yes
     type: string
+    description: "Based on manager_c"
     sql: ${TABLE}."MANAGER" ;;
+  }
+
+  dimension: manager_name {
+    type: string
+    description: "Based on manager_id"
+    sql: ${TABLE}."MANAGER_NAME" ;;
   }
 
   dimension: name {

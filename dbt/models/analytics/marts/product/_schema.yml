@@ -335,3 +335,35 @@ models:
       - name: legal_entity_document_submission_created_at
         description: |
           {{ doc("dim_organization_document_status__legal_entity_document_submission_created_at") }}
+
+  - name: dim_profile_document_submissions
+    description:  |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+      A table which contains document submissions for eor, client, ic and gp profiles
+
+    columns:
+      - name: profile_document_submissions_id
+        description: |
+          {{ doc("dim_profile_document_submissions__profile_document_submissions_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("dim_profile_document_submissions__profile_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("dim_profile_document_submissions__file_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("dim_profile_document_submissions__profile_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_profile_document_submissions__created_at") }}

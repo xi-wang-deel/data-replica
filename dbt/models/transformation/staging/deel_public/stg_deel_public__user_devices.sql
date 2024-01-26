@@ -1,4 +1,4 @@
--- stg_deel_public__user_devices.sql
+-- stg_deel_public__user_devices
 
 {{
     config(

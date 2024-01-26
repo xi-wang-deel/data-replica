@@ -30,6 +30,9 @@ models:
       - name: integration_name
         description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
 
+      - name: integration_category
+        description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
+
       - name: integration_built_by
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
 

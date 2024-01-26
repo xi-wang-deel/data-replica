@@ -79,7 +79,7 @@
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
                                          'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444',
                                          'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705',
-                                         'customfield_14032', 'customfield_13954', 'customfield_11275', 'customfield_13132') %}
+                                         'customfield_14032', 'customfield_13954', 'customfield_11275', 'customfield_13132', 'customfield_12982') %}
 
 {% set l2_and_l3_main_or_sub_category_field_id_list = ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213',
                                                        'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980',
@@ -1517,7 +1517,45 @@ final as ( -- final to combine all CTEs
                         regexp_substr(ilspr.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'),
                         len('https://admin.deel.network/contracts/') + 1
                     )
-        end as ea_redlining_contract_oid
+        end as ea_redlining_contract_oid,
+        case
+            when aifhf.oshd_request_type2 = 'Mobility Sales Requests' then 'Mobility Sales Processes'
+            when aifhf.oshd_request_type2 = 'MSA Negotiations and Redlines' then 'MSA Reviews and Negotiations'
+            when aifhf.oshd_request_type2 in ('Create a new external entity ("NEP")', 'Create a New External Entity (Client Support)')
+                then 'New Entity Request (Client)'
+            when ilspr.project_key = 'GM' then 'Visa Tickets'
+            when aifhf.oshd_request_type2 = 'Contractor Withdrawals Investigation'
+                then 'Withdrawal Enquiry/Recalls - Contacting PSP'
+            when aifhf.oshd_subcategory = 'FIRC and UETR Requests'
+                then 'Obtaining NOC/FIRC'
+            when aifhf.oshd_request_type2 = 'Requests, Questions & Issues'
+                then 'Invoice questions and requests'
+            when aifhf.gm_request_type = 'WAV'
+                then 'WAV'
+            when aifhf.oshd_request_type2 = 'A1 Certificate Request'
+                then 'A1'
+            when aifhf.oshd_request_type2 = 'Client Payment and Client Invoices' and aifhf.oshd_subcategory = 'EOR deposit towards final invoice'
+                then 'EOR Termination - Deposit to Pay Final Invoices'
+            when aifhf.oshd_request_type2 = 'Client Payment and Client Invoices' and aifhf.oshd_subcategory = 'Client Payments Reconciliation'
+                then 'Client payment reconciliation - Fintech'
+            when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification issues', 'Other issues')
+                then 'Deel Card RFI cases'
+        end as long_process_category,
+        case
+            when long_process_category = 'Mobility Sales Processes' then 'Mobility'
+            when long_process_category = 'MSA Reviews and Negotiations' then 'Legal'
+            when long_process_category = 'New Entity Request (Client)' then 'Legal Copr'
+            when long_process_category = 'Visa Tickets' then 'Mobility'
+            when long_process_category = 'Withdrawal Enquiry/Recalls - Contacting PSP' then 'Fintech Support'
+            when long_process_category = 'Obtaining NOC/FIRC' then 'Fintech Support'
+            when long_process_category = 'Invoice questions and requests' then 'Mobility'
+            when long_process_category = 'WAV' then 'Mobility'
+            when long_process_category = 'A1' then 'Mobility'
+            when long_process_category = 'EOR Termination - Deposit to Pay Final Invoices' then 'Fintech Support'
+            when long_process_category = 'Client payment reconciliation - Fintech' then 'Fintech Support'
+            when long_process_category = 'Deel Card RFI cases' then 'Fintech Support'
+        end as long_process_team
+
 
     from
         issues_preliminary as ilspr

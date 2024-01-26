@@ -1942,7 +1942,6 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_methods__updated_at") }}
 
-
 exposures:
 
   - name: share_authorizations

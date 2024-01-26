@@ -418,7 +418,7 @@ models:
         description: |
           {{ doc("deel_public_abandoned_contracts__updated_at") }}
 
-  - name: contract_movements_daily
+  - name: contract_movements_monthly
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
@@ -482,7 +482,7 @@ models:
           {{ doc("contract_movements__avg_days_to_reactivate") }}
 
 
-  - name: contract_personal_informations
+  - name: contract_personal_information
     description: |
       Data Owner: Mikael Alafriz, Contractor Data Team
       

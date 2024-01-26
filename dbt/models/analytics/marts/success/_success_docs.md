@@ -64,7 +64,9 @@ Value selected for the CTA priority
 Value selected for the CTA status
 {% enddocs %}
 
-
+{% docs gainsight_call_to_action__cta_gsid_url %}
+Link to the CTA in Gainsight
+{% enddocs %}
 
 {% docs gainsight_task__task_type %}
 Value selected for the Task type
@@ -78,12 +80,18 @@ Value selected for the Task priority
 Value selected for the Task status
 {% enddocs %}
 
-
-
 {% docs gainsight_success_plan__success_plan_type %}
 Value selected for the Success Plan type
 {% enddocs %}
 
 {% docs gainsight_success_plan__success_plan_status %}
 Value selected for the Success Plan status
+{% enddocs %}
+
+{% docs gainsight_success_plan__success_current_status %}
+Current status of Success Plan i.e. the next non-complete CTA which is due for that success plan 
+{% enddocs %}
+
+{% docs gainsight_success_plan__success_plan_url %}
+Link to Success Plan
 {% enddocs %}

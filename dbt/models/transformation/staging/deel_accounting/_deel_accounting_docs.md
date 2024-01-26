@@ -1,9 +1,9 @@
 # stg_deel_accounting__integrations
 
 {% docs stg_deel_accounting__integrations %}
-**Data Owner:** Kadir Senkaya, Connectivity & Fintech
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID:** C05BE04PLTF  
-**DEV Owner:** Integrations
+**DEV Owner:** Integrations  
 **Model description:** This table returns integrations with third-party accounting tools. One row for each integration.  
 _tmp in the naming indicates temporary. Once the old models are deprecated, and downstream models will be updated by this model, the model will be renamed.
 {% enddocs %}
@@ -31,10 +31,10 @@ Settings of the integration in JSON.
 #  stg_deel_accounting__resources
 
 {% docs stg_deel_accounting__resources %}
-**Data Owner:** Kadir Senkaya, Connectivity & Fintech
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID:** C05BE04PLTF  
-**DEV Owner:** Integrations
-**Model description:** Model description: This table returns resource sync attempts against integrations. One row for each resource.  
+**DEV Owner:** Integrations  
+**Model description:** This table returns resource sync attempts against integrations. One row for each resource.  
 _tmp in the naming indicates temporary. Once the old models are deprecated, and downstream models will be updated by this model, the model will be renamed.
 {% enddocs %}
 
@@ -64,5 +64,27 @@ Flag whether the invoice was synced.
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__is_error %}
-Flag whether the resource didn't sync or had error.
+Flag whether the sync attempt failed with an error.  
+Note that sync failures might occur without an error, if certain configurations (like email or employee name) aren't set by the client.
+{% enddocs %}
+
+# stg_deel_accounting__bills
+
+{% docs stg_deel_accounting__bills %}
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID:** C05BE04PLTF  
+**DEV Owner:** Integrations  
+**Model description:** This table returns invoice sync attempts for some accounting integrations. Should be only used for `xero` integration.
+{% enddocs %}
+
+{% docs stg_deel_accounting__bills__is_error %}
+Flag whether the sync attempt failed.
+{% enddocs %}
+
+{% docs stg_deel_accounting__bills__sync_resource_type %}
+The type of resource associated with sync attempt e.g. `bill`
+{% enddocs %}
+
+{% docs stg_deel_accounting__bills__sync_attempt_status %}
+The status of the sync attempt e.g. `failed`, `succeeded`, `pending` etc.
 {% enddocs %}

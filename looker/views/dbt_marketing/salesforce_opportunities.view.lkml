@@ -28,6 +28,21 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE" ;;
   }
 
+  dimension_group: first_invoice {
+    type: time
+    description: "Date of the opportunity's first invoice, according to Salesforce"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_INVOICE_DATE" ;;
+  }
+
   dimension_group: opportunity_created {
     type: time
     timeframes: [
@@ -193,6 +208,12 @@ view: salesforce_opportunities {
   dimension: opportunity_lead_source {
     type: string
     sql: ${TABLE}."OPPORTUNITY_LEAD_SOURCE" ;;
+  }
+
+  dimension: qualifying_source_category {
+    description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
+    type: string
+    sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
   }
 
   dimension: lost_reason {
@@ -897,6 +918,7 @@ view: salesforce_opportunities {
       opportunity_name,
       opportunity_type,
       opportunity_lead_source,
+      qualifying_source_category,
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,

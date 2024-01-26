@@ -33,6 +33,8 @@ include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_workbench/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
+include: "../views/dbt_contracts/base/*.view.lkml"
+include: "../views/dbt_contracts/refined/*.view.lkml"
 
 
 access_grant: can_access_pii_data {
@@ -87,10 +89,10 @@ explore: client_activity {
     relationship: many_to_one
   }
 
-  join: active_clients_30d {
-    from: active_clients_30d
+  join: active_clients {
+    from: active_clients
     relationship: many_to_one
-    sql_on: ${client_activity.day_date} = ${active_clients_30d.date} ;;
+    sql_on: ${client_activity.day_date} = ${active_clients.date} ;;
   }
 }
 
@@ -1606,6 +1608,10 @@ explore: prepaid_billing_client_contracts {
 
 explore: fact_paygroup_invoices {
   label: "Paygroup Invoices"
+}
+
+explore: contract_movements_monthly {
+  label: ">> Contract movements"
 }
 
 explore: dim_shareholders {

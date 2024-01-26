@@ -3,11 +3,11 @@ version: 2
 models:
   - name: fact_deel_engine_rules
     description: |
-      Data Owner: Charlie Verrell, EOR Data team
+      Data Owner: Joao Ducatti, Payroll
       
-      Slack Channel ID: C05C6K760TA      
+      Slack Channel ID: C05BGTUMZ9Q      
 
-      DEV Owner: Deel Enginer and EOR Contract Management Dev
+      DEV Owner: Deel Engineer and EOR Contract Management Dev
 
       This fact model is for analytics consumption regarding deel engine rules
 
@@ -62,3 +62,95 @@ models:
       - name: code
         description: |
           {{ doc("stg_deel_engine__rule_types__code") }}
+
+      - name: is_latest_version
+        description: |
+          {{ doc("fact_deel_engine_rules__is_latest_version") }}
+
+      - name: is_migrated_to_engine
+        description: |
+          {{ doc("fact_deel_engine_rules__is_migrated_to_engine") }}
+
+      - name: version
+        description: |
+          {{ doc("fact_deel_engine_rules__version") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("fact_deel_engine_rules__activated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("fact_deel_engine_rules__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_engine_rules__created_at") }}
+
+      - name: effective_at
+        description: |
+          {{ doc("fact_deel_engine_rules__effective_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_deel_engine_rules__updated_at") }}
+
+  - name: fact_deel_engine_rule_outputs
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Fact model with records of deel engine rule outputs
+
+    columns:
+      - name: rule_output_id
+        description: |
+            {{ doc("fact_deel_engine_rule_outputs__rule_output_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: definition_id
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__definition_id") }}
+
+      - name: rule_id
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__rule_id") }}
+
+      - name: type_id
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__type_id") }}
+
+      - name: is_currency
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__is_currency") }}
+
+      - name: is_overridable
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__is_overridable") }}
+
+      - name: is_required
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__is_required") }}
+
+      - name: rule_output_definition_label
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__rule_output_definition_label") }}
+
+      - name: rule_output_definition_name
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__rule_output_definition_name") }}
+
+      - name: rule_output_value
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__rule_output_value") }}
+
+      - name: rule_output_created_at
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__rule_output_created_at") }}
+
+      - name: rule_output_updated_at
+        description: |
+          {{ doc("fact_deel_engine_rule_outputs__rule_output_updated_at") }}
