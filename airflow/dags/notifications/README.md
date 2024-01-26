@@ -16,7 +16,7 @@ To create an alert, update `data/airflow/dags/notifications/slack_alerts_config.
   message: 'OMG! Okay, its happening, everybody stay calm!'
   query_path: alert_queries/test_1.sql
 ```
-name - For each alert, an Airflow dag is created with this name. To keep all alert dags together and at the bottom of the dags list, all slack alerts dag have the prefix `z_alert_{some_integer}` added to the dag name. This name should be unique in this file.
+name - For each alert, an Airflow dag is created with this name. To keep all alert dags together and at the bottom of the dags list, all slack alerts dag have the prefix `z_alert_{some_integer}` added to the dag name. This name should be unique in this file. This prefix will be added on the name you provide.
 
 owner - your name. Useful if we need to reach out to you and to identify your dags on Airflow UI. 
 
