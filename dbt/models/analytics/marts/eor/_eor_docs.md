@@ -1981,6 +1981,38 @@ Date when the termination was last updated
 Contract update date
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_healthcare_benefit_offered %}
+Flag (T/F) indicating if healthcare benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_life_benefit_offered %}
+Flag (T/F) indicating if life insurance benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_pension_benefit_offered %}
+Flag (T/F) indicating if pension benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_meal_voucher_benefit_offered %}
+Flag (T/F) indicating if meal voucher benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_healthcare_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a healthcare benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_life_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a life insurance benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_pension_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a pension benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_meal_voucher_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
