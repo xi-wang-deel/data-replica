@@ -722,6 +722,174 @@ view: +dim_eor_contracts {
     drill_fields: [detail*]
   }
 
+  measure: count_healthcare_benefit_offered {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_healthcare_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts with healthcare benefit offered"
+  }
+
+  measure: count_pension_benefit_offered {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_pension_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts with pension benefit offered"
+  }
+
+  measure: count_life_benefit_offered {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_life_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts with life insurance benefit offered"
+  }
+
+  measure: count_meal_voucher_benefit_offered {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_meal_voucher_benefit_offered
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts with meal voucher benefit offered"
+  }
+
+  measure: count_healthcare_benefit_enrolled {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_enrolled_to_healthcare_benefit
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts enrolled to healthcare benefit"
+  }
+
+  measure: count_pension_benefit_enrolled {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_enrolled_to_pension_benefit
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts enrolled to pension benefit"
+  }
+
+  measure: count_life_benefit_enrolled {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_enrolled_to_life_benefit
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts enrolled to life insurance benefit"
+  }
+
+  measure: count_meal_voucher_benefit_enrolled {
+    type: count
+    group_label: "Benefit measures"
+    filters: {
+      field: is_enrolled_to_meal_voucher_benefit
+      value: "yes"
+    }
+    drill_fields: [detail*]
+    description: "Count EOR contracts enrolled to meal voucher benefit"
+  }
+
+  measure: pct_healthcare_benefit_offered {
+    type: number
+    label: "% Contracts with healthcare offered"
+    group_label: "Benefit measures"
+    sql: ${count_healthcare_benefit_offered} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts with healthcare benefit offered out of all EOR contracts"
+  }
+
+  measure: pct_pension_benefit_offered {
+    type: number
+    label: "% Contracts with pension offered"
+    group_label: "Benefit measures"
+    sql: ${count_pension_benefit_offered} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts with pension benefit offered out of all EOR contracts"
+  }
+
+  measure: pct_life_benefit_offered {
+    type: number
+    label: "% Contracts with life insurance offered"
+    group_label: "Benefit measures"
+    sql: ${count_life_benefit_offered} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts with life insurance benefit offered out of all EOR contracts"
+  }
+
+  measure: pct_meal_voucher_benefit_offered {
+    type: number
+    label: "% Contracts with meal voucher offered"
+    group_label: "Benefit measures"
+    sql: ${count_meal_voucher_benefit_offered} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts with meal voucher benefit offered out of all EOR contracts"
+  }
+
+  measure: pct_healthcare_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to healthcare"
+    group_label: "Benefit measures"
+    sql: ${count_healthcare_benefit_enrolled} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts enrolled to healthcare benefit out of all EOR contracts"
+  }
+
+  measure: pct_pension_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to pension"
+    group_label: "Benefit measures"
+    sql: ${count_pension_benefit_enrolled} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts enrolled to pension benefit out of all EOR contracts"
+  }
+
+  measure: pct_life_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to life insurance"
+    group_label: "Benefit measures"
+    sql: ${count_life_benefit_enrolled} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts enrolled to life insurance benefit out of all EOR contracts"
+  }
+
+  measure: pct_meal_voucher_benefit_enrolled {
+    type: number
+    label: "% Contracts enrolled to meal voucher"
+    group_label: "Benefit measures"
+    sql: ${count_meal_voucher_benefit_enrolled} / ${count};;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+    description: "% of EOR contracts enrolled to meal voucher benefit out of all EOR contracts"
+  }
+
   measure: sum_nonoptional_missing_contract_requirements {
     type: sum
     sql: ${total_non_optional_missing_files};;
