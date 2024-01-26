@@ -39,7 +39,7 @@
   owner: Leo
   type: send_query_results
   schedule_interval: '0 1 * * *'
-  channel: C06E8Q1SF1R # C05LP08MY2E
+  channel: C05LP08MY2E
   message: |
     These contracts have been created today, meeting the following criteria: 
       - annual salary / contract rate greater than $300k USD
