@@ -163,6 +163,14 @@ explore: gross_to_net_payroll_reports {
     relationship: many_to_many
     sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
   }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+    fields: [dim_gp_entities.is_soft_gp_enabled]
+  }
 }
 
 explore: fact_payslips {
@@ -670,5 +678,12 @@ explore: rpt_pcc_by_payroll_cycle {
     relationship: many_to_one
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+}
+
+explore: fact_gp_customer_deliverables {
+  label: "Global Payroll Customer Deliverables"
+  view_label: "» GP Documents"
+  description: "Explore with detailed information for all payroll customer deliverables for each country and entity"
 
 }

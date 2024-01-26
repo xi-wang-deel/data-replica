@@ -97,6 +97,99 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel__partition_date") }}
 
+    - name: salesforce_users
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+      
+        Slack Channel ID: C04SEHYPA85
+        
+        View on top of salesforce_users_daily, can be joined in if we just want to get the latest record for each user
+
+      columns:
+        - name: user_id
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_id") }}
+
+        - name: name
+          description: | 
+            {{ doc("int_salesforce_users_daily__name") }}
+
+        - name: email
+          description: | 
+            {{ doc("int_salesforce_users_daily__email") }}
+
+        - name: title
+          description: | 
+            {{ doc("int_salesforce_users_daily__title") }}
+
+        - name: country
+          description: | 
+            {{ doc("int_salesforce_users_daily__country") }}
+
+        - name: region
+          description: | 
+            {{ doc("int_salesforce_users_daily__region") }}
+
+        - name: sub_region
+          description: | 
+            {{ doc("int_salesforce_users_daily__sub_region") }}
+
+        - name: region_tier
+          description: | 
+            {{ doc("int_salesforce_users_daily__region_tier") }}
+
+        - name: deel_department
+          description: | 
+            {{ doc("int_salesforce_users_daily__deel_department") }}
+
+        - name: sub_department
+          description: | 
+            {{ doc("int_salesforce_users_daily__sub_department") }}
+
+        - name: segment
+          description: | 
+            {{ doc("int_salesforce_users_daily__segment") }}
+
+        - name: team
+          description: | 
+            {{ doc("int_salesforce_users_daily__team") }}
+
+        - name: sales_lead
+          description: | 
+            {{ doc("int_salesforce_users_daily__sales_lead") }}
+
+        - name: manager
+          description: | 
+            {{ doc("int_salesforce_users_daily__manager") }}
+
+        - name: role
+          description: | 
+            {{ doc("int_salesforce_users_daily__role") }}
+
+        - name: seniority_level
+          description: | 
+            {{ doc("int_salesforce_users_daily__seniority_level") }}
+
+        - name: products
+          description: | 
+            {{ doc("int_salesforce_users_daily__products") }}
+
+        - name: is_manager
+          description: | 
+            {{ doc("int_salesforce_users_daily__is_manager") }}
+
+        - name: created_at
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_created_at") }}
+
+        - name: last_modified_at
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_last_modified_at") }}
+
+        - name: manager_name
+          description: | 
+            {{ doc("salesforce_users__manager_name") }}
+
     - name: salesforce_accounts
       description: |
         Data Owner: Petter Premberg, Revenue & Growth
@@ -274,7 +367,10 @@ models:
         - name: line_item_last_modified_at
           description: |
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}
-    
+
+        - name: first_invoice_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}   
 
     - name: salesforce_opportunities
       description: |
@@ -306,6 +402,10 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__is_won") }}
 
+        - name: is_no_show
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__is_no_show") }}
+
         - name: opportunity_name
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
@@ -325,6 +425,10 @@ models:
         - name: lost_sub_reason
           description: |
             {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+        - name: loss_stage
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__loss_stage") }}
 
         - name: opportunity_lead_source
           description: |
@@ -387,6 +491,9 @@ models:
           description: |
             {{ doc("salesforce_opportunities__opportunity_sdr_owner_id_opportunity_creation") }}
 
+        - name: first_invoice_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}  
 
     - name: tmp_salesforce_activities
       description: |

@@ -1684,8 +1684,16 @@ view: tickets{
     group_label: "CX hygiene dimensions"
     type: string
     sql: ${TABLE}.incident_comment ;;
-    description: "Hygiene Field to monitor incident comennets - Owner: Anamarija Tkalec"
+    description: "Hygiene Field to monitor incident comennts - Owner: Anamarija Tkalec"
   }
+
+  dimension: choose_the_stakeholder {
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.choose_the_stakeholder ;;
+    description: "Hygiene Field to monitor stakeholder linked to the incident - Owner: Simone Jiao"
+  }
+
 
   dimension: what_action_is_required_from_payroll {
     label: "What action is required from Payroll?"
@@ -1867,7 +1875,8 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_L3" >= 1 ;;
-    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX'"
+    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX', 'escalate_to_kyc',
+                        'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal'"
   }
 
   dimension: is_norah {
@@ -1977,7 +1986,7 @@ view: tickets{
   dimension: agent_csat_score {
     group_label: "CX CSAT"
     type: number
-    sql: ${TABLE}.custom_agent_csat_score ;;
+    sql: ${TABLE}.cx_csat_score ;;
     description: "Score given by customer to agent"
   }
 
@@ -2013,18 +2022,11 @@ view: tickets{
     group_label: "CX CSAT"
     type: number
     sql: case
-            when ${TABLE}.custom_agent_csat_score in ('1','2') then 'Negative'
-            when ${TABLE}.custom_agent_csat_score in ('3') then 'Neutral'
-            when ${TABLE}.custom_agent_csat_score in ('4','5') then 'Positive'
+            when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
+            when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
+            when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
             end;;
     description: "Defines Negative, Neutral & Positive Categories for CSAT"
-  }
-
-  dimension: deel_cs_csat_score {
-    group_label: "CX CSAT"
-    type: number
-    sql: ${TABLE}.custom_deel_cs_csat_score ;;
-    description: "Indicates deel internal CSAT score"
   }
 
   dimension: csat_reason {
@@ -2032,13 +2034,6 @@ view: tickets{
     type: string
     sql: ${TABLE}.custom_csat_reason ;;
     description: "Indicates reason behind CSAT score"
-  }
-
-  dimension: agent_empathy_score {
-    group_label: "CX CSAT"
-    type: number
-    sql: ${TABLE}.custom_agent_empathy_score ;;
-    description: "Indicates deel agent empathy score"
   }
 
   dimension: agent_resolution {
@@ -2142,7 +2137,7 @@ view: tickets{
   }
 
   dimension_group: cx_csat_inserted_at {
-    label: "CSAT Inserted at"
+    label: "CX CSAT Inserted at"
     group_label: "CX CSAT"
     type: time
     datatype: timestamp
@@ -2166,36 +2161,59 @@ view: tickets{
 
   ###### HRX CSAT ########
 
-  dimension: hrx_csat_score {
-    group_label: "HRX dimensions"
+  dimension: l3_csat_score {
+    group_label: "L3 CSAT"
     type: number
-    sql: ${TABLE}.hrx_csat_score ;;
-    description: "HRX CSAT Score"
+    sql: ${TABLE}.l3_csat_score ;;
+    description: "L3 CSAT Score"
   }
 
-  dimension: hrx_agent_csat_score_categories {
-    group_label: "HRX dimensions"
+  dimension: l3_agent_csat_score_categories {
+    group_label: "L3 CSAT"
     type: string
     sql: case
-            when ${hrx_csat_score} in ('1','2') then 'Negative'
-            when ${hrx_csat_score} in ('3') then 'Neutral'
-            when ${hrx_csat_score} in ('4','5') then 'Positive'
+            when ${l3_csat_score} in ('1','2') then 'Negative'
+            when ${l3_csat_score} in ('3') then 'Neutral'
+            when ${l3_csat_score} in ('4','5') then 'Positive'
             end;;
-    description: "HRX CSAT Categories: Negative, Neutral & Positive"
+    description: "L3 CSAT Categories: Negative, Neutral & Positive"
   }
 
   dimension: hrx_csat_agent_name {
-    group_label: "HRX dimensions"
+    group_label: "L3 CSAT"
     type: string
     sql: ${TABLE}.hrx_csat_agent_name ;;
-    description: "Agent who received the HRX CSAT score"
+    description: "Agent who received the L3 CSAT score"
   }
 
-  dimension: hrx_csat_follow_up_answer {
-    group_label: "HRX dimensions"
+  dimension: l3_csat_follow_up_answer {
+    group_label: "L3 CSAT"
     type: string
-    sql: ${TABLE}.hrx_csat_follow_up_answer ;;
-    description: "HRX CSAT followup answer score"
+    sql: ${TABLE}.l3_csat_follow_up_answer ;;
+    description: "L3 CSAT followup answer score"
+  }
+
+  dimension_group: l3_csat_inserted_at {
+    label: "L3 CSAT Inserted at"
+    group_label: "L3 CSAT"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.l3_csat__inserted_at ;;
+    description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
   }
 
   ##############

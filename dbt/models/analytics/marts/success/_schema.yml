@@ -1292,6 +1292,10 @@ models:
         description: |
           {{ doc("gainsight_call_to_action__cta_status") }}                  
 
+      - name: cta_gsid_url
+        description: |
+          {{ doc("gainsight_call_to_action__cta_gsid_url") }}   
+
       - name: age
         description: |
           {{ doc("stg_gainsight_deel__call_to_action__age") }}
@@ -1509,6 +1513,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__status_id") }}
 
+      - name: entity_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_id") }}
+
       - name: success_plan_id
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_id") }}
@@ -1520,9 +1528,21 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_type_id") }}
 
+      - name: current_status
+        description: |
+          {{ doc("gainsight_success_plan__success_current_status") }}
+
       - name: success_plan_status
         description: |
           {{ doc("gainsight_success_plan__success_plan_status") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_name") }}
+
+      - name: success_plan_url
+        description: |
+          {{ doc("gainsight_success_plan__success_plan_url") }}
 
       - name: success_plan_type
         description: |
@@ -1540,6 +1560,26 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_won_objective_count") }}
 
+      - name: employees_onboarded_gp
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_gp") }} 
+
+      - name: employees_onboarded_eor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_eor") }}   
+
+      - name: employees_onboarded_hris
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_hris") }}   
+
+      - name: employees_onboarded_ic
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_ic") }}   
+
+      - name: percent_complete
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}   
+
       - name: is_overdue
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
@@ -1556,6 +1596,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
 
+      - name: success_plan_country
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_country") }}
+
       - name: total_objective_count
         description: |
           {{ doc("stg_gainsight_deel__success_plan__total_objective_count") }}
@@ -1567,6 +1611,14 @@ models:
       - name: created_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: actual_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__actual_go_live_date") }}
+
+      - name: planned_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__planned_go_live_date") }}
 
       - name: due_date
         description: |

@@ -74,7 +74,7 @@ with final as (
         pdf,
         attachment,
         contractor_signature,
-        data['additionalInfo']['gender']::string as gender,
+        lower(data['additionalInfo']['gender']::string) as gender,
         data['additionalInfo']['nrn']::string as national_register_number,
         case
             when termination_notice_days = 0 then '1. 0'

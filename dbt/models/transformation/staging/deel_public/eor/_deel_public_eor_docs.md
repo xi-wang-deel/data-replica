@@ -584,6 +584,10 @@ Flag indicating if employee onboarding is delayed.
 Flag indicating if early invoicing is enabled for the EOR contract. Flag is enabled at an organization-level.
 {% enddocs %}
 
+{% docs deel_public_eor_contracts__is_consultant_contract %}
+Determines whether EOR is employed by Deel to provide consultancy services to the client.
+{% enddocs %}
+
 # stg_deel_public__eor_sow_qes
 
 {% docs stg_deel_public__eor_sow_qes__qes_db_id %}

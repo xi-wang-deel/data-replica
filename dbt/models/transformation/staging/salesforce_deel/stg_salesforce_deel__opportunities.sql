@@ -49,9 +49,11 @@ with final as (
         main_value_c as main_value,
         what_are_their_main_challenges_c as main_challenge,
         qualifying_source_category_c as qualifying_source_category,
+        stage_of_opportunity_loss_c as loss_stage,
 
         -- Booleans
         is_won,
+        no_show_c as is_no_show,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,

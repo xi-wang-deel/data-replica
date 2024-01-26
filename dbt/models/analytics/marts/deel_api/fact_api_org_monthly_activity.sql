@@ -4,19 +4,19 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_api',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 -- active orgs using API per month
 with active_orgs_api_monthly as (
 
     select distinct
-        activity_month,
+        date_trunc('month', activity_date) as activity_month,
         organization_id,
         is_org_monthly_active as is_org_actively_using_api
 
     from {{ ref('fact_api_org_daily_activity') }}
-    where is_org_monthly_active
+
 ),
 
 all_months as (

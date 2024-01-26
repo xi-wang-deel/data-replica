@@ -51,4 +51,3 @@ select
 
 from {{ source('deel_public', 'dpaagreements') }}
 where _fivetran_deleted = 'false' and deletedat is null
-

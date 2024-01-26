@@ -1,4 +1,4 @@
--- stg_gainsight_deel__user.sql
+-- stg_gainsight_deel__user
 
 {{
   config(
@@ -25,6 +25,7 @@ with final as (
         segment_gc as segment,
         department_gc as department,
         sub_department_gc as sub_department,
+        calendar_link_gc as calendar_link,
 
         -- Booleans
         is_active_user,
@@ -39,7 +40,11 @@ with final as (
         _fivetran_synced
 
     from {{ source('gainsight_customer_success', 'user') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and is_active_user = true
+        and email not in ('revops.ps@deel.com', 'success@deel.com') -- remove users that are not associated with an individual CS user
+    qualify row_number() over (partition by email order by created_at desc) = 1 -- ensure only latest record per user is retrieved
 )
 
 select *

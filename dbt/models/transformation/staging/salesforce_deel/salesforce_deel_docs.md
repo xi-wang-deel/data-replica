@@ -229,6 +229,11 @@ Same as stage_name, but with an integer before stage name to know the chronologi
 True if stage_name is 'Closed Won'
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__is_no_show %}
+True if there has ever been a no show status on a meeting related to the opportunity (matched to the "No Show" tickbox 
+on opportunity level in Salesforce)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__num_expected_ic %}
 The number of ICs expected for the opportunity
 {% enddocs %}
@@ -283,6 +288,10 @@ Lead source of the partner generating the opportunity
 - Pipeline
 - Best Case
 - Commit
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__loss_stage %}
+The stage the opportunity was in before it was lost
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_created_at %}
@@ -467,6 +476,10 @@ The time when the line item was created
 
 {% docs stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at %}
 The last time the line item was modified
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__first_invoice_date %}
+The date of the first invoice for each line item 
 {% enddocs %}
 
 # stg_salesforce_deel_events / stg_salesforce_deel_tasks

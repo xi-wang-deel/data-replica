@@ -143,6 +143,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."HAS_ACTIVE_PAYROLL_EVENTS" ;;
   }
 
+  dimension: has_customer_deliverable_document {
+    group_label: "GP Features"
+    description: "YES if the entity has at least one document uploaded through the feature payroll customer deliverables"
+    type: yesno
+    sql: ${TABLE}."HAS_CUSTOMER_DELIVERABLE_DOCUMENT" ;;
+  }
+
   dimension: number_chart_account {
     hidden: yes
     group_label: "Entity Information"
@@ -171,6 +178,7 @@ view: dim_gp_entities {
     type: number
     sql: ${time_since_first_payroll_cycle_days}/30 ;;
   }
+
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"
@@ -322,22 +330,10 @@ view: dim_gp_entities {
 
 
   measure: count {
+    label: "Count Entities"
+    group_label: "Count metrics"
     description: "Count of total entities"
     type: count
     drill_fields: [legal_entity_name]
-  }
-
-  measure: average_time_since_first_payroll_cycle_days {
-    description: "Average time since first payroll cycle generated"
-    type: average
-    value_format_name: decimal_1
-    sql: DATEDIFF(day, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE());;
-  }
-
-  measure: average_time_since_first_payroll_cycle_months {
-    description: "Average time since first payroll cycle generated"
-    type: average
-    value_format_name: decimal_1
-    sql: ${time_since_first_payroll_cycle_days}/30;;
   }
 }

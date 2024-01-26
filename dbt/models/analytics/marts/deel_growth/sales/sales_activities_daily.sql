@@ -1,7 +1,7 @@
 -- sales_activities_daily.sql
 
 {{ config(
-    schema = 'marketing',
+    schema = 'sales',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     tags = ['salesforce']
@@ -15,7 +15,7 @@
     ('Proposal \ Negotiation', 'proposal_negotiation'), ('Mutual Agreement', 'mutual_agreement')] %}
 
 with opportunities as (
-    select * from {{ ref('int_salesforce_opportunities') }}
+    select * from {{ ref('salesforce_opportunities') }}
 ),
 
 opportunity_line_items as (
@@ -49,7 +49,7 @@ date_user_spine as (
 opportunities_created as (
     select
         opportunity_created_at::date as activity_date,
-        opportunity_owner_id as owner_id,
+        opportunity_owner_id_opportunity_creation as owner_id,
         count(*) as num_opportunities_created
     from opportunities
     group by 1, 2
@@ -72,8 +72,11 @@ opportunities_closed as (
         opportunity_owner_id as owner_id,
         count(case when stage_name = 'Closed Won' then 1 end) as num_opportunities_closed_won,
         count(case when stage_name = 'Closed Lost' then 1 end) as num_opportunities_closed_lost,
-        sum(closed_won_arr_forecast) as closed_won_arr_forecast,
-        sum(closed_lost_arr_forecast) as closed_lost_arr_forecast,
+        count(distinct account_id) as num_accounts_closed_won,
+        count(*) as num_opportunities_due_to_close,
+        sum(closed_won_arr_forecast) as arr_closed_won,
+        sum(closed_lost_arr_forecast) as arr_closed_lost,
+        sum(pipeline_arr_open) as arr_pipeline_not_closed,
         sum(realized_revenue) as realized_revenue
     from opportunities
     group by 1, 2
@@ -82,31 +85,45 @@ opportunities_closed as (
 -- Get quantity and total price by product code
 line_items_aggregated as (
     select
-        opportunities.closed_won_date as activity_date,
+        opportunities.opportunity_close_date as activity_date,
         opportunities.opportunity_owner_id as owner_id,
         {% for product in product_codes %}
             sum(case
-                when opportunity_line_items.product_code = '{{ product.0 }}'
-                    then opportunity_line_items.line_item_quantity
-            end) as {{ product.1 }}_quantity,
-            sum(case
-                when opportunity_line_items.product_code = '{{ product.0 }}'
+                when
+                    opportunity_line_items.product_code = '{{ product.0 }}'
+                    and opportunities.stage_name not in ('Closed Won', 'Closed Lost')
                     then
                         opportunity_line_items.line_item_unit_price
                         * opportunity_line_items.line_item_quantity
-            end) as {{ product.1 }}_total_price,
+            end * 12) as {{ product.1 }}_arr_pipeline_not_closed,
         {% endfor %}
         sum(case
-            when opportunity_line_items.product_code like 'PEO-%'
-                then opportunity_line_items.line_item_quantity
-        end) as peo_quantity,
-        sum(case
-            when opportunity_line_items.product_code like 'PEO-%'
+            when
+                opportunity_line_items.product_code like 'PEO-%'
+                and opportunities.stage_name not in ('Closed Won', 'Closed Lost')
                 then
                     opportunity_line_items.line_item_unit_price
                     * opportunity_line_items.line_item_quantity
-        end) as peo_total_price
+        end * 12) as peo_arr_pipeline_not_closed,
 
+        {% for product in product_codes %}
+            sum(case
+                when
+                    opportunity_line_items.product_code = '{{ product.0 }}'
+                    and opportunities.stage_name = 'Closed Won'
+                    then
+                        opportunity_line_items.line_item_unit_price
+                        * opportunity_line_items.line_item_quantity
+            end * 12) as {{ product.1 }}_arr_closed_won,
+        {% endfor %}
+        sum(case
+            when
+                opportunity_line_items.product_code like 'PEO-%'
+                and opportunities.stage_name = 'Closed Won'
+                then
+                    opportunity_line_items.line_item_unit_price
+                    * opportunity_line_items.line_item_quantity
+        end * 12) as peo_arr_closed_won
     from
         opportunity_line_items
         inner join opportunities
@@ -169,13 +186,14 @@ final as (
 
         -- Opportunity Actions
         coalesce(opportunities_created.num_opportunities_created, 0) as num_opportunities_created,
-        coalesce(opportunities_sales_qualified.num_opportunities_sales_qualified, 0) as num_opportunities_sales_qualified,
+        coalesce(opportunities_sales_qualified.num_opportunities_sales_qualified, 0
+        ) as num_opportunities_sales_qualified,
         coalesce(opportunities_closed.num_opportunities_closed_won, 0) as num_opportunities_closed_won,
         coalesce(opportunities_closed.num_opportunities_closed_lost, 0) as num_opportunities_closed_lost,
 
         -- Revenue
-        coalesce(opportunities_closed.closed_won_arr_forecast, 0) as closed_won_arr_forecast,
-        coalesce(opportunities_closed.closed_lost_arr_forecast, 0) as closed_lost_arr_forecast,
+        coalesce(opportunities_closed.arr_closed_won, 0) as arr_closed_won,
+        coalesce(opportunities_closed.arr_closed_lost, 0) as arr_closed_lost,
         coalesce(opportunities_closed.realized_revenue, 0) as realized_revenue,
 
         -- Pipeline
@@ -192,12 +210,13 @@ final as (
 
         -- Line Items
         {% for product in product_codes %}
-            coalesce(line_items_aggregated.{{ product.1 }}_quantity, 0) as {{ product.1 }}_quantity,
-            coalesce(line_items_aggregated.{{ product.1 }}_total_price, 0) as {{ product.1 }}_total_price,
+            coalesce(line_items_aggregated.{{ product.1 }}_arr_pipeline_not_closed, 0)
+                as {{ product.1 }}_arr_pipeline_not_closed,
+            coalesce(line_items_aggregated.{{ product.1 }}_arr_closed_won, 0) as {{ product.1 }}_arr_closed_won,
         {% endfor %}
 
-        coalesce(line_items_aggregated.peo_quantity, 0) as peo_quantity,
-        coalesce(line_items_aggregated.peo_total_price, 0) as peo_total_price
+        coalesce(line_items_aggregated.peo_arr_pipeline_not_closed, 0) as peo_arr_pipeline_not_closed,
+        coalesce(line_items_aggregated.peo_arr_closed_won, 0) as peo_arr_closed_won
 
     from
         date_user_spine

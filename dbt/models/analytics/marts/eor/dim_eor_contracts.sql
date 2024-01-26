@@ -253,6 +253,7 @@ last_contractor_changes as (
 final as (
     select
         ec.*,
+        aco.ammendments_count,
 
         -- int_contracts fields
         c.is_active_now,
@@ -294,15 +295,15 @@ final as (
                           except=['team_id', 'organization_id'],
                                   relation_alias = 'team', prefix = 'TEAM_') }},
 
-        -- Deposit Fields
-        depo.currency as deposit_currency,
+        -- I9 Fields
         {{ dbt_utils.star(from=ref('stg_deel_public__i9_sections_1'),
                           except=['contract_id'],
                                   relation_alias = 'i9_1', prefix = 'I9_SECTIONS_1_') }},
         {{ dbt_utils.star(from=ref('stg_deel_public__i9_sections_2'),
                           except=['contract_id'],
                                   relation_alias = 'i9_2', prefix = 'I9_SECTIONS_2_') }},
-        -- I9 Fields
+        -- Deposit Fields
+        depo.currency as deposit_currency,
         {{ dbt_utils.star(from=ref('int_master_eor_deposits'),
                           except=['eor_contract_id', 'contract_id', 'currency'],
                                   relation_alias = 'depo') }},
@@ -315,10 +316,11 @@ final as (
 
         -- Termination fields
         t.eor_contract_id is not null as has_termination_details,
-        iff(t.status in ('AWAITING_REFUND', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as termination_is_in_progress,
-        iff(t.status in ('COMPLETED'), 1, 0) as termination_is_completed,
-        iff(t.created_at < ec.end_of_probation_period, true, false) as termination_has_requested_during_probation_period,
-        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id'],
+        iff(t.status in ('AWAITING_REFUND', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as is_termination_in_progress,
+        iff(t.status in ('COMPLETED'), 1, 0) as is_termination_completed,
+        iff(t.created_at < ec.end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
+        convert_timezone(ec.timezone, t.desired_end_date) as requested_termination_timezone,
+        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
 
         -- To consider: Should we add organization-level fields?

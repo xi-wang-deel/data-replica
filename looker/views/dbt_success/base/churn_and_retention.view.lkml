@@ -168,6 +168,13 @@ view: churn_and_retention {
     sql: ${TABLE}."HAS_WORK_VISA_CONTRACT" ;;
   }
 
+  dimension: has_benefits {
+    group_label: "Contract Dimensions"
+    description: "Boolean that displays if a the contract has benefits associated."
+    type: yesno
+    sql: ${TABLE}."HAS_BENEFITS" ;;
+  }
+
   dimension: is_org_first_month {
     group_label: "Organization Dimensions"
     description: "Boolean that displays if a month is the first month an organization generated revenue."

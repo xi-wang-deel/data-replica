@@ -5,6 +5,7 @@ include: "../views/dbt/dim_country.view.lkml"
 include: "../views/dbt_postgres_rds/dim_user.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_marketing/base/*.view.lkml"
 include: "../views/dbt_marketing/refined/*.view.lkml"
 include: "../views/dbt_sales/dim_salesforce_user.view.lkml"
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
@@ -275,6 +276,21 @@ explore: salesforce_opportunity_line_items {
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id}
       and ${opportunity_owner_current.partition_date} = ${opportunity_owner_current.max_partition_date};;
+  }
+}
+
+explore: sales_activities_daily {
+  hidden: yes
+  join: salesforce_users_daily {
+    view_label: "Owner"
+    relationship: one_to_one
+    sql_on: ${sales_activities_daily.owner_id} = ${salesforce_users_daily.user_id}
+      and ${sales_activities_daily.activity_date} = ${salesforce_users_daily.partition_date} ;;
+  }
+  join: sales_attainment_quotas {
+    relationship: one_to_one
+    sql_on: ${sales_activities_daily.owner_id} = ${sales_attainment_quotas.user_id}
+      and ${sales_activities_daily.activity_date} = ${sales_attainment_quotas.quota_date} ;;
   }
 }
 

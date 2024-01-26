@@ -10,6 +10,7 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
+include: "../views/dbt_product/deel_ai/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
@@ -966,7 +967,7 @@ explore: tax_form_summaries {
   join: contracts {
     from: fact_contracts
     type: left_outer
-    fields: [contracts.is_shielded]
+    fields: [contracts.is_shielded, contracts.csm, contracts.csm_email]
     relationship: many_to_one
     sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
   }
@@ -1038,6 +1039,13 @@ explore: contract {
       type:  left_outer
       relationship: one_to_many
       sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+    }
+
+    join: rpt_platform_product_adoption {
+      view_label: "SP Product Adoption"
+      type:  left_outer
+      relationship: one_to_many
+      sql_on:  ${dim_organization.organization_id} = ${rpt_platform_product_adoption.organization_id};;
     }
 
   join: dim_profile {
@@ -1166,7 +1174,7 @@ explore: contract {
 
   join: fact_background_checks {
     view_label: "VER BGC"
-    type: left_outer
+    type: full_outer
     sql_on: ${contract.contract_id} = ${fact_background_checks.contract_id} ;;
     relationship: one_to_one
   }
@@ -1265,6 +1273,13 @@ explore: contract_doc {
       relationship: one_to_many
     }
 
+    join: dim_profile_document_submissions {
+      view_label: "DOC Profile Submissions"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${dim_profile_document_submissions.profile_id} ;;
+      relationship: one_to_many
+    }
+
       join: fact_gp_employments_activity {
         view_label: "DOC GP Employments Activity"
         type: left_outer
@@ -1302,6 +1317,11 @@ explore: fact_deel_ai_users_activity {
     view_label: "Deel AI Users Activity"
 }
 
+explore: fact_deel_ai_conversations {
+  label: "Deel AI conversations"
+  view_label: "Deel AI conversations"
+  description: "This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations"
+}
 
 # VALUE FORMATS
 

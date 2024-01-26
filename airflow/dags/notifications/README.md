@@ -1,0 +1,43 @@
+# Slack alerts 
+This framework enables data folks to create and own slack alerts. It depends on inputs captured in a `.yaml` file. 
+Currently, there are two types of slack alerts. 
+
+- `send_query_results` - this runs the query and sends the results of a query to the given channel in `.csv` format. It will always send the results when it runs. 
+- `send_if_true` - this expects a query that returns a boolean and fires the alert if the results are true and does nothing if the query returns false.
+
+## alert config
+To create an alert, update `data/airflow/dags/notifications/slack_alerts_config.yaml` with your alert parameters. Below is an example of a slack alert parameters.
+```
+- name: test_1
+  owner: Martin
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: U0665F70PL0
+  message: 'OMG! Okay, its happening, everybody stay calm!'
+  query_path: alert_queries/test_1.sql
+```
+name - For each alert, an Airflow dag is created with this name. To keep all alert dags together and at the bottom of the dags list, all slack alerts dag have the prefix `z_alert_{some_integer}` added to the dag name. This name should be unique in this file.
+
+owner - your name. Useful if we need to reach out to you and to identify your dags on Airflow UI. 
+
+type - A valid slack alert type. See types above.
+
+schedule_interval - This is the schedule interval to run the dag in cron syntax. We recommend using `@hourly`, `@daily`, `@weekly`, `@monthly` or refer to [cron guru](https://crontab.guru/) for a more specific schedule.
+
+channel - This is the channel ID where you want to send the alert. If you are still testing, use your slack ID.
+
+message - The message to be sent to the channel. If you have a long or multiline message, you can write it as
+```  
+  message: |
+    OMG! Okay, its happening, everybody stay calm!
+    What's the procedure?
+    Everybody stay calm!
+
+```
+
+query_path - the query path of the query to be executed which we expect to be in the alert_queries folder. 
+
+## optional fields
+We currently have one optional field in the config
+
+dbt_command - a dbt command to be run before the alert is executed.

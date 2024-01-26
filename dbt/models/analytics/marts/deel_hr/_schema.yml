@@ -475,6 +475,11 @@ models:
         description: |
           {{ doc("int_deel_hr_hris_profiles__is_equity_enabled_eor_profile") }}
 
-      - name: equity_source
+      - name: has_manual_equity
         description: |
-          {{ doc("stg_deel_public__equities__source") }}
+          {{ doc("int_deel_hr_hris_profiles__has_manual_equity") }}
+
+      - name: has_equity_from_carta
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__has_equity_from_carta") }}
+

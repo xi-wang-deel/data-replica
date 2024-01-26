@@ -134,3 +134,35 @@ models:
       - name: time_spent_on_approval_or_rejection
         description: |
           {{ doc("int_platform_admin_role_requests__time_spent_on_approval_or_rejection") }}
+
+  - name: int_profile_document_submissions
+    description:  |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+      A table which contains document submissions for eor, client, ic and gp profiles
+
+    columns:
+      - name: profile_document_submissions_id
+        description: |
+          {{ doc("int_profile_document_submissions__profile_document_submissions_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("int_profile_document_submissions__profile_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("int_profile_document_submissions__file_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_profile_document_submissions__profile_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_profile_document_submissions__created_at") }}

@@ -21,7 +21,9 @@ select
     cc.answer,
     cc.status,
     cc.feedback,
+    cc.feedback_group,
     cc.gpt_type,
+    cc.ai_type,
     c.user_type,
     -- Numerics
     cc.feedback_score,
@@ -34,10 +36,14 @@ select
     -- Booleans
     cc.is_reviewed,
     cc.is_answered,
+    cc.is_advanced,
+    cc.is_cached,
     -- Dates
     -- Timestamps
     cc.feedback_opened_at,
-    coalesce(cc.created_at, c.created_at) as created_at
+    coalesce(cc.created_at, c.created_at) as created_at,
+    cc.slack_message_sent_at
+
 from {{ ref('stg_deel_wiki__conversations') }} as c
     inner join {{ ref('stg_deel_wiki__conversation_content') }} as cc
         on c.conversation_id = cc.conversation_id

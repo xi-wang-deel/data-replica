@@ -17,7 +17,7 @@ with integrations as (
 organizations as (
 
     select
-        organization_id,
+        organization_id::varchar as organization_id,
         organization_uuid
     from {{ ref('stg_deel_public__organizations') }}
 
@@ -38,12 +38,13 @@ final as (
     select
         -- IDs
         integration_base_id,
-        integration_uuid,
+        integration_id,
         organization_uuid,
         organization_id,
 
         -- Strings
         integration_name,
+        integration_category,
         integration_built_by,
 
         -- Booleans

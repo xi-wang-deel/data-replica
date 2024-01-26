@@ -69,9 +69,9 @@ models:
         description: |
           {{ doc("global_payroll_rpt_prm_workload__count_zd_sla_tpt_breaches") }}
 
-      - name: avg_hrx_csat_score_positive
+      - name: avg_l3_csat_score_positive
         description: |
-          {{ doc("global_payroll_rpt_prm_workload__avg_hrx_csat_score_positive") }}
+          {{ doc("global_payroll_rpt_prm_workload__avg_l3_csat_score_positive") }}
 
       - name: is_l2_country_pods
         description: |

@@ -21,10 +21,7 @@ services:
         environment:
             - LOAD_EX=n
             - EXECUTOR=Local
-            - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres:5432/airflow # this is to make the airflow cli to work (sqllite too old error)
-            - DBT_PROFILES_DIR=/usr/local/deel_user_files
-            - DBT_PROJECT_DIR=/usr/local/airflow/dbt
-            - DBT_TARGET_PATH=/usr/local/airflow/dbt/target
+            - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres:5432/airflow # this is to make the airflow cli to work (sqllite too old error           
         logging:
             options:
                 max-size: 10m

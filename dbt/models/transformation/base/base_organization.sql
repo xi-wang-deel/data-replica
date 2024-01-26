@@ -379,6 +379,8 @@ final as (
         pa.is_deel_shield_enabled,
         equity.has_equity,
         org.is_eor_early_invoice_enabled,
+        org.is_hris_gender_field_enabled,
+        org.is_hris_ethnicity_field_enabled,
 
         -- Dates
         iff(

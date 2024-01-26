@@ -11,6 +11,10 @@ view: deel_mobility_visa_applications {
   dimension: visa_application_id {
     type: string
     sql: ${TABLE}."VISA_APPLICATION_ID" ;;
+    link: {
+      label: "Internal Website Link"
+      url: "https://admin.deel.network/mobility/visa-applications/{{ value }}"
+    }
     label: "Visa Application ID"
   }
 

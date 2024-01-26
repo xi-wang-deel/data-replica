@@ -135,3 +135,7 @@ Rank of cycle per employee in ascending order
 {% docs int_deel_time_tracking__weekdays_in_cycle %}
 Number of weekdays in a given cycle
 {% enddocs %}
+
+{% docs int_deel_time_tracking__deel_time_tracking_id %}
+unique key
+{% enddocs %}

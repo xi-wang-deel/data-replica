@@ -516,6 +516,10 @@ Sub department of the GS user
 Job title of the GS user
 {% enddocs %}
 
+{% docs stg_gainsight_deel__user__calendar_link %}
+Calendar link for the GS user, most often on format: https://cal.com/NAME/15min
+{% enddocs %}
+
 {% docs stg_gainsight_deel__user__created_at %}
 Timestamp of creation for the GS user
 {% enddocs %}
@@ -552,6 +556,10 @@ GS User ID for the user that owns the success plan
 GS status ID associated with the success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__entity_id %}
+Entity number
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__success_plan_id %}
 GS unique ID for the success plan object
 {% enddocs %}
@@ -572,6 +580,26 @@ The number of Tasks that are closed in a success plan (Closed tasks from all obj
 The number of objectives of status Closed Won in a success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_gp %}
+Number of GP employees onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_eor %}
+Number of EOR employees onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_hris %}
+Number of HRIS direct workers onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_ic %}
+Number of ICs onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__percent_complete %}
+Percentage of project completion
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
 Flag that indicates whether a success plan is past the due date (True/False).
 {% enddocs %}
@@ -588,6 +616,14 @@ The number of Tasks currently in an ‘Open’ state in a success plan (Open tas
 Name of the success plan in Gainsight
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__success_plan_country %}
+Country of onboarding project for the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__entity_name %}
+Entity name
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__total_objective_count %}
 The total number of objectives in a success plan (Open Objective count + Closed Lost Objective Count + Closed Won Objective Count).
 {% enddocs %}
@@ -598,6 +634,14 @@ Timestamp of creation for the success plan
 
 {% docs stg_gainsight_deel__success_plan__created_date %}
 Creation date of the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__actual_go_live_date %}
+Actual go live date of success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__planned_go_live_date %}
+Planned go live date of success plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__due_date %}

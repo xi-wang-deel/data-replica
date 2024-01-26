@@ -1,0 +1,93 @@
+view: contractor_balances_daily {
+  sql_table_name: dbt_finance.contractor_balances_daily ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HENRIQUE_MIYAMOTO' ;;
+## Created date: 01/19/24;;
+## Updated date: 01/19/24;;
+## Description:'Mart table for tracking contractor balances daily. Each row is the contractors end of day balance';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: contractor_balances_daily_id {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}.contractor_balances_daily_id ;;
+    description: "Unique key for model"
+  }
+
+  dimension: profile_id {
+    type: number
+    sql: ${TABLE}.profile_id ;;
+    description: "Contractor profile ID"
+  }
+
+  dimension: balance_eod_usd {
+    type: number
+    sql: ${TABLE}.balance_eod_usd ;;
+    value_format_name: currency_value_format
+    description: "Contractor balance at the end of day"
+  }
+
+  dimension: is_deel_internal {
+    type: yesno
+    sql: ${TABLE}.is_deel_internal ;;
+    description: "Boolean to flag if contractor_profile_id is internal [organization_name = 'Deel HQ']          "
+  }
+
+  dimension: is_last_day_month {
+    type: yesno
+    sql: ${TABLE}.is_last_day_month ;;
+    description: "boolean, true if balance_date is last day of month"
+  }
+
+  dimension_group: balance {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.balance_date ;;
+    description: "Balance reference date"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: yes
+    type: count
+  }
+
+#}
+
+}

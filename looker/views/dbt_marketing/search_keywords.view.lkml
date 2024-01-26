@@ -42,6 +42,12 @@ view: search_keywords {
       sql: ${TABLE}."PAGE" ;;
     }
 
+  dimension: position {
+    type: number
+    sql: ${TABLE}."POSITION" ;;
+    value_format_name: decimal_2
+  }
+
     ################
     #---MEASURES---#
     ################

@@ -51,7 +51,7 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -87,13 +87,21 @@ norah_spam_tagged_or_csm as (
                     tg.tag in (
                         'escalated_to_payroll',
                         'escalated_to_employee_exp',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
                         'l2_slack_consult',
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx'
+                        'l2_escalated_to_hrx',
+                        'escalate_to_kyc',
+                        'escalate_to_emp_exp',
+                        'sent_to_exp',
+                        'escalate_to_employee_experience_l1',
+                        'escalate_to_sales',
+                        'escalate_to_csm',
+                        'sent_to_csm',
+                        'pop_request_dlocal'
                     ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
                     then 1
                 else 0
@@ -218,7 +226,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
-        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod
+        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
+        sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201
 
     from
         zd_tickets_tag as tg
@@ -275,7 +284,7 @@ tags_inserted_at as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created',-- 'jira_solved', 'jira_in_progress',
+                        'jira_escalated', 'jira_created',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -310,7 +319,7 @@ tags_inserted_at as (
         tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
             'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult',
-            'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+            'jira_escalated', 'jira_created',
             'escalated_to_mobility', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx',
             'support_internal_sla_breach',
             'escalated_to_l2_support',
@@ -359,7 +368,7 @@ first_escalated_at as (
             'escalate_to_csm',
             'sent_to_csm',
             'escalated_to_payroll',
-            'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress',
+            'jira_escalated', 'jira_created',
             'pop_request_dlocal',
             'escalated_to_mobility',
             'escalated_to_fintech',
@@ -367,7 +376,7 @@ first_escalated_at as (
             'l2_escalated_to_payroll',
             'l2_escalated_to_mobility',
             'l2_escalated_to_hrx'
-        )
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
         and tg.is_tagged = true
     group by 1
 ),
@@ -626,8 +635,6 @@ select
     t.custom_other_feedback,
     t.custom_agent_csat_followup,
     t.custom_agent_csat_score,
-    t.custom_deel_cs_csat_score,
-    t.custom_agent_empathy_score,
     t.core_ops_program,
     t.custom_timezone,
     t.was_manager_involved,
@@ -646,6 +653,7 @@ select
     t.reason_for_incident_and_action,
     t.incident_comment,
     t.what_action_is_required_from_payroll,
+    t.choose_the_stakeholder,
 
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
@@ -842,18 +850,19 @@ select
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
-            and t.custom_root_cause_support != 'other__random/spam__random/spam'
+            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever in ('L1 Support', 'L2 Support')
             and tg.tag_cx_escalated = 0
             then 'L1+L2'
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
-            and t.custom_root_cause_support != 'other__random/spam__random/spam'
+            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever not in ('L1 Support', 'L2 Support')
             and tg.tags_escalated_from_support >= 1
             then 'L3'
     end as ticket_absorbed_by,
+    leg.last_group_category_ever,
     iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,
     iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
     iff(tg.tags_smb = 0, false, true) as has_smb_tag,
@@ -975,6 +984,7 @@ from
         on t.ticket_id = fef.ticket_id
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
+where tg.tags_sunshine_error1201 = 0
 
 
 

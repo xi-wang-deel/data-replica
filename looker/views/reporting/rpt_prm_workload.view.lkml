@@ -8,11 +8,11 @@ view: rpt_prm_workload {
     description: "surrogate key generated using country name and date month"
     sql: ${TABLE}."DATE_COUNTRY_KEY" ;;
   }
-  dimension: avg_hrx_csat_score_positive {
+  dimension: avg_l3_csat_score_positive {
     type: number
     description: "Average of 4 and 5 CSAT tickets, divided by the total number of tickets"
     value_format_name: decimal_2
-    sql: ${TABLE}."AVG_HRX_CSAT_SCORE_POSITIVE" ;;
+    sql: ${TABLE}.avg_l3_csat_score_positive ;;
   }
   dimension: count_gp_active_contracts {
     type: number

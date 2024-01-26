@@ -148,7 +148,7 @@ models:
       Slack Channel ID: None
       Dev Owner: None
       
-      Table description 
+      Table description : Model to list all cases of false positive reconcilitions - transactions that are reconciled with errors
 
     columns:
       - name: false_positive_reconciliation_id

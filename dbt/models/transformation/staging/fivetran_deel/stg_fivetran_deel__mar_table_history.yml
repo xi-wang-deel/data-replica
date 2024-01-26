@@ -5,7 +5,7 @@ models:
     description: |
       Data Owner: Analytics Engineering Team
 
-      This model is for 
+      This model is for storing data coming from our fivetran_log_fivetran_platform.fivetran_platform__mar_table_history source.
 
     columns:
       - name: unique_key

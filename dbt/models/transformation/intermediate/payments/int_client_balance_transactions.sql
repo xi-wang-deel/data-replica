@@ -10,8 +10,31 @@
 }}
 
 with client_balance_transactions as (
-    select *
+    select
+        client_balance_transaction_id,
+        organization_id,
+        item_id,
+
+        client_balance_transaction_oid,
+        idempotency_key,
+        currency,
+        type,
+
+        amount,
+
+        created_at,
+        cancelled_at
     from {{ ref('stg_deel_public__client_balance_transactions') }}
+),
+
+notional_interest_daily_rates as (
+    select
+        date,
+        currency,
+        credit_base_rate::float as notional_credit_base_rate,
+        debit_base_rate::float as notional_debit_base_rate,
+        max(date) over (partition by currency) = date as is_last_rate
+    from {{ ref('stg_api__notional_interest_rates') }}
 ),
 
 conversion as (
@@ -39,6 +62,8 @@ final as (
         -- Numerics
         cbt.amount,
         div0null(cbt.amount, c.fx_rate) as amount_usd,
+        coalesce(nidr.notional_credit_base_rate, nidrm.notional_credit_base_rate) / 100 as notional_credit_base_rate,
+        coalesce(nidr.notional_debit_base_rate, nidrm.notional_debit_base_rate) / 100 as notional_debit_base_rate,
 
         -- Booleans
 
@@ -50,9 +75,19 @@ final as (
 
         -- Semi-structured data
     from client_balance_transactions as cbt
-    left join conversion as c
-        on cbt.created_at::date = c.conversion_date
-        and cbt.currency = c.to_currency
+        left join conversion as c
+            on
+                cbt.created_at::date = c.conversion_date
+                and cbt.currency = c.to_currency
+        left join notional_interest_daily_rates as nidr
+            on
+                cbt.currency = nidr.currency
+                and cbt.created_at::date = nidr.date
+        left join notional_interest_daily_rates as nidrm
+            on
+                cbt.currency = nidrm.currency
+                and cbt.created_at::date > nidrm.date
+                and nidrm.is_last_rate = true
 )
 
 select * from final

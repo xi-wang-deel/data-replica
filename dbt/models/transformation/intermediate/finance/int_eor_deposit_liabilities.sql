@@ -23,7 +23,8 @@ with deposit_paid as (
         teams.organization_id,
         o.name as organization_name,
         le.legal_entity_id,
-        le.name as entity_name
+        le.name as entity_name,
+        ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform
     from {{ ref('stg_deel_public__contract') }} as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
@@ -68,7 +69,8 @@ deposit_refund as (
         teams.organization_id,
         o.name as organization_name,
         le.legal_entity_id,
-        le.name as entity_name
+        le.name as entity_name,
+        ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform
     from {{ ref('stg_deel_public__contract') }} as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
@@ -117,6 +119,8 @@ final as (
         iff(invoice_amount > 0, 'deposit', 'refund') as transaction_type,
 
         -- booleans
+        iff(dp.is_contract_refunded_off_platform = true or dr.is_contract_refunded_off_platform = true, true, false)
+            as is_contract_refunded_off_platform,
 
         -- dates
         date_trunc(day, to_date(coalesce(dp.invoice_money_received_at, dr.credit_note_issue_date))) as transacted_date

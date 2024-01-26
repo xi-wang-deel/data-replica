@@ -42,6 +42,7 @@ final as (
         cta_type.picklist_name as cta_type,
         cta_priority.picklist_name as cta_priority,
         cta_status.picklist_name as cta_status,
+        'https://deel.eu.gainsightcloud.com/v1/ui/cockpit#/list/cta/' || cta.cta_id as cta_gsid_url,
 
         -- Numbers
         cta.days_past_due_date,

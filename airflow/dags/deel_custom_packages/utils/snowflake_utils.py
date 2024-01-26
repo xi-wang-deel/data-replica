@@ -33,6 +33,7 @@ def snowflake_connection(
             "user": snowflake_config.login,
             "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
             "private_key": pk,
+            "role": snowflake_extra["extra__snowflake__role"],
             "warehouse": warehouse,
         }
 

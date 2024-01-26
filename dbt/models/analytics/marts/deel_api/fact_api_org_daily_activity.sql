@@ -4,11 +4,11 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_api',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 -- active orgs using API per day
-
+with final as (
     select
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
@@ -21,12 +21,38 @@
         count(iff(method = 'get', request_id, null)) as count_get,
 
         -- has at least one write activity or get has >= 4 in a month is considered active
-        sum(count_post+count_patch+count_delete+count_put) OVER (partition by activity_month,organization_id) as org_monthly_write_counts,
-        sum(count_get) OVER (partition by activity_month,organization_id) as org_monthly_get_counts,
-        iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >=4, true, false) as is_org_monthly_active
+        sum(count_post + count_patch + count_delete + count_put) over (partition by activity_month, organization_id) as org_monthly_write_counts,
+        sum(count_get) over (partition by activity_month, organization_id) as org_monthly_get_counts,
+        iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >= 4, true, false) as is_org_monthly_active,
+
+        --resource info
+        array_to_string(
+            array_sort(array_unique_agg(resource) over (partition by activity_month, organization_id), true), ' , '
+        ) as monthly_unique_resource_used_array,
+
+        array_size(array_unique_agg(resource) over (partition by activity_month, organization_id)) as monthly_unique_resource_used_count
 
     from {{ ref('int_datadog_external_api_logs') }}
     where
         is_success = true
         and method in ('post', 'patch', 'delete', 'put', 'get')
-    group by 1,2,3,4
+
+    group by 1, 2, 3, 4
+)
+
+select
+    activity_date,
+    organization_id,
+    resource,
+    count_post,
+    count_patch,
+    count_delete,
+    count_put,
+    count_get,
+    org_monthly_write_counts,
+    org_monthly_get_counts,
+    is_org_monthly_active,
+    monthly_unique_resource_used_array,
+    monthly_unique_resource_used_count
+
+from final
