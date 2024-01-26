@@ -1094,7 +1094,7 @@ Reason for rejecting the quote
 Count of redline requests
 {% enddocs %}
 
-{% docs dim_eor_contracts__registered_by_icp %}
+{% docs dim_eor_contracts__is_registered_by_icp %}
 Flag indicating if registered by ICP (In-country Partner)
 {% enddocs %}
 
@@ -1461,7 +1461,7 @@ Type of the final payment (off cycle or on cycle) in the termination.
 Flag indicating whether the client has provided consent for rehiring.
 {% enddocs %}
 
-{% docs dim_eor_contracts__termination_has_requested_during_probation_period %}
+{% docs dim_eor_contracts__has_termination_requested_during_probation_period %}
 Flag indicating whether termination was requested during the probation period.
 {% enddocs %}
 
@@ -1477,11 +1477,11 @@ HRX actionable step in the termination.
 Flag indicating whether the termination is addressable.
 {% enddocs %}
 
-{% docs dim_eor_contracts__termination_is_completed %}
+{% docs dim_eor_contracts__is_termination_completed %}
 Flag indicating whether the termination process is completed.
 {% enddocs %}
 
-{% docs dim_eor_contracts__termination_is_in_progress %}
+{% docs dim_eor_contracts__is_termination_in_progress %}
 Flag indicating whether the termination process is in progress.
 {% enddocs %}
 

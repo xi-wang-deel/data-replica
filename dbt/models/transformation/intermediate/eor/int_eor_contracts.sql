@@ -309,6 +309,15 @@ time_tracking as (
 
 ),
 
+ammendments_count as (
+    select
+        ch.contract_id,
+        count(*) as ammendments_count
+    from {{ ref('fact_contract_statuses_history') }} as ch
+    where ch.is_quote_ammendment = 1
+    group by 1
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -445,21 +454,7 @@ final as (
         round(iff(c.currency ilike 'USD%', ec.signing_bonus, ec.signing_bonus / cfpa.fx_rate)) as signing_bonus_usd,
         ec.deposit_months,
         ec.refund_client_method_id,
-        ec.health_plan_id,
-        ec.health_allowance,
-        ec.health_insurance_plan_status,
-        ec.health_insurance_amount_paid,
         ec.number_of_dependents_on_plan,
-        ec.health_insurance_update_at,
-        ec.employee_selected_health_plan_id,
-        ec.health_insurance_registration_number,
-        ec.health_settings,
-        ec.health_settings['healthCoverAll']::boolean as health_setting_cover_all,
-        ec.health_settings['healthCoverDependents']::boolean as health_setting_cover_dependents,
-        ec.health_insurance_offer_status,
-        ec.health_allowance_realized,
-        ec.health_insurance_amount_realized,
-        ec.health_insurance_last_ingest_at,
         ec.has_work_visa,
         ec.quote,
         ec.is_ea_review_enabled,
@@ -535,6 +530,7 @@ final as (
         ) as salary_effective_timezone,
         iff(salary_effective_timezone < actual_start_date, actual_start_date, salary_effective_timezone) as salary_effective_at,
         ec.is_consultant_contract,
+        aco.ammendments_count,
         case
             when es.amended_items ilike '%startdate%'
                 then convert_timezone(c.timezone, es.start_date)
@@ -673,6 +669,11 @@ final as (
         ho.hiring_objective,
         ho.hiring_objective_details,
 
+        -- Update Timestamps
+        c.updated_at as contract_updated_at,
+        es.updated_at as sow_updated_at,
+        emp.updated_at as employee_profile_updated_at,
+
         -- I9 Fields
         iff(actual_start_date::date >= '2023-08-01'::date, true, false) as is_new_i9_process,
         case
@@ -772,6 +773,8 @@ final as (
             on ec.contract_id = tt.contract_id
         left join {{ ref('stg_deel_public__eor_contract_hiring_objectives') }} as ho
             on ec.eor_contract_id = ho.eor_contract_id
+        left join ammendments_count as aco
+            on ec.contract_id = aco.contract_id
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
             on ec.employee_contract_id = i9_2.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
@@ -796,8 +799,6 @@ select
     team_id,
     client_legal_entity_id,
     country_data_version_id,
-    health_plan_id,
-    employee_selected_health_plan_id,
     refund_client_method_id,
     employee_personal_id,
 
@@ -820,9 +821,6 @@ select
     first_rejection_reason,
     first_rejection_message,
     created_date_category,
-    health_insurance_plan_status,
-    health_insurance_registration_number,
-    health_insurance_offer_status,
     quote,
     ea_request_changes_reason,
     ending_type,
@@ -866,11 +864,7 @@ select
     signing_bonus,
     signing_bonus_usd,
     deposit_months,
-    health_allowance,
-    health_insurance_amount_paid,
     number_of_dependents_on_plan,
-    health_allowance_realized,
-    health_insurance_amount_realized,
     employer_cost,
     salary,
     salary_number_2dp,
@@ -901,6 +895,7 @@ select
     total_active_payslips_pending_approval,
     total_active_payslips_approved,
     redline_request_count,
+    ammendments_count,
     i9_days_left_before_deadline,
 
     -- Booleans
@@ -909,8 +904,6 @@ select
     is_definite_contract,
     is_fully_countersigned,
     has_signing_bonus,
-    health_setting_cover_all,
-    health_setting_cover_dependents,
     has_work_visa,
     is_ea_review_enabled,
     is_fx_contract,
@@ -950,6 +943,9 @@ select
     contract_effective_date,
     created_at,
     eor_contract_updated_at,
+    contract_updated_at,
+    sow_updated_at,
+    employee_profile_updated_at,
     quote_requested_at,
     start_date,
     late_start_date,
@@ -983,8 +979,6 @@ select
     employee_sign_ea_at,
     deel_countersign_ea_at,
     additional_information_reviewed_at,
-    health_insurance_update_at,
-    health_insurance_last_ingest_at,
     ea_client_reviewed_at,
     registered_by_icp_at,
     sent_to_client_at,
@@ -1005,7 +999,6 @@ select
 
 
     -- Semi Structured Data
-    health_settings,
     ending_additional_info,
     bank_info_payload
 
