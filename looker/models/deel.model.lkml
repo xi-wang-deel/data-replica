@@ -35,7 +35,8 @@ include: "../views/dbt_workbench/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_contracts/refined/*.view.lkml"
-
+include: "../views/dbt_payments/base/*.view.lkml"
+include: "../views/dbt_payments/refined/*.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data

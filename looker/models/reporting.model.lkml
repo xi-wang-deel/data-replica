@@ -7,7 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
 include: "../views/reporting/base/*.view.lkml"
-
+include: "../views/reporting/refined/*.view.lkml"
 
 
 ################
@@ -66,4 +66,9 @@ explore: rpt_deel_user_conversations {
     relationship: many_to_one
     sql_on: ${rpt_deel_user_conversations.organization_id} = ${dim_organization.organization_id} ;;
   }
+}
+
+explore: rpt_currency_balance_daily {
+  label: "Daily Currency Balance"
+  description: "The main goal of this table is to calculate projected balance revenue to assess Pay-Ins 2024 Q1 O1KR2."
 }
