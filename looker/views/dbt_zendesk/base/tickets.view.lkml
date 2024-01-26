@@ -2212,7 +2212,7 @@ view: tickets{
       day_of_month,
       month_name
     ]
-    sql: ${TABLE}.l3_csat__inserted_at ;;
+    sql: ${TABLE}.l3_csat_inserted_at ;;
     description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
   }
 
