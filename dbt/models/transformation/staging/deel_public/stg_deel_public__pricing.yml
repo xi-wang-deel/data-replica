@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_deel_public__pricing
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: 
+        
+        Staging file storing the pricing of the products of the platform
+
+    columns:
+      - name: pricing_id
+        description: |
+          {{ doc("stg_deel_public__pricing__pricing_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_public__pricing__creator_id") }}
+
+      - name: fallback_pricing_id
+        description: |
+          {{ doc("stg_deel_public__pricing__fallback_pricing_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__pricing__description") }}
+
+      - name: expires_after
+        description: |
+          {{ doc("stg_deel_public__pricing__expires_after") }}
+
+      - name: pricing_plan_fee
+        description: |
+          {{ doc("stg_deel_public__pricing__pricing_plan_fee") }}
+
+      - name: fee_type
+        description: |
+          {{ doc("stg_deel_public__pricing__fee_type") }}
+
+      - name: pricing_plan_name
+        description: |
+          {{ doc("stg_deel_public__pricing__pricing_plan_name") }}
+
+      - name: product_type
+        description: |
+          {{ doc("stg_deel_public__pricing__product_type") }}
+
+      - name: salary_fee
+        description: |
+          {{ doc("stg_deel_public__pricing__salary_fee") }}
+
+      - name: standard
+        description: |
+          {{ doc("stg_deel_public__pricing__standard") }}
+
+      - name: trial_expires_after
+        description: |
+          {{ doc("stg_deel_public__pricing__trial_expires_after") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__pricing__type") }}
+
+      - name: warranty_amount
+        description: |
+          {{ doc("stg_deel_public__pricing__warranty_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__pricing__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__pricing__updated_at") }}
