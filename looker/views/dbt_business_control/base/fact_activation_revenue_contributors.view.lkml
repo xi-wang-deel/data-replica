@@ -26,6 +26,13 @@ view: fact_activation_revenue_contributors {
   ##################
 
   #{
+  dimension: revenue_activation_key {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.revenue_activation_key ;;
+    label: "Surrogate key using date_month, contract_id and revenue stream id as to have a primary key avoiding duplicates"
+  }
+
   dimension_group: contribution {
     group_label: "Revenue Contribution Date"
     type: time
