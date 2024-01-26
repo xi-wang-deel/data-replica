@@ -160,6 +160,13 @@ view: gainsight_success_plan {
     description: "The date that the success plan actually started"
   }
 
+  dimension: closed_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.closed_date ;;
+    description: "The date that the success plan closed date"
+  }
+
   dimension: due_date {
     group_label: "Success Plan Dates"
     type: date
