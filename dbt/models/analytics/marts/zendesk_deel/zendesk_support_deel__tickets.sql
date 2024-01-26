@@ -484,6 +484,8 @@ select
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
     t.incorrect_level_raise_reason,
+    t.long_process_category,
+    t.long_process_team,
     t.ticket_absorbed_by,
     t.is_handoff_breached,
     t.is_internally_breached,

@@ -50,5 +50,21 @@ view: +dim_gp_entities {
     sql: ${TABLE}."COUNT_CUSTOMER_DELIVERABLES" ;;
   }
 
+  measure: count_entity_gp_app_feature {
+    group_label: "Count feature metrics"
+    label: "Count Entities Enabled GP App feature"
+    description: "Number of entities that allowed GP employee app access feature"
+    type: count
+    filters: [has_allowed_gp_employee_app_access: "Yes"]
+  }
+
+  measure: count_entity_gp_deliverables_feature {
+    group_label: "Count feature metrics"
+    label: "Count Entities Enabled GP Customer Deliverables"
+    description: "Number of entities that enabled GP customer deliverables feature"
+    type: count
+    filters: [is_gp_customer_deliverables_enabled: "Yes"]
+  }
+
 
 }

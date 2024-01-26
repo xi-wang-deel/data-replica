@@ -99,18 +99,6 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: health_plan_id {
-    type: number
-    sql: ${TABLE}.health_plan_id ;;
-    description: ""
-  }
-
-  dimension: employee_selected_health_plan_id {
-    type: number
-    sql: ${TABLE}.employee_selected_health_plan_id ;;
-    description: ""
-  }
-
   dimension: refund_client_method_id {
     type: number
     sql: ${TABLE}.refund_client_method_id ;;
@@ -228,24 +216,6 @@ view: dim_eor_contracts {
   dimension: created_date_category {
     type: string
     sql: ${TABLE}.created_date_category ;;
-    description: ""
-  }
-
-  dimension: health_insurance_plan_status {
-    type: string
-    sql: ${TABLE}.health_insurance_plan_status ;;
-    description: ""
-  }
-
-  dimension: health_insurance_registration_number {
-    type: string
-    sql: ${TABLE}.health_insurance_registration_number ;;
-    description: ""
-  }
-
-  dimension: health_insurance_offer_status {
-    type: string
-    sql: ${TABLE}.health_insurance_offer_status ;;
     description: ""
   }
 
@@ -492,36 +462,6 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: health_allowance {
-    type: number
-    sql: ${TABLE}.health_allowance ;;
-    description: ""
-  }
-
-  dimension: health_insurance_amount_paid {
-    type: number
-    sql: ${TABLE}.health_insurance_amount_paid ;;
-    description: ""
-  }
-
-  dimension: number_of_dependents_on_plan {
-    type: number
-    sql: ${TABLE}.number_of_dependents_on_plan ;;
-    description: ""
-  }
-
-  dimension: health_allowance_realized {
-    type: number
-    sql: ${TABLE}.health_allowance_realized ;;
-    description: ""
-  }
-
-  dimension: health_insurance_amount_realized {
-    type: number
-    sql: ${TABLE}.health_insurance_amount_realized ;;
-    description: ""
-  }
-
   dimension: employer_cost {
     type: number
     sql: ${TABLE}.employer_cost ;;
@@ -711,18 +651,6 @@ view: dim_eor_contracts {
   dimension: has_signing_bonus {
     type: yesno
     sql: ${TABLE}.has_signing_bonus ;;
-    description: ""
-  }
-
-  dimension: health_setting_cover_all {
-    type: yesno
-    sql: ${TABLE}.health_setting_cover_all ;;
-    description: ""
-  }
-
-  dimension: health_setting_cover_dependents {
-    type: yesno
-    sql: ${TABLE}.health_setting_cover_dependents ;;
     description: ""
   }
 
@@ -1341,36 +1269,6 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: health_insurance_update_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.health_insurance_update_at ;;
-    description: ""
-  }
-
-  dimension_group: health_insurance_last_ingest_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.health_insurance_last_ingest_at ;;
-    description: ""
-  }
-
   dimension_group: ea_client_reviewed_at {
     type: time
     timeframes: [
@@ -1593,12 +1491,6 @@ view: dim_eor_contracts {
       year
     ]
     sql: ${TABLE}.first_redline_requested_at ;;
-    description: ""
-  }
-
-  dimension: health_settings {
-    type: string
-    sql: ${TABLE}.health_settings ;;
     description: ""
   }
 
@@ -3195,6 +3087,8 @@ view: dim_eor_contracts {
       year
     ]
     sql: ${TABLE}.amended_start_timezone ;;
+    type: yesno
+    sql: ${TABLE}.has_termination_requested_during_probation_period ;;
     description: ""
   }
 
@@ -4110,108 +4004,6 @@ view: dim_eor_contracts {
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_current_statuses_array ;;
-    description: ""
-  }
-
-  dimension_group: health_plan_updated_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.health_plan_updated_at ;;
-    description: ""
-  }
-
-  dimension_group: health_plan_enrolled_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.health_plan_enrolled_at ;;
-    description: ""
-  }
-
-  dimension_group: employee_selected_health_plan_updated_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.employee_selected_health_plan_updated_at ;;
-    description: ""
-  }
-
-  dimension_group: employee_selected_health_plan_enrolled_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.employee_selected_health_plan_enrolled_at ;;
-    description: ""
-  }
-
-  dimension_group: first_time_healthcare_offered {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_time_healthcare_offered ;;
-    description: ""
-  }
-
-  dimension_group: first_time_healthcare_enrolled {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_time_healthcare_enrolled ;;
-    description: ""
-  }
-
-  dimension: was_healthcare_ever_offered {
-    type: yesno
-    sql: ${TABLE}.was_healthcare_ever_offered ;;
-    description: ""
-  }
-
-  dimension: was_healthcare_ever_enrolled {
-    type: yesno
-    sql: ${TABLE}.was_healthcare_ever_enrolled ;;
     description: ""
   }
 

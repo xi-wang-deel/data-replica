@@ -636,6 +636,10 @@ Timestamp of creation for the success plan
 Creation date of the success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__closed_date %}
+Date when success plan was closed
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__actual_go_live_date %}
 Actual go live date of success plan
 {% enddocs %}

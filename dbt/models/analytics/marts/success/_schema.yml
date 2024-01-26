@@ -1612,6 +1612,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__created_date") }}
 
+      - name: closed_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
+
       - name: actual_go_live_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__actual_go_live_date") }}

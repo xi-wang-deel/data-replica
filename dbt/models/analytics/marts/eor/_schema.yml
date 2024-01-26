@@ -55,21 +55,9 @@ models:
         description: |
           {{ doc("dim_eor_contracts__employee_profile_id") }}
 
-      - name: employee_selected_health_plan_id
-        description: |
-          {{ doc("dim_eor_contracts__employee_selected_health_plan_id") }}
-
       - name: eor_id
         description: |
           {{ doc("dim_eor_contracts__eor_id") }}
-
-      - name: health_insurance_amount_paid
-        description: |
-          {{ doc("dim_eor_contracts__health_insurance_amount_paid") }}
-
-      - name: health_plan_id
-        description: |
-          {{ doc("dim_eor_contracts__health_plan_id") }}
 
       - name: is_final_invoice_paid
         description: |
@@ -291,14 +279,6 @@ models:
         description: |
           {{ doc("dim_eor_contracts__first_rejection_type") }}
 
-      - name: first_time_healthcare_enrolled
-        description: |
-          {{ doc("dim_eor_contracts__first_time_healthcare_enrolled") }}
-
-      - name: first_time_healthcare_offered
-        description: |
-          {{ doc("dim_eor_contracts__first_time_healthcare_offered") }}
-
       - name: has_adjs_to_approve
         description: |
           {{ doc("dim_eor_contracts__has_adjs_to_approve") }}
@@ -347,45 +327,9 @@ models:
         description: |
           {{ doc("dim_eor_contracts__has_work_visa") }}
 
-      - name: health_allowance
-        description: |
-          {{ doc("dim_eor_contracts__health_allowance") }}
-
-      - name: health_allowance_realized
-        description: |
-          {{ doc("dim_eor_contracts__health_allowance_realized") }}
-
       - name: health_benefit
         description: |
           {{ doc("dim_eor_contracts__health_benefit") }}
-
-      - name: health_insurance_amount_realized
-        description: |
-          {{ doc("dim_eor_contracts__health_insurance_amount_realized") }}
-
-      - name: health_insurance_offer_status
-        description: |
-          {{ doc("dim_eor_contracts__health_insurance_offer_status") }}
-
-      - name: health_insurance_plan_status
-        description: |
-          {{ doc("dim_eor_contracts__health_insurance_plan_status") }}
-
-      - name: health_insurance_registration_number
-        description: |
-          {{ doc("dim_eor_contracts__health_insurance_registration_number") }}
-
-      - name: health_setting_cover_all
-        description: |
-          {{ doc("dim_eor_contracts__health_setting_cover_all") }}
-
-      - name: health_setting_cover_dependents
-        description: |
-          {{ doc("dim_eor_contracts__health_setting_cover_dependents") }}
-
-      - name: health_settings
-        description: |
-          {{ doc("dim_eor_contracts__health_settings") }}
 
       - name: holidays_type
         description: |
@@ -490,10 +434,6 @@ models:
       - name: msa_template_name
         description: |
           {{ doc("dim_eor_contracts__msa_template_name") }}
-
-      - name: number_of_dependents_on_plan
-        description: |
-          {{ doc("dim_eor_contracts__number_of_dependents_on_plan") }}
 
       - name: onboarding_active_compliance_docs_status
         description: |
@@ -1003,9 +943,9 @@ models:
         description: |
           {{ doc("dim_eor_contracts__redline_request_count") }}
 
-      - name: registered_by_icp
+      - name: is_registered_by_icp
         description: |
-          {{ doc("dim_eor_contracts__registered_by_icp") }}
+          {{ doc("dim_eor_contracts__is_registered_by_icp") }}
 
       - name: salary
         description: |
@@ -1471,9 +1411,9 @@ models:
         description: |
           {{ doc("dim_eor_contracts__termination_has_client_provided_consent_to_get_hired") }}
 
-      - name: termination_has_requested_during_probation_period
+      - name: has_termination_requested_during_probation_period
         description: |
-          {{ doc("dim_eor_contracts__termination_has_requested_during_probation_period") }}
+          {{ doc("dim_eor_contracts__has_termination_requested_during_probation_period") }}
 
       - name: termination_hours_from_request_to_unenrollment_confirmed
         description: |
@@ -1487,13 +1427,13 @@ models:
         description: |
           {{ doc("dim_eor_contracts__termination_is_addressable") }}
 
-      - name: termination_is_completed
+      - name: is_termination_completed
         description: |
-          {{ doc("dim_eor_contracts__termination_is_completed") }}
+          {{ doc("dim_eor_contracts__is_termination_completed") }}
 
-      - name: termination_is_in_progress
+      - name: is_termination_in_progress
         description: |
-          {{ doc("dim_eor_contracts__termination_is_in_progress") }}
+          {{ doc("dim_eor_contracts__is_termination_in_progress") }}
 
       - name: termination_is_migrated
         description: |
@@ -1667,14 +1607,6 @@ models:
         description: |
           {{ doc("dim_eor_contracts__variable") }}
 
-      - name: was_healthcare_ever_enrolled
-        description: |
-          {{ doc("dim_eor_contracts__was_healthcare_ever_enrolled") }}
-
-      - name: was_healthcare_ever_offered
-        description: |
-          {{ doc("dim_eor_contracts__was_healthcare_ever_offered") }}
-
       - name: was_migrated_to_gp
         description: |
           {{ doc("dim_eor_contracts__was_migrated_to_gp") }}
@@ -1719,17 +1651,9 @@ models:
         description: |
           {{ doc("dim_eor_contracts__employee_selected_health_plan_enrolled_at") }}
 
-      - name: employee_selected_health_plan_updated_at
-        description: |
-          {{ doc("dim_eor_contracts__employee_selected_health_plan_updated_at") }}
-
       - name: employee_sign_ea_at
         description: |
           {{ doc("dim_eor_contracts__employee_sign_ea_at") }}
-
-      - name: end_date
-        description: |
-          {{ doc("dim_eor_contracts__end_date") }}
 
       - name: end_date_confirmed_at
         description: |
@@ -1774,22 +1698,6 @@ models:
       - name: first_rejection_at
         description: |
           {{ doc("dim_eor_contracts__first_rejection_at") }}
-
-      - name: health_insurance_last_ingest_at
-        description: |
-          {{ doc("dim_eor_contracts__health_insurance_last_ingest_at") }}
-
-      - name: health_insurance_update_at
-        description: |
-          {{ doc("dim_eor_contracts__health_insurance_update_at") }}
-
-      - name: health_plan_enrolled_at
-        description: |
-          {{ doc("dim_eor_contracts__health_plan_enrolled_at") }}
-
-      - name: health_plan_updated_at
-        description: |
-          {{ doc("dim_eor_contracts__health_plan_updated_at") }}
 
       - name: last_onhold_note_created_at
         description: |

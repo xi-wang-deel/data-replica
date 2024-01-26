@@ -8,6 +8,10 @@ Flag whether this user was active on a given day.
 Flag whether this user was active within the last 7 days.
 {% enddocs %}
 
+{% docs fact_deel_ai_users_activity__is_active_l14_days %}
+Flag whether this user was active within the last 14 days.
+{% enddocs %}
+
 {% docs fact_deel_ai_users_activity__is_active_l30_days %}
 Flag whether this user was active within the last 30 days.
 {% enddocs %}

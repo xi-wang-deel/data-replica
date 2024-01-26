@@ -129,6 +129,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."WAS_ONBOARDED_WITH_EXISTING_PAYROLL_PROVIDER" ;;
   }
 
+  dimension: is_gp_customer_deliverables_enabled {
+    group_label: "Entity Information"
+    description: "Indicates if this entity enabled GP Customer Deliverables"
+    type: yesno
+    sql: ${TABLE}."IS_GP_CUSTOMER_DELIVERABLES_ENABLED" ;;
+  }
+
   dimension: has_allowed_gp_employee_app_access {
     group_label: "Entity Information"
     description: "Indicates if this entity enabled GP employees access to Deel App"
@@ -243,6 +250,39 @@ view: dim_gp_entities {
     ]
     sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_GENERATED_AT" AS TIMESTAMP_NTZ) ;;
   }
+
+  dimension_group: gp_employee_app_access_allowed {
+    group_label: "Feature Date Fields"
+    description: "Time when legal entity allowed GP employee app access"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_EMPLOYEE_APP_ACCESS_ALLOWED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: gp_customer_deliverables_enabled_at {
+    group_label: "Feature Date Fields"
+    description: "Time when legal entity enabled GP customer deliverables"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_CUSTOMER_DELIVERABLES_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 
   dimension_group: first_parallel_payroll_cycle_generated {
     group_label: "Date Fields"
