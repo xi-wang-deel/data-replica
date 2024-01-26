@@ -3087,8 +3087,6 @@ view: dim_eor_contracts {
       year
     ]
     sql: ${TABLE}.amended_start_timezone ;;
-    type: yesno
-    sql: ${TABLE}.has_termination_requested_during_probation_period ;;
     description: ""
   }
 
@@ -4079,6 +4077,27 @@ view: dim_eor_contracts {
   dimension: salary_number_2dp {
     type: string
     sql: ${TABLE}.salary_number_2dp ;;
+    description: ""
+  }
+
+  dimension: health_allowance {
+    type: string
+    sql: ${TABLE}.health_allowance ;;
+    description: ""
+  }
+
+  dimension_group: health_plan_enrolled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.health_plan_enrolled_at_date ;;
     description: ""
   }
 
