@@ -365,7 +365,7 @@ explore: fact_integration_sync_attempts {
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt.
   Note that sync_attempt_id is not unique, due to combining two upstream sources having ID as increment number. Consider counting on pk field when distinct count is needed."
 
-  from: fact_accounting_integrations_monthly_activity
+  from: fact_integration_sync_attempts
   join: organization {
     from: dim_organization
     type: left_outer
