@@ -10,7 +10,7 @@ view: fact_integration_sync_attempts {
   ## Owner:'MARCO_MONG' ;;
   ## Created date:01/25/24;;
   ## Updated date:01/25/24;;
-  ## Description:'This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt. Note that sync_attempt_id is not unique, due to combining two upstream sources having ID as increment number. Consider counting on pk field when distinct count is needed.';;
+  ## Description:'This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt. ';;
 
   #}
 
