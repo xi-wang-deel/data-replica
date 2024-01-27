@@ -121,7 +121,6 @@ models:
 
       - name: team_role_latest
         description: |
-          {{ doc("deel_public__organization_profiles__role") }}
           {{ doc("deel_public__organization_profiles__team_role_latest") }}
 
       - name: org_role_latest
