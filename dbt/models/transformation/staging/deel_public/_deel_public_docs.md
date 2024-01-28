@@ -7179,7 +7179,7 @@ Type of the product that the pricing applies, like EOR, CONTRACTOR, etc
 ""
 {% enddocs %}
 
-{% docs stg_deel_public__pricing__standard %}
+{% docs stg_deel_public__pricing__is_standard %}
 ""
 {% enddocs %}
 

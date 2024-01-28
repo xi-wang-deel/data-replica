@@ -53,9 +53,9 @@ models:
         description: |
           {{ doc("stg_deel_public__pricing__salary_fee") }}
 
-      - name: standard
+      - name: is_standard
         description: |
-          {{ doc("stg_deel_public__pricing__standard") }}
+          {{ doc("stg_deel_public__pricing__is_standard") }}
 
       - name: trial_expires_after
         description: |

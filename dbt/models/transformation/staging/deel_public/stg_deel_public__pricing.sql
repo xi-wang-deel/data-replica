@@ -17,7 +17,6 @@ with final as (
 
 
         -- Strings
-        standard,
         description,
         fee_type,
         type,
@@ -32,6 +31,7 @@ with final as (
         warranty_amount,
 
         -- Booleans
+        standard as is_standard,
         -- Dates
 
         -- Timestamps
