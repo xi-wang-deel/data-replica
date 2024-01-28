@@ -7,7 +7,7 @@ models:
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner:
 
-      Staging model to store the fees for a breakpoint based pricing
+        Staging model to store the fees for a breakpoint based pricing
 
     columns:
       - name: pricing_breakpoint_id
