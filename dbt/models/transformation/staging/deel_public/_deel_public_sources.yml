@@ -251,5 +251,6 @@ sources:
       - name: eor_contract_hiring_objectives
       - name: pricing
       - name: pricing_gp
+      - name: pricing_applied
 
 
