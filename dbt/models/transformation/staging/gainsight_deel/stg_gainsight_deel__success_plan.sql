@@ -44,6 +44,7 @@ with final as (
         start_date::date as start_date,
         due_date::date as due_date,
         created_date::date as created_date,
+        closed_date::date as closed_date,
         actual_go_live_date_gc::date as actual_go_live_date,
         planned_go_live_date_gc::date as planned_go_live_date,
 

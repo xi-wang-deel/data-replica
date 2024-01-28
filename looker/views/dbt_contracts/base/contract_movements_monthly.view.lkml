@@ -132,7 +132,7 @@ view: contract_movements_monthly {
   }
 
   dimension: avg_monthly_revenue_change_usd {
-    type: string
+    type: number
     group_label: "Contract movement metrics"
     sql: ${TABLE}.avg_monthly_revenue_change_usd ;;
     description: "Avg difference between the avg monthly revenue of the previous and the next contracts."

@@ -4836,6 +4836,13 @@ view: +tickets {
     value_format_name: duration_days
   }
 
+  dimension: hours_from_last_agent_comment_or_update_to_now {
+    type: number
+    sql: datediff(minute, coalesce(${last_agent_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
+    description: "Time in hours from last agent comment or update to now."
+    value_format_name: duration_hours
+  }
+
   ############################### CX Reporting Filters for Specific Dashes #######################################################
 
   parameter: date_selector {

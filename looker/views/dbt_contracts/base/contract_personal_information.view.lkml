@@ -53,6 +53,12 @@ view: contract_personal_information {
     sql: ${TABLE}.last_name  ;;
   }
 
+  dimension: bank_information_full_name {
+    description:"Full name of worker from bank details"
+    type: string
+    sql: ${TABLE}.bank_information_full_name  ;;
+  }
+
   dimension: gender {
     description:"Gender of worker"
     type: string
@@ -66,15 +72,27 @@ view: contract_personal_information {
   }
 
   dimension: passport_number {
-    description:" Worker's passport number"
+    description:"Worker's passport number"
     type: string
     sql: ${TABLE}.passport_number  ;;
+  }
+
+  dimension: passport_validity_date {
+    description:"Worker's passport validity date"
+    type: date
+    sql: ${TABLE}.passport_validity_date  ;;
   }
 
   dimension: id_number {
     description: "Worker's ID number"
     type: string
     sql: ${TABLE}.id_number  ;;
+  }
+
+  dimension: id_validity_date {
+    description:"Worker's ID validity date"
+    type: date
+    sql: ${TABLE}.id_validity_date  ;;
   }
 
   dimension: email {

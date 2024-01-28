@@ -1,12 +1,21 @@
-view: fact_treasury_missing_balances {
-  sql_table_name: "DBT_TREASURY"."FACT_TREASURY_MISSING_BALANCES"
-    ;;
+include: "/looker/views/dbt_treasury/base/fact_treasury_missing_balances.view.lkml"
+
+view: +fact_treasury_missing_balances {
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Henrique Akio
+## Created date: 2024-01-24
+## Updated date: 2024-01-24
 
 
-  ################
-  #---  SETS  ---#
-  ################
+##################
+#---PARAMETERS---#
+##################
 
+#{
   set: detail {
     fields: [
       balance_creation_status,
@@ -20,29 +29,22 @@ view: fact_treasury_missing_balances {
       has_missing_balance
     ]
   }
+#}
 
-  ######################
-  #---  dimensions  ---#
-  ######################
+############
+#---SETS---#
+############
 
-  dimension: balance_creation_status {
-    type: string
-    description: "describes when balance was added relative to the actual date of occurrence"
-    sql: ${TABLE}."BALANCE_CREATION_STATUS" ;;
-  }
+#{
+#}
 
-  dimension: balance_creation_status_agg {
-    type: string
-    description: "string which captures health of balances added one day after they occur"
-    sql: ${TABLE}."BALANCE_CREATION_STATUS_AGG" ;;
-  }
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
 
-  dimension: balance_id {
-    type: number
-    group_label: "IDs"
-    description: "Unique treasury balance identifier for each balance record"
-    sql: ${TABLE}."BALANCE_ID" ;;
-  }
+#{
+
+  dimension: balance_creation_status {}
 
   dimension: balance_id_financial_account_id_date {
     type: string
@@ -50,90 +52,6 @@ view: fact_treasury_missing_balances {
     primary_key: yes
     hidden: yes
     sql: concat(coalesce(${balance_id},0), coalesce(${financial_account_id},0), ${delayed_date}) ;;
-  }
-
-  dimension: balance_usd {
-    type: number
-    description: "Balance amout in USD"
-    sql: ${TABLE}."USD_BALANCE" ;;
-  }
-
-  dimension: creator_type {
-    type: string
-    description: "String that identifies if the transaction was created by a admin or system"
-    sql: ${TABLE}."CREATOR_TYPE" ;;
-  }
-
-  dimension: currency {
-    type: string
-    description: "Balance Currency"
-    sql: ${TABLE}."CURRENCY" ;;
-  }
-
-  dimension_group: delayed {
-    type: time
-    description: "Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables. Requested 7 days delayed"
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."DELAYED_DATE" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: ref {
-    type: time
-    description: "Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables"
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."REF_DATE" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: first_system_creator_type_at {
-    type: time
-    description: "First date the financial_account_id had a creator_type = 'System'"
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."FIRST_SYSTEM_CREATOR_TYPE_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: financial_account_id {
-    type: number
-    group_label: "IDs"
-    description: "Unique identifier of each TMS financial account"
-    sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
-  }
-
-  dimension: has_system_creator_type {
-    type: yesno
-    group_label: "Booleans"
-    description: "boolean flag which indicates if a financial account had a creator_type = 'System'"
-    sql: ${TABLE}."HAS_SYSTEM_CREATOR_TYPE" ;;
-  }
-
-  dimension: has_missing_balance {
-    type: yesno
-    group_label: "Booleans"
-    description: "Boolean flag which incates if the Financial account + date had a balance"
-    sql: ${TABLE}."HAS_MISSING_BALANCE" ;;
   }
 
   dimension: diff_ref_date_and_current_date{
@@ -144,6 +62,13 @@ view: fact_treasury_missing_balances {
     sql: datediff(day, ${ref_date}, current_date()) ;;
   }
 
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
   measure: count {
     type: count_distinct
     sql: ${balance_id_financial_account_id_date} ;;
@@ -164,7 +89,7 @@ view: fact_treasury_missing_balances {
     group_label: "Count of balances"
     description: "Count of missing or late balances"
     sql: iff(${balance_creation_status} = 'missing_balance'
-            OR ${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',${balance_id_financial_account_id_date},null) ;;
+      OR ${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',${balance_id_financial_account_id_date},null) ;;
     drill_fields: [detail*]
   }
 
@@ -223,4 +148,15 @@ view: fact_treasury_missing_balances {
     sql: DIV0(${count_fin_accounts_without_system_upload},${count_distinct_financial_account_id});;
     drill_fields: [detail*]
   }
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+
+
+
 }

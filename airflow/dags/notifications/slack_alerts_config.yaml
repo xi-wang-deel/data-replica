@@ -39,7 +39,7 @@
   owner: Leo
   type: send_query_results
   schedule_interval: '0 1 * * *'
-  channel: C06E8Q1SF1R # C05LP08MY2E
+  channel: C05LP08MY2E
   message: |
     These contracts have been created today, meeting the following criteria: 
       - annual salary / contract rate greater than $300k USD
@@ -53,3 +53,36 @@
   channel: C05FR1B6220
   message: 'List of new entities (EOR/GP)'
   query_path: alert_queries/wf_new_payroll_entity_query.sql
+
+- name: dbt_worst_performers
+  owner: Trevor
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C06FPFFQKS9
+  message: |
+    See below for a list of Top 10 Longest Running Models 
+      -  Only considering the hourly DAG
+      - Averaging run-time weekly
+  query_path: alert_queries/data_platform/dbt_worst_performers.sql
+
+- name: dbt_model_freshness
+  owner: Trevor
+  type: send_query_results
+  schedule_interval: '0 */3 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    See below for Fivetran tables that have NOT refreshed in the last 3 hours 
+      - Only accounting for the Deel Connector
+      - Output is ordered by schema, table, and hours since last update in descending order
+  query_path: alert_queries/data_platform/dbt_model_freshness.sql
+
+- name: fivetran_mar_delta_over_25_perc
+  owner: Trevor
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06FPFFQKS9
+  message: |
+    See below for changes in daily volume of Fivetran MAR by table. 
+      - Only considering positive changes over 25% 
+      - Only consider tables that have a minimum of 30K MAR
+  query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql

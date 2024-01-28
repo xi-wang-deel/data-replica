@@ -268,6 +268,13 @@ org_custom_documents as (
         1
 ),
 
+client_payment_settings as (
+    select
+        organization_uuid,
+        late_payment_fee
+    from {{ ref('stg_deel_client_payments__client_payment_settings') }}
+),
+
 final as (
     select
         -- IDs
@@ -343,6 +350,7 @@ final as (
         org_custom_documents.num_custom_documents,
         org.count_eor_overdue_invoices,
         org.total_eor_overdue_invoices_amount,
+        cps.late_payment_fee as payment_settings_late_payment_fee,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -458,6 +466,8 @@ final as (
             on tc.organization_id = org.organization_id
         left join org_custom_documents
             on org.organization_id = org_custom_documents.organization_id
+        left join client_payment_settings as cps
+            on org.organization_uuid = cps.organization_uuid
 )
 
 select *

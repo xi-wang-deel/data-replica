@@ -5,8 +5,9 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_payments/*.view.lkml"
-include: "../views/dbt_treasury/*.view.lkml"  #to delete once every file is split into base/refined subfolders
-include: "../views/dbt_treasury/*/*.view.lkml"
+include: "../views/dbt_treasury/base/*.view.lkml"
+include: "../views/dbt_treasury/refined/*.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -14,6 +15,7 @@ include: "../views/dbt_treasury/*/*.view.lkml"
 explore: financial_account {
   from: dim_treasury_account
   view_label: "01. Financial Account"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/financial_account.md"
   # core (facts)
   join: rpt_treasury_financial_accounts {
     from: rpt_treasury_financial_accounts
@@ -170,72 +172,72 @@ explore: financial_account {
 }
 
 
-  explore: fact_treasury_missing_balances {
-    label: "Treasury Missing Balances"
-    view_label: "01. Treasury Missing Balances"
-    description: "Explore to calculate the volume of missing balances over time"
-    join: treasury_account {
-      from:  dim_treasury_account
-      view_label: "03. Treasury Account"
-      relationship: many_to_one
-      type: left_outer
-      sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id} ;;
-    }
-    join: treasury_account_balance_diffs {
-      from: fact_treasury_account_balance_diffs
-      view_label: "02. Treasury Account Balance Diffs"
-      relationship: one_to_one
-      type: left_outer
-      sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id}
-              and ${fact_treasury_missing_balances.ref_date} = ${treasury_account_balance_diffs.balance_at_date} ;;
-    }
-    join: legal_entity {
-      from:  dim_treasury_deel_entity
-      view_label: "04. Treasury Legal Entity"
-      relationship: many_to_one
-      type: left_outer
-      sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
-    }
-    join: treasury_financial_institution {
-      from: dim_treasury_financial_institution
-      view_label: "05. Treasury Financial Institution"
-      relationship: many_to_one
-      type: left_outer
-      sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
-    }
+explore: fact_treasury_missing_balances {
+  label: "Treasury Missing Balances"
+  view_label: "01. Treasury Missing Balances"
+  description: "Explore to calculate the volume of missing balances over time"
+  join: treasury_account {
+    from:  dim_treasury_account
+    view_label: "03. Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id} ;;
   }
+  join: treasury_account_balance_diffs {
+    from: fact_treasury_account_balance_diffs
+    view_label: "02. Treasury Account Balance Diffs"
+    relationship: one_to_one
+    type: left_outer
+    sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id}
+            and ${fact_treasury_missing_balances.ref_date} = ${treasury_account_balance_diffs.balance_at_date} ;;
+  }
+  join: legal_entity {
+    from:  dim_treasury_deel_entity
+    view_label: "04. Treasury Legal Entity"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+  }
+  join: treasury_financial_institution {
+    from: dim_treasury_financial_institution
+    view_label: "05. Treasury Financial Institution"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
+  }
+}
 
-  explore: fact_treasury_account_balance_diffs {
-    label: "Treasury Account Balance Diff"
-    view_label: "01. Treasury Account Balance Diff"
-    description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/fact_treasury_account_balance_diffs.md"
-    join: treasury_account {
-      from:  dim_treasury_account
-      view_label: "02. Treasury Account"
-      relationship: many_to_one
-      type: left_outer
-      sql_on:  ${fact_treasury_account_balance_diffs.financial_account_id} = ${treasury_account.financial_account_id} ;;
-    }
-    join: legal_entity {
-      from:  dim_treasury_deel_entity
-      view_label: "03. Treasury Entity Deel"
-      relationship: many_to_one
-      type: left_outer
-      sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
-    }
-    join: treasury_financial_institution {
-      from: dim_treasury_financial_institution
-      view_label: "04. Treasury Financial Institution"
-      relationship: many_to_one
-      type: left_outer
-      sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
-    }
+explore: fact_treasury_account_balance_diffs {
+  label: "Treasury Account Balance Diff"
+  view_label: "01. Treasury Account Balance Diff"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/fact_treasury_account_balance_diffs.md"
+  join: treasury_account {
+    from:  dim_treasury_account
+    view_label: "02. Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${fact_treasury_account_balance_diffs.financial_account_id} = ${treasury_account.financial_account_id} ;;
   }
+  join: legal_entity {
+    from:  dim_treasury_deel_entity
+    view_label: "03. Treasury Entity Deel"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+  }
+  join: treasury_financial_institution {
+    from: dim_treasury_financial_institution
+    view_label: "04. Treasury Financial Institution"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
+  }
+}
 
-  explore: rpt_false_positive_reconciliations {
-    label: "» False Positive Reconciliations"
-    description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/rpt_false_positive_reconciliations.md"
-  }
+explore: rpt_false_positive_reconciliations {
+  label: "» False Positive Reconciliations"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/rpt_false_positive_reconciliations.md"
+}
 
 #
 

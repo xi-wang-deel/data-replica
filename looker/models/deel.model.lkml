@@ -17,8 +17,8 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_treasury/*.view.lkml"
-include: "../views/dbt_treasury/*/*.view.lkml"
+include: "../views/dbt_treasury/base/*.view.lkml"
+include: "../views/dbt_treasury/refined/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
@@ -35,7 +35,8 @@ include: "../views/dbt_workbench/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_contracts/refined/*.view.lkml"
-
+include: "../views/dbt_payments/base/*.view.lkml"
+include: "../views/dbt_payments/refined/*.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data

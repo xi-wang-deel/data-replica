@@ -21,17 +21,15 @@ view: +fact_activation_revenue_contributors {
   ##################
 
   #{
-  # TODO: reintroduce count once primary key is set
-  # measure: count_revenue_contributors {
-  #   type: count
-  #   sql: ${contract_id} ;;
-  #   filters: [
-  #     is_revenue_contributor: "yes"
-  #   ]
-  #   description: "Number of revenue contributors"
-  #   value_format_name: decimal_0
-  #   drill_fields: [drill_details*]
-  # }
+  measure: count_revenue_contributors {
+    type: count
+    filters: [
+      is_revenue_contributor: "yes"
+    ]
+    description: "Number of revenue contributors (based on contract ID and revenue stream ID). Allows counting of duplicate contract IDs if the contract has multiple revenue streams."
+    value_format_name: decimal_0
+    drill_fields: [drill_details*]
+  }
 
   measure: count_distinct_revenue_contributors {
     type: count_distinct
