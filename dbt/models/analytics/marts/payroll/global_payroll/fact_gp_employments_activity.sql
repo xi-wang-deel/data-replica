@@ -18,6 +18,8 @@ with dim_date as (
     -- so ver que agora a flag is parallel nao tem nulo e portanto a soma de true + false = total
     -- corrigindo assim o dashboard
     -- qc and delta: https://docs.google.com/spreadsheets/d/11rqffhmQzAklOFOZ-1wWC5MSK2na-qd6uN5K2T4HTVY/edit#gid=1763979872
+    -- looker com problemas: per country https://deel.cloud.looker.com/explore/payroll/fact_gp_employments_activity?qid=a17EBZiK07U1JG2y6QfPxc&origin_space=3571&toggle=vis
+    -- per parallel flag: https://deel.cloud.looker.com/explore/payroll/fact_gp_employments_activity?qid=S0ux7AF1x9ia13TVHRk0ij&origin_space=3571&toggle=vis
 gp_employments as (
     select
         employment.employment_id,
