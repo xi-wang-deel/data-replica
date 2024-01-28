@@ -19,8 +19,8 @@ with final as (
         contracts_count::varchar as contracts_count,
 
         -- Numerics
-        fee_starter,
-        fee_leaver,
+        coalesce(fee_starter, fee) as fee_starter,
+        coalesce(fee_leaver, fee) as fee_leaver,
         fee,
 
         -- Booleans
