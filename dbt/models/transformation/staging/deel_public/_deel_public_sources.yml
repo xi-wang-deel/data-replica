@@ -252,5 +252,6 @@ sources:
       - name: pricing
       - name: pricing_gp
       - name: pricing_applied
+      - name: pricing_breakpoint
 
 
