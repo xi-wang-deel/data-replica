@@ -596,6 +596,10 @@ Number of HRIS direct workers onboarded
 Number of ICs onboarded
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_shield %}
+Number of Shields onboarded
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__percent_complete %}
 Percentage of project completion
 {% enddocs %}
