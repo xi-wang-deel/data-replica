@@ -48,6 +48,7 @@ with final as (
         compliance_docs_review_lead_time,
         additional_info_review_lead_time,
         ea_signing_lead_time,
+        one_off_payment_buffer,
 
         -- Booleans
         is_change_request_limited_to_vacations,
