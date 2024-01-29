@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: stg_deel_public__pricing_gp
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner:
+
+        Staging file Store fees related to global payroll pricing
+
+    columns:
+      - name: pricing_gp_id
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__pricing_gp_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: pricing_id
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__pricing_id") }}
+
+      - name: advance_repayment_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__advance_repayment_fee_per_employee") }}
+
+      - name: assistance_creating_branch_fee_per_branch
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__assistance_creating_branch_fee_per_branch") }}
+
+      - name: assistance_legal_control_fee_per_hour
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__assistance_legal_control_fee_per_hour") }}
+
+      - name: assistance_opening_bank_account_fee_per_account
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__assistance_opening_bank_account_fee_per_account") }}
+
+      - name: china_iit_declaration_fee_per_declaration
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__china_iit_declaration_fee_per_declaration") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__currency") }}
+
+      - name: electronic_safe_payslips_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__electronic_safe_payslips_fee_per_employee") }}
+
+      - name: employee_agreement_fee_per_contract
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__employee_agreement_fee_per_contract") }}
+
+      - name: eoy_report_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__eoy_report_fee_per_employee") }}
+
+      - name: exceptional_matters_fee_per_hour
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__exceptional_matters_fee_per_hour") }}
+
+      - name: funding_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__funding_fee") }}
+
+      - name: global_rerun_fee_flat
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__global_rerun_fee_flat") }}
+
+      - name: meal_voucher_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__meal_voucher_fee_per_employee") }}
+
+      - name: medical_visit_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__medical_visit_fee_per_employee") }}
+
+      - name: minimum_monthly_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__minimum_monthly_fee") }}
+
+      - name: non_automated_lodgement_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__non_automated_lodgement_fee_per_employee") }}
+
+      - name: off_cycle_fee_flat
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__off_cycle_fee_flat") }}
+
+      - name: off_cycle_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__off_cycle_fee_per_employee") }}
+
+      - name: payroll_connect_fee_min_flat
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__payroll_connect_fee_min_flat") }}
+
+      - name: payroll_connect_fee_per_employee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__payroll_connect_fee_per_employee") }}
+
+      - name: payroll_connect_setup_entity_fee_flat
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__payroll_connect_setup_entity_fee_flat") }}
+
+      - name: platform_fee_discount
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__platform_fee_discount") }}
+
+      - name: reports_fee_per_hour
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__reports_fee_per_hour") }}
+
+      - name: setup_entity_fee_flat
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__setup_entity_fee_flat") }}
+
+      - name: treasury_fee_key
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__treasury_fee_key") }}
+
+      - name: treasury_fee_price
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__treasury_fee_price") }}
+
+      - name: treasury_fee_type
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__treasury_fee_type") }}
+
+      - name: treasury_fee_breakpoints
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__treasury_fee_breakpoints") }}
+
+      - name: work_visa_fee_per_visa
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__work_visa_fee_per_visa") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__updated_at") }}
