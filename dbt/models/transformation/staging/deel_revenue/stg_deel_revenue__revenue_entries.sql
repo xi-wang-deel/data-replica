@@ -35,7 +35,12 @@ with final as (
         -- Booleans
 
         --JSON
-        metadata['organizationId'] as organization_id
+        metadata['organizationId'] as organization_id,
+        metadata['contractId'] as contract_id,
+        metadata['invoiceId'] as invoice_id,
+        metadata['teamId'] as team_id,
+        metadata['profileId'] as profile_id,
+        metadata['transactionId'] as transaction_id
 
 
     from {{ source('deel_revenue', 'revenue_entries') }}

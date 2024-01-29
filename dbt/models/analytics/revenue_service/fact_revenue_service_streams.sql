@@ -1,9 +1,9 @@
---fact_revenue_streams_product.sql
+--fact_revenue_service_streams.sql
 {{
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'revenue_product',
+    schema = 'revenue_service',
     tags = ['hourly', 'revenue']
   )
 }}
