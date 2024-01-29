@@ -1,0 +1,24 @@
+integration_category,integration_name
+ats,workable
+ats,lever
+ats,greenhouse
+ats,ashbyhq
+accounting,netsuite
+accounting,netsuite_v2
+accounting,xero
+accounting,xero_x2
+accounting,quickbooks
+accounting,sage
+calendar,calendar
+company communications,slack
+company communications,microsoft_teams
+equity,carta
+expense management,expensify
+hris,bamboohr
+hris,hibob
+hris,personio
+hris,workday
+hris,ukg
+sso,googleworkspace
+sso,jira
+sso,open_id

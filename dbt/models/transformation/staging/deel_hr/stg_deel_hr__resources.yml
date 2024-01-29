@@ -1,0 +1,91 @@
+version: 2
+
+models:
+ 
+  - name: stg_deel_hr__resources
+    description:  |
+          {{ doc("stg_deel_hr__resources") }}
+
+    columns:
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_integrations__resources__resource_uuid") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: old_resource_id
+        description: |
+          {{ doc("stg_deel_hr__resources__old_resource_id") }}
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
+
+      - name: reference
+        description: |
+          {{ doc("stg_deel_hr__resources__reference") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_hr__resources__hourly_report_id") }}
+
+      - name: employee_resource_id
+        description: |
+          {{ doc("stg_deel_hr__resources__employee_resource_id") }}
+
+      - name: time_off_ids
+        description: |
+          {{ doc("stg_deel_hr__resources__time_off_ids") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_hr__resources__type") }}
+
+      - name: message
+        description: |
+          {{ doc("stg_deel_hr__resources__message") }}
+
+      - name: provisioning_status
+        description: |
+          {{ doc("stg_deel_hr__resources__provisioning_status") }}
+
+      - name: is_synced
+        description: |
+          {{ doc("stg_deel_accounting__resources__is_synced") }}
+
+      - name: is_error
+        description: |
+          {{ doc("stg_deel_accounting__resources__is_error") }}
+
+      - name: is_provisioning_enabled
+        description: |
+          {{ doc("stg_deel_hr__resources__is_provisioning_enabled") }}
+
+      - name: is_slack_notification_synced
+        description: |
+          {{ doc("stg_deel_hr__resources__is_slack_notification_synced") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("common_fields__is_fivetran_deleted") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("common_fields__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_integrations__resources__data_json") }}

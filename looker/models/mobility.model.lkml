@@ -698,7 +698,7 @@ explore:  deel_mobility_visa_applicants {
         sql_on: ${eor_contracts_base.eor_contract_id} = ${dim_eor_contracts.eor_contract_id}
           and ${dim_eor_contracts.termination_status} != 'CANCELLED' ;;
         relationship: one_to_many
-        fields: [termination_status, termination_end_date_time]
+        fields: [termination_status, termination_end_time]
       }
 
       join: contract_hourly_report {

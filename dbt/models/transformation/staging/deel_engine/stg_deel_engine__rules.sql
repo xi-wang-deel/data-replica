@@ -18,9 +18,17 @@ with final as (
         country_code,
         currency,
         status,
+        -- Numerics
+        version,
+        -- Booleans
+        is_latest_version,
+        is_migrated_to_engine,
         -- Timestamps
         created_at,
         updated_at,
+        activated_at,
+        archived_at,
+        effective_date as effective_at,
         -- Semi-structured data
         user_types,
         region_codes,

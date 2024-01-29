@@ -1,6 +1,80 @@
 version: 2
 
 models:
+  - name: fact_background_checks
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+      
+      Core table for the Background Checks product from the verifications team
+
+    columns:
+      - name: applicant_id
+        description: |
+          {{ doc("fact_background_checks__applicant_id") }}
+
+      - name: background_check_account_id
+        description: |
+          {{ doc("fact_background_checks__background_check_account_id") }}
+
+      - name: background_check_id
+        description: |
+          {{ doc("fact_background_checks__background_check_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_background_checks__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_background_checks__contract_oid") }}
+
+      - name: invoicing_legal_entity_id
+        description: |
+          {{ doc("fact_background_checks__invoicing_legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_background_checks__organization_id") }}
+
+      - name: application_url
+        description: |
+          {{ doc("fact_background_checks__application_url") }}
+
+      - name: candidate_country
+        description: |
+          {{ doc("fact_background_checks__candidate_country") }}
+
+      - name: is_standalone
+        description: |
+          {{ doc("fact_background_checks__is_standalone") }}
+
+      - name: requested_check
+        description: |
+          {{ doc("fact_background_checks__requested_check") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_background_checks__status") }}
+
+      - name: time_since_contract_creation
+        description: |
+          {{ doc("fact_background_checks__time_since_contract_creation") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("fact_background_checks__contract_created_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_background_checks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_background_checks__updated_at") }}
+
+
   - name: dim_background_check_retention
     description: |
       Owner: Javier Diez

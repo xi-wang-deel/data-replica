@@ -50,7 +50,8 @@ select
     reported_at,
     reviewed_at,
     created_at,
-    deleted_at
+    deleted_at,
+    eor_mid_month
 
     -- Semi-structured data
 from

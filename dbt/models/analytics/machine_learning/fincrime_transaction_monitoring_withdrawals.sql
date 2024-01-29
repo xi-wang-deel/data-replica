@@ -1,0 +1,226 @@
+-- fincrime_transaction_monitoring_withdrawals.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'machine_learning',
+    tags = ['daily']
+) }}
+
+{%- set risky_withdrawal_methods = "('pay_pal', 'binance', 'coinbase')" -%}
+
+-- (7) Retrieve median withdrawal amount per withdrawer (profile_id) for weekly / month / quarterly
+-- Do for more than X amount of active contracts?
+with timelined_medians as (
+    select
+        withdrawer_profile_id,
+        date_trunc('week', created_at) as week_of_year,
+        date_trunc('month', created_at) as month_of_year,
+        date_trunc('quarter', created_at) as quarter_of_year,
+        percentile_cont(0.5) within group (order by withdrawal_amount_usd)
+            over (partition by withdrawer_profile_id, date_trunc('week', created_at))
+            as weekly_median,
+        percentile_cont(0.5) within group (order by withdrawal_amount_usd)
+            over (partition by withdrawer_profile_id, date_trunc('month', created_at))
+            as monthly_median,
+        percentile_cont(0.5) within group (order by withdrawal_amount_usd)
+            over (partition by withdrawer_profile_id, date_trunc('quarter', created_at))
+            as quarterly_median,
+        percentile_cont(0.5) within group (order by withdrawal_amount_usd) over (partition by withdrawer_profile_id) as lifetime_median
+    from
+        {{ ref('withdrawals') }}
+    where
+        created_at < dateadd(day, -30, current_timestamp())
+        and created_at >= dateadd(year, -1, current_timestamp())
+),
+
+-- first cte: removes duplicates caused by withfrawals being in the same week/month etc.
+-- second cte: group by profile id and calculate median of medians
+weekly_values as (
+    select distinct
+        withdrawer_profile_id,
+        week_of_year,
+        weekly_median
+    from
+        timelined_medians
+),
+
+weekly_medians as (
+    select
+        withdrawer_profile_id,
+        median(weekly_median) as weekly_median
+    from
+        weekly_values
+    group by
+        withdrawer_profile_id
+),
+
+monthly_values as (
+    select distinct
+        withdrawer_profile_id,
+        week_of_year,
+        monthly_median
+    from
+        timelined_medians
+),
+
+monthly_medians as (
+    select
+        withdrawer_profile_id,
+        median(monthly_median) as monthly_median
+    from
+        monthly_values
+    group by
+        withdrawer_profile_id
+),
+
+quarterly_values as (
+    select distinct
+        withdrawer_profile_id,
+        week_of_year,
+        quarterly_median
+    from
+        timelined_medians
+),
+
+quarterly_medians as (
+    select
+        withdrawer_profile_id,
+        median(quarterly_median) as quarterly_median
+    from
+        quarterly_values
+    group by
+        withdrawer_profile_id
+),
+
+lifetime_medians as (
+    select distinct
+        withdrawer_profile_id,
+        lifetime_median
+    from
+        timelined_medians
+),
+
+-- (5) Total $ amount withdrawn within 1 month exceeds 25k USD AND there were more than 3 withdrawals initiated within that time period
+grouped_withdrawals as (
+    select
+        withdrawer_profile_id,
+        count(*) as number_of_same_pair_withdrawals,
+        sum(withdrawal_amount_usd) as total_pair_withdrawal_amount_usd
+    from
+        {{ ref('withdrawals') }}
+    where
+        created_at >= dateadd(day, -30, current_timestamp())
+    group by
+        withdrawer_profile_id
+),
+
+-- (1, 3, 9) Retrieve basic information from withdrawals table
+withdrawals as (
+    select
+        withdraw.withdrawal_id,
+        withdraw.withdrawer_profile_id,
+        withdraw.payment_method,
+        withdraw.country,
+        withdraw.withdrawal_amount_usd,
+        withdraw.created_at,
+        withdraw.account_number,
+        riskscore.normalized_risk_score as contractor_risk_score,
+        grwi.number_of_same_pair_withdrawals,
+        grwi.total_pair_withdrawal_amount_usd,
+        round((withdraw.withdrawal_amount_usd - wm.weekly_median) / wm.weekly_median, 2) as amount_percentage_increase_from_weekly_median,
+        round((withdraw.withdrawal_amount_usd - mm.monthly_median) / mm.monthly_median, 2) as amount_percentage_increase_from_monthly_median,
+        round((withdraw.withdrawal_amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as amount_percentage_increase_from_quarterly_median,
+        round((withdraw.withdrawal_amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as amount_percentage_increase_from_lifetime_median
+    from
+        {{ ref('withdrawals') }} as withdraw
+        left join
+            analytics.dbt_machine_learning.fincrime_risk_scoring_contractor as riskscore
+            on withdraw.withdrawer_profile_id = riskscore.profile_id
+        left join
+            weekly_medians as wm
+            on withdraw.withdrawer_profile_id = wm.withdrawer_profile_id
+        left join
+            monthly_medians as mm
+            on withdraw.withdrawer_profile_id = mm.withdrawer_profile_id
+        left join
+            quarterly_medians as qm
+            on withdraw.withdrawer_profile_id = qm.withdrawer_profile_id
+        left join
+            lifetime_medians as lm
+            on withdraw.withdrawer_profile_id = lm.withdrawer_profile_id
+        left join
+            grouped_withdrawals as grwi
+            on withdraw.withdrawer_profile_id = grwi.withdrawer_profile_id
+    where
+        withdraw.created_at >= dateadd(day, -30, current_timestamp())
+),
+
+-- (2) Retrieve records where risky payment methods were used for the first time within the last month.
+first_time_used_risky_method as (
+    select
+        withdrawer_profile_id,
+        true as used_risky_method_first_time
+    from
+        {{ ref('withdrawals') }}
+    where
+        payment_method in {{ risky_withdrawal_methods }}
+    group by
+        withdrawer_profile_id
+    having
+        max(case when payment_method not in {{ risky_withdrawal_methods }} and created_at >= dateadd(month, -1, current_date()) then 1 else 0 end) = 0
+        and max(case when payment_method in {{ risky_withdrawal_methods }} and created_at >= dateadd(month, -1, current_date()) then 1 else 0 end) = 1
+),
+
+-- (4) Multiple Contractors Sending Withdrawals to Same Beneficiary (ACCOUNT)
+-- For beneficiary name will have to use payload in RAW.DEEL_PUBLIC.WITHDRAW_METHOD
+distinct_profile_counts as (
+    select
+        withd1.withdrawer_profile_id,
+        withd1.account_number,
+        count(distinct withd2.withdrawer_profile_id) as distinct_profile_count
+    from
+        withdrawals as withd1
+        inner join
+            withdrawals as withd2
+            on
+                withd1.account_number = withd2.account_number
+                and withd1.withdrawer_profile_id != withd2.withdrawer_profile_id
+    group by
+        withd1.withdrawer_profile_id, withd1.account_number
+),
+
+max_distinct_profiles_sharing_account_number as (
+    select
+        withdrawer_profile_id,
+        max(distinct_profile_count) as max_distinct_profiles_sharing_account_number
+    from
+        distinct_profile_counts
+    group by
+        withdrawer_profile_id
+)
+
+select
+    withd.withdrawal_id,
+    withd.withdrawer_profile_id,
+    withd.payment_method,
+    withd.withdrawal_amount_usd,
+    withd.country,
+    withd.account_number,
+    withd.contractor_risk_score,
+    withd.number_of_same_pair_withdrawals,
+    withd.total_pair_withdrawal_amount_usd,
+    withd.amount_percentage_increase_from_weekly_median,
+    withd.amount_percentage_increase_from_monthly_median,
+    withd.amount_percentage_increase_from_quarterly_median,
+    withd.amount_percentage_increase_from_lifetime_median,
+    coalesce(ftur.used_risky_method_first_time, false) as used_risky_method_first_time,
+    coalesce(mdps.max_distinct_profiles_sharing_account_number, 0) as max_distinct_profiles_sharing_account_number,
+    withd.created_at,
+    current_timestamp() as saved_at
+from
+    withdrawals as withd
+    left join first_time_used_risky_method as ftur
+        on withd.withdrawer_profile_id = ftur.withdrawer_profile_id
+    left join max_distinct_profiles_sharing_account_number as mdps
+        on withd.withdrawer_profile_id = mdps.withdrawer_profile_id

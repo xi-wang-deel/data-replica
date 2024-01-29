@@ -50,4 +50,32 @@ view: +gainsight_success_plan {
     description: "Sum of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)"
   }
 
+  measure: sum_employees_onboarded_gp {
+    group_label: "Employee Measures"
+    type: sum
+    sql: ${TABLE}.employees_onboarded_gp ;;
+    description: "Sum of GP employees onboarded"
+  }
+
+  measure: sum_employees_onboarded_eor {
+    group_label: "Employee Measures"
+    type: sum
+    sql: ${TABLE}.employees_onboarded_eor ;;
+    description: "Number of EOR employees onboarded"
+  }
+
+  measure: sum_employees_onboarded_hris {
+    group_label: "Employee Measures"
+    type: sum
+    sql: ${TABLE}.employees_onboarded_hris ;;
+    description: "Number of HRIS direct workers onboarded"
+  }
+
+  measure: sum_employees_onboarded_ics {
+    group_label: "Employee Measures"
+    type: sum
+    sql: ${TABLE}.employees_onboarded_ics ;;
+    description: "Number of ICs onboarded"
+  }
+
 }

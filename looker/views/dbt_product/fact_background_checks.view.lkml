@@ -1,102 +1,18 @@
 view: fact_background_checks {
-  sql_table_name: "DBT_PRODUCT"."FACT_BACKGROUND_CHECKS"
-    ;;
+  sql_table_name: dbt_product.fact_background_checks ;;
 
-  dimension: applicant_id {
-    type: string
-    sql: ${TABLE}."APPLICANT_ID" ;;
-  }
+##################
+#---VIEW ADMIN---#
+##################
 
-  dimension: application_url {
-    type: string
-    sql: ${TABLE}."APPLICATION_URL" ;;
-  }
+#{
 
-  dimension: background_check_account_id {
-    type: number
-    sql: ${TABLE}."BACKGROUND_CHECK_ACCOUNT_ID" ;;
-  }
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:01/23/24;;
+## Updated date:01/23/24;;
+## Description:'';;
 
-  dimension: background_check_id {
-    type: number
-    sql: ${TABLE}."BACKGROUND_CHECK_ID" ;;
-  }
-
-  dimension_group: contract_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."CONTRACT_CREATED_AT" ;;
-  }
-
-  dimension: contract_id {
-    type: string
-    sql: ${TABLE}."CONTRACT_ID" ;;
-  }
-
-  dimension: contract_oid {
-    type: string
-    sql: ${TABLE}."CONTRACT_OID" ;;
-  }
-
-  dimension_group: created_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: organization_id {
-    type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
-
-  dimension: status {
-    type: string
-    sql: ${TABLE}."STATUS" ;;
-  }
-
-  dimension: time_since_contract_creation {
-    type: string
-    sql: ${TABLE}."TIME_SINCE_CONTRACT_CREATION" ;;
-  }
-
-  dimension_group: updated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: status_grouped {
-    label: "Grouped status"
-    type: string
-    sql: case when ${status} in ('WAITING_CONTRACTOR_SIGNATURE','READY_TO_BE_REQUESTED','REQUESTED','IN_PROGRESS') then 'In Process'
-          when ${status} = 'COMPLETE' then 'Completed'
-          when ${status} = 'CANCELLED' then 'Cancelled'
-          end;;
-  }
+#}
 
 ##################
 #------SETS------#
@@ -113,17 +29,167 @@ view: fact_background_checks {
       organization_id,
       contract_id,
       contract_oid
-      ]
+    ]
   }
 
 #}
 
-##### MEASURES #####
+##################
+#---DIMENSIONS---#
+##################
 
+#{
+
+  dimension: background_check_id {
+    type: number
+    sql: ${TABLE}.background_check_id ;;
+    description: "Id for each record"
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}.contract_id ;;
+    description: "Numerical contract ID from Deel platform"
+  }
+
+  dimension_group: contract_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_created_at ;;
+    description: "timestamp for contract creation"
+  }
+
+  dimension: time_since_contract_creation {
+    type: string
+    sql: ${TABLE}.time_since_contract_creation ;;
+    description: "how long it takes from the contract creation date to the bgc creation date"
+  }
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}.contract_oid ;;
+    description: "Hashed ID for the contract, used on Deel Platform."
+  }
+
+  dimension: applicant_id {
+    type: string
+    sql: ${TABLE}.applicant_id ;;
+    description: "Related profile id for background check applicant"
+  }
+
+  dimension: background_check_account_id {
+    type: number
+    sql: ${TABLE}.background_check_account_id ;;
+    description: "TBD"
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Related id to organization table"
+  }
+
+  dimension: invoicing_legal_entity_id {
+    type: number
+    sql: ${TABLE}.invoicing_legal_entity_id ;;
+    description: "id for the requesting legal entity"
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "Current contract status."
+  }
+
+  dimension: is_standalone {
+    type: yesno
+    sql: ${TABLE}.is_standalone ;;
+    description: "boolean for whether the bgc has a contract or not"
+  }
+
+  dimension: candidate_country {
+    type: string
+    sql: ${TABLE}.candidate_country ;;
+    description: "the candidates country"
+  }
+
+  dimension: requested_check {
+    type: string
+    sql: ${TABLE}.requested_check ;;
+    description: "what type of check will be performed"
+  }
+
+  dimension: application_url {
+    type: string
+    sql: ${TABLE}.application_url ;;
+    description: "Url to background check"
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "timestamp for bgc creation"
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "timestamp for bgc last update"
+  }
+
+  dimension: status_grouped {
+    label: "Grouped status"
+    type: string
+    sql: case when ${status} in ('WAITING_CONTRACTOR_SIGNATURE','READY_TO_BE_REQUESTED','REQUESTED','IN_PROGRESS') then 'In Process'
+          when ${status} = 'COMPLETE' then 'Completed'
+          when ${status} = 'CANCELLED' then 'Cancelled'
+          end;;
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
 
   measure: count_background_checks {
     label: "Count Background Checks"
-    type: count
+    type: count_distinct
+    sql: ${background_check_id} ;;
     drill_fields: [detail*]
   }
 
@@ -186,4 +252,7 @@ view: fact_background_checks {
     sql: ${completed_in_first_thirty_days}/${count_background_checks};;
     drill_fields: [detail*]
   }
+
+#}
+
 }

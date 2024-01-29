@@ -30,7 +30,7 @@ models:
           description: |
             {{ doc("jira_deel_issue__id") }}
 
-    - name: dim_jira_issue_labels
+    - name: dim_jira_issues_labels
       description:  |
         Data Owner: Javier Gamboa
       
@@ -1960,6 +1960,14 @@ models:
         - name: ea_redlining_contract_oid
           description: |
             {{ doc("int_jira_deel_issues__ea_redlining_contract_oid") }}
+
+        - name: long_process_category
+          description: |
+            {{ doc("int_jira_deel_issues__long_process_category") }}
+
+        - name: long_process_team
+          description: |
+            {{ doc("int_jira_deel_issues__long_process_team") }}
 
         - name: data_action_taken
           description: |

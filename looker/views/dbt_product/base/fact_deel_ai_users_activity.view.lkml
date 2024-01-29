@@ -75,6 +75,12 @@ view: fact_deel_ai_users_activity {
     description: "Flag whether this user was active within the last 7 days."
   }
 
+  dimension: is_active_l14_days {
+    type: yesno
+    sql: ${TABLE}.is_active_l14_days ;;
+    description: "Flag whether this user was active within the last 14 days."
+  }
+
   dimension: is_active_l30_days {
     type: yesno
     sql: ${TABLE}.is_active_l30_days ;;

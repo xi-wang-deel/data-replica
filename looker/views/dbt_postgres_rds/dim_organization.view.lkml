@@ -408,6 +408,14 @@ view: dim_organization {
     description: "Number of times the organization has created a custom document using the tool created by the onboarding team"
   }
 
+  dimension: late_payment_fee {
+    group_label: "1) Organization Dimensions"
+    type: number
+    value_format_name: percent_4
+    sql: ${TABLE}."PAYMENT_SETTINGS_LATE_PAYMENT_FEE" / 100.0 ;;
+    description: "Late payment fee percent, from the 'Customized Fees' section in Admin. This is the percent we charge every day for a late payment. Data is only populated for clients where the late payment fee is different than the 'standard'/default fee that Deel charges."
+  }
+
   #}
 
   ##################
@@ -1007,6 +1015,20 @@ view: dim_organization {
     type: yesno
     description: "Boolean retuns true if org is an equity enabled org. This is only required for eor employees"
     sql: ${TABLE}."IS_ORG_EQUITY_ENABLED" ;;
+  }
+
+  dimension: is_hris_gender_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Gender field enabled."
+    sql: ${TABLE}."IS_HRIS_GENDER_FIELD_ENABLED" ;;
+  }
+
+  dimension: is_hris_ethnicity_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Ethnicity field enabled."
+    sql: ${TABLE}."IS_HRIS_ETHNICITY_FIELD_ENABLED" ;;
   }
 
 #}

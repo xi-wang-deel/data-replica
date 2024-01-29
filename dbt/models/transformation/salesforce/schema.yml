@@ -88,12 +88,3 @@ models:
           description: 'Primary key'
           tests:
             - not_null
-
-    - name: sf_utm_campaign_attribution
-      description: "Marketing touch points table from Salesforce"
-      columns:
-        - name: email
-          description: 'Primary key'
-          tests:
-            - not_null
-            - unique

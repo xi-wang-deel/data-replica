@@ -13,7 +13,7 @@ with final as (
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['dag_id', 'execution_date']) }} as dag_key,
         dag_id,
-        {{ dbt_utils.generate_surrogate_key(['dag_id', 'task_id', 'execution_date']) }} as task_key,
+        task_key,
         task_id,
         run_type || '__' || to_variant(to_varchar(to_timestamp_ntz(execution_date), 'YYYY-MM-DD"T"HH24:MI:SS+00:00')) as run_id,
         {{ dbt_utils.generate_surrogate_key(['run_id', 'dag_id']) }} as run_key,

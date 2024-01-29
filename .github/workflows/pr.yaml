@@ -123,3 +123,42 @@ jobs:
           pip3 -q install -r orchestration/dbt_test/requirements.txt
           python3 orchestration/dbt_test/model_test.py
           
+
+      - name: get-targets
+        working-directory: ${{ github.workspace }}/dbt
+        env:
+          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+        run: |
+          result_array=()
+      
+          phrases_and_keywords=(
+              "dim_contracts.sql:contract"
+              "fact_revenues.sql:revenue"
+          )
+      
+          for file in ${CHANGED_FILES[@]}; do
+              for phrase_keyword_pair in "${phrases_and_keywords[@]}"; do
+                  IFS=':' read -r phrase keyword <<< "$phrase_keyword_pair"
+                  if [[ $file == *"$phrase"* ]]; then
+                      result_array+=("$keyword")
+                  fi
+              done
+          done        
+      
+          echo "targets=${result_array[@]}" >> $GITHUB_ENV
+          echo ${result_array[@]}
+
+      - name: run-impact-analysis
+        if: ${{ env.targets != '' }}
+        working-directory: ${{ github.workspace }}/dbt
+        env:
+          GITHUB_PULL_REQUEST: ${{ github.event.number }}
+          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+          TARGETS: ${{ env.targets }}
+        run: |      
+          echo "Result Array: ${TARGETS}"                    
+
+          for target in ${TARGETS[@]}; do          
+              echo "test"
+              dbt run-operation impact_analysis --args "{object_type: $target, pr_number: "${{ env.GITHUB_PULL_REQUEST }}"}"
+          done

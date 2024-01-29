@@ -961,3 +961,24 @@ models:
       - name: churned_addressable
         description: |
           {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
+
+
+  - name: int_gainsight_churn_reasons
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+            
+      This model is for tracking churn reasons from the Gainsight Company api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. A row in this model respresents an organization and month in which there was a churn.
+
+      We store an incremental model outputting the Gainsight Company records each day within the transformation layer of our database. With this we can track the churn reasons manually entered in Gainsight when an organization churns.
+
+      We store a few critical values from the Gainsight API, that we will explain further below around how they are utilized.
+
+      * `last_churn_month`
+      * `churned_reason`, `churned_sub_reason`, `churned_reason_addressable`    
+
+    columns:
+      - name: gainsight_churn_reasons_id
+        description: ''
+        tests:
+          - unique
+          - not_null

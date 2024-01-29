@@ -267,6 +267,14 @@ view: zendesk_support_deel__project_beehive_metrics {
     description: "Total Processing Time: time from creation until L2 solved (withouth considering Pending Status)"
   }
 
+  dimension: minutes_to_solve_excluding_pending_tpt {
+    label: "Minutes to Solve w/o Pending (TPT)"
+    group_label: "Beehive"
+    type: number
+    sql: ${hours_to_solve_excluding_pending_tpt}*60 ;;
+    description: "Total Processing Time: time from creation until L2 solved (withouth considering Pending Status)"
+  }
+
   dimension: is_frt_breached {
     group_label: "Beehive"
     type: yesno
@@ -447,6 +455,35 @@ view: zendesk_support_deel__project_beehive_metrics {
     label: "p90 Hs to Solve w/o Pending (TPT)"
     group_label: "CX L1 & L2 TPT"
     sql: ${hours_to_solve_trt};;
+    drill_fields: [detail*]
+    description: "90 percentile of Total Processing Time"
+  }
+
+  measure: average_minutes_to_solve_excluding_pending_tpt {
+    label: "Average minutes to Solve w/o Pending (TPT)"
+    group_label: "CX L1 & L2 TPT"
+    type: average
+    sql: ${minutes_to_solve_excluding_pending_tpt} ;;
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average Total Processing Time combining L1+l2 Country tickets"
+  }
+
+  measure: median_minutes_to_solve_excluding_pending_tpt {
+    label: "Median Minutes to Solve w/o Pending (TPT)"
+    group_label: "CX L1 & L2 TPT"
+    type: median
+    sql: ${minutes_to_solve_excluding_pending_tpt} ;;
+    drill_fields: [detail*]
+    description: "Median Total Processing Time combining L1+l2 Country tickets"
+  }
+
+  measure: minutes_to_solve_excluding_pending_tpt_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90 Minutes to Solve w/o Pending (TPT)"
+    group_label: "CX L1 & L2 TPT"
+    sql: ${minutes_to_solve_trt};;
     drill_fields: [detail*]
     description: "90 percentile of Total Processing Time"
   }

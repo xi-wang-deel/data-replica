@@ -5,6 +5,7 @@ include: "../views/dbt/dim_country.view.lkml"
 include: "../views/dbt_postgres_rds/dim_user.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_marketing/base/*.view.lkml"
 include: "../views/dbt_marketing/refined/*.view.lkml"
 include: "../views/dbt_sales/dim_salesforce_user.view.lkml"
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
@@ -89,23 +90,13 @@ explore: inbound_leads {
 }
 
 explore: salesforce_opportunities {
-  label: "Salesforce Opportunities"
 
   join: opportunity_owner_opportunity_creation {
-    view_label: "User: Opportunity Owner - Opportunity Creation"
+    view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id_opportunity_creation} = ${opportunity_owner_opportunity_creation.user_id}
       and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_owner_opportunity_creation.partition_date} ;;
-  }
-
-  join: revops_new_logo_targets {
-    view_label: "Sales Targets"
-    relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_created_month} = ${revops_new_logo_targets.target_month}
-      and ${opportunity_owner_opportunity_creation.region} = ${revops_new_logo_targets.region}
-      and ${opportunity_owner_opportunity_creation.sub_region} = ${revops_new_logo_targets.sub_region}
-      and ${opportunity_owner_opportunity_creation.segment} = ${revops_new_logo_targets.segment};;
   }
 
   join: salesforce_accounts {
@@ -115,22 +106,21 @@ explore: salesforce_opportunities {
   }
 
   join: dim_country {
-    view_label: "Billing Geo Info"
+    view_label: "Billing Country"
     type: left_outer
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_billing_country_name} = ${dim_country.country} ;;
   }
 
-  join: account_owner_id_current {
-    view_label: "User: Account Owner - Current"
-    from: salesforce_users_daily
+  join: account_owner_current {
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_id_current.user_id}
-              and ${account_owner_id_current.partition_date} = ${account_owner_id_current.max_partition_date};;
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_current.user_id} ;;
   }
 
   join: account_owner_account_creation {
-    view_label: "User: Account Owner - Account Creation"
+    view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_owner_id_account_creation} = ${account_owner_account_creation.user_id}
@@ -138,7 +128,8 @@ explore: salesforce_opportunities {
   }
 
   join: account_onboarding_manager {
-    view_label: "User: Account Onboarding Manager"
+    fields: []
+    view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_onboarding_manager_id} = ${account_onboarding_manager.user_id}
@@ -146,15 +137,15 @@ explore: salesforce_opportunities {
   }
 
   join: opportunity_owner_current {
-    view_label: "User: Opportunity Owner - Current"
-    from: salesforce_users_daily
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id}
-          and ${opportunity_owner_current.partition_date} = ${opportunity_owner_current.max_partition_date} ;;
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id} ;;
   }
 
   join: opportunity_sdr_owner_opportunity_creation {
-    view_label: "User: Opportunity SDR Owner - Opportunity Creation"
+    fields: []
+    view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id_opportunity_creation} = ${opportunity_sdr_owner_opportunity_creation.user_id}
@@ -162,7 +153,7 @@ explore: salesforce_opportunities {
   }
 
   join: opportunity_main_contact_opportunity_creation {
-    view_label: "User: Opportunity Main Contact - Opportunity Creation"
+    fields: []
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_main_contact_id_opportunity_creation} = ${opportunity_main_contact_opportunity_creation.user_id}
@@ -170,65 +161,56 @@ explore: salesforce_opportunities {
   }
 
   join: partnership_manager {
-    view_label: "User: Partner Managers"
-    from: salesforce_users_daily
+    fields: []
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    fields: [partnership_manager.name]
-    sql_on: ${salesforce_accounts.partnership_manager_id} = ${partnership_manager.user_id}
-      and ${partnership_manager.partition_date} = ${partnership_manager.max_partition_date};;
+    sql_on: ${salesforce_accounts.partnership_manager_id} = ${partnership_manager.user_id};;
   }
 
   join: opportunity_team_partnership_manager {
-    view_label: "User: Partner Managers"
-    from:  salesforce_users_daily
-    fields: [opportunity_team_partnership_manager.name]
+    fields: []
+    from:  salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.opportunity_team_partnership_manager_id} = ${opportunity_team_partnership_manager.user_id}
-      and ${opportunity_team_partnership_manager.partition_date} = ${opportunity_team_partnership_manager.max_partition_date} ;;
+    sql_on: ${salesforce_accounts.opportunity_team_partnership_manager_id} = ${opportunity_team_partnership_manager.user_id} ;;
   }
 
   join: account_team_partnership_manager {
-    view_label: "User: Partner Managers"
-    from:  salesforce_users_daily
-    fields: [account_team_partnership_manager.name]
+    fields: []
+    view_label: "Users"
+    from:  salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_team_partnership_manager_id} = ${account_team_partnership_manager.user_id}
-      and ${account_team_partnership_manager.partition_date} = ${account_team_partnership_manager.max_partition_date} ;;
+    sql_on: ${salesforce_accounts.account_team_partnership_manager_id} = ${account_team_partnership_manager.user_id} ;;
   }
 
-  join: true_partner_manager {
-    view_label: "User: Partner Managers"
-    from:  salesforce_users_daily
-    fields: [true_partner_manager.name]
+  join: true_partnership_manager {
+    fields: []
+    view_label: "Users"
+    from:  salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.true_partner_manager_id} = ${true_partner_manager.user_id}
-      and ${true_partner_manager.partition_date} = ${true_partner_manager.max_partition_date} ;;
+    sql_on: ${salesforce_accounts.true_partner_manager_id} = ${true_partnership_manager.user_id} ;;
   }
 
   join: bdr_account_owner {
-    view_label: "User: BDR Account Owner"
-    from:  salesforce_users_daily
-    fields: [bdr_account_owner.name]
+    view_label: "Users"
+    from:  salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.bdr_account_owner_id} = ${bdr_account_owner.user_id}
-      and ${bdr_account_owner.partition_date} = ${bdr_account_owner.max_partition_date} ;;
+    sql_on: ${salesforce_accounts.bdr_account_owner_id} = ${bdr_account_owner.user_id} ;;
   }
 
   join: sdr_account_owner {
-    view_label: "User: SDR Account Owner"
-    from:  salesforce_users_daily
-    fields: [sdr_account_owner.name]
+    fields: []
+    view_label: "Users"
+    from:  salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_account_owner.user_id}
-      and ${sdr_account_owner.partition_date} = ${sdr_account_owner.max_partition_date} ;;
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_account_owner.user_id} ;;
   }
 
   join: csm {
-    view_label: "User: Account CSM"
-    from:  salesforce_users_daily
+    view_label: "Users"
+    from:  salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.csm_id} = ${csm.user_id}
-      and ${csm.partition_date} = ${csm.max_partition_date} ;;
+    sql_on: ${salesforce_accounts.csm_id} = ${csm.user_id} ;;
   }
 }
 
@@ -271,10 +253,9 @@ explore: salesforce_opportunity_line_items {
   }
   join: opportunity_owner_current {
     view_label: "User: Opportunity Owner - Current"
-    from: salesforce_users_daily
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id}
-      and ${opportunity_owner_current.partition_date} = ${opportunity_owner_current.max_partition_date};;
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id};;
   }
 }
 
@@ -285,6 +266,11 @@ explore: sales_activities_daily {
     relationship: one_to_one
     sql_on: ${sales_activities_daily.owner_id} = ${salesforce_users_daily.user_id}
       and ${sales_activities_daily.activity_date} = ${salesforce_users_daily.partition_date} ;;
+  }
+  join: sales_attainment_quotas {
+    relationship: one_to_one
+    sql_on: ${sales_activities_daily.owner_id} = ${sales_attainment_quotas.user_id}
+      and ${sales_activities_daily.activity_date} = ${sales_attainment_quotas.quota_date} ;;
   }
 }
 
@@ -306,16 +292,17 @@ explore: gtm_funnel_action_date {
 
 explore: salesforce_referrals {
   join: current_owner {
-    from: salesforce_users_daily
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_referrals.owner_id} = ${current_owner.user_id}
-      and ${current_owner.partition_date} = ${current_owner.max_partition_date} ;;
+    sql_on: ${salesforce_referrals.owner_id} = ${current_owner.user_id} ;;
   }
   join: csm_owner_referral_creation {
+    view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_referrals.csm_id} = ${csm_owner_referral_creation.user_id}
-      and ${csm_owner_referral_creation.partition_date} = ${csm_owner_referral_creation.max_partition_date} ;;
+      and ${salesforce_referrals.referral_created_at_date} = ${csm_owner_referral_creation.partition_date} ;;
   }
   join: salesforce_accounts {
     relationship: many_to_one
@@ -324,6 +311,12 @@ explore: salesforce_referrals {
   join: salesforce_opportunities {
     relationship: many_to_one
     sql_on: ${salesforce_referrals.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+  join: account_owner {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner.user_id} ;;
   }
 }
 
@@ -372,24 +365,24 @@ explore: tmp_salesforce_activities {
   }
 
   join: activity_owner {
-    from: salesforce_users_daily
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${tmp_salesforce_activities.activity_owner_id} = ${activity_owner.user_id}
-      and ${activity_owner.partition_date} = ${activity_owner.max_partition_date};;
+    sql_on: ${tmp_salesforce_activities.activity_owner_id} = ${activity_owner.user_id} ;;
   }
 
   join: account_owner {
-    from: salesforce_users_daily
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner.user_id}
-      and ${account_owner.partition_date} = ${account_owner.max_partition_date};;
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner.user_id} ;;
   }
 
   join: sdr_owner {
-    from: salesforce_users_daily
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id}
-      and ${sdr_owner.partition_date} = ${sdr_owner.max_partition_date} ;;
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id} ;;
   }
 }
 

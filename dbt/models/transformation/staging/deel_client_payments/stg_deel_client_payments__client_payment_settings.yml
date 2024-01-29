@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__client_payment_settings
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: Pay Ins Team
+
+      Model Description: 
+      Staging model for the deel_client_payments.client_payment_settings source.
+      This table stores client payment settings.
+
+    columns:
+      - name: client_payment_settings_id
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__client_payment_settings_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: client_payment_settings_uuid
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__client_payment_settings_uuid") }}
+
+      - name: organization_uuid
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__organization_uuid") }}
+        tests:
+          - unique
+
+      - name: late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__updated_at") }}

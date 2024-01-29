@@ -177,10 +177,17 @@ explore: revenues {
 
   join: revenue_contracts {
     from: fact_contracts
-    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group]
+    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group, revenue_contracts.client_legal_entity_id]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Contract Legal Entity"
+    relationship: many_to_one
+    sql_on: ${revenue_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id};;
+    fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name]
   }
 
   join: revenue_eor_contracts {
@@ -205,6 +212,14 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
+  }
+
+  join: contracts_activity {
+    from: fact_contracts_activity
+    fields: [contracts_activity.is_contract_payable_current_month]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.contract_id} = ${contracts_activity.contract_id} ;;
   }
 
   join: saas_fees_details {

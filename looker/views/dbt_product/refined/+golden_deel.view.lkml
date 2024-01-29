@@ -31,6 +31,7 @@ view: +golden_deel {
       organization_id,
       legal_company_name_clean,
       csm,
+      organizations.csm_email,
       is_golden_organization,
       total_points,
       product_points,

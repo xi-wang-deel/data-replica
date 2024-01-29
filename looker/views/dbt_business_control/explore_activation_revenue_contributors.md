@@ -56,6 +56,9 @@ Contracts provide additional details on contract type, as well as dates such as 
 Revenue Streams provides details on the revenue category and revenue stream.
 </p>
 <p><H4><u><strong>Relevant Metrics:</strong></u></H4>
+<br><u><strong>Count Revenue Contributors:</strong></u><br>
+For a contribution month (or other timeframe), counts the Contract IDs by Revenue Stream ID where the contract is revenue generating. This will count the same contract ID multiple times if the contract has multiple revenue streams.
+
 <br><u><strong>Count Distinct Revenue Contributors:</strong></u><br>
 For a contribution month (or other timeframe), counts the distinct Contract IDs where the contract is revenue generating. This is useful to avoid double counting contracts when filtering for multiple revenue streams.
 

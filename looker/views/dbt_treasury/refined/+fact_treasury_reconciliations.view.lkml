@@ -7,6 +7,16 @@ view: +fact_treasury_reconciliations {
 ##################
 
 #{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "Dynamic time frame to change between date, week, month and quarter"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
 
 #}
 
@@ -25,6 +35,17 @@ view: +fact_treasury_reconciliations {
 ##################
 
 #{
+  dimension: created_dynamic_timeframe {
+    type: string
+    sql:
+      CASE
+        WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+        WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+        WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+        WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+      END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
 
 #}
 
@@ -44,6 +65,23 @@ view: +fact_treasury_reconciliations {
   measure: count_reconciled {
     type: sum
     sql: case when ${is_reconciled} = true then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+  measure: count_not_reconciled {
+    type: sum
+    sql: case when ${is_reconciled} = false then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+  measure: pct_reconciled {
+    type: number
+    value_format_name: percent_1
+    sql: ${count_reconciled}/${count} ;;
+    drill_fields: [detail*]
+  }
+  measure: pct_not_reconciled {
+    type: number
+    value_format_name: percent_1
+    sql: ${count_not_reconciled}/${count} ;;
     drill_fields: [detail*]
   }
 #}

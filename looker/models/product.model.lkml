@@ -327,7 +327,6 @@ explore: integrations_usage_bookkeeping {
   }
 }
 
-
 explore: integrations_usage_ats {
   from: fact_resources_ats
   join: dim_organization {
@@ -359,6 +358,19 @@ explore: integrations_ats_draft_contracts {
 explore: integrations_hris_time_offs {
   hidden: yes
   from: fact_time_offs_hris
+}
+
+explore: fact_integration_sync_attempts {
+  view_label: "Integration sync attempts"
+  description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
+
+  from: fact_integration_sync_attempts
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_integration_sync_attempts.organization_id};;
+  }
 }
 
 explore: fact_accounting_integrations_monthly_activity {
@@ -1174,7 +1186,7 @@ explore: contract {
 
   join: fact_background_checks {
     view_label: "VER BGC"
-    type: left_outer
+    type: full_outer
     sql_on: ${contract.contract_id} = ${fact_background_checks.contract_id} ;;
     relationship: one_to_one
   }
@@ -1270,6 +1282,13 @@ explore: contract_doc {
       view_label: "DOC Uploaded Files"
       type: full_outer
       sql_on: ${organization.organization_id} = ${dim_public_files.organization_id} ;;
+      relationship: one_to_many
+    }
+
+    join: dim_profile_document_submissions {
+      view_label: "DOC Profile Submissions"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${dim_profile_document_submissions.profile_id} ;;
       relationship: one_to_many
     }
 

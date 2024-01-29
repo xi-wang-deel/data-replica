@@ -140,11 +140,17 @@ contract_start_end_date as (
     select
         contract.contract_id,
         eor_contract.eor_contract_id,
-        contract.effective_date,
+        contract.effective_date as contract_effective_date,
         eor_contract.actual_start_date,
+        eor_contract.status,
+        eor_contract.salary_end_date,
+        eor_contract.client_sign_sow_at,
+        eor_contract.deel_sign_sow_at,
+        eor_contract.deel_countersign_ea_at,
+        eor_contract.employee_sign_ea_at,
         coalesce(contract.completion_date, termination.end_date, sow_contract.end_date) as contract_end_date
     from {{ ref('stg_deel_public__contract') }} as contract
-        left join {{ ref('base_eor_contracts') }} as eor_contract
+        left join {{ ref('int_eor_contracts') }} as eor_contract
             on contract.contract_id = eor_contract.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow_contract
             on eor_contract.eor_contract_id = sow_contract.eor_contract_id and sow_contract.status = 'active'
@@ -243,11 +249,14 @@ final as (
                 else to_timestamp_ntz(contract_start_end_date.actual_start_date)
             end,
             case --logic for GP contracts
-                when ba_contract_benefits.created_at >= to_timestamp_ntz(contract_start_end_date.effective_date) then ba_contract_benefits.created_at
-                else to_timestamp_ntz(contract_start_end_date.effective_date)
+                when
+                    ba_contract_benefits.created_at >= to_timestamp_ntz(contract_start_end_date.contract_effective_date)
+                    then ba_contract_benefits.created_at
+                else to_timestamp_ntz(contract_start_end_date.contract_effective_date)
             end
         ) as start_at,
         coalesce(ba_contract_benefits.deleted_at, contract_start_end_date.contract_end_date) as end_at,
+        to_char(contract_start_end_date.actual_start_date, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy,
         case
             when end_at is null or end_at > current_date() then 'Active'
             when end_at <= current_date() then 'Terminated'
@@ -268,7 +277,23 @@ final as (
             ba_contract_benefits.deleted_at < to_timestamp_ntz(contract_start_end_date.actual_start_date), true, false
         ) as is_admin_benefit_change_pre_contract_start_date,
         ba_contract_benefits.offered_through_qle_id,
-        ba_contract_benefits.offered_through_oe_id
+
+        ba_contract_benefits.offered_through_oe_id,
+        (
+            end_at >= current_date() - interval '3 month'
+            or contract_start_end_date.status in ('in_progress', 'processing_payment')
+            or (
+                contract_start_end_date.status in ('completed', 'cancelled', 'user_cancelled')
+                and contract_start_end_date.salary_end_date >= current_date() - interval '3 month'
+            )
+        )
+        and contract_start_end_date.client_sign_sow_at is not null
+        and contract_start_end_date.deel_sign_sow_at is not null
+        and contract_start_end_date.deel_countersign_ea_at is not null
+        and contract_start_end_date.employee_sign_ea_at is not null
+            as is_insurer_list_3_months
+
+
     from ba_contract_benefits
         left join ba_benefit_providers as client_selected_provider
             on ba_contract_benefits.client_selected_provider_id = client_selected_provider.ba_benefit_provider_id

@@ -12,26 +12,28 @@ with final as (
 
     select
         -- IDs
-        id as integration_base_id,
-        integration_id,
-        organization_id as organization_uuid,
+        integrations.id as integration_base_id,
+        integrations.integration_id,
+        integrations.organization_id as organization_uuid,
 
         -- Strings
-        lower(name) as integration_name,
-        lower(built_by) as integration_built_by,
+        lower(integrations.name) as integration_name,
+        coalesce(categories.integration_category, 'unknown') as integration_category,
+        lower(integrations.built_by) as integration_built_by,
 
         -- Booleans
-        activated_at is not null as is_activated,
-        _fivetran_deleted as is_fivetran_deleted,
+        integrations.activated_at is not null as is_activated,
+        integrations._fivetran_deleted as is_fivetran_deleted,
 
         -- Timestamps
-        created_at as integration_created_at,
-        connected_at as integration_connected_at,
-        activated_at as integration_activated_at,
-        deleted_at as integration_deleted_at,
-        _fivetran_synced as fivetran_synced_at
+        integrations.created_at as integration_created_at,
+        integrations.connected_at as integration_connected_at,
+        integrations.activated_at as integration_activated_at,
+        integrations.deleted_at as integration_deleted_at,
+        integrations._fivetran_synced as fivetran_synced_at
 
-    from {{ source('deel_integrations', 'integrations_base') }}
+    from {{ source('deel_integrations', 'integrations_base') }} as integrations
+        left join {{ ref('integration_categories') }} as categories on lower(integrations.name) = categories.integration_name
 
 )
 

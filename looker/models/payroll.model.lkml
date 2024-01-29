@@ -405,6 +405,36 @@ explore: dim_gp_employments {
 
 }
 
+explore: dim_gp_entities {
+  label: "Global Payroll Entities"
+  view_label: "» Global Payroll Entities"
+  description: "This explore is the SOT to get all the gp entities and their detailed information"
+
+
+  join: fact_gp_organization {
+    view_label: "Global Payroll Organzations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.organization_id} = ${fact_gp_organization.organization_id}  ;;
+  }
+
+  join: dim_organization {
+    view_label: "Global Payroll Organzations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_organization.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: dim_country {
+    view_label: "Go-Live Status by Country"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${dim_country.alpha_2} = ${dim_gp_entities.country_code} ;;
+    fields: [dim_country.country, dim_country.count]
+  }
+
+}
+
 explore: fact_gp_employments_activity {
   label: "Global Payroll Employments Activity"
   view_label: "» Global Payroll Employments Activity"
@@ -677,6 +707,29 @@ explore: rpt_pcc_by_payroll_cycle {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+}
+
+explore: fact_gp_customer_deliverables {
+  label: "Global Payroll Customer Deliverables"
+  view_label: "» GP Documents"
+  description: "Explore with detailed information for all payroll customer deliverables for each country and entity"
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_customer_deliverables.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.legal_entity_name, dim_legal_entity.country_code, dim_legal_entity.organization_id]
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.company_name]
   }
 
 }

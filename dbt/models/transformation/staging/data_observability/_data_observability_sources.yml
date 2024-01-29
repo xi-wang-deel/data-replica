@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: data_observability
+    database: RAW
+    tables:
+      - name: fivetran_schemas
+      - name: fivetran_tables

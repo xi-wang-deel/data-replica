@@ -16,7 +16,7 @@ select
     IFF(eor_contract.contract_id is not null, 'eor', c.contract_type) as contract_type,
     us_employee_profile.first_name as first_name,
     us_employee_profile.last_name as last_name,
-    c.data:additionalInfo:gender::text as gender,
+    c.gender as gender,
     c.data:additionalInfo:socialSecurity::text as ssn,
     c.data:additionalInfo:nameChinese::text as name_chinese,
     c.data:additionalInfo:passportNumber::text as passport_number,
@@ -59,6 +59,8 @@ select
     coalesce(tf.end_date, es.end_date, c.completion_date) as employment_end_date,
     us_employee_bank_info.status as bank_information_status,
     c.data:additionalInfo:idNumber::text as id_number,
+    TRY_TO_DATE(c.data:additionalInfo:idValidateDate::text) as id_validity_date,
+    us_employee_bank_info.data['fullName']::text as bank_information_full_name,
 
     case
         when nullif(us_employee_bank_info.data['A/C']::text, '') is not null then 'A/C'

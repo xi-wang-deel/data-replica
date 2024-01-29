@@ -161,3 +161,4 @@ Conversion rate for transaction currency to USD (divide)
 {% docs fact_transactions__amount_usd %}
 Transaction amount in USD
 {% enddocs %}
+

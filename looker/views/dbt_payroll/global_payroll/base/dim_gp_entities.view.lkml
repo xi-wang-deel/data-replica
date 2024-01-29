@@ -129,6 +129,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."WAS_ONBOARDED_WITH_EXISTING_PAYROLL_PROVIDER" ;;
   }
 
+  dimension: is_gp_customer_deliverables_enabled {
+    group_label: "Entity Information"
+    description: "Indicates if this entity enabled GP Customer Deliverables"
+    type: yesno
+    sql: ${TABLE}."IS_GP_CUSTOMER_DELIVERABLES_ENABLED" ;;
+  }
+
   dimension: has_allowed_gp_employee_app_access {
     group_label: "Entity Information"
     description: "Indicates if this entity enabled GP employees access to Deel App"
@@ -141,6 +148,13 @@ view: dim_gp_entities {
     description: "Indicates if this GP entity has a LOCK or OPEN payroll cycle"
     type: yesno
     sql: ${TABLE}."HAS_ACTIVE_PAYROLL_EVENTS" ;;
+  }
+
+  dimension: has_customer_deliverable_document {
+    group_label: "GP Features"
+    description: "YES if the entity has at least one document uploaded through the feature payroll customer deliverables"
+    type: yesno
+    sql: ${TABLE}."HAS_CUSTOMER_DELIVERABLE_DOCUMENT" ;;
   }
 
   dimension: number_chart_account {
@@ -171,6 +185,7 @@ view: dim_gp_entities {
     type: number
     sql: ${time_since_first_payroll_cycle_days}/30 ;;
   }
+
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"
@@ -235,6 +250,39 @@ view: dim_gp_entities {
     ]
     sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_GENERATED_AT" AS TIMESTAMP_NTZ) ;;
   }
+
+  dimension_group: gp_employee_app_access_allowed {
+    group_label: "Feature Date Fields"
+    description: "Time when legal entity allowed GP employee app access"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_EMPLOYEE_APP_ACCESS_ALLOWED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: gp_customer_deliverables_enabled_at {
+    group_label: "Feature Date Fields"
+    description: "Time when legal entity enabled GP customer deliverables"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_CUSTOMER_DELIVERABLES_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 
   dimension_group: first_parallel_payroll_cycle_generated {
     group_label: "Date Fields"
@@ -322,22 +370,10 @@ view: dim_gp_entities {
 
 
   measure: count {
+    label: "Count Entities"
+    group_label: "Count metrics"
     description: "Count of total entities"
     type: count
     drill_fields: [legal_entity_name]
-  }
-
-  measure: average_time_since_first_payroll_cycle_days {
-    description: "Average time since first payroll cycle generated"
-    type: average
-    value_format_name: decimal_1
-    sql: DATEDIFF(day, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE());;
-  }
-
-  measure: average_time_since_first_payroll_cycle_months {
-    description: "Average time since first payroll cycle generated"
-    type: average
-    value_format_name: decimal_1
-    sql: ${time_since_first_payroll_cycle_days}/30;;
   }
 }

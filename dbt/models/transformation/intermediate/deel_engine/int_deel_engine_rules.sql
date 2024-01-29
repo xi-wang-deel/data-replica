@@ -10,39 +10,12 @@
 }}
 
 with rules as (
-    select
-
-        -- IDs
-        rule_id,
-        type_id,
-        last_updated_by_id,
-        -- Strings
-        rule_name,
-        country_code,
-        currency,
-        status,
-        -- Timestamps
-        created_at,
-        updated_at,
-        -- Semi-structured data
-        user_types,
-        region_codes,
-        notes
-
+    select *
     from {{ ref('stg_deel_engine__rules') }}
 ),
 
 rule_types as (
-    select
-
-        -- IDs
-        rule_type_id,
-        -- Strings
-        rule_type,
-        code,
-        -- Timestamps
-        created_at,
-        updated_at
+    select *
     from {{ ref('stg_deel_engine__rule_types') }}
 ),
 
@@ -59,9 +32,17 @@ final as (
         rules.country_code,
         rules.currency,
         rules.status,
+        -- Numerics
+        rules.version,
+        -- Booleans
+        rules.is_latest_version,
+        rules.is_migrated_to_engine,
         -- Timestamps
         rules.created_at,
         rules.updated_at,
+        rules.activated_at,
+        rules.archived_at,
+        rules.effective_at,
         -- Semi-structured data
         rules.user_types,
         rules.region_codes,

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_conversations
+  - name: fact_deel_ai_conversations
     description: |
       Data Owner: Marco Mong | Sr Data Analyst
       

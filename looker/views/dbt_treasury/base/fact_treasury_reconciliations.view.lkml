@@ -112,30 +112,33 @@ view: fact_treasury_reconciliations {
 
   dimension: attachment_counter_party_amount {
     type: number
+    value_format_name: decimal_2
     sql: ${TABLE}.attachment_counter_party_amount ;;
     description: "Shows the counter party amount displayed in the document attached"
   }
 
   dimension: attachment_counter_party_currency {
-    type: number
+    type: string
     sql: ${TABLE}.attachment_counter_party_currency ;;
     description: "Shows the counter party currency displayed in the document attached"
   }
 
   dimension: attachment_amount {
     type: number
+    value_format_name: decimal_2
     sql: ${TABLE}.attachment_amount ;;
     description: "Shows the amount displayed in the document attached"
   }
 
   dimension: attachment_fx_rate {
     type: number
+    value_format_name: decimal_3
     sql: ${TABLE}.attachment_fx_rate ;;
     description: "Shows the fx rate displayed in the document attached"
   }
 
   dimension: attachment_currency {
-    type: number
+    type: string
     sql: ${TABLE}.attachment_currency ;;
     description: "Shows the counter party currency displayed in the document attached"
   }
