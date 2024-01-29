@@ -62,6 +62,7 @@ final as (
         success_plan.employees_onboarded_eor,
         success_plan.employees_onboarded_hris,
         success_plan.employees_onboarded_ics,
+        success_plan.employees_onboarded_shield,
         success_plan.percent_complete,
 
         -- Booleans

@@ -71,6 +71,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_ic") }}   
 
+      - name: employees_onboarded_shield
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_shield") }}   
+
       - name: percent_complete
         description: |
           {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}  
