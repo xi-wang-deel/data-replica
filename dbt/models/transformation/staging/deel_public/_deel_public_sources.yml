@@ -249,6 +249,7 @@ sources:
       - name: contract_requirement_product_types
       - name: prm_mappings
       - name: eor_contract_hiring_objectives
+      - name: feedbacks
       - name: pricing
       - name: pricing_gp
       - name: pricing_applied
