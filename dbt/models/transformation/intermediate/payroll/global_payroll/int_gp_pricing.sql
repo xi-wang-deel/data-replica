@@ -1,0 +1,116 @@
+-- int_gp_pricing.sql
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'unique_key',
+    schema = 'payroll',
+    tags = ['daily']
+  )
+}}
+
+with gp_pricing as (
+    select
+        p.pricing_id,
+        p.creator_id,
+        p.is_standard,
+        p.pricing_plan_fee,
+        p.fee_type,
+        p.salary_fee,
+        p.pricing_plan_name,
+        p.warranty_amount,
+        p.type,
+        pa.legal_entity_id,
+        p.created_at
+    from {{ ref('stg_deel_public__pricing') }} p
+        inner join {{ ref('stg_deel_public__pricing_applied') }} pa
+            on p.pricing_id = pa.pricing_id
+    where p.product_type = 'GP'
+),
+
+gp_pricing_details as (
+    select *
+    from {{ ref('stg_deel_public__pricing_gp') }}
+),
+
+gp_pricing_breakpoint as (
+    select
+        pricing_id,
+        breakpoint_sequence,
+        contracts_count,
+        fee_starter,
+        fee_leaver,
+        fee
+    from {{ ref('stg_deel_public__pricing_breakpoint') }}
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['p.pricing_id', 'pb.breakpoint_sequence']) }} as unique_key,
+        p.pricing_id,
+        p.creator_id,
+        p.legal_entity_id,
+
+        -- Strings
+        p.fee_type,
+        p.type,
+        p.pricing_plan_name,
+        pb.breakpoint_sequence,
+        pb.contracts_count,
+        pgp.currency,
+        pgp.treasury_fee_key,
+        pgp.treasury_fee_type,
+
+        -- Numerics
+        pgp.treasury_fee_price,
+        pgp.minimum_monthly_fee,
+        pgp.platform_fee_discount,
+        pgp.funding_fee,
+        pgp.off_cycle_fee_per_employee,
+        pgp.payroll_connect_fee_per_employee,
+        pgp.eoy_report_fee_per_employee,
+        pgp.setup_entity_fee_flat,
+        pgp.off_cycle_fee_flat,
+        pgp.payroll_connect_fee_min_flat,
+        pgp.reports_fee_per_hour,
+        pgp.payroll_connect_setup_entity_fee_flat,
+        pgp.global_rerun_fee_flat,
+        pgp.assistance_creating_branch_fee_per_branch,
+        pgp.meal_voucher_fee_per_employee,
+        pgp.assistance_legal_control_fee_per_hour,
+        pgp.assistance_opening_bank_account_fee_per_account,
+        pgp.employee_agreement_fee_per_contract,
+        pgp.exceptional_matters_fee_per_hour,
+        pgp.advance_repayment_fee_per_employee,
+        pgp.medical_visit_fee_per_employee,
+        pgp.electronic_safe_payslips_fee_per_employee,
+        pgp.non_automated_lodgement_fee_per_employee,
+        pgp.china_iit_declaration_fee_per_declaration,
+        pgp.work_visa_fee_per_visa,
+        p.pricing_plan_fee,
+        p.salary_fee,
+        p.warranty_amount,
+        pb.fee_starter,
+        pb.fee_leaver,
+        pb.fee,
+
+        -- Booleans
+        p.is_standard,
+
+        -- Dates
+        -- Timestamps
+        p.created_at,
+
+        -- Semi structured data
+        pgp.treasury_fee_breakpoints
+
+    from gp_pricing p
+        inner join gp_pricing_details pgp
+            on p.pricing_id = pgp.pricing_id
+        inner join gp_pricing_breakpoint pb
+            on p.pricing_id = pb.pricing_id
+)
+
+select *
+from final
