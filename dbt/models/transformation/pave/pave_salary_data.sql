@@ -89,6 +89,7 @@ eor_salaries as (
         left join {{ ref('stg_deel_employment__payroll_settings') }} as ps
             on ps.payroll_legal_entity_id = ee.payroll_legal_entity_id
             and ps.icp_id = ee.icp_id
+            and is_payroll_entity_setting_active
         left join {{ ref('stg_deel_employment__payroll_events') }} as eve
             on eve.payroll_settings_id = ps.payroll_settings_id
             and eve.payroll_event_type = 'regular'

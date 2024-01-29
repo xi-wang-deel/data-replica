@@ -28,6 +28,7 @@ final as (
                 and e.icp_id = ps.icp_id
         left join payroll_events as eve
             on ps.payroll_settings_id = eve.payroll_settings_id
+    where is_payroll_entity_setting_active
     group by 1
 )
 

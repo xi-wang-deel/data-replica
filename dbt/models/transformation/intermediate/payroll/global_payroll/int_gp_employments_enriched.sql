@@ -34,6 +34,7 @@ gp_entity_settings as (
     select *
     from {{ ref('stg_deel_employment__payroll_settings') }}
     where experience_type = 'GP'
+        and is_payroll_entity_setting_active
 ),
 
 employment_cycle_flag as (

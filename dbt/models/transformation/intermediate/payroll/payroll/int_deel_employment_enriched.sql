@@ -60,7 +60,7 @@ entity_settings as (
         is_payroll_entity_setting_active
     from {{ ref('stg_deel_employment__payroll_settings') }}
     where experience_type in ('GP', 'EOR', 'PEO')
-    qualify row_number() over (partition by payroll_legal_entity_id, icp_id order by created_at desc) = 1
+        and is_payroll_entity_setting_active
 
 ),
 
