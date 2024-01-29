@@ -111,6 +111,12 @@ view: fact_pcc_tasks {
     description: "Name of the task"
   }
 
+  dimension: task_label {
+    type: string
+    sql: ${TABLE}.task_label ;;
+    description: "Type of the task"
+  }
+
   dimension: task_state {
     type: string
     sql: ${TABLE}.task_state ;;
