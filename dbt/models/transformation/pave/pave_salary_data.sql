@@ -23,9 +23,9 @@ with eor_contracts as (
         fc.completed_at
     from
         {{ ref('fact_eor_contracts') }} as ec
-        join {{ ref('int_contracts') }} as fc on fc.contract_id = ec.contract_id
-        join {{ ref('int_contracts') }} as fce on fce.contract_id = ec.employee_contract_id
-        left join {{ ref('fact_eor_sow') }} as sow on sow.eor_contract_id = ec.eor_contract_id and sow.status = 'active'
+        inner join {{ ref('int_contracts') }} as fc on ec.contract_id = fc.contract_id
+        inner join {{ ref('int_contracts') }} as fce on ec.employee_contract_id = fce.contract_id
+        left join {{ ref('fact_eor_sow') }} as sow on ec.eor_contract_id = sow.eor_contract_id and sow.status = 'active'
 ),
 
 
@@ -40,7 +40,7 @@ worker_info as (
     from {{ ref('dim_profile') }}
     where profile_type != 'client'
     -- to remove deups when multiple accounts created with the same email
-    qualify row_number() over(partition by email order by created_at desc) = 1
+    qualify row_number() over (partition by email order by created_at desc) = 1
 ),
 
 org_info as (
@@ -70,7 +70,7 @@ latest_work_statement_info as (
         updated_at as latest_update_at
     from {{ ref('fact_work_statements') }}
     -- getting the latest salary for each contract
-    qualify row_number() over(partition by contract_id order by created_at desc) = 1
+    qualify row_number() over (partition by contract_id order by created_at desc) = 1
 ),
 
 eor_salaries as (
@@ -81,18 +81,20 @@ eor_salaries as (
     from
         {{ ref('base_eor_contracts') }} as ec
         left join {{ ref('stg_deel_public__contract') }} as c
-            on c.contract_id = ec.contract_id
+            on ec.contract_id = c.contract_id
         left join {{ ref('stg_deel_employment__employments') }} as ee
-            on ee.contract_oid = c.contract_oid
+            on c.contract_oid = ee.contract_oid
         left join {{ source('deel_employment', 'employment_terms') }} as et
-            on et.employment_id = ee.employment_id
+            on ee.employment_id = et.employment_id
         left join {{ ref('stg_deel_employment__payroll_settings') }} as ps
-            on ps.payroll_legal_entity_id = ee.payroll_legal_entity_id
-            and ps.icp_id = ee.icp_id
-            and is_payroll_entity_setting_active
+            on
+                ee.payroll_legal_entity_id = ps.payroll_legal_entity_id
+                and ee.icp_id = ps.icp_id
+                and ps.is_payroll_entity_setting_active
         left join {{ ref('stg_deel_employment__payroll_events') }} as eve
-            on eve.payroll_settings_id = ps.payroll_settings_id
-            and eve.payroll_event_type = 'regular'
+            on
+                ps.payroll_settings_id = eve.payroll_settings_id
+                and eve.payroll_event_type = 'regular'
     qualify row_number() over (partition by ec.contract_id order by et.created_at desc) = 1
 ),
 
@@ -137,9 +139,9 @@ final as (
         left join latest_work_statement_info as wsi
             on c.contract_id = wsi.contract_id
         left join eor_salaries as es
-            on es.contract_id = c.contract_id
+            on c.contract_id = es.contract_id
         left join seniority as s
-            on s.seniority_id = c.seniority_id
+            on c.seniority_id = s.seniority_id
 
 )
 
