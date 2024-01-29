@@ -828,11 +828,11 @@ extra data not requiring indexing
 # stg_deel_public__organization_profiles
 
 {% docs deel_public__organization_profiles__team_role_latest %}
-Dimension that identifies if an user is a team admin or not based on the latest role held
+Dimension that identifies the team role assigned to an user profile based on the latest role held
 {% enddocs %}
 
 {% docs deel_public__organization_profiles__org_role_latest %}
-Dimension that identifies if an user is a organization admin or not based on the latest role held (both 'Normal' and 'Organization_Admin' items)
+Dimension that identifies the organization role assigned to an user profile based on the latest role held (both 'Normal' and 'Organization_Admin' items)
 {% enddocs %}
 
 # stg_deel_public_tax_form_summaries
