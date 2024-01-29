@@ -99,10 +99,16 @@ def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> by
 
 
 def get_last_updated_at(
-    database: str, schema_name: str, table_name: str, date_col: str = "updated_at"
+    database: str,
+    schema_name: str,
+    table_name: str,
+    date_col: str = "updated_at",
+    date_from: str = None,
 ) -> datetime:
     qry = f"select max({date_col}) from {database}.{schema_name}.{table_name}"
 
+    if date_from:
+        qry += f" where {date_col} >= '{date_from}'"
     with snowflake_connection() as con:
         try:
             last_updated_at = con.cursor().execute(qry).fetchone()[0]

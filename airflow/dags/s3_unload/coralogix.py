@@ -15,16 +15,18 @@ UNLOAD_TABLES = [
     {"table": "copy_history", "date_col": "last_load_time"},
     {"table": "sessions", "date_col": "created_on"},
     {"table": "access_history", "date_col": "query_start_time"},
+    {"table": "query_history", "date_col": "start_time", "start_date": "2024-01-28"},
 ]
 
 
 default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
-    "start_date": datetime(2024, 1, 16),
+    "start_date": datetime(2024, 1, 29),
     "on_failure_callback": slack_alert,
     "sla": timedelta(minutes=120),
     "catchup": False,
+    "max_active_runs": 1,
 }
 
 
@@ -60,11 +62,12 @@ def prepare_scripts(**context):
     date = datetime.utcnow().strftime("%Y-%m-%d")
     hour = datetime.utcnow().strftime("%H")
     for table in UNLOAD_TABLES:
+        default_start_date = table.get("start_date", "2020-01-01")
+        start_date = audit_dates.get(table["table"], default_start_date)
         end_date = get_last_updated_at(
-            "snowflake", "account_usage", table["table"], table["date_col"]
+            "snowflake", "account_usage", table["table"], table["date_col"], start_date
         )
         end_date = end_date.strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
-        start_date = audit_dates.get(table["table"], "2020-01-01")
         print("TABLE:", table["table"])
         print("DATES:", start_date, end_date)
         if start_date == end_date:  # No data to unload
