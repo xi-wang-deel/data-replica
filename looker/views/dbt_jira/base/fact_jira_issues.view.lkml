@@ -3467,7 +3467,7 @@ dimension_group: sla_start_timer{
 
   dimension: long_process_team{
     group_label: "OPS Long Process"
-    label: "Long Process Category"
+    label: "Long Process Team"
     type: string
     sql: ${TABLE}.long_process_team;;
     description: "Custom Categories created for Tickets that have any of the following conditions:
