@@ -54,18 +54,15 @@ final as (
                 then 'time-offs'
             when contains(raw_endpoint, 'invoice-adjustments')
                 then 'invoice-adjustments'
-            when
-                contains(raw_endpoint, 'legal-entities')
-                or contains(raw_endpoint, 'organizations')
-                or contains(raw_endpoint, 'teams')
+            when contains(raw_endpoint, 'legal-entities')
+            or contains(raw_endpoint, 'organizations')
+            or contains(raw_endpoint, 'teams')
                 then 'organizations'
             when contains(raw_endpoint, 'lookups')
                 then 'lookups'
             when contains(raw_endpoint, 'webhooks')
                 then 'webhooks'
             -- contracts or contract_templates
-            when contains(raw_endpoint, '/gp')
-                then 'gp'
             when contains(raw_endpoint, 'contract')
                 then 'contracts'
         end as resource,
