@@ -20,7 +20,7 @@ with final as (
         replace(treasury_fee['type'], '"')::string as treasury_fee_type,
 
         -- Numerics
-        replace(treasury_fee['price'], '"')::decimal(15,2) as treasury_fee_price,
+        replace(treasury_fee['price'], '"')::decimal(15, 2) as treasury_fee_price,
         minimum_monthly_fee,
         platform_fee_discount,
         funding_fee,
@@ -54,7 +54,7 @@ with final as (
         updated_at,
 
         -- Semi structured data
-        replace(treasury_fee['breakpoints'], '"') as  treasury_fee_breakpoints
+        replace(treasury_fee['breakpoints'], '"') as treasury_fee_breakpoints
 
     from {{ source('deel_public', 'pricing_gp') }}
     where _fivetran_deleted = false
