@@ -39,6 +39,7 @@ final as (
             when base_url = '/rest/v1/internal' or contains(raw_endpoint, '/internal/people') then 'internal'
             when base_url = '/rest/v1/managers' or contains(raw_endpoint, 'managers') then 'managers'
             when contains(raw_endpoint, 'invoice-adjustments') then 'invoice-adjustments' -- invoice-adjustments takes precedent as it might overlaps with accounting
+            when contains(raw_endpoint, '/rest/v2/adjustments') then 'adjustments'
             when
                 base_url in ('/rest/v1/invoices', '/rest/v2/invoices', '/rest/v1/billing', '/rest/v1/payments')
                 or contains(raw_endpoint, 'accounting')
@@ -64,6 +65,7 @@ final as (
             when contains(raw_endpoint, 'time-offs') then 'time-offs'
             when contains(raw_endpoint, 'lookups') then 'lookups'
             when contains(raw_endpoint, 'webhooks') then 'webhooks'
+            when contains(raw_endpoint, '/rest/v1/departments') then 'hr'
             -- contracts or contract_templates
             when contains(raw_endpoint, 'contract') then 'contracts'
             when raw_endpoint like any ('%legal-entities%', '%organizations%', '%teams%') then 'organizations'
