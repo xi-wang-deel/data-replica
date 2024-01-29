@@ -213,6 +213,13 @@ view: gainsight_success_plan {
     description: "Number of ICs onboarded"
   }
 
+  dimension: employees_onboarded_shield {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_shield ;;
+    description: "Number of Shields onboarded"
+  }
+
   dimension: percent_complete {
     group_label: "Success Plan Count Dimensions"
     type: number
