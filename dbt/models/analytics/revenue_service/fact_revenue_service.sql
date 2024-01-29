@@ -1,9 +1,9 @@
--- fact_revenue_product.sql
+--fact_revenue_service.sql
 {{
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'revenue_product',
+    schema = 'revenue_service',
     tags = ['hourly', 'revenue']
   )
 }}
@@ -20,6 +20,11 @@ with final as (
         revenue_stream_id,
         organization_id,
         revenue_key,
+        contract_id,
+        invoice_id,
+        team_id,
+        profile_id,
+        transaction_id,
 
         -- Strings
         currency,
