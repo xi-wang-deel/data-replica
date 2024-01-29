@@ -18,8 +18,17 @@ with recursive date_spine as (
 ),
 
 user_snapshot as (
-    select *
-    from {{ ref('user_snapshot') }}
+    select
+        id as user_id,
+        backup_email,
+        backup_email_verified_at,
+        email,
+        is_backup_email_verified,
+        trusted_device_expiry_days,
+        lastlogindata,
+        totpsecret as totp_secret,
+        updatedat as updated_at
+    from {{ ref('users_snapshot') }}
 ),
 
 verified_and_unverified_backup_emails as (
@@ -60,7 +69,8 @@ distinct_users as (
         user_snapshot.user_id,
         user_snapshot.updated_at::date as updated_at,
         user_snapshot.totp_secret,
-        user_snapshot.email
+        user_snapshot.email,
+        user_snapshot.trusted_device_expiry_days
     from user_snapshot
     where
         user_snapshot.lastlogindata is not null
@@ -74,6 +84,7 @@ users_activity_attributes_historically as (
         distinct_users.user_id,
         distinct_users.updated_at,
         distinct_users.totp_secret,
+        distinct_users.trusted_device_expiry_days,
         case
             when right(distinct_users.email, position('@' in reverse(distinct_users.email)) - 1) in {{ common_email_domains() }} then true
             else false
@@ -93,7 +104,6 @@ trusted_devices_historical_data as (
         date_trunc(day, user_devices_snapshot.trusted_at)::date as trusted_at_date
     from {{ ref('deel_public__user_devices_snapshot') }} as user_devices_snapshot
     where user_devices_snapshot.trusted_at is not null
-    order by 1, 2
 ),
 
 add_logic_for_trusted_devices_historically as (
@@ -103,16 +113,17 @@ add_logic_for_trusted_devices_historically as (
         upd.is_2fa_enabled,
         upd.is_90_day_active_user,
         upd.is_personal_email,
-        -- 6 days so it can count 7 days in total
+        -- determining if td.trusted_at_date falls within upd.trusted_device_expiry_days before upd.spine_date
         case
-            when td.trusted_at_date <= upd.spine_date and coalesce(td.trusted_at_date >= upd.spine_date - interval '6 day', false) = true
+            when
+                td.trusted_at_date <= upd.spine_date
+                and coalesce(td.trusted_at_date >= dateadd(day, -upd.trusted_device_expiry_days, upd.spine_date), false) = true
                 then 1
             else 0
-        end as is_7_day_trusted_user_device
+        end as is_trusted_user_device
     from users_activity_attributes_historically as upd
         left join trusted_devices_historical_data as td
             on upd.user_id = td.user_id
-    order by 1, 2, 3
 ),
 
 final_logic_for_trusted_devices as (
@@ -122,10 +133,9 @@ final_logic_for_trusted_devices as (
         is_2fa_enabled,
         is_90_day_active_user,
         is_personal_email,
-        coalesce(sum(is_7_day_trusted_user_device) = 1, false) as is_7_day_trusted_user_device -- getting only one value per spine_date
+        coalesce(sum(is_trusted_user_device) = 1, false) as is_trusted_user_device -- getting only one value per spine_date
     from add_logic_for_trusted_devices_historically
     group by 1, 2, 3, 4, 5
-    order by 1, 2
 ),
 
 final as (
@@ -135,7 +145,7 @@ final as (
         trusted_devices.user_id,
         trusted_devices.is_2fa_enabled,
         trusted_devices.is_90_day_active_user,
-        trusted_devices.is_7_day_trusted_user_device,
+        trusted_devices.is_trusted_user_device,
         trusted_devices.is_personal_email,
         -- coalesce so that the first lag value isn't null
         coalesce(
