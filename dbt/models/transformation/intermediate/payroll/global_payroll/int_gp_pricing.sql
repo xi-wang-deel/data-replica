@@ -22,8 +22,8 @@ with gp_pricing as (
         p.type,
         pa.legal_entity_id,
         p.created_at
-    from {{ ref('stg_deel_public__pricing') }} p
-        inner join {{ ref('stg_deel_public__pricing_applied') }} pa
+    from {{ ref('stg_deel_public__pricing') }} as p
+        inner join {{ ref('stg_deel_public__pricing_applied') }} as pa
             on p.pricing_id = pa.pricing_id
     where p.product_type = 'GP'
 ),
@@ -105,10 +105,10 @@ final as (
         -- Semi structured data
         pgp.treasury_fee_breakpoints
 
-    from gp_pricing p
-        inner join gp_pricing_details pgp
+    from gp_pricing as p
+        inner join gp_pricing_details as pgp
             on p.pricing_id = pgp.pricing_id
-        inner join gp_pricing_breakpoint pb
+        inner join gp_pricing_breakpoint as pb
             on p.pricing_id = pb.pricing_id
 )
 
