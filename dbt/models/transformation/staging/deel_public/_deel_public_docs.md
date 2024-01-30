@@ -2333,6 +2333,9 @@ Contract completion date, signed
 Contract update date
 {% enddocs %}
 
+{% docs stg_deel_public__contract__is_paid_outside_of_deel %}
+Boolean flag to indicate that contractor is paid through external payment provider
+{% enddocs %}
 
 # stg_deel_public__contract_custom_fields
 

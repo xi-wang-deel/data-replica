@@ -1323,3 +1323,7 @@ models:
         description: |
           {{ doc("deel_public_termination_reasons__is_addressable") }}
 
+      - name: is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
+

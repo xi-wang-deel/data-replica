@@ -77,6 +77,7 @@ final as (
         contracts.country_specific_check_items_done,
         contracts.has_misclassification_signal,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
+        contracts.is_paid_outside_of_deel,
         -- Dates
         contracts.signed_completion_date,
         contracts.initial_effective_date,
