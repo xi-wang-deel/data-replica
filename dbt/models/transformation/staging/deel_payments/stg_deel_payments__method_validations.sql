@@ -21,6 +21,7 @@ with final as (
         data['verificationStatus']::text as verification_status,
 
         -- Numerics
+        data['score']::integer as verification_score,
 
         -- Booleans
 
