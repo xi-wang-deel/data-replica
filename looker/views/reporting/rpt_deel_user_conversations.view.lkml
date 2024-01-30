@@ -89,9 +89,16 @@ view: rpt_deel_user_conversations {
     sql: ${feedback_score} >= 1  ;;
   }
 
-  measure: count {
-    type: count
-    description: "Count of number of rows"
+  measure: count_question_answer_pair {
+    type: count_distinct
+    sql: ${conversation_content_id} ;;
+    description: "» Count of question/answer"
+  }
+
+  measure: count_conversation {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    description: "» Count of conversations. 1 conversation can contain multiple questions/answers"
   }
 
   measure: count_unique_organizations {
