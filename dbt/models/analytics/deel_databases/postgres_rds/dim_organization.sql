@@ -240,11 +240,16 @@ connected_integrations as (
         count(distinct integration_id) as ever_integrations_count,
         count(distinct iff(deleted_at is null, integration_id, null)) as integrations_count,
         count(distinct iff(activated_at is not null, integration_id, null)) as ever_integrations_activated_count,
+        count(distinct iff(activated_at is not null and category = 'hris', integration_id, null)) as ever_hris_integrations_activated_count,
         count(distinct iff(activated_at is not null and deleted_at is null, integration_id, null)) as integrations_activated_count,
+        count(distinct iff(activated_at is not null and deleted_at is null and category = 'hris', integration_id, null))
+            as hris_integrations_activated_count,
         ever_integrations_count > 0 as ever_had_integration,
         integrations_count > 0 as has_integration,
         ever_integrations_activated_count > 0 as ever_had_active_integration,
-        integrations_activated_count > 0 as has_active_integration
+        ever_hris_integrations_activated_count > 0 as ever_had_active_hris_integration,
+        integrations_activated_count > 0 as has_active_integration,
+        hris_integrations_activated_count > 0 as has_active_hris_integration
     from {{ ref('fact_integrations') }}
     group by 1
 ),
@@ -414,8 +419,10 @@ final as (
         base_organization.is_organization_churned_vitally,
         connected_integrations.has_integration,
         connected_integrations.has_active_integration,
+        connected_integrations.has_active_hris_integration,
         connected_integrations.ever_had_active_integration,
         connected_integrations.ever_had_integration,
+        connected_integrations.ever_had_active_hris_integration,
         iff(fake_org_definition.organization_id is not null, true, false) as is_fake_org,
         base_organization.is_churn,
         iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
