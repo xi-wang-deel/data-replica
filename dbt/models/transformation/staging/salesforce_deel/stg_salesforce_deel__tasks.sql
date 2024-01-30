@@ -26,6 +26,7 @@ with final as (
 
         -- Booleans
         call_duration_in_seconds > 180 as is_more_than_three_mins,
+        no_show_cp_c as is_no_show,
 
         -- Dates
         activity_date,
