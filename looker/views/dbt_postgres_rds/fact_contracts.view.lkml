@@ -557,6 +557,13 @@ view: fact_contracts {
       description: "Boolean flag to identify if contractor invitation has been sent"
     }
 
+    dimension: is_paid_outside_of_deel {
+      group_label: "Contract Info"
+      type: yesno
+      sql: ${TABLE}."IS_PAID_OUTSIDE_OF_DEEL" ;;
+      description: "Boolean flag to indicate that contractor is paid through external payment provider"
+    }
+
     dimension: is_latest_contract_for_contractor {
       group_label: "Contract Info"
       type: number

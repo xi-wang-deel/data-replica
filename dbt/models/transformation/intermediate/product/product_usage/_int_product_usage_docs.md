@@ -48,6 +48,10 @@ True if organization has Shield enabled on Platform, as displayed in Product Act
 "Number of activated termination reasons in that month"
 {% enddocs %}
 
+{% docs int_platform_product_adoption_metrics__num_termination_letters %}
+"Number of activated termination letters in that month"
+{% enddocs %}
+
 {% docs int_platform_product_adoption_metrics__total_background_checks %}
 "Rolling sum of activated bgc"
 {% enddocs %}
@@ -66,6 +70,10 @@ True if organization has Shield enabled on Platform, as displayed in Product Act
 
 {% docs int_platform_product_adoption_metrics__total_termination_reasons %}
 "Rolling sum of activated termination reasons"
+{% enddocs %}
+
+{% docs int_platform_product_adoption_metrics__total_termination_letters %}
+"Rolling sum of activated termination letters"
 {% enddocs %}
 
 {% docs int_platform_product_adoption_metrics__unique_key %}

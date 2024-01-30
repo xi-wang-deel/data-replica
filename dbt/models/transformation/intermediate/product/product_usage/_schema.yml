@@ -62,6 +62,10 @@ models:
         description: |
           {{ doc("int_platform_product_adoption_metrics__num_termination_reasons") }}
 
+      - name: num_termination_letters
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__num_termination_letters") }}
+
       - name: total_background_checks
         description: |
           {{ doc("int_platform_product_adoption_metrics__total_background_checks") }}
@@ -81,5 +85,9 @@ models:
       - name: total_termination_reasons
         description: |
           {{ doc("int_platform_product_adoption_metrics__total_termination_reasons") }}
+
+      - name: total_termination_letters
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__total_termination_letters") }}
 
 
