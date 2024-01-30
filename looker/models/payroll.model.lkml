@@ -733,3 +733,9 @@ explore: fact_gp_customer_deliverables {
   }
 
 }
+
+explore: dim_eor_country_data {
+  label: "EOR Country data"
+  view_label: "EOR Country data"
+  description: "EOR Country Data"
+}

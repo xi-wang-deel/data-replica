@@ -216,4 +216,9 @@ view: dim_eor_country_data {
     type: number
     sql: ${TABLE}."EA_SIGNING_LEAD_TIME" ;;
   }
+
+  dimension: one_off_payment_buffer {
+    type: number
+    sql: ${TABLE}."ONE_OFF_PAYMENT_BUFFER" ;;
+  }
 }
