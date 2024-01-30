@@ -254,5 +254,6 @@ sources:
       - name: pricing_gp
       - name: pricing_applied
       - name: pricing_breakpoint
+      - name: termination_letters
 
 

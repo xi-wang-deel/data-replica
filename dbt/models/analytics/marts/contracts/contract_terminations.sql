@@ -18,6 +18,8 @@ with final as (
         organization_id,
         initiated_by_profile_id,
         contract_id,
+        termination_letter_id,
+        termination_letter_file_id,
 
         -- Strings
         contract_type,
@@ -27,17 +29,27 @@ with final as (
         frequency,
         initiated_by_side,
         description,
+        cancel_signature_reason,
+        signature_requirement_type,
+
 
         -- Numerics
 
         -- Booleans
         is_addressable,
+        is_termination_letter_signed,
+
 
         -- Dates
 
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
+        termination_letter_client_signed_at,
+        termination_letter_worker_signed_at,
+        termination_letter_signed_at,
+        termination_letter_created_at
+
 
         -- Semi-structured data
     from {{ ref('int_contract_terminations') }}

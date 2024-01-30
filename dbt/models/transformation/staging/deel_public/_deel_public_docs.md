@@ -2333,6 +2333,9 @@ Contract completion date, signed
 Contract update date
 {% enddocs %}
 
+{% docs stg_deel_public__contract__is_paid_outside_of_deel %}
+Boolean flag to indicate that contractor is paid through external payment provider
+{% enddocs %}
 
 # stg_deel_public__contract_custom_fields
 
@@ -7041,6 +7044,40 @@ registry creation date
 
 {% docs stg_deel_public__contract_requirement_product_types__updated_at %}
 registry update date
+{% enddocs %}
+
+ # stg_deel_public__termination_letters
+
+{% docs stg_deel_public__termination_letters__file_id %}
+id of the termination letter file
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__termination_letter_id %}
+id for the record
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__cancel_signature_reason %}
+reason for cancelling the signature
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__signature_requirement_type %}
+what type of signature is required from this termination letter
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__client_signed_at %}
+timestamp for the client signing the letter
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__created_at %}
+timestamp for the last time the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__updated_at %}
+timestamp for the last time the record was updated
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__worker_signed_at %}
+timestamp for the worker signing the letter
 {% enddocs %}
 
 # stg_deel_public__customer_deliverable_document_types
