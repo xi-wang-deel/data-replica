@@ -739,6 +739,10 @@ models:
         description: |
           {{ doc("int_contracts__has_wework_active") }}
 
+      - name: is_termination_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}
+
   - name: int_contract_terminations
     description: |
       Data Owner: 

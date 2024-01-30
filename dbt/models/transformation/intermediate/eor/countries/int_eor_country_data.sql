@@ -6,7 +6,17 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with final as (
+with one_off_payment_buffer as (
+    select
+        country as country_code,
+        max(one_off_payment_buffer) as one_off_payment_buffer
+    from {{ ref('stg_deel_public_eor__eors') }}
+    where
+        one_off_payment_buffer is not null
+    group by all
+),
+
+final as (
     select
 
         -- Primary Key
@@ -47,6 +57,7 @@ with final as (
         sd.compliance_docs as compliance_docs_review_lead_time,
         sd.additional_info as additional_info_review_lead_time,
         sd.sign_contract as ea_signing_lead_time,
+        pb.one_off_payment_buffer,
 
         -- Booleans
         cd.is_change_request_limited_to_vacations,
@@ -64,6 +75,8 @@ with final as (
         {{ ref('stg_deel_public__eor_country_data') }} as cd
         left join {{ ref('stg_deel_public__employee_onboarding_steps_durations') }} as sd
             on cd.country_code = sd.country
+        left join one_off_payment_buffer as pb
+            on cd.country_code = pb.country_code
 )
 
 select *

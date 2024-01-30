@@ -75,6 +75,20 @@ view: +fact_treasury_account_balance_diffs {
     sql: date_trunc(month, ${balance_at_raw}) = date_trunc(month, current_date());;
   }
 
+  dimension: is_balance_diff_less_than_1 {
+    type: string
+    description: "Clusterization for balance_diff:
+                      - balance_diff is null
+                      - abs(balance_diff) < 1
+                      - abs(balance_diff) >= 1"
+    sql:
+      case
+        when ${balance_diff} is null then 'balance_diff is null'
+        when abs(${balance_diff}) < 1 then 'abs(balance_diff) < 1'
+        else 'abs(balance_diff) >= 1'
+      end;;
+  }
+
   dimension: day_balance_at {
     type: number
     group_label: "Custom Dimensions"
@@ -102,6 +116,13 @@ view: +fact_treasury_account_balance_diffs {
     sql: not(${closing_balance_usd_autofill} = ${closing_balance_usd});;
   }
 
+  dimension: same_day_filter {
+    type: yesno
+    group_label: "Boolean"
+    description: "EXTRACT(day FROM ${balance_at_date}) <= EXTRACT(day FROM current_date())"
+    sql: EXTRACT(day FROM ${balance_at_raw}) <= EXTRACT(day FROM current_date());;
+  }
+
 
 #}
 
@@ -110,6 +131,13 @@ view: +fact_treasury_account_balance_diffs {
 #################
 
 #{
+  measure: count_financial_account_id {
+    type: count_distinct
+    group_label: "Count"
+    description: "Count distinct financial_account_id"
+    sql:${financial_account_id} ;;
+  }
+
   measure: count_not_reconceiled {
     type: sum
     group_label: "Count"
@@ -180,10 +208,19 @@ view: +fact_treasury_account_balance_diffs {
     sql: EXTRACT(day FROM ${balance_at_raw});;
   }
 
-  dimension: same_day_filter {
-    type: yesno
-    description: "EXTRACT(day FROM ${balance_at_date}) <= EXTRACT(day FROM current_date())"
-    sql: EXTRACT(day FROM ${balance_at_raw}) <= EXTRACT(day FROM current_date());;
+  measure: count_balance_diff_less_than_1 {
+    type: sum
+    group_label: "Count"
+    description: "iff(${is_balance_diff_less_than_1} = 'abs(balance_diff) < 1' 1, 0)"
+    sql: iff(${is_balance_diff_less_than_1} = 'abs(balance_diff) < 1', 1, 0);;
+  }
+
+  measure: pct_balance_diff_less_than_1 {
+    type: number
+    group_label: "Count"
+    value_format_name: percent_1
+    description: " ${count_balance_diff_less_than_1}/${count}"
+    sql: ${count_balance_diff_less_than_1}/${count};;
   }
 
 

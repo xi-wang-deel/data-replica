@@ -1004,6 +1004,10 @@ models:
         description: |
           {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}          
 
+      - name: payment_settings_late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
+
       - name: churn_predicted_at
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}

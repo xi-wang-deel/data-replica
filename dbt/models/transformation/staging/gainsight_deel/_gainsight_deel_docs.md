@@ -596,6 +596,10 @@ Number of HRIS direct workers onboarded
 Number of ICs onboarded
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_shield %}
+Number of Shields onboarded
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__percent_complete %}
 Percentage of project completion
 {% enddocs %}
@@ -634,6 +638,10 @@ Timestamp of creation for the success plan
 
 {% docs stg_gainsight_deel__success_plan__created_date %}
 Creation date of the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__closed_date %}
+Date when success plan was closed
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__actual_go_live_date %}

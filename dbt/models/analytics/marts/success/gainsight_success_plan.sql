@@ -27,7 +27,7 @@ call_to_action_latest as ( -- for each success plan get the latest non completed
         due_date,
         cta_name
     from {{ ref('gainsight_call_to_action') }}
-    where cta_status = 'Work In Progress'
+    where cta_status in ('Work In Progress', 'New')
     qualify row_number() over (partition by success_plan_id order by due_date, cta_name) = 1
 ),
 
@@ -62,6 +62,7 @@ final as (
         success_plan.employees_onboarded_eor,
         success_plan.employees_onboarded_hris,
         success_plan.employees_onboarded_ics,
+        success_plan.employees_onboarded_shield,
         success_plan.percent_complete,
 
         -- Booleans
@@ -71,6 +72,7 @@ final as (
         success_plan.start_date,
         success_plan.due_date,
         success_plan.created_date,
+        success_plan.closed_date,
         success_plan.actual_go_live_date,
         success_plan.planned_go_live_date,
 

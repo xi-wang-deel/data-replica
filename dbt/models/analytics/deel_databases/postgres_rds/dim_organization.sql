@@ -332,6 +332,7 @@ final as (
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,
         base_organization.num_custom_documents,
+        base_organization.payment_settings_late_payment_fee,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,

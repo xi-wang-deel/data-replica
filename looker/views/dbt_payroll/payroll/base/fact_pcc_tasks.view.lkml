@@ -111,6 +111,23 @@ view: fact_pcc_tasks {
     description: "Name of the task"
   }
 
+  dimension: task_label {
+    type: string
+    sql: ${TABLE}.task_label ;;
+    description: "Label of the task"
+  }
+
+  dimension: task_type {
+    type: string
+    sql: case
+          when ${task_template_id} in (6, 7,  30, 9,  10, 11, 12, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 28, 31) then 'Manual'
+          when ${task_template_id} in (13, 14, 26, 27) then 'System'
+          when ${task_template_id} in (5, 19, 29) then 'Client Action'
+          else ${task_label}
+          end;;
+    description: "Type of the task"
+  }
+
   dimension: task_state {
     type: string
     sql: ${TABLE}.task_state ;;

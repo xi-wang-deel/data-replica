@@ -5,6 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'admin',
     tags = ['daily'],
+    on_schema_change = 'append_new_columns'
 ) }}
 
 with table_spine as (
@@ -24,7 +25,8 @@ final as (
         cols.db,
         cols.table_schema,
         cols.table_name,
-        cols.column_name
+        cols.column_name,
+        cols.is_sensitive
     from {{ ref('int_snowflake_column_usage') }} as cols
         inner join table_spine as ts
             on cols.reference = ts.reference

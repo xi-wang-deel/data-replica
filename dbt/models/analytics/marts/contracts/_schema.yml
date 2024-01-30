@@ -1282,3 +1282,44 @@ models:
       - name: total_revenue_diff
         description: |
           {{ doc("int_contract_movements__total_revenue_diff") }}
+
+      - name: unique_months_generating_revenue
+        description: |
+          {{ doc("dim_contracts__unique_months_generating_revenue") }}      
+
+      - name: avg_monthly_revenue
+        description: |
+          {{ doc("dim_contracts__avg_monthly_revenue") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("dim_contracts__total_revenue") }}
+
+      - name: employment_type
+        description: |
+          {{ doc("dim_eor_contracts__employment_type") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("dim_eor_contracts__employment_country") }}
+
+      - name: probation_period
+        description: |
+          {{ doc("dim_eor_contracts__probation_period") }}
+
+      - name: is_definite_contract
+        description: |
+          {{ doc("dim_eor_contracts__is_definite_contract") }}
+
+      - name: is_active_payroll
+        description: |
+          {{ doc("dim_eor_contracts__is_active_payroll") }}
+
+      - name: job_title_group
+        description: |
+          {{ doc("fact_contracts_activity__job_title_group") }}
+
+      - name: is_termination_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}
+

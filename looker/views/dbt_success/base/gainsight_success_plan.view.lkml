@@ -83,11 +83,25 @@ view: gainsight_success_plan {
     description: "GS status ID associated with the success plan"
   }
 
+  dimension: entity_id {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.entity_id ;;
+    description: "Entity number"
+  }
+
   dimension: success_plan_name {
     group_label: "Success Plan Dimensions"
     type: string
     sql: ${TABLE}.success_plan_name ;;
     description: "Name of the success plan in Gainsight"
+  }
+
+  dimension: success_plan_country {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.success_plan_country ;;
+    description: "Country of onboarding project for the success plan"
   }
 
   dimension: success_plan_type {
@@ -102,6 +116,31 @@ view: gainsight_success_plan {
     type: string
     sql: ${TABLE}.success_plan_status ;;
     description: "Value selected for the Success Plan status"
+  }
+
+  dimension: current_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.current_status ;;
+    description: "Current status of Success Plan i.e. the next non-complete CTA which is due for that success plan"
+  }
+
+  dimension: entity_name {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.entity_name ;;
+    description: "Entity name"
+  }
+
+  dimension: success_plan_url {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.success_plan_url ;;
+    description: "Link to Success Plan"
+    link: {
+      label: "Link to Success Plan"
+      url: "{{ value }}"
+    }
   }
 
   dimension: closed_won_objective_count {
@@ -146,6 +185,48 @@ view: gainsight_success_plan {
     description: "The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)"
   }
 
+  dimension: employees_onboarded_gp {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_gp ;;
+    description: "Number of GP employees onboarded"
+  }
+
+  dimension: employees_onboarded_eor {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_eor ;;
+    description: "Number of EOR employees onboarded"
+  }
+
+  dimension: employees_onboarded_hris {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_hris ;;
+    description: "Number of HRIS direct workers onboarded"
+  }
+
+  dimension: employees_onboarded_ics {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_ics ;;
+    description: "Number of ICs onboarded"
+  }
+
+  dimension: employees_onboarded_shield {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_shield ;;
+    description: "Number of Shields onboarded"
+  }
+
+  dimension: percent_complete {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.percent_complete ;;
+    description: "Percentage of project completion"
+  }
+
   dimension: is_overdue {
     group_label: "Success Plan Booleans"
     type: yesno
@@ -160,11 +241,32 @@ view: gainsight_success_plan {
     description: "The date that the success plan actually started"
   }
 
+  dimension: closed_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.closed_date ;;
+    description: "The date that the success plan closed date"
+  }
+
   dimension: due_date {
     group_label: "Success Plan Dates"
     type: date
     sql: ${TABLE}.due_date ;;
     description: "The due date of a success plan"
+  }
+
+  dimension: actual_go_live_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.actual_go_live_date ;;
+    description: "Actual go live date of success plan"
+  }
+
+  dimension: planned_go_live_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.planned_go_live_date ;;
+    description: "Planned go live date of success plan"
   }
 
   dimension_group: created {

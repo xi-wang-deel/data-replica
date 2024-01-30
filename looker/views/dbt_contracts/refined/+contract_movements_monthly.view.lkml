@@ -102,6 +102,13 @@ view: +contract_movements_monthly {
     description: "Total revenue change in usd"
   }
 
+  measure: total_mrr_change_usd {
+    type: sum
+    sql: ${avg_monthly_revenue_change_usd} ;;
+    drill_fields: [detail*]
+    description: "Total average revenue change in usd - approximation of MRR"
+  }
+
 
 #}
 

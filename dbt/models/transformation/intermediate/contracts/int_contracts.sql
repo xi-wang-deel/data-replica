@@ -529,6 +529,7 @@ final as (
         iff(ct.contract_id is not null, true, false) as is_contract_terminated,
         ct.termination_reason,
         ct.description as termination_desciption,
+        ct.is_addressable as is_termination_addressable,
         ct.created_at as termination_created_at,
         ct.updated_at as termination_updated_at,
 

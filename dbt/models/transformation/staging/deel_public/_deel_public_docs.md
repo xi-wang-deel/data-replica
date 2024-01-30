@@ -827,8 +827,12 @@ extra data not requiring indexing
 
 # stg_deel_public__organization_profiles
 
-{% docs deel_public__organization_profiles__role %}
-Dimension that identifies if an user is a organization admin or not (both 'Normal' and 'Organization_Admin' items)
+{% docs deel_public__organization_profiles__team_role_latest %}
+Dimension that identifies the team role assigned to an user profile based on the latest role held
+{% enddocs %}
+
+{% docs deel_public__organization_profiles__org_role_latest %}
+Dimension that identifies the organization role assigned to an user profile based on the latest role held (both 'Normal' and 'Organization_Admin' items)
 {% enddocs %}
 
 # stg_deel_public_tax_form_summaries
@@ -7137,3 +7141,343 @@ Creation date of the deliverable. It identifies when the document for a specific
 Last update date of the deliverable
 {% enddocs %}
 
+# stg_deel_public__pricing
+
+{% docs stg_deel_public__pricing__creator_id %}
+Person who created the pricing
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__fallback_pricing_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__description %}
+Friendly description of the pricing plan for display purpose
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__expires_after %}
+Number of months when the trial period will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_plan_fee %}
+Fee in usd of the pricing plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__fee_type %}
+Type of the fee, FLAT, PER_CONTRACT, et
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_plan_name %}
+Name of the pricing plan'
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__product_type %}
+Type of the product that the pricing applies, like EOR, CONTRACTOR, etc
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__salary_fee %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__is_standard %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__trial_expires_after %}
+Number of months when the trial period will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__type %}
+Type of the pricing plan, can be either PRESET or CUSTOM
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__warranty_amount %}
+Warranty amount for the pricing plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__created_at %}
+Time when pricing plan was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__updated_at %}
+Last updated date when pricing plan was created
+{% enddocs %}
+
+# stg_deel_public__pricing_gp
+
+{% docs stg_deel_public__pricing_gp__pricing_gp_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__pricing_id %}
+FK for pricing table
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__advance_repayment_fee_per_employee %}
+Advance repayment fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_creating_branch_fee_per_branch %}
+Assistance creating a branch fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_legal_control_fee_per_hour %}
+assistance legal control fee per hour
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_opening_bank_account_fee_per_account %}
+Assistance opening bank account fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__china_iit_declaration_fee_per_declaration %}
+China IIT declaration fee per declaration
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__currency %}
+Currency of the pricing configuration
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__electronic_safe_payslips_fee_per_employee %}
+Electronic safe payslips fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__employee_agreement_fee_per_contract %}
+Employee agreement fee per contract
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__eoy_report_fee_per_employee %}
+End of the year report fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__exceptional_matters_fee_per_hour %}
+Exceptional matters fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__funding_fee %}
+Fee for handling entity cycle funding with Deel (percentage)
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__global_rerun_fee_flat %}
+Global rerun fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__meal_voucher_fee_per_employee %}
+Meal voucher fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__medical_visit_fee_per_employee %}
+Medical visit fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__minimum_monthly_fee %}
+Minimal monthly fee for a global payroll entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__non_automated_lodgement_fee_per_employee %}
+Non automated lodgement fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__off_cycle_fee_flat %}
+Off cycle fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__off_cycle_fee_per_employee %}
+Off cycle fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_fee_min_flat %}
+Minimum total fee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_fee_per_employee %}
+Fee per employee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_setup_entity_fee_flat %}
+Flat fee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__platform_fee_discount %}
+Percentage of discount for entity global payroll fees
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__reports_fee_per_hour %}
+Reports fee per hour
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__setup_entity_fee_flat %}
+Flat fee charged for setting up legal entities
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_key %}
+Identifier of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_price %}
+Price of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_type %}
+Type of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_breakpoints %}
+Breakpoints of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__work_visa_fee_per_visa %}
+Work visa fee per visa
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__created_at %}
+Time when the gp pricing record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__updated_at %}
+Last updated date when the gp pricing record was updated
+{% enddocs %}
+
+# stg_deel_public__pricing_applied
+
+{% docs stg_deel_public__pricing_applied__agreement_id %}
+Agreement id
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__creator_id %}
+Person who applied the pricing to the organization or team
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__legal_entity_id %}
+Entity ID
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__organization_id %}
+Client ID
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_applied_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_id %}
+FK to pricing model
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__team_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__product_type %}
+Type of product that the pricing applies
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__created_at %}
+Time when the pricing applied record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_expired_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_expires_at %} 
+Date when plan will expire and fallback to another plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__trial_expires_at %}
+Date when trial will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__updated_at %}
+Last time when the pricing applied record was updated
+{% enddocs %}
+
+# stg_deel_public__pricing_breakpoint
+
+{% docs stg_deel_public__pricing_breakpoint__pricing_breakpoint_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__pricing_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__breakpoint_sequence %}
+A incremental number to maintain the order of the breakpoints
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__contracts_count %}
+Number of contracts to apply the price once it hits this breakpoint
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee %}
+Fee of the breakpoint
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee_leaver %}
+Fee for handling termination per employee for an entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee_starter %}
+Fee for handling onboarding pew new employee for an entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__created_at %}
+Time when the pricing breakpoint record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__updated_at %}
+Last time when the pricing breakpoint record was updated
+{% enddocs %}
+
+# stg_deel_public__feedbacks
+{% docs stg_deel_public__feedbacks__feedback_id %} 
+"unique key" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__category_type %} 
+"the type of action that prompted the feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__contract_id %} 
+"Id of contract related to feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__profile_id %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__country %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__text %} 
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__topic %}
+"feedback topic in category" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__user_type %} 
+"User type of who left the feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__created_at %} 
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__deleted_at %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__updated_at %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks___fivetran_synced %}
+"" 
+{% enddocs %}

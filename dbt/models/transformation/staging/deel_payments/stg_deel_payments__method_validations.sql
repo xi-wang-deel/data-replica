@@ -1,0 +1,38 @@
+-- stg_deel_payments__method_validations.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_payments',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as payment_method_validation_id,
+        method_uuid as payment_method_uuid,
+
+        -- Strings
+        type,
+        status,
+        data['verificationCategory']::text as verification_category,
+        data['verificationStatus']::text as verification_status,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        validated_at,
+
+        -- Semi-structured data
+        data
+    from {{ source('deel_payments', 'method_validations') }}
+    where _fivetran_deleted = false
+)
+
+select * from final

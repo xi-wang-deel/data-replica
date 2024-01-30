@@ -121,6 +121,7 @@ view: fact_treasury_transactions {
   dimension: amount {
     type: number
     group_label: " LC"
+    value_format_name: decimal_2
     sql: ${TABLE}.amount ;;
     description: "Shows the transaction amount"
   }
@@ -128,6 +129,7 @@ view: fact_treasury_transactions {
   dimension: usd_amount {
     type: number
     group_label: " USD"
+    value_format_name: decimal_2
     sql: round(${TABLE}."USD_AMOUNT",2);;
     description: "Shows the transaction amount in USD"
   }
@@ -135,6 +137,7 @@ view: fact_treasury_transactions {
   dimension: fee {
     type: string
     group_label: " LC"
+    value_format_name: decimal_3
     sql: ${TABLE}.fee ;;
     description: "Shows the transaction fee"
   }
@@ -142,6 +145,7 @@ view: fact_treasury_transactions {
   dimension: tax_fee {
     type: number
     group_label: " LC"
+    value_format_name: decimal_3
     sql: ${TABLE}.tax_fee ;;
     description: ""
   }
@@ -149,6 +153,7 @@ view: fact_treasury_transactions {
   dimension: market_fx_rate {
     type: number
     group_label: " FX"
+    value_format_name: decimal_3
     sql: ${TABLE}.market_fx_rate ;;
     description: ""
   }
@@ -156,6 +161,7 @@ view: fact_treasury_transactions {
   dimension: provider_tax_fee {
     type: number
     group_label: " LC"
+    value_format_name: decimal_3
     sql: ${TABLE}.provider_tax_fee ;;
     description: ""
   }
@@ -163,6 +169,7 @@ view: fact_treasury_transactions {
   dimension: counter_party_amount {
     type: number
     group_label: " LC"
+    value_format_name: decimal_2
     sql: ${TABLE}.counter_party_amount ;;
     description: "Shows the counter party amount in the transaction"
   }
@@ -170,6 +177,7 @@ view: fact_treasury_transactions {
   dimension: provider_official_fx_rate {
     type: number
     group_label: " FX"
+    value_format_name: decimal_3
     sql: ${TABLE}.provider_official_fx_rate ;;
     description: ""
   }
@@ -177,6 +185,7 @@ view: fact_treasury_transactions {
   dimension: provider_fx_rate {
     type: number
     group_label: " FX"
+    value_format_name: decimal_3
     sql: ${TABLE}.provider_fx_rate ;;
     description: "Exchange rate of the transaction from provider"
   }
@@ -184,6 +193,7 @@ view: fact_treasury_transactions {
   dimension: provider_rate {
     type: number
     group_label: " FX"
+    value_format_name: decimal_3
     sql: ${TABLE}.provider_rate ;;
     description: ""
   }

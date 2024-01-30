@@ -5,3 +5,4 @@ sources:
     database: RAW
     tables:
       - name: payment_statement_fx_fees_comparisons
+      - name: client_payment_settings
