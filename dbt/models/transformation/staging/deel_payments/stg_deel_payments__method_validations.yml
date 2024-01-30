@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_deel_payments__method_validations__verification_status") }}
 
+      - name: verification_score
+        description: |
+          {{ doc("stg_deel_payments__method_validations__verification_score") }}
+
       - name: validated_at
         description: |
           {{ doc("stg_deel_payments__method_validations__validated_at") }}

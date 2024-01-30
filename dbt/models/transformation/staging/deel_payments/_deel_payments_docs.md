@@ -114,6 +114,10 @@ Category for verification type of method validation
 Status for verification type of method validation
 {% enddocs %}
 
+{% docs stg_deel_payments__method_validations__verification_score %}
+The score relating to how well the beneficiary name and the contractor name match. 0 is not at all and 100 is perfect match.
+{% enddocs %}
+
 {% docs stg_deel_payments__method_validations__validated_at %}
 timestamp when validation was performed, provided by server
 {% enddocs %}
