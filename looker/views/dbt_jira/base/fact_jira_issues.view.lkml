@@ -3450,6 +3450,30 @@ dimension_group: sla_start_timer{
                   Business Owner: Roman Kowalski"
   }
 
+
+#####################################
+#  Long Process DIMENSIONS  #
+#####################################
+
+
+  dimension: long_process_category{
+    group_label: "OPS Long Process"
+    label: "Long Process Category"
+    type: string
+    sql: ${TABLE}.long_process_category;;
+    description: "Custom Categories created for Tickets that have any of the following conditions:
+    https://docs.google.com/spreadsheets/d/1NJS4LtFAJb01SIFcTfQipmGIa8_3r6uZpw2-zvk8P9E/edit#gid=1378153367"
+  }
+
+  dimension: long_process_team{
+    group_label: "OPS Long Process"
+    label: "Long Process Team"
+    type: string
+    sql: ${TABLE}.long_process_team;;
+    description: "Custom Categories created for Tickets that have any of the following conditions:
+    https://docs.google.com/spreadsheets/d/1NJS4LtFAJb01SIFcTfQipmGIa8_3r6uZpw2-zvk8P9E/edit#gid=1378153367"
+  }
+
 #####################################
 #  Data Team DIMENSIONS  #
 #####################################

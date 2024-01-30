@@ -1524,7 +1524,7 @@ final as ( -- final to combine all CTEs
             when aifhf.oshd_request_type2 in ('Create a new external entity ("NEP")', 'Create a New External Entity (Client Support)')
                 then 'New Entity Request (Client)'
             when ilspr.project_key = 'GM' then 'Visa Tickets'
-            when aifhf.oshd_request_type2 = 'Contractor Withdrawals Investigation'
+            when aifhf.oshd_request_type2 = 'Contractor Withdrawal Investigations'
                 then 'Withdrawal Enquiry/Recalls - Contacting PSP'
             when aifhf.oshd_subcategory = 'FIRC and UETR Requests'
                 then 'Obtaining NOC/FIRC'
@@ -1538,7 +1538,7 @@ final as ( -- final to combine all CTEs
                 then 'EOR Termination - Deposit to Pay Final Invoices'
             when aifhf.oshd_request_type2 = 'Client Payment and Client Invoices' and aifhf.oshd_subcategory = 'Client Payments Reconciliation'
                 then 'Client payment reconciliation - Fintech'
-            when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification issues', 'Other issues')
+            when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification Issues', 'Other Issues')
                 then 'Deel Card RFI cases'
         end as long_process_category,
         case

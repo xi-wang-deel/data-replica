@@ -35,6 +35,7 @@ with final as (
         of_eors_gc as employees_onboarded_eor,
         of_hris_gc as employees_onboarded_hris,
         of_ics_gc as employees_onboarded_ics,
+        of_shield_gc as employees_onboarded_shield,
         percent_complete as percent_complete,
 
         -- Booleans

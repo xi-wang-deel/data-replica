@@ -12,6 +12,7 @@ with deduping_team_profile as (
     select
         tps.profile_id,
         tps.team_id,
+        tps.role,
         bt.owner_id
     from
         {{ ref('stg_deel_public__team_profiles') }} as tps
@@ -350,7 +351,8 @@ select distinct
         when dop.creator_profile_id = bp.profile_id then 'org_owner'
         else 'org_member'
     end as org_status,
-    dop.role,
+    dtp.role as team_role_latest,
+    dop.role as org_role_latest,
     bp.last_login,
     iff(od.opp_domain is null, false, true) as is_opportunity_with_that_domain,
     iff(fpwd.profile_id is not null, true, false) as is_first_profile_with_domain,

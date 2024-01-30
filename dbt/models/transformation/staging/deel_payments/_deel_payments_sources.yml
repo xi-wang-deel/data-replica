@@ -4,8 +4,8 @@ sources:
   - name: deel_payments
     database: RAW
     tables:
-      - name: creditcard
       - name: method
       - name: transaction
       - name: payment
       - name: withdrawalnotification
+      - name: method_validations
