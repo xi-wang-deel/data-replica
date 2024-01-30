@@ -240,9 +240,10 @@ connected_integrations as (
         count(distinct integration_id) as ever_integrations_count,
         count(distinct iff(deleted_at is null, integration_id, null)) as integrations_count,
         count(distinct iff(activated_at is not null, integration_id, null)) as ever_integrations_activated_count,
-        count(distinct iff(activated_at is not null and category='hris', integration_id, null)) as ever_hris_integrations_activated_count,
+        count(distinct iff(activated_at is not null and category = 'hris', integration_id, null)) as ever_hris_integrations_activated_count,
         count(distinct iff(activated_at is not null and deleted_at is null, integration_id, null)) as integrations_activated_count,
-        count(distinct iff(activated_at is not null and deleted_at is null and category='hris', integration_id, null)) as hris_integrations_activated_count,
+        count(distinct iff(activated_at is not null and deleted_at is null and category = 'hris', integration_id, null))
+            as hris_integrations_activated_count,
         ever_integrations_count > 0 as ever_had_integration,
         integrations_count > 0 as has_integration,
         ever_integrations_activated_count > 0 as ever_had_active_integration,
