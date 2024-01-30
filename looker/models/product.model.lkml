@@ -1335,6 +1335,27 @@ explore: fact_deel_ai_conversations {
   description: "This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations"
 }
 
+######## PRODUCT FEEDBACKS #########
+
+explore: feedbacks {
+  from: dim_feedbacks
+  label: "Product Feedbacks"
+
+  join: dim_profile {
+    view_label: "Profile"
+    type: left_outer
+    sql_on: ${feedbacks.profile_id} = ${dim_profile.profile_id} ;;
+    relationship: many_to_one
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.organization_id} ;;
+    relationship: many_to_one
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
