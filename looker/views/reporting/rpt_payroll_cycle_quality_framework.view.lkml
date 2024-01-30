@@ -91,6 +91,15 @@ view: rpt_payroll_cycle_quality_framework {
   dimension: was_cycle_ontime {
     type: yesno
     sql: ${TABLE}."WAS_CYCLE_ONTIME" ;;
+    description: "Boolean field indicates whether the payroll cycle only was ontime"
+
+  }
+
+  dimension: is_single_g2n_upload {
+    type: yesno
+    sql: ${TABLE}."IS_SINGLE_G2N_UPLOAD" ;;
+    description: "Boolean field indicates whether the payroll cycle only has a single g2n upload"
+
   }
 
   dimension: key_driver {
@@ -102,13 +111,19 @@ view: rpt_payroll_cycle_quality_framework {
   dimension: ontime_status {
     type: string
     sql: ${TABLE}.ontime_status ;;
-    description: ""
+    description: "The timely status of a payroll cycle"
+  }
+
+  dimension: g2n_status {
+    type: string
+    sql: ${TABLE}.g2n_status ;;
+    description: "The status of g2n upload by payroll cycles"
   }
 
   dimension: accuracy_status {
     type: string
     sql: ${TABLE}.accuracy_status ;;
-    description: ""
+    description: "The accuracy status of a payroll cycle"
   }
 
   dimension: customer_contact_topic {
@@ -129,6 +144,7 @@ view: rpt_payroll_cycle_quality_framework {
       iff(
         ${was_cycle_accurate} = true
         and ${was_cycle_ontime} = true
+        and ${is_single_g2n_upload} = true
         and ${has_customer_contact} = false, true, false);;
   }
 
@@ -163,14 +179,14 @@ view: rpt_payroll_cycle_quality_framework {
     type: sum
     sql: ${TABLE}.count_payslips ;;
     group_label: "Payroll Quality Metrics"
-    description: ""
+    description: "Total count of payslips"
   }
 
   measure: count_payslips_published_on_time {
     type: sum
     sql: ${TABLE}.count_payslips_published_on_time ;;
     group_label: "Payroll Quality Metrics"
-    description: ""
+    description: "Count of payslips published on-time"
   }
 
   measure: entity_tenure_days {
@@ -199,6 +215,27 @@ view: rpt_payroll_cycle_quality_framework {
     sql: ${TABLE}.days_to_process_payroll ;;
     group_label: "Payroll Quality Metrics"
     description: ""
+  }
+
+  measure: count_g2n {
+    type: sum
+    sql: ${TABLE}.count_g2n ;;
+    group_label: "Payroll Quality Metrics"
+    description: "count of total g2n reports"
+  }
+
+  measure: count_block_errors_g2n {
+    type: sum
+    sql: ${TABLE}.count_block_errors_g2n ;;
+    group_label: "Payroll Quality Metrics"
+    description: "count of g2n reports with blocking errors"
+  }
+
+  measure: count_deleted_g2n {
+    type: sum
+    sql: ${TABLE}.count_deleted_g2n ;;
+    group_label: "Payroll Quality Metrics"
+    description: "count of deleted g2n reports"
   }
 
   measure: count_qa_flag {

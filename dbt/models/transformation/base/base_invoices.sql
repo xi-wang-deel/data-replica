@@ -6,7 +6,7 @@
     tags = ['hourly', 'invoices'],
 ) }}
 
--- Importing cte for invoices from source, testing this instead of building stg as table
+-- Just select * here since most, if not all, columns are used in this base model
 with invoices as (
     select *
     from {{ ref('stg_deel_public__invoice') }}
@@ -70,7 +70,13 @@ shield_contracts as (
 -- importing CTE for contract stg file
 contracts as (
     select
-        c.*,
+        c.contract_id,
+        c.contract_oid,
+        c.contractor_profile_id,
+        c.client_profile_id,
+        c.team_id,
+        c.contract_type,
+        c.contract_type_main,
         coalesce(scs.contract_id is not null, false) as is_contract_shielded
     from {{ ref('stg_deel_public__contract') }} as c
         left join shield_contracts as scs
@@ -97,7 +103,9 @@ base_team as (
 ),
 
 base_team_without_team_id as (
-    select *
+    select
+        team_id,
+        organization_id
     from base_team
     where team_id is null
 ),

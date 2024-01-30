@@ -11,65 +11,69 @@ models:
       This model is for surfacing the contract termination data in analytics. This source is used to power the Looker analytics.
 
     columns:
+      - name: contract_id
+        description: |
+          {{ doc("contract_terminations__contract_id") }}
+
       - name: contract_termination_id
         description: |
-          {{ doc("deel_public_contract_terminations__id") }}
+          {{ doc("contract_terminations__contract_termination_id") }}
         tests:
           - unique
           - not_null
 
-      - name: termination_reason_id
+      - name: initiated_by_profile_id
         description: |
-          {{ doc("deel_public_termination_reasons__id") }}
+          {{ doc("contract_terminations__initiated_by_profile_id") }}
 
       - name: organization_id
         description: |
+          {{ doc("contract_terminations__organization_id") }}
 
-      - name: initiated_by_profile_id
+      - name: termination_reason_id
         description: |
-          {{ doc("deel_public_contract_terminations__initiated_by_profile_id") }}
-
-      - name: contract_id
-        description: |
-          {{ doc("deel_public_contract_terminations__contract_id") }}
+          {{ doc("contract_terminations__termination_reason_id") }}
 
       - name: contract_type
         description: |
+          {{ doc("contract_terminations__contract_type") }}
 
       - name: contract_type_group
         description: |
-
-      - name: termination_reason
-        description: |
-          {{ doc("deel_public_termination_reasons__name") }}
-
-      - name: termination_type
-        description: |
-          {{ doc("deel_public_termination_reasons__type") }}
-
-      - name: frequency
-        description: |
-          {{ doc("deel_public_termination_reasons__frequency") }}
-
-      - name: initiated_by_side
-        description: |
-          {{ doc("deel_public_contract_terminations__initiated_by_side") }}
+          {{ doc("contract_terminations__contract_type_group") }}
 
       - name: description
         description: |
-          {{ doc("deel_public_contract_terminations__description") }}
+          {{ doc("contract_terminations__description") }}
+
+      - name: frequency
+        description: |
+          {{ doc("contract_terminations__frequency") }}
+
+      - name: initiated_by_side
+        description: |
+          {{ doc("contract_terminations__initiated_by_side") }}
 
       - name: is_addressable
         description: |
-          {{ doc("deel_public_termination_reasons__is_addressable") }}          
+          {{ doc("contract_terminations__is_addressable") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("contract_terminations__termination_reason") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("contract_terminations__termination_type") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_contract_terminations__created_at") }} 
+          {{ doc("contract_terminations__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_contract_terminations__updated_at") }}
+          {{ doc("contract_terminations__updated_at") }}
+
 
   - name: fact_hris_termination_details
     description: |
@@ -482,7 +486,7 @@ models:
           {{ doc("contract_movements__avg_days_to_reactivate") }}
 
 
-  - name: contract_personal_informations
+  - name: contract_personal_information
     description: |
       Data Owner: Mikael Alafriz, Contractor Data Team
       
@@ -1282,3 +1286,48 @@ models:
       - name: total_revenue_diff
         description: |
           {{ doc("int_contract_movements__total_revenue_diff") }}
+
+      - name: unique_months_generating_revenue
+        description: |
+          {{ doc("dim_contracts__unique_months_generating_revenue") }}      
+
+      - name: avg_monthly_revenue
+        description: |
+          {{ doc("dim_contracts__avg_monthly_revenue") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("dim_contracts__total_revenue") }}
+
+      - name: employment_type
+        description: |
+          {{ doc("dim_eor_contracts__employment_type") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("dim_eor_contracts__employment_country") }}
+
+      - name: probation_period
+        description: |
+          {{ doc("dim_eor_contracts__probation_period") }}
+
+      - name: is_definite_contract
+        description: |
+          {{ doc("dim_eor_contracts__is_definite_contract") }}
+
+      - name: is_active_payroll
+        description: |
+          {{ doc("dim_eor_contracts__is_active_payroll") }}
+
+      - name: job_title_group
+        description: |
+          {{ doc("fact_contracts_activity__job_title_group") }}
+
+      - name: is_termination_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}
+
+      - name: is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
+

@@ -309,6 +309,15 @@ time_tracking as (
 
 ),
 
+ammendments_count as (
+    select
+        ch.contract_id,
+        count(*) as ammendments_count
+    from {{ ref('fact_contract_statuses_history') }} as ch
+    where ch.is_quote_ammendment = 1
+    group by 1
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -329,6 +338,12 @@ final as (
         -- EOR flags
         eors.is_internal,
         eors.eor_type,
+        case
+            when eors.eor_type = 'deel' then 0
+            when eors.eor_type = 'partner' then 1
+            when eors.eor_type = 'affiliate' then 2
+            when eors.eor_type = 'exclusivity' then 3
+        end as eor_type_order,
 
         -- Creation/Modification Timestamps
         ec.created_at,
@@ -362,7 +377,20 @@ final as (
                         emp.company_data['personal']['state']::varchar
                     )
             else ec.employment_state
-        end as employment_state,
+        end as employment_state_final,
+        case
+            when employment_state_final = 'ON' then 'Ontario'
+            when employment_state_final = 'QC' then 'Quebec'
+            when employment_state_final = 'NS' then 'Nova Scotia'
+            when employment_state_final = 'NB' then 'New Brunswick'
+            when employment_state_final = 'MB' then 'Manitoba'
+            when employment_state_final = 'BC' then 'British Columbia'
+            when employment_state_final = 'PE' then 'Prince Edward Island'
+            when employment_state_final = 'SK' then 'Saskatchewan'
+            when employment_state_final = 'AB' then 'Alberta'
+            when employment_state_final = 'NL' then 'Newfoundland and Labrador'
+            else employment_state_final
+        end as employment_state_name,
         ec.country_data_version_id,
 
         -- Quote Data
@@ -385,11 +413,14 @@ final as (
             es.late_start_date
         ) as late_start_date,
         coalesce(late_start_date, es.start_date, ec.start_date) as actual_start_date,
+        to_char(actual_start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
+
         dateadd(day, es.probation_period, actual_start_date) as end_of_probation_period,
-        es.end_date,
+        es.end_date as sow_end_date,
         epd.eor_expected_pay_date,
         es.end_date is not null as is_definite_contract,
-        coalesce(c.completion_date, ted.end_date, es.end_date) as benefit_reporting_end_date,
+        coalesce(c.completion_date, ted.end_date, es.end_date) as contract_end_date,
+        contract_end_date as benefit_reporting_end_date, -- Duplicated for understandability
         ec.exclusivity_end,
 
         --Contract Signature Timestamps
@@ -415,6 +446,7 @@ final as (
         c.status,
         c.currency as currency,
         c.timezone,
+        c.effective_date as contract_effective_date,
         ec.first_month_employer_cost,
         ec.first_month_salary,
         ec.signing_bonus,
@@ -422,21 +454,7 @@ final as (
         round(iff(c.currency ilike 'USD%', ec.signing_bonus, ec.signing_bonus / cfpa.fx_rate)) as signing_bonus_usd,
         ec.deposit_months,
         ec.refund_client_method_id,
-        ec.health_plan_id,
-        ec.health_allowance,
-        ec.health_insurance_plan_status,
-        ec.health_insurance_amount_paid,
         ec.number_of_dependents_on_plan,
-        ec.health_insurance_update_at,
-        ec.employee_selected_health_plan_id,
-        ec.health_insurance_registration_number,
-        ec.health_settings,
-        ec.health_settings['healthCoverAll']::boolean as health_setting_cover_all,
-        ec.health_settings['healthCoverDependents']::boolean as health_setting_cover_dependents,
-        ec.health_insurance_offer_status,
-        ec.health_allowance_realized,
-        ec.health_insurance_amount_realized,
-        ec.health_insurance_last_ingest_at,
         ec.has_work_visa,
         ec.quote,
         ec.is_ea_review_enabled,
@@ -452,7 +470,7 @@ final as (
         ec.end_date_confirmed_at,
         ec.ending_documents_confirmed_at,
         ec.ending_final_payment_confirmed_at,
-        ec.registered_by_icp,
+        ec.registered_by_icp as is_registered_by_icp,
         ec.registered_by_icp_at,
         ec.was_migrated_to_gp,
         ec.migrated_to_gp_at,
@@ -462,6 +480,12 @@ final as (
         ec.is_employee_onboarding_delayed,
         ec.is_early_invoice_enabled,
         tt.is_hourly,
+        case
+            when ted.status = 'CANCELLED' then null
+            when es.end_date < current_date() then coalesce(ted.end_date, es.end_date)
+            else coalesce(ted.end_date, c.completed_at)
+        end as salary_end_date,
+        coalesce(ted.end_date, es.end_date) as contract_anticipated_or_realized_end_date,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
@@ -474,6 +498,7 @@ final as (
         es.employee_email,
         es.employee_address,
         es.employee_nationality,
+        es.employee_nationality != ec.employment_country as is_employment_country_different_from_nationality,
         es.employee_personal_id,
         es.employment_type,
         es.employee_qualification,
@@ -482,6 +507,7 @@ final as (
         es.sent_to_employee_at,
         es.employer_cost,
         es.salary,
+        replace(replace(round(es.salary, 2)::text, '.', ''), ',', '') as salary_number_2dp,
         round(iff(c.currency ilike 'USD%', es.salary, es.salary / cfpa.fx_rate)) as salary_usd,
         es.variable,
         es.variable is not null as has_variable_compensation,
@@ -504,6 +530,11 @@ final as (
         ) as salary_effective_timezone,
         iff(salary_effective_timezone < actual_start_date, actual_start_date, salary_effective_timezone) as salary_effective_at,
         ec.is_consultant_contract,
+        aco.ammendments_count,
+        case
+            when es.amended_items ilike '%startdate%'
+                then convert_timezone(c.timezone, es.start_date)
+        end as amended_start_timezone,
 
         -- MSA Data
         msa.msa_template_name,
@@ -587,6 +618,7 @@ final as (
         -- Bank Info
         hubi.bank_info_updated_at,
         hubi.bank_info_payload,
+        hubi.bank_info_payload is not null as has_up_to_date_bank_info,
 
         -- Contract Requirement Aggregates
         crs.total_requirements,
@@ -595,6 +627,7 @@ final as (
         crs.total_non_optional_uploaded_files,
         crs.total_missing_files,
         crs.total_non_optional_missing_files,
+        crs.total_non_optional_missing_files > 0 as has_nonoptional_missing_contract_requirements,
 
         -- Accruing Deposits
         ecad.total_acrrual_deposit_paid,
@@ -608,6 +641,7 @@ final as (
 
         -- Active Payslips
         apslip.total_active_payslips,
+        apslip.total_active_payslips > 0 as is_active_payslip,
         apslip.total_active_payslips_pending_approval,
         apslip.total_active_payslips_approved,
 
@@ -633,7 +667,30 @@ final as (
 
         -- Hiring Objectives Fields
         ho.hiring_objective,
-        ho.hiring_objective_details
+        ho.hiring_objective_details,
+
+        -- Update Timestamps
+        c.updated_at as contract_updated_at,
+        es.updated_at as sow_updated_at,
+        emp.updated_at as employee_profile_updated_at,
+
+        -- I9 Fields
+        iff(actual_start_date::date >= '2023-08-01'::date, true, false) as is_new_i9_process,
+        case
+            when ec.employment_country = 'US' and is_new_i9_process = 'no' and i9_2.status != 'approved' or i9_2.status is null
+                then '2023-08-31'::date
+            when ec.employment_country = 'US' and is_new_i9_process = 'yes' and i9_2.status != 'approved' or i9_2.status is null
+                then dateadd('day', 3, actual_start_date::date)
+        end as i9_deadline,
+        iff(ec.employment_country = 'US', datediff('hour', current_timestamp(), i9_deadline) / 24, null) as i9_days_left_before_deadline,
+
+        -- Benefit Fields
+        coalesce(actual_start_date, contract_effective_date) as benefit_effective_date,
+        c.client_signed_at is not null
+        and c.contractor_signed_at is not null
+        and empc.client_signed_at is not null
+        and empc.contractor_signed_at is not null
+        and c.status in ('in_progress', 'processing_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_full_file
 
     from
         -- Primary Joins
@@ -716,8 +773,13 @@ final as (
             on ec.contract_id = tt.contract_id
         left join {{ ref('stg_deel_public__eor_contract_hiring_objectives') }} as ho
             on ec.eor_contract_id = ho.eor_contract_id
+        left join ammendments_count as aco
+            on ec.contract_id = aco.contract_id
+        left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
+            on ec.employee_contract_id = i9_2.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
+
 )
 
 -- Order columns by type
@@ -737,8 +799,6 @@ select
     team_id,
     client_legal_entity_id,
     country_data_version_id,
-    health_plan_id,
-    employee_selected_health_plan_id,
     refund_client_method_id,
     employee_personal_id,
 
@@ -747,21 +807,20 @@ select
     currency,
     timezone,
     eor_type,
+    eor_type_order,
     contract_admin_dash_link,
     employee_contract_admin_dash_link,
     organization_name,
     employment_country,
     employment_country_name,
     deel_region,
-    employment_state,
+    employment_state_final as employment_state,
+    employment_state_name,
     quote_rejection_reason,
     first_rejection_type,
     first_rejection_reason,
     first_rejection_message,
     created_date_category,
-    health_insurance_plan_status,
-    health_insurance_registration_number,
-    health_insurance_offer_status,
     quote,
     ea_request_changes_reason,
     ending_type,
@@ -805,13 +864,10 @@ select
     signing_bonus,
     signing_bonus_usd,
     deposit_months,
-    health_allowance,
-    health_insurance_amount_paid,
     number_of_dependents_on_plan,
-    health_allowance_realized,
-    health_insurance_amount_realized,
     employer_cost,
     salary,
+    salary_number_2dp,
     salary_usd,
     annual_variable_compensation,
     probation_period,
@@ -839,6 +895,8 @@ select
     total_active_payslips_pending_approval,
     total_active_payslips_approved,
     redline_request_count,
+    ammendments_count,
+    i9_days_left_before_deadline,
 
     -- Booleans
     is_internal,
@@ -846,13 +904,11 @@ select
     is_definite_contract,
     is_fully_countersigned,
     has_signing_bonus,
-    health_setting_cover_all,
-    health_setting_cover_dependents,
     has_work_visa,
     is_ea_review_enabled,
     is_fx_contract,
     is_auto_quote_validation_passed,
-    registered_by_icp,
+    is_registered_by_icp,
     was_migrated_to_gp,
     is_payroll_eligible,
     is_employee_onboarding_delayed,
@@ -870,6 +926,7 @@ select
     has_mobility_management_fee_subscription,
     is_deel_covered_country,
     is_active_payroll,
+    is_active_payslip,
     invoice_updated_after_15th,
     invoice_updated_after_25th,
     is_ex_onhold,
@@ -877,16 +934,26 @@ select
     is_early_invoice_enabled,
     is_hourly,
     is_consultant_contract,
+    is_insurer_full_file,
+    is_employment_country_different_from_nationality,
+    has_up_to_date_bank_info,
+    has_nonoptional_missing_contract_requirements,
 
     -- Dates
+    contract_effective_date,
     created_at,
     eor_contract_updated_at,
+    contract_updated_at,
+    sow_updated_at,
+    employee_profile_updated_at,
     quote_requested_at,
     start_date,
     late_start_date,
     actual_start_date,
+    actual_start_date_dd_mm_yyyy,
     end_of_probation_period,
-    end_date,
+    sow_end_date,
+    contract_end_date,
     eor_expected_pay_date,
     benefit_reporting_end_date,
     exclusivity_end,
@@ -898,6 +965,10 @@ select
     msa_effective_date,
     termination_completed_end_date,
     proof_of_work_expiration_date,
+    benefit_effective_date,
+    i9_deadline,
+    contract_anticipated_or_realized_end_date,
+    salary_end_date,
 
     -- Timestamps
     first_rejection_at,
@@ -908,8 +979,6 @@ select
     employee_sign_ea_at,
     deel_countersign_ea_at,
     additional_information_reviewed_at,
-    health_insurance_update_at,
-    health_insurance_last_ingest_at,
     ea_client_reviewed_at,
     registered_by_icp_at,
     sent_to_client_at,
@@ -926,10 +995,10 @@ select
     last_profile_note_created_at,
     first_redline_requested_at,
     migrated_to_gp_at,
+    amended_start_timezone,
 
 
     -- Semi Structured Data
-    health_settings,
     ending_additional_info,
     bank_info_payload
 

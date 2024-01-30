@@ -87,7 +87,8 @@ with unique_eor_contractors as (
     select distinct contractor_profile_id
     from
         {{ ref('stg_deel_public__contract') }}
-    where contract_type = 'employee'
+    where
+        contract_type = 'employee'
         and contractor_profile_id is not null
 )
 
@@ -102,7 +103,7 @@ select
     {{ normalized_sum_of_columns(contracts, 'contracts_normalized_risk_score', ["rs.is_blocked"]) }},
     {{ normalized_sum_of_columns(client_payments, 'client_payments_normalized_risk_score', ["rs.is_blocked"]) }},
     {{ normalized_sum_of_columns(withdrawals, 'withdrawals_normalized_risk_score', ["rs.is_blocked"]) }},
-    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["rs.is_blocked", "score_citizen_country"]) }}
-from {{ ref('fincrime_individual_risk_scoring_signals') }} rs
-        left join unique_eor_contractors c
-            on rs.profile_id = c.contractor_profile_id
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["rs.is_blocked"]) }}
+from {{ ref('fincrime_individual_risk_scoring_signals') }} as rs
+    left join unique_eor_contractors as c
+        on rs.profile_id = c.contractor_profile_id

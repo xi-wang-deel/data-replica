@@ -1,4 +1,4 @@
--- stg_gainsight_deel__user.sql
+-- stg_gainsight_deel__user
 
 {{
   config(
@@ -25,6 +25,7 @@ with final as (
         segment_gc as segment,
         department_gc as department,
         sub_department_gc as sub_department,
+        calendar_link_gc as calendar_link,
 
         -- Booleans
         is_active_user,

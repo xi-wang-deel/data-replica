@@ -31,7 +31,7 @@ view: rpt_treasury_financial_accounts {
   dimension: financial_account_id {
     type: number
     value_format_name: id
-    group_label: " ID's"
+    group_label: " IDs"
     primary_key: yes
     sql: ${TABLE}.financial_account_id ;;
     description: "financial account id unique to an entity"
@@ -80,6 +80,7 @@ view: rpt_treasury_financial_accounts {
 
   dimension: count_not_null_opening_balance_local_currency {
     type: number
+    value_format_name: decimal_2
     sql: ${TABLE}.count_not_null_opening_balance_local_currency ;;
     group_label: " Balances"
     description: "Count of balances that are not null. This is used to compare with how many balances that the account should have (DATE_DIFF_CURRENT_OPENING_DATE)."

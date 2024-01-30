@@ -26,8 +26,10 @@ final as (
             on
                 e.legal_entity_id = ps.payroll_legal_entity_id
                 and e.icp_id = ps.icp_id
+                and ps.is_payroll_entity_setting_active
         left join payroll_events as eve
             on ps.payroll_settings_id = eve.payroll_settings_id
+
     group by 1
 )
 

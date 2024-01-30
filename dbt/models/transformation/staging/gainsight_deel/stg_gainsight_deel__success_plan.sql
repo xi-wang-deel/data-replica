@@ -17,10 +17,12 @@ with final as (
         success_plan_type_id,
         company_id,
         status_id,
+        entity_id_gc as entity_id,
 
         -- Strings
         name as success_plan_name,
         country_gc as success_plan_country,
+        entity_name_gc as entity_name,
 
         -- Numbers
         closed_won_objective_count,
@@ -29,7 +31,12 @@ with final as (
         open_task_count,
         total_objective_count,
         closed_task_count,
-        of_gp_gc as gp_employees_onboarded,
+        of_gp_gc as employees_onboarded_gp,
+        of_eors_gc as employees_onboarded_eor,
+        of_hris_gc as employees_onboarded_hris,
+        of_ics_gc as employees_onboarded_ics,
+        of_shield_gc as employees_onboarded_shield,
+        percent_complete as percent_complete,
 
         -- Booleans
         is_overdue,
@@ -38,8 +45,9 @@ with final as (
         start_date::date as start_date,
         due_date::date as due_date,
         created_date::date as created_date,
+        closed_date::date as closed_date,
         actual_go_live_date_gc::date as actual_go_live_date,
-
+        planned_go_live_date_gc::date as planned_go_live_date,
 
         -- Timestamps
         created_date as created_at,

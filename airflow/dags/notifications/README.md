@@ -5,6 +5,7 @@ Currently, there are two types of slack alerts.
 - `send_query_results` - this runs the query and sends the results of a query to the given channel in `.csv` format. It will always send the results when it runs. 
 - `send_if_true` - this expects a query that returns a boolean and fires the alert if the results are true and does nothing if the query returns false.
 
+## alert config
 To create an alert, update `data/airflow/dags/notifications/slack_alerts_config.yaml` with your alert parameters. Below is an example of a slack alert parameters.
 ```
 - name: test_1
@@ -15,7 +16,7 @@ To create an alert, update `data/airflow/dags/notifications/slack_alerts_config.
   message: 'OMG! Okay, its happening, everybody stay calm!'
   query_path: alert_queries/test_1.sql
 ```
-name - For each alert, an Airflow dag is created with this name. To keep all alert dags together and at the bottom of the dags list, all slack alerts dag have the prefix `z_alert_{some_integer}` added to the dag name. This name should be unique in this file.
+name - For each alert, an Airflow dag is created with this name. To keep all alert dags together and at the bottom of the dags list, all slack alerts dag have the prefix `z_alert_{some_integer}` added to the dag name. This name should be unique in this file. This prefix will be added on the name you provide.
 
 owner - your name. Useful if we need to reach out to you and to identify your dags on Airflow UI. 
 
@@ -35,3 +36,8 @@ message - The message to be sent to the channel. If you have a long or multiline
 ```
 
 query_path - the query path of the query to be executed which we expect to be in the alert_queries folder. 
+
+## optional fields
+We currently have one optional field in the config
+
+dbt_command - a dbt command to be run before the alert is executed.

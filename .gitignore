@@ -157,6 +157,7 @@ data/MNIST/raw/*
 # Airflow
 airflow/__pypackages__/
 airflow/logs/
+airflow/dags/deel/de_test_dag.py
 
 # dbt
 dbt/.user.yml

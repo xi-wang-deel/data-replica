@@ -390,6 +390,30 @@ models:
         description: |
           Number of chart accounts set up for the entity
 
+      - name: count_customer_deliverables
+        description: |
+          Number of customer deliverable document per entity
+
+      - name: has_customer_deliverable_document
+        description: |
+          TRUE when the entity has at least one document uploaded by feature payroll customer deliverable
+
+      - name: has_allowed_gp_employee_app_access
+        description: |
+          TRUE if legal entity has allowed gp employee app access
+
+      - name: is_gp_customer_deliverables_enabled
+        description: |
+          TRUE if legal entity has enabled gp customer deliverables
+
+      - name: gp_employee_app_access_allowed_at
+        description: |
+          Time when legal entity allowed GP employee app access
+
+      - name: gp_customer_deliverables_enabled_at
+        description: |
+          Time when legal entity enabled GP customer deliverables
+
   - name: dim_gp_smoke_test_logs
     description: |
       Data Owner: Elijah Evans, Payroll Analytics
@@ -548,3 +572,288 @@ models:
         tests:
           - unique
           - not_null
+
+
+  - name: fact_gp_customer_deliverables
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Global Payroll EMEA
+        
+        Analytics table with all the payroll customer deliverables documents per country and per entity for GP clients
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_gp_customer_deliverables__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_deliverable_id
+        description: |
+          {{ doc("fact_gp_customer_deliverables__customer_deliverable_id") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_type_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_gp_customer_deliverables__legal_entity_id") }}
+
+      - name: cadence
+        description: |
+          {{ doc("fact_gp_customer_deliverables__cadence") }}
+
+      - name: country_code
+        description: |
+          {{ doc("fact_gp_customer_deliverables__country_code") }}
+
+      - name: days_after_approval
+        description: |
+          {{ doc("fact_gp_customer_deliverables__days_after_approval") }}
+
+      - name: delivery_method
+        description: |
+          {{ doc("fact_gp_customer_deliverables__delivery_method") }}
+
+      - name: document_description
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_description") }}
+
+      - name: document_name
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_name") }}
+
+      - name: document_name_local
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_name_local") }}
+
+      - name: document_status
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_status") }}
+
+      - name: document_type_description
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_type_description") }}
+
+      - name: document_type_label
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_type_label") }}
+
+      - name: region_code
+        description: |
+          {{ doc("fact_gp_customer_deliverables__region_code") }}
+
+      - name: customer_deliverable_created_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__customer_deliverable_created_at") }}
+
+      - name: customer_deliverable_updated_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__customer_deliverable_updated_at") }}
+
+      - name: entity_document_created_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__entity_document_created_at") }}
+
+      - name: entity_document_updated_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__entity_document_updated_at") }}
+
+  - name: dim_gp_pricing
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Dim model with gp pricing per entity
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_gp_pricing__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: creator_id
+        description: |
+          {{ doc("dim_gp_pricing__creator_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("dim_gp_pricing__legal_entity_id") }}
+
+      - name: pricing_id
+        description: |
+          {{ doc("dim_gp_pricing__pricing_id") }}
+
+      - name: advance_repayment_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__advance_repayment_fee_per_employee") }}
+
+      - name: assistance_creating_branch_fee_per_branch
+        description: |
+          {{ doc("dim_gp_pricing__assistance_creating_branch_fee_per_branch") }}
+
+      - name: assistance_legal_control_fee_per_hour
+        description: |
+          {{ doc("dim_gp_pricing__assistance_legal_control_fee_per_hour") }}
+
+      - name: assistance_opening_bank_account_fee_per_account
+        description: |
+          {{ doc("dim_gp_pricing__assistance_opening_bank_account_fee_per_account") }}
+
+      - name: breakpoint_sequence
+        description: |
+          {{ doc("dim_gp_pricing__breakpoint_sequence") }}
+
+      - name: china_iit_declaration_fee_per_declaration
+        description: |
+          {{ doc("dim_gp_pricing__china_iit_declaration_fee_per_declaration") }}
+
+      - name: contracts_count
+        description: |
+          {{ doc("dim_gp_pricing__contracts_count") }}
+
+      - name: currency
+        description: |
+          {{ doc("dim_gp_pricing__currency") }}
+
+      - name: electronic_safe_payslips_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__electronic_safe_payslips_fee_per_employee") }}
+
+      - name: employee_agreement_fee_per_contract
+        description: |
+          {{ doc("dim_gp_pricing__employee_agreement_fee_per_contract") }}
+
+      - name: eoy_report_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__eoy_report_fee_per_employee") }}
+
+      - name: exceptional_matters_fee_per_hour
+        description: |
+          {{ doc("dim_gp_pricing__exceptional_matters_fee_per_hour") }}
+
+      - name: fee
+        description: |
+          {{ doc("dim_gp_pricing__fee") }}
+
+      - name: fee_leaver
+        description: |
+          {{ doc("dim_gp_pricing__fee_leaver") }}
+
+      - name: fee_starter
+        description: |
+          {{ doc("dim_gp_pricing__fee_starter") }}
+
+      - name: fee_type
+        description: |
+          {{ doc("dim_gp_pricing__fee_type") }}
+
+      - name: funding_fee
+        description: |
+          {{ doc("dim_gp_pricing__funding_fee") }}
+
+      - name: global_rerun_fee_flat
+        description: |
+          {{ doc("dim_gp_pricing__global_rerun_fee_flat") }}
+
+      - name: is_standard
+        description: |
+          {{ doc("dim_gp_pricing__is_standard") }}
+
+      - name: meal_voucher_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__meal_voucher_fee_per_employee") }}
+
+      - name: medical_visit_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__medical_visit_fee_per_employee") }}
+
+      - name: minimum_monthly_fee
+        description: |
+          {{ doc("dim_gp_pricing__minimum_monthly_fee") }}
+
+      - name: non_automated_lodgement_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__non_automated_lodgement_fee_per_employee") }}
+
+      - name: off_cycle_fee_flat
+        description: |
+          {{ doc("dim_gp_pricing__off_cycle_fee_flat") }}
+
+      - name: off_cycle_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__off_cycle_fee_per_employee") }}
+
+      - name: payroll_connect_fee_min_flat
+        description: |
+          {{ doc("dim_gp_pricing__payroll_connect_fee_min_flat") }}
+
+      - name: payroll_connect_fee_per_employee
+        description: |
+          {{ doc("dim_gp_pricing__payroll_connect_fee_per_employee") }}
+
+      - name: payroll_connect_setup_entity_fee_flat
+        description: |
+          {{ doc("dim_gp_pricing__payroll_connect_setup_entity_fee_flat") }}
+
+      - name: platform_fee_discount
+        description: |
+          {{ doc("dim_gp_pricing__platform_fee_discount") }}
+
+      - name: pricing_plan_fee
+        description: |
+          {{ doc("dim_gp_pricing__pricing_plan_fee") }}
+
+      - name: pricing_plan_name
+        description: |
+          {{ doc("dim_gp_pricing__pricing_plan_name") }}
+
+      - name: reports_fee_per_hour
+        description: |
+          {{ doc("dim_gp_pricing__reports_fee_per_hour") }}
+
+      - name: salary_fee
+        description: |
+          {{ doc("dim_gp_pricing__salary_fee") }}
+
+      - name: setup_entity_fee_flat
+        description: |
+          {{ doc("dim_gp_pricing__setup_entity_fee_flat") }}
+
+      - name: treasury_fee_breakpoints
+        description: |
+          {{ doc("dim_gp_pricing__treasury_fee_breakpoints") }}
+
+      - name: treasury_fee_key
+        description: |
+          {{ doc("dim_gp_pricing__treasury_fee_key") }}
+
+      - name: treasury_fee_price
+        description: |
+          {{ doc("dim_gp_pricing__treasury_fee_price") }}
+
+      - name: treasury_fee_type
+        description: |
+          {{ doc("dim_gp_pricing__treasury_fee_type") }}
+
+      - name: type
+        description: |
+          {{ doc("dim_gp_pricing__type") }}
+
+      - name: warranty_amount
+        description: |
+          {{ doc("dim_gp_pricing__warranty_amount") }}
+
+      - name: work_visa_fee_per_visa
+        description: |
+          {{ doc("dim_gp_pricing__work_visa_fee_per_visa") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_gp_pricing__created_at") }}

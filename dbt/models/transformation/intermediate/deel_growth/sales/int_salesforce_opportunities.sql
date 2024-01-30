@@ -96,9 +96,11 @@ select
     opportunities.main_value,
     opportunities.main_challenge,
     opportunities.qualifying_source_category,
+    opportunities.loss_stage,
 
     -- Booleans
     opportunities.is_won,
+    opportunities.is_no_show,
     opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
 
     -- Numeric
@@ -116,6 +118,14 @@ select
     sqo_to_closed_won.sqo_closed_won_ratio_last_month
     * opportunity_revenue.pipeline_arr_generated as estimated_sqo_arr_forecast,
     opportunities.num_days_since_last_stage_change,
+    case
+        when opportunities.stage_name = 'Sales Qualified' then 0.05
+        when opportunities.stage_name = 'Evaluation' then 0.1
+        when opportunities.stage_name = 'Proposal \ Negotiation' then 0.5
+        when opportunities.stage_name = 'Mutual Agreement' then 0.75
+        when opportunities.stage_name = 'Onboarding' then 0.9
+        else 0.0
+    end as win_probability,
 
     -- Dates
     opportunities.first_demo_date,

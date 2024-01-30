@@ -56,6 +56,7 @@ with final as (
         employee_age,
         is_employee_tobacco_user,
         has_employee_disability,
+        confirmed_end_date_dd_mm_yyyy,
         created_at,
         ended_at,
         updated_at,
@@ -70,7 +71,8 @@ with final as (
         coverage_start_at,
         billing_ended_at,
         has_admin_benefit_change,
-        is_admin_benefit_change_pre_contract_start_date
+        is_admin_benefit_change_pre_contract_start_date,
+        is_insurer_list_3_months
 
     from {{ ref('int_ba_benefits') }}
 )

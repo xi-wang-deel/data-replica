@@ -12,7 +12,7 @@ with dim_date as (
 ),
 
 revenue as (
-    select
+    select distinct
         date_trunc('month', revenue_date)::date as revenue_month,
         contract_id,
         revenue_stream_id
@@ -45,6 +45,8 @@ spine as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['s.date_month','s.contract_id', 's.revenue_stream_id']) }}
+            as revenue_activation_key,
         s.date_month,
         s.contract_id,
         s.revenue_stream_id,

@@ -16,6 +16,7 @@ select
     name,
     url,
     group_category,
+    group_subcategory,
 
     -- Numerics
 

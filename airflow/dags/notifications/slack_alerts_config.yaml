@@ -16,3 +16,85 @@
     What's the procedure?
     Everybody stay calm!
   query_path: alert_queries/example_2.sql
+
+- name: gp_missing_price
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 0 * * *'
+  channel: C060NDGGN7M
+  message: |
+    There are results found with missing pricing.
+    For expanded results, see the below csv.
+  query_path: alert_queries/gp_missing_price_query.sql
+
+- name: high_volume_payouts
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 */2 * * *'
+  channel: C05D7EYDFNH
+  message: 'EOR - Contract created above $300K per year'
+  query_path: alert_queries/high_volume_payouts_query.sql
+
+- name: risky_payment
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C05LP08MY2E
+  message: |
+    These contracts have been created today, meeting the following criteria: 
+      - annual salary / contract rate greater than $300k USD
+  query_path: alert_queries/risky_payment_query.sql
+  dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
+
+- name: wf_new_payroll_entity
+  owner: Leo
+  type: send_query_results
+  schedule_interval: '0 9 * * *'
+  channel: C05FR1B6220
+  message: 'List of new entities (EOR/GP)'
+  query_path: alert_queries/wf_new_payroll_entity_query.sql
+
+- name: dbt_worst_performers
+  owner: Trevor
+  type: send_query_results
+  schedule_interval: '0 8 * * 1'
+  channel: C06FPFFQKS9
+  message: |
+    See below for a list of Top 10 Longest Running Models 
+      - Only considering the hourly DAG
+      - Averaging run-time weekly
+  query_path: alert_queries/data_platform/dbt_worst_performers.sql
+
+- name: fivetran_mar_delta_over_25_perc
+  owner: Trevor
+  type: send_query_results
+  schedule_interval: '0 8 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    See below for changes in daily volume of Fivetran MAR by table. 
+      - Only considering positive changes over 25% 
+      - Only consider tables that have a minimum of 30K MAR
+  query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
+
+- name: dbt_model_freshness
+  owner: Trevor
+  type: send_query_results
+  schedule_interval: '0 8 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    See below for ALL Fivetran connections to Deel that have NOT refreshed recently.
+      - Only accounting for the Deel Connector
+      - Output is ordered by schema, table, and hours since last update in descending order
+  query_path: alert_queries/data_platform/dbt_model_freshness.sql
+
+- name: dbt_model_freshness_today
+  owner: Trevor
+  type: send_query_results
+  schedule_interval: '0 */3 * * 1-5'
+  channel: C06FPFFQKS9
+  message: |
+    See below for Fivetran connections to Deel that stopped syncing today. 
+      - Only accounting for the Deel Connector
+      - Only account for sources that have refreshed in the last 24 hours
+      - Output is ordered by schema, table, and hours since last update in descending order
+  query_path: alert_queries/data_platform/dbt_model_freshness_today.sql

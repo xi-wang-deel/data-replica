@@ -827,8 +827,12 @@ extra data not requiring indexing
 
 # stg_deel_public__organization_profiles
 
-{% docs deel_public__organization_profiles__role %}
-Dimension that identifies if an user is a organization admin or not (both 'Normal' and 'Organization_Admin' items)
+{% docs deel_public__organization_profiles__team_role_latest %}
+Dimension that identifies the team role assigned to an user profile based on the latest role held
+{% enddocs %}
+
+{% docs deel_public__organization_profiles__org_role_latest %}
+Dimension that identifies the organization role assigned to an user profile based on the latest role held (both 'Normal' and 'Organization_Admin' items)
 {% enddocs %}
 
 # stg_deel_public_tax_form_summaries
@@ -2329,6 +2333,9 @@ Contract completion date, signed
 Contract update date
 {% enddocs %}
 
+{% docs stg_deel_public__contract__is_paid_outside_of_deel %}
+Boolean flag to indicate that contractor is paid through external payment provider
+{% enddocs %}
 
 # stg_deel_public__contract_custom_fields
 
@@ -5910,6 +5917,8 @@ Invoice type
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__status %}
+Original status of the invoice in deel admin, won't match the client platform, so use receivable status for any reporting
+
 invoice status: 
  * cancelled - cancelled invoice
  * credited
@@ -5985,7 +5994,7 @@ amount received in the payment currency
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__exchange_fee %}
-exchange fee detrmined by invoice and payment currencies
+exchange fee determined by invoice and payment currencies
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__fee %}
@@ -6054,7 +6063,7 @@ Flag to indicate if an invoice has been written off
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__terminate_contract_after_payment %}
-indicate whethere to terminate contarct after payment or not
+indicates whether to terminate contarct after payment or not
 {% enddocs %}
 
 {% docs stg_deel_public__invoice___fivetran_deleted %}
@@ -7035,4 +7044,477 @@ registry creation date
 
 {% docs stg_deel_public__contract_requirement_product_types__updated_at %}
 registry update date
+{% enddocs %}
+
+ # stg_deel_public__termination_letters
+
+{% docs stg_deel_public__termination_letters__file_id %}
+id of the termination letter file
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__termination_letter_id %}
+id for the record
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__cancel_signature_reason %}
+reason for cancelling the signature
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__signature_requirement_type %}
+what type of signature is required from this termination letter
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__client_signed_at %}
+timestamp for the client signing the letter
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__created_at %}
+timestamp for the last time the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__updated_at %}
+timestamp for the last time the record was updated
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__worker_signed_at %}
+timestamp for the worker signing the letter
+{% enddocs %}
+
+# stg_deel_public__customer_deliverable_document_types
+
+{% docs stg_deel_public__customer_deliverable_document_types__customer_deliverable_document_type_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__description %}
+Name of the deliverable in local language
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__label %}
+Label of customer deliverable document type
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__created_at %}
+Date the customer document type was created
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_document_types__updated_at %}
+Last update date the customer document type was created
+{% enddocs %}
+
+# stg_deel_public__customer_deliverable_legal_entities
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__deliverable_id %}
+foreign key reference to customer deliverable
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__legal_entity_id %}
+foreign key reference to legal entity
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__unique_key %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__created_at %}
+Date when the legal entity created the payroll document 
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverable_legal_entities__updated_at %}
+""
+{% enddocs %}
+
+# stg_deel_public__customer_deliverables
+
+{% docs stg_deel_public__customer_deliverables__customer_deliverable_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__document_type_id %}
+foreign key reference to document type
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__cadence %}
+Deliverable cadence one of MONTHLY, PER_CYCLE
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__country_code %}
+Country code (e.g US, CA, CN)
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__days_after_approval %}
+number of days after the approval date of the current cycle to deliver the document, null means delivery is part of payroll package
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__delivery_method %}
+Delivery method one of DEEL
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__description %}
+A short description of this deliverable
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__document_status %}
+Document status one of STATUTORY, CUSTOM
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__name %}
+Name of the deliverable
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__name_locale %}
+Name of the deliverable in local language
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__region_code %}
+Region code (e.g NY, ON, CN-BJ)
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__created_at %}
+Creation date of the deliverable. It identifies when the document for a specific country was created but do not identify when a specific entity created the document
+{% enddocs %}
+
+{% docs stg_deel_public__customer_deliverables__updated_at %}
+Last update date of the deliverable
+{% enddocs %}
+
+# stg_deel_public__pricing
+
+{% docs stg_deel_public__pricing__creator_id %}
+Person who created the pricing
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__fallback_pricing_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__description %}
+Friendly description of the pricing plan for display purpose
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__expires_after %}
+Number of months when the trial period will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_plan_fee %}
+Fee in usd of the pricing plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__fee_type %}
+Type of the fee, FLAT, PER_CONTRACT, et
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_plan_name %}
+Name of the pricing plan'
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__product_type %}
+Type of the product that the pricing applies, like EOR, CONTRACTOR, etc
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__salary_fee %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__is_standard %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__trial_expires_after %}
+Number of months when the trial period will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__type %}
+Type of the pricing plan, can be either PRESET or CUSTOM
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__warranty_amount %}
+Warranty amount for the pricing plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__created_at %}
+Time when pricing plan was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__updated_at %}
+Last updated date when pricing plan was created
+{% enddocs %}
+
+# stg_deel_public__pricing_gp
+
+{% docs stg_deel_public__pricing_gp__pricing_gp_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__pricing_id %}
+FK for pricing table
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__advance_repayment_fee_per_employee %}
+Advance repayment fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_creating_branch_fee_per_branch %}
+Assistance creating a branch fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_legal_control_fee_per_hour %}
+assistance legal control fee per hour
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_opening_bank_account_fee_per_account %}
+Assistance opening bank account fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__china_iit_declaration_fee_per_declaration %}
+China IIT declaration fee per declaration
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__currency %}
+Currency of the pricing configuration
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__electronic_safe_payslips_fee_per_employee %}
+Electronic safe payslips fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__employee_agreement_fee_per_contract %}
+Employee agreement fee per contract
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__eoy_report_fee_per_employee %}
+End of the year report fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__exceptional_matters_fee_per_hour %}
+Exceptional matters fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__funding_fee %}
+Fee for handling entity cycle funding with Deel (percentage)
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__global_rerun_fee_flat %}
+Global rerun fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__meal_voucher_fee_per_employee %}
+Meal voucher fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__medical_visit_fee_per_employee %}
+Medical visit fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__minimum_monthly_fee %}
+Minimal monthly fee for a global payroll entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__non_automated_lodgement_fee_per_employee %}
+Non automated lodgement fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__off_cycle_fee_flat %}
+Off cycle fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__off_cycle_fee_per_employee %}
+Off cycle fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_fee_min_flat %}
+Minimum total fee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_fee_per_employee %}
+Fee per employee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_setup_entity_fee_flat %}
+Flat fee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__platform_fee_discount %}
+Percentage of discount for entity global payroll fees
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__reports_fee_per_hour %}
+Reports fee per hour
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__setup_entity_fee_flat %}
+Flat fee charged for setting up legal entities
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_key %}
+Identifier of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_price %}
+Price of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_type %}
+Type of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_breakpoints %}
+Breakpoints of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__work_visa_fee_per_visa %}
+Work visa fee per visa
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__created_at %}
+Time when the gp pricing record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__updated_at %}
+Last updated date when the gp pricing record was updated
+{% enddocs %}
+
+# stg_deel_public__pricing_applied
+
+{% docs stg_deel_public__pricing_applied__agreement_id %}
+Agreement id
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__creator_id %}
+Person who applied the pricing to the organization or team
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__legal_entity_id %}
+Entity ID
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__organization_id %}
+Client ID
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_applied_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_id %}
+FK to pricing model
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__team_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__product_type %}
+Type of product that the pricing applies
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__created_at %}
+Time when the pricing applied record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_expired_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_expires_at %} 
+Date when plan will expire and fallback to another plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__trial_expires_at %}
+Date when trial will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__updated_at %}
+Last time when the pricing applied record was updated
+{% enddocs %}
+
+# stg_deel_public__pricing_breakpoint
+
+{% docs stg_deel_public__pricing_breakpoint__pricing_breakpoint_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__pricing_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__breakpoint_sequence %}
+A incremental number to maintain the order of the breakpoints
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__contracts_count %}
+Number of contracts to apply the price once it hits this breakpoint
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee %}
+Fee of the breakpoint
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee_leaver %}
+Fee for handling termination per employee for an entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee_starter %}
+Fee for handling onboarding pew new employee for an entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__created_at %}
+Time when the pricing breakpoint record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__updated_at %}
+Last time when the pricing breakpoint record was updated
+{% enddocs %}
+
+# stg_deel_public__feedbacks
+{% docs stg_deel_public__feedbacks__feedback_id %} 
+"unique key" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__category_type %} 
+"the type of action that prompted the feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__contract_id %} 
+"Id of contract related to feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__profile_id %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__country %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__text %} 
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__topic %}
+"feedback topic in category" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__user_type %} 
+"User type of who left the feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__created_at %} 
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__deleted_at %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__updated_at %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks___fivetran_synced %}
+"" 
 {% enddocs %}

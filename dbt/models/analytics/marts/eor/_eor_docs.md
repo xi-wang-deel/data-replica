@@ -1094,7 +1094,7 @@ Reason for rejecting the quote
 Count of redline requests
 {% enddocs %}
 
-{% docs dim_eor_contracts__registered_by_icp %}
+{% docs dim_eor_contracts__is_registered_by_icp %}
 Flag indicating if registered by ICP (In-country Partner)
 {% enddocs %}
 
@@ -1461,7 +1461,7 @@ Type of the final payment (off cycle or on cycle) in the termination.
 Flag indicating whether the client has provided consent for rehiring.
 {% enddocs %}
 
-{% docs dim_eor_contracts__termination_has_requested_during_probation_period %}
+{% docs dim_eor_contracts__has_termination_requested_during_probation_period %}
 Flag indicating whether termination was requested during the probation period.
 {% enddocs %}
 
@@ -1477,11 +1477,11 @@ HRX actionable step in the termination.
 Flag indicating whether the termination is addressable.
 {% enddocs %}
 
-{% docs dim_eor_contracts__termination_is_completed %}
+{% docs dim_eor_contracts__is_termination_completed %}
 Flag indicating whether the termination process is completed.
 {% enddocs %}
 
-{% docs dim_eor_contracts__termination_is_in_progress %}
+{% docs dim_eor_contracts__is_termination_in_progress %}
 Flag indicating whether the termination process is in progress.
 {% enddocs %}
 
@@ -1979,6 +1979,38 @@ Date when the termination was last updated
 
 {% docs dim_eor_contracts__updated_at %}
 Contract update date
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_healthcare_benefit_offered %}
+Flag (T/F) indicating if healthcare benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_life_benefit_offered %}
+Flag (T/F) indicating if life insurance benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_pension_benefit_offered %}
+Flag (T/F) indicating if pension benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_meal_voucher_benefit_offered %}
+Flag (T/F) indicating if meal voucher benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_healthcare_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a healthcare benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_life_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a life insurance benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_pension_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a pension benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_meal_voucher_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit
 {% enddocs %}
 
 ## Organization EOR Deposit Rules

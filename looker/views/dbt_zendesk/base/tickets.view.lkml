@@ -1986,7 +1986,7 @@ view: tickets{
   dimension: agent_csat_score {
     group_label: "CX CSAT"
     type: number
-    sql: ${TABLE}.custom_agent_csat_score ;;
+    sql: ${TABLE}.cx_csat_score ;;
     description: "Score given by customer to agent"
   }
 
@@ -2022,9 +2022,9 @@ view: tickets{
     group_label: "CX CSAT"
     type: number
     sql: case
-            when ${TABLE}.custom_agent_csat_score in ('1','2') then 'Negative'
-            when ${TABLE}.custom_agent_csat_score in ('3') then 'Neutral'
-            when ${TABLE}.custom_agent_csat_score in ('4','5') then 'Positive'
+            when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
+            when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
+            when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
             end;;
     description: "Defines Negative, Neutral & Positive Categories for CSAT"
   }
@@ -2531,6 +2531,52 @@ view: tickets{
                   'deescalate_to_support_incorrect_missing_info', 'l1_incorrect_level_raise_incorrect_missing_info' => 'Missing Info'
                   'deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2' => 'Incorrect L2'
                   'deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available' =>'Info Available'"
+  }
+
+  dimension: long_process_category{
+    group_label: "OPS Long Process"
+    label: "Long Process Category"
+    type: string
+    sql: ${TABLE}.long_process_category;;
+    description: "Custom Categories created for Tickets that have any of the following conditions:
+        when t.group_id = '5788425565329' then 'Credit Control Client Chasers'
+        when t.group_id = '1900001077433' and tg.tags_fintech_rfi >= 1 then 'RFIs'
+        when t.group_id = '19609455137297' then 'Mobility Sales Processes'
+        when t.group_id = '10029852602001' and tg.tags_tax_advice_marketplace >= 1 then 'Tax Advisor Requests'
+        when tg.tags_outbound_ticket >= 1 then 'Outbound'
+        when req.email like '%people20%' or req.email like '%goglobalgeo%' or req.email like '%lemonde-apres%' then 'Partner operation with (GoGlobal,LMA, captal)'
+        when req.email like '%Automation for Jira%' and leg.last_group_category_ever = 'CSM Scale' then 'Terminations - Scale'
+        when tia.tag_jira_escalated_at is not null and leg.last_group_category_ever = 'CSM Scale' then 'Scale - JIRA Escalations'
+        when tg.tags_auto_comms_termination_client >= 1 then 'Terminations'
+        when tg.tags_employee_onboarding >= 1 or tg.tags_eor_onboarding_2 >= 1  then 'Onboarding'
+        when tg.tags_inbound_mobility >= 1 or tg.tags_outbound_mobility >= 1  then 'On Going Visa Comms'
+        when tg.tags_pay_in_notifications >= 1 or tg.tags_pay_in_overdue_invoices >= 1  then 'Client Reconciliations'
+        when tg.tags_document_dropoff >= 1 then 'Document Dropoff'
+        when tg.tags_multi_country_l1_ticket >= 1 then 'Multi Country tickets'
+        when tg.tag_cx_escalated >= 1 then 'Support Escalations'"
+  }
+
+  dimension: long_process_team{
+    group_label: "OPS Long Process"
+    label: "Long Process Team"
+    type: string
+    sql: ${TABLE}.long_process_team;;
+    description: "Custom Categories created for Tickets that have any of the following conditions:
+        when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
+        when long_process_category = 'RFIs' then 'FinCrime Ops'
+        when long_process_category = 'Mobility Sales Processes' then 'Mobility'
+        when long_process_category = 'Tax Advisor Requests' then 'Sorted'
+        when long_process_category = 'Outbound' then 'Outbound'
+        when long_process_category = 'Partner operation with (GoGlobal,LMA, captal)' then 'Scale'
+        when long_process_category = 'Terminations - Scale' then 'Scale'
+        when long_process_category = 'Scale - JIRA Escalations' then 'Scale'
+        when long_process_category = 'Terminations' then 'HRX'
+        when long_process_category = 'Onboarding' then 'HRX'
+        when long_process_category = 'On Going Visa Comms' then 'Mobility'
+        when long_process_category = 'Client Reconciliations' then 'Payment Ops'
+        when long_process_category = 'Document Dropoff' then 'Payroll'
+        when long_process_category = 'Multi Country tickets' then 'Support L1'
+        when long_process_category = 'Support Escalations' then 'Support L1'"
   }
 
   dimension: was_incorrectly_escalated {

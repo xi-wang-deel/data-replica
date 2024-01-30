@@ -1,4 +1,4 @@
--- braze_users.sql
+-- braze_users
 
 {{ config(
     materialized = 'incremental',
@@ -12,10 +12,12 @@
 -- All user and organization level properties we want to export to Braze
 {% set properties = [
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
-    'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'max_stage_name',
-    'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request', 'has_used_workflows',
-    'deel_hr_enabled', 'has_active_eor', 'first_contractor_start_date', 'first_shield_contractor_start_date',
-    'num_active_contracts', 'is_main_poc'] %}
+    'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'max_stage_name', 'csm_name',
+    'csm_email_alias', 'csm_calendar_link', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request', 'has_used_workflows',
+    'deel_hr_enabled', 'has_active_eor', 'has_active_ic', 'first_contract_start_date', 'first_shield_contractor_start_date',
+    'num_active_contracts', 'is_main_poc', 'has_paid_invoice'] %}
+
+{% set old_column_names = get_column_names_in_table(this) %}
 
 with organizations as (
     select * from {{ ref('dim_organization') }}
@@ -45,6 +47,23 @@ salesforce_opportunities as (
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+salesforce_users as (
+    select *
+    from {{ ref('salesforce_users_daily') }}
+    where partition_date = max_partition_date
+),
+
+gainsight_users as (
+    select *
+    from {{ ref('stg_gainsight_deel__user') }}
+),
+
+invoices as (
+    select distinct organization_id
+    from {{ ref('fact_invoices') }}
+    where is_paid
+),
+
 contractor_contracts as (
     select
         contractor_profile_id,
@@ -60,20 +79,24 @@ contractor_contracts as (
 organization_contracts as (
     select
         organization_id,
-        max(case
+        min(case
             when
                 is_active_now
-                and contract_type = 'pay_as_you_go_time_based'
-                then created_at
-        end) as first_contractor_start_date,
+                then effective_date::date
+        end) as first_contract_start_date,
         min(case
             when
                 is_shielded
-                and contract_type = 'pay_as_you_go_time_based'
+                and contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
                 and is_active_now
                 then created_at
         end) as first_shield_contractor_start_date,
         max(case when contract_type = 'eor' and is_active_now then 1 end) as has_active_eor,
+        max(case
+            when
+                contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
+                and is_active_now then 1
+        end) as has_active_ic,
         count(case
             when
                 contract_type = 'eor'
@@ -101,6 +124,7 @@ eors_by_country as (
 salesforce as (
     select
         salesforce_accounts.organization_id,
+        salesforce_accounts.csm_id,
         salesforce_accounts.account_name as salesforce_account_name,
         salesforce_accounts.account_csm_segment,
         salesforce_accounts.owned_entities,
@@ -112,7 +136,20 @@ salesforce as (
                 salesforce_accounts.account_id = salesforce_opportunities.account_id
                 and salesforce_opportunities.onboarding_journey_types = 'Deel HR - Drip Campaign'
                 and salesforce_opportunities.stage_name = 'Onboarding'
-    group by 1, 2, 3, 4
+    group by 1, 2, 3, 4, 5
+),
+
+csm as (
+    select
+        salesforce_users.user_id,
+        salesforce_users.name,
+        split_part(salesforce_users.email, '@', 1) as email_alias,
+        gainsight_users.calendar_link
+    from
+        salesforce_users
+        left join gainsight_users
+            on salesforce_users.user_id = gainsight_users.sf_user_id
+
 ),
 
 organization_properties as (
@@ -127,13 +164,18 @@ organization_properties as (
         salesforce.owned_entities,
         salesforce.account_csm_segment,
         salesforce.max_stage_name,
+        csm.name as csm_name,
+        csm.email_alias as csm_email_alias,
+        csm.calendar_link as csm_calendar_link,
         organization_contracts.num_eors_last_30_days,
         eors_by_country.max_num_eors_by_country,
         time_off_requests.organization_id is not null as has_had_timeoff_request,
         workflows.organization_id is not null as has_used_workflows,
+        invoices.organization_id is not null as has_paid_invoice,
         organizations.deel_hr_enabled,
         organization_contracts.has_active_eor = 1 as has_active_eor,
-        organization_contracts.first_contractor_start_date,
+        organization_contracts.has_active_ic = 1 as has_active_ic,
+        organization_contracts.first_contract_start_date,
         organization_contracts.first_shield_contractor_start_date
 
     from organizations
@@ -147,6 +189,10 @@ organization_properties as (
             on organizations.organization_id = workflows.organization_id
         left join salesforce
             on organizations.organization_id = salesforce.organization_id
+        left join csm
+            on salesforce.csm_id = csm.user_id
+        left join invoices
+            on organizations.organization_id = invoices.organization_id
 ),
 
 roles as (
@@ -173,8 +219,8 @@ profiles as (
 -- One row per user+profile+organization. Note that users can have multiple profiles in an org, and the same profile ID
 -- can belong to multiple orgs, but the combination of all three IDs will always be unique. We use COALESCE to set
 -- default values to be able to distinguish between:
--- - Properties that are NULL because they have not changed since the last sync (we don't want to export those)
--- - Properties that have changed from having a value to being NULL (we do want to export those)
+-- Properties that are null because they have not changed since the last sync (we don't want to export those)
+-- Properties that have changed from having a value to being null (we do want to export those)
 
 users_all_orgs as (
     select
@@ -190,9 +236,12 @@ users_all_orgs as (
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
         coalesce(organization_properties.company_size, '') as company_size,
         coalesce(organization_properties.company_segment, '') as company_segment,
-        coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
         coalesce(organization_properties.owned_entities, '') as owned_entities,
+        coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
         coalesce(organization_properties.max_stage_name, '') as max_stage_name,
+        coalesce(organization_properties.csm_name, '') as csm_name,
+        coalesce(organization_properties.csm_email_alias, '') as csm_email_alias,
+        coalesce(organization_properties.csm_calendar_link, '') as csm_calendar_link,
         coalesce(organization_properties.num_eors_last_30_days, 0) as num_eors_last_30_days,
         coalesce(organization_properties.max_num_eors_by_country, 0) as max_num_eors_by_country,
         coalesce(contractor_contracts.num_active_contracts, 0) as num_active_contracts,
@@ -200,7 +249,9 @@ users_all_orgs as (
         coalesce(organization_properties.has_used_workflows, false) as has_used_workflows,
         coalesce(organization_properties.deel_hr_enabled, false) as deel_hr_enabled,
         coalesce(organization_properties.has_active_eor, false) as has_active_eor,
-        organization_properties.first_contractor_start_date as first_contractor_start_date,
+        coalesce(organization_properties.has_active_ic, false) as has_active_ic,
+        coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
+        organization_properties.first_contract_start_date as first_contract_start_date,
         organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
         coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
         (organization_properties.poc_profile_id is null and roles.profile_id is not null)
@@ -242,8 +293,12 @@ with_keys as (
 {% endif %}
 
 -- Compare all newly extracted values (in with_keys) to the last version of the table (old). For all properties X that
--- have changed, we set a boolean value X_changed, to be used for building the JSON in the next step (in braze_users).
--- We update the 'updated_at' field only for users whose properties have changed since the last sync
+-- have changed (including newly tracked ones that didn't exist in old), we set a boolean value X_changed, to be used
+-- for building the JSON in the next step (in braze_users). We update the 'updated_at' field only for users whose
+-- properties have changed since the last sync
+
+-- change_type is set to 'New User' when the user did not exist in old; 'New Organization' if the user existed but not
+-- the organization being sent, and 'New Property Values' if at least one property has changed
 final as (
     {% if is_incremental() %}
         select
@@ -254,8 +309,12 @@ final as (
                 when with_keys.properties_key != old.properties_key then 'New Property Values'
             end as change_type,
             {% for property in properties %}
-                with_keys.{{ property }} != old.{{ property }}
-                or old.{{ property }} is null as {{ property }}_changed,
+                {% if property in old_column_names %}
+                    with_keys.{{ property }} != old.{{ property }}
+                    or (old.{{ property }} is null and with_keys.{{ property }} is not null)
+                {% else %}
+                    true
+                {% endif %} as {{ property }}_changed,
             {% endfor %}
             case
                 when

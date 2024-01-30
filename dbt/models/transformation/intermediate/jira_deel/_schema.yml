@@ -1495,6 +1495,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ea_redlining_contract_oid") }}
 
+      - name: long_process_category
+        description: |
+          {{ doc("int_jira_deel_issues__long_process_category") }}
+
+      - name: long_process_team
+        description: |
+          {{ doc("int_jira_deel_issues__long_process_team") }}
+
       - name: data_action_taken
         description: |
           {{ doc("int_jira_deel_issues__data_action_taken") }}

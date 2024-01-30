@@ -918,7 +918,7 @@ models:
           - unique
           - not_null
 
-  - name: dim_deel_employment_employments
+  - name: dim_payroll_employments
     description: |
       Data Owner: Joao Ducatti, Payroll Team
       Slack Channel ID: C05BGTUMZ9Q
@@ -1002,7 +1002,7 @@ models:
         description: |
           {{ doc("deel_employment__dim_deel_employment_employments__registered_by_icp_date") }}    
 
-  - name: dim_deel_employment_entities
+  - name: dim_payroll_entities
     description: |
       Data Owner: Joao Ducatti, Payroll Team
       Slack Channel ID: C05BGTUMZ9Q

@@ -119,9 +119,13 @@ models:
           - accepted_values:
               values: [ 'org_member', 'org_owner', 'no_org' ]
 
-      - name: role
+      - name: team_role_latest
         description: |
-          {{ doc("deel_public__organization_profiles__role") }}
+          {{ doc("deel_public__organization_profiles__team_role_latest") }}
+
+      - name: org_role_latest
+        description: |
+          {{ doc("deel_public__organization_profiles__org_role_latest") }}
 
       - name: last_login
         description: "Last login of the profile in Deel's app"

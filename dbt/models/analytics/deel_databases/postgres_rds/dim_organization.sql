@@ -332,6 +332,7 @@ final as (
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,
         base_organization.num_custom_documents,
+        base_organization.payment_settings_late_payment_fee,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,
@@ -422,6 +423,8 @@ final as (
         base_organization.is_using_api,
         org_ent_nam.organization_id is not null as has_entity_in_nam,
         base_organization.is_trading_company,
+        base_organization.is_hris_gender_field_enabled,
+        base_organization.is_hris_ethnicity_field_enabled,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,

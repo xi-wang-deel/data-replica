@@ -857,3 +857,63 @@ models:
       - name: updated_at
         description: |
           {{ doc("fact_admin_csat_ratings__updated_at") }}
+
+  - name: dim_feedbacks
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        A table which gathers all the feedback from the platform
+
+    columns:
+      - name: feedback_id
+        description: |
+          {{ doc("dim_feedbacks__feedback_id") }}
+          tests:
+            - unique
+            - not_null
+
+      - name: category_id
+        description: |
+          {{ doc("dim_feedbacks__category_type") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_feedbacks__contract_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("dim_feedbacks__profile_id") }}
+
+      - name: country
+        description: |
+          {{ doc("dim_feedbacks__country") }}
+
+      - name: text
+        description: |
+          {{ doc("dim_feedbacks__text") }}
+
+      - name: topic
+        description: |
+          {{ doc("dim_feedbacks__topic") }}
+
+      - name: user_type
+        description: |
+          {{ doc("dim_feedbacks__user_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_feedbacks__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("dim_feedbacks__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_feedbacks__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("dim_feedbacks___fivetran_synced") }}

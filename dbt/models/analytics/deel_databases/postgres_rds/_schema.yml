@@ -1060,6 +1060,17 @@ models:
       - name: gp_plugin_enabled_at
         description: "Time when legal entity enabled GP plugin integration"
 
+      - name: has_allowed_gp_employee_app_access
+        description: "TRUE if legal entity has allowed gp employee app access"
+
+      - name: is_gp_customer_deliverables_enabled
+        description: "TRUE if legal entity has enabled gp customer deliverables"
+
+      - name: gp_employee_app_access_allowed_at
+        description: "Time when legal entity allowed GP employee app access"
+
+      - name: gp_customer_deliverables_enabled_at
+        description: "Time when legal entity enabled GP customer deliverables"
 
   - name: dim_organization
     description:  |
@@ -1304,6 +1315,10 @@ models:
       - name: churn_predicted_probability
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
+
+      - name: payment_settings_late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
 
       - name: count_total_contracts_active
         description: |
@@ -1826,9 +1841,13 @@ models:
           - accepted_values:
               values: [ 'org_member', 'org_owner', 'no_org' ]
 
-      - name: role
+      - name: team_role_latest
         description: |
-          {{ doc("deel_public__organization_profiles__role") }}
+          {{ doc("deel_public__organization_profiles__team_role_latest") }}
+
+      - name: org_role_latest
+        description: |
+          {{ doc("deel_public__organization_profiles__org_role_latest") }}
 
       - name: last_login
         description: "Last login of the profile in Deel's app"
@@ -2187,13 +2206,30 @@ models:
       - name: next_or_current_effective_date
         description: "Payment cycle can be changed in the contract, so this field shows till what date payment cycle is valid"
 
-  - name: running_30d_active_clients
-    description: |
-      Running number of active clients (last 30 days) measure for specific OKR-related data models.
+  - name: running_active_clients
+    description: '{{ doc("running_active_clients") }}'
 
     columns:
       - name: running_30d_active_clients
-        description: "The number of unique active clients in the last 30 days"
+        description: '{{ doc("running_active_clients__running_30d_active_clients") }}'
+
+      - name: running_14d_active_clients
+        description: '{{ doc("running_active_clients__running_14d_active_clients") }}'
+
+      - name: running_7d_active_clients
+        description: '{{ doc("running_active_clients__running_7d_active_clients") }}'
+
+      - name: window_start_date_30d
+        description: '{{ doc("running_active_clients__window_start_date_30d") }}'
+
+      - name: window_start_date_14d
+        description: '{{ doc("running_active_clients__window_start_date_14d") }}'
+
+      - name: window_start_date_7d
+        description: '{{ doc("running_active_clients__window_start_date_7d") }}'
+
+      - name: window_end_date
+        description: '{{ doc("running_active_clients__window_end_date") }}'
 
   - name: running_30d_active_contractors
     description: |

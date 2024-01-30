@@ -44,10 +44,12 @@ with final as (
         ) as is_invoice_synced,
         iff(
             is_synced = false
-            and (check_json(data['result']) is not null or check_json(data['error']) is not null),
+            and (
+                (data:error is not null and data:error::varchar != '{}')
+                or (data:result is not null and data:result::varchar != '{}')
+            ),
             true, false
         ) as is_error,
-        _fivetran_deleted as is_fivetran_deleted,
 
         -- Timestamps
         created_at::timestamp as sync_attempt_created_at,
@@ -58,6 +60,7 @@ with final as (
         data as data_json
 
     from {{ source('deel_accounting', 'resources') }}
+    where _fivetran_deleted = false
 
 )
 

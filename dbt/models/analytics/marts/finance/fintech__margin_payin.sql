@@ -42,6 +42,7 @@ tms_reconciliations_invoices as (
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
+        rec_inv.provider,
         sum(rec_inv.transaction_amount) as total_cashin,
         sum(rec_inv.transaction_usd_amount) as total_cashin_usd,
         sum(rec_inv.transactions_fees) as total_fees,
@@ -66,6 +67,7 @@ tms_reconciliations_invoices as (
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
+        rec_inv.provider,
         sum(rec_inv.transaction_usd_amount) as total_cashin,
         sum(rec_inv.transaction_usd_amount) as total_cashin_usd,
         sum(
@@ -111,6 +113,7 @@ tms_base_table as (
         tmt.invoice_payment_amount,
         tmt.deel_platform_type,
         tmt.count_currency,
+        tmt.provider,
         tmt.count_financial_accounts,
         sum(tmt.invoice_payment_amount) over (partition by tmt.deel_platform_id, tmt.deel_platform_type) as total_invoice_payment_amount,
         iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.invoice_payment_amount / total_invoice_payment_amount, 1) as transaction_ratio,
@@ -172,6 +175,7 @@ final as (
         i.currency,
         i.payment_currency,
         a.name,
+        t.provider,
         iff(t.count_currency > 1, 'USD', a.currency_code) as account_currency,
         case
             when t.deel_platform_type = 'Invoice' and t.total_reconciliations = 1
@@ -271,6 +275,7 @@ select
     type,
     currency,
     payment_currency,
+    provider,
     name,
     account_currency,
     client_payment_invoice_type,

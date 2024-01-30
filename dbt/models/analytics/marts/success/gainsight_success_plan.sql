@@ -21,6 +21,16 @@ success_plan_picklist as (
     where category like 'success_plan_%'
 ),
 
+call_to_action_latest as ( -- for each success plan get the latest non completed call to action i.e. objective
+    select distinct
+        success_plan_id,
+        due_date,
+        cta_name
+    from {{ ref('gainsight_call_to_action') }}
+    where cta_status in ('Work In Progress', 'New')
+    qualify row_number() over (partition by success_plan_id order by due_date, cta_name) = 1
+),
+
 final as (
     select
         -- IDs
@@ -30,12 +40,16 @@ final as (
         success_plan.success_plan_type_id,
         success_plan.company_id,
         success_plan.status_id,
+        success_plan.entity_id,
 
         -- Strings
         success_plan.success_plan_name,
         success_plan.success_plan_country,
         success_plan_type.picklist_name as success_plan_type,
         success_plan_status.picklist_name as success_plan_status,
+        call_to_action.cta_name as current_status,
+        success_plan.entity_name,
+        'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan.success_plan_id as success_plan_url,
 
         -- Numbers
         success_plan.closed_won_objective_count,
@@ -44,7 +58,12 @@ final as (
         success_plan.open_task_count,
         success_plan.total_objective_count,
         success_plan.closed_task_count,
-        success_plan.gp_employees_onboarded,
+        success_plan.employees_onboarded_gp,
+        success_plan.employees_onboarded_eor,
+        success_plan.employees_onboarded_hris,
+        success_plan.employees_onboarded_ics,
+        success_plan.employees_onboarded_shield,
+        success_plan.percent_complete,
 
         -- Booleans
         success_plan.is_overdue,
@@ -53,7 +72,9 @@ final as (
         success_plan.start_date,
         success_plan.due_date,
         success_plan.created_date,
+        success_plan.closed_date,
         success_plan.actual_go_live_date,
+        success_plan.planned_go_live_date,
 
         -- Timestamps
         success_plan.created_at,
@@ -66,6 +87,8 @@ final as (
             on success_plan.status_id = success_plan_status.picklist_id
         left join success_plan_picklist as success_plan_type
             on success_plan.success_plan_type_id = success_plan_type.picklist_id
+        left join call_to_action_latest as call_to_action
+            on success_plan.success_plan_id = call_to_action.success_plan_id
 )
 
 select *
