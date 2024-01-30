@@ -734,8 +734,23 @@ explore: fact_gp_customer_deliverables {
 
 }
 
+explore: dim_gp_pricing {
+  label: "GP Pricing"
+  view_label: "» GP Pricing"
+  description: "Explore with detailed GP pricing information for gp entities"
+
+  join: dim_legal_entity {
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_pricing.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.country_code, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id]
+  }
+
+
 explore: dim_eor_country_data {
   label: "EOR Country data"
   view_label: "EOR Country data"
   description: "EOR Country Data"
+
 }
