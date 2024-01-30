@@ -746,7 +746,7 @@ explore: dim_gp_pricing {
     sql_on: ${dim_gp_pricing.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
     fields: [dim_legal_entity.country_code, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id]
   }
-
+}
 
 explore: dim_eor_country_data {
   label: "EOR Country data"
