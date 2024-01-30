@@ -317,6 +317,14 @@ contract_addons as (
     qualify row_number() over (partition by contract_id order by activated_at desc) = 1
 ),
 
+provided_equipments as (
+    select
+        contract_id,
+        max(is_provided_equipment_active) as is_provided_equipment_active
+    from {{ ref('int_provided_equipments') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -440,6 +448,7 @@ final as (
         iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
         iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
         iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
+        iff(pe.is_provided_equipment_active, true, false) as has_provided_equipment_active,
 
 
         -- Dates
@@ -688,6 +697,8 @@ final as (
             on contracts.contract_id = ms.contract_id
         left join contract_addons as addons
             on contracts.contract_id = addons.contract_id
+        left join provided_equipments as pe
+            on contracts.contract_id = pe.contract_id
 )
 
 select *

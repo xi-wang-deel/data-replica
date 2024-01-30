@@ -517,6 +517,10 @@ Shows whether there is any travel_insurance active related to this contract
 Shows whether there is any wework access active related to this contract
 {% enddocs %}
 
+{% docs int_contracts__has_provided_equipment_active %}
+Shows whether there is any active provided equipment related to this contract
+{% enddocs %}
+
 
 # int_all_contracts_activity
 

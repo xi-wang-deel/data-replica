@@ -49,3 +49,8 @@ Boolean showing whether provided equipment is created or modified within that mo
 {% docs int_equities__is_hris_profile_active %}
 Boolean showing whether the hris profile that the equity is attached to is active. It is considered active when at least 1 contract of that hris profile is active. 
 {% enddocs %}
+
+# int_provided_equipments
+{% docs int_provided_equipments__is_provided_equipment_active %}
+Boolean showing whether the provided equipment is active at the moment 
+{% enddocs %}

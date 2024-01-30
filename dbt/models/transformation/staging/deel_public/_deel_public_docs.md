@@ -1728,6 +1728,18 @@ Id of the contractor
 Id of the root
 {% enddocs %}
 
+{% docs deel_public_equipment_contracts__hris_profile_id %}
+HRIS profile id of the worker
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__organization_id %}
+FK of organization
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__public_id %}
+System public id
+{% enddocs %}
+
 {% docs deel_public_equipment_contracts__status %}
 Status of the contract related to the provided equipment
 {% enddocs %}
@@ -1740,12 +1752,24 @@ Type of the equipment agreement
 Signature of the client
 {% enddocs %}
 
-{% docs deel_public_equipment_contracts__contractor_signature %}
-Signature of the contractor
+{% docs deel_public_equipment_contracts__worker_signature %}
+Signature of the worker
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__notes %}
+Notes related to equipment contracts
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__contract_version %}
+Version of the contract
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__is_active %}
 Boolean showing whether the equipment agreement is active
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__was_initial_email_sent %}
+If the first notification after the real contract being active was sent
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__client_signed_at %}
@@ -1753,7 +1777,7 @@ Timestamp of when the client signs
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__contractor_signed_at %}
-Timestamp of when the contactor signs
+Timestamp of when the worker signs
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__effective_date %}
@@ -4425,6 +4449,25 @@ The value of the contribution the client pays for the dependents.
 PK of the table
 {% enddocs %}
 
+{% docs deel_public_equipments__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public_equipments__organization_id %}
+{% enddocs %}
+
+{% docs deel_public_equipments__client_id %}
+Client FK
+{% enddocs %}
+
+{% docs deel_public_equipments__device_id %}
+device short unique id for client ui
+{% enddocs %}
+
+{% docs deel_public_equipments__type_other %}
+Type of the equipment if it is not part of the predefined types (user input)
+{% enddocs %}
+
 {% docs deel_public_equipments__type %}
 Type of the equipment
 {% enddocs %}
@@ -4441,8 +4484,8 @@ Serial number of the equipment
 Note about the equipment
 {% enddocs %}
 
-{% docs deel_public_equipments__rejection_note %}
-Note related to the rejection
+{% docs deel_public_equipments__kept_notes %}
+Notes for kept equipment
 {% enddocs %}
 
 {% docs deel_public_equipments__status %}
@@ -4453,12 +4496,8 @@ Current status of the equipment (shipment, supplied etc.)
 Notes about the lost equipment
 {% enddocs %}
 
-{% docs deel_public_equipments__has_modification %}
-Boolean showing modification
-{% enddocs %}
-
-{% docs deel_public_equipments__show_on_agreement %}
-Should Equipment be present on Agreement document
+{% docs deel_public_equipments__is_serial_generated %}
+Boolean showing whether the serial number is generated or modified by the system
 {% enddocs %}
 
 {% docs deel_public_equipments__created_at %}
@@ -4469,8 +4508,8 @@ Timestamp when the equipment record is created
 Timestamp when the equipment record is updated
 {% enddocs %}
 
-{% docs deel_public_equipments__deleted_at %}
-Timestamp when the equipment record is deleted
+{% docs deel_public_equipments__kept_at %}
+Timestamp when the equipment was kept by the worker
 {% enddocs %}
 
 {% docs deel_public_equipments__lost_at %}
@@ -7176,6 +7215,146 @@ Creation date of the deliverable. It identifies when the document for a specific
 
 {% docs stg_deel_public__customer_deliverables__updated_at %}
 Last update date of the deliverable
+{% enddocs %}
+
+ # stg_deel_public__equipment_events
+
+{% docs stg_deel_public__equipment_events__equipment_contract_id %}
+Key to the equipment contracts table
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__equipment_event_id %}
+Unique key
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__equipment_id %}
+Id of the equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__equipment_usage_id %}
+Equipment usage id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__public_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__requester_profile_id %}
+Id of the requester profile
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__type %}
+Type of the event
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__created_at %}
+Timestamp when the event was created.
+{% enddocs %}
+
+
+# stg_deel_public__equipment_usages
+
+{% docs stg_deel_public__equipment_usages__device_id %}
+device short unique ID for client UI
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__equipment_id %}
+Equipment id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__equipment_usage_id %}
+PK
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__organization_id %}
+organization FK
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__public_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__is_modification %}
+Boolean showing whether there was modification
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__kept_notes %}
+Note for the kept equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__lost_notes %}
+Notes about the lost equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__model %}
+Model
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__note %}
+Notes
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__rejection_note %}
+Rejection note
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__serial_number %}
+Serial number
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__show_on_agreement %}
+Should Equipment present on Agreement document
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__status %}
+Status of the equipment usage
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__type %}
+Type of the equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__type_other %}
+The type of equipment if it is not one of the predefined types (user input)
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__deleted_at %}
+Timestamp when the record was deleted
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__kept_at %}
+Date when the equipment was kept by the worker
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__lost_at %}
+The date at which the equipment was lost
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__updated_at %}
+Timestamp when the record was updated
+{% enddocs %}
+
+
+ # stg_deel_public__equipment_usages_to_contracts
+
+{% docs stg_deel_public__equipment_usages_to_contracts__equipment_contract_id %}
+Equipment contract id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages_to_contracts__equipment_usage_id %}
+Equipmeny usage id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages_to_contracts__equipment_usage_to_contract_id %}
+PK
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages_to_contracts__deleted_at %}
+Soft delete date for the row
 {% enddocs %}
 
 # stg_deel_public__pricing

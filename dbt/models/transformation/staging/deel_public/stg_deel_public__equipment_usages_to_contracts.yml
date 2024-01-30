@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equipment_usages_to_contracts
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Miguel Saraiva, Extra Team
+      
+      Staging model for provided the link equipment between usage and equipment contract tables. These are provided equipments by client that are not hofy.
+
+    columns:
+      - name: equipment_usage_to_contract_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages_to_contracts__equipment_usage_to_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: equipment_contract_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages_to_contracts__equipment_contract_id") }}
+
+      - name: equipment_usage_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages_to_contracts__equipment_usage_id") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages_to_contracts__deleted_at") }}
