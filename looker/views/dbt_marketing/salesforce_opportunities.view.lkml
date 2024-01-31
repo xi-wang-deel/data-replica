@@ -21,6 +21,13 @@ view: salesforce_opportunities {
     description: "True if there's been a no show for a meeting related to the account. Based on the Opportunity tickbox in Salesforce, which is a manual field"
   }
 
+  dimension: is_order_form {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}."ORDER_FORM";;
+    description: "True if the prospect is willing to make an upfront commitment to pay for for up to 7 years. Based on the Opportunity tickbox in Salesforce, which is a manual field"
+  }
+
   dimension_group: opportunity_close {
     type: time
     timeframes: [
@@ -247,6 +254,13 @@ view: salesforce_opportunities {
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
     sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
+  }
+
+  dimension: partner_lead_source {
+    group_label: "Source / Category"
+    description: "This value is set by Partnerships team and it's also known as Partner Ref Code. It uses partner_lead_source_c field on opportunity object of salesforce"
+    type: string
+    sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
 
   dimension: lost_reason {
