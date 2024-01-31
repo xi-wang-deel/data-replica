@@ -29,28 +29,34 @@ split_emails as (
         trim(pb.value::string) as prm_backup_email,
         trim(c.value::string) as cfm_email
     from
-        prm_cfm_countries as pcc,
-    lateral split_to_table(pcc.prm, ',') as p,
-    lateral split_to_table(pcc.prm_back_up, ',') as pb,
-    lateral split_to_table(pcc.cfm, ',') as c
+        prm_cfm_countries,
+        lateral split_to_table(pcc.prm, ',') as p,
+        lateral split_to_table(pcc.prm_back_up, ',') as pb,
+        lateral split_to_table(pcc.cfm, ',') as c
 ),
 
 distinct_prm as (
-select
-    distinct 'prm' as manager_type, country_code,prm_email as deel_work_email
-from split_emails
+    select distinct
+        'prm' as manager_type,
+        country_code,
+        prm_email as deel_work_email
+    from split_emails
 ),
 
 distinct_prm_backup as (
-select
-    distinct 'prm_backup' as manager_type, country_code,prm_backup_email as deel_work_email
-from split_emails
+    select distinct
+        'prm_backup' as manager_type,
+        country_code,
+        prm_backup_email as deel_work_email
+    from split_emails
 ),
 
 distinct_cfm as (
-select
-    distinct 'cfm' as manager_type, country_code,cfm_email as deel_work_email
-from split_emails
+    select distinct
+        'cfm' as manager_type,
+        country_code,
+        cfm_email as deel_work_email
+    from split_emails
 ),
 
 deel_employee as (
@@ -66,11 +72,11 @@ deel_employee as (
 ),
 
 union_all as (
-select * from distinct_prm
-union all
-select * from distinct_prm_backup
-union all
-select * from distinct_cfm
+    select * from distinct_prm
+    union all
+    select * from distinct_prm_backup
+    union all
+    select * from distinct_cfm
 ),
 
 final as (
@@ -98,10 +104,10 @@ final as (
         -- Timestamps
         pcc.data_ingested_at
 
-    from prm_cfm_countries pcc
-        left join union_all ua
+    from prm_cfm_countries as pcc
+        left join union_all as ua
             on pcc.country_code = ua.country_code
-        left join deel_employee de
+        left join deel_employee as de
             on ua.deel_work_email = de.deel_work_email
 )
 
