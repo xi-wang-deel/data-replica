@@ -24,12 +24,12 @@ with prm_cfm_countries as (
 
 split_emails as (
     select
-        prm.country_code,
+        pcc.country_code,
         trim(p.value::string) as prm_email,
         trim(pb.value::string) as prm_backup_email,
         trim(c.value::string) as cfm_email
     from
-        prm_cfm_countries as prm,
+        prm_cfm_countries as pcc,
         lateral split_to_table(pcc.prm, ',') as p,
         lateral split_to_table(pcc.prm_back_up, ',') as pb,
         lateral split_to_table(pcc.cfm, ',') as c
