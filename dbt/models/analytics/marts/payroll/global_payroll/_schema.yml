@@ -374,6 +374,10 @@ models:
         description: |
           Boolean flag from employment table to identify if entity is active
 
+      - name: has_pricing_set
+        description: |
+          Boolean flag to identify if the entity has  pricing fee configured in pricing data sources
+
       - name: switched_to_deel_payment_at
         description: |
           Date field to identify when the entity switched their payroll to Deel

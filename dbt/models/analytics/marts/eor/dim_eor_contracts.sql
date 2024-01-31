@@ -100,6 +100,10 @@ final as (
         himmf.contract_id is not null as has_mobility_management_fee_revenue,
 
         -- SOW fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
+        case
+            when es.holidays is not null and es.is_last_amendment then es.holidays
+            when es.holidays is null then eorcountry.min_holiday
+        end as holidays_per_ea,
         {{ dbt_utils.star(from=ref('int_eor_sow'),
                           except=[
                                     'start_date', 'late_start_date', 'probation_period', 'end_date',
@@ -115,6 +119,14 @@ final as (
                                     'salary_effective_at', 'updated_at'
                                 ],
                           relation_alias = 'es', prefix = 'SOW_') }},
+
+        -- EOR Country Fields
+        eorcountry.country_code as eor_country_code,
+        eorcountry.country_owner_email as eor_country_owner_email,
+        {{ dbt_utils.star(from=ref('int_eor_country_data'),
+                          except=['country_data_id', 'country_owner_email', 'eor_country_owner_email',
+                                  'is_fx_currency_allowed', 'is_ea_wet_ink_signature_required'],
+                                  relation_alias = 'eorcountry', prefix = 'EOR_COUNTRY_') }},
 
         -- EOR fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
         {{ dbt_utils.star(from=ref('int_eors'),
@@ -153,7 +165,8 @@ final as (
         iff(t.status in ('COMPLETED'), 1, 0) as is_termination_completed,
         iff(t.created_at < ec.end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
         convert_timezone(ec.timezone, t.desired_end_date) as requested_termination_timezone,
-        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date'],
+        t.created_at as termination_requested_at,
+        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date', 'created_at'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
 
         -- Benefits offer and enrollment fields
@@ -187,6 +200,8 @@ final as (
             on ec.active_eor_sow_id = es.eor_sow_id
         left join {{ ref('int_eors') }} as eors
             on ec.eor_id = eors.eor_id
+        left join {{ ref('int_eor_country_data') }} as eorcountry
+            on ec.country_data_version_id = eorcountry.country_data_id
         left join {{ ref('base_team') }} as team
             on ec.team_id = team.team_id
         left join {{ ref('master_eor_deposits') }} as depo

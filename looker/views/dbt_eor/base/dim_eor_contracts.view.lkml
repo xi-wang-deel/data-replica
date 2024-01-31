@@ -3660,7 +3660,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.termination_desired_end_date ;;
+    sql: ${TABLE}.requested_termination_timezone ;;
     description: ""
   }
 
@@ -3708,7 +3708,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.termination_created_at ;;
+    sql: ${TABLE}.termination_requested_at ;;
     description: ""
   }
 

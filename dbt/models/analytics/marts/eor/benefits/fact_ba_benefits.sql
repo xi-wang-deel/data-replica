@@ -39,6 +39,7 @@ with final as (
         employee_selected_plan_description,
         employee_gender,
         employee_contribution_type,
+        benefit_class,
         contribution_period,
         client_contribution_type,
         client_contribution_value,

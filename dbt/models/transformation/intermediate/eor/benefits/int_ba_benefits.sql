@@ -148,7 +148,8 @@ contract_start_end_date as (
         eor_contract.deel_sign_sow_at,
         eor_contract.deel_countersign_ea_at,
         eor_contract.employee_sign_ea_at,
-        coalesce(contract.completion_date, termination.end_date, sow_contract.end_date) as contract_end_date
+        coalesce(contract.completion_date, termination.end_date, sow_contract.end_date) as contract_end_date,
+        org.legal_company_name_clean
     from {{ ref('stg_deel_public__contract') }} as contract
         left join {{ ref('int_eor_contracts') }} as eor_contract
             on contract.contract_id = eor_contract.contract_id
@@ -156,6 +157,8 @@ contract_start_end_date as (
             on eor_contract.eor_contract_id = sow_contract.eor_contract_id and sow_contract.status = 'active'
         left join {{ ref('stg_deel_eor_experience__termination_flows') }} as termination
             on eor_contract.eor_contract_id = termination.eor_contract_id and termination.status != 'CANCELLED'
+        left join {{ ref('base_organization') }} as org
+            on eor_contract.organization_id = org.organization_id
 ),
 
 final as (
@@ -277,7 +280,8 @@ final as (
             ba_contract_benefits.deleted_at < to_timestamp_ntz(contract_start_end_date.actual_start_date), true, false
         ) as is_admin_benefit_change_pre_contract_start_date,
         ba_contract_benefits.offered_through_qle_id,
-
+        concat(coalesce(contract_start_end_date.legal_company_name_clean, ''), ' - ', coalesce(split_part(client_selected_plan_name, ' ', 1), ''))
+            as benefit_class,
         ba_contract_benefits.offered_through_oe_id,
         (
             end_at >= current_date() - interval '3 month'
@@ -292,7 +296,6 @@ final as (
         and contract_start_end_date.deel_countersign_ea_at is not null
         and contract_start_end_date.employee_sign_ea_at is not null
             as is_insurer_list_3_months
-
 
     from ba_contract_benefits
         left join ba_benefit_providers as client_selected_provider

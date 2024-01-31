@@ -51,7 +51,7 @@ columns_flattened as (
 -- Map Postgres table names to Snowflake table names to get "SENSITIVE" tag from Postgres
 fivetran_mapping as (
 
-    select
+    select distinct
         sch.name_in_source as table_schema_source,
         tbl.name_in_source as table_name_source,
         sch.name_in_destination as table_schema_destination,
@@ -68,12 +68,13 @@ database_model_details as (
         upper(map.table_schema_destination) as table_schema,
         upper(map.table_name_destination) as table_name,
         upper(dmd.column_name) as column_name,
-        coalesce(dmd.comment like '%<code><b>SENSITIVE</b></code>%', false) as is_sensitive
+        boolor_agg(coalesce(dmd.comment like '%<code><b>SENSITIVE</b></code>%', false)) as is_sensitive
     from {{ ref('int_database_model_details') }} as dmd
         left join fivetran_mapping as map
             on
                 dmd.table_schema = map.table_schema_source
                 and dmd.table_name = map.table_name_source
+    group by all
 ),
 
 final as (
