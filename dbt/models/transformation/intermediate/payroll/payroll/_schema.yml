@@ -424,23 +424,25 @@ models:
           {{ doc("stg_deel_public__payroll_packages__work_cycle_start_date") }}
 
   - name: int_deel_master_country_teams
-    description: |
-        Data Owner: First Last, Payroll
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
         Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-          
-        Countries and regions assigned to PRMs and CFMs. Ingestion of this sheet, owned by elijah.evans@deel.com : https://docs.google.com/spreadsheets/d/1dHyK27O00j3x7PDtr4aVYgJ2gGRRvRl_IYgAek2PWvc/edit#gid=0
+        Dev Owner: None 
+        
+        Countries and regions assigned to PRMs and CFMs.
+        Ingestion of this sheet,: https://docs.google.com/spreadsheets/d/1dHyK27O00j3x7PDtr4aVYgJ2gGRRvRl_IYgAek2PWvc/edit#gid=0
 
     columns:
       - name: unique_key
         description: |
           {{ doc("int_deel_master_country_teams__unique_key") }}
-        tests:
+        test:
           - not_null
+          - unique
 
-      - name: cfm
+      - name: deel_profile_id
         description: |
-          {{ doc("int_deel_master_country_teams__cfm") }}
+          {{ doc("int_deel_master_country_teams__deel_profile_id") }}
 
       - name: country_code
         description: |
@@ -450,13 +452,21 @@ models:
         description: |
           {{ doc("int_deel_master_country_teams__country_name") }}
 
-      - name: prm
+      - name: deel_work_email
         description: |
-          {{ doc("int_deel_master_country_teams__prm") }}
+          {{ doc("int_deel_master_country_teams__deel_work_email") }}
 
-      - name: prm_backup
+      - name: is_active_now
         description: |
-          {{ doc("int_deel_master_country_teams__prm_backup") }}
+          {{ doc("int_deel_master_country_teams__is_active_now") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("int_deel_master_country_teams__manager_type") }}
+
+      - name: name
+        description: |
+          {{ doc("int_deel_master_country_teams__name") }}
 
       - name: region
         description: |
@@ -466,14 +476,14 @@ models:
         description: |
           {{ doc("int_deel_master_country_teams__sub_region") }}
 
-      - name: cfm_deel_profile_id
+      - name: data_ingested_at
         description: |
-          {{ doc("int_deel_master_country_teams__cfm_deel_profile_id") }}
+          {{ doc("int_deel_master_country_teams__data_ingested_at") }}
 
-      - name: prm_backup_deel_profile_id
+      - name: end_date
         description: |
-          {{ doc("int_deel_master_country_teams__prm_backup_deel_profile_id") }}
+          {{ doc("int_deel_master_country_teams__end_date") }}
 
-      - name: prm_deel_profile_id
+      - name: start_date
         description: |
-          {{ doc("int_deel_master_country_teams__prm_deel_profile_id") }}
+          {{ doc("int_deel_master_country_teams__start_date") }}
