@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__company__sf_account_id") }}
 
+      - name: total_workforce
+        description: |
+          {{ doc("stg_gainsight_deel__company__total_workforce") }}
+
       - name: organization_name
         description: |
           {{ doc("stg_gainsight_deel__company__organization_name") }}

@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 # stg_gainsight_deel__call_to_action
 
 {% docs stg_gainsight_deel__call_to_action__company_id %}
@@ -266,6 +258,10 @@ The Deel organization ID extracted from the GS company
 
 {% docs stg_gainsight_deel__company__sf_account_id %}
 Salesforce Account ID associated with the GS company
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__total_workforce %}
+Total number of employees associated with the GS company
 {% enddocs %}
 
 {% docs stg_gainsight_deel__company__organization_name %}
