@@ -246,6 +246,10 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
 
+      - name: beneficiary_name
+        description: |
+          {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
+
       - name: transaction_currency
         description: |
           {{ doc("stg_deel_public__transactions__currency") }}
