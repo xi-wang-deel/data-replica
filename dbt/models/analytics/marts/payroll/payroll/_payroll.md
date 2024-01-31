@@ -712,66 +712,54 @@ Timestamp the task was started at
 
 # dim_master_country_teams
 
-{% docs dim_master_country_teams__cfm_deel_profile_id %}
-CFM Deel Profile ID
-{% enddocs %}
-
-{% docs dim_master_country_teams__prm_backup_deel_profile_id %}
-PRM backup Deel Profile ID
-{% enddocs %}
-
-{% docs dim_master_country_teams__prm_deel_profile_id %}
-PRM Deel Profile ID
-{% enddocs %}
-
-{% docs dim_master_country_teams__cfm_email %}
-CFM deel email
+{% docs dim_master_country_teams__deel_profile_id %}
+"Deel Profile ID"
 {% enddocs %}
 
 {% docs dim_master_country_teams__country_code %}
-2 letter country code. Country to which the PRM and CFM have been assigned
+"2 letter country code. It is the country the PRM and CFM are assigned to"
 {% enddocs %}
 
 {% docs dim_master_country_teams__country_name %}
-Country name, string literal. Country to which the PRM and CFM have been assigned
+"Country name, string literal. It is the country the PRM and CFM are assigned to"
 {% enddocs %}
 
-{% docs dim_master_country_teams__prm_is_active_now %}
-TRUE if the PRM contract was not finalized
+{% docs dim_master_country_teams__deel_work_email %}
+"PRM and CFMs deel e-mail"
 {% enddocs %}
 
-{% docs dim_master_country_teams__prm_backup_email %}
-Deel email for the PRM backup
+{% docs dim_master_country_teams__is_active_now %}
+"TRUE if the deel employee is active. To be active the employee should not have an end date record"
 {% enddocs %}
 
-{% docs dim_master_country_teams__prm_email %}
-PRM deel email
+{% docs dim_master_country_teams__manager_type %}
+"Identify if the deel employee is or it is working as PRM, PRM backup or CFM for the country"
 {% enddocs %}
 
-{% docs dim_master_country_teams__prm_name %}
-PRM name
+{% docs dim_master_country_teams__name %}
+"Deel employee name"
 {% enddocs %}
 
 {% docs dim_master_country_teams__region %}
-Region of the country the PRM and CFM have been assigned
+"Region. It is the region the PRM and CFM are assigned to"
 {% enddocs %}
 
 {% docs dim_master_country_teams__sub_region %}
-Sub-region of the country the PRM and CFM have been assigned
+"Sub-region. It is the sub-region the PRM and CFM are assigned to"
 {% enddocs %}
 
 {% docs dim_master_country_teams__unique_key %}
-Table PK
-{% enddocs %}
-
-{% docs dim_master_country_teams__prm_end_date %}
-PRM contract end date
-{% enddocs %}
-
-{% docs dim_master_country_teams__prm_start_date %}
-PRM contract start date
+"Table PK. It is the concatenation of country code, manager type and deel work email"
 {% enddocs %}
 
 {% docs dim_master_country_teams__data_ingested_at %}
-Time when the data was ingested from the Gsheets source
+"Time when the data is ingested from the Gsheets datasource"
+{% enddocs %}
+
+{% docs dim_master_country_teams__end_date %}
+"Deel employee end date"
+{% enddocs %}
+
+{% docs dim_master_country_teams__start_date %}
+"Deel employee start date"
 {% enddocs %}
