@@ -87,7 +87,8 @@ status_duration as (
         sum(case when status = 'In Design' then date_diff_hours else 0 end) as total_hours_as_in_design,
         sum(case when status = 'Parked' then date_diff_hours else 0 end) as total_hours_as_parked,
         sum(case when status = 'Archive' then date_diff_hours else 0 end) as total_hours_as_archive,
-        sum(case when status = 'Clarification Needed' then date_diff_hours else 0 end) as total_hours_as_clarification_needed,
+        sum(case when status in ('Clarification Needed', 'Clarification needed') then date_diff_hours else 0 end)
+            as total_hours_as_clarification_needed,
         sum(case when status = 'Doc check in progress' then date_diff_hours else 0 end) as total_hours_as_doc_check_in_progress,
         sum(case when status = 'Sent to Vensure' then date_diff_hours else 0 end) as total_hours_as_sent_to_vensure,
         sum(case when status = 'Rebranding in progress' then date_diff_hours else 0 end) as total_hours_as_rebranding_in_progress,
