@@ -89,6 +89,7 @@ select
     opportunities.loss_detail,
     opportunities.competitor_detail,
     opportunities.competitor,
+    opportunities.partner_lead_source,
     opportunities.opportunity_lead_source,
     opportunities.forecasting_category,
     opportunity_line_items.product_code_list,
@@ -101,6 +102,7 @@ select
     -- Booleans
     opportunities.is_won,
     opportunities.is_no_show,
+    opportunities.order_form,
     opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
 
     -- Numeric
