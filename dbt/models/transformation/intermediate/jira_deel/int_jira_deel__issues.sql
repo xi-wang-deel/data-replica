@@ -73,7 +73,8 @@
                             'customfield_14243', 'customfield_14237', 'customfield_14248', 'customfield_10978', 'customfield_14236',
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
-                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193') %}
+                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193',
+                            'customfield_14308', 'customfield_14310', 'customfield_14309') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -378,9 +379,11 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_11232', field_opt.field_option_name, null)) as gm_request_type,
         min(iff(active_fh.field_id = 'customfield_11233', field_opt.field_option_name, null)) as gm_request_subtype,
         min(iff(active_fh.field_id = 'customfield_13517', field_opt.field_option_name, null)) as global_mobility_quarter,
-        min(iff(active_fh.field_id = 'customfield_13518', field_opt.field_option_name, null)) as global_mobility_work_type,
+        min(iff(active_fh.field_id = 'customfield_14310', field_opt.field_option_name, null)) as global_mobility_work_type,
         min(iff(active_fh.field_id = 'customfield_13521', field_opt.field_option_name, null)) as global_mobility_bug_type,
         min(iff(active_fh.field_id = 'customfield_14202', field_opt.field_option_name, null)) as global_mobility_ticket_category,
+        min(iff(active_fh.field_id = 'customfield_14308', field_opt.field_option_name, null)) as global_mobility_team,
+        min(iff(active_fh.field_id = 'customfield_14309', field_opt.field_option_name, null)) as global_mobility_environment,
         --risk_reporting_project
         min(iff(active_fh.field_id = 'customfield_10125', field_opt.field_option_name, null)) as rr_department,
         min(iff(active_fh.field_id = 'customfield_10288', field_opt.field_option_name, null)) as rr_what_kind_of_op_risk,
@@ -1055,6 +1058,8 @@ final as ( -- final to combine all CTEs
         aifhf.global_mobility_work_type,
         aifhf.global_mobility_bug_type,
         aifhf.global_mobility_ticket_category,
+        aifhf.global_mobility_team,
+        aifhf.global_mobility_environment,
 
         --risk_reporting_project
         aifhf.rr_department,

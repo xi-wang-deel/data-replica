@@ -1845,13 +1845,13 @@ Business Owner: .
 
 {% docs int_jira_deel_issues__global_mobility_work_type %}
 Service Desk: Global Mobility Work Type -
-Source: JIRA  -customfield_13518- 
+Source: JIRA  -customfield_14310- 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_bug_type %}
 Service Desk: Global Mobility Bug Type -
-Source: JIRA  -customfield_13518- 
+Source: JIRA  -customfield_13521- 
 Business Owner: .
 {% enddocs %}
 
@@ -1859,6 +1859,18 @@ Business Owner: .
 Service Desk: Global Mobility Ticket Category -
 Source: JIRA  -customfield_14202- 
 Business Owner: rosa.scheepers@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__global_mobility_team %}
+Service Desk: Global Mobility Ticket Category -
+Source: JIRA  -customfield_14308- 
+Business Owner:
+{% enddocs %}
+
+{% docs int_jira_deel_issues__global_mobility_environment %}
+Service Desk: Global Mobility Ticket Category -
+Source: JIRA  -customfield_14309- 
+Business Owner:
 {% enddocs %}
 
 {% docs int_jira_deel_issues__first_assigned_at %}
