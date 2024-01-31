@@ -74,7 +74,7 @@
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
                             'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193',
-                            'customfield_14308', 'customfield_14310', 'customfield_14309') %}
+                            'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -666,7 +666,11 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13819', field_opt.field_option_name, null)) as is_oshd_related_to_gp_onboarding_hris,
         min(iff(active_fh.field_id = 'customfield_13923', field_opt.field_option_name, null)) as oshd_select_type_of_ticket,
         min(iff(active_fh.field_id = 'timespent', active_fh.value, null)) as timespent_on_ticket,
-        min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency
+        min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency,
+
+        -- engineering
+        min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as platform_generated
+
 
 
     from
@@ -1226,6 +1230,8 @@ final as ( -- final to combine all CTEs
         aifhf.ec_cfm_responsible,
         aifhf.ec_kt_responsible,
         iff(aimfhf.ec_product_line_affected = '', null, aimfhf.ec_product_line_affected) as ec_product_line_affected,
+        --engineering
+        aifhf.platform_generated,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,

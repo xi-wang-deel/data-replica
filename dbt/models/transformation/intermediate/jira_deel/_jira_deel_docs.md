@@ -1862,14 +1862,20 @@ Business Owner: rosa.scheepers@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_team %}
-Service Desk: Global Mobility Ticket Category -
+Service Desk: Global Mobility Team -
 Source: JIRA  -customfield_14308- 
 Business Owner:
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_environment %}
-Service Desk: Global Mobility Ticket Category -
+Service Desk: Global Mobility Environment -
 Source: JIRA  -customfield_14309- 
+Business Owner:
+{% enddocs %}
+
+{% docs int_jira_deel_issues__platform_generated %}
+Service Desk: Boolean to indicate whether Jira ticket was created in the Admin platform -
+Source: JIRA  -customfield_14292- 
 Business Owner:
 {% enddocs %}
 

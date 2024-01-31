@@ -391,6 +391,7 @@ final as (
         issues.ec_what_is_the_source,
         issues.ec_checklist,
         issues.ec_product_line_affected,
+        issues.platform_generated,
         issues.data_action_taken,
         issues.data_stakeholder_team,
         issues.long_process_category,
