@@ -972,6 +972,13 @@ explore: profiles {
     relationship: many_to_one
     sql_on: ${profiles.users_id} = ${users.user_id} ;;
   }
+
+  join: dim_feedbacks {
+    view_label: "Feedbacks"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profiles.profile_id} = ${dim_feedbacks.profile_id} ;;
+  }
 }
 
 explore: fact_pro_rata_payments {}
