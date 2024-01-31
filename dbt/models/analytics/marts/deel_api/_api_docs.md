@@ -81,3 +81,7 @@ array of number of resource used in text
 {% docs fact_api_org_daily_activity__monthly_unique_resource_used_count %}
 monthly unique number of resource used
 {% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_distinct_worker_id %}
+count distinct worker id; worker id is defined as the first string between the two "/ /" after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips
+{% enddocs %}

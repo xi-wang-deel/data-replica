@@ -72,3 +72,6 @@ models:
 
       - name: is_org_monthly_gp_active
         description: '{{ doc("fact_api_org_daily_activity__org_monthly_is_org_monthly_gp_active") }}'
+
+      - name: count_distinct_worker_id
+        description: '{{ doc("fact_api_org_daily_activity__count_distinct_worker_id") }}'

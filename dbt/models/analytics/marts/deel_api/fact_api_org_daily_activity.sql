@@ -25,6 +25,9 @@ with final as (
         sum(count_get) over (partition by activity_month, organization_id) as org_monthly_get_counts,
         iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >= 4, true, false) as is_org_monthly_active,
 
+        --count worker id
+        count(distinct case when resource = 'gp' then regexp_substr(raw_endpoint,'\/workers\/([^\/]+)',1,1,'i',1) end) as count_distinct_worker_id,
+
         --GP api specific
         sum(case when resource = 'gp' then count_post + count_patch + count_delete + count_put end)
             over (partition by activity_month, organization_id)
@@ -60,6 +63,7 @@ select
     org_monthly_write_counts,
     org_monthly_get_counts,
     is_org_monthly_active,
+    count_distinct_worker_id,
     org_monthly_gp_write_counts,
     org_monthly_gp_get_counts,
     is_org_monthly_gp_active,
