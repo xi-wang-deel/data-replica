@@ -98,6 +98,14 @@ The total amount of forecasted revenue for closed won opportunities
 The total amount of forecasted revenue for closed lost opportunities
 {% enddocs %}
 
+{% docs salesforce_opportunities__partner_lead_source %}
+Field used to register the partner ref code linked to the accounts/opportunities that works with partnerships.
+{% enddocs %}
+
+{% docs salesforce_opportunities__order_form %}
+Boolean field that indicates if the prospect is willing to make an upfront commitment to pay for for up to 7 years.
+{% enddocs %}
+
 # salesforce_accounts
 {% docs salesforce_accounts__account_owner_id_current %}
 User ID of the current account owner

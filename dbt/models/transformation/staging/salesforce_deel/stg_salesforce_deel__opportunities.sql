@@ -54,6 +54,7 @@ with final as (
         -- Booleans
         is_won,
         no_show_c as is_no_show,
+        order_form_c as order_form,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,
