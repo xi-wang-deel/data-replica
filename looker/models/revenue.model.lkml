@@ -132,6 +132,14 @@ explore: revenues {
     sql_on: ${revenues.previous_account_owner_id} = ${previous_account_owner.user_id} ;;
   }
 
+  join: dim_deel_org_chart_relationships {
+    view_label: "Account Owner - Direct Manager"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${account_owner.user_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    fields: [dim_deel_org_chart_relationships.parent_profile_work_email]
+  }
+
   join: customer_success_manager {
     from: dim_salesforce_user
     type: left_outer
