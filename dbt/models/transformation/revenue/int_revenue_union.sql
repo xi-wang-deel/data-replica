@@ -1650,6 +1650,16 @@ profiles_to_split_input as ( -- prevention in case base_profile_team_mapping wil
     group by 1, 2, 3, 4
 ),
 
+org_map as (
+    select
+        date,
+        contractor_profile_id,
+        organization_id,
+        count(*) over (partition by contractor_profile_id, date) as org_count
+    from {{ ref('int_contract_active_daily') }}
+    group by 1, 2, 3
+),
+
 final as (
     select distinct
         coalesce(manual_shift.shifted_revenue_date, revenue_union.revenue_date)::date as revenue_date,
@@ -1672,13 +1682,13 @@ final as (
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110447 then 28893
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112149 then 5123
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112592 then 26627
-            else coalesce(teams.organization_id, revenue_union.organization_id)
+            else coalesce(teams.organization_id, org_map.organization_id, revenue_union.organization_id)
         end as organization_id,
         revenue_union.type as revenue_stream_type,
         revenue_union.payment_method,
         profile.created_at as profile_created_date,
-        revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1) as revenue_in_usd,
-        revenue_union.amount_in_local_currency / coalesce(prof_split.team_count, 1) as revenue_in_local_currency,
+        revenue_union.revenue_in_usd / coalesce(prof_split.team_count, org_map.org_count, 1) as revenue_in_usd,
+        revenue_union.amount_in_local_currency / coalesce(prof_split.team_count, org_map.org_count, 1) as revenue_in_local_currency,
         revenue_union.currency,
         revenue_union.fx_rate,
         revenue_union.status,
@@ -1727,13 +1737,18 @@ final as (
             'coalesce(revenue_union.team_id, prof_split.team_id)',
             'revenue_union.type',
             'revenue_union.report_id',
-            'revenue_union.amount_in_local_currency',
-            'revenue_union.organization_id']
+            'revenue_union.revenue_in_usd / coalesce(prof_split.team_count, org_map.org_count, 1)',
+            'coalesce(teams.organization_id, org_map.organization_id, revenue_union.organization_id)']
         ) }} as revenue_key
     from
         revenue_union
         left join {{ ref('stg_deel_public__profile') }} as profile
             on revenue_union.profile_id = profile.profile_id
+        left join org_map
+            on
+                revenue_union.revenue_date::date = org_map.date
+                and revenue_union.profile_id = org_map.contractor_profile_id
+
         left join profiles_to_split_input as prof_split
             on
                 revenue_union.profile_id = prof_split.profile_id

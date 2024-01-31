@@ -171,6 +171,6 @@ select
     {{ normalized_sum_of_columns(identity, 'identity_normalized_risk_score', ["is_blocked"]) }},
     {{ normalized_sum_of_columns(contracts, 'contracts_normalized_risk_score', ["is_blocked"]) }},
     {{ normalized_sum_of_columns(client_payments, 'client_payments_normalized_risk_score', ["is_blocked"]) }},
-    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["is_blocked", "score_citizen_country"]) }}
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["is_blocked"]) }}
 from
     signals

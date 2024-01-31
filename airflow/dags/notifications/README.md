@@ -2,7 +2,7 @@
 This framework enables data folks to create and own slack alerts. It depends on inputs captured in a `.yaml` file. 
 Currently, there are two types of slack alerts. 
 
-- `send_query_results` - this runs the query and sends the results of a query to the given channel in `.csv` format. It will always send the results when it runs. 
+- `send_query_results` - this runs the query and sends the results of a query to the given channel in `.csv` format. It will always send the results when it runs. if the query has no results, the alert won't be sent, but you can be sure that it did run by checking the DAG in airflow. 
 - `send_if_true` - this expects a query that returns a boolean and fires the alert if the results are true and does nothing if the query returns false.
 
 ## alert config
@@ -24,7 +24,9 @@ type - A valid slack alert type. See types above.
 
 schedule_interval - This is the schedule interval to run the dag in cron syntax. We recommend using `@hourly`, `@daily`, `@weekly`, `@monthly` or refer to [cron guru](https://crontab.guru/) for a more specific schedule.
 
-channel - This is the channel ID where you want to send the alert. If you are still testing, use your slack ID.
+channel - This is the channel ID where you want to send the alert. If you are still testing, use your slack ID. To get your slack ID, click on your profile in slack and copy Member ID as shown below. Be sure it is an eleven charecter long string starting with U. 
+![Screenshot 2024-01-30 at 20 10 41](https://github.com/letsdeel/data/assets/151854478/5f8503fa-da29-406a-b847-7f5904e1a26d)
+
 
 message - The message to be sent to the channel. If you have a long or multiline message, you can write it as
 ```  

@@ -59,6 +59,8 @@ select
     coalesce(tf.end_date, es.end_date, c.completion_date) as employment_end_date,
     us_employee_bank_info.status as bank_information_status,
     c.data:additionalInfo:idNumber::text as id_number,
+    TRY_TO_DATE(c.data:additionalInfo:idValidateDate::text) as id_validity_date,
+    us_employee_bank_info.data['fullName']::text as bank_information_full_name,
 
     case
         when nullif(us_employee_bank_info.data['A/C']::text, '') is not null then 'A/C'

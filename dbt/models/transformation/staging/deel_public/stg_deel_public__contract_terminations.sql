@@ -15,6 +15,7 @@ with final as (
         termination_reason_id,
         initiated_by_profile_id,
         contract_id,
+        termination_letter_id,
 
         -- Strings
         initiated_by_side,

@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'incremental',
     schema = 'admin',
-    tags = ['daily']
+    tags = ['daily'],
+    on_schema_change = 'append_new_columns'
 ) }}
 
 -- Inner join on Query History to keep only relevant records
@@ -33,7 +34,7 @@ tables_flattened as (
 ),
 
 -- Flatten on column-level
-final as (
+columns_flattened as (
 
     select distinct
         tf.query_id,
@@ -45,9 +46,58 @@ final as (
         split(tf.full_table_name, '.')[2]::string as table_name,
         f.value:columnName::string as column_name
     from tables_flattened as tf, lateral flatten(input => column_json:columns) as f
+),
+
+-- Map Postgres table names to Snowflake table names to get "SENSITIVE" tag from Postgres
+fivetran_mapping as (
+
+    select distinct
+        sch.name_in_source as table_schema_source,
+        tbl.name_in_source as table_name_source,
+        sch.name_in_destination as table_schema_destination,
+        tbl.name_in_destination as table_name_destination
+    from {{ ref('stg_data_observability__fivetran_tables') }} as tbl
+        left join {{ ref('stg_data_observability__fivetran_schemas') }} as sch
+            on tbl.fivetran_schema_id = sch.fivetran_schema_id
+
+),
+
+-- Add is_sensitive boolean
+database_model_details as (
+    select
+        upper(map.table_schema_destination) as table_schema,
+        upper(map.table_name_destination) as table_name,
+        upper(dmd.column_name) as column_name,
+        boolor_agg(coalesce(dmd.comment like '%<code><b>SENSITIVE</b></code>%', false)) as is_sensitive
+    from {{ ref('int_database_model_details') }} as dmd
+        left join fivetran_mapping as map
+            on
+                dmd.table_schema = map.table_schema_source
+                and dmd.table_name = map.table_name_source
+    group by all
+),
+
+final as (
+
+    select
+        {{ dbt_utils.generate_surrogate_key(['cols.query_id', 'cols.reference', 'cols.column_name']) }} as unique_key,
+        cols.query_id,
+        cols.user_name,
+        cols.query_start_time,
+        cols.reference,
+        cols.db,
+        cols.table_schema,
+        cols.table_name,
+        cols.column_name,
+        dmd.is_sensitive
+    from columns_flattened as cols
+        left join database_model_details as dmd
+            on
+                cols.db = 'RAW' -- Only include RAW usage for now. Other schemas will be included depending on column lineage
+                and cols.table_schema = dmd.table_schema
+                and cols.table_name = dmd.table_name
+                and cols.column_name = dmd.column_name
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['query_id', 'reference', 'column_name']) }} as unique_key,
-    *
+select *
 from final

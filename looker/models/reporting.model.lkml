@@ -5,9 +5,10 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_marketing/base/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
 include: "../views/reporting/base/*.view.lkml"
-
+include: "../views/reporting/refined/*.view.lkml"
 
 
 ################
@@ -51,13 +52,12 @@ explore: rpt_deel_user_conversations {
     sql_on: ${salesforce_accounts.organization_id} = cast(${rpt_deel_user_conversations.organization_id} as varchar) ;;
   }
 
-  join: salesforce_users_daily {
+  join: salesforce_users {
     view_label: "Salesforce Users Properties"
     fields: [name, region, sub_region, segment, team, manager]
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_owner_id_current} = ${salesforce_users_daily.user_id}
-      and ${salesforce_users_daily.partition_date} = ${salesforce_users_daily.max_partition_date};;
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${salesforce_users.user_id};;
   }
 
   join: dim_organization {
@@ -66,4 +66,9 @@ explore: rpt_deel_user_conversations {
     relationship: many_to_one
     sql_on: ${rpt_deel_user_conversations.organization_id} = ${dim_organization.organization_id} ;;
   }
+}
+
+explore: rpt_currency_balance_daily {
+  label: "Daily Currency Balance"
+  description: "The main goal of this table is to calculate projected balance revenue to assess Pay-Ins 2024 Q1 O1KR2."
 }

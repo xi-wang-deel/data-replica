@@ -7,7 +7,7 @@ models:
 
       Slack Channel ID: C0609TD9C6N
 
-      DEV Owner: Egor Yatsuk, Extra Team
+      DEV Owner: Miguel Saraiva, Extra Team
       
       Staging model for details of the provided equipment by the client. These are equipments that are not hofy.
 
@@ -18,6 +18,22 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_equipments__public_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_equipments__organization_id") }}
+
+      - name: client_id
+        description: |
+          {{ doc("deel_public_equipments__client_id") }}          
+
+      - name: device_id
+        description: |
+          {{ doc("deel_public_equipments__device_id") }}
 
       - name: type
         description: |
@@ -35,9 +51,9 @@ models:
         description: |
           {{ doc("deel_public_equipments__note") }}
 
-      - name: rejection_note
+      - name: type_other
         description: |
-          {{ doc("deel_public_equipments__rejection_note") }}
+          {{ doc("deel_public_equipments__type_other") }}
 
       - name: status
         description: |
@@ -47,13 +63,13 @@ models:
         description: |
           {{ doc("deel_public_equipments__lost_notes") }}
 
-      - name: has_modification
+      - name: kept_notes
         description: |
-          {{ doc("deel_public_equipments__has_modification") }}
+          {{ doc("deel_public_equipments__kept_notes") }}
 
-      - name: show_on_agreement
+      - name: is_serial_generated
         description: |
-          {{ doc("deel_public_equipments__show_on_agreement") }}
+          {{ doc("deel_public_equipments__is_serial_generated") }}
 
       - name: created_at
         description: |
@@ -63,9 +79,9 @@ models:
         description: |
           {{ doc("deel_public_equipments__updated_at") }}
 
-      - name: deleted_at
+      - name: kept_at
         description: |
-          {{ doc("deel_public_equipments__deleted_at") }}
+          {{ doc("deel_public_equipments__kept_at") }}
 
       - name: lost_at
         description: |

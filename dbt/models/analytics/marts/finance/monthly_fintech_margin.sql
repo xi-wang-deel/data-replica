@@ -23,6 +23,20 @@ with payout as (
     group by 1, 2
 ),
 
+payin as (
+    select
+        date_trunc('month', paid_at) as month,
+        provider as provider,
+        round(sum(payment_amount_usd), 2) as total_volumes_usd,
+        round(sum(fintech_revenue_usd), 2) as revenue_usd,
+        round(sum(total_fees_usd), 2) as cost_usd,
+        round(sum(fintech_margin_usd), 2) as margin_usd,
+        round(sum(payin_provider_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(currency = payment_currency, 0, payment_amount_usd)), 2) as fx_final_usd_amount
+    from {{ ref('fintech__margin_payin') }}
+    group by 1, 2
+),
+
 intercompany as (
     select
         date_trunc('month', receiver_created_at) as month,
@@ -68,6 +82,22 @@ unioned as (
         payment_exchange_fixed_revenue_usd,
         fx_final_usd_amount
     from intercompany
+    where month is not null
+
+    union all
+
+    select
+        'payin_margin' as type,
+        'per_transaction_margin' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount
+    from payin
     where month is not null
 
 ),

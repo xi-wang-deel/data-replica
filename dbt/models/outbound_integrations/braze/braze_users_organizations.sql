@@ -14,7 +14,7 @@
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
     'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'max_stage_name', 'csm_name',
     'csm_email_alias', 'csm_calendar_link', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request', 'has_used_workflows',
-    'deel_hr_enabled', 'has_active_eor', 'has_active_ic', 'first_contractor_start_date', 'first_shield_contractor_start_date',
+    'deel_hr_enabled', 'has_active_eor', 'has_active_ic', 'first_contract_start_date', 'first_shield_contractor_start_date',
     'num_active_contracts', 'is_main_poc', 'has_paid_invoice'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
@@ -82,9 +82,8 @@ organization_contracts as (
         min(case
             when
                 is_active_now
-                and contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
                 then effective_date::date
-        end) as first_contractor_start_date,
+        end) as first_contract_start_date,
         min(case
             when
                 is_shielded
@@ -176,7 +175,7 @@ organization_properties as (
         organizations.deel_hr_enabled,
         organization_contracts.has_active_eor = 1 as has_active_eor,
         organization_contracts.has_active_ic = 1 as has_active_ic,
-        organization_contracts.first_contractor_start_date,
+        organization_contracts.first_contract_start_date,
         organization_contracts.first_shield_contractor_start_date
 
     from organizations
@@ -252,7 +251,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_active_eor, false) as has_active_eor,
         coalesce(organization_properties.has_active_ic, false) as has_active_ic,
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
-        organization_properties.first_contractor_start_date as first_contractor_start_date,
+        organization_properties.first_contract_start_date as first_contract_start_date,
         organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
         coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
         (organization_properties.poc_profile_id is null and roles.profile_id is not null)

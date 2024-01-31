@@ -408,6 +408,14 @@ view: dim_organization {
     description: "Number of times the organization has created a custom document using the tool created by the onboarding team"
   }
 
+  dimension: late_payment_fee {
+    group_label: "1) Organization Dimensions"
+    type: number
+    value_format_name: percent_4
+    sql: ${TABLE}."PAYMENT_SETTINGS_LATE_PAYMENT_FEE" / 100.0 ;;
+    description: "Late payment fee percent, from the 'Customized Fees' section in Admin. This is the percent we charge every day for a late payment. Data is only populated for clients where the late payment fee is different than the 'standard'/default fee that Deel charges."
+  }
+
   #}
 
   ##################
@@ -956,11 +964,25 @@ view: dim_organization {
     description: "True if organization currently has 1+ activated integration that is not deleted."
   }
 
+  dimension: has_active_hris_integration {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_HRIS_INTEGRATION" ;;
+    description: "True if organization currently has 1+ activated HRIS integration that is not deleted."
+  }
+
   dimension: ever_had_active_integration {
     group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."EVER_HAD_ACTIVE_INTEGRATION" ;;
     description: "True if organization has ever had 1+ activated integration, even if it is deleted."
+  }
+
+  dimension: ever_had_active_hris_integration {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."EVER_HAD_ACTIVE_HRIS_INTEGRATION" ;;
+    description: "True if organization has ever had 1+ activated HRIS integration, even if it is deleted."
   }
 
   dimension: is_using_api {

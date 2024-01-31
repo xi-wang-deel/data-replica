@@ -258,3 +258,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__contract__updated_at") }}
+
+      - name: is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}

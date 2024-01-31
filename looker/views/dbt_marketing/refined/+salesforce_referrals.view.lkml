@@ -8,6 +8,7 @@ view: +salesforce_referrals {
   measure: num_referrals {
     description: "Number of referrals"
     type: count
+    drill_fields: [drill_set*]
   }
 
   measure: num_opportunities {
@@ -25,6 +26,11 @@ view: +salesforce_referrals {
     sql: 1.0 * ${num_opportunities} / nullif(${num_referrals}, 0) ;;
     value_format_name: percent_1
   }
-
+  ##########
+  #--SETS--#
+  ##########
+  set: drill_set {
+    fields: [referral_name, account_id, referral_stage, csm_id]
+  }
 
 }

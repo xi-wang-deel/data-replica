@@ -1316,6 +1316,10 @@ models:
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
 
+      - name: payment_settings_late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
+
       - name: count_total_contracts_active
         description: |
           {{ doc("dim_organization__count_total_contracts_active") }}
@@ -1837,9 +1841,13 @@ models:
           - accepted_values:
               values: [ 'org_member', 'org_owner', 'no_org' ]
 
-      - name: role
+      - name: team_role_latest
         description: |
-          {{ doc("deel_public__organization_profiles__role") }}
+          {{ doc("deel_public__organization_profiles__team_role_latest") }}
+
+      - name: org_role_latest
+        description: |
+          {{ doc("deel_public__organization_profiles__org_role_latest") }}
 
       - name: last_login
         description: "Last login of the profile in Deel's app"

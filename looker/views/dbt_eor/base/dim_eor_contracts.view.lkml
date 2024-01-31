@@ -3660,7 +3660,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.termination_desired_end_date ;;
+    sql: ${TABLE}.requested_termination_timezone ;;
     description: ""
   }
 
@@ -3708,7 +3708,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.termination_created_at ;;
+    sql: ${TABLE}.termination_requested_at ;;
     description: ""
   }
 
@@ -4001,7 +4001,7 @@ view: dim_eor_contracts {
   dimension: termination_current_statuses_array {
     group_label: "Termination details"
     type: string
-    sql: ${TABLE}.termination_current_statuses_array ;;
+    sql: ${TABLE}.termination_current_statuses_array::text ;;
     description: ""
   }
 
@@ -4106,6 +4106,63 @@ view: dim_eor_contracts {
     sql: ${TABLE}.health_plan_enrolled_at_date ;;
     description: ""
   }
+
+  dimension: is_healthcare_benefit_offered {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_healthcare_benefit_offered ;;
+    description: "Flag (T/F) indicating if healthcare benefit was ever offered to an employee"
+  }
+
+  dimension: is_life_benefit_offered {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_life_benefit_offered ;;
+    description: "Flag (T/F) indicating if life insurance benefit was ever offered to an employee"
+  }
+
+  dimension: is_pension_benefit_offered {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_pension_benefit_offered ;;
+    description: "Flag (T/F) indicating if pension benefit was ever offered to an employee"
+  }
+
+  dimension: is_meal_voucher_benefit_offered {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_meal_voucher_benefit_offered ;;
+    description: "Flag (T/F) indicating if meal voucher benefit was ever offered to an employee"
+  }
+
+  dimension: is_enrolled_to_healthcare_benefit {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_enrolled_to_healthcare_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a healthcare benefit"
+  }
+
+  dimension: is_enrolled_to_life_benefit {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_enrolled_to_life_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a life insurance benefit"
+  }
+
+  dimension: is_enrolled_to_pension_benefit {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_enrolled_to_pension_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a pension benefit"
+  }
+
+  dimension: is_enrolled_to_meal_voucher_benefit {
+    type: yesno
+    group_label: "Benefits details"
+    sql: ${TABLE}.is_enrolled_to_meal_voucher_benefit ;;
+    description: "Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit"
+  }
+
 
 #}
 

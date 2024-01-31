@@ -72,6 +72,7 @@ with final as (
         )::varchar as country,
         coalesce(payload['currency'], payload['withdrawalCurrency'])::varchar as currency,
         settlement_currency,
+        coalesce(payload['name']::text, payload['accountHolderName']::text) as beneficiary_name,
 
         -- Numerics
         settlement_amount,

@@ -26,6 +26,7 @@ with final as (
 
         -- Booleans
         null as is_more_than_three_mins,
+        no_show_cp_c as is_no_show,
 
         -- Dates
         created_date::date as activity_date,

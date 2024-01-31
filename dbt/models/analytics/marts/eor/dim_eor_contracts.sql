@@ -32,6 +32,58 @@ terminations as (
     qualify row_number() over (partition by t.eor_contract_id order by t.created_at desc) = 1
 ),
 
+benefits_offered as (
+    select
+        contract_id,
+        benefit_type
+    from {{ ref('int_ba_benefits') }}
+    where client_selected_provider_id is not null
+    group by 1, 2
+),
+
+benefits_enrolled as (
+    select
+        contract_id,
+        benefit_type
+    from {{ ref('int_ba_benefits') }}
+    where status = 'ENROLLED'
+    group by 1, 2
+),
+
+benefits_offers_and_enrollments as (
+    select
+        c.contract_id,
+        healthcare_offered.contract_id is not null as is_healthcare_benefit_offered,
+        life_offered.contract_id is not null as is_life_benefit_offered,
+        pension_offered.contract_id is not null as is_pension_benefit_offered,
+        meal_voucher_offered.contract_id is not null as is_meal_voucher_benefit_offered,
+        healthcare_enrolled.contract_id is not null as is_enrolled_to_healthcare_benefit,
+        life_enrolled.contract_id is not null as is_enrolled_to_life_benefit,
+        pension_enrolled.contract_id is not null as is_enrolled_to_pension_benefit,
+        meal_voucher_enrolled.contract_id is not null as is_enrolled_to_meal_voucher_benefit
+
+    from {{ ref('stg_deel_public__eor_contracts') }} as c
+        --offered
+        left join
+            benefits_offered as healthcare_offered
+            on c.contract_id = healthcare_offered.contract_id and healthcare_offered.benefit_type = 'HEALTHCARE'
+        left join benefits_offered as life_offered on c.contract_id = life_offered.contract_id and life_offered.benefit_type = 'LIFE_INSURANCE'
+        left join benefits_offered as pension_offered on c.contract_id = pension_offered.contract_id and pension_offered.benefit_type = 'PENSION'
+        left join
+            benefits_offered as meal_voucher_offered
+            on c.contract_id = meal_voucher_offered.contract_id and meal_voucher_offered.benefit_type = 'MEAL_VOUCHER'
+
+        --enrolled
+        left join
+            benefits_enrolled as healthcare_enrolled
+            on c.contract_id = healthcare_enrolled.contract_id and healthcare_enrolled.benefit_type = 'HEALTHCARE'
+        left join benefits_enrolled as life_enrolled on c.contract_id = life_enrolled.contract_id and life_enrolled.benefit_type = 'LIFE_INSURANCE'
+        left join benefits_enrolled as pension_enrolled on c.contract_id = pension_enrolled.contract_id and pension_enrolled.benefit_type = 'PENSION'
+        left join
+            benefits_enrolled as meal_voucher_enrolled
+            on c.contract_id = meal_voucher_enrolled.contract_id and meal_voucher_enrolled.benefit_type = 'MEAL_VOUCHER'
+),
+
 final as (
     select
         ec.*,
@@ -48,6 +100,10 @@ final as (
         himmf.contract_id is not null as has_mobility_management_fee_revenue,
 
         -- SOW fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
+        case
+            when es.holidays is not null and es.is_last_amendment then es.holidays
+            when es.holidays is null then eorcountry.min_holiday
+        end as holidays_per_ea,
         {{ dbt_utils.star(from=ref('int_eor_sow'),
                           except=[
                                     'start_date', 'late_start_date', 'probation_period', 'end_date',
@@ -63,6 +119,14 @@ final as (
                                     'salary_effective_at', 'updated_at'
                                 ],
                           relation_alias = 'es', prefix = 'SOW_') }},
+
+        -- EOR Country Fields
+        eorcountry.country_code as eor_country_code,
+        eorcountry.country_owner_email as eor_country_owner_email,
+        {{ dbt_utils.star(from=ref('int_eor_country_data'),
+                          except=['country_data_id', 'country_owner_email', 'eor_country_owner_email',
+                                  'is_fx_currency_allowed', 'is_ea_wet_ink_signature_required'],
+                                  relation_alias = 'eorcountry', prefix = 'EOR_COUNTRY_') }},
 
         -- EOR fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
         {{ dbt_utils.star(from=ref('int_eors'),
@@ -101,8 +165,19 @@ final as (
         iff(t.status in ('COMPLETED'), 1, 0) as is_termination_completed,
         iff(t.created_at < ec.end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
         convert_timezone(ec.timezone, t.desired_end_date) as requested_termination_timezone,
-        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date'],
+        t.created_at as termination_requested_at,
+        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date', 'created_at'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
+
+        -- Benefits offer and enrollment fields
+        boae.is_healthcare_benefit_offered,
+        boae.is_life_benefit_offered,
+        boae.is_pension_benefit_offered,
+        boae.is_meal_voucher_benefit_offered,
+        boae.is_enrolled_to_healthcare_benefit,
+        boae.is_enrolled_to_life_benefit,
+        boae.is_enrolled_to_pension_benefit,
+        boae.is_enrolled_to_meal_voucher_benefit,
 
         -- To consider: Should we add organization-level fields?
 
@@ -125,6 +200,8 @@ final as (
             on ec.active_eor_sow_id = es.eor_sow_id
         left join {{ ref('int_eors') }} as eors
             on ec.eor_id = eors.eor_id
+        left join {{ ref('int_eor_country_data') }} as eorcountry
+            on ec.country_data_version_id = eorcountry.country_data_id
         left join {{ ref('base_team') }} as team
             on ec.team_id = team.team_id
         left join {{ ref('master_eor_deposits') }} as depo
@@ -137,6 +214,8 @@ final as (
             on ec.contract_id = himr.contract_id
         left join has_invoices_w_mobility_mgmt_fee as himmf
             on ec.contract_id = himmf.contract_id
+        left join benefits_offers_and_enrollments as boae
+            on ec.contract_id = boae.contract_id
 
 )
 

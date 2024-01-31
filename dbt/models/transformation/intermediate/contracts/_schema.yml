@@ -739,6 +739,19 @@ models:
         description: |
           {{ doc("int_contracts__has_wework_active") }}
 
+      - name: is_termination_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}
+
+      - name: has_provided_equipment_active
+        description: |
+          {{ doc("int_contracts__has_provided_equipment_active") }}
+
+      - name: is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
+
+
   - name: int_contract_terminations
     description: |
       Data Owner: 
@@ -750,63 +763,103 @@ models:
     columns:
       - name: contract_termination_id
         description: |
-          {{ doc("deel_public_contract_terminations__id") }}
+          {{ doc("int_contract_terminations__contract_termination_id") }}
         tests:
           - unique
           - not_null
 
-      - name: termination_reason_id
+      - name: contract_id
         description: |
-          {{ doc("deel_public_termination_reasons__id") }}
-
-      - name: organization_id
-        description: |
+          {{ doc("int_contract_terminations__contract_id") }}
 
       - name: initiated_by_profile_id
         description: |
-          {{ doc("deel_public_contract_terminations__initiated_by_profile_id") }}
+          {{ doc("int_contract_terminations__initiated_by_profile_id") }}
 
-      - name: contract_id
+      - name: organization_id
         description: |
-          {{ doc("deel_public_contract_terminations__contract_id") }}
+          {{ doc("int_contract_terminations__organization_id") }}
+
+      - name: termination_letter_file_id
+        description: |
+          {{ doc("int_contract_terminations__termination_letter_file_id") }}
+
+      - name: termination_letter_id
+        description: |
+          {{ doc("int_contract_terminations__termination_letter_id") }}
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("int_contract_terminations__termination_reason_id") }}
+
+      - name: cancel_signature_reason
+        description: |
+          {{ doc("int_contract_terminations__cancel_signature_reason") }}
 
       - name: contract_type
         description: |
+          {{ doc("int_contract_terminations__contract_type") }}
 
       - name: contract_type_group
         description: |
-
-      - name: termination_reason
-        description: |
-          {{ doc("deel_public_termination_reasons__name") }}
-
-      - name: termination_type
-        description: |
-          {{ doc("deel_public_termination_reasons__type") }}
-
-      - name: frequency
-        description: |
-          {{ doc("deel_public_termination_reasons__frequency") }}
-
-      - name: initiated_by_side
-        description: |
-          {{ doc("deel_public_contract_terminations__initiated_by_side") }}
+          {{ doc("int_contract_terminations__contract_type_group") }}
 
       - name: description
         description: |
-          {{ doc("deel_public_contract_terminations__description") }}
+          {{ doc("int_contract_terminations__description") }}
+
+      - name: frequency
+        description: |
+          {{ doc("int_contract_terminations__frequency") }}
+
+      - name: initiated_by_side
+        description: |
+          {{ doc("int_contract_terminations__initiated_by_side") }}
 
       - name: is_addressable
         description: |
-          {{ doc("deel_public_termination_reasons__is_addressable") }}          
+          {{ doc("int_contract_terminations__is_addressable") }}
+
+      - name: is_termination_letter_signed
+        description: |
+          {{ doc("int_contract_terminations__is_termination_letter_signed") }}
+
+      - name: signature_requirement_type
+        description: |
+          {{ doc("int_contract_terminations__signature_requirement_type") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("int_contract_terminations__termination_reason") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("int_contract_terminations__termination_type") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_contract_terminations__created_at") }} 
+          {{ doc("int_contract_terminations__created_at") }}
+
+      - name: termination_letter_client_signed_at
+        description: |
+          {{ doc("int_contract_terminations__termination_letter_client_signed_at") }}
+
+      - name: termination_letter_created_at
+        description: |
+          {{ doc("int_contract_terminations__termination_letter_created_at") }}
+
+      - name: termination_letter_signed_at
+        description: |
+          {{ doc("int_contract_terminations__termination_letter_signed_at") }}
+
+      - name: termination_letter_worker_signed_at
+        description: |
+          {{ doc("int_contract_terminations__termination_letter_worker_signed_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_contract_terminations__updated_at") }}           
+          {{ doc("int_contract_terminations__updated_at") }}
+  
 
   - name: int_contract_action_events
     description: |
