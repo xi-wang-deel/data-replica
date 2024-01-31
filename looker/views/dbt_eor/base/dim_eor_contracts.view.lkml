@@ -4086,6 +4086,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: health_insurance_plan_status {
+    type: string
+    sql: ${TABLE}.health_insurance_plan_status ;;
+    description: ""
+  }
+
   dimension_group: health_plan_enrolled_at {
     type: time
     timeframes: [

@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revops/*.view.lkml"
@@ -228,6 +229,14 @@ explore: RevOps_DP_rev {
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_benefit_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    fields: [dim_eor_contracts.health_plan_enrolled_at_month, dim_eor_contracts.health_insurance_plan_status, dim_eor_contracts.end_month]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_benefit_revenue_details.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
 
   join: contracts {
