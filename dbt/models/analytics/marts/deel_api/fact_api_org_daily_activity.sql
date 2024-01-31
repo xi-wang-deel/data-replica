@@ -26,8 +26,7 @@ with final as (
         iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >= 4, true, false) as is_org_monthly_active,
 
         --count worker id
-        count(distinct case when resource = 'gp' then regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) end)
-            as count_distinct_worker_id,
+        count(distinct regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) end) as count_distinct_worker_id,
 
         --GP api specific
         sum(case when resource = 'gp' then count_post + count_patch + count_delete + count_put end)
