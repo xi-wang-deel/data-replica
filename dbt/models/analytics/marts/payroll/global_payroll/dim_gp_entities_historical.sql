@@ -92,6 +92,11 @@ customer_deliverables as (
     group by 1
 ),
 
+gp_pricing as (
+    select distinct legal_entity_id
+    from {{ ref('int_gp_pricing') }}
+),
+
 final as (
     select
         -- IDs
@@ -107,6 +112,7 @@ final as (
         entities.payment_method,
 
         -- Booleans
+        gp_pricing.legal_entity_id is not null as has_pricing_set,
         cd.count_customer_deliverables is not null as has_customer_deliverable_document,
         settings.is_payroll_entity_setting_active,
         settings.has_embedded_payroll_enabled,
@@ -175,6 +181,8 @@ final as (
             on settings.payroll_legal_entity_id = frce.payroll_legal_entity_id
         left join customer_deliverables as cd
             on settings.payroll_legal_entity_id = cd.legal_entity_id
+        left join gp_pricing
+            on settings.payroll_legal_entity_id = gp_pricing.legal_entity_id
 )
 
 select * exclude row_num
