@@ -360,3 +360,74 @@ Due date of payout request
 Last time when the payout request record was updated
 {% enddocs %}
 
+# stg_deel_employment__payout_packages
+
+{% docs stg_deel_employment__payout_packages__legal_entity_id %}
+ID of entity. FK for entity models
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__payout_package_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__payroll_event_id %}
+ID of payroll cycle. FK for payroll event models
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__s3_file_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__amount %}
+Payout package amount in local currency
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__country %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__currency %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__is_completed %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__is_ocp %}
+"Custom boolean field. True if name has "OCP" substring.
+"
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__legal_entity_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__number_of_payout_requests %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__original_file_s3_key %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__payout_type %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__created_at %}
+"When payout package is created"
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__due_date %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__updated_at %}
+"When payout package is updated lastly"
+{% enddocs %}
+
