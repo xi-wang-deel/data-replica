@@ -568,6 +568,10 @@ GS type ID for the success plan
 Link to Success Plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__prmpim_email %}
+Email for the Payroll Manager or Payroll Implementation Manager
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__closed_lost_objective_count %}
 The number of objectives of status Closed Lost in a success plan
 {% enddocs %}
@@ -598,6 +602,14 @@ Number of ICs onboarded
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_shield %}
 Number of Shields onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_peo %}
+Number of PEOs onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_usp %}
+Number of USPs onboarded
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__percent_complete %}
