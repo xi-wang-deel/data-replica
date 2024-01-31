@@ -379,15 +379,15 @@ ID of payroll cycle. FK for payroll event models
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__amount %}
-Payout package amount in local currency
+Payout package amount compound by sum of all request amount in the package in local currency
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__country %}
-""
+Country of contract ID
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__currency %}
-""
+Contract currency
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__is_completed %}
@@ -400,15 +400,15 @@ Payout package amount in local currency
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__legal_entity_name %}
-""
+Entity name
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__name %}
-""
+Payout package name
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__number_of_payout_requests %}
-""
+Number of payout request in the payout package
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__original_file_s3_key %}
@@ -416,7 +416,7 @@ Payout package amount in local currency
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__payout_type %}
-""
+Payout package type
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__created_at %}
@@ -424,10 +424,10 @@ Payout package amount in local currency
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__due_date %}
-""
+Payout package payment due date 
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__updated_at %}
-"When payout package is updated lastly"
+When payout package is updated lastly
 {% enddocs %}
 
