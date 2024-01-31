@@ -975,6 +975,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
 
+      - name: platform_generated
+        description: |
+          {{ doc("int_jira_deel_issues__platform_generated") }}
+
       - name: psd_quality_label_reason
         description: |
           {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
@@ -1271,13 +1275,21 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__global_mobility_work_type") }}
 
-      - name: global_mobility_bug_type
+      - name: global_mobility_work_reason
         description: |
-          {{ doc("int_jira_deel_issues__global_mobility_bug_type") }}
+          {{ doc("int_jira_deel_issues__global_mobility_work_reason") }}
 
       - name: global_mobility_ticket_category
         description: |
           {{ doc("int_jira_deel_issues__global_mobility_ticket_category") }}
+
+      - name: global_mobility_team
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_team") }}
+
+      - name: global_mobility_environment
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_environment") }}
 
       - name: first_assigned_at
         description: |

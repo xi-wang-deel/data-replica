@@ -1840,19 +1840,19 @@ Business Owner: louis.tissot@deel.com.
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
-Business Owner: .
+Business Owner: Mikita Manichau
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_work_type %}
 Service Desk: Global Mobility Work Type -
 Source: JIRA  -customfield_14310- 
-Business Owner: .
+Business Owner: Mikita Manichau
 {% enddocs %}
 
-{% docs int_jira_deel_issues__global_mobility_bug_type %}
-Service Desk: Global Mobility Bug Type -
+{% docs int_jira_deel_issues__global_mobility_work_reason %}
+Service Desk: Global Mobility Work Reason -
 Source: JIRA  -customfield_13521- 
-Business Owner: .
+Business Owner: Mikita Manichau
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_ticket_category %}
@@ -1864,19 +1864,19 @@ Business Owner: rosa.scheepers@deel.com.
 {% docs int_jira_deel_issues__global_mobility_team %}
 Service Desk: Global Mobility Team -
 Source: JIRA  -customfield_14308- 
-Business Owner:
+Business Owner: Mikita Manichau
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_environment %}
 Service Desk: Global Mobility Environment -
 Source: JIRA  -customfield_14309- 
-Business Owner:
+Business Owner: Mikita Manichau
 {% enddocs %}
 
 {% docs int_jira_deel_issues__platform_generated %}
 Service Desk: Boolean to indicate whether Jira ticket was created in the Admin platform -
 Source: JIRA  -customfield_14292- 
-Business Owner:
+Business Owner: Javier Gismero
 {% enddocs %}
 
 {% docs int_jira_deel_issues__first_assigned_at %}

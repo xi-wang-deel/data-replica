@@ -1741,9 +1741,9 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__global_mobility_work_type") }}
 
-        - name: global_mobility_bug_type
+        - name: global_mobility_work_reason
           description: |
-            {{ doc("int_jira_deel_issues__global_mobility_bug_type") }}
+            {{ doc("int_jira_deel_issues__global_mobility_work_reason") }}
 
         - name: global_mobility_ticket_category
           description: |
