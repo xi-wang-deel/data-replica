@@ -30,9 +30,9 @@ split_emails as (
         trim(c.value::string) as cfm_email
     from
         prm_cfm_countries as pcc,
-        lateral split_to_table(pcc.prm, ',') as p,
-        lateral split_to_table(pcc.prm_back_up, ',') as pb,
-        lateral split_to_table(pcc.cfm, ',') as c
+        lateral split_to_table(iff(pcc.prm is null, '', pcc.prm), ',') as p,
+        lateral split_to_table(iff(pcc.prm_back_up is null, '', pcc.prm_back_up), ',') as pb,
+        lateral split_to_table(iff(pcc.cfm is null, '', pcc.cfm), ',') as c
 ),
 
 distinct_prm as (
