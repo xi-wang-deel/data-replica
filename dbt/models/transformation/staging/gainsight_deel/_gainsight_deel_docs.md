@@ -553,7 +553,7 @@ GS status ID associated with the success plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__entity_id %}
-Entity number
+Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_id %}
@@ -562,6 +562,10 @@ GS unique ID for the success plan object
 
 {% docs stg_gainsight_deel__success_plan__success_plan_type_id %}
 GS type ID for the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__success_plan_url %}
+Link to Success Plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__closed_lost_objective_count %}

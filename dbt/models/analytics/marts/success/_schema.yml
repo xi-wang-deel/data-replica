@@ -1542,7 +1542,7 @@ models:
 
       - name: success_plan_url
         description: |
-          {{ doc("gainsight_success_plan__success_plan_url") }}
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_url") }}
 
       - name: success_plan_type
         description: |

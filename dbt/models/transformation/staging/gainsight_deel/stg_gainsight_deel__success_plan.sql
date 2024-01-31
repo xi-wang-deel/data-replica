@@ -17,12 +17,13 @@ with final as (
         success_plan_type_id,
         company_id,
         status_id,
-        entity_id_gc as entity_id,
+        vitaly_entity_id_gc as entity_id,
 
         -- Strings
         name as success_plan_name,
         country_gc as success_plan_country,
         entity_name_gc as entity_name,
+        'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
 
         -- Numbers
         closed_won_objective_count,
