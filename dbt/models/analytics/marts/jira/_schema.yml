@@ -1745,6 +1745,14 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__global_mobility_ticket_category") }}
 
+        - name: global_mobility_team
+          description: |
+            {{ doc("int_jira_deel_issues__global_mobility_team") }}
+
+        - name: global_mobility_environment
+          description: |
+            {{ doc("int_jira_deel_issues__global_mobility_environment") }}
+
         - name: first_assigned_at
           description: |
             {{ doc("int_jira_deel_issues__first_assigned_at") }}

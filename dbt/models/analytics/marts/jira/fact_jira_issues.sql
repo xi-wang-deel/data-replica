@@ -357,6 +357,8 @@ final as (
         issues.global_mobility_ticket_category,
         issues.global_mobility_work_type,
         issues.global_mobility_quarter,
+        issues.global_mobility_team,
+        issues.global_mobility_environment,
         issues.gsc_okr_type,
         issues.gsc_expense_decision,
         issues.gsc_raised_by,
