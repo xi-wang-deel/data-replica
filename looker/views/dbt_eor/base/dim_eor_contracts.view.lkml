@@ -4001,7 +4001,7 @@ view: dim_eor_contracts {
   dimension: termination_current_statuses_array {
     group_label: "Termination details"
     type: string
-    sql: ${TABLE}.termination_current_statuses_array ;;
+    sql: ${TABLE}.termination_current_statuses_array::text ;;
     description: ""
   }
 

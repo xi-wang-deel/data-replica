@@ -5375,6 +5375,10 @@ Withdrawal currency
 Currency used to pay for withdrawal - Currency Deel actually used for this transaction from Deel account
 {% enddocs %}
 
+{% docs stg_deel_public__withdrawal__beneficiary_name %}
+Name of the beneficiary of the withdrawal
+{% enddocs %}
+
 {% docs stg_deel_public__withdrawal__settlement_amount %}
 Amount of sent money - Amount Deel actually used for this transaction from Deel account
 {% enddocs %}

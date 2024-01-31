@@ -100,6 +100,10 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
 
+      - name: beneficiary_name
+        description: |
+          {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
+
       - name: settlement_amount
         description: |
           {{ doc("stg_deel_public__withdrawal__settlement_amount") }}
