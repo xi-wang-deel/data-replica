@@ -25,6 +25,12 @@ with final as (
         sum(count_get) over (partition by activity_month, organization_id) as org_monthly_get_counts,
         iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >= 4, true, false) as is_org_monthly_active,
 
+        --GP api specific
+        sum(case when resource = 'gp' then count_post + count_patch + count_delete + count_put end) over (partition by activity_month, organization_id) as org_monthly_gp_write_counts,
+        sum(case when resource = 'gp' then count_get end) over (partition by activity_month, organization_id) as org_monthly_gp_get_counts,
+        iff(org_monthly_gp_write_counts >= 1 or org_monthly_gp_get_counts >= 4, true, false) as is_org_monthly_gp_active,
+
+
         --resource info
         array_to_string(
             array_sort(array_unique_agg(resource) over (partition by activity_month, organization_id), true), ' , '
@@ -52,6 +58,9 @@ select
     org_monthly_write_counts,
     org_monthly_get_counts,
     is_org_monthly_active,
+    org_monthly_gp_write_counts,
+    org_monthly_gp_get_counts,
+    is_org_monthly_gp_active,
     monthly_unique_resource_used_array,
     monthly_unique_resource_used_count
 
