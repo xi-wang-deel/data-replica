@@ -1232,3 +1232,68 @@ models:
       - name: task_started_at
         description: |
           {{ doc("fact_pcc_tasks__task_started_at") }}
+
+  - name: dim_master_country_teams
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Countries and regions assigned to PRMs and CFMs.
+        Ingestion of this sheet,: https://docs.google.com/spreadsheets/d/1dHyK27O00j3x7PDtr4aVYgJ2gGRRvRl_IYgAek2PWvc/edit#gid=0
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_master_country_teams__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("dim_master_country_teams__deel_profile_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_master_country_teams__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("dim_master_country_teams__country_name") }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc("dim_master_country_teams__deel_work_email") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("dim_master_country_teams__is_active_now") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("dim_master_country_teams__manager_type") }}
+
+      - name: name
+        description: |
+          {{ doc("dim_master_country_teams__name") }}
+
+      - name: region
+        description: |
+          {{ doc("dim_master_country_teams__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("dim_master_country_teams__sub_region") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("dim_master_country_teams__data_ingested_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("dim_master_country_teams__end_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("dim_master_country_teams__start_date") }}

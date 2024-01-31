@@ -33,7 +33,8 @@ with final as (
         mobility_invoicing_,
         mobility_specialists_backup_,
         visa_immigration_assessment_back_up_,
-        payroll_regional_lead
+        payroll_regional_lead,
+        _fivetran_synced as data_ingested_at
 
     from -- raw.google_sheets.master_country_teams
         {{ source('google_sheets', 'master_country_teams') }}

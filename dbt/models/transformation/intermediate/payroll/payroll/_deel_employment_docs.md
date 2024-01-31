@@ -130,3 +130,57 @@ payroll event id
 {% docs int_payroll_events__payroll_event_created_at %}
 ""
 {% enddocs %}
+
+# int_deel_master_country_teams
+
+{% docs int_deel_master_country_teams__deel_profile_id %}
+Deel Profile ID
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__country_code %}
+2 letter country code. It is the country the PRM and CFM are assigned to
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__country_name %}
+Country name, string literal. It is the country the PRM and CFM are assigned to
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__deel_work_email %}
+PRM and CFMs deel e-mail
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__is_active_now %}
+TRUE if the deel employee is active. To be active the employee should not have an end date record 
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__manager_type %}
+Identify if the deel employee is or it is working as PRM, PRM backup or CFM for the country
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__name %}
+Deel employee name
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__region %}
+Region. It is the region the PRM and CFM are assigned to
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__sub_region %}
+Sub-region. It is the sub-region the PRM and CFM are assigned to
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__unique_key %}
+Table PK. It is the concatenation of country code, manager type and deel work email
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__data_ingested_at %}
+Time when the data is ingested from the Gsheets datasource
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__end_date %}
+Deel employee end date
+{% enddocs %}
+
+{% docs int_deel_master_country_teams__start_date %}
+Deel employee start date
+{% enddocs %}
