@@ -59,6 +59,12 @@ view: contract_personal_information {
     sql: ${TABLE}.bank_information_full_name  ;;
   }
 
+  dimension: name_chinese {
+    description: "Full name of worker in chinese from additional details"
+    type: string
+    sql: ${TABLE}.name_chinese ;;
+  }
+
   dimension: gender {
     description:"Gender of worker"
     type: string
