@@ -14,6 +14,7 @@ with final as (
         gsid as gs_company_id,
         sfdc_account_id as sf_account_id,
         organization_id_2_gc as organization_id,
+        organization_total_workforce_gc as total_workforce,
 
         -- Strings
         name as organization_name,
