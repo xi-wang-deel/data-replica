@@ -11,13 +11,14 @@
 
 with prm_cfm_countries as (
     select
+        data_ingested_at,
         country_code,
         country_name,
         region,
         sub_region,
-        trim(p.value::string) as prm,
-        trim(pb.value::string) as prm_backup,
-        trim(c.value::string) as cfm
+        trim(p.value::string) as prm_email,
+        trim(pb.value::string) as prm_backup_email,
+        trim(c.value::string) as cfm_email
     from
         {{ ref('stg_google_sheets_deel__master_country_teams') }} as mct,
     lateral split_to_table(mct.prm, ',') as p,
@@ -36,7 +37,7 @@ deel_employee as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['pcc.country_code', 'pcc.prm', 'pcc.prm_backup', 'pcc.cfm']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['pcc.country_code', 'pcc.prm_email', 'pcc.prm_backup_email', 'pcc.cfm_email']) }} as unique_key,
         prm.deel_profile_id as prm_deel_profile_id,
         prm_b.deel_profile_id as prm_backup_deel_profile_id,
         cfm.deel_profile_id as cfm_deel_profile_id,
@@ -46,17 +47,20 @@ final as (
         pcc.country_name,
         pcc.region,
         pcc.sub_region,
-        pcc.prm,
-        pcc.prm_backup,
-        pcc.cfm
+        pcc.prm_email,
+        pcc.prm_backup_email,
+        pcc.cfm_email,
+
+        -- Timestamps
+        pcc.data_ingested_at
 
     from prm_cfm_countries pcc
         left join deel_employee prm
-            on pcc.prm = prm.deel_work_email
+            on pcc.prm_email = prm.deel_work_email
         left join deel_employee prm_b
-            on pcc.prm_backup = prm_b.deel_work_email
+            on pcc.prm_backup_email = prm_b.deel_work_email
         left join deel_employee cfm
-            on pcc.cfm = cfm.deel_work_email
+            on pcc.cfm_email = cfm.deel_work_email
 )
 
 select *

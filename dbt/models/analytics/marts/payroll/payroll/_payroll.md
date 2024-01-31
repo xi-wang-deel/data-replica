@@ -710,3 +710,68 @@ Due date of the task
 Timestamp the task was started at
 {% enddocs %}
 
+# dim_master_country_teams
+
+{% docs dim_master_country_teams__cfm_deel_profile_id %}
+CFM Deel Profile ID
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_backup_deel_profile_id %}
+PRM backup Deel Profile ID
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_deel_profile_id %}
+PRM Deel Profile ID
+{% enddocs %}
+
+{% docs dim_master_country_teams__cfm_email %}
+CFM deel email
+{% enddocs %}
+
+{% docs dim_master_country_teams__country_code %}
+2 letter country code. Country to which the PRM and CFM have been assigned
+{% enddocs %}
+
+{% docs dim_master_country_teams__country_name %}
+Country name, string literal. Country to which the PRM and CFM have been assigned
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_is_active_now %}
+TRUE if the PRM contract was not finalized
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_backup_email %}
+Deel email for the PRM backup
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_email %}
+PRM deel email
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_name %}
+PRM name
+{% enddocs %}
+
+{% docs dim_master_country_teams__region %}
+Region of the country the PRM and CFM have been assigned
+{% enddocs %}
+
+{% docs dim_master_country_teams__sub_region %}
+Sub-region of the country the PRM and CFM have been assigned
+{% enddocs %}
+
+{% docs dim_master_country_teams__unique_key %}
+Table PK
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_end_date %}
+PRM contract end date
+{% enddocs %}
+
+{% docs dim_master_country_teams__prm_start_date %}
+PRM contract start date
+{% enddocs %}
+
+{% docs dim_master_country_teams__data_ingested_at %}
+Time when the data was ingested from the Gsheets source
+{% enddocs %}

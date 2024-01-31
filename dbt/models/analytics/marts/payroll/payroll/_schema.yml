@@ -1232,3 +1232,79 @@ models:
       - name: task_started_at
         description: |
           {{ doc("fact_pcc_tasks__task_started_at") }}
+
+  - name: dim_master_country_teams
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Table created from the sheet ingestion https://docs.google.com/spreadsheets/d/1dHyK27O00j3x7PDtr4aVYgJ2gGRRvRl_IYgAek2PWvc/edit#gid=0
+        
+        Dim table with PRM countries and CFMs assigned to 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_master_country_teams__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: cfm_deel_profile_id
+        description: |
+          {{ doc("dim_master_country_teams__cfm_deel_profile_id") }}
+
+      - name: prm_backup_deel_profile_id
+        description: |
+          {{ doc("dim_master_country_teams__prm_backup_deel_profile_id") }}
+
+      - name: prm_deel_profile_id
+        description: |
+          {{ doc("dim_master_country_teams__prm_deel_profile_id") }}
+
+      - name: cfm_email
+        description: |
+          {{ doc("dim_master_country_teams__cfm_email") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_master_country_teams__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("dim_master_country_teams__country_name") }}
+
+      - name: prm_is_active_now
+        description: |
+          {{ doc("dim_master_country_teams__prm_is_active_now") }}
+
+      - name: prm_backup_email
+        description: |
+          {{ doc("dim_master_country_teams__prm_backup_email") }}
+
+      - name: prm_email
+        description: |
+          {{ doc("dim_master_country_teams__prm_email") }}
+
+      - name: prm_name
+        description: |
+          {{ doc("dim_master_country_teams__prm_name") }}
+
+      - name: region
+        description: |
+          {{ doc("dim_master_country_teams__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("dim_master_country_teams__sub_region") }}
+
+      - name: prm_end_date
+        description: |
+          {{ doc("dim_master_country_teams__prm_end_date") }}
+
+      - name: prm_start_date
+        description: |
+          {{ doc("dim_master_country_teams__prm_start_date") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("dim_master_country_teams__data_ingested_at") }}
