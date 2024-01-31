@@ -48,17 +48,36 @@ active_contracts as (
     group by all
 ),
 
+published_payslips as (
+    select
+        date_trunc('month', fp.cycle_start) as payslip_month,
+        -- coalesce(dc.employment_country, dc.country) as country_code,
+        count(distinct case when fp.payslip_type = 'Global Payroll' then fp.payslip_id end) as count_gp_payslips,
+        count(distinct case when fp.payslip_type = 'EOR' then fp.payslip_id end) as count_eor_payslips,
+        count(distinct case when fp.payslip_type = 'PEO' then fp.payslip_id end) as count_peo_payslips
+    from {{ ref('fact_payslips') }} as fp
+        left join {{ ref('dim_contracts') }} as dc
+            on fp.contract_oid = dc.contract_oid
+    where
+        fp.status = 'published'
+    group by all
+),
+
 final as (
     select
         d.date_month,
         prm_spine.count_prms,
         ac.count_gp_active_contracts,
-        ac.count_eor_active_contracts
+        ac.count_eor_active_contracts,
+        p.count_gp_payslips,
+        p.count_eor_payslips
     from dim_date as d
         left join prm_spine
             on d.date_month = prm_spine.date_month
         left join active_contracts as ac
             on d.date_month = ac.activity_month
+        left join published_payslips as p
+            on d.date_month = p.payslip_month
 )
 
 select *
