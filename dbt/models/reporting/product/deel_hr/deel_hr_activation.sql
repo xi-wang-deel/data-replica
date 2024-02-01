@@ -154,15 +154,15 @@ final as (
             when org.total_workforce is not null
                 then
                     case
-                        when cw.current_active_workers >= org.total_workforce then 'likely'
-                        when cw.current_active_workers < org.total_workforce then 'unlikely'
+                        when cw.current_active_workers >= org.total_workforce then 'Likely'
+                        when cw.current_active_workers < org.total_workforce then 'Unlikely'
                     end
-            when cw.current_active_workers >= upper_bound_workers then 'likely'
-            when cw.current_active_workers >= upper_bound_workers and cw.current_active_workers >= lower_bound_workers then 'likely'
-            when lower_bound_workers = 2000 and cw.current_active_workers > lower_bound_workers then 'likely'
-            when cw.current_active_workers < lower_bound_workers then 'unlikely'
-            when cw.current_active_workers >= lower_bound_workers and cw.current_active_workers < upper_bound_workers then 'maybe'
-            when (lower_bound_workers is null and upper_bound_workers is null) or cw.current_active_workers is null then 'no data'
+            when cw.current_active_workers >= upper_bound_workers then 'Likely'
+            when cw.current_active_workers >= upper_bound_workers and cw.current_active_workers >= lower_bound_workers then 'Likely'
+            when lower_bound_workers = 2000 and cw.current_active_workers > lower_bound_workers then 'Likely'
+            when cw.current_active_workers < lower_bound_workers then 'Unlikely'
+            when cw.current_active_workers >= lower_bound_workers and cw.current_active_workers < upper_bound_workers then 'Maybe'
+            when (lower_bound_workers is null and upper_bound_workers is null) or cw.current_active_workers is null then 'No data'
         end as is_all_workforce_in_deel,
         to_date(org.deel_hr_access_status_changed_at) as dhr_enabled_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then to_date(sd.snapshot_date) end as setup_date,
