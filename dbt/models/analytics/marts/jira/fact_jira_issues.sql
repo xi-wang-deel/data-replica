@@ -391,7 +391,6 @@ final as (
         issues.ec_what_is_the_source,
         issues.ec_checklist,
         issues.ec_product_line_affected,
-        issues.platform_generated,
         issues.data_action_taken,
         issues.data_stakeholder_team,
         issues.long_process_category,
@@ -520,6 +519,7 @@ final as (
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
+        issues.is_platform_generated,
 
         -- Dates
 

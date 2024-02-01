@@ -1873,7 +1873,7 @@ Source: JIRA  -customfield_14309-
 Business Owner: Mikita Manichau
 {% enddocs %}
 
-{% docs int_jira_deel_issues__platform_generated %}
+{% docs int_jira_deel_issues__is_platform_generated %}
 Service Desk: Boolean to indicate whether Jira ticket was created in the Admin platform -
 Source: JIRA  -customfield_14292- 
 Business Owner: Javier Gismero

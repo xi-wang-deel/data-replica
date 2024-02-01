@@ -669,7 +669,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency,
 
         -- engineering
-        min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as platform_generated
+        min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as is_platform_generated
 
 
 
@@ -1231,7 +1231,7 @@ final as ( -- final to combine all CTEs
         aifhf.ec_kt_responsible,
         iff(aimfhf.ec_product_line_affected = '', null, aimfhf.ec_product_line_affected) as ec_product_line_affected,
         --engineering
-        aifhf.platform_generated,
+        aifhf.is_platform_generated,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,

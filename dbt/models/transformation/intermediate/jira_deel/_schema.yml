@@ -975,9 +975,9 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
 
-      - name: platform_generated
+      - name: is_platform_generated
         description: |
-          {{ doc("int_jira_deel_issues__platform_generated") }}
+          {{ doc("int_jira_deel_issues__is_platform_generated") }}
 
       - name: psd_quality_label_reason
         description: |
