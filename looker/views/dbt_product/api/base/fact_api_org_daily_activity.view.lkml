@@ -116,11 +116,18 @@ view: fact_api_org_daily_activity {
     Active usage implies that organization making at least 1 post, patch, put or delete request or 4 get request in a given month."
   }
 
-  dimension: count_distinct_worker_id {
+  dimension: count_monthly_distinct_worker_id {
     type: number
-    sql: ${TABLE}.count_distinct_worker_id ;;
-    description: "count distinct worker id; worker id is defined as the first string between the two /s after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips"
+    sql: ${TABLE}.count_monthly_distinct_worker_id ;;
+    description: "count monthly distinct worker id; worker id is defined as the first string between the two // after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips"
   }
+
+  dimension: count_monthly_distinct_gp_worker_id {
+    type: number
+    sql: ${TABLE}.count_monthly_distinct_gp_worker_id ;;
+    description: "count monthly distinct worker id; worker id is defined as the first string between the two // after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips"
+  }
+
 
   dimension: org_monthly_gp_write_counts {
     type: number
@@ -173,17 +180,16 @@ view: fact_api_org_daily_activity {
     description: "count of unique resource synced"
   }
 
-  measure: total_unique_workers_synced {
+  measure: total_monthly_unique_workers_synced {
     type: sum
-    sql: ${count_distinct_worker_id} ;;
+    sql: ${count_monthly_distinct_worker_id} ;;
     description: "Total number of unique workers synced"
   }
 
   measure: total_unique_workers_synced_via_gp_endpoints {
     type: sum
-    filters: [resource: "gp"]
-    sql: ${count_distinct_worker_id} ;;
-    description: "Total number of unique workers synced"
+    sql: ${count_monthly_distinct_gp_worker_id} ;;
+    description: "Total number of unique gp workers synced"
   }
 
   measure: toal_post_requests {

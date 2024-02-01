@@ -100,7 +100,7 @@ explore: fact_api_org_monthly_activity {
 explore: fact_api_org_daily_activity {
   label: "API Organization Daily Activity"
   view_label: "» Fact API Org Daily Activity"
-  description: "This table returns active months organizations using API. One row per resource per organization_id per day. It shows the successful API requests made for the organization per resource "
+  description: "This table returns active days organizations using API. One row per resource per organization_id per day. It shows the successful API requests made for the organization per resource "
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
