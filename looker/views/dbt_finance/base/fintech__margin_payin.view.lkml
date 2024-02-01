@@ -111,6 +111,12 @@ view: fintech__margin_payin {
     description: "status of payment"
   }
 
+  dimension: provider {
+    type: string
+    sql: ${TABLE}.provider ;;
+    description: "provider name"
+  }
+
   dimension: type {
     type: string
     sql: ${TABLE}.type ;;

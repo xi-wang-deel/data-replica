@@ -16,7 +16,45 @@ view: +fintech__margin_payin {
 ##################
 
 #{
+  parameter: payin_parameter_filter {
+    description: "filter for payin_parameter to be able to change between: provider, financial account name, payment method"
+    type: string
+    allowed_value: { value: "provider" }
+    allowed_value: { value: "financial account name" }
+    allowed_value: { value: "payment method" }
+  }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_paid_at {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${paid_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${paid_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${paid_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${paid_quarter}
+    END ;;
+  }
+
+  dimension: payin_parameter {
+    type: string
+    description: "Use the payin_parameter_filter to be able to change between: provider, financial account name, payment method"
+    sql:
+    CASE
+      WHEN {% parameter payin_parameter_filter %} = 'provider' THEN ${provider}
+      WHEN {% parameter payin_parameter_filter %} = 'financial account name' THEN ${name}
+      WHEN {% parameter payin_parameter_filter %} = 'payment method' THEN ${payment_method}
+    END ;;
+  }
 #}
 
 ############
@@ -152,6 +190,12 @@ view: +fintech__margin_payin {
     value_format_name: million_thousand_value_format
     sql: ${total_fees};;
   }
+  measure: pct_fintech_margin {
+    type:  number
+    group_label: "Local Currency Sum"
+    value_format_name: percent_1
+    sql: DIV0(${sum_fintech_margin}, ${sum_fintech_revenue});;
+  }
   #}
 
   ####  USD ####
@@ -234,34 +278,12 @@ view: +fintech__margin_payin {
     value_format_name: currency_value_format
     sql: ${total_fees_usd};;
   }
-  #}
-
-  ####  "Paid payin" #### --
-  #{
-  measure: total_payin_status_paid {
-    type:  count_distinct
-    group_label: "Paid payin"
-    label: "Total Payin - Status Paid"
-    description: "status = paid"
-    value_format_name: decimal_0
-    sql: case when ${status} = 'paid' then ${payin_id} end;;
-  }
-  measure: total_payin_status_paid_without_tms_transaction {
-    type:  count_distinct
-    group_label: "Paid payin"
-    label: "Total payin - Status Paid without tms transaction"
-    description: "status = paid and AND is_paired_tms_transaction = FALSE"
-    value_format_name: decimal_0
-    sql: case when ${status} = 'paid' and ${is_paired_tms_transaction} = FALSE then ${payin_id} end;;
-  }
-  measure: percent_without_tms_transaction_total_paid {
+  measure: pct_fintech_margin_usd {
     type:  number
-    group_label: "Paid payin"
-    label: "Percent without tms transaction - total paid"
-    value_format_name: percent_2
-    sql: div0(${total_payin_status_paid_without_tms_transaction},${total_payin_status_paid}) ;;
+    group_label: "USD Sum"
+    value_format_name: percent_1
+    sql: DIV0(${sum_fintech_margin_usd}, ${sum_fintech_revenue_usd});;
   }
-  #}
 
   #### Paired ####
   #{
@@ -274,18 +296,20 @@ view: +fintech__margin_payin {
   }
   measure: count_not_paired_tms_transaction {
     type:  count_distinct
-        group_label: "TMS Paired"
+    group_label: "TMS Paired"
     value_format_name: decimal_0
     description: "Count distinct ${is_paired_tms_transaction} = 'No'"
     sql: case when ${is_paired_tms_transaction} = 'No' then ${payin_id} end;;
   }
   measure: pct_paired_tms_transaction {
+    type: number
     group_label: "TMS Paired"
     value_format_name: percent_2
     description: "DIV0(${count_paired_tms_transaction},${count_transactions})"
     sql: DIV0(${count_paired_tms_transaction},${count_transactions});;
   }
   measure: pct_not_paired_tms_transaction {
+    type: number
     group_label: "TMS Paired"
     value_format_name: percent_2
     description: "DIV0(${count_not_paired_tms_transaction},${count_transactions})"
