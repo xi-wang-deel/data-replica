@@ -530,7 +530,7 @@ view: dim_eor_contracts {
 
   dimension: eor_early_invoice_currency {
     description: "Currency enabled for Early invoicing in EOR clients"
-    type: number
+    type: string
     sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
   }
 

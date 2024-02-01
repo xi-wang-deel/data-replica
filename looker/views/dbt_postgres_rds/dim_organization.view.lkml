@@ -361,7 +361,7 @@ view: dim_organization {
   dimension: eor_early_invoice_currency {
     group_label: "1) Organization Dimensions"
     description: "Currency enabled for Early invoicing in EOR clients"
-    type: number
+    type: string
     sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
   }
 
