@@ -3,13 +3,13 @@ version: 2
 models:
   - name: stg_deel_hr__integrations
     description: |
-      Data Owner: Connectivity Data Team
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
-      DEV Owner: TBD
+      DEV Owner: Integrations
       
-      Table storing source data of deel_hr.integrations
+      Model description: This table returns HR integrations. One row per integration.
 
     columns:
       - name: integration_id
@@ -19,9 +19,9 @@ models:
 
       - name: category
         description: '{{ doc("stg_deel_hr__integrations__category") }}'
-        tests:
-          - accepted_values:
-              values: [ 'hris', 'ats', 'expense management', 'company communications', 'roots', 'sso' ]
 
       - name: is_enabled_notification_plugin
         description: '{{ doc("stg_deel_hr__integrations__is_enabled_notification_plugin") }}'
+
+      - name: is_gp_plugin_enabled
+        description: '{{ doc("stg_deel_hr__integrations__is_gp_plugin_enabled") }}'

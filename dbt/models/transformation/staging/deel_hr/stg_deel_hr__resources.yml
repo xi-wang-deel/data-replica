@@ -26,6 +26,14 @@ models:
         description: |
           {{ doc("stg_deel_hr__resources__reference") }}
 
+      - name: raw_gp_external_employee_id
+        description: |
+          {{ doc("stg_deel_hr__resources__raw_gp_external_employee_id") }}
+
+      - name: gp_external_employee_id
+        description: |
+          {{ doc("stg_deel_hr__resources__gp_external_employee_id") }}
+
       - name: hourly_report_id
         description: |
           {{ doc("stg_deel_hr__resources__hourly_report_id") }}
@@ -45,6 +53,10 @@ models:
       - name: message
         description: |
           {{ doc("stg_deel_hr__resources__message") }}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_hr__resources__error_message") }}
 
       - name: provisioning_status
         description: |

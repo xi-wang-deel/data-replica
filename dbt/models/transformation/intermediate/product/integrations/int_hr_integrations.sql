@@ -18,7 +18,7 @@ This model returns the current new integration_id's and the integer ones that we
 
 -- integrations after the change, returning string integration_id's
 with new_integrations as (
-    select *
+    select * exclude (is_gp_plugin_enabled)
     from {{ ref('stg_deel_hr__integrations') }}
     where try_to_number(integration_id) is null
 ),
