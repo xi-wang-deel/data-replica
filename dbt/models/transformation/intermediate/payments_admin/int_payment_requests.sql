@@ -15,7 +15,7 @@ with payment_request_parts as (
         method_uuid,
         method_chain_id,
         automation_status,
-        automation_result_message as ge,
+        automation_result_message,
         automation_result_name,
         automation_result_reason,
         automation_result,
