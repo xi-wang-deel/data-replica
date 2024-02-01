@@ -358,6 +358,13 @@ view: dim_organization {
     description: "Timestamp that the predicted churn status was recorded in our database"
   }
 
+  dimension: eor_early_invoice_currency {
+    group_label: "1) Organization Dimensions"
+    description: "Currency enabled for Early invoicing in EOR clients"
+    type: number
+    sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
+  }
+
 #}
 
 ##################
