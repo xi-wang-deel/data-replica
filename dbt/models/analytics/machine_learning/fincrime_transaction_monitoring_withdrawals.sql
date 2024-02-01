@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'machine_learning',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 {%- set risky_withdrawal_methods = "('pay_pal', 'binance', 'coinbase')" -%}
@@ -105,8 +105,8 @@ lifetime_medians as (
 grouped_withdrawals as (
     select
         withdrawer_profile_id,
-        count(*) as number_of_same_pair_withdrawals,
-        sum(withdrawal_amount_usd) as total_pair_withdrawal_amount_usd
+        count(*) as total_pair_count_last_30_days,
+        sum(withdrawal_amount_usd) as total_pair_withdrawal_amount_usd_last_30_days
     from
         {{ ref('withdrawals') }}
     where
@@ -125,13 +125,14 @@ withdrawals as (
         withdraw.withdrawal_amount_usd,
         withdraw.created_at,
         withdraw.account_number,
+        withdraw.beneficiary_name,
         riskscore.normalized_risk_score as contractor_risk_score,
-        grwi.number_of_same_pair_withdrawals,
-        grwi.total_pair_withdrawal_amount_usd,
-        round((withdraw.withdrawal_amount_usd - wm.weekly_median) / wm.weekly_median, 2) as amount_percentage_increase_from_weekly_median,
-        round((withdraw.withdrawal_amount_usd - mm.monthly_median) / mm.monthly_median, 2) as amount_percentage_increase_from_monthly_median,
-        round((withdraw.withdrawal_amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as amount_percentage_increase_from_quarterly_median,
-        round((withdraw.withdrawal_amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as amount_percentage_increase_from_lifetime_median
+        grwi.total_pair_count_last_30_days,
+        grwi.total_pair_withdrawal_amount_usd_last_30_days,
+        round((withdraw.withdrawal_amount_usd - wm.weekly_median) / wm.weekly_median, 2) as increase_rate_from_weekly_median,
+        round((withdraw.withdrawal_amount_usd - mm.monthly_median) / mm.monthly_median, 2) as increase_rate_from_monthly_median,
+        round((withdraw.withdrawal_amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as increase_rate_from_quarterly_median,
+        round((withdraw.withdrawal_amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as increase_rate_from_lifetime_median
     from
         {{ ref('withdrawals') }} as withdraw
         left join
@@ -174,7 +175,7 @@ first_time_used_risky_method as (
 
 -- (4) Multiple Contractors Sending Withdrawals to Same Beneficiary (ACCOUNT)
 -- For beneficiary name will have to use payload in RAW.DEEL_PUBLIC.WITHDRAW_METHOD
-distinct_profile_counts as (
+distinct_profile_counts_account_number as (
     select
         withd1.withdrawer_profile_id,
         withd1.account_number,
@@ -195,7 +196,33 @@ max_distinct_profiles_sharing_account_number as (
         withdrawer_profile_id,
         max(distinct_profile_count) as max_distinct_profiles_sharing_account_number
     from
-        distinct_profile_counts
+        distinct_profile_counts_account_number
+    group by
+        withdrawer_profile_id
+),
+
+distinct_profile_counts_beneficiary_name as (
+    select
+        withd1.withdrawer_profile_id,
+        withd1.beneficiary_name,
+        count(distinct withd2.withdrawer_profile_id) as distinct_profile_count
+    from
+        withdrawals as withd1
+        inner join
+            withdrawals as withd2
+            on
+                withd1.beneficiary_name = withd2.beneficiary_name
+                and withd1.withdrawer_profile_id != withd2.withdrawer_profile_id
+    group by
+        withd1.withdrawer_profile_id, withd1.beneficiary_name
+),
+
+max_distinct_profiles_sharing_beneficiary_name as (
+    select
+        withdrawer_profile_id,
+        max(distinct_profile_count) as max_distinct_profiles_sharing_beneficiary_name
+    from
+        distinct_profile_counts_beneficiary_name
     group by
         withdrawer_profile_id
 )
@@ -207,20 +234,29 @@ select
     withd.withdrawal_amount_usd,
     withd.country,
     withd.account_number,
+    withd.beneficiary_name,
+    prof.name as profile_name,
+    prof.legal_company_name,
+    coalesce(withd.beneficiary_name = profile_name or withd.beneficiary_name = prof.legal_company_name, false) as name_matches,
     withd.contractor_risk_score,
-    withd.number_of_same_pair_withdrawals,
-    withd.total_pair_withdrawal_amount_usd,
-    withd.amount_percentage_increase_from_weekly_median,
-    withd.amount_percentage_increase_from_monthly_median,
-    withd.amount_percentage_increase_from_quarterly_median,
-    withd.amount_percentage_increase_from_lifetime_median,
+    withd.total_pair_count_last_30_days,
+    withd.total_pair_withdrawal_amount_usd_last_30_days,
+    withd.increase_rate_from_weekly_median,
+    withd.increase_rate_from_monthly_median,
+    withd.increase_rate_from_quarterly_median,
+    withd.increase_rate_from_lifetime_median,
     coalesce(ftur.used_risky_method_first_time, false) as used_risky_method_first_time,
-    coalesce(mdps.max_distinct_profiles_sharing_account_number, 0) as max_distinct_profiles_sharing_account_number,
+    coalesce(mdpsa.max_distinct_profiles_sharing_account_number, 0) as number_of_profiles_sharing_account_number,
+    coalesce(mdpsb.max_distinct_profiles_sharing_beneficiary_name, 0) as number_of_profiles_sharing_beneficiary_name,
     withd.created_at,
     current_timestamp() as saved_at
 from
     withdrawals as withd
     left join first_time_used_risky_method as ftur
         on withd.withdrawer_profile_id = ftur.withdrawer_profile_id
-    left join max_distinct_profiles_sharing_account_number as mdps
-        on withd.withdrawer_profile_id = mdps.withdrawer_profile_id
+    left join max_distinct_profiles_sharing_account_number as mdpsa
+        on withd.withdrawer_profile_id = mdpsa.withdrawer_profile_id
+    left join max_distinct_profiles_sharing_beneficiary_name as mdpsb
+        on withd.withdrawer_profile_id = mdpsb.withdrawer_profile_id
+    left join {{ ref('dim_profile') }} as prof
+        on withd.withdrawer_profile_id = prof.profile_id
