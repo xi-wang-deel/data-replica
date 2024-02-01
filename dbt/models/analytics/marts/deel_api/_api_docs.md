@@ -18,8 +18,8 @@ Flag whether the organization has subscribed to a webhook in a given month.
 Active subscription implies that the webhook status must be enabled and not deleted.
 {% enddocs %}
 
-{% docs fact_api_org_monthly_activity__is_org_actively_using_gp_api %}
-Flag whether the organization has actively used Deel GP API in a given month.  
+{% docs fact_api_org_monthly_activity__is_org_monthly_using_gp_endpoint %}
+Flag whether the organization has actively used GP endpoint in a given month.  
 Active usage implies that organization making at least 1 post, patch, put or delete gp request or 4 get gp request in a given month.
 {% enddocs %}
 
@@ -62,15 +62,15 @@ Active usage implies that organization making at least 1 post, patch, put or del
 {% enddocs %} 
 
 {% docs fact_api_org_daily_activity__org_monthly_gp_write_counts %}
-monthly number of write requests per organization for gp api  
+monthly number of write requests per organization for gp api endpoints
 {% enddocs %}
 
 {% docs fact_api_org_daily_activity__org_monthly_gp_get_counts %}
-monthly number of GET requests per organization for gp api 
+monthly number of GET requests per organization for gp api endpoints
 {% enddocs %}
 
-{% docs fact_api_org_daily_activity__org_monthly_is_org_monthly_gp_active %}
-Flag whether the organization has actively used Deel GP API in a given month.  
+{% docs fact_api_org_daily_activity__is_org_monthly_using_gp_endpoint %}
+Flag whether the organization has actively used GP endpoint in a given month.  
 Active usage implies that organization making at least 1 post, patch, put or delete gp request or 4 get gp request in a given month.
 {% enddocs %} 
 

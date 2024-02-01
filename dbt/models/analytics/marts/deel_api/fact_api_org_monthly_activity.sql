@@ -13,21 +13,10 @@ with active_orgs_api_monthly as (
     select distinct
         date_trunc('month', activity_date) as activity_month,
         organization_id,
-        is_org_monthly_active as is_org_actively_using_api
+        is_org_monthly_active as is_org_actively_using_api,
+        is_org_monthly_using_gp_endpoint as is_org_monthly_using_gp_endpoint
 
     from {{ ref('fact_api_org_daily_activity') }}
-
-),
-
-active_gp_orgs_api_monthly as (
-
-    select distinct
-        date_trunc('month', activity_date) as activity_month,
-        organization_id,
-        is_org_monthly_gp_active as is_org_actively_using_gp_api
-
-    from {{ ref('fact_api_org_daily_activity') }}
-    where is_org_monthly_gp_active
 
 ),
 
@@ -66,16 +55,13 @@ combined_activity as (
         coalesce(api.activity_month, webhook.activity_month) as activity_month,
         coalesce(api.is_org_actively_using_api, false) as is_org_actively_using_api,
         coalesce(webhook.is_org_subscribed_to_webhook, false) as is_org_subscribed_to_webhook,
-        coalesce(gp_api.is_org_actively_using_gp_api, false) as is_org_actively_using_gp_api
+        coalesce(api.is_org_monthly_using_gp_endpoint, false) as is_org_monthly_using_gp_endpoint
     from active_orgs_api_monthly as api
         full join active_orgs_webhooks_monthly as webhook  -- orgs that meet either condition
             on
                 api.activity_month = webhook.activity_month
                 and api.organization_id = webhook.organization_id
-        left join active_gp_orgs_api_monthly as gp_api
-            on
-                api.activity_month = gp_api.activity_month
-                and api.organization_id = gp_api.organization_id
+
 )
 
 select * from combined_activity

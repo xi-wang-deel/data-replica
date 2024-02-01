@@ -33,7 +33,7 @@ with final as (
             over (partition by activity_month, organization_id)
             as org_monthly_gp_write_counts,
         sum(case when resource = 'gp' then count_get end) over (partition by activity_month, organization_id) as org_monthly_gp_get_counts,
-        iff(org_monthly_gp_write_counts >= 1 or org_monthly_gp_get_counts >= 4, true, false) as is_org_monthly_gp_active,
+        iff(org_monthly_gp_write_counts >= 1 or org_monthly_gp_get_counts >= 4, true, false) as is_org_monthly_using_gp_endpoint,
 
 
         --resource info
@@ -66,7 +66,7 @@ select
     count_distinct_worker_id,
     org_monthly_gp_write_counts,
     org_monthly_gp_get_counts,
-    is_org_monthly_gp_active,
+    is_org_monthly_using_gp_endpoint,
     monthly_unique_resource_used_array,
     monthly_unique_resource_used_count
 
