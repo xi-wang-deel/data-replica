@@ -255,7 +255,7 @@ issues_preliminary as ( --preliminary issues join to use key fields in other CTE
         issues.key as issue_key,
         issues.summary as issue_summary,
         issues.description as issue_description,
-        issues.resolved as resolved_at,
+        iff(status_category.name = 'Done', coalesce(issues.resolved, issues.status_category_changed), issues.resolved) as resolved_at,
         issues.parent_id,
         resolution.name as resolution,
         project.key as project_key,

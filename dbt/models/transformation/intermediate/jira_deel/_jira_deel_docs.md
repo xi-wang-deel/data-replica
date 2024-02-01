@@ -1155,7 +1155,7 @@ Business Owner: natalia.lukianenko@deel.com.
 GSC Service Desk: Prospect Confirmation Date  - 
 label: Date when prospect confirmed they wanted to go through the underwriting process - 
 Source: JIRA  - customfield_14400 - 
-Business Owner: Maciej Szturo
+Business Owner: sebastian.johnson@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
@@ -1883,7 +1883,7 @@ Business Owner: Mikita Manichau
 {% docs int_jira_deel_issues__is_platform_generated %}
 Service Desk: Boolean to indicate whether Jira ticket was created in the Admin platform -
 Source: JIRA  -customfield_14292- 
-Business Owner: Javier Gismero
+Business Owner: mark.barber@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__first_assigned_at %}
