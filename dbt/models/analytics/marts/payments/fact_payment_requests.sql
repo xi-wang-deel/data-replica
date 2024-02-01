@@ -12,7 +12,7 @@ select
     request_id,
     external_id,
     legal_entity_id,
-    payroll_id,
+    payroll_event_id,
     beneficiary_id,
     beneficiary_profile_id,
     payout_package_id,
