@@ -5,8 +5,7 @@
     materialized = 'table',
     schema = 'success',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    unique_key = 'cs_leaderboard_id',
-    tags = ['hourly']
+    unique_key = 'cs_leaderboard_id'
   )
 }}
 
@@ -40,9 +39,9 @@ vitally_objects as ( -- bring in email to the objects table because we use email
         vac.organization_id
     from {{ ref('int_vitally_objects') }} as vo
         left join vitally_admins as vad
-            on vad.user_id = vo.assignee_id
+            on vo.assignee_id = vad.user_id
         left join vitally_accounts as vac
-            on vac.account_id = vo.account_id
+            on vo.account_id = vac.account_id
 ),
 
 vo_unioned as (
@@ -54,11 +53,13 @@ vo_unioned as (
         vac.sf_csm_email = coalesce(vac.sf_csm_email, vo.email) as is_current_assignment
     from vitally_accounts as vac
         full outer join vitally_objects as vo
-            on vac.account_id = vo.account_id
-            and vac.sf_csm_email = vo.email
-        inner join salesforce_users sf
-            on sf.user_email = email_combined
-            and sf.sub_department = 'Customer Success'
+            on
+                vac.account_id = vo.account_id
+                and vac.sf_csm_email = vo.email
+        inner join salesforce_users as sf
+            on
+                sf.user_email = email_combined
+                and sf.sub_department = 'Customer Success'
 
     union all
 
@@ -70,11 +71,13 @@ vo_unioned as (
         vac.obm_email = coalesce(vac.obm_email, vo.email) as is_current_assignment
     from vitally_accounts as vac
         full outer join vitally_objects as vo
-            on vac.account_id = vo.account_id
-            and vac.obm_email = vo.email
-        inner join salesforce_users sf
-            on sf.user_email = email_combined
-            and sf.sub_department = 'Onboarding'
+            on
+                vac.account_id = vo.account_id
+                and vac.obm_email = vo.email
+        inner join salesforce_users as sf
+            on
+                sf.user_email = email_combined
+                and sf.sub_department = 'Onboarding'
 
     union all
 
@@ -86,17 +89,20 @@ vo_unioned as (
         vac.obm_email = coalesce(vac.obm_email, vo.email) as is_current_assignment
     from vitally_accounts as vac
         full outer join vitally_objects as vo
-            on vac.account_id = vo.account_id
-            and vac.obm_email = vo.email
-        inner join salesforce_users sf
-            on sf.user_email = email_combined
-            and sf.sub_department = 'Support'
+            on
+                vac.account_id = vo.account_id
+                and vac.obm_email = vo.email
+        inner join salesforce_users as sf
+            on
+                sf.user_email = email_combined
+                and sf.sub_department = 'Support'
 ),
 
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['vo.vitally_object_id', 'vo.organization_combined', 'vad.email', 'vo.leaderboard_type']) }} as cs_leaderboard_id,
+        {{ dbt_utils.generate_surrogate_key(['vo.vitally_object_id', 'vo.organization_combined', 'vad.email', 'vo.leaderboard_type']) }}
+            as cs_leaderboard_id,
         vo.organization_combined as organization_id,
         vo.vitally_object_id,
         vo.category_id,
@@ -151,12 +157,13 @@ final as (
         vo.tags
     from vo_unioned as vo
         left join vitally_accounts as vac
-            on vac.organization_id = vo.organization_combined
-            and vo.is_current_assignment = true
+            on
+                vo.organization_combined = vac.organization_id
+                and vo.is_current_assignment = true
         left join vitally_categories as vcat
-            on vcat.category_id = vo.category_id
+            on vo.category_id = vcat.category_id
         left join vitally_admins as vad
-            on vad.email = vo.email_combined
+            on vo.email_combined = vad.email
     where assignee_email is not null
 
 )

@@ -1156,78 +1156,6 @@ models:
           {{ doc("stg_typeform_deel_api_data__updated_at") }}
 
 
-#------------------------------
-# PTS Model
-#------------------------------
-  - name: pts_contracts
-    description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
-      
-      This table is designed to output the individual contracts that could contribute to the PTS metric for onboarding. A row in this table represents a contract at an organization. We include all contracts that were active on the organization's Target Active Start Date. 
-            
-      {{ doc("pts_contracts") }}
-    columns:
-      - name: pts_contracts_id
-        description: |
-          {{ doc("int_pts_contracts__pts_contracts_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: organization_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__organization_id") }}
-
-      - name: contract_id
-        description: |
-          {{ doc("int_pts_contracts__contract_id") }}
-
-      - name: contract_type
-        description: |
-          {{ doc("int_pts_contracts__contract_type") }}
-
-      - name: contract_type_group
-        description: |
-          {{ doc("contract_type_group") }}
-
-      - name: eors_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__eors_first_pay_cycle") }}
-
-      - name: ics_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__ics_first_pay_cycle") }}
-
-      - name: shield_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__shield_first_pay_cycle") }}
-
-      - name: hris_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__hris_first_pay_cycle") }}
-
-      - name: pts_target_active_contracts
-        description: |
-          {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
-
-      - name: is_shielded
-        description: |
-          {{ doc("int_pts_contracts__is_shielded") }}
-
-      - name: is_active_on_target_date
-        description: |
-          {{ doc("int_pts_contracts__is_active_on_target_date") }}
-
-      - name: is_pts_complete
-        description: |    
-          {{ doc("int_pts_contracts__is_pts_complete") }}
-
-      - name: pts_target_first_payment_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
-
   - name: gainsight_call_to_action
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
@@ -1677,17 +1605,6 @@ exposures:
       This page is dedicated to the Looker explore derived from the Typeform CSAT Model. We connect to the csat_typeform model for this explore to build our BI visualizations.
     depends_on:
       - ref('csat_typeform')
-    owner:
-      name: Trevor Pahigian
-      email: trevor.pahigian@deel.com
-
-  - name: pts_contracts
-    type: dashboard
-    url: https://deel.cloud.looker.com/explore/success/pts_contracts
-    description: |
-      This page is dedicated to the Looker explore derived from the PTS Contracts Model. We connect to the pts_contracts model for this explore to build our BI visualizations.
-    depends_on:
-      - ref('pts_contracts')
     owner:
       name: Trevor Pahigian
       email: trevor.pahigian@deel.com

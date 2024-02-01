@@ -3,8 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'success',
-    unique_key = 'vitally_churn_reasons_id',
-    tags = ['daily'],
+    unique_key = 'vitally_churn_reasons_id'
 ) }}
 
 with vitally_accounts_history_with_churn_reason as (

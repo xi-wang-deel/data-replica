@@ -335,50 +335,6 @@ models:
         description: |
           {{ doc("base_organization__average_ticket_sentiment") }}
 
-      - name: pts_target_first_payment_date
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_first_payment_date") }}
-
-      - name: pts_target_achieved
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_achieved") }}
-
-      - name: pts_target_active_contracts
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts") }}
-
-      - name: pts_target_active_contracts_complete_total
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_total") }}
-
-      - name: pts_target_active_contracts_complete_eor
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_eor") }}
-
-      - name: pts_target_active_contracts_complete_shield
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_shield") }}
-
-      - name: pts_target_active_contracts_complete_payg
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_payg") }}
-
-      - name: pts_target_active_contracts_complete_milestone
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_milestone") }}
-
-      - name: pts_target_active_contracts_complete_fixed
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_fixed") }}
-
-      - name: pts_target_active_contracts_complete_other
-        description: |
-          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_other") }}
-
-      - name: pts_percent_achieved
-        description: |
-          {{ doc("vitally_accounts_history__pts_pct_achieved") }}
-
       - name: count_payg_contracts_no_work
         description: |
           {{ doc("export_gainsight_organizations__count_contracts_payg_no_work") }}

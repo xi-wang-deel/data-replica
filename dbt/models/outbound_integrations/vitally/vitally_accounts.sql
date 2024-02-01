@@ -3,8 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = 'vitally',
-    tags = ['daily']
+    schema = 'vitally'
 ) }}
 
 -- Description:
@@ -55,17 +54,6 @@ select
     churn_predicted_probability,
     churn_predicted_at,
     average_ticket_sentiment,
-    pts_target_first_payment_date,
-    pts_target_achieved,
-    pts_target_active_contracts,
-    pts_target_active_contracts_complete_total,
-    pts_target_active_contracts_complete_eor,
-    pts_target_active_contracts_complete_shield,
-    pts_target_active_contracts_complete_payg,
-    pts_target_active_contracts_complete_milestone,
-    pts_target_active_contracts_complete_fixed,
-    pts_target_active_contracts_complete_other,
-    pts_pct_achieved as pts_percent_achieved,
     count_payg_contracts_no_work,
     count_ic_addressable_terminations,
     count_of_distinct_products_active,
