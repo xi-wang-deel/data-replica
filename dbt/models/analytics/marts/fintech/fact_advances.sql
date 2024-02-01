@@ -56,6 +56,7 @@ with final as (
         is_within_grace_period,
         is_new_advance_user,
         is_new_paying_advance_user,
+        is_first_advance_touch,
         is_repaid_with_failed_invoice,
 
         -- Dates
