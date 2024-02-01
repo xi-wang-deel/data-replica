@@ -15,7 +15,7 @@ with public_templates as (
 
 final as (
     select
-        pub.email_template_id,
+        pub.email_template_id as template_id,
         pub.created_at,
         pub.template_name,
         pub.description as subject,
