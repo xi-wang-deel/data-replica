@@ -668,8 +668,6 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13923', field_opt.field_option_name, null)) as oshd_select_type_of_ticket,
         min(iff(active_fh.field_id = 'timespent', active_fh.value, null)) as timespent_on_ticket,
         min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency,
-
-        -- engineering
         min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as is_platform_generated
 
 

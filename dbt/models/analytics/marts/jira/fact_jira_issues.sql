@@ -516,10 +516,10 @@ final as (
         issues.is_oshd_related_to_gp_onboarding_hris,
         issues.oshd_select_type_of_ticket,
         issues.is_opsf_nps_ai_response_related_to_phone_support,
+        issues.is_platform_generated,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
-        issues.is_platform_generated,
 
         -- Dates
         issues.gsc_peo_prospect_confirmation_date,
