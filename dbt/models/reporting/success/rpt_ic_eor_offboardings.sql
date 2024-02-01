@@ -337,7 +337,7 @@ gainsight_activity_timeline as ( -- grab Moving to own entity & Client Escalatio
         left join {{ ref('stg_gainsight_deel__company') }} as company
             on company.gs_company_id = activity.gs_company_id
     where
-        lower(activity.type_name) in ('moving to own entity', 'client escalation', 'non-addressable contraction')
+        lower(activity.type_name) in ('moving to own entity', 'client escalation', 'non-addressable contraction', 'mass termination')
 ),
 
 gainsight_activity_timeline_previous_3_months as ( -- for each org get previous 3 months worth of gainsight_activity_timeline data based on 1st day of current month.
