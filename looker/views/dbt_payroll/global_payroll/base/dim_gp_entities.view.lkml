@@ -164,7 +164,6 @@ view: dim_gp_entities {
     sql: ${TABLE}."HAS_CUSTOMER_DELIVERABLE_DOCUMENT" ;;
   }
 
-
   dimension: number_chart_account {
     hidden: yes
     group_label: "Entity Information"
