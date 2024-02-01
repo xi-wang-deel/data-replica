@@ -897,6 +897,14 @@ view: fact_contracts {
       description: "TShows whether there is any hofy equipment active related to this contract"
     }
 
+    dimension: has_provided_equipment_active {
+      group_label: "Addon/Feature"
+      type: yesno
+      sql: ${TABLE}.has_provided_equipment_active ;;
+      description: "Shows whether there is any active provided equipment related to this contract"
+    }
+
+
     dimension: has_travel_insurance_active {
       group_label: "Addon/Feature"
       type: yesno

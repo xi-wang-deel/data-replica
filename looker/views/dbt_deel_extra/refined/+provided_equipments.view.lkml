@@ -8,10 +8,10 @@ view: +provided_equipments {
 
 #{
 
-## Owner:'ISIN_PESCH' ;;
-## Created date:10/24/23;;
-## Updated date:10/24/23;;
-## Description:'Data Owner: Isin Pesch, Contractor Data Team\n\nSlack Channel ID: C0609TD9C6N\n\nDEV Owner: Egor Yatsuk, Extra Team\n\nTable for storing information about provided equipments and their contracts.\n';;
+ ## Data Owner: Isin Pesch, Contractor Data Team
+ ## Slack Channel ID: C0609TD9C6N
+ ## DEV Owner: Miguel Saraiva, Extra Team
+ ## Final model for details of the provided equipments by the clients. These are equipments that are not hofy.
 
 #}
 
@@ -32,15 +32,10 @@ view: +provided_equipments {
   set: detail {
     fields: [
       organization_id,
-      equipment_status,
+      status,
       equipment_contract_status,
-      equipment_contract_created_date,
-      equipment_contract_type,
-      contract_type_group,
-      contract_type_main,
-      is_shielded,
-      is_premium,
-      is_active
+      equipment_contract_created_at_date,
+      type
     ]
   }
 
@@ -80,21 +75,54 @@ view: +provided_equipments {
 
   measure: count_equipment_contracts {
     type: count_distinct
-    sql: ${equipment_contract_id} ;;
+    sql: ${contract_id} ;;
     drill_fields: [detail*]
     description: "Count distinct equipment contracts"
+  }
+
+  measure: count_devices {
+    type: count_distinct
+    sql: ${device_id} ;;
+    drill_fields: [detail*]
+    description: "Count distinct devices"
   }
 
 
   measure: average_equipment_count_per_org {
     type:  average
-    sql:  ${provided_equipment_count_per_org.provided_equipments_count_equipments} ;;
+    sql:
+    SELECT
+    "provided_equipments.count_equipments"
+    FROM (
+      SELECT
+      ORGANIZATION_ID AS "provided_equipments.organization_id",
+      COUNT(DISTINCT EQUIPMENT_ID) AS "provided_equipments.count_equipments"
+      FROM
+      DBT_DEEL_EXTRA.PROVIDED_EQUIPMENTS AS provided_equipments
+      GROUP BY
+      1
+      ORDER BY
+      2 DESC
+    );;
     description: "Average number of equipment per organization"
   }
 
   measure: average_equipment_count_per_contract {
     type:  average
-    sql:  ${provided_equipment_count_per_contract.provided_equipments_count_equipments} ;;
+    sql:
+    SELECT
+    "provided_equipments.contract_id"
+    FROM (
+      SELECT
+      CONTRACT_ID AS "provided_equipments.contract_id",
+      COUNT(DISTINCT EQUIPMENT_ID) AS "provided_equipments.count_equipments"
+      FROM
+      DBT_DEEL_EXTRA.PROVIDED_EQUIPMENTS AS provided_equipments
+      GROUP BY
+      1
+      ORDER BY
+      2 DESC
+    );;
     description: "Average number of equipment per contract (worker)"
   }
 
