@@ -72,8 +72,8 @@ jobs:
       - name: dbt seed
         run: |
           export PYTHONPATH=./orchestration
-          export DBT_PROFILES_DIR=./dbt
-          pip3 install -r orchestration/dbt_seed/requirements.txt
+          export DBT_PROFILES_DIR=airflow/dags/dbt
+          export DBT_PROJECT_DIR=airflow/dags/dbt
           python3 orchestration/dbt_seed/dbt_csv_seed.py
         env:
           PRIVATE_KEY_PATH: ./airflow/dags/dbt/rsa_dbt_enc_key.p8
