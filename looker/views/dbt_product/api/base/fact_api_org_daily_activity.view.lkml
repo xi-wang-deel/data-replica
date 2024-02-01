@@ -125,7 +125,7 @@ view: fact_api_org_daily_activity {
   dimension: count_monthly_distinct_gp_worker_id {
     type: number
     sql: ${TABLE}.count_monthly_distinct_gp_worker_id ;;
-    description: "count monthly distinct worker id; worker id is defined as the first string between the two // after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips"
+    description: "count monthly distinct gp worker id; worker id is defined as the first string between the two // after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips"
   }
 
 
