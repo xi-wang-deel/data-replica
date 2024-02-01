@@ -1,0 +1,28 @@
+-- snowflake_sensitive_column_usage.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'admin',
+    tags = ['daily']
+) }}
+
+with final as (
+
+    select
+        unique_key,
+        query_id,
+        user_name,
+        query_start_time,
+        reference,
+        db,
+        table_schema,
+        table_name,
+        column_name
+    from {{ ref('snowflake_column_usage') }}
+    where is_sensitive
+
+)
+
+select *
+from final
