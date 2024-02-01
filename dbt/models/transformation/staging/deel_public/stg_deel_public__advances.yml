@@ -10,6 +10,18 @@ models:
       DEV Owner:       
       
       This model is for staging the records from the deel_public.advances source.
+      
+      In deel_public.advances a profile/contractor can have at most 1 "new" advance. 
+      Whenever a profile calculates a new "new" advance, the "new" record is upserted 
+      with a new primary key id. Fivetran detects this is a row deletion for the old 
+      "new" record and so we get ingest data into the data warehouse for all old "new"
+      advances and they are marked as _fivetran_deleted = true.
+      
+      In this model, we filter out all records that have been deleted via Fivetran, except 
+      for "new" advances, since we want to track awareness of contractors calculating advances.
+      
+      If you want to filter out all records that have been deleted via Fivetran, you will have 
+      to do the filtering in downstream models.
 
     columns:
       - name: advance_id

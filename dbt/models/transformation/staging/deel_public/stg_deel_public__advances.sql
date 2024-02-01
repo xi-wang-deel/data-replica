@@ -49,7 +49,8 @@ with final as (
         -- Semi-structured data
     from {{ source('deel_public', 'advances') }}
     where
-        _fivetran_deleted = false
+        -- we want to also keep "new" deleted records for metrics tracking
+        (_fivetran_deleted = false or status = 'new')
         and {{ filter_out_test_profile_id('profileid') }}
         and {{ filter_out_test_contract_id('contractid') }}
 )

@@ -115,9 +115,10 @@ org_risk_scoring_timestamp as (
         min(f.saved_at) as org_risk_scoring_timestamp
     from
         org_monthly_analysis as oma
-        join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
-            on oma.organization_id = f.organization_id
-            and oma.analysed_month = f.saved_at::date
+        inner join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
+            on
+                oma.organization_id = f.organization_id
+                and oma.analysed_month = f.saved_at::date
     group by oma.analysed_month
 ),
 
@@ -144,11 +145,12 @@ org_risk_scoring as (
         coalesce(f.edd2_reject_reason is not null, false) as edd2_reject_reason_present
     from
         org_monthly_analysis as oma
-        join org_risk_scoring_timestamp as orst
+        inner join org_risk_scoring_timestamp as orst
             on oma.analysed_month = orst.analysed_month
-        join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
-            on oma.organization_id = f.organization_id
-            and orst.org_risk_scoring_timestamp = f.saved_at
+        inner join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
+            on
+                oma.organization_id = f.organization_id
+                and orst.org_risk_scoring_timestamp = f.saved_at
 ),
 
 churn_before as (
@@ -158,7 +160,7 @@ churn_before as (
         max(oh.analysed_month) as last_churn_month
     from
         org_monthly_analysis as oma
-        join {{ ref('org_history') }} as oh
+        inner join {{ ref('org_history') }} as oh
             on oma.organization_id = oh.organization_id
     where
         oh.analysed_month < oma.analysed_month
@@ -172,14 +174,18 @@ admin_profiles as (
         oma.analysed_month,
         count(*) as total_admin_profiles,
         {% for interval in [1,2,3] %}
-        sum(case when p.created_at >= (oma.analysed_month - interval '{{ interval }} months')
-                and p.created_at < (oma.analysed_month - interval '{{ interval - 1 }} month')
-                then 1 else 0 end)
+            sum(case
+                when
+                    p.created_at >= (oma.analysed_month - interval '{{ interval }} months')
+                    and p.created_at < (oma.analysed_month - interval '{{ interval - 1 }} month')
+                    then 1
+                else 0
+            end)
                 as admin_profiles_created_lag_{{ interval }},
         {% endfor %}
         {% for interval in [3,6,12] %}
-        sum(case when p.created_at >= (oma.analysed_month - interval '{{ interval }} months') then 1 else 0 end)
-                     as admin_profiles_created_{{ interval }}_months
+            sum(case when p.created_at >= (oma.analysed_month - interval '{{ interval }} months') then 1 else 0 end)
+                as admin_profiles_created_{{ interval }}_months
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from
@@ -189,7 +195,7 @@ admin_profiles as (
     where
         p.created_at < oma.analysed_month
         and p.role like '%ADMIN%'
-     group by 1, 2
+    group by 1, 2
 ),
 
 employee_profiles as (
@@ -202,22 +208,26 @@ employee_profiles as (
         sum(case when u.is_blocked = 'true' then 1 else 0 end) as total_blocked_employee_profiles,
         sum(case when p.advance_user_type != 'no advances' then 1 else 0 end) as total_advances_employee_profiles,
         {% for interval in [1,2,3] %}
-        sum(case when p.created_at >= (oma.analysed_month - interval '{{ interval }} months')
-                and p.created_at < (oma.analysed_month - interval '{{ interval - 1 }} month')
-                then 1 else 0 end)
+            sum(case
+                when
+                    p.created_at >= (oma.analysed_month - interval '{{ interval }} months')
+                    and p.created_at < (oma.analysed_month - interval '{{ interval - 1 }} month')
+                    then 1
+                else 0
+            end)
                 as employee_profiles_created_lag_{{ interval }},
         {% endfor %}
         {% for interval in [3,6,12] %}
-        sum(case when p.created_at >= (oma.analysed_month - interval '{{ interval }} months') then 1 else 0 end)
-            as employee_profiles_created_{{ interval }}_months
+            sum(case when p.created_at >= (oma.analysed_month - interval '{{ interval }} months') then 1 else 0 end)
+                as employee_profiles_created_{{ interval }}_months
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('dim_team_profiles') }} as tp
-            on tp.team_id = te.team_id
+            on te.team_id = tp.team_id
         left join {{ ref('dim_profile') }} as p
             on tp.profile_id = p.profile_id
         left join {{ ref('stg_deel_public__users') }} as u
@@ -237,7 +247,7 @@ contract_termination_notice as (
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on te.team_id = c.team_id
     where
@@ -254,7 +264,7 @@ eor_contracts as (
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on te.team_id = c.team_id
     where
@@ -272,7 +282,7 @@ payg_contracts as (
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on te.team_id = c.team_id
     where
@@ -290,7 +300,7 @@ fixed_contracts as (
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on te.team_id = c.team_id
     where
@@ -308,7 +318,7 @@ milestone_contracts as (
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on te.team_id = c.team_id
     where
@@ -317,30 +327,35 @@ milestone_contracts as (
     group by 1, 2
 ),
 
-    completed_contracts as (
+completed_contracts as (
     select
         te.organization_id,
         oma.analysed_month,
         max(c.completed_at) as last_contract_completed_at,
         count(*) as total_completed_contracts,
         {% for interval in [1,2,3] %}
-        sum(case when c.completed_at >= (oma.analysed_month - interval '{{ interval }} months')
-                and c.completed_at < (oma.analysed_month - interval '{{ interval - 1 }} month')
-                then 1 else 0 end)
+            sum(case
+                when
+                    c.completed_at >= (oma.analysed_month - interval '{{ interval }} months')
+                    and c.completed_at < (oma.analysed_month - interval '{{ interval - 1 }} month')
+                    then 1
+                else 0
+            end)
                 as completed_contracts_lag_{{ interval }},
         {% endfor %}
         {% for interval in [3,6,12] %}
-        sum(case when c.completed_at >= (oma.analysed_month - interval '{{ interval }} months') then 1 else 0 end)
-            as completed_contracts_{{ interval }}_months
+            sum(case when c.completed_at >= (oma.analysed_month - interval '{{ interval }} months') then 1 else 0 end)
+                as completed_contracts_{{ interval }}_months
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on te.team_id = c.team_id
-    where c.completed_at is not null
+    where
+        c.completed_at is not null
         and c.completed_at < oma.analysed_month
     group by 1, 2
 ),
@@ -355,7 +370,7 @@ paid_invoices as (
     from
         org_monthly_analysis as oma
         left join {{ ref('base_invoices') }} as i
-            on i.organization_id = oma.organization_id
+            on oma.organization_id = i.organization_id
     where
         i.is_paid = true
         and i.type = 'PAYMENT'
@@ -372,20 +387,24 @@ issued_invoices as (
         min(i.due_date) as first_invoice_issued_at,
         max(i.due_date) as last_invoice_issued_at,
         {% for interval in [1,2,3] %}
-        sum(case when i.due_date::date >= (oma.analysed_month - interval '{{ interval }} months')
-                and i.due_date::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
-                then 1 else 0 end)
+            sum(case
+                when
+                    i.due_date::date >= (oma.analysed_month - interval '{{ interval }} months')
+                    and i.due_date::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
+                    then 1
+                else 0
+            end)
                 as invoices_issued_lag_{{ interval }},
         {% endfor %}
         {% for interval in [3,6,12] %}
-        sum(case when i.due_date::date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
-            as invoices_issued_{{ interval }}_months
+            sum(case when i.due_date::date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
+                as invoices_issued_{{ interval }}_months
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from
         org_monthly_analysis as oma
         left join {{ ref('base_invoices') }} as i
-            on i.organization_id = oma.organization_id
+            on oma.organization_id = i.organization_id
     where
         i.type = 'PAYMENT'
         and i.is_parent_invoice = false
@@ -401,21 +420,25 @@ overdue_invoices as (
         min(i.due_date) as first_invoice_overdue_at,
         max(i.due_date) as last_invoice_overdue_at,
         {% for interval in [1,2,3] %}
-        sum(case when i.due_date::date >= (oma.analysed_month - interval '{{ interval }} months')
-                and i.due_date::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
-                then 1 else 0 end)
+            sum(case
+                when
+                    i.due_date::date >= (oma.analysed_month - interval '{{ interval }} months')
+                    and i.due_date::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
+                    then 1
+                else 0
+            end)
                 as invoices_overdue_lag_{{ interval }},
         {% endfor %}
         {% for interval in [3,6,12] %}
-        sum(case when i.due_date::date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
-            as invoices_overdue_{{ interval }}_months,
+            sum(case when i.due_date::date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
+                as invoices_overdue_{{ interval }}_months,
         {% endfor %}
         avg(datediff('day', i.due_date, i.paid_at)) as avg_days_overdue_invoice,
         avg(datediff('day', i.due_date, i.paid_at)) as median_days_overdue_invoice
     from
         org_monthly_analysis as oma
         left join {{ ref('base_invoices') }} as i
-            on i.organization_id = oma.organization_id
+            on oma.organization_id = i.organization_id
     where
         i.paid_at::date > i.due_date::date
         and i.type = 'PAYMENT'
@@ -432,20 +455,24 @@ not_paid_invoices as (
         min(i.due_date) as first_invoice_not_paid_at,
         max(i.due_date) as last_invoice_not_paid_at,
         {% for interval in [1,2,3] %}
-        sum(case when i.due_date::date >= (oma.analysed_month - interval '{{ interval }} months')
-                and i.due_date::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
-                then 1 else 0 end)
+            sum(case
+                when
+                    i.due_date::date >= (oma.analysed_month - interval '{{ interval }} months')
+                    and i.due_date::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
+                    then 1
+                else 0
+            end)
                 as invoices_not_paid_lag_{{ interval }},
         {% endfor %}
         {% for interval in [3,6,12] %}
-        sum(case when i.due_date::date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
-            as invoices_not_paid_{{ interval }}_months
+            sum(case when i.due_date::date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
+                as invoices_not_paid_{{ interval }}_months
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from
         org_monthly_analysis as oma
         left join {{ ref('base_invoices') }} as i
-            on i.organization_id = oma.organization_id
+            on oma.organization_id = i.organization_id
     where
         (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null)
         and i.type = 'PAYMENT'
@@ -463,43 +490,60 @@ advances as (
         count(case when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null) then 1 else 0 end)
             as total_not_paid_advances,
         {% for interval in [1,2,3] %}
-        sum(case when fa.created_at::date >= (oma.analysed_month - interval '{{ interval }} months')
-                and fa.created_at::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
-                then 1 else 0 end)
+            sum(case
+                when
+                    fa.created_at::date >= (oma.analysed_month - interval '{{ interval }} months')
+                    and fa.created_at::date < (oma.analysed_month - interval '{{ interval - 1 }} month')
+                    then 1
+                else 0
+            end)
                 as advances_created_lag_{{ interval }},
-        sum(case when fa.settled_at::date > fa.due_date::date
+            sum(case
+                when
+                    fa.settled_at::date > fa.due_date::date
                     and fa.due_date >= oma.analysed_month - interval '{{ interval }} months'
                     and fa.due_date < oma.analysed_month - interval '{{ interval - 1 }} month'
-                    then 1 end)
-            as advances_overdue_lag_{{ interval }},
-        sum(case
-                when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
+                    then 1
+            end)
+                as advances_overdue_lag_{{ interval }},
+            sum(case
+                when
+                    (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
                     and fa.due_date >= oma.analysed_month - interval '{{ interval }} months'
                     and fa.due_date < oma.analysed_month - interval '{{ interval -1 }} month'
                     then 1
             end) as advances_not_paid_lag_{{ interval }},
         {% endfor %}
         {% for interval in [3,6,12] %}
-        sum(case when fa.created_at >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
-            as advances_created_{{ interval }}_months,
-        sum(case when fa.settled_at::date > fa.due_date::date
-                    and fa.due_date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
-            as advances_overdue_{{ interval }}_months,
-        sum(case when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
-                and fa.due_date >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
-            as advances_not_paid_{{ interval }}_months
+            sum(case when fa.created_at >= oma.analysed_month - interval '{{ interval }} months' then 1 else 0 end)
+                as advances_created_{{ interval }}_months,
+            sum(case
+                when
+                    fa.settled_at::date > fa.due_date::date
+                    and fa.due_date >= oma.analysed_month - interval '{{ interval }} months' then 1
+                else 0
+            end)
+                as advances_overdue_{{ interval }}_months,
+            sum(case
+                when
+                    (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
+                    and fa.due_date >= oma.analysed_month - interval '{{ interval }} months' then 1
+                else 0
+            end)
+                as advances_not_paid_{{ interval }}_months
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
-            on te.organization_id = oma.organization_id
+            on oma.organization_id = te.organization_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on te.team_id = c.team_id
         left join {{ ref('fact_advances') }} as fa
             on c.contract_id = fa.contract_id
     where
         fa.created_at < oma.analysed_month
+        and fa.status != 'new'
     group by 1, 2
 ),
 
@@ -508,19 +552,27 @@ target as (
         oma.organization_id,
         oma.analysed_month,
         {% for interval in [1,3,6] %}
-        sum(case when i.due_date::date < oma.analysed_month + interval '{{ interval }} month' then 1 else 0 end)
-            as target_due_invoices_{{ interval }}_month,
-        sum(case when i.due_date::date < oma.analysed_month + interval '{{ interval }} month'
-            and i.paid_at::date > i.due_date::date then 1 else 0 end) as target_overdue_invoices_{{ interval }}_month,
-        sum(case when i.due_date::date < oma.analysed_month + interval '{{ interval }} month'
-            and (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null) then 1 else 0 end)
-            as target_not_paid_invoices_{{ interval }}_month
+            sum(case when i.due_date::date < oma.analysed_month + interval '{{ interval }} month' then 1 else 0 end)
+                as target_due_invoices_{{ interval }}_month,
+            sum(case
+                when
+                    i.due_date::date < oma.analysed_month + interval '{{ interval }} month'
+                    and i.paid_at::date > i.due_date::date then 1
+                else 0
+            end) as target_overdue_invoices_{{ interval }}_month,
+            sum(case
+                when
+                    i.due_date::date < oma.analysed_month + interval '{{ interval }} month'
+                    and (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null) then 1
+                else 0
+            end)
+                as target_not_paid_invoices_{{ interval }}_month
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from
         org_monthly_analysis as oma
         left join {{ ref('base_invoices') }} as i
-            on i.organization_id = oma.organization_id
+            on oma.organization_id = i.organization_id
     where
         i.type = 'PAYMENT'
         and i.is_parent_invoice = false
@@ -551,19 +603,19 @@ select
     coalesce(months_between(oma.analysed_month, cb.last_churn_month), 0) as churn_months_ago,
     coalesce(ap.total_admin_profiles, 0) as total_admin_profiles,
     coalesce(datediff('day', ep.last_employee_profile_created_at, oma.analysed_month), 0)
-                                                     as days_since_last_employee_profile_created,
+        as days_since_last_employee_profile_created,
     coalesce(ep.total_employee_profiles, 0) as total_employee_profiles,
     coalesce(ep.total_kyc_employee_profiles, 0) as total_kyc_employee_profiles,
     coalesce(ep.total_blocked_employee_profiles, 0) as total_blocked_employee_profiles,
     coalesce(ep.total_advances_employee_profiles, 0) as total_advances_employee_profiles,
     coalesce(datediff('day', ec.last_eor_contract_created_at, oma.analysed_month), 0)
-                                                      as days_since_last_eor_contract_created,
+        as days_since_last_eor_contract_created,
     coalesce(datediff('day', pc.last_payg_contract_created_at, oma.analysed_month), 0)
-                                                      as days_since_last_payg_contract_created,
+        as days_since_last_payg_contract_created,
     coalesce(datediff('day', fc.last_fixed_contract_created_at, oma.analysed_month), 0)
-                                                      as days_since_last_fixed_contract_created,
+        as days_since_last_fixed_contract_created,
     coalesce(datediff('day', mc.last_milestone_contract_created_at, oma.analysed_month), 0)
-                                                      as days_since_last_milestone_contract_created,
+        as days_since_last_milestone_contract_created,
     coalesce(ec.total_eor_contracts, 0) as total_eor_contracts,
     coalesce(pc.total_payg_contracts, 0) as total_payg_contracts,
     coalesce(fc.total_fixed_contracts, 0) as total_fixed_contracts,
@@ -572,118 +624,134 @@ select
     coalesce(ctn.median_termination_notice_days, 0) as median_termination_notice_days,
     coalesce(cc.total_completed_contracts, 0) as total_completed_contracts,
     coalesce(datediff('day', cc.last_contract_completed_at, oma.analysed_month), 0)
-                                                      as days_since_last_contract_completed_at,
+        as days_since_last_contract_completed_at,
     coalesce(ii.total_issued_invoices, 0) as total_issued_invoices,
     coalesce(datediff('day', ii.first_invoice_issued_at, oma.analysed_month), 0)
-                                                       as days_since_first_invoice_issued,
+        as days_since_first_invoice_issued,
     coalesce(datediff('day', ii.last_invoice_issued_at, oma.analysed_month), 0)
-                                                       as days_since_last_invoice_issued,
+        as days_since_last_invoice_issued,
     coalesce(pi.avg_days_to_pay_invoice, 0) as avg_days_to_pay_invoice,
     coalesce(pi.median_days_to_pay_invoice, 0) as median_days_to_pay_invoice,
     coalesce(oi.total_overdue_invoices, 0) as total_overdue_invoices,
     coalesce(datediff('day', oi.first_invoice_overdue_at, oma.analysed_month), 0)
-                                                       as days_since_first_invoice_overdue,
+        as days_since_first_invoice_overdue,
     coalesce(datediff('day', oi.last_invoice_overdue_at, oma.analysed_month), 0)
-                                                       as days_since_last_invoice_overdue,
+        as days_since_last_invoice_overdue,
     coalesce(oi.total_overdue_invoices / ii.total_issued_invoices, 0) as total_overdue_invoices_share,
     coalesce(oi.avg_days_overdue_invoice, 0) as avg_days_overdue_invoice,
     coalesce(oi.median_days_overdue_invoice, 0) as median_days_overdue_invoice,
     coalesce(npi.total_not_paid_invoices, 0) as total_not_paid_invoices,
     coalesce(datediff('day', npi.first_invoice_not_paid_at, oma.analysed_month), 0)
-                                                        as days_since_first_invoice_not_paid,
+        as days_since_first_invoice_not_paid,
     coalesce(datediff('day', npi.last_invoice_not_paid_at, oma.analysed_month), 0)
-                                                        as days_since_last_invoice_not_paid,
+        as days_since_last_invoice_not_paid,
     coalesce(npi.total_not_paid_invoices / ii.total_issued_invoices, 0) as total_not_paid_invoices_share,
     coalesce(a.total_created_advances, 0) as total_created_advances,
     coalesce(a.total_overdue_advances, 0) as total_overdue_advances,
     coalesce(a.total_not_paid_advances, 0) as total_not_paid_advances,
     {% for interval in [1,2,3] %}
-    coalesce(ap.admin_profiles_created_lag_{{ interval }}, 0) as admin_profiles_created_lag_{{ interval }},
-    coalesce(ep.employee_profiles_created_lag_{{ interval }}, 0) as employee_profiles_created_lag_{{ interval }},
-    coalesce(cc.completed_contracts_lag_{{ interval }}, 0) as completed_contracts_lag_{{ interval }},
-    coalesce(ii.invoices_issued_lag_{{ interval }}, 0) as invoices_issued_lag_{{ interval }},
-    coalesce(oi.invoices_overdue_lag_{{ interval }}, 0) as invoices_overdue_lag_{{ interval }},
-    coalesce(oi.invoices_overdue_lag_{{ interval }} / ii.total_issued_invoices, 0)
-                                                    as invoices_overdue_lag_{{ interval }}_share,
-    coalesce(npi.invoices_not_paid_lag_{{ interval }}, 0) as invoices_not_paid_lag_{{ interval }},
-    coalesce(npi.invoices_not_paid_lag_{{ interval }} / ii.total_issued_invoices, 0)
-                                                    as invoices_not_paid_lag_{{ interval }}_share,
-    coalesce(a.advances_created_lag_{{ interval }}, 0) as advances_created_lag_{{ interval }},
-    coalesce(a.advances_overdue_lag_{{ interval }}, 0) as advances_overdue_lag_{{ interval }},
-    coalesce(a.advances_not_paid_lag_{{ interval }}, 0) as advances_not_paid_lag_{{ interval }},
+        coalesce(ap.admin_profiles_created_lag_{{ interval }}, 0) as admin_profiles_created_lag_{{ interval }},
+        coalesce(ep.employee_profiles_created_lag_{{ interval }}, 0) as employee_profiles_created_lag_{{ interval }},
+        coalesce(cc.completed_contracts_lag_{{ interval }}, 0) as completed_contracts_lag_{{ interval }},
+        coalesce(ii.invoices_issued_lag_{{ interval }}, 0) as invoices_issued_lag_{{ interval }},
+        coalesce(oi.invoices_overdue_lag_{{ interval }}, 0) as invoices_overdue_lag_{{ interval }},
+        coalesce(oi.invoices_overdue_lag_{{ interval }} / ii.total_issued_invoices, 0)
+            as invoices_overdue_lag_{{ interval }}_share,
+        coalesce(npi.invoices_not_paid_lag_{{ interval }}, 0) as invoices_not_paid_lag_{{ interval }},
+        coalesce(npi.invoices_not_paid_lag_{{ interval }} / ii.total_issued_invoices, 0)
+            as invoices_not_paid_lag_{{ interval }}_share,
+        coalesce(a.advances_created_lag_{{ interval }}, 0) as advances_created_lag_{{ interval }},
+        coalesce(a.advances_overdue_lag_{{ interval }}, 0) as advances_overdue_lag_{{ interval }},
+        coalesce(a.advances_not_paid_lag_{{ interval }}, 0) as advances_not_paid_lag_{{ interval }},
     {% endfor %}
     {% for interval in [3,6,12] %}
-    coalesce(ap.admin_profiles_created_{{ interval }}_months, 0) as admin_profiles_created_{{ interval }}_months,
-    coalesce(ep.employee_profiles_created_{{ interval }}_months, 0) as employee_profiles_created_{{ interval }}_months,
-    coalesce(cc.completed_contracts_{{ interval }}_months, 0) as completed_contracts_{{ interval }}_months,
-    coalesce(ii.invoices_issued_{{ interval }}_months, 0) as invoices_issued_{{ interval }}_months,
-    coalesce(oi.invoices_overdue_{{ interval }}_months, 0) as invoices_overdue_{{ interval }}_months,
-    coalesce(oi.invoices_overdue_{{ interval }}_months / ii.total_issued_invoices, 0)
-                                                    as invoices_overdue_{{ interval }}_months_share,
-    coalesce(npi.invoices_not_paid_{{ interval }}_months, 0) as invoices_not_paid_{{ interval }}_months,
-    coalesce(npi.invoices_not_paid_{{ interval }}_months / ii.total_issued_invoices, 0)
-                                                    as invoices_not_paid_{{ interval }}_months_share,
-    coalesce(a.advances_created_{{ interval }}_months, 0) as advances_created_{{ interval }}_months,
-    coalesce(a.advances_overdue_{{ interval }}_months, 0) as advances_overdue_{{ interval }}_months,
-    coalesce(a.advances_not_paid_{{ interval }}_months, 0) as advances_not_paid_{{ interval }}_months,
+        coalesce(ap.admin_profiles_created_{{ interval }}_months, 0) as admin_profiles_created_{{ interval }}_months,
+        coalesce(ep.employee_profiles_created_{{ interval }}_months, 0) as employee_profiles_created_{{ interval }}_months,
+        coalesce(cc.completed_contracts_{{ interval }}_months, 0) as completed_contracts_{{ interval }}_months,
+        coalesce(ii.invoices_issued_{{ interval }}_months, 0) as invoices_issued_{{ interval }}_months,
+        coalesce(oi.invoices_overdue_{{ interval }}_months, 0) as invoices_overdue_{{ interval }}_months,
+        coalesce(oi.invoices_overdue_{{ interval }}_months / ii.total_issued_invoices, 0)
+            as invoices_overdue_{{ interval }}_months_share,
+        coalesce(npi.invoices_not_paid_{{ interval }}_months, 0) as invoices_not_paid_{{ interval }}_months,
+        coalesce(npi.invoices_not_paid_{{ interval }}_months / ii.total_issued_invoices, 0)
+            as invoices_not_paid_{{ interval }}_months_share,
+        coalesce(a.advances_created_{{ interval }}_months, 0) as advances_created_{{ interval }}_months,
+        coalesce(a.advances_overdue_{{ interval }}_months, 0) as advances_overdue_{{ interval }}_months,
+        coalesce(a.advances_not_paid_{{ interval }}_months, 0) as advances_not_paid_{{ interval }}_months,
     {% endfor %}
     {% for interval in [1,3,6] %}
-    coalesce(t.target_due_invoices_{{ interval }}_month, 0) as target_due_invoices_{{ interval }}_month,
-    coalesce(t.target_overdue_invoices_{{ interval }}_month, 0) as target_overdue_invoices_{{ interval }}_month,
-    coalesce(t.target_not_paid_invoices_{{ interval }}_month, 0) as target_not_paid_invoices_{{ interval }}_month,
-    coalesce(div0null(t.target_overdue_invoices_{{ interval }}_month, t.target_due_invoices_{{ interval }}_month), 0)
-                                                    as target_overdue_invoices_{{ interval }}_month_share,
-    coalesce(div0null(t.target_not_paid_invoices_{{ interval }}_month, t.target_due_invoices_{{ interval }}_month), 0)
-                                                    as target_not_paid_invoices_{{ interval }}_month_share,
+        coalesce(t.target_due_invoices_{{ interval }}_month, 0) as target_due_invoices_{{ interval }}_month,
+        coalesce(t.target_overdue_invoices_{{ interval }}_month, 0) as target_overdue_invoices_{{ interval }}_month,
+        coalesce(t.target_not_paid_invoices_{{ interval }}_month, 0) as target_not_paid_invoices_{{ interval }}_month,
+        coalesce(div0null(t.target_overdue_invoices_{{ interval }}_month, t.target_due_invoices_{{ interval }}_month), 0)
+            as target_overdue_invoices_{{ interval }}_month_share,
+        coalesce(div0null(t.target_not_paid_invoices_{{ interval }}_month, t.target_due_invoices_{{ interval }}_month), 0)
+            as target_not_paid_invoices_{{ interval }}_month_share,
     {% endfor %}
     current_timestamp(2) as saved_at
 from
-    org_monthly_analysis oma
-left join org_risk_scoring as ors
-    on oma.organization_id = ors.organization_id
-    and oma.analysed_month = ors.analysed_month
-left join churn_before cb
-    on oma.organization_id = cb.organization_id
-    and oma.analysed_month = cb.analysed_month
-left join admin_profiles as ap
-    on oma.organization_id = ap.organization_id
-    and oma.analysed_month = ap.analysed_month
-left join employee_profiles as ep
-    on oma.organization_id = ep.organization_id
-    and oma.analysed_month = ep.analysed_month
-left join contract_termination_notice as ctn
-    on oma.organization_id = ctn.organization_id
-    and oma.analysed_month = ctn.analysed_month
-left join eor_contracts as ec
-    on oma.organization_id = ec.organization_id
-    and oma.analysed_month = ec.analysed_month
-left join payg_contracts as pc
-    on oma.organization_id = pc.organization_id
-    and oma.analysed_month = pc.analysed_month
-left join fixed_contracts as fc
-    on oma.organization_id = fc.organization_id
-    and oma.analysed_month = fc.analysed_month
-left join milestone_contracts as mc
-    on oma.organization_id = mc.organization_id
-    and oma.analysed_month = mc.analysed_month
-left join completed_contracts as cc
-    on oma.organization_id = cc.organization_id
-    and oma.analysed_month = cc.analysed_month
-left join paid_invoices as pi
-    on oma.organization_id = pi.organization_id
-    and oma.analysed_month = pi.analysed_month
-left join issued_invoices as ii
-    on oma.organization_id = ii.organization_id
-    and oma.analysed_month = ii.analysed_month
-left join overdue_invoices as oi
-    on oma.organization_id = oi.organization_id
-    and oma.analysed_month = oi.analysed_month
-left join not_paid_invoices as npi
-    on oma.organization_id = npi.organization_id
-    and oma.analysed_month = npi.analysed_month
-left join advances as a
-    on oma.organization_id = a.organization_id
-    and oma.analysed_month = a.analysed_month
-left join target as t
-    on oma.organization_id = t.organization_id
-    and oma.analysed_month = t.analysed_month
+    org_monthly_analysis as oma
+    left join org_risk_scoring as ors
+        on
+            oma.organization_id = ors.organization_id
+            and oma.analysed_month = ors.analysed_month
+    left join churn_before as cb
+        on
+            oma.organization_id = cb.organization_id
+            and oma.analysed_month = cb.analysed_month
+    left join admin_profiles as ap
+        on
+            oma.organization_id = ap.organization_id
+            and oma.analysed_month = ap.analysed_month
+    left join employee_profiles as ep
+        on
+            oma.organization_id = ep.organization_id
+            and oma.analysed_month = ep.analysed_month
+    left join contract_termination_notice as ctn
+        on
+            oma.organization_id = ctn.organization_id
+            and oma.analysed_month = ctn.analysed_month
+    left join eor_contracts as ec
+        on
+            oma.organization_id = ec.organization_id
+            and oma.analysed_month = ec.analysed_month
+    left join payg_contracts as pc
+        on
+            oma.organization_id = pc.organization_id
+            and oma.analysed_month = pc.analysed_month
+    left join fixed_contracts as fc
+        on
+            oma.organization_id = fc.organization_id
+            and oma.analysed_month = fc.analysed_month
+    left join milestone_contracts as mc
+        on
+            oma.organization_id = mc.organization_id
+            and oma.analysed_month = mc.analysed_month
+    left join completed_contracts as cc
+        on
+            oma.organization_id = cc.organization_id
+            and oma.analysed_month = cc.analysed_month
+    left join paid_invoices as pi
+        on
+            oma.organization_id = pi.organization_id
+            and oma.analysed_month = pi.analysed_month
+    left join issued_invoices as ii
+        on
+            oma.organization_id = ii.organization_id
+            and oma.analysed_month = ii.analysed_month
+    left join overdue_invoices as oi
+        on
+            oma.organization_id = oi.organization_id
+            and oma.analysed_month = oi.analysed_month
+    left join not_paid_invoices as npi
+        on
+            oma.organization_id = npi.organization_id
+            and oma.analysed_month = npi.analysed_month
+    left join advances as a
+        on
+            oma.organization_id = a.organization_id
+            and oma.analysed_month = a.analysed_month
+    left join target as t
+        on
+            oma.organization_id = t.organization_id
+            and oma.analysed_month = t.analysed_month

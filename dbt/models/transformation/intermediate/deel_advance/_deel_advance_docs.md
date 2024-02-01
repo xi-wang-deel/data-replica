@@ -128,12 +128,15 @@ Whether or not the advance is settled or still within the grace period
 
 {% docs int_deel_advances__is_new_advance_user %}
 True for the first approved advance for contractor_id
-i.e. approved_advance_index = 1
 {% enddocs %}
 
 {% docs int_deel_advances__is_new_paying_advance_user %}
 True for the first approved advance where advance amount > $50 and discount amount > $0 for contractor_id
-i.e. paid_advance_index = 1
+{% enddocs %}
+
+{% docs int_deel_advances__is_first_advance_touch %}
+True for the first advance touch for contractor_id, i.e. first advance record we have in the data.
+This includes all advance statuses, including advances with status = "new".
 {% enddocs %}
 
 {% docs int_deel_advances__is_repaid_with_failed_invoice %}
