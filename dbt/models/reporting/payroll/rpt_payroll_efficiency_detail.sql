@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
     unique_key = 'unique_key',
-    tags = ['hourly'],
+    tags = ['bi_daily'],
 ) }}
 
 with active_contracts as (
@@ -58,6 +58,72 @@ published_payslips as (
     group by all
 ),
 
+active_contracts_dec_23 as (
+    select
+        country_code,
+        (count_gp_active_contracts + count_gp_active_contracts) as count_eor_gp_active_contracts_dec_23
+    from
+        active_contracts
+    where
+        activity_month = '2023-12-01'
+),
+
+is_gp_active as (
+    select
+        alpha_2 as country_code,
+        gp_enabled_at::date as gp_enabled_date
+    from
+        {{ ref('dim_gp_countries') }}
+    where
+        gp_country_status = 'active'
+),
+
+is_payroll_software_inhouse as (
+    select distinct
+        case
+            when ji.issue_summary = 'South Korea' then 'KR'
+            when ji.issue_summary = 'Czech Republic' then 'CZ'
+            else c.alpha_2
+        end as country_code
+    from {{ ref('fact_jira_issues') }} as ji
+        left join {{ ref('dim_jira_boards') }} as jb
+            on ji.issue_id = jb.issue_id
+        left join {{ ref('dim_country') }} as c
+            on ji.issue_summary = c.name
+    where
+        ji.project_name = 'Program: Payroll Software Integrations & Selection'
+        and jb.board_name = 'Payroll Software Tracker'
+        and ji.status_name in ('Country Live')
+),
+
+country_maturity as (
+    select distinct
+        ac.country_code,
+        case
+            when
+                ac.count_eor_gp_active_contracts_dec_23 >= 600
+                and prms.count_prms >= 2
+                then 'mature'
+            when
+                ac.count_eor_gp_active_contracts_dec_23 >= 120
+                and ips.country_code is not null --is_payroll_software_in_house
+                and gp.country_code is not null --is_gp_active
+                then 'growing'
+            else 'not-mature'
+        end as country_maturity,
+        ips.country_code is not null as is_payroll_software_in_house,
+        gp.country_code is not null as is_gp_active
+    from active_contracts_dec_23 as ac
+        left join is_gp_active as gp
+            on ac.country_code = gp.country_code
+        left join is_payroll_software_inhouse as ips
+            on ac.country_code = ips.country_code
+        left join prms
+            on
+                ac.country_code = prms.country_code
+                and prms.prms_month = '2024-01-01'
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['ac.activity_month','ac.country_code']) }} as unique_key,
@@ -67,7 +133,10 @@ final as (
         ac.count_eor_active_contracts,
         p.count_gp_payslips,
         p.count_eor_payslips,
-        prms.count_prms
+        prms.count_prms,
+        cm.country_maturity,
+        cm.is_payroll_software_in_house,
+        cm.is_gp_active
     from active_contracts as ac
         left join prms
             on
@@ -77,6 +146,8 @@ final as (
             on
                 ac.activity_month = p.payslip_month
                 and ac.country_code = p.country_code
+        left join country_maturity as cm
+            on ac.country_code = cm.country_code
     where
         ac.activity_month >= '2023-01-01'
         and ac.activity_month <= current_date()
