@@ -171,6 +171,10 @@ models:
         description: |
           {{ doc("int_deel_advances__is_new_paying_advance_user") }}
 
+      - name: is_first_advance_touch
+        description: |
+          {{ doc("int_deel_advances__is_first_advance_touch") }}
+
       - name: is_repaid_with_failed_invoice
         description: |
           {{ doc("int_deel_advances__is_repaid_with_failed_invoice") }}

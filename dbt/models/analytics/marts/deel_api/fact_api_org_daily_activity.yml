@@ -55,6 +55,12 @@ models:
       - name: org_monthly_get_counts
         description: '{{ doc("fact_api_org_daily_activity__org_monthly_get_counts") }}'
 
+      - name: org_monthly_gp_write_counts
+        description: '{{ doc("fact_api_org_daily_activity__org_monthly_gp_write_counts") }}'
+
+      - name: org_monthly_gp_get_counts
+        description: '{{ doc("fact_api_org_daily_activity__org_monthly_gp_get_counts") }}'
+
       - name: monthly_unique_resource_used_array
         description: '{{ doc("fact_api_org_daily_activity__monthly_unique_resource_used_array") }}'
 
@@ -63,3 +69,12 @@ models:
 
       - name: is_org_monthly_active
         description: '{{ doc("fact_api_org_daily_activity__org_monthly_is_org_monthly_active") }}'
+
+      - name: is_org_monthly_using_gp_endpoint
+        description: '{{ doc("fact_api_org_daily_activity__is_org_monthly_using_gp_endpoint") }}'
+
+      - name: count_monthly_distinct_worker_id
+        description: '{{ doc("fact_api_org_daily_activity__count_monthly_distinct_worker_id") }}'
+
+      - name: count_monthly_distinct_gp_worker_id
+        description: '{{ doc("fact_api_org_daily_activity__count_monthly_distinct_gp_worker_id") }}'

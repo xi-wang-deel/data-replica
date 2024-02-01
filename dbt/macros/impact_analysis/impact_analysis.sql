@@ -7,8 +7,14 @@
     -- ----------------------------------
     {% set target_tables = [
         ('revenue','analytics', 'dbt_revenue', 'fact_revenues'),
-        ('contract','analytics', 'dbt_contracts', 'dim_contracts')
+        ('contract','analytics', 'dbt_contracts', 'dim_contracts'),
+        ('marketing','analytics', 'dbt_marketing', 'attribution')
     ] %}
+
+    -- Run check on object_type argument, provide error message with argument options
+    {% if not object_type in ['contract', 'revenue', 'marketing'] %}
+        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mrevenue\033[0m and \033[33mcontract\033[0m as arguments.') }}
+    {% endif %}
 
     -- ----------------------------------
     -- Create original and tested relations
@@ -39,28 +45,25 @@
     -- PREVIEW tables that are being compared
     {{ print('\nModels that are being compared:' ~ '\n - Original: ' ~ original_relation.0 ~ '\n - Modified: ' ~ tested_relation.0 ~ '\n') }}
 
-    -- Run check on object_type argument, provide error message with argument options
-    {% if object_type != 'contract' and object_type != 'revenue' %}
-        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mrevenue\033[0m and \033[33mcontract\033[0m as arguments.') }}
-    {% endif %}
-
-
     -- ----------------------------------
     -- Define helper macro arguments for each type of check
     -- ----------------------------------
     {% set monthly_macro_arguments = [
         ('revenue','revenue_date', 'month', 'sum', 'revenue_in_usd'),
-        ('contract', "coalesce(activated_at, '1990-01-01')", 'month', 'count', 'contract_id')
+        ('contract', "coalesce(activated_at, '1990-01-01')", 'month', 'count', 'contract_id'),
+        ('marketing', 'touched_at', 'month', 'sum', 'prospect_multiplier')
     ] %}
 
     {% set dimension_macro_arguments = [
         ('revenue','revenue_stream_id', 'sum', 'revenue_in_usd'),
-        ('contract', 'contract_type', 'count', 'contract_id')
+        ('contract', 'contract_type', 'count', 'contract_id'),
+        ('marketing', 'utm_medium', 'sum', 'prospect_multiplier')
     ] %}
 
     {% set attribution_macro_arguments = [
         ('revenue', 'organization_id', 'contract_id', 'account_owner_id'),
-        ('contract', 'organization_id', 'team_id', 'contractor_profile_id')
+        ('contract', 'organization_id', 'team_id', 'contractor_profile_id'),
+        ('marketing', 'prospect_id', 'touchpoint_id', 'utm_medium')
     ] %}
 
     -- ----------------------------------
@@ -81,7 +84,7 @@
                     {% set date_month_comparison_results = date_comparison(original_relation.0, tested_relation.0, monthly_argument.1, monthly_argument.2, monthly_argument.3, monthly_argument.4) %}
 
                     {% if date_month_comparison_results|length > 0 %} -- warn about column testing and list columns skipped
-                        {{ print('\033[33m[WARNING]\033[0m Top 10 [' ~ monthly_argument.2 ~ ']s with the highest difference in ' ~ monthly_argument.3 ~ ' of ' ~ monthly_argument.0 ~ ':' ~ '\n') }}
+                        {{ print('\033[33m[WARNING]\033[0m Top 10 [' ~ monthly_argument.2 ~ ']s with the highest difference in ' ~ monthly_argument.3 ~ ' of ' ~ monthly_argument.4 ~ ':' ~ '\n') }}
                         {% do date_month_comparison_results.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
                     {% else %}
                         {{ print('\033[32m[SUCCESS]\033[0m All ' ~ monthly_argument.2 ~' groups align!') }}
@@ -102,7 +105,7 @@
                     {% set dimension_comparison_results = dimension_comparison(original_relation.0, tested_relation.0, dimension_argument.1, dimension_argument.2, dimension_argument.3) %}
 
                     {% if dimension_comparison_results|length > 0 %} -- warn about column testing and list columns skipped
-                        {{ print('\033[33m[WARNING]\033[0m Top 10 [' ~ dimension_argument.1 ~ ']s with highest difference in ' ~ dimension_argument.2 ~ ' of ' ~ dimension_argument.0 ~ ':' ~ '\n') }}
+                        {{ print('\033[33m[WARNING]\033[0m Top 10 [' ~ dimension_argument.1 ~ ']s with highest difference in ' ~ dimension_argument.2 ~ ' of ' ~ dimension_argument.3 ~ ':' ~ '\n') }}
                         {% do dimension_comparison_results.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
                     {% else %}
                         {{ print('\033[32m[SUCCESS]\033[0m All ' ~ dimension_argument.1 ~' groups align!') }}

@@ -34,6 +34,10 @@ explore: fincrime_risk_scoring_organization {
   }
 }
 
+# Fincrime transaction monitoring
+explore: fincrime_transaction_monitoring_payments {}
+explore: fincrime_transaction_monitoring_withdrawals {}
+
 explore: adverse_media_articles {}
 
 explore: client_scoring {}

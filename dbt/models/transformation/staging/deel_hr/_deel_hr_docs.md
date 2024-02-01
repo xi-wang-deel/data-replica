@@ -104,6 +104,11 @@ Flag whether a notification plugin was enabled.
 The category of integration in HR integrations table.
 {% enddocs %}
 
+{% docs stg_deel_hr__integrations__is_gp_plugin_enabled %}
+Flag if any GP (Global Payroll) plugin is enabled for the integration.
+{% enddocs %}
+
+
 # stg_deel_hr__resources
 
 {% docs stg_deel_hr__resources %}
@@ -155,3 +160,15 @@ The external reference associated with the sync attempt.
 The old resource_id as integer.
 {% enddocs %}
 
+{% docs stg_deel_hr__resources__raw_gp_external_employee_id %}
+The raw external ID of the employee from the provider where GP data synced.
+{% enddocs %}
+
+{% docs stg_deel_hr__resources__gp_external_employee_id %}
+The external ID of the employee from the provider where GP data synced.
+Created as a surrogate key using integration_id and employee_id from the raw data.
+{% enddocs %}
+
+{% docs stg_deel_hr__resources__error_message %}
+The error message for the sync attempts failed.
+{% enddocs %}

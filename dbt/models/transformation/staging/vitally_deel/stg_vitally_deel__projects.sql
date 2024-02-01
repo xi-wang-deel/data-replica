@@ -3,8 +3,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'vitally_deel',
-    tags = ['hourly']
+    schema = 'vitally_deel'
   )
 }}
 

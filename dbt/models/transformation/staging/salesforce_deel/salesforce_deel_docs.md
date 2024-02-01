@@ -276,7 +276,12 @@ Name of the competitor we lost the opportunity to
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
-The main lead source for the opportunity, based on unknown logic inside Salesforce 
+Set as 'Marketing' if lead source category is 'Inbound-Marketing' and lead source is 'Inbound-Deel-Website', otherwise
+lead_source_v_2_c
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source_category %}
+The main source category for the opportunity, based on lead_source_category_v_2_c
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__partner_lead_source %}

@@ -161,3 +161,46 @@ The difference between runtime on the day vs the previous 14
 {% docs dbt_monitoring_alerts__daily_diff_stddevs %}
 The difference between runtime on the day vs the previous 14
 {% enddocs %}
+
+
+# Snowflake Column Usage 
+
+{% docs snowflake_column_usage__query_id %}
+Unique ID of the query
+{% enddocs %}
+
+{% docs snowflake_column_usage__user_name %}
+Snowflake user who accessed the table/column
+{% enddocs %}
+
+{% docs snowflake_column_usage__query_start_time %}
+Query Start Time
+{% enddocs %}
+
+{% docs snowflake_column_usage__reference %}
+Full name of the table including database, schema, and table name proper.
+{% enddocs %}
+
+{% docs snowflake_column_usage__db %}
+Database of the table queried
+{% enddocs %}
+
+{% docs snowflake_column_usage__table_schema %}
+Schema of the table queried
+{% enddocs %}
+
+{% docs snowflake_column_usage__table_name %}
+Name of the table queried
+{% enddocs %}
+
+{% docs snowflake_column_usage__column_name %}
+Name of the column queried
+{% enddocs %}
+
+{% docs snowflake_column_usage__is_sensitive %}
+Boolean indiciating whether a column holds sensitive information.
+{% enddocs %}
+
+{% docs snowflake_table_usage__is_sensitive %}
+Boolean indiciating whether a table holds sensitive information. Returns true if at least one column in the table is sensitive.
+{% enddocs %}

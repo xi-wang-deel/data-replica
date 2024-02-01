@@ -7,10 +7,10 @@ view: provided_equipments {
 
 #{
 
-## Owner:'ISIN_PESCH' ;;
-## Created date:10/24/23;;
-## Updated date:10/24/23;;
-## Description:'Data Owner: Isin Pesch, Contractor Data Team\n\nSlack Channel ID: C0609TD9C6N\n\nDEV Owner: Egor Yatsuk, Extra Team\n\nTable for storing information about provided equipments and their contracts.\n';;
+## Owner:'JONNY_DRODGE' ;;
+## Created date:02/01/24;;
+## Updated date:02/01/24;;
+## Description:'Mart model for details of the provided equipments by the clients, latest snapshot by equipment ID. These are equipments that are not hofy.';;
 
 #}
 
@@ -33,168 +33,164 @@ view: provided_equipments {
 
 #{
 
-  dimension: unique_key {
-    type: string
-    primary_key: yes
-    group_label: "Unique key"
-    sql: ${TABLE}.unique_key ;;
-    description: "PK of the table"
-  }
-
   dimension: equipment_id {
     type: number
-    group_label: "Equipment details"
+    primary_key: yes
+    group_label: "Public Equipments"
     sql: ${TABLE}.equipment_id ;;
     description: "PK of the table"
   }
 
-  dimension: equipment_contract_id {
-    type: number
-    group_label: "Equipment contract details"
-    sql: ${TABLE}.equipment_contract_id ;;
-    description: "Id of provided equipment contract"
+  dimension: public_id {
+    type: string
+    group_label: "Public Equipments"
+    sql: ${TABLE}.public_id ;;
+    description: "System public id"
   }
 
   dimension: organization_id {
     type: number
-    group_label: "Organization details"
+    group_label: "Public Equipments"
     sql: ${TABLE}.organization_id ;;
-    description: "Organization ID"
+    description: "ID of the organization"
+  }
+
+  dimension: client_id {
+    type: number
+    group_label: "Public Equipments"
+    sql: ${TABLE}.client_id ;;
+    description: "Client FK"
+  }
+
+  dimension: device_id {
+    type: string
+    group_label: "Public Equipments"
+    sql: ${TABLE}.device_id ;;
+    description: "device short unique id for client ui"
   }
 
   dimension: contract_id {
     type: number
-    group_label: "Contract details"
+    group_label: "Equipment Contracts"
     sql: ${TABLE}.contract_id ;;
-    description: "Id of the contract"
-  }
-
-  dimension: contract_type_group {
-    type: string
-    group_label: "Contract details"
-    sql: ${TABLE}.contract_type_group ;;
-    description: "Sub contract type:
-    1. IC
-    a. Pay as you go: pay_as_you_go_time_based, payg_tasks
-    b. Fixed-term contract: ongoing_time_based
-    c. Milestone: payg_milestones
-    2. EOR: eor
-    3. Direct Employee
-    a. GP: global_payroll
-    b. HRIS: hris_direct_employee"
-  }
-
-  dimension: contract_type_main {
-    type: string
-    group_label: "Contract details"
-    sql: ${TABLE}.contract_type_main ;;
-    description: "Main contract type:
-    1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
-    2. EOR
-    3. GP
-    4. HRIS  "
-  }
-
-  dimension: is_shielded {
-    type: yesno
-    group_label: "Contract details"
-    sql: ${TABLE}.is_shielded ;;
-    description: "Boolean flag to identify if contract is shielded. Only IC contracts can be shielded. "
-  }
-
-  dimension: is_premium {
-    type: yesno
-    group_label: "Contract details"
-    sql: ${TABLE}.is_premium ;;
-    description: "Boolean showing whether deel premium feature is enabled  "
+    description: "ID of the contract"
   }
 
   dimension: type {
     type: string
-    group_label: "Equipment details"
+    group_label: "Public Equipments"
     sql: ${TABLE}.type ;;
     description: "Type of the equipment"
   }
 
+  dimension: type_other {
+    type: string
+    group_label: "Public Equipments"
+    sql: ${TABLE}.type_other ;;
+    description: "Type of the equipment if it is not part of the predefined types (user input)"
+  }
+
   dimension: model {
     type: string
-    group_label: "Equipment details"
+    group_label: "Public Equipments"
     sql: ${TABLE}.model ;;
     description: "Model of the equipment"
   }
 
   dimension: serial_number {
     type: string
-    group_label: "Equipment details"
+    group_label: "Public Equipments"
     sql: ${TABLE}.serial_number ;;
     description: "Serial number of the equipment"
   }
 
   dimension: note {
     type: string
-    group_label: "Equipment details"
+    group_label: "Public Equipments"
     sql: ${TABLE}.note ;;
     description: "Note about the equipment"
   }
 
-  dimension: rejection_note {
+  dimension: status {
     type: string
-    group_label: "Equipment details"
-    sql: ${TABLE}.rejection_note ;;
-    description: "Note related to the rejection"
-  }
-
-  dimension: equipment_status {
-    type: string
-    group_label: "Equipment details"
-    sql: ${TABLE}.equipment_status ;;
+    group_label: "Public Equipments"
+    sql: ${TABLE}.status ;;
     description: "Current status of the equipment (shipment, supplied etc.)"
-  }
-
-  dimension: equipment_contract_status {
-    type: string
-    group_label: "Equipment contract details"
-    sql: ${TABLE}.equipment_contract_status ;;
-    description: "Status of the contract related to the provided equipment"
-  }
-
-  dimension: equipment_contract_type {
-    type: string
-    group_label: "Equipment contract details"
-    sql: ${TABLE}.equipment_contract_type ;;
-    description: "Type of the equipment agreement"
   }
 
   dimension: lost_notes {
     type: string
-    group_label: "Equipment details"
+    group_label: "Public Equipments"
     sql: ${TABLE}.lost_notes ;;
     description: "Notes about the lost equipment"
   }
 
-  dimension: has_modification {
+  dimension: kept_notes {
+    type: string
+    group_label: "Public Equipments"
+    sql: ${TABLE}.kept_notes ;;
+    description: "Notes for kept equipment"
+  }
+
+  dimension: equipment_usage_status {
+    type: string
+    group_label: "Equipment Usages"
+    sql: ${TABLE}.equipment_usage_status ;;
+    description: "Status of the equipment usage"
+  }
+
+  dimension: equipment_contract_status {
+    type: string
+    group_label: "Equipment Contracts"
+    sql: ${TABLE}.equipment_contract_status ;;
+    description: "Status of the contract related to the provided equipment"
+  }
+
+  dimension: worker_type {
+    type: string
+    group_label: "Equipment Contracts"
+    sql: ${TABLE}.worker_type ;;
+    description: "Worker type"
+  }
+
+  dimension: is_serial_generated {
     type: yesno
-    group_label: "Equipment details"
-    sql: ${TABLE}.has_modification ;;
-    description: "Boolean showing modification"
+    group_label: "Public Equipments"
+    sql: ${TABLE}.is_serial_generated ;;
+    description: "Boolean showing whether the serial number is generated or modified by the system"
+  }
+
+  dimension: is_provided_equipment_active {
+    type: yesno
+    group_label: "Public Equipments"
+    sql: ${TABLE}.is_provided_equipment_active ;;
+    description: "Boolean showing whether the provided equipment is active at the moment"
+  }
+
+  dimension: is_equipment_contract_active {
+    type: yesno
+    group_label: "Equipment Contracts"
+    sql: ${TABLE}.is_equipment_contract_active ;;
+    description: "Boolean flag for is the equipment contract active"
+  }
+
+  dimension: is_modification {
+    type: yesno
+    group_label: "Equipment Usages"
+    sql: ${TABLE}.is_modification ;;
+    description: "Boolean showing whether there was modification"
   }
 
   dimension: show_on_agreement {
     type: yesno
-    group_label: "Equipment details"
+    group_label: "Equipment Usages"
     sql: ${TABLE}.show_on_agreement ;;
-    description: "Should Equipment be present on Agreement document"
+    description: "Should Equipment present on Agreement document"
   }
 
-  dimension: is_active {
-    type: yesno
-    group_label: "Equipment contract details"
-    sql: ${TABLE}.is_active ;;
-    description: "Whether the equipment contract is active or not"
-  }
-
-  dimension_group: created {
+  dimension_group: created_at {
     type: time
+    group_label: "Public Equipments"
     timeframes: [
       raw,
       time,
@@ -204,13 +200,13 @@ view: provided_equipments {
       quarter,
       year
     ]
-    group_label: "Equipment details"
     sql: ${TABLE}.created_at ;;
     description: "Timestamp when the equipment record is created"
   }
 
-  dimension_group: equipment_contract_created {
+  dimension_group: updated_at {
     type: time
+    group_label: "Public Equipments"
     timeframes: [
       raw,
       time,
@@ -220,29 +216,13 @@ view: provided_equipments {
       quarter,
       year
     ]
-    group_label: "Equipment contract details"
-    sql: ${TABLE}.equipment_contract_created_at ;;
-    description: "Timestamp of provided equipment contract creation"
-  }
-
-  dimension_group: updated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    group_label: "Equipment details"
     sql: ${TABLE}.updated_at ;;
     description: "Timestamp when the equipment record is updated"
   }
 
-  dimension_group: deleted {
+  dimension_group: lost_at {
     type: time
+    group_label: "Public Equipments"
     timeframes: [
       raw,
       time,
@@ -252,25 +232,72 @@ view: provided_equipments {
       quarter,
       year
     ]
-    group_label: "Equipment details"
-    sql: ${TABLE}.deleted_at ;;
-    description: "Timestamp when the equipment record is deleted"
-  }
-
-  dimension_group: lost {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    group_label: "Equipment details"
     sql: ${TABLE}.lost_at ;;
     description: "The date at which the equipment was lost"
+  }
+
+  dimension_group: kept_at {
+    type: time
+    group_label: "Public Equipments"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.kept_at ;;
+    description: "Timestamp when the equipment was kept by the worker"
+  }
+
+  dimension_group: equipment_usage_created_at {
+    type: time
+    group_label: "Equipment Usages"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.equipment_usage_created_at ;;
+    description: "Timestamp when the record was created"
+  }
+
+  dimension_group: equipment_contract_created_at {
+    type: time
+    group_label: "Equipment Contracts"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.equipment_contract_created_at ;;
+    description: "Timestamp of provided equipment contract creation"
+  }
+
+  dimension_group: equipment_contract_effective_date {
+    type: time
+    group_label: "Equipment Contracts"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.equipment_contract_effective_date ;;
+    description: "The date when the agreement becomes effective"
   }
 
 #}

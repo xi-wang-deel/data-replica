@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("deel_public_organization__id") }}
 
+      - name: gp_external_employee_id
+        description: |
+          {{ doc("stg_deel_hr__resources__gp_external_employee_id") }}
+
       - name: integration_name
         description: |
           {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
@@ -34,6 +38,10 @@ models:
         description: |
           {{ doc("stg_deel_hr__resources__type") }}
 
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_hr__resources__error_message") }} 
+
       - name: is_synced
         description: |
           {{ doc("stg_deel_accounting__resources__is_synced") }}
@@ -41,6 +49,9 @@ models:
       - name: is_error
         description: |
           {{ doc("stg_deel_accounting__resources__is_error") }}
+
+      - name: is_gp_plugin_enabled
+        description: '{{ doc("stg_deel_hr__integrations__is_gp_plugin_enabled") }}'
 
       - name: sync_attempt_created_at
         description: |

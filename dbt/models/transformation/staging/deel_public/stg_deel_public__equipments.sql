@@ -19,7 +19,7 @@ select
     type,
     type_other,
     model,
-    serialnumber as serial_number,
+    serial_number,
     note,
     status,
     lost_notes,

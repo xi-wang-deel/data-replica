@@ -1,7 +1,6 @@
 {% snapshot vitally_accounts_history %} --noqa: PRS
 
 {{ config(
-    tags = ['daily'],
     target_schema = 'dbt_vitally',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     unique_key = 'organization_id',
@@ -157,27 +156,6 @@
         group by 1
     ),
 
-    pts_contracts as ( -- pull in pts table and aggregate per org by contract type
-        select
-            organization_id,
-            pts_target_first_payment_date,
-            avg(pts_target_active_contracts) as pts_target_active_contracts,
-            count(iff(is_pts_complete = true, contract_id, null)) as pts_target_active_contracts_complete_total,
-            sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'eor', 1, 0))
-                as pts_target_active_contracts_complete_eor,
-            sum(iff(is_pts_complete = true and is_shielded = true, 1, 0)) as pts_target_active_contracts_complete_shield,
-            sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'payg', 1, 0))
-                as pts_target_active_contracts_complete_payg,
-            sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'milestone', 1, 0))
-                as pts_target_active_contracts_complete_milestone,
-            sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'fixed', 1, 0))
-                as pts_target_active_contracts_complete_fixed,
-            sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group not in ('fixed', 'milestone', 'payg', 'eor'), 1, 0))
-                as pts_target_active_contracts_complete_other
-        from {{ ref('pts_contracts') }}
-        group by 1, 2
-    ),
-
     integrations_list as ( --latest active integration status per org
         select
             organization_id,
@@ -288,22 +266,6 @@
         -- Tickets sentiment
         po.average_ticket_sentiment,
 
-        -- PTS Sections
-        pts.pts_target_first_payment_date,
-        case
-            when coalesce(pts.pts_target_active_contracts_complete_total, 0) >= pts.pts_target_active_contracts then true
-            when coalesce(pts.pts_target_active_contracts_complete_total, 0) < pts.pts_target_active_contracts then false
-        end as pts_target_achieved,
-        pts.pts_target_active_contracts,
-        pts.pts_target_active_contracts_complete_total,
-        pts.pts_target_active_contracts_complete_eor,
-        pts.pts_target_active_contracts_complete_shield,
-        pts.pts_target_active_contracts_complete_payg,
-        pts.pts_target_active_contracts_complete_milestone,
-        pts.pts_target_active_contracts_complete_fixed,
-        pts.pts_target_active_contracts_complete_other,
-        round(coalesce(pts.pts_target_active_contracts_complete_total, 0) / nullif(pts.pts_target_active_contracts, 0), 2) as pts_pct_achieved,
-
         -- CONTRACT STATS
         nws.count_payg_contracts_no_work,
         iat.count_ic_addressable_terminations,
@@ -402,8 +364,6 @@
             on po.organization_id = crs.organization_id
         left join amends_req_sign as ars
             on po.organization_id = ars.organization_id
-        left join pts_contracts as pts
-            on po.organization_id = pts.organization_id
         left join integrations_list as il
             on po.organization_id = il.organization_id
         left join current_payg_no_work_submitted as nws

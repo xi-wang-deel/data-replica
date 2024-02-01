@@ -25,6 +25,22 @@ with integrations as (
     where
         integration_category = 'hris'
         and integration_connected_at is not null
+    qualify
+        row_number() over (partition by integration_id order by integration_created_at) = 1
+
+),
+
+-- GP plugin enabled integrations
+gp_integrations as (
+
+    select
+        integration_id,
+        is_gp_plugin_enabled
+
+    from {{ ref('stg_deel_hr__integrations') }}
+    where
+        is_gp_plugin_enabled
+        and status = 'ready'
 
 ),
 
@@ -33,7 +49,9 @@ sync_attempts as (
     select
         resource_id as sync_attempt_id,
         integration_id,
+        gp_external_employee_id,
         type as sync_resource_type,
+        error_message,
         is_synced,
         is_error,
         created_at as sync_attempt_created_at,
@@ -47,20 +65,24 @@ sync_attempts as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['sync_attempts.sync_attempt_id', 'integrations.integration_id']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['sync_attempts.sync_attempt_id', 'sync_attempts.sync_attempt_created_at']) }} as pk,
         sync_attempts.sync_attempt_id,
         integrations.integration_id,
         integrations.organization_id,
+        sync_attempts.gp_external_employee_id,
         integrations.integration_name,
         integrations.integration_category,
         sync_attempts.sync_resource_type,
+        sync_attempts.error_message,
         sync_attempts.is_synced,
         sync_attempts.is_error,
+        gp_integrations.is_gp_plugin_enabled,
         sync_attempts.sync_attempt_created_at,
         sync_attempts.sync_attempt_updated_at
 
     from integrations
         inner join sync_attempts on integrations.integration_id = sync_attempts.integration_id
+        left join gp_integrations on integrations.integration_id = gp_integrations.integration_id
 
 )
 

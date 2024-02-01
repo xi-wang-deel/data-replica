@@ -18,6 +18,11 @@ Flag whether the organization has subscribed to a webhook in a given month.
 Active subscription implies that the webhook status must be enabled and not deleted.
 {% enddocs %}
 
+{% docs fact_api_org_monthly_activity__is_org_monthly_using_gp_endpoint %}
+Flag whether the organization has actively used GP endpoint in a given month.  
+Active usage implies that organization making at least 1 post, patch, put or delete gp request or 4 get gp request in a given month.
+{% enddocs %}
+
 # fact_api_org_daily_activity
 {% docs fact_api_org_daily_activity__resource %}
 platform resource the request is using
@@ -56,10 +61,31 @@ Flag whether the organization has actively used Deel API in a given month.
 Active usage implies that organization making at least 1 post, patch, put or delete request or 4 get request in a given month.
 {% enddocs %} 
 
+{% docs fact_api_org_daily_activity__org_monthly_gp_write_counts %}
+monthly number of write requests per organization for gp api endpoints
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__org_monthly_gp_get_counts %}
+monthly number of GET requests per organization for gp api endpoints
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__is_org_monthly_using_gp_endpoint %}
+Flag whether the organization has actively used GP endpoint in a given month.  
+Active usage implies that organization making at least 1 post, patch, put or delete gp request or 4 get gp request in a given month.
+{% enddocs %} 
+
 {% docs fact_api_org_daily_activity__monthly_unique_resource_used_array %}
 array of number of resource used in text
 {% enddocs %}
 
 {% docs fact_api_org_daily_activity__monthly_unique_resource_used_count %}
 monthly unique number of resource used
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_monthly_distinct_worker_id %}
+count monthly distinct worker id; worker id is defined as the first string between the two "/ /" after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__count_monthly_distinct_gp_worker_id %}
+count monthly distinct worker id; worker id is defined as the first string between the two "/ /" after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips
 {% enddocs %}

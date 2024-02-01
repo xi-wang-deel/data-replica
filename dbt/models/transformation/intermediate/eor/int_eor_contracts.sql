@@ -356,6 +356,7 @@ final as (
 
         -- Organization Data
         org.name as organization_name,
+        org.eor_early_invoice_currency,
 
         -- Country Data
         ec.employment_country,
@@ -844,6 +845,7 @@ select
     contract_admin_dash_link,
     employee_contract_admin_dash_link,
     organization_name,
+    eor_early_invoice_currency,
     employment_country,
     employment_country_name,
     deel_region,
