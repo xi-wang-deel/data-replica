@@ -151,7 +151,7 @@ final as (
         to_number(regexp_substr(org.company_size_segment, '-(\\d+)')) * -1 as upper_bound_workers,
         cw.current_active_workers,
         case
-            when cw.current_active_workers is not null
+            when org.total_workforce is not null
                 then
                     case
                         when cw.current_active_workers >= org.total_workforce then 'likely'

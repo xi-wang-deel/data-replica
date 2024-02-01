@@ -528,6 +528,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: eor_early_invoice_currency {
+    description: "Currency enabled for Early invoicing in EOR clients"
+    type: number
+    sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
+  }
+
   dimension: severance_accrual_amount_paid {
     type: string
     sql: ${TABLE}.severance_accrual_amount_paid ;;

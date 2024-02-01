@@ -1,0 +1,18 @@
+version: 2
+
+models:
+
+  - name: rpt_payroll_efficiency_detail
+    description: |
+      Data Owner: Kamau Waiharo, Payroll Data Team
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Description: This model is a v0 Payroll efficiency metrics table by month and country. 
+      Built by Kamau for Charles Phillips the lead Prod Ops manager for Core payroll.
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
