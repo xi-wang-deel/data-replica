@@ -229,6 +229,10 @@ final as (
         coalesce(opportunities_closed.num_accounts_closed_won, 0) as num_accounts_closed_won,
         coalesce(opportunities_closed.num_opportunities_due_to_close, 0) as num_opportunities_due_to_close,
 
+        -- Accounts
+        coalesce(accounts_created.num_accounts_created, 0) as num_accounts_created,
+        coalesce(contacts_created.num_contacts_created, 0) as num_contacts_created,
+
         -- Revenue
         coalesce(opportunities_closed.mrr_closed_won, 0) as mrr_closed_won,
         coalesce(opportunities_closed.mrr_closed_lost, 0) as mrr_closed_lost,
@@ -247,6 +251,8 @@ final as (
         coalesce(activities_aggregated.num_calls, 0) as num_calls,
         coalesce(activities_aggregated.num_calls_answered, 0) as num_calls_answered,
         coalesce(activities_aggregated.num_demos, 0) as num_demos,
+        coalesce(activities_aggregated.num_meetings, 0) as num_meetings,
+        coalesce(activities_aggregated.num_meetings_no_show, 0) as num_meetings_no_show,
 
         -- Line Items
         {% for product in product_codes %}

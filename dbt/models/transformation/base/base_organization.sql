@@ -120,7 +120,8 @@ vitally_accounts as (
 gainsight_company as (
     select
         gainsight_company.organization_id,
-        gainsight_company.gs_company_id
+        gainsight_company.gs_company_id,
+        gainsight_company.total_workforce
     from {{ ref('stg_gainsight_deel__company') }} as gainsight_company
 ),
 
@@ -283,6 +284,7 @@ final as (
         aopt.organization_payment_terms_id,
         va.poc_profile_id,
         gc.gs_company_id,
+        gc.total_workforce,
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,

@@ -337,6 +337,7 @@ final as (
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,
         base_organization.num_custom_documents,
+        base_organization.total_workforce,
         base_organization.payment_settings_late_payment_fee,
 
         -- Invoices

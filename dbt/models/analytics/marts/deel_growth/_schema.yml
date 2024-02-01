@@ -442,6 +442,10 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
 
+        - name: opportunity_lead_source_category
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_category") }}
+
         - name: total_arr_forecast
           description: |
             {{ doc("salesforce_opportunities__total_arr_forecast") }}

@@ -91,6 +91,7 @@ select
     opportunities.competitor,
     opportunities.partner_lead_source,
     opportunities.opportunity_lead_source,
+    opportunities.opportunity_lead_source_category,
     opportunities.forecasting_category,
     opportunity_line_items.product_code_list,
     opportunities.onboarding_journey_types,

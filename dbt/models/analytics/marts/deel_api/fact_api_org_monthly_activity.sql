@@ -13,7 +13,8 @@ with active_orgs_api_monthly as (
     select distinct
         date_trunc('month', activity_date) as activity_month,
         organization_id,
-        is_org_monthly_active as is_org_actively_using_api
+        is_org_monthly_active as is_org_actively_using_api,
+        is_org_monthly_using_gp_endpoint as is_org_monthly_using_gp_endpoint
 
     from {{ ref('fact_api_org_daily_activity') }}
 
@@ -53,7 +54,8 @@ combined_activity as (
         coalesce(api.organization_id::varchar, webhook.organization_id::varchar) as organization_id,
         coalesce(api.activity_month, webhook.activity_month) as activity_month,
         coalesce(api.is_org_actively_using_api, false) as is_org_actively_using_api,
-        coalesce(webhook.is_org_subscribed_to_webhook, false) as is_org_subscribed_to_webhook
+        coalesce(webhook.is_org_subscribed_to_webhook, false) as is_org_subscribed_to_webhook,
+        coalesce(api.is_org_monthly_using_gp_endpoint, false) as is_org_monthly_using_gp_endpoint
     from active_orgs_api_monthly as api
         full join active_orgs_webhooks_monthly as webhook  -- orgs that meet either condition
             on

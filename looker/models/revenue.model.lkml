@@ -31,6 +31,14 @@ explore: revenues {
     sql_on: ${organization.id} = ${revenues.organization_id} ;;
   }
 
+  join: dim_deel_org_chart_relationships {
+    view_label: "Org Account Owner - Direct Manager"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.account_owner_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    fields: [dim_deel_org_chart_relationships.parent_profile_work_email]
+  }
+
   join: salesforce_model {
     from: salesforce_model
     type: left_outer
@@ -131,14 +139,6 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.previous_account_owner_id} = ${previous_account_owner.user_id} ;;
-  }
-
-  join: dim_deel_org_chart_relationships {
-    view_label: "Account Owner - Direct Manager"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${account_owner.user_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    fields: [dim_deel_org_chart_relationships.parent_profile_work_email]
   }
 
   join: customer_success_manager {

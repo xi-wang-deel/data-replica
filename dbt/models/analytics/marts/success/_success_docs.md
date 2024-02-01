@@ -91,7 +91,3 @@ Value selected for the Success Plan status
 {% docs gainsight_success_plan__success_current_status %}
 Current status of Success Plan i.e. the next non-complete CTA which is due for that success plan 
 {% enddocs %}
-
-{% docs gainsight_success_plan__success_plan_url %}
-Link to Success Plan
-{% enddocs %}

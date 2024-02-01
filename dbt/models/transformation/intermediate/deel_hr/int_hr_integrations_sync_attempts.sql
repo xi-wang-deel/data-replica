@@ -25,6 +25,8 @@ with integrations as (
     where
         integration_category = 'hris'
         and integration_connected_at is not null
+    qualify
+        row_number() over (partition by integration_id order by integration_created_at) = 1
 
 ),
 
@@ -47,7 +49,7 @@ sync_attempts as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['sync_attempts.sync_attempt_id', 'integrations.integration_id']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['sync_attempts.sync_attempt_id', 'sync_attempts.sync_attempt_created_at']) }} as pk,
         sync_attempts.sync_attempt_id,
         integrations.integration_id,
         integrations.organization_id,

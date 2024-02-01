@@ -1542,7 +1542,11 @@ models:
 
       - name: success_plan_url
         description: |
-          {{ doc("gainsight_success_plan__success_plan_url") }}
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_url") }}
+
+      - name: prmpim_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}          
 
       - name: success_plan_type
         description: |
@@ -1579,6 +1583,14 @@ models:
       - name: employees_onboarded_shield
         description: |
           {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_shield") }}   
+
+      - name: employees_onboarded_peo
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_peo") }}   
+
+      - name: employees_onboarded_usp
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_usp") }}   
 
       - name: percent_complete
         description: |

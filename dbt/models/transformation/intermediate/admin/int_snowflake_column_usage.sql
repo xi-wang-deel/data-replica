@@ -12,8 +12,6 @@ with access_history_filtered as (
 
     select acc.*
     from {{ ref('stg_snowflake_security_monitoring__access_history_archive') }} as acc
-        inner join {{ ref('stg_snowflake_security_monitoring__query_history_archive') }} as query
-            on acc.query_id = query.query_id
     {% if is_incremental() %}
         where acc.query_start_time > (select max(query_start_time) from {{ this }}) --noqa
     {% endif %}

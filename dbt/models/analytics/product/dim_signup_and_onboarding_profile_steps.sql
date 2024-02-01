@@ -8,6 +8,48 @@
     tags = ['hourly', 'product']
 ) }}
 
+{% set signup_steps = [
+    'USER_REGISTERED',
+    'PROFILE_TYPE_CHOSEN',
+    'USER_VERIFIED',
+    'COMPANY_CREATED',
+    'COMPANY_ADDRESS_UPDATED',
+    'PROFILE_COMPLETED',
+    'FIRST_TEAM_CREATED',
+    'FIRST_LEGAL_ENTITY_CREATED',
+    'FIRST_LEGAL_ENTITY_ADDRESS_UPDATED',
+    'PERSONAL_GENERAL_UPDATED',
+    'PERSONAL_ADDRESS_UPDATED'
+] %}
+
+{% set onboarding_steps = [
+    'SIGN_YOUR_CONTRACT',
+    'CREATE_A_CONTRACT',
+    'VERIFY_YOUR_IDENTITY',
+    'VERIFY_YOUR_SHAREHOLDERS',
+    'UPLOAD_COMPLIANCE_DOCUMENTS',
+    'UPLOAD_COMPLIANCE_DOCUMENTS',
+    'SET_A_WITHDRAWAL_METHOD',
+    'ONBOARDING_COMPLETED',
+    'PROVIDE_YOUR_COMPANY_DETAILS',
+    'SET_UP_A_PAYMENT_METHOD',
+    'COMPLIANCE_DOCS',
+    'ADDITIONAL_DETAILS',
+    'PAYROLL_AND_COMPLIANCE_INFO',
+    'SEXUAL_HARASSMENT_TRAINING',
+    'BANK_DETAILS',
+    'CREATE_TIME_OFF_POLICY',
+    'SYNC_EMPLOYEE_AND_JOB_INFORMATION',
+    'CREATE_EMPLOYEE_ACCOUNT',
+    'CONFIGURE_YOUR_ORGANIZATION',
+    'VISA_ASSESSMENT_INFORMATION',
+    'SUBMIT_ADDITIONAL_DETAILS',
+    'PERSONAL_DETAILS_COMPLETED',
+    'SIGN_YOUR_AGREEMENT',
+    'ADD_BANK_DETAILS',
+    'VISA_ASSESSMENT_INFORMATION_ADDITIONAL_QUESTIONS'
+] %}
+
 with final as (
     select
         int_signup_and_onboarding.*,
@@ -53,15 +95,13 @@ with final as (
         end as groups_minutes_spent_on_each_step_number,
         case
             when
-                int_signup_and_onboarding.current_step_completed_at > int_signup_and_onboarding_pivoted.profile_completed
-                or previous_step_completed_at > int_signup_and_onboarding_pivoted.profile_completed
-                then 'onboarding step'
-            else 'signup step'
+                current_step in ('{{ signup_steps | join("', '") }}')
+                then 'signup_step'
+            when
+                current_step in ('{{ onboarding_steps | join("', '") }}')
+                then 'onboarding_step'
         end as signup_or_onboarding_step
     from {{ ref('int_signup_and_onboarding') }} as int_signup_and_onboarding
-        inner join {{ ref('int_signup_and_onboarding_pivoted') }} as int_signup_and_onboarding_pivoted
-            on int_signup_and_onboarding.profile_id = int_signup_and_onboarding_pivoted.profile_id
-
 )
 
 select * from final
