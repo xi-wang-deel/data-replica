@@ -77,6 +77,7 @@ select
     -- This data has been migrated to a different table and this logic handles that transition
     coalesce(prs.external_id, prp.external_id) as external_id,
     prs.legal_entity_id,
+    prs.payroll_id,
     prs.beneficiary_id,
     prs.beneficiary_profile_id,
     prs.payout_package_id,
