@@ -1151,6 +1151,13 @@ Source: JIRA  - customfield_14174 -
 Business Owner: natalia.lukianenko@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gsc_peo_prospect_confirmation_date %}
+GSC Service Desk: Prospect Confirmation Date  - 
+label: Date when prospect confirmed they wanted to go through the underwriting process - 
+Source: JIRA  - customfield_14400 - 
+Business Owner: Maciej Szturo
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 

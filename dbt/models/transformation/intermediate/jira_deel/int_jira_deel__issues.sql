@@ -74,7 +74,7 @@
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
                             'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193',
-                            'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292') %}
+                            'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292', 'customfield_14400') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -521,6 +521,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14172', field_opt.field_option_name, null)) as gsc_peo_request_type,
         min(iff(active_fh.field_id = 'customfield_14173', field_opt.field_option_name, null)) as gsc_peo_case_chosen,
         min(iff(active_fh.field_id = 'customfield_14174', active_fh.value, null)) as gsc_peo_preferred_go_live_date,
+        min(iff(active_fh.field_id = 'customfield_14400', active_fh.value, null)) as gsc_peo_prospect_confirmation_date,
         --GOISD ONB Internal Service Desk
         min(iff(active_fh.field_id in ('customfield_14092', 'customfield_14124'), active_fh.value, null)) as goisd_additional_score_1,
         min(iff(active_fh.field_id in ('customfield_14095', 'customfield_14125'), active_fh.value, null)) as goisd_additional_score_2,
@@ -1205,6 +1206,7 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_peo_request_type,
         aifhf.gsc_peo_case_chosen,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
+        try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         --GOISD_project
         trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
         trim(aifhf.goisd_additional_score_2, '%') as goisd_additional_score_2,

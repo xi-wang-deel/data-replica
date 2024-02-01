@@ -522,6 +522,7 @@ final as (
         issues.is_platform_generated,
 
         -- Dates
+        issues.gsc_peo_prospect_confirmation_date,
 
 
         -- Timestamps

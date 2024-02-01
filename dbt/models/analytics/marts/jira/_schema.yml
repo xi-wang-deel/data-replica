@@ -1349,6 +1349,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
 
+        - name: gsc_peo_prospect_confirmation_date
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_peo_prospect_confirmation_date") }}
+
         - name: goisd_additional_score_1
           description: |
             {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}
