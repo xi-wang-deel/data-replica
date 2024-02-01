@@ -61,7 +61,7 @@ published_payslips as (
 active_contracts_dec_23 as (
     select
         country_code,
-        (count_gp_active_contracts + count_gp_active_contracts) as count_eor_gp_active_contracts_dec_23
+        (count_eor_active_contracts + count_gp_active_contracts) as count_eor_gp_active_contracts_dec_23
     from
         active_contracts
     where
