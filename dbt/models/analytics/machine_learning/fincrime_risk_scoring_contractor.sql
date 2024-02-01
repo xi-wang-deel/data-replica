@@ -120,9 +120,10 @@ select
     {{ normalized_sum_of_columns(deel_card, 'deel_card_normalized_risk_score', ["rs.is_blocked"]) }},
     {{ normalized_sum_of_columns(deel_advance, 'deel_advance_normalized_risk_score', ["rs.is_blocked"]) }},
     {{ normalized_sum_of_columns(withdrawals, 'withdrawals_normalized_risk_score', ["rs.is_blocked"]) }},
-    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["rs.is_blocked", "score_citizen_country"]) }}
-from {{ ref('fincrime_individual_risk_scoring_signals') }} rs
-left join {{ ref('stg_deel_public__contract') }} c
-    on c.contractor_profile_id = rs.profile_id 
-        and c.contract_type = 'employee'
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["rs.is_blocked"]) }}
+from {{ ref('fincrime_individual_risk_scoring_signals') }} as rs
+    left join {{ ref('stg_deel_public__contract') }} as c
+        on
+            rs.profile_id = c.contractor_profile_id
+            and c.contract_type = 'employee'
 where c.contractor_profile_id is null -- To exclude EOR

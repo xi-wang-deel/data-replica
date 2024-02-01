@@ -964,11 +964,25 @@ view: dim_organization {
     description: "True if organization currently has 1+ activated integration that is not deleted."
   }
 
+  dimension: has_active_hris_integration {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_HRIS_INTEGRATION" ;;
+    description: "True if organization currently has 1+ activated HRIS integration that is not deleted."
+  }
+
   dimension: ever_had_active_integration {
     group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."EVER_HAD_ACTIVE_INTEGRATION" ;;
     description: "True if organization has ever had 1+ activated integration, even if it is deleted."
+  }
+
+  dimension: ever_had_active_hris_integration {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."EVER_HAD_ACTIVE_HRIS_INTEGRATION" ;;
+    description: "True if organization has ever had 1+ activated HRIS integration, even if it is deleted."
   }
 
   dimension: is_using_api {

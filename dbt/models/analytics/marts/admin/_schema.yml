@@ -93,6 +93,38 @@ models:
           - unique
           - not_null
 
+      - name: query_id
+        description: | 
+          {{ doc("snowflake_column_usage__query_id") }}
+
+      - name: user_name
+        description: | 
+          {{ doc("snowflake_column_usage__user_name") }}
+
+      - name: query_start_time
+        description: | 
+          {{ doc("snowflake_column_usage__query_start_time") }}
+
+      - name: reference
+        description: | 
+          {{ doc("snowflake_column_usage__reference") }}
+
+      - name: db
+        description: | 
+          {{ doc("snowflake_column_usage__db") }}
+
+      - name: table_schema
+        description: | 
+          {{ doc("snowflake_column_usage__table_schema") }}
+
+      - name: table_name
+        description: | 
+          {{ doc("snowflake_column_usage__table_name") }}
+
+      - name: is_sensitive
+        description: | 
+          {{ doc("snowflake_table_usage__is_sensitive") }}
+
   - name: snowflake_column_usage
     description: |
       Data Owner: Analytics Engineering Team
@@ -108,6 +140,137 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: query_id
+        description: | 
+          {{ doc("snowflake_column_usage__query_id") }}
+
+      - name: user_name
+        description: | 
+          {{ doc("snowflake_column_usage__user_name") }}
+
+      - name: query_start_time
+        description: | 
+          {{ doc("snowflake_column_usage__query_start_time") }}
+
+      - name: reference
+        description: | 
+          {{ doc("snowflake_column_usage__reference") }}
+
+      - name: db
+        description: | 
+          {{ doc("snowflake_column_usage__db") }}
+
+      - name: table_schema
+        description: | 
+          {{ doc("snowflake_column_usage__table_schema") }}
+
+      - name: table_name
+        description: | 
+          {{ doc("snowflake_column_usage__table_name") }}
+
+      - name: column_name
+        description: | 
+          {{ doc("snowflake_column_usage__column_name") }}
+
+      - name: is_sensitive
+        description: | 
+          {{ doc("snowflake_column_usage__is_sensitive") }}
+
+
+  - name: snowflake_sensitive_table_usage
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+      
+      Mart table containing Snowflake query history at granularity of table, user, and day. Only includes tables labeled sensitive.
+      Tables are labeled sensitive when at least one of their columns is labeled sensitive at the Postgres layer.
+
+    columns:
+
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+      - name: query_id
+        description: | 
+          {{ doc("snowflake_column_usage__query_id") }}
+
+      - name: user_name
+        description: | 
+          {{ doc("snowflake_column_usage__user_name") }}
+
+      - name: query_start_time
+        description: | 
+          {{ doc("snowflake_column_usage__query_start_time") }}
+
+      - name: reference
+        description: | 
+          {{ doc("snowflake_column_usage__reference") }}
+
+      - name: db
+        description: | 
+          {{ doc("snowflake_column_usage__db") }}
+
+      - name: table_schema
+        description: | 
+          {{ doc("snowflake_column_usage__table_schema") }}
+
+      - name: table_name
+        description: | 
+          {{ doc("snowflake_column_usage__table_name") }}
+          
+
+  - name: snowflake_sensitive_column_usage
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+      
+      Mart table containing Snowflake query history at granularity of column, table, user, and day.
+      Only includes columns labeled sensitive at the Postgres layer.
+
+    columns:
+
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+      - name: query_id
+        description: | 
+          {{ doc("snowflake_column_usage__query_id") }}
+
+      - name: user_name
+        description: | 
+          {{ doc("snowflake_column_usage__user_name") }}
+
+      - name: query_start_time
+        description: | 
+          {{ doc("snowflake_column_usage__query_start_time") }}
+
+      - name: reference
+        description: | 
+          {{ doc("snowflake_column_usage__reference") }}
+
+      - name: db
+        description: | 
+          {{ doc("snowflake_column_usage__db") }}
+
+      - name: table_schema
+        description: | 
+          {{ doc("snowflake_column_usage__table_schema") }}
+
+      - name: table_name
+        description: | 
+          {{ doc("snowflake_column_usage__table_name") }}
+
+      - name: column_name
+        description: | 
+          {{ doc("snowflake_column_usage__column_name") }}
+      
 
   - name: dbt_project_evaluator_warnings
     description:  |

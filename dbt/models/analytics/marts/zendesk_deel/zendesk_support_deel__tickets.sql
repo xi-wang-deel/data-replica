@@ -136,10 +136,10 @@ zd_all_metrics_events as (
             as first_reply_time_breached_at,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end)
             as next_reply_time_breached_at,
-        max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_name end) as agent_work_time_sla_name,
-        max(case when metric = 'requester_wait_time' and sla_breached_at is not null then sla_name end) as requester_wait_time_sla_name,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
+        max(case when metric = 'agent_work_time' then sla_name end) as agent_work_time_sla_name,
+        max(case when metric = 'requester_wait_time' then sla_name end) as requester_wait_time_sla_name,
+        max(case when metric = 'reply_time' and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
+        max(case when metric = 'reply_time' and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
         max(case when metric = 'agent_work_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as total_minutes_agent_work_time,
         max(case when metric = 'requester_wait_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
             as total_minutes_requester_wait_time,

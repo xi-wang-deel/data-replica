@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equipment_events
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Miguel Saraiva, Extra Team
+      
+      Staging model for provided equipment events. These are provided equipments by client that are not hofy.
+
+    columns:
+      - name: equipment_contract_id
+        description: |
+          {{ doc("stg_deel_public__equipment_events__equipment_contract_id") }}
+
+      - name: equipment_event_id
+        description: |
+          {{ doc("stg_deel_public__equipment_events__equipment_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: equipment_id
+        description: |
+          {{ doc("stg_deel_public__equipment_events__equipment_id") }}
+
+      - name: equipment_usage_id
+        description: |
+          {{ doc("stg_deel_public__equipment_events__equipment_usage_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equipment_events__public_id") }}
+
+      - name: requester_profile_id
+        description: |
+          {{ doc("stg_deel_public__equipment_events__requester_profile_id") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__equipment_events__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equipment_events__created_at") }}
+

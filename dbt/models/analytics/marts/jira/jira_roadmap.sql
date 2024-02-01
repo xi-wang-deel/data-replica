@@ -99,6 +99,7 @@ from
                 or lower(multi_epic.value) like '%q2_2023%'
                 or lower(multi_epic.value) like '%q3_2023%'
                 or lower(multi_epic.value) like '%q4_2023%'
+                or lower(multi_epic.value) like '%q1_2024%'
             )
             and multi_epic.is_active ilike '%true%'
     left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_issue

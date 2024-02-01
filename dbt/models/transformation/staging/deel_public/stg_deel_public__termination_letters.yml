@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_public__termination_letters
+    description: |
+      Data Owner: First Last, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Rafael Henrique
+      
+      Staging table for the termination letters offboarding product
+
+    columns:
+      - name: file_id
+        description: |
+          {{ doc("stg_deel_public__termination_letters__file_id") }}
+
+      - name: termination_letter_id
+        description: |
+          {{ doc("stg_deel_public__termination_letters__termination_letter_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: cancel_signature_reason
+        description: |
+          {{ doc("stg_deel_public__termination_letters__cancel_signature_reason") }}
+
+      - name: signature_requirement_type
+        description: |
+          {{ doc("stg_deel_public__termination_letters__signature_requirement_type") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public__termination_letters__client_signed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__termination_letters__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__termination_letters__updated_at") }}
+
+      - name: worker_signed_at
+        description: |
+          {{ doc("stg_deel_public__termination_letters__worker_signed_at") }}

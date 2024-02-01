@@ -32,6 +32,7 @@ with withdrawals as (
         country,
         currency,
         settlement_currency,
+        beneficiary_name,
         settlement_amount,
         revenue,
         skip_fees,
@@ -101,7 +102,7 @@ joined_decorated as (
         p.provider as payment_provider,
         t.currency as transaction_currency,
         iff((w.used_psp = 'coinbase' or w.payment_method = 'coinbase'), w.currency, t.currency) as transaction_currency_with_crypto,
-        iff(t.currency in ('USD', 'USDC'), 1, ifnull(w.rates['rates'][t.currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
+        iff(t.currency in ('USD', 'USDC'), 1, coalesce(w.rates['rates'][t.currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
         {{ generate_custom_payment_method_name() }} as custom_payment_method,
 
         -- Numerics
@@ -114,14 +115,15 @@ joined_decorated as (
     from
         withdrawals as w
         left join transactions as t
-            on t.transaction_id = w.transaction_id
+            on w.transaction_id = t.transaction_id
         left join conversion as c
-            on c.to_currency = t.currency
-            and c.conversion_date = t.created_at::date
+            on
+                t.currency = c.to_currency
+                and t.created_at::date = c.conversion_date
         left join first_cancelled_or_failed_updated_at as fco
-            on fco.withdrawal_id = w.withdrawal_id
+            on w.withdrawal_id = fco.withdrawal_id
         left join first_paid_at as fpa
-            on fpa.withdrawal_id = w.withdrawal_id
+            on w.withdrawal_id = fpa.withdrawal_id
         left join payments as p
             on w.transaction_id = p.transaction_id
     where {{ filter_out_test_data(profile_id_field = 't.profile_id') }}
@@ -176,6 +178,7 @@ final as (
         j.country,
         j.currency,
         j.settlement_currency,
+        j.beneficiary_name,
         j.payment_provider,
         j.transaction_currency,
         j.transaction_currency_with_crypto,
@@ -206,9 +209,9 @@ final as (
     from
         joined_decorated as j
         left join net_new_per_withdrawer_id_provider as nnwp
-            on nnwp.withdrawal_id = j.withdrawal_id
+            on j.withdrawal_id = nnwp.withdrawal_id
         left join net_new_per_withdrawer_id_provider_currency as nnwpc
-            on nnwpc.withdrawal_id = j.withdrawal_id
+            on j.withdrawal_id = nnwpc.withdrawal_id
 )
 
 select *

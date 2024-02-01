@@ -246,6 +246,10 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
 
+      - name: beneficiary_name
+        description: |
+          {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
+
       - name: transaction_currency
         description: |
           {{ doc("stg_deel_public__transactions__currency") }}
@@ -1038,6 +1042,10 @@ models:
       - name: verification_status
         description: |
           {{ doc("stg_deel_payments__method_validations__verification_status") }}
+
+      - name: verification_score
+        description: |
+          {{ doc("stg_deel_payments__method_validations__verification_score") }}
 
       - name: validated_at
         description: |

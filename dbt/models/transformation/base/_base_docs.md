@@ -316,6 +316,10 @@ Timestamp when the invoice first was in pending status, according to frontend pl
 Profile ID of the creator
 {% enddocs %}
 
+{% docs base_organization__total_workforce %}
+Total number of employees associated with the company
+{% enddocs %}
+
 {% docs base_organization__csm_id %}
 "Vitally ID for the team member that is the account's CSM"
 {% enddocs %}

@@ -430,9 +430,21 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__loss_stage") }}
 
+        - name: partner_lead_source
+          description: |
+            {{ doc("salesforce_opportunities__partner_lead_source") }}
+
+        - name: order_form
+          description: |
+            {{ doc("salesforce_opportunities__order_form") }}
+
         - name: opportunity_lead_source
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+        - name: opportunity_lead_source_category
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_category") }}
 
         - name: total_arr_forecast
           description: |

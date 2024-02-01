@@ -10,29 +10,29 @@
 select
     --IDs
     id as equipment_id,
+    public_id,
+    organization_id,
+    created_by as client_id,
+    device_id,
 
     --Strings
     type,
+    type_other,
     model,
-    serialnumber as serial_number,
+    serial_number,
     note,
-    rejectionnote as rejection_note,
     status,
     lost_notes,
-
-    --Numerics
+    kept_notes,
 
     -- Booleans
-    modification as has_modification,
-    show_on_agreement,
+    is_serial_generated,
 
     -- Timestamps
-    createdat as created_at,
-    updatedat as updated_at,
-    deletedat as deleted_at,
-    lost_at
+    created_at,
+    updated_at,
+    lost_at,
+    kept_at
 
 from {{ source('deel_public', 'equipments') }}
 where not _fivetran_deleted and deletedat is null
-
-

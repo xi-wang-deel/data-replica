@@ -972,6 +972,13 @@ explore: profiles {
     relationship: many_to_one
     sql_on: ${profiles.users_id} = ${users.user_id} ;;
   }
+
+  join: dim_feedbacks {
+    view_label: "Feedbacks"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profiles.profile_id} = ${dim_feedbacks.profile_id} ;;
+  }
 }
 
 explore: fact_pro_rata_payments {}
@@ -1071,19 +1078,17 @@ explore: travel_insurance_activity {
 
 explore: provided_equipments {
   view_label: "» Provided Equipments"
-  join: provided_equipment_count_per_org {
-    view_label: "Average Equipment Count per Organization"
-    type:  left_outer
+  join: organizations {
+    from: dim_organization
+    type: inner
     relationship: many_to_one
-    sql_on: ${provided_equipments.organization_id} = ${provided_equipment_count_per_org.provided_equipments_organization_id} ;;
+    sql_on: ${provided_equipments.organization_id} = ${organizations.id} ;;
   }
-  join: provided_equipment_count_per_contract {
-    view_label: "Average Equipment Count per Contract"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${provided_equipments.contract_id} = ${provided_equipment_count_per_contract.provided_equipments_contract_id} ;;
+  join: fact_contracts {
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${provided_equipments.contract_id};;
   }
-
 }
 
 explore: equities {

@@ -111,6 +111,20 @@ jobs:
               sqlfluff lint ${changed_models[@]}        
           fi
 
+      - name: validate slack alert config
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
+          then
+            pip3 -q install -r orchestration/alert_yaml_lint/requirements.txt
+            python3 orchestration/alert_yaml_lint/alert_yaml_lint.py
+          else
+            echo "No changes in slack_alerts_config.yaml. Exiting..."
+          fi
+
       - name: dbt test
         env:
           PYTHONPATH: ${{ github.workspace }}/orchestration

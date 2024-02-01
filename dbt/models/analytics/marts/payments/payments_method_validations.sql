@@ -23,6 +23,7 @@ with final as (
         verification_status,
 
         -- Numerics
+        verification_score,
 
         -- Booleans
 

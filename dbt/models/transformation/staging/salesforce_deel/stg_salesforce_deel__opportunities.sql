@@ -38,6 +38,7 @@ with final as (
         loss_detail_c as loss_detail,
         competitor_detail_c as competitor_detail,
         closed_lost_competitor_list_c as competitor,
+        lead_source_category_v_2_c as opportunity_lead_source_category,
         case
             when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c != 'Inbound-Deel-Website'
                 then 'Marketing'
@@ -54,6 +55,7 @@ with final as (
         -- Booleans
         is_won,
         no_show_c as is_no_show,
+        order_form_c as order_form,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,

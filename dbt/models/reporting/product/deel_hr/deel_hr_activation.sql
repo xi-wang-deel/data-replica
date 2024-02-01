@@ -151,12 +151,18 @@ final as (
         to_number(regexp_substr(org.company_size_segment, '-(\\d+)')) * -1 as upper_bound_workers,
         cw.current_active_workers,
         case
-            when cw.current_active_workers >= upper_bound_workers then 'Likely'
-            when cw.current_active_workers >= upper_bound_workers and cw.current_active_workers >= lower_bound_workers then 'Likely'
-            when lower_bound_workers = 2000 and cw.current_active_workers > lower_bound_workers then 'Likely'
-            when cw.current_active_workers < lower_bound_workers then 'Unlikely'
-            when cw.current_active_workers >= lower_bound_workers and cw.current_active_workers < upper_bound_workers then 'Maybe'
-            when (lower_bound_workers is null and upper_bound_workers is null) or cw.current_active_workers is null then 'No data'
+            when cw.current_active_workers is not null
+                then
+                    case
+                        when cw.current_active_workers >= org.total_workforce then 'likely'
+                        when cw.current_active_workers < org.total_workforce then 'unlikely'
+                    end
+            when cw.current_active_workers >= upper_bound_workers then 'likely'
+            when cw.current_active_workers >= upper_bound_workers and cw.current_active_workers >= lower_bound_workers then 'likely'
+            when lower_bound_workers = 2000 and cw.current_active_workers > lower_bound_workers then 'likely'
+            when cw.current_active_workers < lower_bound_workers then 'unlikely'
+            when cw.current_active_workers >= lower_bound_workers and cw.current_active_workers < upper_bound_workers then 'maybe'
+            when (lower_bound_workers is null and upper_bound_workers is null) or cw.current_active_workers is null then 'no data'
         end as is_all_workforce_in_deel,
         to_date(org.deel_hr_access_status_changed_at) as dhr_enabled_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then to_date(sd.snapshot_date) end as setup_date,
@@ -190,17 +196,28 @@ final as (
 
     from
         {{ ref('dim_organization') }} as org
-        left join setup_data as sd on org.organization_id = sd.organization_id
-        left join termination_data as td on org.organization_id = td.organization_id
-        left join time_off_data as tod on org.organization_id = tod.organization_id
-        left join time_off_request_data as tord on org.organization_id = tord.organization_id
-        left join time_off_request_approved_data as torad on org.organization_id = torad.organization_id
-        left join workflow_data as wod on org.organization_id = wod.organization_id
-        left join custom_field_data as cfd on org.organization_id = cfd.organization_id
-        left join org_chart_data as ocd on org.organization_id = ocd.organization_id
-        left join current_workers as cw on org.organization_id = cw.organization_id
-        left join mass_upload_data as mud on org.organization_id = mud.organization_id
-        left join new_existing_client_flag as flag on org.organization_id = flag.organization_id
+        left join setup_data as sd
+            on org.organization_id = sd.organization_id
+        left join termination_data as td
+            on org.organization_id = td.organization_id
+        left join time_off_data as tod
+            on org.organization_id = tod.organization_id
+        left join time_off_request_data as tord
+            on org.organization_id = tord.organization_id
+        left join time_off_request_approved_data as torad
+            on org.organization_id = torad.organization_id
+        left join workflow_data as wod
+            on org.organization_id = wod.organization_id
+        left join custom_field_data as cfd
+            on org.organization_id = cfd.organization_id
+        left join org_chart_data as ocd
+            on org.organization_id = ocd.organization_id
+        left join current_workers as cw
+            on org.organization_id = cw.organization_id
+        left join mass_upload_data as mud
+            on org.organization_id = mud.organization_id
+        left join new_existing_client_flag as flag
+            on org.organization_id = flag.organization_id
     where org.deel_hr_enabled
 )
 

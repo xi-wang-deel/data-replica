@@ -3660,7 +3660,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.termination_desired_end_date ;;
+    sql: ${TABLE}.requested_termination_timezone ;;
     description: ""
   }
 
@@ -3708,7 +3708,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.termination_created_at ;;
+    sql: ${TABLE}.termination_requested_at ;;
     description: ""
   }
 
@@ -4001,7 +4001,7 @@ view: dim_eor_contracts {
   dimension: termination_current_statuses_array {
     group_label: "Termination details"
     type: string
-    sql: ${TABLE}.termination_current_statuses_array ;;
+    sql: ${TABLE}.termination_current_statuses_array::text ;;
     description: ""
   }
 

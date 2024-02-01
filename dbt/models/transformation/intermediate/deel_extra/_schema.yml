@@ -425,3 +425,124 @@ models:
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 
 
+  - name: int_provided_equipments
+    description:  |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Miguel Saraiva, Extra Team
+      
+      Int model for details of the provided equipments by the clients. These are equipments that are not hofy.
+
+    columns:
+      - name: equipment_id
+        description: |
+          {{ doc("deel_public_equipments__equipment_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_equipments__public_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_equipments__organization_id") }}
+
+      - name: client_id
+        description: |
+          {{ doc("deel_public_equipments__client_id") }}          
+
+      - name: device_id
+        description: |
+          {{ doc("deel_public_equipments__device_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__contract_id") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_equipments__type") }}
+
+      - name: model
+        description: |
+          {{ doc("deel_public_equipments__model") }}
+
+      - name: serial_number
+        description: |
+          {{ doc("deel_public_equipments__serial_number") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_public_equipments__note") }}
+
+      - name: type_other
+        description: |
+          {{ doc("deel_public_equipments__type_other") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_equipments__status") }}
+
+      - name: lost_notes
+        description: |
+          {{ doc("deel_public_equipments__lost_notes") }}
+
+      - name: kept_notes
+        description: |
+          {{ doc("deel_public_equipments__kept_notes") }}
+
+      - name: is_serial_generated
+        description: |
+          {{ doc("deel_public_equipments__is_serial_generated") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_equipments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_equipments__updated_at") }}
+
+      - name: kept_at
+        description: |
+          {{ doc("deel_public_equipments__kept_at") }}
+
+      - name: lost_at
+        description: |
+          {{ doc("deel_public_equipments__lost_at") }}
+
+      - name: is_modification
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__is_modification") }}          
+
+      - name: equipment_usage_status
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__status") }}
+
+      - name: equipment_usage_created_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__created_at") }}
+
+      - name: equipment_contract_status
+        description: |
+          {{ doc("deel_public_equipment_contracts__status") }}
+
+      - name: equipment_contract_created_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__created_at") }}
+
+      - name: equipment_contract_effective_date
+        description: |
+          {{ doc("deel_public_equipment_contracts__effective_date") }}
+
+      - name: is_provided_equipment_active
+        description: |
+          {{ doc("int_provided_equipments__is_provided_equipment_active") }}
+
+
+
+

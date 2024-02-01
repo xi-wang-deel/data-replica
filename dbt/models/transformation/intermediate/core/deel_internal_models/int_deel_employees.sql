@@ -91,13 +91,18 @@ final as ( -- joins together all tables with Deel Org chart as the spine
                 'Payroll Admin',
                 'Payroll Associate',
                 'Payroll Expert',
+                'Payroll Specialist',
                 'Payroll Manager',
                 'Payroll Manager, US',
                 'Payroll Senior Associate',
                 'Regional Manager, Payroll Operations',
                 'Senior Payroll Associate',
                 'Senior Payroll Expert',
-                'Team Lead, Payroll Operations'
+                'Team Lead, Payroll Operations',
+                'Senior Payroll Executive',
+                'Senior Executive, Payroll Services',
+                'Senior Regional Operation Manager',
+                'Team Leader - Payroll Services'
             )
         ) as is_prm
 

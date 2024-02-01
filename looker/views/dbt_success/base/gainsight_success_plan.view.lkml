@@ -87,7 +87,7 @@ view: gainsight_success_plan {
     group_label: "Success Plan Dimensions"
     type: string
     sql: ${TABLE}.entity_id ;;
-    description: "Entity number"
+    description: "Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc"
   }
 
   dimension: success_plan_name {
@@ -141,6 +141,13 @@ view: gainsight_success_plan {
       label: "Link to Success Plan"
       url: "{{ value }}"
     }
+  }
+
+  dimension: prmpim_email {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.prmpim_email ;;
+    description: "Email for the Payroll Manager or Payroll Implementation Manager"
   }
 
   dimension: closed_won_objective_count {
@@ -218,6 +225,20 @@ view: gainsight_success_plan {
     type: number
     sql: ${TABLE}.employees_onboarded_shield ;;
     description: "Number of Shields onboarded"
+  }
+
+  dimension: employees_onboarded_usp {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_usp ;;
+    description: "Number of USPs onboarded"
+  }
+
+  dimension: employees_onboarded_peo {
+    group_label: "Success Plan Count Dimensions"
+    type: number
+    sql: ${TABLE}.employees_onboarded_peo ;;
+    description: "Number of PEOs onboarded"
   }
 
   dimension: percent_complete {

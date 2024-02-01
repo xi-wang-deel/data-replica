@@ -962,6 +962,12 @@ models:
         description: |
           {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
 
+      - name: mapping_key
+        description: 'Mapping key used to relabel churn reasons based on a seed file for broken churn reasons'
+        tests:
+          - not_null:
+              config:
+                severity: warn
 
   - name: int_gainsight_churn_reasons
     description: |
