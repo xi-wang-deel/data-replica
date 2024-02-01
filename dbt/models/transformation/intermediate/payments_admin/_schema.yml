@@ -243,3 +243,7 @@ models:
       - name: debtor_details
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__debtor_details") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_payment_requests__payroll_event_id") }}
