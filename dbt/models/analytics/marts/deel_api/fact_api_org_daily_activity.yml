@@ -73,5 +73,8 @@ models:
       - name: is_org_monthly_using_gp_endpoint
         description: '{{ doc("fact_api_org_daily_activity__is_org_monthly_using_gp_endpoint") }}'
 
-      - name: count_distinct_worker_id
-        description: '{{ doc("fact_api_org_daily_activity__count_distinct_worker_id") }}'
+      - name: count_monthly_distinct_worker_id
+        description: '{{ doc("fact_api_org_daily_activity__count_monthly_distinct_worker_id") }}'
+
+      - name: count_monthly_distinct_gp_worker_id
+        description: '{{ doc("fact_api_org_daily_activity__count_monthly_distinct_gp_worker_id") }}'
