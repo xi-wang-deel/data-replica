@@ -15,9 +15,9 @@ with ingest as (
         regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id
     from {{ ref('int_datadog_external_api_logs') }}
 
-    ),
+),
 
-    final as (
+final as (
     select
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
@@ -36,7 +36,9 @@ with ingest as (
 
         --count worker id
         count(count(distinct worker_id)) over (partition by activity_month, organization_id) as count_monthly_distinct_worker_id,
-        count(count(distinct case when resource = 'gp' then worker_id end)) over (partition by activity_month, organization_id) as count_monthly_distinct_gp_worker_id,
+        count(count(distinct case when resource = 'gp' then worker_id end))
+            over (partition by activity_month, organization_id)
+            as count_monthly_distinct_gp_worker_id,
 
         --GP api specific
         sum(case when resource = 'gp' then count_post + count_patch + count_delete + count_put end)
