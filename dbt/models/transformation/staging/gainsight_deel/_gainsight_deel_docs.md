@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 # stg_gainsight_deel__call_to_action
 
 {% docs stg_gainsight_deel__call_to_action__company_id %}
@@ -266,6 +258,10 @@ The Deel organization ID extracted from the GS company
 
 {% docs stg_gainsight_deel__company__sf_account_id %}
 Salesforce Account ID associated with the GS company
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__total_workforce %}
+Total number of employees associated with the GS company
 {% enddocs %}
 
 {% docs stg_gainsight_deel__company__organization_name %}
@@ -557,7 +553,7 @@ GS status ID associated with the success plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__entity_id %}
-Entity number
+Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_id %}
@@ -566,6 +562,14 @@ GS unique ID for the success plan object
 
 {% docs stg_gainsight_deel__success_plan__success_plan_type_id %}
 GS type ID for the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__success_plan_url %}
+Link to Success Plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__prmpim_email %}
+Email for the Payroll Manager or Payroll Implementation Manager
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__closed_lost_objective_count %}
@@ -598,6 +602,14 @@ Number of ICs onboarded
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_shield %}
 Number of Shields onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_peo %}
+Number of PEOs onboarded
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarded_usp %}
+Number of USPs onboarded
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__percent_complete %}

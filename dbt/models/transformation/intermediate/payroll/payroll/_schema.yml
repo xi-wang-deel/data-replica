@@ -422,3 +422,68 @@ models:
       - name: work_cycle_start_date
         description: |
           {{ doc("stg_deel_public__payroll_packages__work_cycle_start_date") }}
+
+  - name: int_deel_master_country_teams
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None 
+        
+        Countries and regions assigned to PRMs and CFMs.
+        Ingestion of this sheet,: https://docs.google.com/spreadsheets/d/1dHyK27O00j3x7PDtr4aVYgJ2gGRRvRl_IYgAek2PWvc/edit#gid=0
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_master_country_teams__unique_key") }}
+        test:
+          - not_null
+          - unique
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("int_deel_master_country_teams__deel_profile_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_deel_master_country_teams__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_master_country_teams__country_name") }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc("int_deel_master_country_teams__deel_work_email") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_deel_master_country_teams__is_active_now") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("int_deel_master_country_teams__manager_type") }}
+
+      - name: name
+        description: |
+          {{ doc("int_deel_master_country_teams__name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_master_country_teams__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_deel_master_country_teams__sub_region") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("int_deel_master_country_teams__data_ingested_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("int_deel_master_country_teams__end_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("int_deel_master_country_teams__start_date") }}

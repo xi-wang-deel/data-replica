@@ -71,7 +71,8 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     org_status: org_status,
     country: country,
     deel_hr_enabled: is_deel_hr_enabled,
-    role: role,
+    role: org_role_latest,
+    team_role: team_role_latest
     onboarding_status: onboarding_status,
     num_active_contractor_contracts: num_active_contractor_contracts,
     num_active_employee_contracts: num_active_employee_contracts,

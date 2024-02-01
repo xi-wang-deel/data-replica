@@ -672,6 +672,10 @@ models:
         description: |
           {{ doc("base_organization__creator_profile_id") }}
 
+      - name: total_workforce
+        description: |
+          {{ doc("base_organization__total_workforce") }}
+
       - name: csm_id
         description: |
           {{ doc("base_organization__csm_id") }}

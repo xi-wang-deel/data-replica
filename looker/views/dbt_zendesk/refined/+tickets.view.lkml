@@ -131,6 +131,13 @@ view: +tickets {
     description: "Custom calculation to get the time between current date & last status update"
   }
 
+  measure: days_since_last_updated {
+    type: number
+    sql: datediff(hour, max(${last_updated_time}), current_timestamp())/24;;
+    value_format: "0.0"
+    description: "Custom calculation to get the time between current date & last status update"
+  }
+
 
   dimension: hs_since_handoff{
     type: number
