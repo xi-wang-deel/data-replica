@@ -13,6 +13,9 @@ jobs:
     env:
       GITHUB_PULL_REQUEST: ${{ github.event.number }}
       SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ${{ github.workspace }}/airflow/dags/dbt/rsa_dbt_enc_key.p8
+      SNOWFLAKE_ANALYTICS_DB: ANALYTICS
+      SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
+      SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -65,10 +68,7 @@ jobs:
           dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           dbt docs generate --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-        env:
-          SNOWFLAKE_ANALYTICS_DB: ANALYTICS
-          SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
-          SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
+          
       - name: dbt seed
         run: |
           export PYTHONPATH=./orchestration
