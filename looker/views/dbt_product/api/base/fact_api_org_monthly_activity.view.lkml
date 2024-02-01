@@ -78,6 +78,13 @@ view: fact_api_org_monthly_activity {
     description: "Organization that has is_org_actively_using_api OR is_org_subscribed_to_webhook"
   }
 
+  dimension: is_org_monthly_using_gp_endpoint {
+    type: yesno
+    sql: ${TABLE}.is_org_monthly_using_gp_endpoint ;;
+    description: "Flag whether the organization has actively used GP endpoint in a given month.
+    Active usage implies that organization making at least 1 post, patch, put or delete gp request or 4 get gp request in a given month."
+  }
+
 #}
 
 ##################
@@ -111,6 +118,13 @@ view: fact_api_org_monthly_activity {
     filters: [is_api_adopted: "yes"]
     sql: ${organization_id} ;;
     description: "count of organizations that are either actively using API or subscribed to webhook"
+  }
+
+  measure: count_gp_endpoint_using_organization {
+    type: count_distinct
+    filters: [is_org_monthly_using_gp_endpoint: "yes"]
+    sql: ${organization_id} ;;
+    description: "count of organizations that are using gp endpoints"
   }
 #}
 
