@@ -8,7 +8,16 @@
 ) }}
 
 -- active orgs using API per day
-with final as (
+with ingest as (
+
+    select
+        *,
+        regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id
+    from {{ ref('int_datadog_external_api_logs') }}
+
+),
+
+final as (
     select
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
@@ -26,7 +35,10 @@ with final as (
         iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >= 4, true, false) as is_org_monthly_active,
 
         --count worker id
-        count(distinct regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1)) as count_distinct_worker_id,
+        count(count(distinct worker_id)) over (partition by activity_month, organization_id) as count_monthly_distinct_worker_id,
+        count(count(distinct case when resource = 'gp' then worker_id end))
+            over (partition by activity_month, organization_id)
+            as count_monthly_distinct_gp_worker_id,
 
         --GP api specific
         sum(case when resource = 'gp' then count_post + count_patch + count_delete + count_put end)
@@ -43,7 +55,7 @@ with final as (
 
         array_size(array_unique_agg(resource) over (partition by activity_month, organization_id)) as monthly_unique_resource_used_count
 
-    from {{ ref('int_datadog_external_api_logs') }}
+    from ingest
     where
         is_success = true
         and method in ('post', 'patch', 'delete', 'put', 'get')
@@ -63,7 +75,8 @@ select
     org_monthly_write_counts,
     org_monthly_get_counts,
     is_org_monthly_active,
-    count_distinct_worker_id,
+    count_monthly_distinct_worker_id,
+    count_monthly_distinct_gp_worker_id,
     org_monthly_gp_write_counts,
     org_monthly_gp_get_counts,
     is_org_monthly_using_gp_endpoint,
