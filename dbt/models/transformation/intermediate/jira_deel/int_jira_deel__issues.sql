@@ -74,7 +74,8 @@
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
                             'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193',
-                            'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292', 'customfield_14400') %}
+                            'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292', 'customfield_14400',
+                              'customfield_12435') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
