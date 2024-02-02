@@ -171,9 +171,8 @@ ticket_sentiment_indicator as (
 ),
 
 api_usage as (
-    select distinct try_cast(organization_id as integer) as organization_id
+    select distinct organization_id
     from {{ ref('int_datadog_external_api_logs') }}
-    where organization_id is not null
 ),
 
 tier_four_release_tag as (

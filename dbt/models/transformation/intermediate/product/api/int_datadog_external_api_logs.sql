@@ -80,3 +80,4 @@ final as (
 
 select *
 from final
+where try_to_number(organization_id) is not null  -- api data has org ids as non-integer, add filter to avoid broken joins downstream
