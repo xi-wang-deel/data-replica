@@ -1366,6 +1366,13 @@ explore: organization {
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
 
+  join: contract_terminations {
+    from: contract_terminations
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contracts.contract_id} = ${contract_terminations.contract_id} ;;
+  }
+
   join: dim_legal_entity {
     from: dim_legal_entity
     type: left_outer

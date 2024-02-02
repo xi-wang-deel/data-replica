@@ -121,6 +121,18 @@ view: rpt_platform_product_adoption {
     description: "Rolling sum of activated termination reasons"
   }
 
+  dimension: num_termination_letters {
+    type: number
+    sql: ${TABLE}.num_termination_letters ;;
+    description: "Number of activated termination letters in that month"
+  }
+
+  dimension: total_termination_letters {
+    type: number
+    sql: ${TABLE}.total_termination_letters ;;
+    description: "Rolling sum of activated termination letters"
+  }
+
 #}
 
 ##################

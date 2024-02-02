@@ -68,6 +68,13 @@ view: +rpt_platform_product_adoption {
     description: "Organizations that have created at least 1 termination reason in its live at Deel"
   }
 
+  measure: organizations_termination_letters_active {
+    type: count_distinct
+    sql: case when ${total_termination_letters} > 0 then  ${organization_id} end;;
+    drill_fields: [detail*]
+    description: "Organizations that have created at least 1 termination letter in its live at Deel"
+  }
+
   measure: activated_background_checks {
     type: sum
     sql: ${num_background_checks} ;;
@@ -118,13 +125,25 @@ view: +rpt_platform_product_adoption {
 
   measure: activated_termination_reasons {
     type: sum
-    sql: ${num_custom_documents} ;;
+    sql: ${num_termination_reasons} ;;
     drill_fields: [detail*]
   }
 
   measure: rolling_total_termination_reasons {
     type: sum
-    sql: ${total_custom_documents} ;;
+    sql: ${total_termination_reasons} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: activated_termination_letters {
+    type: sum
+    sql: ${num_termination_letters} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: rolling_total_termination_letters {
+    type: sum
+    sql: ${total_termination_letters} ;;
     drill_fields: [detail*]
   }
 
@@ -144,21 +163,28 @@ view: +rpt_platform_product_adoption {
 
   measure: sv_files_adoption_rate {
     type: number
-    sql: ${organizations_registration_submissions_active} / ${number_organizations} ;;
+    sql: ${organizations_sv_files_active} / ${number_organizations} ;;
     drill_fields: [detail*]
     value_format_name: percent_2
   }
 
   measure: custom_documents_adoption_rate {
     type: number
-    sql: ${organizations_registration_submissions_active} / ${number_organizations} ;;
+    sql: ${organizations_custom_documents_active} / ${number_organizations} ;;
     drill_fields: [detail*]
     value_format_name: percent_2
   }
 
   measure: termination_reasons_adoption_rate {
     type: number
-    sql: ${organizations_registration_submissions_active} / ${number_organizations} ;;
+    sql: ${organizations_termination_reasons_active} / ${number_organizations} ;;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
+
+  measure: termination_letters_adoption_rate {
+    type: number
+    sql: ${organizations_termination_letters_active} / ${number_organizations} ;;
     drill_fields: [detail*]
     value_format_name: percent_2
   }
