@@ -530,7 +530,7 @@ view: dim_eor_contracts {
 
   dimension: eor_early_invoice_currency {
     description: "Currency enabled for Early invoicing in EOR clients"
-    type: number
+    type: string
     sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
   }
 
@@ -4089,6 +4089,12 @@ view: dim_eor_contracts {
   dimension: health_allowance {
     type: string
     sql: ${TABLE}.health_allowance ;;
+    description: ""
+  }
+
+  dimension: health_insurance_plan_status {
+    type: string
+    sql: ${TABLE}.health_insurance_plan_status ;;
     description: ""
   }
 

@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payout_requests
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This staging file is for preparing the payout_requests data for downstream data modeling
+
+    columns:
+      - name: payout_request_id
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__payout_request_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__contract_oid") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__employee_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__payout_package_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__payroll_event_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__third_party_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__amount") }}
+
+      - name: bank_reference
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__bank_reference") }}
+
+      - name: counterparty_name
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__counterparty_name") }}
+
+      - name: payroll_event_end
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__payroll_event_end") }}
+
+      - name: payroll_event_start
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__payroll_event_start") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__due_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__updated_at") }}

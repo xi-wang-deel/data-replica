@@ -66,6 +66,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."IS_PAYROLL_ENTITY_ACTIVE" ;;
   }
 
+  dimension: has_pricing_set {
+    group_label: "Entity Information"
+    description: "Boolean flag to identify if entity has set up pricing"
+    type: yesno
+    sql: ${TABLE}."HAS_PRICING_SET" ;;
+  }
+
   dimension: is_deactivated_entity {
     group_label: "Entity Information"
     description: "Boolean flag from payroll settings table if an entity has a deactivated at timestamp"

@@ -280,18 +280,6 @@ models:
       - name: avg_6month_saas_revenue
         description: "The average saas revenue generated in the last 6 completed months"
 
-      - name: count_3_month_jira_esc
-        description: "The number of Jira escalation tickets raised by that organisation in the past 3 completed months"
-
-      - name: count_3_month_jira_feedback
-        description: "The number of Jira feedback tickets raised by that organisation in the past 3 completed months"
-
-      - name: count_4_month_jira_esc
-        description: "The number of Jira escalation tickets raised by that organisation in the past 4 completed months"
-
-      - name: count_4_month_jira_feedback
-        description: "The number of Jira feedback tickets raised by that organisation in the past 4 completed months"
-
       - name: count_5_month_jira_esc
         description: "The number of Jira escalation tickets raised by that organisation in the past 5 completed months"
 
@@ -304,41 +292,6 @@ models:
       - name: count_6_month_jira_feedback
         description: "The number of Jira feedback tickets raised by that organisation in the past 6 completed months"
 
-      - name: note_3_month_category_names
-        description: "The number of category types for vitally notes raised by that organisation in the past 3 completed months e.g. Client Escalation | Contraction | Moving to own entity"
-
-      - name: note_3_month_subjects
-        description: "The detail within the vitally notes raised by that organisation in the past 3 completed months explaining the org's requested termination"
-
-      - name: note_3_month_descriptions
-        description: "Further detail within the vitally note raised by that organisation in the past 3 completed months explaining the org's  requested termination"
-
-      - name: note_4_month_category_names
-        description: "The number of category types for vitally notes raised by that organisation in the past 4 completed months e.g. Client Escalation | Contraction | Moving to own entity"
-
-      - name: note_4_month_subjects
-        description: "The detail within the vitally notes raised by that organisation in the past 4 completed months explaining the org's requested termination"
-
-      - name: note_4_month_descriptions
-        description: "Further detail within the vitally note raised by that organisation in the past 4 completed months explaining the org's requested termination"
-
-      - name: note_5_month_category_names
-        description: "The number of category types for vitally notes raised by that organisation in the past 5 completed months e.g. Client Escalation | Contraction | Moving to own entity"
-
-      - name: note_5_month_subjects
-        description: "The detail within the vitally notes raised by that organisation in the past 5 completed months explaining the org's requested termination"
-
-      - name: note_5_month_descriptions
-        description: "Further detail within the vitally note raised by that organisation in the past 5 completed months explaining the org's requested termination"
-
-      - name: note_6_month_category_names
-        description: "The number of category types for vitally notes raised by that organisation in the past 6 completed months e.g. Client Escalation | Contraction | Moving to own entity"
-
-      - name: note_6_month_subjects
-        description: "The detail within the vitally notes raised by that organisation in the past 6 completed months explaining the org's requested termination"
-
-      - name: note_6_month_descriptions
-        description: "Further detail within the vitally note raised by that organisation in the past 6 completed months explaining the org's requested termination"
 
   - name: rpt_big_dot_gtm_pipeline
     description: |

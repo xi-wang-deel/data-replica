@@ -9,7 +9,7 @@ view: golden_deel {
 
 ## Owner:'MACIEJ_SZTURO' ;;
 ## Created date:10/20/23;;
-## Updated date:12/13/23;;
+## Updated date:02/01/24;;
 ## Description: This model aims to track usage of all Deel features, integrations and products.
 
 #}
@@ -319,6 +319,36 @@ view: golden_deel {
           ;;
   }
 
+  dimension: referral_made_usage_level {
+    type: string
+    group_label: "Engagement: Referrals"
+    sql: ${TABLE}.referral_made_usage_level ;;
+    description: "Usage level of referrals made - number of valid referrals made by client profile; adopted = at least 1 referral made in the last 6 months"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
+  dimension: referral_closed_usage_level {
+    type: string
+    group_label: "Engagement: Referrals"
+    sql: ${TABLE}.referral_closed_usage_level ;;
+    description: "Usage level of referrals closed - number of successfully closed referrals made by client profile; adopted = at least 1 successfully closed referral in the last 6 months"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
   dimension: workflows_threshold_definition {
     type: string
     group_label: "Feature: Workflows"
@@ -431,6 +461,20 @@ view: golden_deel {
     description: "Definition of deel AI threshold. Useful for reading historical data and checking if it changed over time."
   }
 
+  dimension: referral_made_definition {
+    type: string
+    group_label: "Engagement: Referrals"
+    sql: ${TABLE}.referral_made_definition ;;
+    description: "Definition of referral made threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: referral_closed_definition {
+    type: string
+    group_label: "Engagement: Referrals"
+    sql: ${TABLE}.referral_closed_definition ;;
+    description: "Definition of referral closed threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
   dimension: active_ic_contracts {
     type: number
     label: "Active IC contracts"
@@ -541,6 +585,22 @@ view: golden_deel {
     group_label: "Organization details"
     sql: ${TABLE}.count_entities ;;
     description: "Number of organization's entities"
+  }
+
+  dimension: count_made_referrals {
+    type: number
+    label: "Number of referrals made"
+    group_label: "Engagement: Referrals"
+    sql: ${TABLE}.count_made_referrals ;;
+    description: "Number of valid referrals made by clients"
+  }
+
+  dimension: count_closed_referrals {
+    type: number
+    label: "Number of referrals closed"
+    group_label: "Engagement: Referrals"
+    sql: ${TABLE}.count_closed_referrals ;;
+    description: "Number of valid closed referrals made by clients (deal was successful)"
   }
 
   dimension: count_active_ats_integrations {
@@ -984,6 +1044,20 @@ view: golden_deel {
     description: "1 point per Org if DEEL AI feature is adopted."
   }
 
+  dimension: points_engagement_referral_made {
+    type: number
+    group_label: "Engagement: Referrals"
+    sql:  ${TABLE}.points_engagement_referral_made ;;
+    description: "1 point per Org if referral was made in the last 6 months."
+  }
+
+  dimension: points_engagement_referral_closed {
+    type: number
+    group_label: "Engagement: Referrals"
+    sql:  ${TABLE}.points_engagement_referral_closed ;;
+    description: "1 point per Org if referral was closed successfully in the last 6 months."
+  }
+
 
   #PRODUCT POINTS
 
@@ -1066,6 +1140,13 @@ view: golden_deel {
     description: "Part of CSM scoring system - 1 active integration = 1 point; sum of points from all tracked integrations"
   }
 
+  dimension: engagement_points {
+    type: number
+    group_label: "Points - aggregated"
+    sql: ${TABLE}.engagement_points ;;
+    description: "Part of CSM scoring system - 1 engagement item = 1 point; sum of points from all engagement items"
+  }
+
   dimension: total_points {
     type: number
     group_label: "Points - aggregated"
@@ -1095,12 +1176,6 @@ view: golden_deel {
     sql: ${TABLE}.is_deel_hr_adopted ;;
     description: "Flag (T/F) indicating if Deel HR is adopted by organization. Adopted in this case mean all their workforce added to Deel."
   }
-
-  # dimension: has_deel_iq_enabled {
-  #   type: yesno
-  #   sql: ${TABLE}.has_deel_iq_enabled ;;
-  #   description: "Has Deel IQ feature enabled?"
-  # }
 
   dimension: is_golden_organization {
     type: yesno

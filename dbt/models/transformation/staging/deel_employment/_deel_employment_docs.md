@@ -263,3 +263,171 @@ Name of the chart account
 {% docs stg_deel_employment__payroll_events___fivetran_synced %}
 ""
 {% enddocs %}
+
+# stg_deel_employment__payout_request_changelogs
+
+{% docs stg_deel_employment__payout_request_changelogs__payout_request_changelogs_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__payout_request_id %}
+FK to payout request model
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__user_id %}
+User who carried out the action 
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__action %}
+Action done by user ID in the payout request
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__message %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__user_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__created_at %}
+Time when the payout request action was done
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__updated_at %}
+Last time when the payout request log record was updated
+{% enddocs %}
+
+# stg_deel_employment__payout_requests
+
+{% docs stg_deel_employment__payout_requests__contract_oid %}
+Contract OID
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__employee_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__payout_package_id %}
+FK for payout model
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__payout_request_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__payroll_event_id %}
+ID of payroll cycle
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__third_party_id %}
+Third party table reference
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__amount %}
+Amount paid in local currency
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__bank_reference %}
+First bank reference
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__counterparty_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__payroll_event_end %}
+Cycle end date
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__payroll_event_start %}
+Cycle start date
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__status %}
+Payout request last status 
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__created_at %}
+Time when the payout request record was created
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__due_date %}
+Due date of payout request
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__updated_at %}
+Last time when the payout request record was updated
+{% enddocs %}
+
+# stg_deel_employment__payout_packages
+
+{% docs stg_deel_employment__payout_packages__legal_entity_id %}
+ID of entity. FK for entity models
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__payout_package_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__payroll_event_id %}
+ID of payroll cycle. FK for payroll event models
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__s3_file_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__amount %}
+Payout package amount compound by sum of all request amount in the package in local currency
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__country %}
+Country of contract ID
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__currency %}
+Contract currency
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__is_completed %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__is_ocp %}
+"Custom boolean field. True if name has "OCP" substring.
+"
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__legal_entity_name %}
+Entity name
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__name %}
+Payout package name
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__number_of_payout_requests %}
+Number of payout request in the payout package
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__original_file_s3_key %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__payout_type %}
+Payout package type
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__created_at %}
+"When payout package is created"
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__due_date %}
+Payout package payment due date 
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__updated_at %}
+When payout package is updated lastly
+{% enddocs %}
+

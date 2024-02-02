@@ -15,7 +15,7 @@
     'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'csm_name',
     'csm_email_alias', 'csm_calendar_link', 'max_stage_name', 'max_num_eors_by_country', 'num_eors_last_30_days',
     'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'first_contract_start_date',
-    'first_shield_contractor_start_date', 'is_main_poc', 'has_active_ic', 'has_paid_invoice'] %}
+    'first_shield_contractor_start_date', 'is_main_poc', 'has_active_ic', 'has_paid_invoice', 'is_scale_control_group'] %}
 
 -- Get all rows for the last updated_at timestamp; those are the updated user+org combos we should send to Braze
 with users_organizations as (

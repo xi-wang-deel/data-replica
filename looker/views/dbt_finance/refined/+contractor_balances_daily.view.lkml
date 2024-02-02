@@ -53,6 +53,13 @@ view: +contractor_balances_daily {
     description: " ${balance_eod_usd} < 0"
     sql: ${balance_eod_usd} < 0;;
   }
+
+  dimension: is_balance_positive {
+    type: yesno
+    group_label: "Custom Dimensions"
+    description: " ${balance_eod_usd} > 0"
+    sql: ${balance_eod_usd} > 0;;
+  }
 #}
 
 #################

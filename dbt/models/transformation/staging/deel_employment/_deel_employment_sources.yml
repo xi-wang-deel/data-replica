@@ -21,3 +21,5 @@ sources:
       - name: global_ledger_reports
       - name: global_ledger_report_templates
       - name: global_ledger_chart_accounts
+      - name: payout_request_changelogs
+      - name: payout_requests

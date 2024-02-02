@@ -41,11 +41,36 @@ view: contractor_balances_daily {
     description: "Contractor profile ID"
   }
 
+  dimension: admin_link_to_profile {
+    type: string
+    sql: ${TABLE}.admin_link_to_profile ;;
+    description: "Admin url link to contractor profile"
+  }
+
+  dimension: count_balance_days_type {
+    type: string
+    sql: ${TABLE}.count_balance_days_type ;;
+    description: "Classify the daily balance in negative 30+ days, negative 0-29 days, positive 30+ days, positive 0-29 day, and zero"
+  }
+
   dimension: balance_eod_usd {
     type: number
     sql: ${TABLE}.balance_eod_usd ;;
     value_format_name: currency_value_format
     description: "Contractor balance at the end of day"
+  }
+
+  dimension: count_positives_balance_days {
+    type: number
+    sql: ${TABLE}.count_positives_balance_days ;;
+    description: "Number of days with positive balances from the first positive balance"
+  }
+
+  dimension: count_negative_balance_days {
+    type: number
+    sql: ${TABLE}.count_negative_balance_days ;;
+    value_format_name: currency_value_format
+    description: "Number of days with negative balances from the first negative balance"
   }
 
   dimension: is_deel_internal {

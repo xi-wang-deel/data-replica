@@ -1,7 +1,6 @@
 {% snapshot vitally_users_history %} --noqa: PRS
 
 {{ config(
-    tags = ['daily'],
     target_schema = 'dbt_vitally',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     unique_key = 'user_key',

@@ -9,6 +9,8 @@ include: "../views/dbt_postgres_rds/refined/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
+include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_finance/*/*.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
@@ -149,6 +151,13 @@ explore: contracts_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
   join: contract {
     from: fact_contracts
@@ -1355,6 +1364,13 @@ explore: organization {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
+  }
+
+  join: contract_terminations {
+    from: contract_terminations
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contracts.contract_id} = ${contract_terminations.contract_id} ;;
   }
 
   join: dim_legal_entity {

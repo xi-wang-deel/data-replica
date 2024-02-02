@@ -86,6 +86,14 @@ Usage level of custom fields feature - % of active workers with at least one cus
 Usage level of benefits feature - % of active contracts (EOR) with active benefits enrollment; no_adoption 0 contracts; early_adoption less than 3 contracts enrolled when active EOR contracts >= 5; adopted (at least 1 or 3) contracts enrolled when active EOR contracts (< 5 or >=5)
 {% enddocs %}
 
+{% docs int_golden_deel__referral_made_usage_level %}
+Usage level of referrals made - number of valid referrals made by client profile; adopted = at least 1 referral made in the last 6 months
+{% enddocs %}
+
+{% docs int_golden_deel__referral_closed_usage_level %}
+Usage level of referrals closed - number of successfully closed referrals made by client profile; adopted = at least 1 successfully closed referral in the last 6 months
+{% enddocs %}
+
 {% docs int_golden_deel__misclassification_assessment_usage_level %}
 Usage level of misclassification assessment feature - % of active contracts (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
 {% enddocs %}
@@ -159,6 +167,14 @@ Definition of misclassification_assessment threshold. Useful for reading histori
 Definition of Deel AI threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
+{% docs int_golden_deel__referral_made_definition %}
+Definition of referral made threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__referral_closed_definition %}
+Definition of referral closed threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
 {% docs int_golden_deel__active_ic_contracts %}
 Number of active IC contracts
 {% enddocs %}
@@ -213,6 +229,14 @@ Number of active EOR contracts with hourly reporting
 
 {% docs int_golden_deel__count_entities %}
 Number of organization's entities
+{% enddocs %}
+
+{% docs int_golden_deel__count_made_referrals %}
+Number of valid referrals made by clients
+{% enddocs %}
+
+{% docs int_golden_deel__count_closed_referrals %}
+Number of valid closed referrals made by clients (deal was successful)
 {% enddocs %}
 
 {% docs int_golden_deel__count_active_ats_integrations %}
@@ -419,6 +443,14 @@ Points granted for CSMs due to feature adoption.
 Points granted for CSMs due to feature adoption.
 {% enddocs %}
 
+{% docs int_golden_deel__points_engagement_referral_made %}
+Points granted for CSMs for referrals made.
+{% enddocs %}
+
+{% docs int_golden_deel__points_engagement_referral_closed %}
+Points granted for CSMs for referrals closed.
+{% enddocs %}
+
 {% docs int_golden_deel__points_product_gp %}
 Points granted for CSMs due to product adoption.
 {% enddocs %}
@@ -489,6 +521,10 @@ Part of CSM scoring system - 1 product active = 1 point; sum of points from all 
 
 {% docs int_golden_deel__integration_points %}
 Part of CSM scoring system - 1 active integration = 1 point; sum of points from all tracked integrations
+{% enddocs %}
+
+{% docs int_golden_deel__engagement_points %}
+Part of CSM scoring system - 1 engagement item = 1 point; sum of points from all engagement items
 {% enddocs %}
 
 {% docs int_golden_deel__total_points %}

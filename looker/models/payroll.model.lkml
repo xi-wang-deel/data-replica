@@ -674,6 +674,7 @@ explore: fact_pcc_tasks {
 
 explore: rpt_payroll_efficiency {
   label: "Core Payroll Efficiency"
+  view_label: "Core Payroll Efficiency"
   description: "Core Payroll efficiency metrics tracked on a monthly basis"
 
 }
@@ -752,5 +753,12 @@ explore: dim_eor_country_data {
   label: "EOR Country data"
   view_label: "EOR Country data"
   description: "EOR Country Data"
+
+}
+
+explore: rpt_payroll_efficiency_detail {
+  label: "Core Payroll Efficiency country detail"
+  view_label: "Core Payroll Efficiency country detail"
+  description: "Core Payroll efficiency metrics tracked by month and country"
 
 }
