@@ -1151,6 +1151,13 @@ Source: JIRA  - customfield_14174 -
 Business Owner: natalia.lukianenko@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gsc_peo_prospect_confirmation_date %}
+GSC Service Desk: Prospect Confirmation Date  - 
+label: Date when prospect confirmed they wanted to go through the underwriting process - 
+Source: JIRA  - customfield_14400 - 
+Business Owner: sebastian.johnson@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 
@@ -1840,25 +1847,50 @@ Business Owner: louis.tissot@deel.com.
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
-Business Owner: .
+Business Owner: Mikita Manichau
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_work_type %}
 Service Desk: Global Mobility Work Type -
-Source: JIRA  -customfield_13518- 
-Business Owner: .
+Source: JIRA  -customfield_14310- 
+Business Owner: Mikita Manichau
 {% enddocs %}
 
-{% docs int_jira_deel_issues__global_mobility_bug_type %}
-Service Desk: Global Mobility Bug Type -
-Source: JIRA  -customfield_13518- 
-Business Owner: .
+{% docs int_jira_deel_issues__global_mobility_work_reason %}
+Service Desk: Global Mobility Work Reason -
+Source: JIRA  -customfield_13521- 
+Business Owner: Mikita Manichau
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_ticket_category %}
 Service Desk: Global Mobility Ticket Category -
 Source: JIRA  -customfield_14202- 
 Business Owner: rosa.scheepers@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__global_mobility_team %}
+Service Desk: Global Mobility Team -
+Source: JIRA  -customfield_14308- 
+Business Owner: Mikita Manichau
+{% enddocs %}
+
+{% docs int_jira_deel_issues__global_mobility_environment %}
+Service Desk: Global Mobility Environment -
+Source: JIRA  -customfield_14309- 
+Business Owner: Mikita Manichau
+{% enddocs %}
+
+{% docs int_jira_deel_issues__is_platform_generated %}
+Service Desk: Boolean to indicate whether Jira ticket was created in the Admin platform -
+Source: JIRA  -customfield_14292- 
+Business Owner: mark.barber@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__oshd_zendesk_root_cause %}
+Service Desk: OSHD -
+Field: Zendesk Root Cause
+Source: JIRA  -customfield_12435- 
+Business Owner: ivan.ivanko@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__first_assigned_at %}
