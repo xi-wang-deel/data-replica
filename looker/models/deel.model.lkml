@@ -778,6 +778,38 @@ explore: withdrawal_notifications {
   }
 }
 
+explore: payments_method_validations {
+  join: payments_method {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payments_method.payment_method_uuid} = ${payments_method_validations.payment_method_uuid} ;;
+  }
+  join: withdrawals {
+    from: withdrawals
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payments_method_validations.payment_method_uuid} = ${withdrawals.payments_method_uuid};;
+  }
+  join: withdrawals_payments {
+    from: payments
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${withdrawals.transaction_id} = ${withdrawals_payments.client_ref};;
+  }
+  join: withdrawal_notifications {
+    from: withdrawal_notifications
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${withdrawals_payments.payment_id};;
+  }
+  join: contractor_contracts {
+    from:  fact_contracts
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${payments_method.profile_id} = ${contractor_contracts.contractor_profile_id};;
+  }
+}
+
 explore: fact_screenings {
   join: dim_profile {
     from:  dim_profile
