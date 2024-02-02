@@ -194,26 +194,6 @@ jira_base as ( -- this is the base jira data for CS fields of interest. This ret
         )
 ),
 
-jira_previous_3_months as ( -- for each org get previous 3 months worth of jira tickets data based on 1st day of current month
-    select
-        organization_id,
-        count(iff(issue_type in ('Client Escalation', 'Scale Client Escalations'), issue_id, null)) as count_3_month_jira_esc,
-        count(iff(issue_type in ('Success Ops Feedback'), issue_id, null)) as count_3_month_jira_feedback
-    from jira_base
-    where date_month between date_trunc('month', current_date()) - interval '3 Months' and date_trunc('month', current_date())
-    group by 1
-),
-
-jira_previous_4_months as ( -- for each org get previous 4 months worth of jira tickets data based on 1st day of current month
-    select
-        organization_id,
-        count(iff(issue_type in ('Client Escalation', 'Scale Client Escalations'), issue_id, null)) as count_4_month_jira_esc,
-        count(iff(issue_type in ('Success Ops Feedback'), issue_id, null)) as count_4_month_jira_feedback
-    from jira_base
-    where date_month between date_trunc('month', current_date()) - interval '4 Months' and date_trunc('month', current_date())
-    group by 1
-),
-
 jira_previous_5_months as ( -- for each org get previous 5 months worth of jira tickets data based on 1st day of current month
     select
         organization_id,
@@ -231,92 +211,6 @@ jira_previous_6_months as ( -- for each org get previous 6 months worth of jira 
         count(iff(issue_type in ('Success Ops Feedback'), issue_id, null)) as count_6_month_jira_feedback
     from jira_base
     where date_month between date_trunc('month', current_date()) - interval '6 Months' and date_trunc('month', current_date())
-    group by 1
-),
-
-vitally_notes_entity_escalation as ( -- grab Moving to own entity & Client Escalation vitally notes data per org for each 90 days,120 days,150 days, 180 days interval.
-    select
-        accounts.organization_id,
-        notes.created_at as note_created_at,
-        notes.category_id as note_category_id,
-        case
-            when notes.category_id = '0a867b59-ed1f-439a-8d1b-86f262b380a4' then 'Moving to own entity'
-            else 'Client Escalation'
-        end as note_category_name,
-        notes.subject as note_subject,
-        case
-            when notes.category_id = '0a867b59-ed1f-439a-8d1b-86f262b380a4' then notes.traits['vitally.custom.csmContext']::varchar
-            else notes.traits['vitally.custom.problemDescription']::varchar
-        end as note_description
-    from {{ ref('vitally_api_notes') }} as notes
-        left join {{ ref('vitally_accounts_api') }} as accounts
-            on notes.accountid = accounts.account_id
-    -- category id represent Moving to own entity & Client Escalation
-    where note_category_id in ('0a867b59-ed1f-439a-8d1b-86f262b380a4', 'e72cab9b-af9e-4f97-945d-81312001e299')
-),
-
-vitally_notes_contraction as ( -- grab contraction vitally notes data per org for each 90 days,120 days,150 days, 180 days interval.
-    select
-        organization_id,
-        note_created_at,
-        note_category_id,
-        note_category_name,
-        note_subject,
-        note_description
-    from {{ ref('vitally_notes_api') }}
-    -- category id represent Contraction
-    where note_category_id = 'bffe9043-761e-4ed6-bf84-37f63fd666df'
-),
-
-unioned_vitally_notes as ( -- all vitally notes for all requested categories i.e. Moving to own entity | Contraction | Client Escalation. We either use csm_context/note_description/problem_description for note_description
-    select *
-    from vitally_notes_entity_escalation
-    union all
-    select *
-    from vitally_notes_contraction
-),
-
-vitally_notes_previous_3_months as ( -- for each org get previous 3 months worth of vitally notes data based on 1st day of current month.
-    select
-        organization_id,
-        listagg(distinct note_category_name, '; ') as note_3_month_category_names,
-        listagg(distinct note_subject, '; ') as note_3_month_subjects,
-        listagg(distinct note_description, '; ') as note_3_month_descriptions
-    from unioned_vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '3 Months' and current_date()
-    group by 1
-),
-
-vitally_notes_previous_4_months as (
-    select
-        organization_id,
-        listagg(distinct note_category_name, '; ') as note_4_month_category_names,
-        listagg(distinct note_subject, '; ') as note_4_month_subjects,
-        listagg(distinct note_description, '; ') as note_4_month_descriptions
-    from unioned_vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '4 Months' and current_date()
-    group by 1
-),
-
-vitally_notes_previous_5_months as (
-    select
-        organization_id,
-        listagg(distinct note_category_name, '; ') as note_5_month_category_names,
-        listagg(distinct note_subject, '; ') as note_5_month_subjects,
-        listagg(distinct note_description, '; ') as note_5_month_descriptions
-    from unioned_vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '5 Months' and current_date()
-    group by 1
-),
-
-vitally_notes_previous_6_months as ( -- for each org get previous 6 months worth of vitally notes data based on 1st day of current month
-    select
-        organization_id,
-        listagg(distinct note_category_name, '; ') as note_6_month_category_names,
-        listagg(distinct note_subject, '; ') as note_6_month_subjects,
-        listagg(distinct note_description, '; ') as note_6_month_descriptions
-    from unioned_vitally_notes
-    where note_created_at between date_trunc('month', current_date()) - interval '6 Months' and current_date()
     group by 1
 ),
 
@@ -338,28 +232,6 @@ gainsight_activity_timeline as ( -- grab Moving to own entity & Client Escalatio
             on company.gs_company_id = activity.gs_company_id
     where
         lower(activity.type_name) in ('moving to own entity', 'client escalation', 'non-addressable contraction', 'mass termination')
-),
-
-gainsight_activity_timeline_previous_3_months as ( -- for each org get previous 3 months worth of gainsight_activity_timeline data based on 1st day of current month.
-    select
-        organization_id,
-        listagg(distinct activity_timeline_category_name, '; ') as activity_timeline_3_month_category_names,
-        listagg(distinct activity_timeline_subject, '; ') as activity_timeline_3_month_subjects,
-        listagg(distinct activity_timeline_description, '; ') as activity_timeline_3_month_descriptions
-    from gainsight_activity_timeline
-    where activity_timeline_created_at between date_trunc('month', current_date()) - interval '3 Months' and current_date()
-    group by 1
-),
-
-gainsight_activity_timeline_previous_4_months as (
-    select
-        organization_id,
-        listagg(distinct activity_timeline_category_name, '; ') as activity_timeline_4_month_category_names,
-        listagg(distinct activity_timeline_subject, '; ') as activity_timeline_4_month_subjects,
-        listagg(distinct activity_timeline_description, '; ') as activity_timeline_4_month_descriptions
-    from gainsight_activity_timeline
-    where activity_timeline_created_at between date_trunc('month', current_date()) - interval '4 Months' and current_date()
-    group by 1
 ),
 
 gainsight_activity_timeline_previous_5_months as (
@@ -413,32 +285,10 @@ final as (
         offboard.eor_management_commission,
         offboard.saas_revenue,
         offboard.avg_6month_saas_revenue,
-        jira_3.count_3_month_jira_esc,
-        jira_3.count_3_month_jira_feedback,
-        jira_4.count_4_month_jira_esc,
-        jira_4.count_4_month_jira_feedback,
         jira_5.count_5_month_jira_esc,
         jira_5.count_5_month_jira_feedback,
         jira_6.count_6_month_jira_esc,
         jira_6.count_6_month_jira_feedback,
-        coalesce(vitally_3.note_3_month_category_names, 'Empty Category') as note_3_month_category_names,
-        coalesce(vitally_3.note_3_month_subjects, 'Empty Note Subject') as note_3_month_subjects,
-        coalesce(vitally_3.note_3_month_descriptions, 'Empty Note Description') as note_3_month_descriptions,
-        coalesce(vitally_4.note_4_month_category_names, 'Empty Category') as note_4_month_category_names,
-        coalesce(vitally_4.note_4_month_subjects, 'Empty Note Subject') as note_4_month_subjects,
-        coalesce(vitally_4.note_4_month_descriptions, 'Empty Note Description') as note_4_month_descriptions,
-        coalesce(vitally_5.note_5_month_category_names, 'Empty Category') as note_5_month_category_names,
-        coalesce(vitally_5.note_5_month_subjects, 'Empty Note Subject') as note_5_month_subjects,
-        coalesce(vitally_5.note_5_month_descriptions, 'Empty Note Description') as note_5_month_descriptions,
-        coalesce(vitally_6.note_6_month_category_names, 'Empty Category') as note_6_month_category_names,
-        coalesce(vitally_6.note_6_month_subjects, 'Empty Note Subject') as note_6_month_subjects,
-        coalesce(vitally_6.note_6_month_descriptions, 'Empty Note Description') as note_6_month_descriptions,
-        coalesce(gainsight_3.activity_timeline_3_month_category_names, 'Empty Category') as activity_timeline_3_month_category_names,
-        coalesce(gainsight_3.activity_timeline_3_month_subjects, 'Empty Note Subject') as activity_timeline_3_month_subjects,
-        coalesce(gainsight_3.activity_timeline_3_month_descriptions, 'Empty Note Description') as activity_timeline_3_month_descriptions,
-        coalesce(gainsight_4.activity_timeline_4_month_category_names, 'Empty Category') as activity_timeline_4_month_category_names,
-        coalesce(gainsight_4.activity_timeline_4_month_subjects, 'Empty Note Subject') as activity_timeline_4_month_subjects,
-        coalesce(gainsight_4.activity_timeline_4_month_descriptions, 'Empty Note Description') as activity_timeline_4_month_descriptions,
         coalesce(gainsight_5.activity_timeline_5_month_category_names, 'Empty Category') as activity_timeline_5_month_category_names,
         coalesce(gainsight_5.activity_timeline_5_month_subjects, 'Empty Note Subject') as activity_timeline_5_month_subjects,
         coalesce(gainsight_5.activity_timeline_5_month_descriptions, 'Empty Note Description') as activity_timeline_5_month_descriptions,
@@ -449,26 +299,10 @@ final as (
     from ic_eor_offboarding_org_revenue as offboard
         left join organization_csm as org_csm
             on offboard.organization_id = org_csm.organization_id
-        left join jira_previous_3_months as jira_3
-            on offboard.organization_id = jira_3.organization_id
-        left join jira_previous_4_months as jira_4
-            on offboard.organization_id = jira_4.organization_id
         left join jira_previous_5_months as jira_5
             on offboard.organization_id = jira_5.organization_id
         left join jira_previous_6_months as jira_6
             on offboard.organization_id = jira_6.organization_id
-        left join vitally_notes_previous_3_months as vitally_3
-            on offboard.organization_id = vitally_3.organization_id
-        left join vitally_notes_previous_4_months as vitally_4
-            on offboard.organization_id = vitally_4.organization_id
-        left join vitally_notes_previous_5_months as vitally_5
-            on offboard.organization_id = vitally_5.organization_id
-        left join vitally_notes_previous_6_months as vitally_6
-            on offboard.organization_id = vitally_6.organization_id
-        left join gainsight_activity_timeline_previous_3_months as gainsight_3
-            on offboard.organization_id = gainsight_3.organization_id
-        left join gainsight_activity_timeline_previous_4_months as gainsight_4
-            on offboard.organization_id = gainsight_4.organization_id
         left join gainsight_activity_timeline_previous_5_months as gainsight_5
             on offboard.organization_id = gainsight_5.organization_id
         left join gainsight_activity_timeline_previous_6_months as gainsight_6
