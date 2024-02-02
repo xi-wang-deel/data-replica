@@ -46,6 +46,10 @@ models:
       -HRIS
       -PEO
 
+      Engagement:
+      -Referrals made
+      -Referrals closed
+
     columns:
 
       - name: organization_id
@@ -147,6 +151,14 @@ models:
         description: |
           {{ doc("int_golden_deel__deel_ai_usage_level") }}
 
+      - name: referral_made_usage_level
+        description: |
+          {{ doc("int_golden_deel__referral_made_usage_level") }}
+
+      - name: referral_closed_usage_level
+        description: |
+          {{ doc("int_golden_deel__referral_closed_usage_level") }}
+
       - name: workflows_threshold_definition
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
@@ -211,6 +223,14 @@ models:
         description: |
           {{ doc("int_golden_deel__deel_ai_threshold_definition") }}
 
+      - name: referral_made_definition
+        description: |
+          {{ doc("int_golden_deel__referral_made_definition") }}
+
+      - name: referral_closed_definition
+        description: |
+          {{ doc("int_golden_deel__referral_closed_definition") }}
+
       - name: active_ic_contracts
         description: |
           {{ doc("int_golden_deel__active_ic_contracts") }}
@@ -266,6 +286,14 @@ models:
       - name: count_entities
         description: |
           {{ doc("int_golden_deel__count_entities") }}
+
+      - name: count_made_referrals
+        description: |
+          {{ doc("int_golden_deel__count_made_referrals") }}
+
+      - name: count_closed_referrals
+        description: |
+          {{ doc("int_golden_deel__count_closed_referrals") }}
 
       - name: count_active_ats_integrations
         description: |
@@ -467,6 +495,14 @@ models:
         description: |
           {{ doc("int_golden_deel__points_feature_deel_ai") }}
 
+      - name: points_engagement_referral_made
+        description: |
+          {{ doc("int_golden_deel__points_engagement_referral_made") }}
+
+      - name: points_engagement_referral_closed
+        description: |
+          {{ doc("int_golden_deel__points_engagement_referral_closed") }}
+
       - name: points_product_gp
         description: |
           {{ doc("int_golden_deel__points_product_gp") }}
@@ -542,6 +578,10 @@ models:
       - name: integration_points
         description: |
           {{ doc("int_golden_deel__integration_points") }}
+
+      - name: engagement_points
+        description: |
+          {{ doc("int_golden_deel__engagement_points") }}
 
       - name: total_points
         description: |
