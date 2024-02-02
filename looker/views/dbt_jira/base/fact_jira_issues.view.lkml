@@ -1359,7 +1359,7 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.is_platform_generated ;;
     description: "Service Desk: Boolean to indicate whether Jira ticket was created in the Admin platform -
     Source: JIRA  -customfield_14292-
-    Business Owner: Javier Gismero"
+    Business Owner: mark.barber@deel.com"
   }
 
 
@@ -1797,7 +1797,7 @@ dimension_group: sla_start_timer{
     description: "GSC Service Desk: Prospect Confirmation Date  -
     Date when prospect confirmed they wanted to go through the underwriting process -
     Source: JIRA  - customfield_14400 -
-    Business Owner: Maciej Szturo"
+    Business Owner: sebastian.johnson@deel.com"
   }
 
   dimension: gsc_client_name {
