@@ -10,7 +10,7 @@
 -- active orgs using API per day
 with ingest as (
 
-    select
+    select distinct
         *,
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
