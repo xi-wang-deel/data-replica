@@ -6,6 +6,7 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
@@ -174,6 +175,14 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    fields: [dim_eor_contracts.health_plan_enrolled_at_month, dim_eor_contracts.health_insurance_plan_status, dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_revenue_details.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
 
   join: eor_contract_benefits {

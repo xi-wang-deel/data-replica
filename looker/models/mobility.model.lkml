@@ -205,6 +205,15 @@ explore:  deel_mobility_work_authorization_verifications {
     sql_on: ${fact_contracts.contract_id} = ${fact_eor_contracts.contract_id} ;;
   }
 
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    view_label: "EOR Contracts Consolidated"
+    fields: [contract_id, employment_country]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.contract_id} = ${dim_eor_contracts.contract_id} ;;
+  }
+
   join: employment_country {
     from: dim_country
     view_label: "Employment Country"

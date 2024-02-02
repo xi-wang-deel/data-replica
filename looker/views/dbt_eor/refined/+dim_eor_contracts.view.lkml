@@ -1,4 +1,7 @@
 include: "/looker/views/dbt_eor/base/dim_eor_contracts.view.lkml"
+include: "/looker/views/dbt_eor/fact_ba_benefits.view.lkml"
+include: "/looker/views/dbt_eor/i9_sections_2.view.lkml"
+
 view: +dim_eor_contracts {
 
 
@@ -256,11 +259,11 @@ view: +dim_eor_contracts {
     group_label: "Timezones"
   }
 
-  dimension: insurer_contract_status {
-    type: string
-    group_label: "EOR Insurer fields"
-    sql: ${fact_ba_benefits.provider_custom_status} ;;
-  }
+  #dimension: insurer_contract_status {
+   # type: string
+    #group_label: "EOR Insurer fields"
+    #sql: ${fact_ba_benefits.provider_custom_status} ;;
+  #}
 
   dimension: dynamic_timeframe_quote_requested {
     type: string
@@ -368,7 +371,7 @@ view: +dim_eor_contracts {
   dimension: is_i9_section_2_approved {
     group_label: "I9 dimensions - US only"
     type: yesno
-    sql: iff(${i9_sections_2.status} = 'approved', true, false) ;;
+    sql: ${TABLE}.is_i9_section_2_approved ;;
   }
 
   dimension: i9_deadline {
@@ -399,23 +402,11 @@ view: +dim_eor_contracts {
     sql: coalesce(${actual_start_date}, ${contract.effective_date_date}) ;;
   }
 
-  dimension: benefit_class {
-    type:  string
-    group_label: "EOR Insurer fields"
-    sql: concat(coalesce(${organization.legal_company_name_clean}, ''), ' - ', coalesce(split_part(${fact_ba_benefits.client_selected_plan_name}, ' ', 1), '')) ;;
-  }
-
-  dimension: benefit_end_date {
-    type:  string
-    group_label: "EOR Insurer fields"
-    sql: ${eor_benefit_end_date} ;;
-  }
-
   dimension: is_insurer_list_3_months {
     type: yesno
     group_label: "EOR Insurer fields"
     sql:  (
-          ${eor_benefit_end_date} >= current_date() - interval '3 month'
+          ${fact_ba_benefits.end_at_date} >= current_date() - interval '3 month'
           or ${contract.status} in ('in_progress', 'processing_payment')
           or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
             and ${contract_end_date} >= current_date() - interval '3 month')
@@ -430,7 +421,7 @@ view: +dim_eor_contracts {
   dimension: confirmed_end_date_dd_mm_yyyy {
     group_label: "dd-mm-yyyy"
     type: string
-    sql: concat(split_part(${eor_benefit_end_date}, '-', 3), '-', split_part(${eor_benefit_end_date}, '-', 2), '-', split_part(${eor_benefit_end_date}, '-', 1));;
+    sql: concat(split_part(${fact_ba_benefits.end_at_date}, '-', 3), '-', split_part(${fact_ba_benefits.end_at_date}, '-', 2), '-', split_part(${fact_ba_benefits.end_at_date}, '-', 1));;
   }
 
 
@@ -452,17 +443,11 @@ view: +dim_eor_contracts {
     sql: 'Yes' ;;
   }
 
-  dimension: deel_se_configured_health {
-    type:  string
-    group_label: "EOR Insurer fields"
-    sql: case when ${fact_ba_benefits.client_selected_provider_name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
-  }
-
   dimension: is_insurer_list {
     type: yesno
     group_label: "EOR Insurer fields"
     sql:  (
-          ${eor_benefit_end_date} >= current_date()
+          ${fact_ba_benefits.end_at_date} >= current_date()
           or ${contract.status} in ('in_progress', 'processing_payment')
           or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
             and ${contract_end_date} >= current_date())
@@ -558,7 +543,7 @@ view: +dim_eor_contracts {
   dimension: is_onboarding_solved {
     type: yesno
     label: "Is Onboarded"
-    sql:  case when ${employee_contract.contractor_signed_raw}  is null then false else true end;;
+    sql: ${TABLE}.is_onboarding_solved ;;
   }
 
   dimension: is_termination_solved {
@@ -604,15 +589,6 @@ view: +dim_eor_contracts {
     intervals: [day, week, month]
     sql_start: ${actual_start_date}::timestamp ;;
     sql_end: coalesce(${contract_anticipated_or_realized_end_date_date}::timestamp, current_timestamp()) ;;
-  }
-
-  dimension_group: eor_benefit_end {
-    type: time
-    timeframes: [
-      time,
-      date,
-    ]
-    sql: ${fact_ba_benefits.end_at_raw};;
   }
 
   dimension_group: dif_to_sign_sow {
@@ -967,7 +943,7 @@ view: +dim_eor_contracts {
     precision: 2
     sql: ${management_fee_usd} ;;
     drill_fields: [detail*, management_fee_usd]
-    value_format_name: currency_value_format
+    value_format_name: usd
   }
 
   measure: sum_revenue_usd {
@@ -999,14 +975,21 @@ view: +dim_eor_contracts {
     description: "Number of redlines requested "
   }
 
+  measure: quote_responded_time_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time to quote responded [minutes]"
+    sql: ${TABLE}.time_to_quote_responded_minutes ;;
+    drill_fields: [detail*]
+  }
+
   measure: quote_responded_time_p25 {
     type: percentile
     percentile: 25
     label: "p25"
     group_label: "Time to quote responded [minutes]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time})) > 0 then
-                   datediff(minute, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time}))
-              end;;
+    sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1014,9 +997,7 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median)"
     group_label: "Time to quote responded [minutes]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time})) > 0
-              then datediff(minute, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time}))
-              end;;
+    sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1025,9 +1006,7 @@ view: +dim_eor_contracts {
     percentile: 75
     label: "p75"
     group_label: "Time to quote responded [minutes]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time})) > 0 then
-                   datediff(minute, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time}))
-              end;;
+    sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1036,9 +1015,7 @@ view: +dim_eor_contracts {
     percentile: 90
     label: "p90"
     group_label: "Time to quote responded [minutes]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time})) > 0 then
-                   datediff(minute, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time}))
-              end;;
+    sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1047,9 +1024,7 @@ view: +dim_eor_contracts {
     label: "AVG"
     value_format_name: decimal_2
     group_label: "Time to quote responded [minutes]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time})) > 0 then
-                   datediff(minute, coalesce(${quote_requested_at_time},${contract.created_at_time}), coalesce(${quote_responded_at_time},${contract.contractor_signed_time}))
-              end;;
+    sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1057,30 +1032,35 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median) days"
     group_label: "Time to onboard employee [days]"
-    sql: datediff(days, ${contract.client_signed_time},${employee_contract.client_signed_time});;
+    sql: ${TABLE}.time_to_onboard_employee_days ;;
+  }
+
+  measure: time_to_onboard_employee_median {
+    type: median
+    label: "p50 (median) days"
+    group_label: "Time to onboard employee [hours]"
+    sql: ${TABLE}.time_to_onboard_employee_hours ;;
   }
 
   measure: time_to_onboard_employee_average {
     type: average
     label: "AVG hours"
     group_label: "Time to onboard employee [hours]"
-    sql: datediff(hours, ${contract.client_signed_time},${employee_contract.client_signed_time});;
+    sql: ${TABLE}.time_to_onboard_employee_hours ;;
   }
 
   measure: time_to_onboard_employee_average_days {
     type: average
     label: "AVG days"
     group_label: "Time to onboard employee [days]"
-    sql: datediff(days, ${contract.client_signed_time},${employee_contract.client_signed_time});;
+    sql: ${TABLE}.time_to_onboard_employee_days ;;
   }
 
   measure: time_quote_responded_to_client_signs_msa_median {
     type: median
     label: "p50 (median)"
     group_label: "Time from quote responded to client signs MSA [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1088,9 +1068,7 @@ view: +dim_eor_contracts {
     type: average
     label: "AVG"
     group_label: "Time from quote responded to client signs MSA [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1099,9 +1077,7 @@ view: +dim_eor_contracts {
     percentile: 10
     label: "p10"
     group_label: "Time from quote responded to client signs MSA [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1110,9 +1086,7 @@ view: +dim_eor_contracts {
     percentile: 25
     label: "p25"
     group_label: "Time from quote responded to client signs MSA [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1121,9 +1095,7 @@ view: +dim_eor_contracts {
     percentile: 75
     label: "p75"
     group_label: "Time from quote responded to client signs MSA [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1132,9 +1104,7 @@ view: +dim_eor_contracts {
     percentile: 90
     label: "p90"
     group_label: "Time from quote responded to client signs MSA [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_responded_at_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1143,7 +1113,7 @@ view: +dim_eor_contracts {
     description: "Median time (parameter selection) from the time a quote has been requested to it being sent back to the client"
     label: "Median p50"
     group_label: "Time from quote request to quote send"
-    sql: datediff({% parameter timeframe_picker %}, ${created_at_time}, ${eor_contracts_base.quote_sent_to_client_time})   ;;
+    sql: ${TABLE}.time_from_quote_request_to_quote_send_to_client_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1152,7 +1122,7 @@ view: +dim_eor_contracts {
     description: "Average time (parameter selection) from the time a quote has been requested to it being sent back to the client"
     label: "Average"
     group_label: "Time from quote request to quote send"
-    sql: datediff({% parameter timeframe_picker %}, ${created_at_time}, ${eor_contracts_base.quote_sent_to_client_time})   ;;
+    sql: ${TABLE}.time_from_quote_request_to_quote_send_to_client_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1192,9 +1162,7 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median)"
     group_label: "Time from client signs MSA to deposit paid [minutes]"
-    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
-                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
-              end;;
+    sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1202,9 +1170,7 @@ view: +dim_eor_contracts {
     type: average
     label: "AVG"
     group_label: "Time from client signs MSA to deposit paid [minutes]"
-    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
-                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
-              end;;
+    sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1213,9 +1179,7 @@ view: +dim_eor_contracts {
     percentile: 10
     label: "p10"
     group_label: "Time from client signs MSA to deposit paid [minutes]"
-    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
-                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
-              end;;
+    sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1224,9 +1188,7 @@ view: +dim_eor_contracts {
     percentile: 25
     label: "p25"
     group_label: "Time from client signs MSA to deposit paid [minutes]"
-    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
-                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
-              end;;
+    sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1235,9 +1197,7 @@ view: +dim_eor_contracts {
     percentile: 75
     label: "p75"
     group_label: "Time from client signs MSA to deposit paid [minutes]"
-    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
-                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
-              end;;
+    sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1246,9 +1206,7 @@ view: +dim_eor_contracts {
     percentile: 90
     label: "p90"
     group_label: "Time from client signs MSA to deposit paid [minutes]"
-    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
-                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
-              end;;
+    sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1256,9 +1214,7 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median)"
     group_label: "Time from employee signs EA to Deel signs EA [hours]"
-    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
-                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1266,9 +1222,7 @@ view: +dim_eor_contracts {
     type: average
     label: "AVG"
     group_label: "Time from employee signs EA to Deel signs EA [minutes]"
-    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
-                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1277,9 +1231,7 @@ view: +dim_eor_contracts {
     percentile: 10
     label: "p10"
     group_label: "Time from employee signs EA to Deel signs EA [minutes]"
-    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
-                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1288,9 +1240,7 @@ view: +dim_eor_contracts {
     percentile: 25
     label: "p25"
     group_label: "Time from employee signs EA to Deel signs EA [minutes]"
-    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
-                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1299,9 +1249,7 @@ view: +dim_eor_contracts {
     percentile: 75
     label: "p75"
     group_label: "Time from employee signs EA to Deel signs EA [minutes]"
-    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
-                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1310,9 +1258,7 @@ view: +dim_eor_contracts {
     percentile: 90
     label: "p90"
     group_label: "Time from employee signs EA to Deel signs EA [minutes]"
-    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
-                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
@@ -1320,9 +1266,7 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median) days"
     group_label: "Time from quote requested to EA signed by both parties"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
-                   datediff(day, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours  ;;
     drill_fields: [detail*]
   }
 
@@ -1330,9 +1274,7 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median) hours"
     group_label: "Time from quote requested to EA signed by both parties"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1340,9 +1282,7 @@ view: +dim_eor_contracts {
     type: average
     label: "AVG"
     group_label: "Time from quote requested to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1351,9 +1291,7 @@ view: +dim_eor_contracts {
     percentile: 10
     label: "p10"
     group_label: "Time from quote requested to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1362,9 +1300,7 @@ view: +dim_eor_contracts {
     percentile: 25
     label: "p25"
     group_label: "Time from quote requested to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1373,9 +1309,7 @@ view: +dim_eor_contracts {
     percentile: 75
     label: "p75"
     group_label: "Time from quote requested to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1384,9 +1318,7 @@ view: +dim_eor_contracts {
     percentile: 90
     label: "p90"
     group_label: "Time from quote requested to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1394,9 +1326,7 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median)"
     group_label: "Time from deposit_paid to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1404,9 +1334,7 @@ view: +dim_eor_contracts {
     type: average
     label: "AVG"
     group_label: "Time from deposit_paid to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1415,9 +1343,7 @@ view: +dim_eor_contracts {
     percentile: 10
     label: "p10"
     group_label: "Time from deposit_paid to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1426,9 +1352,7 @@ view: +dim_eor_contracts {
     percentile: 25
     label: "p25"
     group_label: "Time from deposit_paid to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1437,9 +1361,7 @@ view: +dim_eor_contracts {
     percentile: 75
     label: "p75"
     group_label: "Time from deposit_paid to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
@@ -1448,9 +1370,7 @@ view: +dim_eor_contracts {
     percentile: 90
     label: "p90"
     group_label: "Time from deposit_paid to EA signed by both parties [hours]"
-    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
-                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
-              end;;
+    sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
