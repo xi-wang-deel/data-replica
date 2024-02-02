@@ -40,7 +40,7 @@ with final as (
     where
         _fivetran_deleted = false
         and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
-        and payroll_legal_entity_id not in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730', '62505', '95920', '96121')
+        and payroll_legal_entity_id not in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730', '62505', '95920', '96121', '44091', '55062')
 
 )
 
