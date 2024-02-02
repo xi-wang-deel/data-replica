@@ -181,13 +181,15 @@ view: fact_api_org_daily_activity {
   }
 
   measure: total_monthly_unique_workers_synced {
-    type: sum
+    type: sum_distinct
+    sql_distinct_key: ${activity_date_month}||${organization_id} ;;
     sql: ${count_monthly_distinct_worker_id} ;;
     description: "Total number of unique workers synced"
   }
 
   measure: total_unique_workers_synced_via_gp_endpoints {
-    type: sum
+    type: sum_distinct
+    sql_distinct_key: ${activity_date_month}||${organization_id} ;;
     sql: ${count_monthly_distinct_gp_worker_id} ;;
     description: "Total number of unique gp workers synced"
   }
