@@ -91,7 +91,25 @@ hofy as (
     where fact_hofy.contract_id is not null
 ),
 
---todo: add provided equipment as well
+provided_equipment as (
+    select
+        fact_provided_equipment.organization_id::string as organization_id,
+        contract.contractor_profile_id::string as profile_id,
+        fact_provided_equipment.contract_id,
+        fact_provided_equipment.equipment_id::string as product_id,
+        'provided_equipment' as product_type,
+        'ongoing' as service_type,
+        coalesce(
+            current_date > fact_provided_equipment.equipment_usage_created_at and fact_provided_equipment.equipment_usage_ended_at is null, false
+        ) as is_active,
+        fact_provided_equipment.equipment_usage_created_at::timestamp_ntz as activated_at,
+        fact_provided_equipment.equipment_usage_ended_at::timestamp_ntz as deactivated_at
+    from
+        {{ ref('int_provided_equipments') }} as fact_provided_equipment
+        left join {{ ref('stg_deel_public__contract') }} as contract
+            on fact_provided_equipment.contract_id = contract.contract_id
+    where fact_provided_equipment.contract_id is not null
+),
 
 travel_insurance as (
     select
@@ -190,6 +208,11 @@ unioned_addons as (
 
     select *
     from hofy
+
+    union all
+
+    select *
+    from provided_equipment
 
     union all
 

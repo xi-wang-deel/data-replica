@@ -44,20 +44,16 @@ hofy_equipments as (
 provided_equipments as (
 
     select
-        p.equipment_contract_id as provided_equipment_id,
-        p.worker_signed_at as contractor_signed_at,
+        p.equipment_id as provided_equipment_id,
         p.type as provided_equipment_type,
-        iff(c.status in ('cancelled', 'completed', 'user_cancelled'), c.completed_at, p.completed_at) as completed_at,
+        p.equipment_usage_ended_at as provided_equipment_ended_at,
         p.contract_id as provided_equipment_contract_id,
-        p.created_at as provided_equipment_created_at,
+        p.equipment_usage_created_at as provided_equipment_created_at,
         c.contract_type as provided_equipment_contract_type,
-        t.organization_id as provided_equipment_organization_id
-    from {{ ref('stg_deel_public__equipment_contracts') }} as p
+        p.organization_id as provided_equipment_organization_id
+    from {{ ref('int_provided_equipments') }} as p
         left join {{ ref('stg_deel_public__contract') }} as c
             on p.contract_id = c.contract_id
-        left join {{ ref('base_team') }} as t
-            on c.team_id = t.team_id
-    where p.type = 'main'
 ),
 
 any_equipments as (
@@ -75,8 +71,8 @@ any_equipments as (
 
     select
         provided_equipment_id as any_equipment_id,
-        contractor_signed_at as activated_at,
-        completed_at as deactivated_at,
+        provided_equipment_created_at as activated_at,
+        provided_equipment_ended_at as deactivated_at,
         provided_equipment_contract_id as any_equipment_contract_id,
         provided_equipment_contract_type as any_equipment_contract_type,
         provided_equipment_organization_id as any_equipment_organization_id
@@ -109,20 +105,13 @@ final as (
         h.hofy_organization_id,
 
         p.provided_equipment_id,
-        p.completed_at,
-        p.contractor_signed_at,
-        p.provided_equipment_contract_id,
+        p.provided_equipment_ended_at,
         p.provided_equipment_created_at,
+        p.provided_equipment_contract_id,
         p.provided_equipment_contract_type,
         p.provided_equipment_organization_id,
-        p.provided_equipment_type,
-        case
-            when p.provided_equipment_type = 'main' and date_trunc('month', p.provided_equipment_created_at) = date_trunc('month', d.date) then true
-            when
-                p.provided_equipment_type = 'modification' and date_trunc('month', p.provided_equipment_created_at) = date_trunc('month', d.date)
-                then true
-            else false
-        end as is_provided_equipment_created_or_modified
+        p.provided_equipment_type
+
     from date_base as d
         left join any_equipments as a
             on d.date between date(a.activated_at) and coalesce(date(a.deactivated_at), current_date())
@@ -133,7 +122,7 @@ final as (
                 and a.any_equipment_contract_id = h.hofy_equipment_contract_id
         left join provided_equipments as p
             on
-                d.date between date(p.contractor_signed_at) and coalesce(date(p.completed_at), current_date())
+                d.date between date(p.provided_equipment_created_at) and coalesce(date(p.provided_equipment_ended_at), current_date())
                 and a.any_equipment_id = p.provided_equipment_id
                 and a.any_equipment_contract_id = p.provided_equipment_contract_id
 )

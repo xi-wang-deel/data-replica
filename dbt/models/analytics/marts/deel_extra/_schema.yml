@@ -107,13 +107,13 @@ models:
         description: |
           {{ doc("deel_public_equipment_contracts__equipment_contract_id") }}
 
-      - name: completed_at
+      - name: provided_equipment_ended_at
         description: |
-          {{ doc("deel_public_equipment_contracts__completed_at") }}
+          {{ doc("stg_deel_public__equipment_usages__ended_at") }}
 
-      - name: contractor_signed_at
+      - name: provided_equipment_created_at
         description: |
-          {{ doc("deel_public_equipment_contracts__contractor_signed_at") }}
+          {{ doc("stg_deel_public__equipment_usages__created_at") }}
 
       - name: provided_equipment_contract_id
         description: |
@@ -130,10 +130,6 @@ models:
       - name: provided_equipment_type
         description: |
           {{ doc("deel_public_equipment_contracts__type") }}
-
-      - name: is_provided_equipment_created_or_modified
-        description: |
-          {{ doc("int_equipment_activity__is_provided_equipment_created_or_modified") }}   
 
       - name: any_equipment_id
         description: |
