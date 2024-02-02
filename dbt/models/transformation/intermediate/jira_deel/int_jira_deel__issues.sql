@@ -1332,7 +1332,7 @@ final as ( -- final to combine all CTEs
         aifhf.is_oshd_request_related_to_zd_ticket,
         aifhf.is_oshd_related_to_gp_onboarding_hris,
         aifhf.oshd_select_type_of_ticket,
-        aifhf.is_platform_generated,
+        iff(aifhf.is_platform_generated = 'True', true, null) as is_platform_generated,
         aifhf.oshd_zendesk_root_cause,
 
         -----data_team_project
