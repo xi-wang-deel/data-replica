@@ -36,10 +36,8 @@ with final as (
     where
         true
         and _fivetran_deleted = false
+        and try_to_number(organization_id) is not null
 )
 
 select *
 from final
-
-
-
