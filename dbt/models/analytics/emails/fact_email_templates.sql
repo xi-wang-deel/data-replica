@@ -15,11 +15,10 @@ with public_templates as (
 
 final as (
     select
-        aws.template_id,
-        'aws' as template_source,
-        aws.template_created_at,
-        aws.template_name,
-        aws.subject,
+        pub.email_template_id as template_id,
+        pub.created_at,
+        pub.template_name,
+        pub.description as subject,
         pub.description,
         pub.audience,
         pub.owner_team,
@@ -27,8 +26,8 @@ final as (
         pub.delete_reason,
         aws.sendgrid_template_id
     from
-        {{ ref('stg_aws_email_templates') }} as aws
-        left join public_templates as pub
+        public_templates as pub
+        left join {{ ref('stg_aws_email_templates') }} as aws
             on pub.template_name = aws.template_name
 )
 
