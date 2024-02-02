@@ -1449,6 +1449,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__is_platform_generated") }}
 
+        - name: oshd_zendesk_root_cause
+          description: |
+            {{ doc("int_jira_deel_issues__oshd_zendesk_root_cause") }}
+
         - name: psd_quality_label_reason
           description: |
             {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}

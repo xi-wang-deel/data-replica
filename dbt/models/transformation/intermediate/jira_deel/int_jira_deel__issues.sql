@@ -668,7 +668,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13923', field_opt.field_option_name, null)) as oshd_select_type_of_ticket,
         min(iff(active_fh.field_id = 'timespent', active_fh.value, null)) as timespent_on_ticket,
         min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency,
-        min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as is_platform_generated
+        min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as is_platform_generated,
+        min(iff(active_fh.field_id = 'customfield_12435', field_opt.field_option_name, null)) as oshd_zendesk_root_cause
+
 
 
 
@@ -1230,8 +1232,6 @@ final as ( -- final to combine all CTEs
         aifhf.ec_cfm_responsible,
         aifhf.ec_kt_responsible,
         iff(aimfhf.ec_product_line_affected = '', null, aimfhf.ec_product_line_affected) as ec_product_line_affected,
-        --engineering
-        aifhf.is_platform_generated,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,
@@ -1332,6 +1332,8 @@ final as ( -- final to combine all CTEs
         aifhf.is_oshd_request_related_to_zd_ticket,
         aifhf.is_oshd_related_to_gp_onboarding_hris,
         aifhf.oshd_select_type_of_ticket,
+        aifhf.is_platform_generated,
+        aifhf.oshd_zendesk_root_cause,
 
         -----data_team_project
         aimfhf.data_action_taken,

@@ -1886,6 +1886,13 @@ Source: JIRA  -customfield_14292-
 Business Owner: mark.barber@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__oshd_zendesk_root_cause %}
+Service Desk: OSHD -
+Field: Zendesk Root Cause
+Source: JIRA  -customfield_12435- 
+Business Owner: ivan.ivanko@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_assigned_at %}
 Service Desk: First event where field_id = 'Assignee' -
 Source: JIRA  -assignee field first update from issue_field_history_fields - 
