@@ -121,6 +121,18 @@ models:
         description:  |
           {{ doc("contractor_balances_daily__profile_id") }}
 
+      - name: admin_link_to_profile
+        description:  |
+          {{ doc("contractor_balances__admin_link_to_profile") }}
+
+      - name: count_balance_days_type
+        description:  |
+          {{ doc("contractor_balances__count_balance_days_type") }}
+
+      - name: last_initial_withdrawal_currency
+        description:  |
+          {{ doc("contractor_balances_daily__last_initial_withdrawal_currency") }}          
+
       - name: balance_eod_usd
         description:  |
           {{ doc("contractor_balances_daily__balance_eod_usd") }}
@@ -131,7 +143,15 @@ models:
 
       - name: is_deel_internal
         description: |
-          {{ doc("contractor_balances__is_deel_internal") }}          
+          {{ doc("contractor_balances__is_deel_internal") }}
+
+      - name: count_positives_balance_days
+        description: |
+          {{ doc("contractor_balances_daily__count_positives_balance_days") }}
+
+      - name: count_negative_balance_days
+        description: |
+          {{ doc("contractor_balances_daily__count_negative_balance_days") }}          
 
       - name: balance_date
         description:  |

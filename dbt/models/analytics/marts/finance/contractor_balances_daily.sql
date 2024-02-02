@@ -17,8 +17,7 @@ base_balances as (
         cumulative_sum_amount_usd,
         created_at,
         date_trunc('day', created_at) as created_date,
-        is_eod_balance,
-        is_deel_internal
+        is_eod_balance
 
     from {{ ref('contractor_balances') }}
     where created_at >= '2022-01-01'
@@ -66,10 +65,9 @@ balances_eod_fix as (
         dd.date,
         last_day(dd.date) = dd.date as is_last_day_month,
         dd.profile_id,
-        base.cumulative_sum_amount_usd as balance_eod_usd,
-        base.is_deel_internal,
-        lag(balance_eod_usd) ignore nulls over (partition by dd.profile_id order by dd.date asc) as lead_balance_eod_usd,
-        coalesce(balance_eod_usd, lead_balance_eod_usd) as balance_eod_usd_fix
+        base.cumulative_sum_amount_usd,
+        lag(base.cumulative_sum_amount_usd) ignore nulls over (partition by dd.profile_id order by dd.date asc) as lead_balance_eod_usd,
+        coalesce(base.cumulative_sum_amount_usd, lead_balance_eod_usd) as balance_eod_usd
 
     from base_dates_profiles as dd
         left join base_balances as base
@@ -77,27 +75,97 @@ balances_eod_fix as (
                 dd.date = base.created_date
                 and dd.profile_id = base.profile_id
                 and base.is_eod_balance = true
-    qualify balance_eod_usd_fix is not null
-)
+    qualify balance_eod_usd is not null
+),
 
+balances_eod_count_positive_days as (
+    select
+        profile_id,
+        balance_eod_usd,
+        date as balance_date,
+        lead(balance_eod_usd) over (partition by profile_id order by balance_date asc) as lead_balance,
+        lag(balance_eod_usd) over (partition by profile_id order by balance_date asc) as lag_balance,
+
+        /*
+        lag_balance <= 0 will capture if this is the first date the contractor had a positive balance
+        */
+        iff(lag_balance <= 0 and balance_eod_usd > 0, balance_date, null) as positive_after_zero_date,
+        iff(lag_balance >= 0 and balance_eod_usd < 0, balance_date, null) as negative_after_zero_date
+
+    from balances_eod_fix
+),
+
+base_withdrawals as (
+    select distinct
+        withdrawer_profile_id as profile_id,
+        transaction_currency as last_initial_withdrawal_currency
+    from {{ ref('fact_withdrawals') }}
+    qualify max(created_at) over (partition by withdrawer_profile_id) = created_at
+),
+
+base_final as (
+    select
+        bc.balance_date,
+        bc.profile_id,
+        bc.balance_eod_usd,
+        bw.last_initial_withdrawal_currency,
+        {{ generate_admin_link('user', 'bc.profile_id') }} as admin_link_to_profile,
+        last_day(bc.balance_date) = bc.balance_date as is_last_day_month,
+        do.name = 'Deel HQ' as is_deel_internal,
+        /*
+        this will get the last date the contractor had a positive/negative balance
+        */
+        lag(bc.positive_after_zero_date) ignore nulls over (partition by bc.profile_id order by bc.balance_date asc) as positive_after_zero_date_row,
+        lag(bc.negative_after_zero_date) ignore nulls over (partition by bc.profile_id order by bc.balance_date asc) as negative_after_zero_date_row,
+
+        /*
+        If the balance is still different than zero, it will get the date it started.
+        for the first day the balance is different than zero the after_zero_date_row will show the last diff than zero date balance. For the first date, that's why this transformation is necessary, to get the first date the balance is different than zero
+        */
+        iff(bc.balance_eod_usd > 0, coalesce(bc.positive_after_zero_date, positive_after_zero_date_row), null) as positive_zero_date,
+        iff(bc.balance_eod_usd < 0, coalesce(bc.negative_after_zero_date, negative_after_zero_date_row), null) as negative_zero_date,
+
+        datediff(day, positive_zero_date, bc.balance_date) + 1 as count_positives_balance_days,
+        datediff(day, negative_zero_date, bc.balance_date) + 1 as count_negative_balance_days,
+        case
+            when count_negative_balance_days >= 30 then 'negative 30+ days'
+            when count_negative_balance_days > 0 then 'negative 0-29 days'
+            when count_positives_balance_days >= 30 or count_negative_balance_days then 'positive 30+ days'
+            when count_positives_balance_days > 0 or count_negative_balance_days then 'positive 0-29 days'
+            when count_negative_balance_days is null or count_negative_balance_days is null then 'zero'
+        end as count_balance_days_type
+
+    from balances_eod_count_positive_days as bc
+        left join analytics.dbt_postgres_rds.dim_profile as dp
+            on bc.profile_id = dp.profile_id
+        left join analytics.dbt_postgres_rds.dim_organization as do
+            on dp.last_organization_id = do.organization_id
+        left join base_withdrawals as bw
+            on bc.profile_id = bw.profile_id
+)
 
 select
     -- IDs
-    {{ dbt_utils.generate_surrogate_key(['profile_id' , 'date']) }} as contractor_balances_daily_id,
-    profile_id,
+    {{ dbt_utils.generate_surrogate_key(['profile_id' , 'balance_date']) }} as contractor_balances_daily_id,
 
     -- Strings
+    profile_id,
+    admin_link_to_profile,
+    count_balance_days_type,
+    last_initial_withdrawal_currency,
 
     -- Numerics
-    balance_eod_usd_fix as balance_eod_usd,
-    is_deel_internal,
+    balance_eod_usd,
+    count_positives_balance_days,
+    count_negative_balance_days,
 
     -- Booleans
     is_last_day_month,
+    is_deel_internal,
 
     -- Dates
-    date as balance_date
+    balance_date
 
     -- Timestamps
 
-from balances_eod_fix
+from base_final
