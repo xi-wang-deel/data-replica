@@ -22,10 +22,10 @@ with dim_date as (
     -- per parallel flag: https://deel.cloud.looker.com/explore/payroll/fact_gp_employments_activity?qid=S0ux7AF1x9ia13TVHRk0ij&origin_space=3571&toggle=vis
 gp_employments as (
     select
-        employment.employment_id,
-        employment.contract_oid,
-        employment.payroll_legal_entity_id,
-        employment.gp_contract_id,
+        payroll.employment_id,
+        payroll.contract_oid,
+        payroll.payroll_legal_entity_id,
+        payroll.gp_contract_id,
         payroll.payroll_event_id,
         payroll.cycle_start_date,
         payroll.cycle_end_date,
@@ -38,14 +38,12 @@ gp_employments as (
 --     from {{ ref('int_deel_employment_enriched') }} as employment --tem que ser a base de employment co payorll casos como https://admin.deel.network/contracts/3x2zqkp/payroll
         inner join {{ ref('int_contracts') }} as contracts
             on payroll.contract_oid = contracts.contract_oid
-        left join {{ ref('int_deel_employment_enriched') }} as employment
-            on payroll.contract_oid  = employment.contract_oid
 --         left join {{ ref('int_deel_employment_payroll_events_joined') }} as payroll
 
     where
-        employment.gp_contract_id is not null
+        payroll.gp_contract_id is not null
         and contracts.contract_type = 'global_payroll'
-        and payroll_event_type not in ('HISTORICAL')
+        and payroll.payroll_event_type not in ('HISTORICAL')
 ),
 
 final as (
