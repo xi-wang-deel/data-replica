@@ -48,6 +48,8 @@ with final as (
 
     from {{ source('deel_payroll_qa', 'flags') }}
     where _fivetran_deleted = false
+        and payroll_legal_entity_id not in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730', '62505', '95920', '96121', '44091', '55062')
+        and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
 )
 
 select *
