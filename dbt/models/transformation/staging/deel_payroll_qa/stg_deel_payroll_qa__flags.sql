@@ -48,7 +48,7 @@ with final as (
 
     from {{ source('deel_payroll_qa', 'flags') }}
     where _fivetran_deleted = false
-        and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
+        and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 
 select *
