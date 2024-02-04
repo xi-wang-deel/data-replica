@@ -13,7 +13,7 @@ with main as (
         'Legal entity created by test profile ID' as source,
         le._fivetran_synced as updated_at
     from
-lin        {{ ref('stg_test_profiles') }} as pr
+        {{ ref('stg_test_profiles') }} as pr
         inner join {{ source('deel_public', 'legalentities') }} as le
             on pr.test_profile_id = le.creatorid
 
