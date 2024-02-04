@@ -51,6 +51,8 @@ final as (
     left join checked_changes
         on s.id = checked_changes.id
     where s._fivetran_deleted = false
+        and payroll_legal_entity_id not in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730', '62505', '95920', '96121', '44091', '55062')
+
 )
 
 select *
