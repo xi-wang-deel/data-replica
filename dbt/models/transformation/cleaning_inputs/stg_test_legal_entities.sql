@@ -13,9 +13,9 @@ with main as (
         'Legal entity created by test profile ID' as source,
         le._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_profiles') }} pr
-        join {{ source('deel_public', 'legalentities') }} le
-            on le.creatorid = pr.test_profile_id
+lin        {{ ref('stg_test_profiles') }} as pr
+        inner join {{ source('deel_public', 'legalentities') }} as le
+            on pr.test_profile_id = le.creatorid
 
     union all
 
@@ -25,9 +25,9 @@ with main as (
         'Legal entity linked to test organization' as source,
         le._fivetran_synced as updated_at
     from
-        {{ ref('stg_test_organizations') }} org
-        join {{ source('deel_public', 'legalentities') }} le
-            on le.organizationid = org.test_org_id
+        {{ ref('stg_test_organizations') }} as org
+        inner join {{ source('deel_public', 'legalentities') }} as le
+            on org.test_org_id = le.organizationid
 
     union all
 
@@ -37,7 +37,7 @@ with main as (
         'Legal entity created as a payroll test' as source,
         _fivetran_synced as updated_at
     from {{ ref('stg_deel_public__legal_entities') }}
-    where legal_entity_id  in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730', '62505', '95920', '96121', '44091', '55062')
+    where legal_entity_id in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730', '62505', '95920', '96121', '44091', '55062')
 )
 
 select

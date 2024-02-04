@@ -35,7 +35,8 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_gp_integration', 'integration_steps_logs') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
         and {{ filter_out_test_entity_id('entity_id') }}
 )
 

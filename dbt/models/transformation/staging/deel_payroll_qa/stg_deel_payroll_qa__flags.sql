@@ -47,7 +47,8 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_payroll_qa', 'flags') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 
