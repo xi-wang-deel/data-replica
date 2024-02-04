@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_deel_public__pricing_applied
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner:
+
+        Staging storing which pricing is applied to which organization or team
+
+    columns:
+      - name: pricing_applied_id
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__pricing_applied_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: agreement_id
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__agreement_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__creator_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__organization_id") }}
+
+      - name: pricing_id
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__pricing_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__team_id") }}
+
+      - name: product_type
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__product_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__created_at") }}
+
+      - name: pricing_expired_at
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__pricing_expired_at") }}
+
+      - name: pricing_expires_at
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__pricing_expires_at") }}
+
+      - name: trial_expires_at
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__trial_expires_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__pricing_applied__updated_at") }}
+

@@ -9,6 +9,8 @@ include: "../views/dbt_postgres_rds/refined/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
+include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_finance/*/*.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
@@ -17,8 +19,8 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_treasury/*.view.lkml"
-include: "../views/dbt_treasury/*/*.view.lkml"
+include: "../views/dbt_treasury/base/*.view.lkml"
+include: "../views/dbt_treasury/refined/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
@@ -35,7 +37,8 @@ include: "../views/dbt_workbench/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_contracts/refined/*.view.lkml"
-
+include: "../views/dbt_payments/base/*.view.lkml"
+include: "../views/dbt_payments/refined/*.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -148,6 +151,13 @@ explore: contracts_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
   join: contract {
     from: fact_contracts
@@ -768,6 +778,38 @@ explore: withdrawal_notifications {
   }
 }
 
+explore: payments_method_validations {
+  join: payments_method {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payments_method.payment_method_uuid} = ${payments_method_validations.payment_method_uuid} ;;
+  }
+  join: withdrawals {
+    from: withdrawals
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payments_method_validations.payment_method_uuid} = ${withdrawals.payments_method_uuid};;
+  }
+  join: withdrawals_payments {
+    from: payments
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${withdrawals.transaction_id} = ${withdrawals_payments.client_ref};;
+  }
+  join: withdrawal_notifications {
+    from: withdrawal_notifications
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${withdrawals_payments.payment_id};;
+  }
+  join: contractor_contracts {
+    from:  fact_contracts
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${payments_method.profile_id} = ${contractor_contracts.contractor_profile_id};;
+  }
+}
+
 explore: fact_screenings {
   join: dim_profile {
     from:  dim_profile
@@ -971,6 +1013,13 @@ explore: profiles {
     relationship: many_to_one
     sql_on: ${profiles.users_id} = ${users.user_id} ;;
   }
+
+  join: dim_feedbacks {
+    view_label: "Feedbacks"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profiles.profile_id} = ${dim_feedbacks.profile_id} ;;
+  }
 }
 
 explore: fact_pro_rata_payments {}
@@ -1070,19 +1119,17 @@ explore: travel_insurance_activity {
 
 explore: provided_equipments {
   view_label: "» Provided Equipments"
-  join: provided_equipment_count_per_org {
-    view_label: "Average Equipment Count per Organization"
-    type:  left_outer
+  join: organizations {
+    from: dim_organization
+    type: inner
     relationship: many_to_one
-    sql_on: ${provided_equipments.organization_id} = ${provided_equipment_count_per_org.provided_equipments_organization_id} ;;
+    sql_on: ${provided_equipments.organization_id} = ${organizations.id} ;;
   }
-  join: provided_equipment_count_per_contract {
-    view_label: "Average Equipment Count per Contract"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${provided_equipments.contract_id} = ${provided_equipment_count_per_contract.provided_equipments_contract_id} ;;
+  join: fact_contracts {
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${provided_equipments.contract_id};;
   }
-
 }
 
 explore: equities {
@@ -1349,6 +1396,13 @@ explore: organization {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
+  }
+
+  join: contract_terminations {
+    from: contract_terminations
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contracts.contract_id} = ${contract_terminations.contract_id} ;;
   }
 
   join: dim_legal_entity {

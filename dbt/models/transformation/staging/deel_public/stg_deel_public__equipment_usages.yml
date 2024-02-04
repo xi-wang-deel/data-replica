@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equipment_usages
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Miguel Saraiva, Extra Team
+      
+      Staging model for provided equipment usage. These are provided equipments by client that are not hofy.
+
+
+    columns:
+      - name: equipment_usage_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__equipment_usage_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: device_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__device_id") }}
+
+      - name: equipment_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__equipment_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__public_id") }}
+
+      - name: is_modification
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__is_modification") }}
+
+      - name: kept_notes
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__kept_notes") }}
+
+      - name: lost_notes
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__lost_notes") }}
+
+      - name: model
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__model") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__note") }}
+
+      - name: rejection_note
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__rejection_note") }}
+
+      - name: serial_number
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__serial_number") }}
+
+      - name: show_on_agreement
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__show_on_agreement") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__status") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__type") }}
+
+      - name: type_other
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__type_other") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__deleted_at") }}
+
+      - name: kept_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__kept_at") }}
+
+      - name: lost_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__lost_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__updated_at") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__ended_at") }}

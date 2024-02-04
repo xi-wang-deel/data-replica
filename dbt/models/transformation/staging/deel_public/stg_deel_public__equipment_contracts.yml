@@ -7,7 +7,7 @@ models:
 
       Slack Channel ID: C0609TD9C6N
 
-      DEV Owner: Egor Yatsuk, Extra Team
+      DEV Owner: Miguel Saraiva, Extra Team
       
       Staging model for provided equipment contracts by the client. These are equipments that are not hofy.
 
@@ -31,6 +31,18 @@ models:
         description: |
           {{ doc("deel_public_equipment_contracts__contractor_id") }}
 
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__public_id") }}
+
       - name: root_id
         description: |
           {{ doc("deel_public_equipment_contracts__root_id") }}
@@ -47,19 +59,31 @@ models:
         description: |
           {{ doc("deel_public_equipment_contracts__client_signature") }}
 
-      - name: contractor_signature
+      - name: worker_signature
         description: |
-          {{ doc("deel_public_equipment_contracts__contractor_signature") }}
+          {{ doc("deel_public_equipment_contracts__worker_signature") }}
+
+      - name: notes
+        description: |
+          {{ doc("deel_public_equipment_contracts__notes") }}
+
+      - name: contract_version
+        description: |
+          {{ doc("deel_public_equipment_contracts__contract_version") }}
 
       - name: is_active
         description: |
           {{ doc("deel_public_equipment_contracts__is_active") }}
 
+      - name: was_initial_email_sent
+        description: |
+          {{ doc("deel_public_equipment_contracts__was_initial_email_sent") }}
+
       - name: client_signed_at
         description: |
           {{ doc("deel_public_equipment_contracts__client_signed_at") }}
 
-      - name: contractor_signed_at
+      - name: worker_signed_at
         description: |
           {{ doc("deel_public_equipment_contracts__contractor_signed_at") }}
 

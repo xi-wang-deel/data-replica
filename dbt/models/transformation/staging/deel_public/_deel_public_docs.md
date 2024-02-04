@@ -827,8 +827,12 @@ extra data not requiring indexing
 
 # stg_deel_public__organization_profiles
 
-{% docs deel_public__organization_profiles__role %}
-Dimension that identifies if an user is a organization admin or not (both 'Normal' and 'Organization_Admin' items)
+{% docs deel_public__organization_profiles__team_role_latest %}
+Dimension that identifies the team role assigned to an user profile based on the latest role held
+{% enddocs %}
+
+{% docs deel_public__organization_profiles__org_role_latest %}
+Dimension that identifies the organization role assigned to an user profile based on the latest role held (both 'Normal' and 'Organization_Admin' items)
 {% enddocs %}
 
 # stg_deel_public_tax_form_summaries
@@ -1724,6 +1728,18 @@ Id of the contractor
 Id of the root
 {% enddocs %}
 
+{% docs deel_public_equipment_contracts__hris_profile_id %}
+HRIS profile id of the worker
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__organization_id %}
+FK of organization
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__public_id %}
+System public id
+{% enddocs %}
+
 {% docs deel_public_equipment_contracts__status %}
 Status of the contract related to the provided equipment
 {% enddocs %}
@@ -1736,12 +1752,24 @@ Type of the equipment agreement
 Signature of the client
 {% enddocs %}
 
-{% docs deel_public_equipment_contracts__contractor_signature %}
-Signature of the contractor
+{% docs deel_public_equipment_contracts__worker_signature %}
+Signature of the worker
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__notes %}
+Notes related to equipment contracts
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__contract_version %}
+Version of the contract
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__is_active %}
 Boolean showing whether the equipment agreement is active
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__was_initial_email_sent %}
+If the first notification after the real contract being active was sent
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__client_signed_at %}
@@ -1749,7 +1777,7 @@ Timestamp of when the client signs
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__contractor_signed_at %}
-Timestamp of when the contactor signs
+Timestamp of when the worker signs
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__effective_date %}
@@ -2329,6 +2357,9 @@ Contract completion date, signed
 Contract update date
 {% enddocs %}
 
+{% docs stg_deel_public__contract__is_paid_outside_of_deel %}
+Boolean flag to indicate that contractor is paid through external payment provider
+{% enddocs %}
 
 # stg_deel_public__contract_custom_fields
 
@@ -4418,6 +4449,25 @@ The value of the contribution the client pays for the dependents.
 PK of the table
 {% enddocs %}
 
+{% docs deel_public_equipments__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public_equipments__organization_id %}
+{% enddocs %}
+
+{% docs deel_public_equipments__client_id %}
+Client FK
+{% enddocs %}
+
+{% docs deel_public_equipments__device_id %}
+device short unique id for client ui
+{% enddocs %}
+
+{% docs deel_public_equipments__type_other %}
+Type of the equipment if it is not part of the predefined types (user input)
+{% enddocs %}
+
 {% docs deel_public_equipments__type %}
 Type of the equipment
 {% enddocs %}
@@ -4434,8 +4484,8 @@ Serial number of the equipment
 Note about the equipment
 {% enddocs %}
 
-{% docs deel_public_equipments__rejection_note %}
-Note related to the rejection
+{% docs deel_public_equipments__kept_notes %}
+Notes for kept equipment
 {% enddocs %}
 
 {% docs deel_public_equipments__status %}
@@ -4446,12 +4496,8 @@ Current status of the equipment (shipment, supplied etc.)
 Notes about the lost equipment
 {% enddocs %}
 
-{% docs deel_public_equipments__has_modification %}
-Boolean showing modification
-{% enddocs %}
-
-{% docs deel_public_equipments__show_on_agreement %}
-Should Equipment be present on Agreement document
+{% docs deel_public_equipments__is_serial_generated %}
+Boolean showing whether the serial number is generated or modified by the system
 {% enddocs %}
 
 {% docs deel_public_equipments__created_at %}
@@ -4462,8 +4508,8 @@ Timestamp when the equipment record is created
 Timestamp when the equipment record is updated
 {% enddocs %}
 
-{% docs deel_public_equipments__deleted_at %}
-Timestamp when the equipment record is deleted
+{% docs deel_public_equipments__kept_at %}
+Timestamp when the equipment was kept by the worker
 {% enddocs %}
 
 {% docs deel_public_equipments__lost_at %}
@@ -5327,6 +5373,10 @@ Withdrawal currency
 
 {% docs stg_deel_public__withdrawal__settlement_currency %}
 Currency used to pay for withdrawal - Currency Deel actually used for this transaction from Deel account
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__beneficiary_name %}
+Name of the beneficiary of the withdrawal
 {% enddocs %}
 
 {% docs stg_deel_public__withdrawal__settlement_amount %}
@@ -7039,6 +7089,40 @@ registry creation date
 registry update date
 {% enddocs %}
 
+ # stg_deel_public__termination_letters
+
+{% docs stg_deel_public__termination_letters__file_id %}
+id of the termination letter file
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__termination_letter_id %}
+id for the record
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__cancel_signature_reason %}
+reason for cancelling the signature
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__signature_requirement_type %}
+what type of signature is required from this termination letter
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__client_signed_at %}
+timestamp for the client signing the letter
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__created_at %}
+timestamp for the last time the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__updated_at %}
+timestamp for the last time the record was updated
+{% enddocs %}
+
+{% docs stg_deel_public__termination_letters__worker_signed_at %}
+timestamp for the worker signing the letter
+{% enddocs %}
+
 # stg_deel_public__customer_deliverable_document_types
 
 {% docs stg_deel_public__customer_deliverable_document_types__customer_deliverable_document_type_id %}
@@ -7137,3 +7221,486 @@ Creation date of the deliverable. It identifies when the document for a specific
 Last update date of the deliverable
 {% enddocs %}
 
+ # stg_deel_public__equipment_events
+
+{% docs stg_deel_public__equipment_events__equipment_contract_id %}
+Key to the equipment contracts table
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__equipment_event_id %}
+Unique key
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__equipment_id %}
+Id of the equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__equipment_usage_id %}
+Equipment usage id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__public_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__requester_profile_id %}
+Id of the requester profile
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__type %}
+Type of the event
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_events__created_at %}
+Timestamp when the event was created.
+{% enddocs %}
+
+
+# stg_deel_public__equipment_usages
+
+{% docs stg_deel_public__equipment_usages__device_id %}
+device short unique ID for client UI
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__equipment_id %}
+Equipment id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__equipment_usage_id %}
+PK
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__organization_id %}
+organization FK
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__public_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__is_modification %}
+Boolean showing whether there was modification
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__kept_notes %}
+Note for the kept equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__lost_notes %}
+Notes about the lost equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__model %}
+Model
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__note %}
+Notes
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__rejection_note %}
+Rejection note
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__serial_number %}
+Serial number
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__show_on_agreement %}
+Should Equipment present on Agreement document
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__status %}
+Status of the equipment usage
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__type %}
+Type of the equipment
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__type_other %}
+The type of equipment if it is not one of the predefined types (user input)
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__deleted_at %}
+Timestamp when the record was deleted
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__kept_at %}
+Date when the equipment was kept by the worker
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__lost_at %}
+The date at which the equipment was lost
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__updated_at %}
+Timestamp when the record was updated
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages__ended_at %}
+Timestamp when the equipment usage ended. (Deactivation date)
+{% enddocs %}
+
+ # stg_deel_public__equipment_usages_to_contracts
+
+{% docs stg_deel_public__equipment_usages_to_contracts__equipment_contract_id %}
+Equipment contract id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages_to_contracts__equipment_usage_id %}
+Equipmeny usage id
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages_to_contracts__equipment_usage_to_contract_id %}
+PK
+{% enddocs %}
+
+{% docs stg_deel_public__equipment_usages_to_contracts__deleted_at %}
+Soft delete date for the row
+{% enddocs %}
+
+# stg_deel_public__pricing
+
+{% docs stg_deel_public__pricing__creator_id %}
+Person who created the pricing
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__fallback_pricing_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__description %}
+Friendly description of the pricing plan for display purpose
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__expires_after %}
+Number of months when the trial period will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_plan_fee %}
+Fee in usd of the pricing plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__fee_type %}
+Type of the fee, FLAT, PER_CONTRACT, et
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__pricing_plan_name %}
+Name of the pricing plan'
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__product_type %}
+Type of the product that the pricing applies, like EOR, CONTRACTOR, etc
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__salary_fee %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__is_standard %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__trial_expires_after %}
+Number of months when the trial period will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__type %}
+Type of the pricing plan, can be either PRESET or CUSTOM
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__warranty_amount %}
+Warranty amount for the pricing plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__created_at %}
+Time when pricing plan was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing__updated_at %}
+Last updated date when pricing plan was created
+{% enddocs %}
+
+# stg_deel_public__pricing_gp
+
+{% docs stg_deel_public__pricing_gp__pricing_gp_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__pricing_id %}
+FK for pricing table
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__advance_repayment_fee_per_employee %}
+Advance repayment fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_creating_branch_fee_per_branch %}
+Assistance creating a branch fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_legal_control_fee_per_hour %}
+assistance legal control fee per hour
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__assistance_opening_bank_account_fee_per_account %}
+Assistance opening bank account fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__china_iit_declaration_fee_per_declaration %}
+China IIT declaration fee per declaration
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__currency %}
+Currency of the pricing configuration
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__electronic_safe_payslips_fee_per_employee %}
+Electronic safe payslips fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__employee_agreement_fee_per_contract %}
+Employee agreement fee per contract
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__eoy_report_fee_per_employee %}
+End of the year report fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__exceptional_matters_fee_per_hour %}
+Exceptional matters fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__funding_fee %}
+Fee for handling entity cycle funding with Deel (percentage)
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__global_rerun_fee_flat %}
+Global rerun fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__meal_voucher_fee_per_employee %}
+Meal voucher fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__medical_visit_fee_per_employee %}
+Medical visit fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__minimum_monthly_fee %}
+Minimal monthly fee for a global payroll entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__non_automated_lodgement_fee_per_employee %}
+Non automated lodgement fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__off_cycle_fee_flat %}
+Off cycle fee flat
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__off_cycle_fee_per_employee %}
+Off cycle fee per employee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_fee_min_flat %}
+Minimum total fee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_fee_per_employee %}
+Fee per employee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__payroll_connect_setup_entity_fee_flat %}
+Flat fee for payroll connect
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__platform_fee_discount %}
+Percentage of discount for entity global payroll fees
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__reports_fee_per_hour %}
+Reports fee per hour
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__setup_entity_fee_flat %}
+Flat fee charged for setting up legal entities
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_key %}
+Identifier of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_price %}
+Price of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_type %}
+Type of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee_breakpoints %}
+Breakpoints of the treasury fee
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__work_visa_fee_per_visa %}
+Work visa fee per visa
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__created_at %}
+Time when the gp pricing record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__updated_at %}
+Last updated date when the gp pricing record was updated
+{% enddocs %}
+
+# stg_deel_public__pricing_applied
+
+{% docs stg_deel_public__pricing_applied__agreement_id %}
+Agreement id
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__creator_id %}
+Person who applied the pricing to the organization or team
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__legal_entity_id %}
+Entity ID
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__organization_id %}
+Client ID
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_applied_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_id %}
+FK to pricing model
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__team_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__product_type %}
+Type of product that the pricing applies
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__created_at %}
+Time when the pricing applied record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_expired_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__pricing_expires_at %} 
+Date when plan will expire and fallback to another plan
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__trial_expires_at %}
+Date when trial will expire
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_applied__updated_at %}
+Last time when the pricing applied record was updated
+{% enddocs %}
+
+# stg_deel_public__pricing_breakpoint
+
+{% docs stg_deel_public__pricing_breakpoint__pricing_breakpoint_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__pricing_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__breakpoint_sequence %}
+A incremental number to maintain the order of the breakpoints
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__contracts_count %}
+Number of contracts to apply the price once it hits this breakpoint
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee %}
+Fee of the breakpoint
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee_leaver %}
+Fee for handling termination per employee for an entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__fee_starter %}
+Fee for handling onboarding pew new employee for an entity
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__created_at %}
+Time when the pricing breakpoint record was created
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_breakpoint__updated_at %}
+Last time when the pricing breakpoint record was updated
+{% enddocs %}
+
+# stg_deel_public__feedbacks
+{% docs stg_deel_public__feedbacks__feedback_id %} 
+"unique key" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__category_type %} 
+"the type of action that prompted the feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__contract_id %} 
+"Id of contract related to feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__profile_id %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__country %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__text %} 
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__topic %}
+"feedback topic in category" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__user_type %} 
+"User type of who left the feedback" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__created_at %} 
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__deleted_at %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks__updated_at %}
+"" 
+{% enddocs %}
+
+{% docs stg_deel_public__feedbacks___fivetran_synced %}
+"" 
+{% enddocs %}

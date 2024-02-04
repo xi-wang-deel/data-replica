@@ -231,7 +231,7 @@ view: fact_eor_compliance_documents {
       file_approved_date,
       file_status,
       file_rejection_reason,
-      fact_eor_contracts.employee_email
+      dim_eor_contracts.employee_email
     ]
   }
 

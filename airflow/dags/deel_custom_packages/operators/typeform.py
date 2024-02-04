@@ -110,6 +110,7 @@ class TypeformOpperator(BaseOperator):
             "qxOCY3x6",
             "dkXv5BrB",
             "mChFUBrz",
+            "LVT4GbZt",
         ]:
             endpoint_url = self.base_url.format(
                 form_id=endpoint, since_date=last_updated_at

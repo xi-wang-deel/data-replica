@@ -109,6 +109,12 @@ view: fact_advances {
     description: "True for the first approved advance where advance amount > $50 and discount amount > $0 for contractor_id."
   }
 
+  dimension: is_first_advance_touch {
+    type: yesno
+    sql: ${TABLE}."IS_FIRST_ADVANCE_TOUCH";;
+    description: "True for the first advance touch for contractor_id, i.e. first advance record we have in the data. This includes all advance statuses, including new."
+  }
+
   dimension: is_repaid_with_failed_invoice {
     type: yesno
     sql: ${TABLE}."IS_REPAID_WITH_FAILED_INVOICE";;

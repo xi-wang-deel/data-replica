@@ -9,8 +9,23 @@ view: salesforce_opportunities {
   }
 
   dimension: is_won {
+    group_label: "Boolean Filters"
     type: yesno
     sql: ${TABLE}."IS_WON" ;;
+  }
+
+  dimension: is_no_show {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}."IS_NO_SHOW" ;;
+    description: "True if there's been a no show for a meeting related to the account. Based on the Opportunity tickbox in Salesforce, which is a manual field"
+  }
+
+  dimension: is_order_form {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}."ORDER_FORM";;
+    description: "True if the prospect is willing to make an upfront commitment to pay for for up to 7 years. Based on the Opportunity tickbox in Salesforce, which is a manual field"
   }
 
   dimension_group: opportunity_close {
@@ -58,6 +73,7 @@ view: salesforce_opportunities {
   }
 
   dimension_group: first_demo {
+    view_label: "Pipeline Timing"
     type: time
     timeframes: [
       date,
@@ -72,6 +88,8 @@ view: salesforce_opportunities {
   }
 
   dimension_group: sales_qualified {
+    view_label: "Pipeline Timing"
+    label: "Sales Qualified"
     type: time
     timeframes: [
       date,
@@ -85,6 +103,8 @@ view: salesforce_opportunities {
   }
 
   dimension_group: min_pre_qualification {
+    view_label: "Pipeline Timing"
+    label: "First Pre Qualification"
     type: time
     description: "The date when the opportunity first entered the Pre Qualification stage"
     timeframes: [
@@ -99,6 +119,8 @@ view: salesforce_opportunities {
   }
 
   dimension_group: min_proposal_negotiation {
+    view_label: "Pipeline Timing"
+    label: "First Proposal/Negotiation"
     type: time
     description: "The date when the opportunity first entered the Proposal/Negotiation stage"
     timeframes: [
@@ -113,6 +135,8 @@ view: salesforce_opportunities {
   }
 
   dimension_group: min_onboarding {
+    view_label: "Pipeline Timing"
+    label: "First Onboarding"
     type: time
     description: "The date when the opportunity first entered the Onboarding stage"
     timeframes: [
@@ -127,6 +151,8 @@ view: salesforce_opportunities {
   }
 
   dimension_group: min_mutual_agreement {
+    view_label: "Pipeline Timing"
+    label: "First Mutual Agreement"
     type: time
     description: "The date when the opportunity first entered the Mutual Agreement stage"
     timeframes: [
@@ -141,6 +167,8 @@ view: salesforce_opportunities {
   }
 
   dimension_group: min_interest {
+    view_label: "Pipeline Timing"
+    label: "First Interest"
     type: time
     description: "The date when the opportunity first entered the Interest stage"
     timeframes: [
@@ -155,6 +183,8 @@ view: salesforce_opportunities {
   }
 
   dimension_group: min_evaluation {
+    view_label: "Pipeline Timing"
+    label: "First Evaluation"
     type: time
     description: "The date when the opportunity first entered the Evaluation stage"
     timeframes: [
@@ -169,6 +199,7 @@ view: salesforce_opportunities {
   }
 
   dimension: forecasting_category {
+    group_label: "Source / Category"
     type: string
     sql: ${TABLE}."FORECASTING_CATEGORY" ;;
   }
@@ -197,23 +228,39 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
 
+  dimension: loss_stage {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."LOSS_STAGE" ;;
+    description: "The stage in which an opportunity was in before Closed Lost"
+  }
+
   dimension: num_days_since_last_stage_change {
+    group_label: "Pipeline Timing"
     type: number
     label: "# Days Since Last Stage Change"
     description: "Number of days the opportunity has been in the current stage"
     sql: ${TABLE}."NUM_DAYS_SINCE_LAST_STAGE_CHANGE" ;;
   }
 
-
   dimension: opportunity_lead_source {
+    group_label: "Source / Category"
     type: string
     sql: ${TABLE}."OPPORTUNITY_LEAD_SOURCE" ;;
   }
 
   dimension: qualifying_source_category {
+    group_label: "Source / Category"
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
     sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
+  }
+
+  dimension: partner_lead_source {
+    group_label: "Source / Category"
+    description: "This value is set by Partnerships team and it's also known as Partner Ref Code. It uses partner_lead_source_c field on opportunity object of salesforce"
+    type: string
+    sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
 
   dimension: lost_reason {
@@ -223,6 +270,7 @@ view: salesforce_opportunities {
   }
 
   dimension: is_created_from_prospect {
+    group_label: "Boolean Filters"
     type: yesno
     sql: ${TABLE}."IS_CREATED_FROM_PROSPECT" ;;
   }
@@ -351,15 +399,6 @@ view: salesforce_opportunities {
           end;;
   }
 
-  dimension: avg_pre_qualification_fields_populated {
-    description: "Average number of fields populated during onboarding"
-    label: "% Pre-Qualification Fields Populated"
-    type: number
-    sql: ${TABLE}."NUM_PRE_QUALIFICATION_FIELDS_POPULATED" / 5 ;;
-    value_format_name: percent_0
-  }
-
-
   dimension: opportunity_main_contact_id_opportunity_creation {
     label: "Opportunity Main Contact ID - Opportunity Creation"
     group_label: "IDs"
@@ -394,6 +433,7 @@ view: salesforce_opportunities {
     sql_end: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
   }
 
+
   dimension: mtd_close_flag  {
     type: yesno
     hidden: yes
@@ -419,6 +459,7 @@ view: salesforce_opportunities {
 
 
   dimension: d_opportunity_created_date {
+    hidden: yes
     group_label: "Dynamic Dimension"
     sql:
       case
@@ -429,6 +470,7 @@ view: salesforce_opportunities {
   }
 
   dimension: d_opportunity_sales_qualified_date {
+    hidden: yes
     group_label: "Dynamic Dimension"
     sql:
       case
@@ -439,6 +481,7 @@ view: salesforce_opportunities {
   }
 
   dimension: d_opportunity_close_date {
+    hidden: yes
     group_label: "Dynamic Dimension"
     sql:
         case
@@ -732,6 +775,7 @@ view: salesforce_opportunities {
 
 
   measure: d_avg_sales_cycle_days {
+    hidden: yes
     type: average
     group_label: "Dynamic Measures"
     value_format: "#.##"
@@ -747,6 +791,7 @@ view: salesforce_opportunities {
   }
 
   measure: d_closed {
+    hidden: yes
     type: number
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
@@ -760,6 +805,7 @@ view: salesforce_opportunities {
   }
 
   measure: d_sqo {
+    hidden: yes
     type: number
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
@@ -773,6 +819,7 @@ view: salesforce_opportunities {
   }
 
   measure: d_closed_won {
+    hidden: yes
     type: number
     group_label: "Dynamic Measures"
     sql:
@@ -785,6 +832,7 @@ view: salesforce_opportunities {
   }
 
   measure: d_created_opps {
+    hidden: yes
     type: number
     group_label: "Dynamic Measures"
     sql:
@@ -797,6 +845,7 @@ view: salesforce_opportunities {
   }
 
   measure: d_avg_IC_product {
+    hidden: yes
     type: average
     group_label: "Dynamic Measures"
     value_format_name: decimal_1
@@ -812,6 +861,7 @@ view: salesforce_opportunities {
   }
 
   measure: d_avg_EOR_product {
+    hidden: yes
     type: average
     group_label: "Dynamic Measures"
     value_format_name: decimal_1
@@ -850,6 +900,7 @@ view: salesforce_opportunities {
   }
 
   parameter: metric_aggregation_level {
+    hidden: yes
     group_label: "Parameters"
     type: unquoted
     allowed_value: {label: "Full Month" value: "TotalMonth"}
@@ -857,6 +908,7 @@ view: salesforce_opportunities {
   }
 
   parameter: period_component {
+    hidden: yes
     group_label: "Parameters"
     type: string
     allowed_value: {label: "Day" value: "Day"}
@@ -935,7 +987,8 @@ view: salesforce_opportunities {
       period_component,
       forecasting_category,
       loss_detail,
-      avg_pre_qualification_fields_populated
+      is_no_show,
+      loss_stage
       ]
   }
 

@@ -4,7 +4,8 @@
     materialized = 'incremental',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'admin',
-    tags = ['daily']
+    tags = ['daily'],
+    on_schema_change = 'append_new_columns'
 ) }}
 
 with table_spine as (
@@ -15,24 +16,25 @@ with table_spine as (
 -- Inner join to keep only relevant records (RAW, TRANSFORMATION, and ANALYTICS tables)
 final as (
 
-    select distinct
+    select
+        {{ dbt_utils.generate_surrogate_key(['cols.query_id', 'cols.reference']) }} as unique_key,
         cols.query_id,
         cols.user_name,
         cols.query_start_time,
         cols.reference,
         cols.db,
         cols.table_schema,
-        cols.table_name
+        cols.table_name,
+        boolor_agg(cols.is_sensitive) as is_sensitive -- Label as sensitive if at least one column is sensitive
     from {{ ref('int_snowflake_column_usage') }} as cols
         inner join table_spine as ts
             on cols.reference = ts.reference
     {% if is_incremental() %}
         where cols.query_start_time > (select max(this.query_start_time) from {{ this }} as this) --noqa
     {% endif %}
+    group by 1, 2, 3, 4, 5, 6, 7, 8
 
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['query_id', 'reference']) }} as unique_key,
-    *
+select *
 from final

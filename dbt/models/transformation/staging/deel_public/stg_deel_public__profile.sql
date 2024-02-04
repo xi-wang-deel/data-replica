@@ -17,6 +17,7 @@ with final as (
         id as profile_id,
         public_id as profile_uuid,
         user_id,
+        icp_id,
         employee_external_id,
         personal_team as team_id,
         last_team as last_team_id,
@@ -25,7 +26,7 @@ with final as (
         address_id,
         stripe_customer_id,
         stripe_gb_customer_id,
-        object_keys(data['POWExpirationDate']) [0] as pow_requirement_id,
+        object_keys(data['POWExpirationDate'])[0] as pow_requirement_id,
 
         -- Strings
         coalesce(first_name, company['personal']['firstName']::varchar, split_part(name, ' ', 1)) as first_name,
@@ -34,21 +35,24 @@ with final as (
 
         -- Generate column which is not tracked through fivetran, Data Team needs to maintain this logic to align with postgres deel_public.profiles.
         case
-            when (nullif(last_name, ''::text) is null) then
-                case
-                    when (nullif(middle_name, ''::text) is null) then first_name
-                    else ((first_name || ' '::text) || middle_name)
-                end
-            when (nullif(first_name, ''::text) is null) then
-                case
-                    when (nullif(last_name, ''::text) is null) then middle_name
-                    else ((middle_name || ' '::text) || last_name)
-                end
-            when (nullif(middle_name, ''::text) is null) then
-                case
-                    when (nullif(first_name, ''::text) is null) then last_name
-                    else ((first_name || ' '::text) || last_name)
-                end
+            when (nullif(last_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(middle_name, ''::text) is null) then first_name
+                        else ((first_name || ' '::text) || middle_name)
+                    end
+            when (nullif(first_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(last_name, ''::text) is null) then middle_name
+                        else ((middle_name || ' '::text) || last_name)
+                    end
+            when (nullif(middle_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(first_name, ''::text) is null) then last_name
+                        else ((first_name || ' '::text) || last_name)
+                    end
             else ((((first_name || ' '::text) || middle_name) || ' '::text) || last_name)
         end as name_generated,
 
@@ -77,7 +81,9 @@ with final as (
         country,
         lower(kyc) as kyc,
         case
-            when date_trunc('year', dob) >= '1900-01-01' and date_trunc('year', dob) <= date_trunc('year', current_date::date) then date_part('year', current_date) - date_part('year', dob)
+            when
+                date_trunc('year', dob) >= '1900-01-01' and date_trunc('year', dob) <= date_trunc('year', current_date::date)
+                then date_part('year', current_date) - date_part('year', dob)
         end as age,
         case
             when age between 16 and 24 then '16 - 24'
@@ -96,8 +102,21 @@ with final as (
         end as age_bracket_year,
         company['personal']['country']::varchar as residential_country,
         company['personal']['taxResidence']::varchar as tax_residence_country,
-        coalesce(company['personal']['province']::varchar, company['province']::varchar, company['state']::varchar, company['personal']['state']::varchar, 'Unknown') as residential_province,
-        coalesce(company['personal']['city']::varchar, company['city']::varchar, company['entityType']['city']::varchar, company['registration']['city']::varchar, company['invoice']['city']::varchar, 'Unknown') as city,
+        coalesce(
+            company['personal']['province']::varchar,
+            company['province']::varchar,
+            company['state']::varchar,
+            company['personal']['state']::varchar,
+            'Unknown'
+        ) as residential_province,
+        coalesce(
+            company['personal']['city']::varchar,
+            company['city']::varchar,
+            company['entityType']['city']::varchar,
+            company['registration']['city']::varchar,
+            company['invoice']['city']::varchar,
+            'Unknown'
+        ) as city,
         company['personal']['street']::varchar as street,
         company['personal']['zip']::varchar as zip,
         company['legalCompanyName']::varchar as legal_company_name,
@@ -125,14 +144,14 @@ with final as (
         compliance_review_confirmed as is_compliance_review_confirmed,
         employee as is_employee,
         company is not null as has_company,
-        ifnull(dashboard['isPeopleListEnabled']::boolean, false) as is_hris_beta_flag,
+        coalesce(dashboard['isPeopleListEnabled']::boolean, false) as is_hris_beta_flag,
         _fivetran_deleted,
-        ifnull(has_accepted_get_hired_program, false) as has_accepted_get_hired_program,
+        coalesce(has_accepted_get_hired_program, false) as has_accepted_get_hired_program,
 
         -- Dates
         current_onboarding_step_date,
         dob as birth_date,
-        data['POWExpirationDate'][object_keys(data['POWExpirationDate']) [0]]::datetime as pow_expiration_date,
+        data['POWExpirationDate'][object_keys(data['POWExpirationDate'])[0]]::datetime as pow_expiration_date,
 
         -- Timestamps
         last_login,

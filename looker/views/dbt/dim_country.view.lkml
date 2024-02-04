@@ -91,8 +91,9 @@ view: dim_country {
   }
 
   dimension: region_tier {
+    description: "Region and Tier grouping of countries by Paid Marketing team. Source gsheet: https://docs.google.com/spreadsheets/d/1q0U-Q9XsU-CD1yFB9zvishXDQItGI-uyA_i98_WcSBw"
     type: string
-    sql: ${TABLE}."REGION_TIER" ;;
+    sql: ${TABLE}."MKT_REGION_TIER" ;;
   }
 
   dimension: zendesk_employee_country {

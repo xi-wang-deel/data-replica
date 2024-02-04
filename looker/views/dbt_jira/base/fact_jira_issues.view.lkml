@@ -417,6 +417,16 @@ view: fact_jira_issues {
 
   }
 
+  dimension: oshd_zendesk_root_cause {
+    type: string
+    sql: ${TABLE}.oshd_zendesk_root_cause ;;
+    description: "Service Desk: OSHD -
+    Field: Zendesk Root Cause
+    Source: JIRA  -customfield_12435-
+    Business Owner: ivan.ivanko@deel.com"
+
+  }
+
   dimension: first_status_update {
     type: string
     sql: ${TABLE}.first_status_update ;;
@@ -1344,6 +1354,15 @@ dimension_group: sla_start_timer{
     description: "Calculate if any CoreOps SLA is breached."
   }
 
+  dimension: is_platform_generated {
+    type: yesno
+    sql: ${TABLE}.is_platform_generated ;;
+    description: "Service Desk: Boolean to indicate whether Jira ticket was created in the Admin platform -
+    Source: JIRA  -customfield_14292-
+    Business Owner: mark.barber@deel.com"
+  }
+
+
   dimension_group: target_end {
     type: time
     timeframes: [
@@ -1768,6 +1787,17 @@ dimension_group: sla_start_timer{
     description: "GSC Project: Preferred Go-Live Date  -
     Source: JIRA customfield_14174 -
     Business Owner: natalia.lukianenko@deel.com"
+  }
+
+  dimension: gsc_peo_prospect_confirmation_date {
+    type: date_time
+    label: "Prospect Confirmation Date"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_peo_prospect_confirmation_date ;;
+    description: "GSC Service Desk: Prospect Confirmation Date  -
+    Date when prospect confirmed they wanted to go through the underwriting process -
+    Source: JIRA  - customfield_14400 -
+    Business Owner: sebastian.johnson@deel.com"
   }
 
   dimension: gsc_client_name {
@@ -2336,6 +2366,16 @@ dimension_group: sla_start_timer{
     description: "Indicates whether ther visa being serviced by GM is for an internal employee"
   }
 
+  dimension: global_mobility_work_reason {
+    type: string
+    label: "GM: Work Reason"
+    group_label: "Global Mobility"
+    sql: ${TABLE}.global_mobility_work_reason ;;
+    description: "Service Desk: Global Mobility Work Reason -
+                  Source: JIRA  -customfield_13521-
+                  Business Owner: Mikita Manichau"
+  }
+
   dimension: global_mobility_ticket_category {
     type: string
     label: "GM: Ticket Category"
@@ -2345,6 +2385,47 @@ dimension_group: sla_start_timer{
                   Source: JIRA  -customfield_14202-
                   Business Owner: rosa.scheepers@deel.com."
   }
+
+  dimension: global_mobility_work_type {
+    type: string
+    label: "GM: Work Type"
+    group_label: "Global Mobility"
+    sql: ${TABLE}.global_mobility_work_type ;;
+    description: "Service Desk: Global Mobility Work Type -
+                  Source: JIRA  -customfield_14310-
+                  Business Owner: Mikita Manichau"
+  }
+
+  dimension: global_mobility_quarter {
+    type: string
+    label: "GM: Quarter"
+    group_label: "Global Mobility"
+    sql: ${TABLE}.global_mobility_quarter ;;
+    description: "Service Desk: Global Mobility Quarter -
+                  Source: JIRA  -customfield_13517-
+                  Business Owner: Mikita Manichau"
+  }
+
+  dimension: global_mobility_team {
+    type: string
+    label: "GM: Team"
+    group_label: "Global Mobility"
+    sql: ${TABLE}.global_mobility_team ;;
+    description: "Service Desk: Global Mobility Team -
+                  Source: JIRA  -customfield_14308-
+                  Business Owner: Mikita Manichau"
+  }
+
+  dimension: global_mobility_environment {
+    type: string
+    label: "GM: Environment"
+    group_label: "Global Mobility"
+    sql: ${TABLE}.global_mobility_environment ;;
+    description: "Service Desk: Global Mobility Environment -
+                  Source: JIRA  -customfield_14309-
+                  Business Owner: Mikita Manichau"
+  }
+
 
   dimension_group: gm_visa_issuance_date {
     type: time
@@ -3448,6 +3529,30 @@ dimension_group: sla_start_timer{
     description: "PSD Project: Quality Label Reason  -
                   Source: JIRA customfield_12981 -
                   Business Owner: Roman Kowalski"
+  }
+
+
+#####################################
+#  Long Process DIMENSIONS  #
+#####################################
+
+
+  dimension: long_process_category{
+    group_label: "OPS Long Process"
+    label: "Long Process Category"
+    type: string
+    sql: ${TABLE}.long_process_category;;
+    description: "Custom Categories created for Tickets that have any of the following conditions:
+    https://docs.google.com/spreadsheets/d/1NJS4LtFAJb01SIFcTfQipmGIa8_3r6uZpw2-zvk8P9E/edit#gid=1378153367"
+  }
+
+  dimension: long_process_team{
+    group_label: "OPS Long Process"
+    label: "Long Process Team"
+    type: string
+    sql: ${TABLE}.long_process_team;;
+    description: "Custom Categories created for Tickets that have any of the following conditions:
+    https://docs.google.com/spreadsheets/d/1NJS4LtFAJb01SIFcTfQipmGIa8_3r6uZpw2-zvk8P9E/edit#gid=1378153367"
   }
 
 #####################################

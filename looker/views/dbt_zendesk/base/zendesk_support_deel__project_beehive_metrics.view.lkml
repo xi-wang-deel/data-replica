@@ -454,7 +454,7 @@ view: zendesk_support_deel__project_beehive_metrics {
     percentile: 90
     label: "p90 Hs to Solve w/o Pending (TPT)"
     group_label: "CX L1 & L2 TPT"
-    sql: ${hours_to_solve_trt};;
+    sql: ${hours_to_solve_excluding_pending_tpt};;
     drill_fields: [detail*]
     description: "90 percentile of Total Processing Time"
   }

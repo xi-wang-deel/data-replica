@@ -353,10 +353,12 @@ final as (
         issues.opsf_escalation_outcome,
         issues.opsf_employee_full_name,
         issues.opsf_driver,
-        issues.global_mobility_bug_type,
+        issues.global_mobility_work_reason,
         issues.global_mobility_ticket_category,
         issues.global_mobility_work_type,
         issues.global_mobility_quarter,
+        issues.global_mobility_team,
+        issues.global_mobility_environment,
         issues.gsc_okr_type,
         issues.gsc_expense_decision,
         issues.gsc_raised_by,
@@ -514,11 +516,14 @@ final as (
         issues.is_oshd_related_to_gp_onboarding_hris,
         issues.oshd_select_type_of_ticket,
         issues.is_opsf_nps_ai_response_related_to_phone_support,
+        issues.is_platform_generated,
+        issues.oshd_zendesk_root_cause,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
 
         -- Dates
+        issues.gsc_peo_prospect_confirmation_date,
 
 
         -- Timestamps

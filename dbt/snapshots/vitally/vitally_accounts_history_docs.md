@@ -96,56 +96,6 @@ Percent (%) change in paid contracts between the previous month and the current 
 Difference in number of contracts between the previous month and the current month.
 {% enddocs %}
 
-{% docs vitally_accounts_history__pts_target_first_payment_date %}
-Timestamp for the vitally_target_first_payment_date_c present on Salesforce account page.
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_achieved %}
-True/False flag representing if an organization met target active contracts objective in first pay cycle.
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts %}
-Sum of numeric values from the eors_first_pay_cycle_c, ics_first_pay_cycle_c, and shield_first_pay_cycle_c fields on latest new business opportunity for organization on salesforce.
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts_complete_total %}
-Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts_complete_eor %}
-Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
-* Only for EOR, excluding shielded contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts_complete_shield %}
-Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
-* Only for shielded contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts_complete_payg %}
-Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
-* Only for payg, excluding shielded contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts_complete_milestone %}
-Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
-* Only for milestone, excluding shielded contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts_complete_fixed %}
-Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
-* Only for fixed, excluding shielded contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_target_active_contracts_complete_other %}
-Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
-* Excluding EOR, milestone, fixed, payg, and shielded contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__pts_pct_achieved %}
-Percent of target contracts completed by the target date.
-{% enddocs %}
-
 {% docs vitally_accounts_history__count_ic_addressable_terminations %}
 Number of IC terminations created in the last completed day. Only counting for addressable terminations (11, 12), and milestone, payg, and fixed contracts.
 {% enddocs %}

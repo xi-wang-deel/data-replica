@@ -59,6 +59,34 @@ view: +contractor_balances {
     sql: ${profile_id} ;;
     drill_fields: [details*]
   }
+  measure: sum_amount_usd {
+    type: sum
+    value_format_name: decimal_2
+    sql: ${amount_usd} ;;
+    description: "Sum amount (pay-in and pay-out)"
+    drill_fields: [details*]
+  }
+  measure: avg_amount_usd {
+    type: average
+    value_format_name: decimal_2
+    sql: ${amount_usd} ;;
+    description: "Average amount (pay-in and pay-out"
+    drill_fields: [details*]
+  }
+  measure: avg_pay_in_amount_usd {
+    type: average
+    value_format_name: decimal_2
+    sql: iff(${transaction_type} = 'pay_in', ${amount_usd},0) ;;
+    description: "Average pay-in amount"
+    drill_fields: [details*]
+  }
+  measure: avg_pay_out_amount_usd {
+    type: average
+    value_format_name: decimal_2
+    sql: iff(${transaction_type} = 'pay_out', ${amount_usd},0) ;;
+    description: "Average pay-out amount"
+    drill_fields: [details*]
+  }
 #}
 
 #########################################

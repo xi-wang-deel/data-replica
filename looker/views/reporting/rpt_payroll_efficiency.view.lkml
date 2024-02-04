@@ -36,7 +36,7 @@ view: rpt_payroll_efficiency {
 #{
 
   dimension: month {
-    type: date
+    type: date_month
     sql: ${TABLE}.date_month ;;
     description: "the month of the payroll cycle"
   }
@@ -61,14 +61,28 @@ view: rpt_payroll_efficiency {
     type: sum
     label: "Count Active GP Contracts"
     sql: ${TABLE}.count_gp_active_contracts;;
-    description: "The number Active GP Contracts"
+    description: "The number of Active GP Contracts"
   }
 
   measure: count_eor_active_contracts{
     type: sum
     label: "Count Active EOR Contracts"
     sql: ${TABLE}.count_eor_active_contracts;;
-    description: "The number Active EOR Contracts"
+    description: "The number of Active EOR Contracts"
+  }
+
+  measure: count_gp_payslips{
+    type: sum
+    label: "Count GP Payslips"
+    sql: ${TABLE}.count_gp_payslips;;
+    description: "The number of GP Payslips"
+  }
+
+  measure: count_eor_payslips{
+    type: sum
+    label: "Count EOR Payslips"
+    sql: ${TABLE}.count_eor_payslips;;
+    description: "The number of EOR Payslips"
   }
 
 #}

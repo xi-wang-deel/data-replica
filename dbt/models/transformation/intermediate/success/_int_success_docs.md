@@ -279,33 +279,6 @@ Boolean to mark whether the organization had at least 1 active shield contract a
 
 
 
-{% docs int_pts_contracts__pts_contracts_id %}
-Surrogate key representing a unique row on this table.
-{% enddocs %}
-
-{% docs int_pts_contracts__contract_id %}
-Contract ID from contract table / Deel platform
-{% enddocs %}
-
-{% docs int_pts_contracts__contract_type %}
-Type of contract (payg tasks, time based, etc.)
-{% enddocs %}
-
-{% docs int_pts_contracts__is_shielded %}
-Boolean flag to identify if contract is shielded
-{% enddocs %}
-
-{% docs int_pts_contracts__is_active_on_target_date %}
-Returns TRUE if contract was active on pts_target_first_payment_date
-{% enddocs %}
-
-{% docs int_pts_contracts__is_pts_complete %}
-Returns TRUE if the following conditions are met:
-
-* Contract is active on pts_target_first_payment_date
-* Contract has a PAYMENT invoice paid on/before pts_target_first_payment_date
-{% enddocs %}
-
 
 
 

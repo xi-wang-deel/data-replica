@@ -163,7 +163,8 @@ advances_decorated as (
             when
                 adv.status not in ('declined', 'new')
                 then datediff('day', to_date(adv.due_date), to_date(settled_or_current_date)) <= {{ grace_period_in_days }}
-        end as is_within_grace_period
+        end as is_within_grace_period,
+        row_number() over (partition by adv.profile_id order by adv.created_at) as advance_touch_index
     from {{ ref('stg_deel_public__advances') }} as adv
         left join advance_timestamps as at
             on adv.advance_id = at.advance_id
@@ -217,6 +218,7 @@ final as (
         adv.is_within_grace_period,
         adv.approved_advance_index = 1 as is_new_advance_user,
         adv.paid_advance_index = 1 as is_new_paying_advance_user,
+        adv.advance_touch_index = 1 as is_first_advance_touch,
         arbfi.advance_id is not null and adv.has_been_paid as is_repaid_with_failed_invoice,
 
         -- Dates

@@ -111,6 +111,20 @@ jobs:
               sqlfluff lint ${changed_models[@]}        
           fi
 
+      - name: validate slack alert config
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
+          then
+            pip3 -q install -r orchestration/alert_yaml_lint/requirements.txt
+            python3 orchestration/alert_yaml_lint/alert_yaml_lint.py
+          else
+            echo "No changes in slack_alerts_config.yaml. Exiting..."
+          fi
+
       - name: dbt test
         env:
           PYTHONPATH: ${{ github.workspace }}/orchestration
@@ -132,8 +146,9 @@ jobs:
           result_array=()
       
           phrases_and_keywords=(
-              "dim_contracts.sql:contract"
-              "fact_revenues.sql:revenue"
+              "/dim_contracts.sql:contract"
+              "/fact_revenues.sql:revenue"
+              "/attribution.sql:marketing"
           )
       
           for file in ${CHANGED_FILES[@]}; do
@@ -159,6 +174,5 @@ jobs:
           echo "Result Array: ${TARGETS}"                    
 
           for target in ${TARGETS[@]}; do          
-              echo "test"
               dbt run-operation impact_analysis --args "{object_type: $target, pr_number: "${{ env.GITHUB_PULL_REQUEST }}"}"
           done

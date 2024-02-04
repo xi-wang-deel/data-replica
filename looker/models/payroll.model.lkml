@@ -674,6 +674,7 @@ explore: fact_pcc_tasks {
 
 explore: rpt_payroll_efficiency {
   label: "Core Payroll Efficiency"
+  view_label: "Core Payroll Efficiency"
   description: "Core Payroll efficiency metrics tracked on a monthly basis"
 
 }
@@ -731,5 +732,33 @@ explore: fact_gp_customer_deliverables {
     sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
     fields: [dim_organization.company_name]
   }
+
+}
+
+explore: dim_gp_pricing {
+  label: "GP Pricing"
+  view_label: "» GP Pricing"
+  description: "Explore with detailed GP pricing information for gp entities"
+
+  join: dim_legal_entity {
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_pricing.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.country_code, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id]
+  }
+}
+
+explore: dim_eor_country_data {
+  label: "EOR Country data"
+  view_label: "EOR Country data"
+  description: "EOR Country Data"
+
+}
+
+explore: rpt_payroll_efficiency_detail {
+  label: "Core Payroll Efficiency country detail"
+  view_label: "Core Payroll Efficiency country detail"
+  description: "Core Payroll efficiency metrics tracked by month and country"
 
 }

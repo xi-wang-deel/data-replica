@@ -4,24 +4,29 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'machine_learning',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 with client_for_contractor_pay_ins as (
     select
+        tr.transaction_id,
         map.profile_id as client_id,
         tr.profile_id as contractor_id,
         tr.contract_id,
         map.organization_id,
         tr.invoice_id,
         tr.amount_usd,
-        tr.created_at
+        tr.created_at,
+        dorg.company_size_segment,
+        dorg.cs_customer_tier
     from
         {{ ref('fact_transactions') }} as tr
         left join {{ ref('base_profile_organization_contract_mapping') }} as map
             on tr.contract_id = map.contract_id
         left join {{ ref('dim_profile') }} as prof
             on tr.profile_id = prof.profile_id
+        left join {{ ref('dim_organization') }} as dorg
+            on map.organization_id = dorg.organization_id
     where
         tr.transaction_type = 'pay_in'
         and map.profile_type = 'client'
@@ -39,7 +44,7 @@ client_for_contractor_pay_ins_last_month as (
 amount_per_invoice as (
     select
         invoice_id,
-        sum(amount_usd) as total_invoice_amount_usd
+        sum(amount_usd) as total_invoice_amount_usd_last_30_days
     from
         client_for_contractor_pay_ins_last_month
     group by
@@ -50,13 +55,35 @@ pair_aggregation as (
     select
         client_id,
         contractor_id,
-        sum(amount_usd) as total_pair_amount_usd,
-        count(*) as pair_count
+        sum(amount_usd) as total_pair_amount_usd_last_30_days,
+        count(*) as total_pair_count_last_30_days
     from
         client_for_contractor_pay_ins_last_month
     group by
         client_id,
         contractor_id
+),
+
+company_size_medians as (
+    select
+        organization_id,
+        median(amount_usd) as company_size_median
+    from
+        client_for_contractor_pay_ins
+    group by
+        organization_id,
+        company_size_segment
+),
+
+company_tier_medians as (
+    select
+        organization_id,
+        median(amount_usd) as company_tier_median
+    from
+        client_for_contractor_pay_ins
+    group by
+        organization_id,
+        cs_customer_tier
 ),
 
 timelined_medians as (
@@ -161,14 +188,25 @@ lifetime_medians as (
 )
 
 select
-    mai.*,
-    api.total_invoice_amount_usd,
-    pag.total_pair_amount_usd,
-    pag.pair_count,
-    round((mai.amount_usd - wm.weekly_median) / wm.weekly_median, 2) as amount_percentage_increase_from_weekly_median,
-    round((mai.amount_usd - mm.monthly_median) / mm.monthly_median, 2) as amount_percentage_increase_from_monthly_median,
-    round((mai.amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as amount_percentage_increase_from_quarterly_median,
-    round((mai.amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as amount_percentage_increase_from_lifetime_median,
+    mai.transaction_id,
+    mai.client_id,
+    mai.contractor_id,
+    mai.contract_id,
+    mai.organization_id,
+    mai.invoice_id,
+    mai.amount_usd,
+    mai.company_size_segment,
+    mai.cs_customer_tier,
+    api.total_invoice_amount_usd_last_30_days,
+    pag.total_pair_amount_usd_last_30_days,
+    pag.total_pair_count_last_30_days,
+    round((mai.amount_usd - wm.weekly_median) / wm.weekly_median, 2) as increase_rate_from_weekly_median,
+    round((mai.amount_usd - mm.monthly_median) / mm.monthly_median, 2) as increase_rate_from_monthly_median,
+    round((mai.amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as increase_rate_from_quarterly_median,
+    round((mai.amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as increase_rate_from_lifetime_median,
+    round((mai.amount_usd - csm.company_size_median) / csm.company_size_median, 2) as increase_rate_from_company_size_median,
+    round((mai.amount_usd - ctm.company_tier_median) / ctm.company_tier_median, 2) as increase_rate_from_company_tier_median,
+    mai.created_at,
     current_timestamp() as saved_at
 from client_for_contractor_pay_ins_last_month as mai
     left join amount_per_invoice as api
@@ -197,3 +235,7 @@ from client_for_contractor_pay_ins_last_month as mai
         on
             mai.client_id = lm.client_id
             and mai.contractor_id = lm.contractor_id
+    left join company_size_medians as csm
+        on mai.organization_id = csm.organization_id
+    left join company_tier_medians as ctm
+        on mai.organization_id = ctm.organization_id

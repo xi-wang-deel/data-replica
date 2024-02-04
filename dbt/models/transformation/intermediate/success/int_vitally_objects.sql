@@ -4,8 +4,7 @@
   config(
     materialized = 'table',
     schema = 'success',
-    unique_key = 'vitally_object_id',
-    tags = ['hourly']
+    unique_key = 'vitally_object_id'
   )
 }}
 

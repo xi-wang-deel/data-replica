@@ -76,6 +76,17 @@ termination_reasons_adoption as (
         1, 2
 ),
 
+termination_letter_adoption as (
+    select
+        date_trunc('month', termination_letter_created_at::date) as month,
+        organization_id,
+        count(distinct termination_letter_id) as num_termination_letters
+    from
+        {{ ref('int_contract_terminations') }}
+    group by
+        1, 2
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['org_date.month', 'org_date.organization_id']) }} as unique_key,
@@ -94,7 +105,10 @@ final as (
             as total_custom_documents,
         coalesce(ter_ad.num_termination_reasons, 0) as num_termination_reasons,
         coalesce(sum(ter_ad.num_termination_reasons) over (partition by org_date.organization_id order by org_date.month asc), 0)
-            as total_termination_reasons
+            as total_termination_reasons,
+        coalesce(terl_ad.num_termination_letters, 0) as num_termination_letters,
+        coalesce(sum(terl_ad.num_termination_letters) over (partition by org_date.organization_id order by org_date.month asc), 0)
+            as total_termination_letters
     from
         orgs_and_dates as org_date
         left join background_checks_adoption as bgc_ad
@@ -117,6 +131,10 @@ final as (
             on
                 org_date.month = ter_ad.month
                 and org_date.organization_id = ter_ad.organization_id
+        left join termination_letter_adoption as terl_ad
+            on
+                org_date.month = terl_ad.month
+                and org_date.organization_id = terl_ad.organization_id
 )
 
 select *

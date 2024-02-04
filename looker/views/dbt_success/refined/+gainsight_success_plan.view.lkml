@@ -78,4 +78,24 @@ view: +gainsight_success_plan {
     description: "Number of ICs onboarded"
   }
 
+  measure: sum_employees_onboarded_shield {
+    group_label: "Employee Measures"
+    type: sum
+    sql: ${TABLE}.employees_onboarded_shield ;;
+    description: "Number of Shields onboarded"
+  }
+
+  measure: sum_employees_onboarded_usp {
+    group_label: "Employee Measures"
+    type: sum
+    sql: ${TABLE}.employees_onboarded_usp ;;
+    description: "Number of USPs onboarded"
+  }
+
+  measure: sum_employees_onboarded_peo {
+    group_label: "Employee Measures"
+    type: sum
+    sql: ${TABLE}.employees_onboarded_peo ;;
+    description: "Number of PEOs onboarded"
+  }
 }

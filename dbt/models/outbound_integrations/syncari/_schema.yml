@@ -150,6 +150,19 @@ models:
       - name: updated_at
         description: |
           {{ doc("sales_product_signals__updated_at") }}
+          
+
+  - name: eor_product_signals_syncari
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+            
+      Model Description: This model takes the most recently created EOR signals at the organization level, and ingests them into Salesforce through Syncari.
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null
 
 
 exposures:
@@ -165,6 +178,7 @@ exposures:
       - ref('revops_monthly_product_metrics_syncari')
       - ref('dim_organization_syncari')
       - ref('sales_product_signals_syncari')
+      - ref('eor_product_signals_syncari')
     owner:
       name: Marketing & Revenue Analytics
       email: N/A

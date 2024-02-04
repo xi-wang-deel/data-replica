@@ -1899,6 +1899,39 @@ models:
         description: |
           {{ doc("dim_eor_contracts__updated_at") }}
 
+      - name: is_healthcare_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_healthcare_benefit_offered") }}
+
+      - name: is_life_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_life_benefit_offered") }}
+
+      - name: is_pension_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_pension_benefit_offered") }}
+
+      - name: is_meal_voucher_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_meal_voucher_benefit_offered") }}
+
+      - name: is_enrolled_to_healthcare_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_healthcare_benefit") }}
+
+      - name: is_enrolled_to_life_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_life_benefit") }}
+
+      - name: is_enrolled_to_pension_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_pension_benefit") }}
+
+      - name: is_enrolled_to_meal_voucher_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_meal_voucher_benefit") }}
+
+
   - name: eor_termination_flows
     description: |
       Data Owner (Ops): Maciej Szturo

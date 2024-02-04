@@ -445,6 +445,16 @@ view: +fact_jira_issues {
     description: "Total Time since ticket was created until now"
   }
 
+  dimension_group: time_from_prospect_confirmed_to_resolved {
+    type: duration
+    label: "Propect Confirmed to Ticket Resolved"
+    group_label: "GSC"
+    intervals: [minute,hour,day]
+    sql_start: ${gsc_peo_prospect_confirmation_date} ;;
+    sql_end: ${resolution_day_time} ;;
+    description: "Total Time since the prospect confirmed until the ticket was resolved"
+  }
+
   dimension: custom_cx_level_category {
     label: "CX Level Category"
     type: string

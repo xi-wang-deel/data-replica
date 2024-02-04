@@ -20,6 +20,11 @@ view: fact_ba_benefits {
     type: string
     sql: ${TABLE}."BENEFIT_TYPE" ;;
   }
+  dimension: benefit_class {
+    description: "Class of the benefit"
+    type: string
+    sql: ${TABLE}."BENEFIT_CLASS" ;;
+  }
   dimension: client_contribution_type {
     type: string
     sql: ${TABLE}."CLIENT_CONTRIBUTION_TYPE" ;;
@@ -270,6 +275,10 @@ view: fact_ba_benefits {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension: deel_se_configured_health {
+    type:  string
+    sql: case when ${client_selected_provider_name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
   }
   measure: benefit_count {
     type: count

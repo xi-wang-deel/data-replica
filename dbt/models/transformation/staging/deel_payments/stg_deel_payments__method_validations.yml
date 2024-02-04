@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__method_validations
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: Pay-out
+      
+      Table for storing the payment method validation outcomes.
+
+    columns:
+      - name: payment_method_validation_id
+        description: |
+          {{ doc("stg_deel_payments__method_validations__payment_method_validation_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_method_uuid
+        description: |
+          {{ doc("stg_deel_payments__method_validations__payment_method_uuid") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_payments__method_validations__type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__method_validations__status") }}
+
+      - name: verification_category
+        description: |
+          {{ doc("stg_deel_payments__method_validations__verification_category") }}
+
+      - name: verification_status
+        description: |
+          {{ doc("stg_deel_payments__method_validations__verification_status") }}
+
+      - name: verification_score
+        description: |
+          {{ doc("stg_deel_payments__method_validations__verification_score") }}
+
+      - name: validated_at
+        description: |
+          {{ doc("stg_deel_payments__method_validations__validated_at") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__method_validations__data") }}

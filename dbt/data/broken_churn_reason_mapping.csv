@@ -1,0 +1,140 @@
+churned_reason,churned_sub_reason,churned_addressable,new_churn_reason,new_churn_subreason,new_addressable
+Business Causes,Acquisition/merge with another company,Non-Addressable,Business Causes,Acquisition/merge with another company,Non-Addressable
+Business Causes,Acquisition/merge with another company,,Business Causes,Acquisition/merge with another company,Non-Addressable
+Business Causes,Candidate turns down offer,Non-Addressable,Business Causes,Candidate turns down offer,Non-Addressable
+Business Causes,Company Closure,Non-Addressable,Business Causes,Company Closure,Non-Addressable
+Business Causes,Consolidating HR Systems,Addressable,Business Causes,Consolidating HR Systems,Addressable
+Business Causes,Downsizing business,Addressable,Business Causes,Downsizing business,Non-Addressable
+Business Causes,Downsizing business,Non-Addressable,Business Causes,Downsizing business,Non-Addressable
+Business Causes,Downsizing business,,Business Causes,Downsizing business,Non-Addressable
+Business Causes,New decision makers,Addressable,Moving to Competitor,Moving to Competitor,Addressable
+No Churn Risk,Undisclosed reason,,Disengaged Client,Undisclosed reason,Non-Addressable
+Business Causes,No longer hiring remotely,Addressable,Business Causes,No longer hiring remotely,Non-Addressable
+Business Causes,No longer hiring remotely,Non-Addressable,Business Causes,No longer hiring remotely,Non-Addressable
+Business Causes,No longer hiring remotely,,Business Causes,No longer hiring remotely,Non-Addressable
+Business Causes,"Not hiring remotely/int’l right now, will in future",Non-Addressable,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Business Causes,"Not hiring remotely/int’l right now, will in the future",Addressable,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Business Causes,"Not hiring remotely/int’l right now, will in the future",,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Business Causes,Opening up entity,Addressable,Moving to Own Entity,Moving to Own Entity,Addressable
+Business Causes,Opening up entity,Non-Addressable,Moving to Own Entity,Moving to Own Entity,Addressable
+Business Causes,Price too high,Non-Addressable,Pricing,Price too high,Addressable
+Business Causes,Saved,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Business Causes,Scalability/Product Feature not available,Non-Addressable,Contractor & Payment Experience,Contractor Withdrawal Issues,Addressable
+Business Causes,Undisclosed reason,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Business Causes,Utilizing PAYG / Milestone,Addressable,Utlizing PAYG / Milestone,Utilizing PAYG / Milestone,Addressable
+Business Causes,Utilizing PAYG / Milestone,Non-Addressable,Utlizing PAYG / Milestone,Utilizing PAYG / Milestone,Addressable
+No Onboarding,Undisclosed reason,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Disengaged Client,Self sign-up no onboarding,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+No Onboarding,Self sign-up no onboarding,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Disengaged Client,Price too high,Non-Addressable,Pricing,Price too high,Addressable
+Client Experience,Poor Customer Support,Addressable,Client Experience,Poor Customer Support,Addressable
+Client Experience,Poor Onboarding Experience,Addressable,Client Experience,Poor Onboarding Experience,Addressable
+Client Experience,Poor Product Adoption,Addressable,Client Experience,Poor Product Adoption,Addressable
+Client Saved,Saved,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Client Saved,Saved,,Disengaged Client,Undisclosed reason,Non-Addressable
+No Churn Risk,Price too high,,Pricing,Price too high,Addressable
+Contractor & Payment Experience,Contractor Withdrawal Issues,Addressable,Contractor & Payment Experience,Contractor Withdrawal Issues,Addressable
+Deel Driven Churn,Bad behavior,Non-Addressable,Deel Driven Churn,Fraud or Illegal Behavior,Non-Addressable
+Deel Driven Churn,Bad behavior,,Deel Driven Churn,Fraud or Illegal Behavior,Non-Addressable
+Deel Driven Churn,Deel Collections on EOR outstanding Invoices,Non-Addressable,Deel Driven Churn,Deel Collections on EOR outstanding Invoices,Non-Addressable
+Onboarding Issues,Poor Onboarding Experience,Addressable,Client Experience,Poor Onboarding Experience,Addressable
+Disengaged Client,Poor Customer Support,Non-Addressable,Client Experience,Poor Customer Support,Addressable
+Disengaged Client,Payment issues,Non-Addressable,Client Experience,Payment Issues,Addressable
+Disengaged Client,Acquisition/merge with another company,Non-Addressable,Business Causes,Acquisition/merge with another company,Non-Addressable
+No Churn Risk,Payment issues,,Client Experience,Payment Issues,Addressable
+Disengaged Client,Downsizing business,Non-Addressable,Business Causes,Downsizing business,Non-Addressable
+No Churn Risk,"Not hiring remotely/int’l right now, will in the future",,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Disengaged Client,Moving to Own Entity,,Moving to Own Entity,Moving to Own Entity,Addressable
+Client Experience,Not achieving business goals,Addressable,Client Experience,Poor Product Adoption,Addressable
+No Value,Not achieving business goals,Addressable,Client Experience,Poor Product Adoption,Addressable
+Disengaged Client,"Not hiring remotely/int’l right now, will in the future",Addressable,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Disengaged Client,"Not hiring remotely/int’l right now, will in the future",Non-Addressable,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Business Causes,No Payment,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Deel Driven Churn,No Payment,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Deel Driven Churn,No Payment,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Disengaged Client,Saved,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Deel Driven Churn,No Payment,,Disengaged Client,Undisclosed reason,Non-Addressable
+Disengaged Client,Undisclosed reason,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Disengaged Client,Utilizing PAYG / Milestone,Non-Addressable,Utlizing PAYG / Milestone,Utilizing PAYG / Milestone,Addressable
+Disengaged Client,,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Disengaged Client,,,Disengaged Client,Undisclosed reason,Non-Addressable
+Overdue Invoices,No Payment,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+EOR Experience,EOR Payroll Issues,Addressable,EOR Experience,EOR Payroll Issues,Addressable
+EOR Experience,Lack of Benefits,Addressable,EOR Experience,Lack of Benefits,Addressable
+EOR Experience,Mobility Issues,Addressable,EOR Experience,Mobility Issues,Addressable
+EOR Experience,Poor Employee Experience,Addressable,EOR Experience,Poor Employee Experience,Addressable
+EOR Experience,Poor Offboarding Experience,Addressable,EOR Experience,Poor Offboarding Experience,Addressable
+EOR Problems,EOR Payroll Issues,Addressable,EOR Experience,EOR Payroll Issues,Addressable
+Missing Product Features,Missing EOR features,Addressable,Missing Product Features,Missing EOR features,Addressable
+Moving to Competitor,Moving to Competitor,Addressable,Moving to Competitor,Moving to Competitor,Addressable
+Moving to Own Entity,Moving to Own Entity,Addressable,Moving to Own Entity,Moving to Own Entity,Addressable
+,No Payment,,Disengaged Client,Undisclosed reason,Non-Addressable
+No Onboarding,No Onboarding,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+No Churn Risk,Downsizing business,,Business Causes,Downsizing business,Non-Addressable
+No Churn Risk,No Churn Risk (Utilizing PAYG Contracts),Addressable,Utlizing PAYG / Milestone,Utilizing PAYG / Milestone,Addressable
+No Churn Risk,No Churn Risk (Utilizing PAYG Contracts),,Utlizing PAYG / Milestone,Utilizing PAYG / Milestone,Addressable
+Disengaged Client,No longer hiring remotely,Non-Addressable,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+No Churn Risk,No longer hiring remotely,,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+Disengaged Client,No Churn Risk,Non-Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Outstanding Payments,Late Payment,Addressable,Deel Driven Churn,Deel Collections on EOR outstanding Invoices,Non-Addressable
+Disengaged Client,Invoicing issues,Non-Addressable,Client Experience,Payment Issues,Addressable
+No Churn Risk,Utilizing PAYG / Milestone,,Utlizing PAYG / Milestone,Utilizing PAYG / Milestone,Addressable
+EOR Experience,Contract issues,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Overdue Invoices,Constant late payments,Addressable,Deel Driven Churn,Deel Collections on EOR outstanding Invoices,Non-Addressable
+Disengaged Client,Competitor pricing,Non-Addressable,Pricing,Competitor Pricing,Addressable
+No Churn Risk,Bad behavior,,Deel Driven Churn,Fraud or Illegal Behavior,Non-Addressable
+No Churn Risk,Acquisition/merge with another company,,Business Causes,Acquisition/merge with another company,Non-Addressable
+Business Causes,,Addressable,CS Ops to investigate,CS Ops to investigate,Non-Addressable
+Business Causes,,Non-Addressable,CS Ops to investigate,CS Ops to investigate,Non-Addressable
+Business Causes,,,CS Ops to investigate,CS Ops to investigate,Non-Addressable
+Client Saved,,,CS Ops to investigate,CS Ops to investigate,Non-Addressable
+No Churn Risk,,,CS Ops to investigate,CS Ops to investigate,Non-Addressable
+Pricing,Competitor Pricing,,Pricing,Competitor Pricing,Addressable
+Pricing,Competitor pricing,Addressable,Pricing,Competitor Pricing,Addressable
+Pricing,No Churn Risk,Addressable,Pricing,Price too high,Addressable
+Pricing,Price too high,Addressable,Pricing,Price too high,Addressable
+Pricing,Price too high,,Pricing,Price too high,Addressable
+Pricing,Withdrawal fees too high,,Pricing,Withdrawal fees too high,Addressable
+Product Problems,Competitor pricing,Addressable,Pricing,Competitor Pricing,Addressable
+Product Problems,Contract issues,Addressable,Product Problems,Contract issues,Addressable
+Product Problems,Invoicing issues,Addressable,Product Problems,Invoicing issues,Addressable
+Product Problems,Payment issues,Addressable,Product Problems,Payment Issues,Addressable
+Product Problems,Payment issues,,Product Problems,Payment Issues,Addressable
+Product Problems,Price too high,Addressable,Pricing,Price too high,Addressable
+Product Problems,Saved,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Product Problems,Scalability/Product Feature not available,Addressable,Missing Product Features,Missing other platform features,Addressable
+Product Problems,Scalability/Product Feature not available,,Missing Product Features,Missing other platform features,Addressable
+Product Problems,Undisclosed reason,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Product Problems,Withdrawal fees too high,Addressable,Pricing,Withdrawal fees too high,Addressable
+,Bad behavior,Disengaged Client,Disengaged Client,Undisclosed reason,Non-Addressable
+,Company Closure,Business Causes,Business Causes,Company Closure,Non-Addressable
+,Downsizing business,Non-Addressable,Business Causes,Downsizing business,Non-Addressable
+,Downsizing business,,Business Causes,Downsizing business,Non-Addressable
+,Fraud or Illegal Behavior,,Deel Driven Churn,Fraud or Illegal Behavior,Non-Addressable
+,Lack of Benefits,,EOR Experience,Lack of Benefits,Addressable
+,Mobility issues,Addressable,EOR Experience,Mobility Issues,Addressable
+,Mobility issues,,EOR Experience,Mobility Issues,Addressable
+,Moving to Competitor,Addressable,Moving to Competitor,Moving to Competitor,Addressable
+,Moving to Competitor,,Moving to Competitor,Moving to Competitor,Addressable
+,Moving to Own Entity,,Moving to Own Entity,Moving to Own Entity,Addressable
+,No Churn Risk,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+,No Churn Risk,,Disengaged Client,Undisclosed reason,Non-Addressable
+No Value,,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+,No longer hiring remotely,,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+,"Not hiring remotely/int’l right now, will in the future",,Business Causes,"Not hiring remotely/int’l right now, will in the future",Non-Addressable
+,Opening up entity,Addressable,Moving to Own Entity,Moving to Own Entity,Addressable
+,Poor CX,,Client Experience,Poor Customer Support,Addressable
+,Poor Customer Support,,Client Experience,Poor Customer Support,Addressable
+,Poor Offboarding Experience,,Client Experience,Poor Offboarding Experience,Addressable
+,Poor Product Adoption,,Client Experience,Poor Product Adoption,Addressable
+,Saved,,Disengaged Client,Undisclosed reason,Non-Addressable
+,Scalability/Product Feature not available,Addressable,Missing Product Features,Missing other platform features,Addressable
+,Undisclosed reason,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+,Undisclosed reason,,Disengaged Client,Undisclosed reason,Non-Addressable
+,Utilizing PAYG / Milestone,,Disengaged Client,Undisclosed reason,Non-Addressable
+,Withdrawal fees too high,,Pricing,Withdrawal fees too high,Addressable
+Outstanding Payments,Undisclosed reason,Addressable,Disengaged Client,Undisclosed reason,Non-Addressable
+Outstanding Payments,Payment issues,Addressable,Client Experience,Payment Issues,Addressable
+,Bad behavior,,Deel Driven Churn,Fraud or Illegal Behavior,Non-Addressable
+,Company Closure,,Business Causes,Company Closure,Non-Addressable

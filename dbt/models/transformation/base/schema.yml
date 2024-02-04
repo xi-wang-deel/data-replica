@@ -672,6 +672,10 @@ models:
         description: |
           {{ doc("base_organization__creator_profile_id") }}
 
+      - name: total_workforce
+        description: |
+          {{ doc("base_organization__total_workforce") }}
+
       - name: csm_id
         description: |
           {{ doc("base_organization__csm_id") }}
@@ -1003,6 +1007,10 @@ models:
       - name: total_eor_overdue_invoices_amount
         description: |
           {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}          
+
+      - name: payment_settings_late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
 
       - name: churn_predicted_at
         description: |

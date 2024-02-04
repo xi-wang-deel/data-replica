@@ -30,19 +30,18 @@ with final as (
         -- Numerics
 
         -- Booleans
-        is_month_last_day_or_now,
-        is_provided_equipment_created_or_modified,
+        is_month_last_day_or_now
 
         -- Dates
-        date,
+            as date,
 
         -- Timestamps
         delivered_at,
         collection_requested_at,
         hofy_equipment_created_at,
         monthly_invoicing_start_date,
-        completed_at,
-        contractor_signed_at,
+        provided_equipment_ended_at,
+        provided_equipment_created_at,
         activated_at,
         deactivated_at
 

@@ -46,7 +46,14 @@ Flag whether the month is the first active month for the integration.
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID**: C05BE04PLTF  
 **Dev Owner**: Integrations  
-**Model description**: This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt.  
-Note that `sync_attempt_id` is not unique, due to combining two upstream sources having ID as increment number.
-Consider counting on `pk` field when distinct count is needed.
+**Model description**: This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt.
+{% enddocs %}
+
+# fact_gp_integrations_sync_attempts
+
+{% docs fact_gp_integrations_sync_attempts %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Integrations  
+**Model description**: This table returns sync attempts of integrations that sync GP resources such as employee, expense or time off. One row per sync attempt.
 {% enddocs %}

@@ -557,6 +557,13 @@ view: fact_contracts {
       description: "Boolean flag to identify if contractor invitation has been sent"
     }
 
+    dimension: is_paid_outside_of_deel {
+      group_label: "Contract Info"
+      type: yesno
+      sql: ${TABLE}."IS_PAID_OUTSIDE_OF_DEEL" ;;
+      description: "Boolean flag to indicate that contractor is paid through external payment provider"
+    }
+
     dimension: is_latest_contract_for_contractor {
       group_label: "Contract Info"
       type: number
@@ -889,6 +896,14 @@ view: fact_contracts {
       sql: ${TABLE}."HAS_HOFY_ACTIVE" ;;
       description: "TShows whether there is any hofy equipment active related to this contract"
     }
+
+    dimension: has_provided_equipment_active {
+      group_label: "Addon/Feature"
+      type: yesno
+      sql: ${TABLE}.has_provided_equipment_active ;;
+      description: "Shows whether there is any active provided equipment related to this contract"
+    }
+
 
     dimension: has_travel_insurance_active {
       group_label: "Addon/Feature"

@@ -90,7 +90,7 @@ with org_signals as (
         case when country_risk_rating in ('High', 'Extreme') then 1 else 0 end as score_hq_country,
         case when number_of_admins > 3 then 1 else 0 end as score_number_of_admins,
         case when number_of_teams > 10 then 1 else 0 end as score_number_of_teams,
-        ifnull(is_admin_blocked::int, 0) as score_admin_blocked,
+        coalesce(is_admin_blocked::int, 0) as score_admin_blocked,
         case when has_early_invoice_processing = true then -1 else 0 end as score_has_early_invoice_processing,
         case when has_salesforce_account = true then -1 else 1 end as score_has_salesforce_account,
         case when salesforce_company_tier in (1, 2) then -1 else 1 end as score_company_tier,
@@ -98,17 +98,20 @@ with org_signals as (
         case when has_account_owner = true then -1 else 1 end as score_has_account_owner,
         case when has_csm = true then -1 else 1 end as score_has_csm,
         case when latest_admin_profile_created_at > dateadd(week, -1, current_date()) then 1 else 0 end as score_recent_new_admin,
-        case when screening_status = 'APPROVED' then -1
-             when screening_status = 'REJECTED' then 1
-             else 0
+        case
+            when screening_status = 'APPROVED' then -1
+            when screening_status = 'REJECTED' then 1
+            else 0
         end as score_screening_status,
-        case when edd1_review_status = 'approved' then -1
-             when edd1_review_status = 'rejected' then 1
-             else 0
+        case
+            when edd1_review_status = 'approved' then -1
+            when edd1_review_status = 'rejected' then 1
+            else 0
         end as score_edd1_review_status,
-        case when edd2_review_status = 'approved' then -1
-             when edd2_review_status = 'rejected' then 1
-             else 0
+        case
+            when edd2_review_status = 'approved' then -1
+            when edd2_review_status = 'rejected' then 1
+            else 0
         end as score_edd2_review_status,
         case when company_linkedin_url_provided = true then -1 else 1 end as score_company_linkedin_url_provided,
         case when personal_linkedin_url_provided = true then -1 else 1 end as score_personal_linkedin_url_provided,
@@ -125,7 +128,7 @@ with org_signals as (
             Non-profit Organization Management|Civic & Social Organization|Travel Arrangements|
             Education Administration Programs|Public Policy|Education Management|Government Relations|
             Political Organization|Financial Technology|Venture Capital & Private Equity|Blockchain Services'
-        ) > 0 then 1 else 0 end as score_industry
+        ) > 0 then 2 else 0 end as score_industry
     from
         {{ ref('fincrime_organization_risk_scoring_features') }}
 ),
@@ -138,11 +141,11 @@ client_summary as (
         case when avg(cl.contracts_normalized_risk_score) > 0.6 then 1 else 0 end as score_client_avg_contracts,
         case when avg(cl.client_payments_normalized_risk_score) > 0.6 then 1 else 0 end as score_client_avg_payments
     from
-        {{ ref('fincrime_risk_scoring_client') }} cl
-    left join
-        {{ ref('base_profile_organization_contract_mapping') }} mp
-    on
-        cl.profile_id = mp.profile_id
+        {{ ref('fincrime_risk_scoring_client') }} as cl
+        left join
+            {{ ref('base_profile_organization_contract_mapping') }} as mp
+            on
+                cl.profile_id = mp.profile_id
     group by
         mp.organization_id
 )
@@ -158,8 +161,8 @@ select
     {{ normalized_sum_of_columns(client_payments, 'client_payments_normalized_risk_score') }},
     {{ normalized_sum_of_columns(sales_trust, 'sales_trust_normalized_risk_score') }},
     {{ normalized_sum_of_columns(client_aggregation, 'client_aggregation_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["score_industry = 1"]) }}
+    {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score') }}
 from
-    org_signals os
-left join client_summary cs
-    on os.organization_id = cs.organization_id
+    org_signals as os
+    left join client_summary as cs
+        on os.organization_id = cs.organization_id

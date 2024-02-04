@@ -135,18 +135,44 @@ ba_benefit_provider_plan_contribution_rules as (
     qualify row_number() over (partition by benefit_provider_plan_id order by updated_at desc) = 1
 ),
 
+contracts as (
+
+    select
+        contract.contract_id,
+        eor_contract.eor_contract_id,
+        contract.effective_date as contract_effective_date,
+        eor_contract.actual_start_date,
+        eor_contract.status,
+        eor_contract.salary_end_date,
+        eor_contract.client_sign_sow_at,
+        eor_contract.deel_sign_sow_at,
+        eor_contract.deel_countersign_ea_at,
+        eor_contract.employee_sign_ea_at,
+        coalesce(contract.completion_date, termination.end_date, sow_contract.end_date) as contract_end_date,
+        org.legal_company_name_clean
+    from {{ ref('stg_deel_public__contract') }} as contract
+        left join {{ ref('int_eor_contracts') }} as eor_contract
+            on contract.contract_id = eor_contract.contract_id
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow_contract
+            on eor_contract.eor_contract_id = sow_contract.eor_contract_id and sow_contract.status = 'active'
+        left join {{ ref('stg_deel_eor_experience__termination_flows') }} as termination
+            on eor_contract.eor_contract_id = termination.eor_contract_id and termination.status != 'CANCELLED'
+        left join {{ ref('base_organization') }} as org
+            on eor_contract.organization_id = org.organization_id
+),
+
 final as (
 
     select
         ba_contract_benefits.ba_contract_benefit_id,
         ba_contract_benefits.contract_id,
-        iff(ec.eor_contract_id is not null, 'EOR', ba_contract_benefits.contract_type) as contract_type,
+        iff(contracts.eor_contract_id is not null, 'EOR', ba_contract_benefits.contract_type) as contract_type,
         ba_contract_benefits.rejection_reason,
         ba_contract_benefits.status,
         ba_contract_benefits.client_selected_provider_id,
         ba_contract_benefits.client_selected_plan_id,
         iff(
-            ec.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
+            contracts.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
             client_selected_provider.benefit_name,
             client_selected_provider.benefit_type
         ) as benefit_type,
@@ -166,7 +192,7 @@ final as (
         ba_contract_benefits.employee_selected_provider_id,
         ba_contract_benefits.employee_selected_plan_id,
         iff(
-            ec.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
+            contracts.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
             employee_selected_provider.benefit_name,
             employee_selected_provider.benefit_type
         ) as employee_selected_benefit_type,
@@ -205,15 +231,15 @@ final as (
         ba_contract_benefits.enrolled_at,
         ba_contract_benefits.deleted_at,
         iff(
-            ba_contract_benefits.contract_type = 'EOR' or ec.eor_contract_id is not null,
+            ba_contract_benefits.contract_type = 'EOR' or contracts.eor_contract_id is not null,
             case
                 when
                     row_number() over (
                         partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
                         order by ba_contract_benefits.created_at asc
                     ) > 1
-                    and ba_contract_benefits.created_at <= to_timestamp_ntz(ec.actual_start_date)
-                    then to_timestamp_ntz(ec.actual_start_date) --if admin change before actual start date
+                    and ba_contract_benefits.created_at <= to_timestamp_ntz(contracts.actual_start_date)
+                    then to_timestamp_ntz(contracts.actual_start_date) --if admin change before actual start date
                 when
                     row_number() over (
                         partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
@@ -221,17 +247,19 @@ final as (
                     ) > 1
                     then ba_contract_benefits.created_at --if admin change after start date
                 when
-                    ba_contract_benefits.created_at >= to_timestamp_ntz(ec.actual_start_date)
+                    ba_contract_benefits.created_at >= to_timestamp_ntz(contracts.actual_start_date)
                     then ba_contract_benefits.created_at
-                else to_timestamp_ntz(ec.actual_start_date)
+                else to_timestamp_ntz(contracts.actual_start_date)
             end,
             case --logic for GP contracts
-                when ba_contract_benefits.created_at >= to_timestamp_ntz(ec.contract_effective_date) then ba_contract_benefits.created_at
-                else to_timestamp_ntz(ec.contract_effective_date)
+                when
+                    ba_contract_benefits.created_at >= to_timestamp_ntz(contracts.contract_effective_date)
+                    then ba_contract_benefits.created_at
+                else to_timestamp_ntz(contracts.contract_effective_date)
             end
         ) as start_at,
-        coalesce(ba_contract_benefits.deleted_at, ec.contract_end_date) as end_at,
-        to_char(ec.actual_start_date, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy,
+        coalesce(ba_contract_benefits.deleted_at, contracts.contract_end_date) as end_at,
+        to_char(contracts.actual_start_date, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy,
         case
             when end_at is null or end_at > current_date() then 'Active'
             when end_at <= current_date() then 'Terminated'
@@ -249,25 +277,25 @@ final as (
             ) is not null, true, false
         ) as has_admin_benefit_change,
         iff(
-            ba_contract_benefits.deleted_at < to_timestamp_ntz(ec.actual_start_date), true, false
+            ba_contract_benefits.deleted_at < to_timestamp_ntz(contracts.actual_start_date), true, false
         ) as is_admin_benefit_change_pre_contract_start_date,
         ba_contract_benefits.offered_through_qle_id,
-
+        concat(coalesce(contracts.legal_company_name_clean, ''), ' - ', coalesce(split_part(client_selected_plan_name, ' ', 1), ''))
+            as benefit_class,
         ba_contract_benefits.offered_through_oe_id,
         (
             end_at >= current_date() - interval '3 month'
-            or ec.status in ('in_progress', 'processing_payment')
+            or contracts.status in ('in_progress', 'processing_payment')
             or (
-                ec.status in ('completed', 'cancelled', 'user_cancelled')
-                and ec.salary_end_date >= current_date() - interval '3 month'
+                contracts.status in ('completed', 'cancelled', 'user_cancelled')
+                and contracts.salary_end_date >= current_date() - interval '3 month'
             )
         )
-        and ec.client_sign_sow_at is not null
-        and ec.deel_sign_sow_at is not null
-        and ec.deel_countersign_ea_at is not null
-        and ec.employee_sign_ea_at is not null
+        and contracts.client_sign_sow_at is not null
+        and contracts.deel_sign_sow_at is not null
+        and contracts.deel_countersign_ea_at is not null
+        and contracts.employee_sign_ea_at is not null
             as is_insurer_list_3_months
-
 
     from ba_contract_benefits
         left join ba_benefit_providers as client_selected_provider
@@ -278,9 +306,9 @@ final as (
             on ba_contract_benefits.employee_selected_provider_id = employee_selected_provider.ba_benefit_provider_id
         left join ba_benefit_provider_plans as employee_selected_provider_plan
             on ba_contract_benefits.employee_selected_plan_id = employee_selected_provider_plan.ba_benefit_provider_plan_id
-        inner join {{ ref('int_eor_contracts') }} as ec
+        inner join contracts
         --using inner join as getting benefits from contracts that are filtered out in staging contracts model e.g. test ones
-            on ba_contract_benefits.contract_id = ec.contract_id
+            on ba_contract_benefits.contract_id = contracts.contract_id
         left join ba_benefit_provider_plan_contribution_rules
             on ba_contract_benefits.employee_selected_plan_id = ba_benefit_provider_plan_contribution_rules.benefit_provider_plan_id
 )

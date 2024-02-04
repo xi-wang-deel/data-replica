@@ -131,6 +131,13 @@ view: +tickets {
     description: "Custom calculation to get the time between current date & last status update"
   }
 
+  measure: days_since_last_updated {
+    type: number
+    sql: datediff(hour, max(${last_updated_time}), current_timestamp())/24;;
+    value_format: "0.0"
+    description: "Custom calculation to get the time between current date & last status update"
+  }
+
 
   dimension: hs_since_handoff{
     type: number
@@ -4834,6 +4841,13 @@ view: +tickets {
     sql: datediff(hour, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
     description: "Time in days from last EX comment or update to now."
     value_format_name: duration_days
+  }
+
+  dimension: hours_from_last_agent_comment_or_update_to_now {
+    type: number
+    sql: datediff(minute, coalesce(${last_agent_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
+    description: "Time in hours from last agent comment or update to now."
+    value_format_name: duration_hours
   }
 
   ############################### CX Reporting Filters for Specific Dashes #######################################################

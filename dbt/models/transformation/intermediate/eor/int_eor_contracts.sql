@@ -348,7 +348,7 @@ final as (
         -- Creation/Modification Timestamps
         ec.created_at,
         ec.updated_at as eor_contract_updated_at,
-        coalesce(ec.quote_requested_at, ec.created_at) as quote_requested_at,
+        coalesce(ec.quote_requested_at, ec.created_at, c.created_at) as quote_requested_at_final,
 
         -- URLs
         c.admin_dash_link as contract_admin_dash_link,
@@ -356,6 +356,7 @@ final as (
 
         -- Organization Data
         org.name as organization_name,
+        org.eor_early_invoice_currency,
 
         -- Country Data
         ec.employment_country,
@@ -401,6 +402,11 @@ final as (
         quote_rejection_logs.created_at as first_rejection_at,
         ec.quote_responded_at,
         cae.quote_sent_to_client_at,
+        case
+            when datediff(millisecond, quote_requested_at_final, coalesce(ec.quote_responded_at, c.contractor_signed_at)) > 0
+                then datediff(minute, quote_requested_at_final, coalesce(ec.quote_responded_at, c.contractor_signed_at))
+        end as time_to_quote_responded_minutes,
+        datediff(hour, quote_requested_at_final, cae.quote_sent_to_client_at) as time_from_quote_request_to_quote_send_to_client_hours,
         ecc.supports_automatic_quote_generation,
 
         -- Important Contract Date Parameters
@@ -440,7 +446,24 @@ final as (
             else to_char(ec.created_at, 'yyyy-mm-dd')
         end as created_date_category,
         empc.additional_information_reviewed_at,
-
+        datediff(hours, c.client_signed_at, empc.client_signed_at) as time_to_onboard_employee_hours,
+        datediff(days, c.client_signed_at, empc.client_signed_at) as time_to_onboard_employee_days,
+        case
+            when datediff(millisecond, empc.contractor_signed_at, empc.client_signed_at) >= 0 then
+                datediff(minute, empc.contractor_signed_at, empc.client_signed_at)
+        end as time_employee_signs_ea_to_client_signs_ea_minutes,
+        case
+            when datediff(millisecond, quote_requested_at_final, empc.client_signed_at) > 0 then
+                datediff(hour, quote_requested_at_final, empc.client_signed_at)
+        end as time_quote_requested_to_ea_sign_by_both_parties_hours,
+        case
+            when datediff(millisecond, quote_requested_at_final, empc.client_signed_at) > 0 then
+                datediff(day, quote_requested_at_final, empc.client_signed_at)
+        end as time_quote_requested_to_ea_sign_by_both_parties_days,
+        case
+            when datediff(millisecond, ed.first_deposit_paid_at, empc.client_signed_at) > 0 then
+                datediff(hour, ed.first_deposit_paid_at, empc.client_signed_at)
+        end as time_deposit_paid_to_ea_sign_by_both_parties_hours,
 
         -- Main Contract Data
         c.status,
@@ -478,6 +501,8 @@ final as (
         ec.cancellation_reason,
         ec.cancellation_message,
         ec.is_employee_onboarding_delayed,
+        empc.contractor_signed_at is not null as is_onboarding_solved,
+
         ec.is_early_invoice_enabled,
         tt.is_hourly,
         case
@@ -543,10 +568,10 @@ final as (
         msa.msa_deel_signed_at,
         msa.msa_client_signed_at,
         msa.is_offboarding_fee_required,
-
-        -- EOR Country-Specific Flags
-        eorcountry.is_fx_currency_allowed,
-        eorcountry.is_ea_wet_ink_signature_required,
+        case
+            when datediff(millisecond, coalesce(ec.quote_responded_at, c.contractor_signed_at), c.client_signed_at) > 0 then
+                datediff(hour, coalesce(ec.quote_responded_at, c.contractor_signed_at), c.client_signed_at)
+        end as time_quote_responded_to_client_signs_msa_hours,
 
         -- Employee Onboarding Steps
         pos.step_additional_details,
@@ -603,6 +628,10 @@ final as (
         ed.count_deposits,
         ed.total_deposit_paid,
         ed.total_deposit_paid_usd,
+        case
+            when datediff(minute, c.client_signed_at, ed.first_deposit_paid_at) >= 0 then
+                datediff(minute, c.client_signed_at, ed.first_deposit_paid_at)
+        end as time_client_signs_msa_to_deposit_paid_minutes,
 
         -- Rev fields
         erev.eor_management_commission,
@@ -683,6 +712,7 @@ final as (
                 then dateadd('day', 3, actual_start_date::date)
         end as i9_deadline,
         iff(ec.employment_country = 'US', datediff('hour', current_timestamp(), i9_deadline) / 24, null) as i9_days_left_before_deadline,
+        iff(i9_2.status = 'approved', true, false) as is_i9_section_2_approved,
 
         -- Benefit Fields
         coalesce(actual_start_date, contract_effective_date) as benefit_effective_date,
@@ -690,7 +720,11 @@ final as (
         and c.contractor_signed_at is not null
         and empc.client_signed_at is not null
         and empc.contractor_signed_at is not null
-        and c.status in ('in_progress', 'processing_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_full_file
+        and c.status in ('in_progress', 'processing_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_full_file,
+
+        -- EOR Country Fields
+        eorcountry.is_fx_currency_allowed,
+        eorcountry.is_ea_wet_ink_signature_required
 
     from
         -- Primary Joins
@@ -743,8 +777,6 @@ final as (
             on ec.eor_id = epd.eor_id
         left join termination_end_date as ted
             on ec.eor_contract_id = ted.eor_contract_id
-        left join {{ ref('int_eor_country_data') }} as eorcountry
-            on ec.country_data_version_id = eorcountry.country_data_id
         left join pivoted_onboarding_steps as pos
             on ec.eor_contract_id = pos.eor_contract_id
         left join eor_adjustments as eoradj
@@ -777,6 +809,8 @@ final as (
             on ec.contract_id = aco.contract_id
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
             on ec.employee_contract_id = i9_2.contract_id
+        left join {{ ref('int_eor_country_data') }} as eorcountry
+            on ec.country_data_version_id = eorcountry.country_data_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 
@@ -811,6 +845,7 @@ select
     contract_admin_dash_link,
     employee_contract_admin_dash_link,
     organization_name,
+    eor_early_invoice_currency,
     employment_country,
     employment_country_name,
     deel_region,
@@ -897,6 +932,16 @@ select
     redline_request_count,
     ammendments_count,
     i9_days_left_before_deadline,
+    time_to_quote_responded_minutes,
+    time_to_onboard_employee_hours,
+    time_to_onboard_employee_days,
+    time_quote_responded_to_client_signs_msa_hours,
+    time_client_signs_msa_to_deposit_paid_minutes,
+    time_employee_signs_ea_to_client_signs_ea_minutes,
+    time_quote_requested_to_ea_sign_by_both_parties_hours,
+    time_quote_requested_to_ea_sign_by_both_parties_days,
+    time_from_quote_request_to_quote_send_to_client_hours,
+    time_deposit_paid_to_ea_sign_by_both_parties_hours,
 
     -- Booleans
     is_internal,
@@ -938,6 +983,8 @@ select
     is_employment_country_different_from_nationality,
     has_up_to_date_bank_info,
     has_nonoptional_missing_contract_requirements,
+    is_i9_section_2_approved,
+    is_onboarding_solved,
 
     -- Dates
     contract_effective_date,
@@ -946,7 +993,7 @@ select
     contract_updated_at,
     sow_updated_at,
     employee_profile_updated_at,
-    quote_requested_at,
+    quote_requested_at_final as quote_requested_at,
     start_date,
     late_start_date,
     actual_start_date,

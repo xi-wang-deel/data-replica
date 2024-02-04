@@ -77,11 +77,11 @@ union_health_insurance_amount_realized as (
 
     select
         bec.contract_id,
-        date_trunc(month, ecb.dbt_valid_from) as date_month,
+        date_trunc(month, ecb.created_at) as date_month,
         max(ecb.final_employee_contribution) as premium_paid,
         max(ecb.employee_selected_plan_id) as employee_selected_health_plan_id
     from
-        transformation.deel_public.eor_contract_benefits_snapshot as ecb
+        {{ ref('stg_deel_public__eor_contract_benefits') }} as ecb
         left join {{ ref('base_eor_contracts') }} as bec
             on ecb.eor_contract_id = bec.eor_contract_id
     group by 1, 2

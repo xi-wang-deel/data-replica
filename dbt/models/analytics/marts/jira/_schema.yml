@@ -1349,6 +1349,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
 
+        - name: gsc_peo_prospect_confirmation_date
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_peo_prospect_confirmation_date") }}
+
         - name: goisd_additional_score_1
           description: |
             {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}
@@ -1440,6 +1444,14 @@ models:
         - name: ec_product_line_affected
           description: |
             {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
+
+        - name: is_platform_generated
+          description: |
+            {{ doc("int_jira_deel_issues__is_platform_generated") }}
+
+        - name: oshd_zendesk_root_cause
+          description: |
+            {{ doc("int_jira_deel_issues__oshd_zendesk_root_cause") }}
 
         - name: psd_quality_label_reason
           description: |
@@ -1737,13 +1749,21 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__global_mobility_work_type") }}
 
-        - name: global_mobility_bug_type
+        - name: global_mobility_work_reason
           description: |
-            {{ doc("int_jira_deel_issues__global_mobility_bug_type") }}
+            {{ doc("int_jira_deel_issues__global_mobility_work_reason") }}
 
         - name: global_mobility_ticket_category
           description: |
             {{ doc("int_jira_deel_issues__global_mobility_ticket_category") }}
+
+        - name: global_mobility_team
+          description: |
+            {{ doc("int_jira_deel_issues__global_mobility_team") }}
+
+        - name: global_mobility_environment
+          description: |
+            {{ doc("int_jira_deel_issues__global_mobility_environment") }}
 
         - name: first_assigned_at
           description: |

@@ -34,6 +34,7 @@ select
     currency,
     conversion_rate,
     settlement_currency,
+    beneficiary_name,
     transaction_currency,
     transaction_currency_with_crypto,
     used_psp,

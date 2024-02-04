@@ -317,6 +317,14 @@ contract_addons as (
     qualify row_number() over (partition by contract_id order by activated_at desc) = 1
 ),
 
+provided_equipments as (
+    select
+        contract_id,
+        max(is_provided_equipment_active) as is_provided_equipment_active
+    from {{ ref('int_provided_equipments') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -410,6 +418,7 @@ final as (
         contracts.may_have_equity,
         contracts.has_required_docs,
         contracts.country_specific_check_items_done,
+        contracts.is_paid_outside_of_deel,
         activation_dates.is_active_now, -- this includes internal eors as well
         iff(contracts.invited_contractor_email is not null, 1, 0) as is_contractor_invited,
         shield_contracts.contract_id is not null as is_shielded,
@@ -439,6 +448,8 @@ final as (
         iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
         iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
         iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
+        iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
+
 
         -- Dates
         contracts.signed_completion_date,
@@ -529,6 +540,7 @@ final as (
         iff(ct.contract_id is not null, true, false) as is_contract_terminated,
         ct.termination_reason,
         ct.description as termination_desciption,
+        ct.is_addressable as is_termination_addressable,
         ct.created_at as termination_created_at,
         ct.updated_at as termination_updated_at,
 
@@ -685,6 +697,8 @@ final as (
             on contracts.contract_id = ms.contract_id
         left join contract_addons as addons
             on contracts.contract_id = addons.contract_id
+        left join provided_equipments as pe
+            on contracts.contract_id = pe.contract_id
 )
 
 select *

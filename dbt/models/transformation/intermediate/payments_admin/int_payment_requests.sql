@@ -59,8 +59,16 @@ payout_packages as (
         payout_package_id,
         created_at,
         package_name,
+        reference,
         is_ocp
     from {{ ref('stg_deel_payments_admin__payout_packages') }}
+),
+
+deel_employment_payout_package as (
+    select
+        payout_package_id,
+        payroll_event_id
+    from {{ ref('stg_deel_employment__payout_packages') }}
 )
 
 select
@@ -75,6 +83,7 @@ select
     prs.payout_package_id,
     prp.method_uuid,
     prp.method_chain_id,
+    epp.payroll_event_id,
 
     -- Strings
     prs.manual_psp,
@@ -146,3 +155,5 @@ from {{ ref('base_deel_payments_admin__payment_requests') }} as prs
         on prs.payout_package_id = pp.payout_package_id
     left join payment_request_retries as prr
         on prs.request_id = prr.payment_request_id
+    left join deel_employment_payout_package as epp
+        on pp.reference = epp.payout_package_id

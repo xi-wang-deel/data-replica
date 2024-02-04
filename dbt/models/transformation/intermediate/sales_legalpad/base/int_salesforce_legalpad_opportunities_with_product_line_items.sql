@@ -22,7 +22,7 @@ stg_salesforce_opportunity as (
 base_salesforce_products_pricebook as (
     select *
     from {{ ref("int_salesforce_legalpad_products_pricebook") }}
-    where int_salesforce_legalpad_products_pricebook.is_active = true
+    where is_active = true
 ),
 
 stg_salesforce_user as (
@@ -57,9 +57,9 @@ join_opplineitems_with_opps_and_opp_owner as (
     from
         stg_salesforce_opportunitylineitem
         left join stg_salesforce_opportunity
-            on stg_salesforce_opportunity.opportunity_id = stg_salesforce_opportunitylineitem.opportunity_id
+            on stg_salesforce_opportunitylineitem.opportunity_id = stg_salesforce_opportunity.opportunity_id
         left join stg_salesforce_user
-            on stg_salesforce_user.user_id = stg_salesforce_opportunity.owner_id
+            on stg_salesforce_opportunity.owner_id = stg_salesforce_user.user_id
 ),
 
 join_products_to_previous_cte as (
@@ -72,6 +72,8 @@ join_products_to_previous_cte as (
         base_salesforce_products_pricebook.product_type,
         join_opplineitems_with_opps_and_opp_owner.quantity,
         join_opplineitems_with_opps_and_opp_owner.list_price,
+        join_opplineitems_with_opps_and_opp_owner.unit_price,
+        join_opplineitems_with_opps_and_opp_owner.total_price,
         join_opplineitems_with_opps_and_opp_owner.probability,
         join_opplineitems_with_opps_and_opp_owner.close_date,
         join_opplineitems_with_opps_and_opp_owner.stage_name as stage,
@@ -82,7 +84,7 @@ join_products_to_previous_cte as (
     from
         join_opplineitems_with_opps_and_opp_owner
         left join base_salesforce_products_pricebook
-            on base_salesforce_products_pricebook.product_2_id = join_opplineitems_with_opps_and_opp_owner.product_2_id
+            on join_opplineitems_with_opps_and_opp_owner.product_2_id = base_salesforce_products_pricebook.product_2_id
 )
 
 select distinct *

@@ -3,8 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = 'vitally',
-    tags = ['daily']
+    schema = 'vitally'
 ) }}
 
 -- Description:

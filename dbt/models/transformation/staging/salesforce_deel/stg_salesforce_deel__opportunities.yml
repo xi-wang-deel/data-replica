@@ -95,6 +95,10 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
 
+        - name: opportunity_lead_source_category
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_category") }}
+
         - name: main_value
           description: |
             {{ doc("stg_salesforce_deel_opportunities__main_value") }}

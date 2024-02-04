@@ -73,7 +73,9 @@
                             'customfield_14243', 'customfield_14237', 'customfield_14248', 'customfield_10978', 'customfield_14236',
                             'customfield_10577', 'customfield_14238', 'customfield_14239', 'customfield_14240',
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
-                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193') %}
+                            'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193',
+                            'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292', 'customfield_14400',
+                              'customfield_12435') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -254,7 +256,7 @@ issues_preliminary as ( --preliminary issues join to use key fields in other CTE
         issues.key as issue_key,
         issues.summary as issue_summary,
         issues.description as issue_description,
-        issues.resolved as resolved_at,
+        iff(status_category.name = 'Done', coalesce(issues.resolved, issues.status_category_changed), issues.resolved) as resolved_at,
         issues.parent_id,
         resolution.name as resolution,
         project.key as project_key,
@@ -378,9 +380,11 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_11232', field_opt.field_option_name, null)) as gm_request_type,
         min(iff(active_fh.field_id = 'customfield_11233', field_opt.field_option_name, null)) as gm_request_subtype,
         min(iff(active_fh.field_id = 'customfield_13517', field_opt.field_option_name, null)) as global_mobility_quarter,
-        min(iff(active_fh.field_id = 'customfield_13518', field_opt.field_option_name, null)) as global_mobility_work_type,
-        min(iff(active_fh.field_id = 'customfield_13521', field_opt.field_option_name, null)) as global_mobility_bug_type,
+        min(iff(active_fh.field_id = 'customfield_14310', field_opt.field_option_name, null)) as global_mobility_work_type,
+        min(iff(active_fh.field_id = 'customfield_13521', field_opt.field_option_name, null)) as global_mobility_work_reason,
         min(iff(active_fh.field_id = 'customfield_14202', field_opt.field_option_name, null)) as global_mobility_ticket_category,
+        min(iff(active_fh.field_id = 'customfield_14308', field_opt.field_option_name, null)) as global_mobility_team,
+        min(iff(active_fh.field_id = 'customfield_14309', field_opt.field_option_name, null)) as global_mobility_environment,
         --risk_reporting_project
         min(iff(active_fh.field_id = 'customfield_10125', field_opt.field_option_name, null)) as rr_department,
         min(iff(active_fh.field_id = 'customfield_10288', field_opt.field_option_name, null)) as rr_what_kind_of_op_risk,
@@ -518,6 +522,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14172', field_opt.field_option_name, null)) as gsc_peo_request_type,
         min(iff(active_fh.field_id = 'customfield_14173', field_opt.field_option_name, null)) as gsc_peo_case_chosen,
         min(iff(active_fh.field_id = 'customfield_14174', active_fh.value, null)) as gsc_peo_preferred_go_live_date,
+        min(iff(active_fh.field_id = 'customfield_14400', active_fh.value, null)) as gsc_peo_prospect_confirmation_date,
         --GOISD ONB Internal Service Desk
         min(iff(active_fh.field_id in ('customfield_14092', 'customfield_14124'), active_fh.value, null)) as goisd_additional_score_1,
         min(iff(active_fh.field_id in ('customfield_14095', 'customfield_14125'), active_fh.value, null)) as goisd_additional_score_2,
@@ -663,7 +668,11 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13819', field_opt.field_option_name, null)) as is_oshd_related_to_gp_onboarding_hris,
         min(iff(active_fh.field_id = 'customfield_13923', field_opt.field_option_name, null)) as oshd_select_type_of_ticket,
         min(iff(active_fh.field_id = 'timespent', active_fh.value, null)) as timespent_on_ticket,
-        min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency
+        min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency,
+        min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as is_platform_generated,
+        min(iff(active_fh.field_id = 'customfield_12435', field_opt.field_option_name, null)) as oshd_zendesk_root_cause
+
+
 
 
     from
@@ -1053,8 +1062,10 @@ final as ( -- final to combine all CTEs
         aifhf.gm_request_subtype,
         aifhf.global_mobility_quarter,
         aifhf.global_mobility_work_type,
-        aifhf.global_mobility_bug_type,
+        aifhf.global_mobility_work_reason,
         aifhf.global_mobility_ticket_category,
+        aifhf.global_mobility_team,
+        aifhf.global_mobility_environment,
 
         --risk_reporting_project
         aifhf.rr_department,
@@ -1196,6 +1207,7 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_peo_request_type,
         aifhf.gsc_peo_case_chosen,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
+        try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         --GOISD_project
         trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
         trim(aifhf.goisd_additional_score_2, '%') as goisd_additional_score_2,
@@ -1321,6 +1333,8 @@ final as ( -- final to combine all CTEs
         aifhf.is_oshd_request_related_to_zd_ticket,
         aifhf.is_oshd_related_to_gp_onboarding_hris,
         aifhf.oshd_select_type_of_ticket,
+        iff(aifhf.is_platform_generated = 'True', true, null) as is_platform_generated,
+        aifhf.oshd_zendesk_root_cause,
 
         -----data_team_project
         aimfhf.data_action_taken,
@@ -1524,7 +1538,7 @@ final as ( -- final to combine all CTEs
             when aifhf.oshd_request_type2 in ('Create a new external entity ("NEP")', 'Create a New External Entity (Client Support)')
                 then 'New Entity Request (Client)'
             when ilspr.project_key = 'GM' then 'Visa Tickets'
-            when aifhf.oshd_request_type2 = 'Contractor Withdrawals Investigation'
+            when aifhf.oshd_request_type2 = 'Contractor Withdrawal Investigations'
                 then 'Withdrawal Enquiry/Recalls - Contacting PSP'
             when aifhf.oshd_subcategory = 'FIRC and UETR Requests'
                 then 'Obtaining NOC/FIRC'
@@ -1538,7 +1552,7 @@ final as ( -- final to combine all CTEs
                 then 'EOR Termination - Deposit to Pay Final Invoices'
             when aifhf.oshd_request_type2 = 'Client Payment and Client Invoices' and aifhf.oshd_subcategory = 'Client Payments Reconciliation'
                 then 'Client payment reconciliation - Fintech'
-            when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification issues', 'Other issues')
+            when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification Issues', 'Other Issues')
                 then 'Deel Card RFI cases'
         end as long_process_category,
         case

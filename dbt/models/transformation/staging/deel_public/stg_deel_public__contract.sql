@@ -106,6 +106,7 @@ with final as (
         is_main_income,
         country_specific_check_items_done,
         coalesce(data['docsAreMandatory']::string, 'true') as has_required_docs,
+        is_paid_outside_of_deel,
 
         -- Dates
         to_timestamp_ntz(case

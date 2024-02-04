@@ -2212,7 +2212,7 @@ view: tickets{
       day_of_month,
       month_name
     ]
-    sql: ${TABLE}.l3_csat__inserted_at ;;
+    sql: ${TABLE}.l3_csat_inserted_at ;;
     description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
   }
 
@@ -2558,7 +2558,7 @@ view: tickets{
 
   dimension: long_process_team{
     group_label: "OPS Long Process"
-    label: "Long Process Category"
+    label: "Long Process Team"
     type: string
     sql: ${TABLE}.long_process_team;;
     description: "Custom Categories created for Tickets that have any of the following conditions:

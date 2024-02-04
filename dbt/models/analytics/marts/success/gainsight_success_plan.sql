@@ -49,7 +49,8 @@ final as (
         success_plan_status.picklist_name as success_plan_status,
         call_to_action.cta_name as current_status,
         success_plan.entity_name,
-        'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan.success_plan_id as success_plan_url,
+        success_plan.success_plan_url,
+        success_plan.prmpim_email,
 
         -- Numbers
         success_plan.closed_won_objective_count,
@@ -62,6 +63,9 @@ final as (
         success_plan.employees_onboarded_eor,
         success_plan.employees_onboarded_hris,
         success_plan.employees_onboarded_ics,
+        success_plan.employees_onboarded_shield,
+        success_plan.employees_onboarded_peo,
+        success_plan.employees_onboarded_usp,
         success_plan.percent_complete,
 
         -- Booleans

@@ -27,3 +27,7 @@ Timestamp when the request was first retried
 {% docs int_payment_requests__request_last_retried_at %}
 Timestamp when the request was last retried
 {% enddocs %}
+
+{% docs int_payment_requests__payroll_event_id %}
+ID of payroll event (cycle). FK for payroll models in deel_employment schema
+{% enddocs %}

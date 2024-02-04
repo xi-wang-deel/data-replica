@@ -21,12 +21,6 @@ include: "../views/dbt_deel_extra/refined/*.view.lkml"
 
 
 explore: deel_hr_usage {
-  join:  pts_contracts{
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${pts_contracts.organization_id} = ${deel_hr_usage.organization_id} ;;
-  }
-
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
@@ -72,6 +66,13 @@ explore: time_off_requests {
     relationship: many_to_one
     fields: [fact_eor_contracts.employment_country, fact_eor_contracts.employment_state, fact_eor_contracts.employee_legal_name, fact_eor_contracts.termination_status]
     sql_on: ${time_off_requests.requestor_profile_id} = ${fact_eor_contracts.employee_profile_id} and ${fact_eor_contracts.termination_status} is null;;
+  }
+
+  join: dim_eor_contracts {
+    type: left_outer
+    relationship: many_to_one
+    fields: [dim_eor_contracts.employment_country, dim_eor_contracts.employment_state, dim_eor_contracts.employee_legal_name, dim_eor_contracts.termination_status]
+    sql_on: ${time_off_requests.requestor_profile_id} = ${dim_eor_contracts.employee_profile_id} and ${dim_eor_contracts.termination_status} is null;;
   }
 
   join: fact_contracts {

@@ -62,7 +62,7 @@ Method of the request, including 'delete', 'get', 'patch', 'post'
 {% enddocs %}
 
 {% docs api_raw_datadog_logs__resource %}
-Platform resource the request is using
+Platform resource the request is using. The resource mapping is mainly done by grouping the raw_endpoint based on the prefix names. For API reference check [here](https://developer.deel.com/reference/).
 {% enddocs %}
 
 {% docs api_raw_datadog_logs__status_code %}

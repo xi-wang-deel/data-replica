@@ -1,4 +1,4 @@
--- salesforce_opportunities.sql comment
+--salesforce_opportunities.sql
 
 {{ config(
     schema = "marketing",

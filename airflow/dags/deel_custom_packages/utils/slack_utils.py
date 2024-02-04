@@ -198,7 +198,7 @@ def send_slack_file(
     channel_ids = []
     channel_names = []
     for input in channels_input:
-        if len(input) == 11 and (input.startswith("C") or input.startswith("U")):
+        if len(input) == 11 and input.isupper():
             channel_ids.append(input)
         else:
             channel_names.append(input)

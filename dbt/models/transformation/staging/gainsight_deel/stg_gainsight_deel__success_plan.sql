@@ -17,12 +17,14 @@ with final as (
         success_plan_type_id,
         company_id,
         status_id,
-        entity_id_gc as entity_id,
+        vitaly_entity_id_gc as entity_id,
 
         -- Strings
         name as success_plan_name,
         country_gc as success_plan_country,
         entity_name_gc as entity_name,
+        'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
+        prmpim_email_gc as prmpim_email,
 
         -- Numbers
         closed_won_objective_count,
@@ -35,6 +37,9 @@ with final as (
         of_eors_gc as employees_onboarded_eor,
         of_hris_gc as employees_onboarded_hris,
         of_ics_gc as employees_onboarded_ics,
+        of_shield_gc as employees_onboarded_shield,
+        of_peo_gc as employees_onboarded_peo,
+        of_usp_gc as employees_onboarded_usp,
         percent_complete as percent_complete,
 
         -- Booleans

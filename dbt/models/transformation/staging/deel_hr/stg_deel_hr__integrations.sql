@@ -46,6 +46,13 @@ with final as (
             as is_contract_amendment_ready_to_sign_enabled,
         coalesce(settings['notificationPlugin']['events']['contractReadyToSign'] is not null, false)
             as is_adjustment_contract_ready_to_sign_enabled,
+        iff(
+            settings:timeOffGPPlugin:isEnabled = true
+            or settings:onboardingGPPlugin:isEnabled = true
+            or settings:autoSyncPayslipGPPlugin:isEnabled = true
+            or settings:otpGPPlugin:isEnabled = true,
+            true, false
+        ) as is_gp_plugin_enabled,
 
         -- Timestamps
         createdat as created_at,

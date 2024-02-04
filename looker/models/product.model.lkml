@@ -97,6 +97,17 @@ explore: fact_api_org_monthly_activity {
 
 }
 
+explore: fact_api_org_daily_activity {
+  label: "API Organization Daily Activity"
+  view_label: "» Fact API Org Daily Activity"
+  description: "This table returns active days organizations using API. One row per resource per organization_id per day. It shows the successful API requests made for the organization per resource "
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_api_org_daily_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 explore: data_access_tokens_compliance  {
   label: "OAuth Usage"
   join: dim_organization {
@@ -327,7 +338,6 @@ explore: integrations_usage_bookkeeping {
   }
 }
 
-
 explore: integrations_usage_ats {
   from: fact_resources_ats
   join: dim_organization {
@@ -359,6 +369,19 @@ explore: integrations_ats_draft_contracts {
 explore: integrations_hris_time_offs {
   hidden: yes
   from: fact_time_offs_hris
+}
+
+explore: fact_integration_sync_attempts {
+  view_label: "Integration sync attempts"
+  description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
+
+  from: fact_integration_sync_attempts
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_integration_sync_attempts.organization_id};;
+  }
 }
 
 explore: fact_accounting_integrations_monthly_activity {

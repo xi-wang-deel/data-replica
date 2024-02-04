@@ -132,7 +132,20 @@ deel_ai_per_org as (
     group by 1
 ),
 
-
+-- REFERRALS
+referrals_per_org as (
+    select
+        p.last_organization_id as organization_id,
+        count(r.referrals_id) as count_made_referrals,
+        count(case when r.status = 'DONE' then r.referrals_id end) as count_closed_referrals
+    from {{ ref('fact_referral_invitations') }} as r
+        left join {{ ref('stg_deel_public__profile') }} as p on r.inviter_profile_id = p.profile_id
+    where
+        r.status != 'INVALID'
+        and r.inviter_type = 'client'
+        and r.demo_date >= current_timestamp() - interval '6 months'
+    group by 1
+),
 
 -----------------------------------------
 -- FEATURES ON CONTRACT LEVEL
@@ -455,6 +468,23 @@ aggregates as (
             when deel_ai_conversations_last_90_days = 0 then 'no_adoption'
         end as deel_ai_usage_level,
 
+        -- Referrals
+        coalesce(refpo.count_made_referrals, 0) as count_made_referrals,
+        coalesce(refpo.count_closed_referrals, 0) as count_closed_referrals,
+        'number of valid referrals made by client profile; adopted = at least 1 referral made in the last 6 months'
+        || '; no_adoption = 0 referrals made in the last 6 months'
+            as referral_made_definition,
+        'number of successfully closed referrals made by client profile; adopted = at least 1 successfully closed referral in the last 6 months'
+        || '; no_adoption = 0 successfully closed referrals in the last 6 months'
+            as referral_closed_definition,
+        case
+            when refpo.count_made_referrals >= 1 then 'adopted'
+            else 'no_adoption'
+        end as referral_made_usage_level,
+        case
+            when refpo.count_closed_referrals >= 1 then 'adopted'
+            else 'no_adoption'
+        end as referral_closed_usage_level,
 
         -- CONTRACT LEVEL FEATURES
         -- equipment - all contract types
@@ -589,6 +619,9 @@ aggregates as (
         iff(misclassification_assessment_usage_level = 'adopted', 1, 0) as points_feature_misclassification_assessment,
         iff(deel_ai_usage_level = 'adopted', 1, 0) as points_feature_deel_ai,
 
+        iff(referral_made_usage_level = 'adopted', 1, 0) as points_engagement_referral_made,
+        iff(referral_closed_usage_level = 'adopted', 1, 0) as points_engagement_referral_closed,
+
         iff(active_gp_contracts > 0, 1, 0) as points_product_gp,
         iff(active_eor_contracts > 0, 1, 0) as points_product_eor,
         iff(active_peo_contracts > 0, 1, 0) as points_product_peo,
@@ -624,6 +657,9 @@ aggregates as (
         + points_feature_misclassification_assessment
         + points_feature_deel_ai as feature_points,
 
+        points_engagement_referral_made
+        + points_engagement_referral_closed as engagement_points,
+
         points_product_gp
         + points_product_eor
         + points_product_peo
@@ -642,7 +678,7 @@ aggregates as (
         + points_integration_deel_engage
         + points_integration_sso as integration_points,
 
-        feature_points + product_points + integration_points as total_points,
+        feature_points + product_points + integration_points + engagement_points as total_points,
 
         case
             when org.account_csm_segment ilike '%scale%' then 8
@@ -670,6 +706,8 @@ aggregates as (
             on org.organization_id = epo.organization_id
         left join deel_ai_per_org as dapo
             on org.organization_id = dapo.organization_id
+        left join referrals_per_org as refpo
+            on org.organization_id = refpo.organization_id
 
         -- PER CONTRACT CTEs
         left join aggregates_contract_level as acl
@@ -707,6 +745,8 @@ final as (
         benefits_usage_level,
         misclassification_assessment_usage_level,
         deel_ai_usage_level,
+        referral_made_usage_level,
+        referral_closed_usage_level,
 
         workflows_threshold_definition,
         org_chart_threshold_definition,
@@ -724,6 +764,8 @@ final as (
         benefits_threshold_definition,
         misclassification_assessment_threshold_definition,
         deel_ai_threshold_definition,
+        referral_made_definition,
+        referral_closed_definition,
 
         -- Numerics
         active_ic_contracts,
@@ -740,6 +782,8 @@ final as (
         active_contracts_with_premium,
         active_hourly_eor_contracts,
         count_entities,
+        count_made_referrals,
+        count_closed_referrals,
 
         count_active_ats_integrations,
         count_active_bookkeeping_integrations,
@@ -795,6 +839,9 @@ final as (
         points_feature_misclassification_assessment,
         points_feature_deel_ai,
 
+        points_engagement_referral_made,
+        points_engagement_referral_closed,
+
         points_product_gp,
         points_product_eor,
         points_product_peo,
@@ -816,6 +863,7 @@ final as (
         feature_points,
         product_points,
         integration_points,
+        engagement_points,
         total_points,
         golden_threshold,
 
