@@ -51,6 +51,10 @@ final as (
         success_plan.entity_name,
         success_plan.success_plan_url,
         success_plan.prmpim_email,
+        success_plan.prm_1_email,
+        success_plan.prm_2_email,
+        success_plan.pim_1_email,
+        success_plan.pim_2_email,
 
         -- Numbers
         success_plan.closed_won_objective_count,

@@ -162,6 +162,43 @@ with final as (
         left join {{ ref('stg_deel_public__profile') }} as p
             on pm.client_ref = p.profile_id
     where pm.client_type in ('HRIS_V1')
+
+    union all
+
+    select distinct
+        -- IDs
+        pm.payment_method_id,
+        pm.payment_method_uuid,
+        pm.payment_method_chain_id,
+
+        -- Strings
+        pm.status,
+        pm.provider,
+        pm.client_ref,
+        null as profile_id,
+        pm.provider_ref,
+        pm.method_name,
+        pm.client_type,
+        pm.country_code,
+
+        -- Numerics
+        pm.funds_distribution,
+
+        -- Booleans
+        pm.is_default,
+        pm.is_active_version,
+
+        -- Dates
+
+        -- Timestamps
+        pm.created_at,
+        pm.updated_at,
+        pm.archived_at,
+        pm.deleted_at
+
+        -- Semi-structured data
+    from {{ ref('stg_deel_payments__method') }} as pm
+    where pm.client_type in ('THIRD_PARTY_V1')
 )
 
 select *

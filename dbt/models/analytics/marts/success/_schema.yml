@@ -1472,9 +1472,25 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_url") }}
 
+      - name: prm_1_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__prm_1_email") }}   
+
+      - name: prm_2_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__prm_2_email") }}   
+
+      - name: pim_1_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_1_email") }}   
+
+      - name: pim_2_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_2_email") }}   
+
       - name: prmpim_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}          
+          {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}             
 
       - name: success_plan_type
         description: |
