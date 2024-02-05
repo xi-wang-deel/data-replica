@@ -33,7 +33,7 @@ The client-side id of the entity the method belongs to. References different ext
 - GP_V2 - public.contract.oid
 - HRIS_V1 - public.hris_profiles.id
 - PEO_V1 - public.profile.id
-- THIRD_PARTY_V1 - used by Payroll team for tax authorities bank details
+- THIRD_PARTY_V1 - used by Payroll team for tax authorities bank details. This is the "entity id" from the tax authorities methods, added by PRMs, and is in the form "third party country"-"third party name". 
 - TREASURY_V1 - used by Treasury team for fund transfers between Deel accounts
 {% enddocs %}
 
