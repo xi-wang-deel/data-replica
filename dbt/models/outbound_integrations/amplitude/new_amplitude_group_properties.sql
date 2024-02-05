@@ -129,7 +129,8 @@ final as (
             'organization_id', profiles.last_organization_id,
             'deel_profile_id', profiles.profile_id,
             'is_organization_churned', organizations.is_churn,
-            'global_payroll_enabled', profiles.is_global_payroll_enabled
+            'global_payroll_enabled', profiles.is_global_payroll_enabled,
+            'is_deel_card_user', profiles.is_deel_card_user
         ) as group_properties,
         current_timestamp as updated_at
     from
