@@ -35,9 +35,10 @@ with final as (
         published_at,
         rejected_at,
         created_at,
-        updated_at
+        updated_at,
 
         -- Semi-structured data
+        contracts
 
     from {{ source('deel_public', 'employee_tax_documents') }}
     where _fivetran_deleted = false
