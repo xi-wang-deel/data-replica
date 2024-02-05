@@ -920,7 +920,31 @@ models:
 
     columns:
       - name: gainsight_churn_reasons_id
-        description: ''
+        description: 'Unique ID for a Gaisnight churn reason'
         tests:
           - unique
           - not_null
+
+      - name: churned_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_reason") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_sub_reason") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: churned_addressable
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn

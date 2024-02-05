@@ -1,4 +1,4 @@
--- int_gainsight_churn_reasons
+-- int_gainsight_churn_reasons.sql
 
 {{ config(
     materialized = 'table',
