@@ -150,6 +150,34 @@ view: gainsight_success_plan {
     description: "Email for the Payroll Manager or Payroll Implementation Manager"
   }
 
+  dimension: prm_1_email {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.prm_1_email ;;
+    description: "Email for the first Payroll Manager who was involved in the GP/USP project"
+  }
+
+  dimension: prm_2_email {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.prm_2_email ;;
+    description: "Email for the second Payroll Manager who was involved in the GP/USP project"
+  }
+
+  dimension: pim_1_email {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.pim_1_email ;;
+    description: "Email for the first Payroll Implementation Manager who was involved in the GP/USP project"
+  }
+
+  dimension: pim_2_email {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.pim_2_email ;;
+    description: "Email for the second Payroll Implementation Manager who was involved in the GP/USP project"
+  }
+
   dimension: closed_won_objective_count {
     group_label: "Success Plan Count Dimensions"
     type: number
