@@ -31,7 +31,10 @@ with final as (
 
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
+
+        -- Semi-structured data
+        contracts
 
     from {{ source('deel_public', 'tax_form_summaries') }}
     where _fivetran_deleted = false
