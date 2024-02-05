@@ -17,6 +17,8 @@ with final as (
         rejected_by_id,
         uploader_id,
         gp_contract_id,
+        hris_contract_id,
+        peo_contract_id,
         published_by,
 
         -- Strings
@@ -40,6 +42,7 @@ with final as (
 
     from {{ source('deel_public', 'employee_tax_documents') }}
     where _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *
