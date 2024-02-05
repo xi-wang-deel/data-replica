@@ -12,13 +12,13 @@ with final as (
     select
         -- IDs
         id as tax_form_summary_id,
+        tax_form_id,
         legal_entity_id,
         contractor_id,
 
         -- Strings
         required_tax_form,
         status,
-
 
         -- Numerics
         year,
