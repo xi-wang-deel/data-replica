@@ -758,7 +758,22 @@ explore: dim_eor_country_data {
 
 explore: rpt_payroll_efficiency_detail {
   label: "Core Payroll Efficiency country detail"
-  view_label: "Core Payroll Efficiency country detail"
+  view_label: "» Core Payroll Efficiency country detail"
   description: "Core Payroll efficiency metrics tracked by month and country"
+
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_efficiency_detail.country_code} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
+  }
+
+}
+
+explore: rpt_recurring_items_potential_adopters {
+  label: "Recurring Items Feature Potential Adopters"
+  view_label: "» Recurring Items Feature Potential Adopters"
+  description: "Recurring Items Feature Potential Adopters"
 
 }

@@ -1,5 +1,5 @@
 view: rpt_payroll_efficiency_detail {
-  label: "payroll"
+  label: "rpt_payroll_efficiency_detail"
   sql_table_name: dbt_payroll.rpt_payroll_efficiency_detail;;
 
 ##################
@@ -45,6 +45,25 @@ view: rpt_payroll_efficiency_detail {
     sql: ${TABLE}.country_code ;;
     description: "country code"
   }
+
+  dimension: country_maturity {
+    type: string
+    sql: ${TABLE}.country_maturity ;;
+    description: "Core payroll efficiency country maturity levels"
+  }
+
+  dimension: is_payroll_software_in_house {
+    type: yesno
+    sql: ${TABLE}.is_payroll_software_in_house ;;
+    description: "Payroll Software Is In-house"
+  }
+
+  dimension: is_gp_active {
+    type: yesno
+    sql: ${TABLE}.is_gp_active ;;
+    description: "Is GP Active"
+  }
+
 #}
 
 ##################
