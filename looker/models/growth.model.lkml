@@ -144,7 +144,6 @@ explore: salesforce_opportunities {
   }
 
   join: opportunity_sdr_owner_opportunity_creation {
-    fields: []
     view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
