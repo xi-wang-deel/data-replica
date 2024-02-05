@@ -251,6 +251,9 @@ models:
         description: |    
           {{ doc("int_all_contracts_activity__is_shielded") }} 
 
+      - name: termination_created_date
+        description: "Date that the IC or EOR termination was created"
+
       - name: end_date
         description: "End date for a terminated contracts."
 
