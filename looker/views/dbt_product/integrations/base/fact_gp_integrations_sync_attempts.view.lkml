@@ -35,6 +35,7 @@ view: fact_gp_integrations_sync_attempts {
 
   dimension: sync_attempt_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}.sync_attempt_id ;;
     description: "UUID of the integration sync attempt."
   }
@@ -126,11 +127,45 @@ view: fact_gp_integrations_sync_attempts {
 
 #{
 
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
+  measure: count_sync_attempt_id {
+    type: count_distinct
+    description: "count distinct sync attempt"
+    sql: ${sync_attempt_id} ;;
   }
+
+  measure: count_synced_attempt {
+    type: count_distinct
+    filters: [is_synced: "yes"]
+    description: "count distinct successful sync attempt"
+    sql: ${sync_attempt_id} ;;
+  }
+
+  measure: count_integration_id {
+    type: count_distinct
+    description: "count distinct integration id"
+    sql: ${integration_id} ;;
+  }
+
+  measure: count_unique_employee_id {
+    type: count_distinct
+    description: "count distinct external employee id"
+    sql: ${gp_external_employee_id} ;;
+  }
+
+  measure: count_unique_employee_id_synced_with_errors {
+    type: count_distinct
+    filters: [is_error: "yes"]
+    description: "count distinct external employee id"
+    sql: ${gp_external_employee_id} ;;
+  }
+
+  measure: pct_employee_id_synced_with_errors {
+    type: number
+    description: "pct of external employee id synced with errors"
+    value_format_name: percent_1
+    sql: ${count_unique_employee_id_synced_with_errors}/${count_unique_employee_id} ;;
+  }
+
 
 #}
 
