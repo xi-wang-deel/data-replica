@@ -50,6 +50,7 @@ with final as (
         stage_c as account_stage,
         bda_account_status_c as bda_account_status,
         account_status_c as account_status,
+        frontier_score_c as frontier_score,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,

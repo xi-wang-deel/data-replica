@@ -174,3 +174,9 @@ True if the user has opted out from being contacted at all
 {% docs stg_salesforce_deel_contacts__has_opted_out_of_email %}
 True if the user has opted out of being contacted by email
 {% enddocs %}
+
+{% docs base_salesforce_deel_contacts__frontier_score %}
+The current Frontier score for the contact's account. Note: should ideally be set on Salesforce, but as Frontier score 
+is sometimes set after contact creation (and should then be carried over to all the account's contacts), we perform that 
+transformation in a base table in dbt instead
+{% enddocs %}

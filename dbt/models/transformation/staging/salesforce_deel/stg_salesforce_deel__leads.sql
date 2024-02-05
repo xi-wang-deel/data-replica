@@ -63,6 +63,7 @@ with final as (
             when no_of_contractors_c = '2000+' then 'ENT'
             else 'other'
         end as lead_company_size_segment,
+        frontier_score_c as frontier_score,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
