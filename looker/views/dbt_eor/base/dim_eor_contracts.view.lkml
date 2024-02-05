@@ -980,7 +980,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.end_date ;;
+    sql: ${TABLE}.sow_end_date ;;
     description: ""
   }
 

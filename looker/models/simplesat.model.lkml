@@ -5,8 +5,6 @@ include: "../views/dbt_simplesat/refined/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
-include: "../views/dbt_eor/fact_eor_contracts.view.lkml"
-include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
 include: "../views/dbt_zendesk/base/*.view.lkml"
 include: "../views/dbt_zendesk/refined/*.view.lkml"
 
@@ -48,24 +46,6 @@ explore: simplesat_hrx_nps_surveys {
     sql_on: ${dim_profile.profile_id} = ${fact_contracts.contractor_profile_id} ;;
   }
 
-  join: fact_eor_contracts {
-    view_label: "Fact EOR Contracts"
-    from:  fact_eor_contracts
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_contracts.contract_id} = ${fact_eor_contracts.contract_id} ;;
-    fields: [fact_eor_contracts.has_work_visa, fact_eor_contracts.is_employment_country_different_from_nationality]
-  }
-
-  join: dim_eor_contracts {
-    view_label: "EOR Contracts Consolidated"
-    from:  dim_eor_contracts
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_contracts.contract_id} = ${dim_eor_contracts.contract_id} ;;
-    fields: [dim_eor_contracts.has_work_visa, dim_eor_contracts.is_employment_country_different_from_nationality]
-  }
-
   join: organization {
     from: dim_organization
     type: left_outer
@@ -79,8 +59,6 @@ explore: simplesat_hrx_nps_surveys {
     relationship: many_to_one
     sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
-
-
 }
 
 # VALUE FORMATS

@@ -4,8 +4,8 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/*/*.view.lkml"
+include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
+include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revops/*.view.lkml"
@@ -222,13 +222,6 @@ explore: RevOps_DP_rev {
     relationship: many_to_one
     sql_on: ${revenues.invoice_id} = ${eor_benefit_revenue_details.invoice_id} ;;
     sql_where: ${revenue_stream.revenue_stream_id} = 10 ;;
-  }
-  join: eor_contracts {
-    from: fact_eor_contracts
-    fields: [eor_contracts.health_plan_enrolled_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${eor_benefit_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
   }
 
   join: dim_eor_contracts {
