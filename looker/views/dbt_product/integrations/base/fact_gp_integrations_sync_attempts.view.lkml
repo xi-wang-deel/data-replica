@@ -148,20 +148,27 @@ view: fact_gp_integrations_sync_attempts {
 
   measure: count_unique_employee_id {
     type: count_distinct
-    description: "count distinct external employee id"
+    description: "count distinct external employee id with sync attempts"
+    sql: ${gp_external_employee_id} ;;
+  }
+
+  measure: count_synced_unique_employee_id {
+    type: count_distinct
+    filters: [is_synced: "yes"]
+    description: "count distinct synced external employee id"
     sql: ${gp_external_employee_id} ;;
   }
 
   measure: count_unique_employee_id_synced_with_errors {
     type: count_distinct
     filters: [is_error: "yes"]
-    description: "count distinct external employee id"
+    description: "count distinct external employee id with sync errors"
     sql: ${gp_external_employee_id} ;;
   }
 
   measure: pct_employee_id_synced_with_errors {
     type: number
-    description: "pct of external employee id synced with errors"
+    description: "pct of external employee id with sync errors"
     value_format_name: percent_1
     sql: ${count_unique_employee_id_synced_with_errors}/${count_unique_employee_id} ;;
   }
