@@ -88,6 +88,13 @@ view: +contract_movements_monthly {
     description: "Total number of converted contracts to gp"
   }
 
+  measure: total_number_of_conversions{
+    type: sum
+    sql: ${num_converted_contracts_to_eor} + ${num_converted_contracts_to_ic} + ${num_converted_contracts_to_gp} + ${num_converted_contracts_to_hris} + ${num_converted_contracts_to_peo} ;;
+    drill_fields: [detail*]
+    description: "Total number of converted contracts"
+  }
+
   measure: count_organizations {
     type: count_distinct
     sql: ${organization_id} ;;
@@ -108,6 +115,7 @@ view: +contract_movements_monthly {
     drill_fields: [detail*]
     description: "Total average revenue change in usd - approximation of MRR"
   }
+
 
 
 #}
