@@ -76,6 +76,7 @@ final as (
         response_at
 
     from new_logs
+    where {{ filter_out_test_org_id('organization_id') }}
 )
 
 select *
