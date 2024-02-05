@@ -1002,6 +1002,10 @@ models:
         description: |
           {{ doc("deposit_liabilities__is_contract_refunded_off_platform") }}
 
+      - name: is_money_received_at_missing
+        description: |
+          {{ doc("deposit_liabilities__is_money_received_at_missing") }}
+
       - name: organization_id
         description: |
           {{ doc("int_shield_deposit_liabilities__organization_id") }}

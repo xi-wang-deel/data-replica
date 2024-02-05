@@ -36,6 +36,10 @@ Date which is coalesced through money_received_at (deposit), and issued_at (refu
 Whether or not the contract for the given deposit/refund was refunded off platform
 {% enddocs %}
 
+{% docs int_shield_deposit_liabilities__is_money_received_at_missing %}
+Whether or not money received at info (i.e. transacted_date) is null
+{% enddocs %}
+
 ## int_gp_deposit_liabilities
 
 {% docs int_gp_deposit_liabilities__contract_id %}
@@ -64,6 +68,10 @@ this will be helpful for downstream models - set to GP for all EOR related depos
 
 {% docs int_gp_deposit_liabilities__transacted_date %}
 Date which is derived from money_received_at
+{% enddocs %}
+
+{% docs int_gp_deposit_liabilities__is_money_received_at_missing %}
+Whether or not money received at info (i.e. transacted_date) is null
 {% enddocs %}
 
 ## int_shield_deposit_liabilities

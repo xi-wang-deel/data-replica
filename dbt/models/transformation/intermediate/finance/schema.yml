@@ -70,6 +70,10 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__is_contract_refunded_off_platform") }}
 
+      - name: is_money_received_at_missing
+        description: |
+          {{ doc("int_shield_deposit_liabilities__is_money_received_at_missing") }}
+
   - name: int_gp_deposit_liabilities
     description:  |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
@@ -128,6 +132,10 @@ models:
           {{ doc("int_shield_deposit_liabilities__payment_currency") }}
 
       - name: payment_amount
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: is_money_received_at_missing
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
 

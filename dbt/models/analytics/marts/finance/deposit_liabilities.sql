@@ -43,7 +43,8 @@ eor as (
         invoice_amount,
         transaction_type,
         transacted_date,
-        is_contract_refunded_off_platform
+        is_contract_refunded_off_platform,
+        is_money_received_at_missing
     from {{ ref('int_eor_deposit_liabilities') }}
 ),
 
@@ -64,7 +65,8 @@ shield as (
         invoice_amount,
         transaction_type,
         transacted_date,
-        false as is_contract_refunded_off_platform
+        false as is_contract_refunded_off_platform,
+        null as is_money_received_at_missing
     from {{ ref('int_shield_deposit_liabilities') }}
 ),
 
@@ -85,7 +87,8 @@ gp as (
         invoice_amount,
         transaction_type,
         transacted_date,
-        null as is_contract_refunded_off_platform
+        null as is_contract_refunded_off_platform,
+        is_money_received_at_missing
     from {{ ref('int_gp_deposit_liabilities') }}
 ),
 
@@ -130,6 +133,7 @@ final as (
         fx.fx_rate,
         -- Booleans
         u.is_contract_refunded_off_platform,
+        u.is_money_received_at_missing,
 
         -- Dates
         u.transacted_date
