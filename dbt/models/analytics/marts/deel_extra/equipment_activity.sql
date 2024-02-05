@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_extra',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with final as (
