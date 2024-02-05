@@ -945,6 +945,6 @@ measure: overall_contractors_active {
   }
 
   set: issue_details {
-    fields: [month_month, ticket_link, team_name, last_chat_load_root_cause, ticket_counts]
+    fields: [month_month, ticket_link, team_name, last_chat_load_root_cause, tickets.subject, tickets.description, ticket_counts]
   }
 }
