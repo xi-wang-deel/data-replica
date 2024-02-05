@@ -25,8 +25,6 @@ with integrations as (
     where
         integration_category = 'hris'
         and integration_connected_at is not null
-    qualify
-        row_number() over (partition by integration_id order by integration_created_at) = 1
 
 ),
 

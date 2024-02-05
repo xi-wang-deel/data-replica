@@ -8,7 +8,15 @@
   )
 }}
 
-with final as (
+with integrations as (
+
+    select *
+    from {{ source('deel_integrations', 'integrations_base') }}
+    where _fivetran_deleted = false
+
+),
+
+final as (
 
     select
         -- IDs
@@ -23,7 +31,6 @@ with final as (
 
         -- Booleans
         integrations.activated_at is not null as is_activated,
-        integrations._fivetran_deleted as is_fivetran_deleted,
 
         -- Timestamps
         integrations.created_at::timestamp as integration_created_at,
@@ -32,7 +39,7 @@ with final as (
         integrations.deleted_at::timestamp as integration_deleted_at,
         integrations._fivetran_synced::timestamp as fivetran_synced_at
 
-    from {{ source('deel_integrations', 'integrations_base') }} as integrations
+    from integrations
         left join {{ ref('integration_categories') }} as categories on lower(integrations.name) = categories.integration_name
 
 )

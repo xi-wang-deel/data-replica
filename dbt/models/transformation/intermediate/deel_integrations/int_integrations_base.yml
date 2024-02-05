@@ -39,9 +39,6 @@ models:
       - name: is_activated
         description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
 
-      - name: is_fivetran_deleted
-        description: '{{ doc("common_fields__is_fivetran_deleted") }}'
-
       - name: fivetran_synced_at
         description: '{{ doc("common_fields__fivetran_synced_at") }}'
 
