@@ -169,14 +169,6 @@ explore: revenues {
     sql_on: ${revenues.invoice_id} = ${eor_benefit_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
   }
 
-  join: eor_contracts {
-    from: fact_eor_contracts
-    fields: [eor_contracts.health_plan_enrolled_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month, eor_contracts.has_mobility_revenue, eor_contracts.has_mobility_management_fee_revenue]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${eor_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
-  }
-
   join: dim_eor_contracts {
     from: dim_eor_contracts
     fields: [dim_eor_contracts.health_plan_enrolled_at_month, dim_eor_contracts.health_insurance_plan_status, dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue]
@@ -188,7 +180,7 @@ explore: revenues {
   join: eor_contract_benefits {
     from: fact_eor_contract_benefits
     type: left_outer
-    sql_on: ${eor_contracts.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
+    sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
     relationship: many_to_one
   }
 

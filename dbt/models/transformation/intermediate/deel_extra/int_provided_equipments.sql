@@ -16,6 +16,7 @@ with equipment_usages_and_contracts as (
         eu.show_on_agreement,
         eu.status as equipment_usage_status,
         eu.created_at as equipment_usage_created_at,
+        eu.ended_at as equipment_usage_ended_at,
         ec.equipment_contract_id,
         ec.contract_id,
         ec.is_active as is_equipment_contract_active,
@@ -58,7 +59,8 @@ final as (
 
         -- Booleans
         e.is_serial_generated,
-        iff(e.status = 'IN_USE', true, false) as is_provided_equipment_active,
+        iff(current_date between euc.equipment_usage_created_at and coalesce(euc.equipment_usage_ended_at, current_date), true, false)
+            as is_provided_equipment_active,
         euc.is_equipment_contract_active,
         euc.is_modification,
         euc.show_on_agreement,
@@ -69,6 +71,7 @@ final as (
         e.lost_at,
         e.kept_at,
         euc.equipment_usage_created_at,
+        euc.equipment_usage_ended_at,
         euc.equipment_contract_created_at,
         euc.equipment_contract_effective_date
 

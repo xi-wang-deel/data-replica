@@ -85,15 +85,8 @@ explore: dim_deel_employment_employments {
     sql_on: ${dim_deel_employment_employments.contract_oid} = ${contract.contract_oid} ;;
   }
 
-  join: fact_eor_contracts_base {
-    view_label: "Fact EOR Contracts"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${contract.contract_id} = ${fact_eor_contracts_base.contract_id} ;;
-  }
-
   join: dim_eor_contracts {
-    view_label: "Dim EOR Contracts"
+    view_label: "EOR Contracts Consolidated"
     type: left_outer
     relationship: one_to_one
     sql_on: ${contract.contract_id} = ${dim_eor_contracts.contract_id} ;;
@@ -103,13 +96,13 @@ explore: dim_deel_employment_employments {
     from: dim_eors
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_eor_contracts_base.eor_id} = ${eor.eor_id} ;;
+    sql_on: ${dim_eor_contracts.eor_id} = ${eor.eor_id} ;;
   }
 
   join: eor_sow {
     from: fact_eor_sow
     type: left_outer
-    sql_on: ${fact_eor_contracts_base.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
+    sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
     relationship: one_to_many
   }
 
@@ -117,7 +110,7 @@ explore: dim_deel_employment_employments {
     from: time_off_requests
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_eor_contracts_base.employee_profile_id} = ${time_off_requests.requestor_profile_id} or ${contract.contractor_profile_id} = ${time_off_requests.requestor_profile_id};;
+    sql_on: ${dim_eor_contracts.employee_profile_id} = ${time_off_requests.requestor_profile_id} or ${contract.contractor_profile_id} = ${time_off_requests.requestor_profile_id};;
   }
 
   join: dim_legal_entity {

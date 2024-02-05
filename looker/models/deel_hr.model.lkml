@@ -7,8 +7,8 @@ include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/*/*.view.lkml"
+include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
+include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_deel_hr/base/*.view.lkml"
 include: "../views/dbt_deel_hr/refined/*.view.lkml"
@@ -45,7 +45,6 @@ explore: time_off_policies {
     sql_on: ${time_off_policies.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
-
 explore: time_off_requests {
   join: time_off_policies {
     type: left_outer
@@ -61,13 +60,6 @@ explore: time_off_requests {
     sql_on: ${time_off_requests.organization_id} = ${dim_organization.organization_id} ;;
   }
 
-  join: fact_eor_contracts {
-    type: left_outer
-    relationship: many_to_one
-    fields: [fact_eor_contracts.employment_country, fact_eor_contracts.employment_state, fact_eor_contracts.employee_legal_name, fact_eor_contracts.termination_status]
-    sql_on: ${time_off_requests.requestor_profile_id} = ${fact_eor_contracts.employee_profile_id} and ${fact_eor_contracts.termination_status} is null;;
-  }
-
   join: dim_eor_contracts {
     type: left_outer
     relationship: many_to_one
@@ -79,7 +71,8 @@ explore: time_off_requests {
     type: left_outer
     relationship: one_to_one
     fields: [fact_contracts.contract_oid, fact_contracts.contract_type, fact_contracts.admin_dash_link, fact_contracts.client_profile_id, fact_contracts.contract_type_group, fact_contracts.country, fact_contracts.effective_date_date, fact_contracts.employee_or_contractor_name]
-    sql_on: ${fact_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+    #JOIN TO BE CHANGED
+    sql_on: ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 

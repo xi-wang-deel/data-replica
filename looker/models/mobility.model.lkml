@@ -196,15 +196,6 @@ explore:  deel_mobility_work_authorization_verifications {
     sql_on: ${deel_mobility_work_authorization_verifications.contract_oid} = ${fact_contracts.contract_oid} ;;
   }
 
-  join: fact_eor_contracts {
-    from: fact_eor_contracts
-    view_label: "EOR Contracts"
-    fields: [contract_id, employment_country]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_contracts.contract_id} = ${fact_eor_contracts.contract_id} ;;
-  }
-
   join: dim_eor_contracts {
     from: dim_eor_contracts
     view_label: "EOR Contracts Consolidated"
@@ -219,7 +210,7 @@ explore:  deel_mobility_work_authorization_verifications {
     view_label: "Employment Country"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+    sql_on: ${dim_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
   }
 }
 
@@ -634,6 +625,13 @@ explore:  deel_mobility_visa_applicants {
 
 
   ######## EOR #########
+    join: dim_eor_contracts {
+      from: dim_eor_contracts
+      view_label: "EOR Contracts Consolidated"
+      type: left_outer
+      sql_on: ${contract.contract_id} = ${dim_eor_contracts.contract_id} ;;
+      relationship: one_to_one
+    }
 
     join: fact_eor_contracts {
       from: fact_eor_contracts
@@ -698,16 +696,6 @@ explore:  deel_mobility_visa_applicants {
         relationship: one_to_many
         sql_on: ${eor_contracts_base.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
         fields: [start_date_raw]
-      }
-
-      join: dim_eor_contracts {
-        from: dim_eor_contracts
-        view_label: "EOR SP Termination Flows"
-        type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${dim_eor_contracts.eor_contract_id}
-          and ${dim_eor_contracts.termination_status} != 'CANCELLED' ;;
-        relationship: one_to_many
-        fields: [termination_status, termination_end_time]
       }
 
       join: contract_hourly_report {

@@ -99,3 +99,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__equipment_usages__updated_at") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__ended_at") }}

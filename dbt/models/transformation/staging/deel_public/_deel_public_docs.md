@@ -7342,6 +7342,9 @@ The date at which the equipment was lost
 Timestamp when the record was updated
 {% enddocs %}
 
+{% docs stg_deel_public__equipment_usages__ended_at %}
+Timestamp when the equipment usage ended. (Deactivation date)
+{% enddocs %}
 
  # stg_deel_public__equipment_usages_to_contracts
 

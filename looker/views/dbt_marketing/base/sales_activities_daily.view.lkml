@@ -62,15 +62,39 @@ view: sales_activities_daily {
   }
 
   measure: num_opportunities_created {
-    group_label: "Opportunities"
+    group_label: "Opportunity Creation"
     label: "# Opportunities Created"
     type: sum
     sql: ${TABLE}.num_opportunities_created ;;
     description: "The number of opportunities created, by Opportunity Created At::Date"
   }
 
+  measure: num_accounts_created {
+    group_label: "Accounts"
+    label: "# Accounts Created"
+    type: sum
+    sql: ${TABLE}.num_accounts_created ;;
+    description: "The number of accounts created,by Account Created At::Date"
+  }
+
+  measure: num_accounts_closed_won {
+    group_label: "Accounts"
+    label: "# Accounts Created"
+    type: sum
+    sql: ${TABLE}.num_accounts_closed_won ;;
+    description: "The number of distinct accounts that had a Closed Won Opportunity. If an account has multiple opportunities that close on different days, they will be counted multiple times"
+  }
+
+  measure: num_contacts_created {
+    group_label: "Accounts"
+    label: "# Contacts Created"
+    type: sum
+    sql: ${TABLE}.num_accounts_created ;;
+    description: "The number of accounts created,by Account Owner, by Contact Created At::Date"
+  }
+
   measure: num_opportunities_sales_qualified {
-    group_label: "Opportunities"
+    group_label: "Opportunity Creation"
     label: "# Opportunities Sales Qualified"
     type: sum
     sql: ${TABLE}.num_opportunities_sales_qualified ;;
@@ -78,7 +102,7 @@ view: sales_activities_daily {
   }
 
   measure: num_opportunities_closed_won {
-    group_label: "Opportunities"
+    group_label: "Opportunity Closure"
     label: "# Opportunities Closed Won"
     type: sum
     sql: ${TABLE}.num_opportunities_closed_won ;;
@@ -86,46 +110,27 @@ view: sales_activities_daily {
   }
 
   measure: num_opportunities_closed_lost {
-    group_label: "Opportunities"
+    group_label: "Opportunity Closure"
     label: "# Opportunities Closed Lost"
     type: sum
     sql: ${TABLE}.num_opportunities_closed_lost ;;
     description: "The number of opportunities that were Closed Lost, by Opportunity Close Date"
   }
 
-#  Will be needed soon, not yet added to analytics table
-  # measure: num_opportunities_due_to_close {
-  #   group_label: "Opportunities"
-  #   label: "# Opportunities Due to Close"
-  #   type: sum
-  #   sql: ${TABLE}.num_opportunities_due_to_close ;;
-  #   description: "The number of opportunities by Close Date (may not actually have closed)"
-  # }
-
-  measure: arr_closed_won {
-    group_label: "Revenue"
-    label: "$ Closed Won ARR"
+  measure: num_opportunities_due_to_close {
+    group_label: "Opportunity Closure"
+    label: "# Opportunities Due to Close"
     type: sum
-    sql: ${TABLE}.arr_closed_won ;;
-    description: "The sum of ARR forecasts for all closed won opportunities"
-    value_format_name: usd_0
+    sql: ${TABLE}.num_opportunities_due_to_close ;;
+    description: "The number of opportunities by Close Date (may not actually have closed)"
   }
 
   measure: mrr_closed_won {
     group_label: "Revenue"
     label: "$ Closed Won MRR"
     type: sum
-    sql: ${TABLE}.arr_closed_won / 12 ;;
-    description: "The sum of MRR forecasts for all closed won opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: arr_closed_lost {
-    group_label: "Revenue"
-    label: "$ Closed Lost ARR"
-    type: sum
-    sql: ${TABLE}.arr_closed_lost ;;
-    description: "The sum of ARR forecasts for all closed lost opportunities"
+    sql: ${TABLE}.mrr_closed_won ;;
+    description: "The sum of AMRR forecasts for all closed won opportunities"
     value_format_name: usd_0
   }
 
@@ -133,8 +138,8 @@ view: sales_activities_daily {
     group_label: "Revenue"
     label: "$ Closed Lost MRR"
     type: sum
-    sql: ${TABLE}.arr_closed_lost / 12 ;;
-    description: "The sum of ARR forecasts for all closed lost opportunities"
+    sql: ${TABLE}.mrr_closed_lost ;;
+    description: "The sum of MRR forecasts for all closed lost opportunities"
     value_format_name: usd_0
   }
 
@@ -143,9 +148,15 @@ view: sales_activities_daily {
     label: "$ Realized Revenue"
     type: sum
     sql: ${TABLE}.realized_revenue ;;
-    description: "Revenue from the platform attributed to the opportunity. Cannot be higher than the sum of ARR forecast for the
+    description: "Revenue from the platform attributed to the opportunity. Cannot be higher than the sum of MRR forecast for the
     opportunity"
     value_format_name: usd_0
+  }
+
+  measure: total_sales_cycle_days {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.total_sales_cycle_days ;;
   }
 
 # is_stage_date determines which date should be used for status info, based on the time dimension on the X axis (e.g. if week, use the first day of the week; if month use the first day of the month)
@@ -160,6 +171,55 @@ view: sales_activities_daily {
       or ${date_granularity} is null and ${activity_date} = current_date - 1 ;;
   }
 
+  measure: num_opportunities_in_interest_by_close_date{
+    group_label: "Opportunity Closure"
+    label: "# Opportunities in Interest by Close Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_interest_by_close_date ;;
+  }
+
+  measure: num_opportunities_in_pre_qualification_by_close_date{
+    group_label: "Opportunity Closure"
+    label: "# Opportunities in Pre-Qualification by Close Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_pre_qualification_by_close_date ;;
+  }
+
+  measure: num_opportunities_in_sales_qualified_by_close_date{
+    group_label: "Opportunity Closure"
+    label: "# Opportunities in Sales Qualified by Close Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_sales_qualified_by_close_date ;;
+  }
+
+  measure: num_opportunities_in_evaluation_by_close_date{
+    group_label: "Opportunity Closure"
+    label: "# Opportunities in Evaluation by Close Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_evaluation_by_close_date ;;
+  }
+
+  measure: num_opportunities_in_proposal_negotiation_by_close_date{
+    group_label: "Opportunity Closure"
+    label: "# Opportunities in Proposal / Negotiation by Close Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_interest_by_close_date ;;
+  }
+
+  measure: num_opportunities_in_mutual_agreement_by_close_date{
+    group_label: "Opportunity Closure"
+    label: "# Opportunities in Mutual Agreement by Close Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_mutual_agreement_by_close_date ;;
+  }
+
+  measure: num_opportunities_in_onboarding_by_close_date{
+    group_label: "Opportunity Closure"
+    label: "# Opportunities in Onboarding by Close Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_onboarding_by_close_date ;;
+  }
+
   measure: num_interest_opportunities {
     group_label: "Pipeline"
     label: "# Interest Opportunities"
@@ -170,13 +230,13 @@ view: sales_activities_daily {
     'Evaluation' on the day for that row"
   }
 
-  measure: total_interest_arr_pipeline {
+  measure: mrr_in_interest_pipeline {
     group_label: "Pipeline"
-    label: "$ Interest ARR Pipeline"
+    label: "$ MRR Pipeline in Interest"
     type: sum
-    sql: case when ${is_stage_date} then ${TABLE}.total_interest_arr_pipeline end ;;
-    description: "For each day, the sum of ARR for opportunities in that stage. For example, total_evaluation_arr_pipeline = 1000
-    means that the sum of ARR for all opportunities under the owner for that row where stage_name =
+    sql: case when ${is_stage_date} then ${TABLE}.mrr_in_interest_pipeline end ;;
+    description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
+    means that the sum of MRR for all opportunities under the owner for that row where stage_name =
     'Evaluation' adds up to [$]1000"
     value_format_name: usd_0
   }
@@ -191,13 +251,13 @@ view: sales_activities_daily {
     'Evaluation' on the day for that row"
   }
 
-  measure: total_pre_qualification_arr_pipeline {
+  measure: mrr_in_pre_qualification_pipeline {
     group_label: "Pipeline"
-    label: "$ Pre-Qualification ARR Pipeline"
+    label: "$ MRR Pipeline in Pre-Qualification"
     type: sum
-    sql: case when ${is_stage_date} then ${TABLE}.total_pre_qualification_arr_pipeline end ;;
-    description: "For each day, the sum of ARR for opportunities in that stage. For example, total_evaluation_arr_pipeline = 1000
-    means that the sum of ARR for all opportunities under the owner for that row where stage_name =
+    sql: case when ${is_stage_date} then ${TABLE}.mrr_in_pre_qualification_pipeline end ;;
+    description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
+    means that the sum of MRR for all opportunities under the owner for that row where stage_name =
     'Evaluation' adds up to [$]1000"
     value_format_name: usd_0
   }
@@ -212,13 +272,13 @@ view: sales_activities_daily {
     'Evaluation' on the day for that row"
   }
 
-  measure: total_sales_qualified_arr_pipeline {
+  measure: mrr_in_sales_qualified_pipeline {
     group_label: "Pipeline"
-    label: "$ Sales Qualified ARR Pipeline"
+    label: "$ MRR Pipeline in Sales Qualified"
     type: sum
-    sql: case when ${is_stage_date} then ${TABLE}.total_sales_qualified_arr_pipeline end ;;
-    description: "For each day, the sum of ARR for opportunities in that stage. For example, total_evaluation_arr_pipeline = 1000
-    means that the sum of ARR for all opportunities under the owner for that row where stage_name =
+    sql: case when ${is_stage_date} then ${TABLE}.mrr_in_sales_qualified_pipeline end ;;
+    description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
+    means that the sum of MRR for all opportunities under the owner for that row where stage_name =
     'Evaluation' adds up to [$]1000"
     value_format_name: usd_0
   }
@@ -233,13 +293,13 @@ view: sales_activities_daily {
     'Evaluation' on the day for that row"
   }
 
-  measure: total_evaluation_arr_pipeline {
+  measure: mrr_in_evaluation_pipeline {
     group_label: "Pipeline"
-    label: "$ Evaluation ARR Pipeline"
+    label: "$ MRR Pipeline in Evaluation"
     type: sum
-    sql: case when ${is_stage_date} then ${TABLE}.total_evaluation_arr_pipeline end ;;
-    description: "For each day, the sum of ARR for opportunities in that stage. For example, total_evaluation_arr_pipeline = 1000
-    means that the sum of ARR for all opportunities under the owner for that row where stage_name =
+    sql: case when ${is_stage_date} then ${TABLE}.mrr_in_evaluation_pipeline end ;;
+    description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
+    means that the sum of MRR for all opportunities under the owner for that row where stage_name =
     'Evaluation' adds up to [$]1000"
     value_format_name: usd_0
   }
@@ -254,13 +314,13 @@ view: sales_activities_daily {
     'Evaluation' on the day for that row"
   }
 
-  measure: total_proposal_negotiation_arr_pipeline {
+  measure: mrr_in_proposal_negotiation_pipeline {
     group_label: "Pipeline"
-    label: "$ Proposal/Negotiation ARR Pipeline"
+    label: "$ MRR Pipeline in Proposal/Negotiation"
     type: sum
-    sql: case when ${is_stage_date} then ${TABLE}.total_proposal_negotiation_arr_pipeline end ;;
-    description: "For each day, the sum of ARR for opportunities in that stage. For example, total_evaluation_arr_pipeline = 1000
-    means that the sum of ARR for all opportunities under the owner for that row where stage_name =
+    sql: case when ${is_stage_date} then ${TABLE}.mrr_in_proposal_negotiation_pipeline end ;;
+    description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
+    means that the sum of MRR for all opportunities under the owner for that row where stage_name =
     'Evaluation' adds up to [$]1000"
     value_format_name: usd_0
   }
@@ -275,19 +335,20 @@ view: sales_activities_daily {
     'Evaluation' on the day for that row"
   }
 
-  measure: total_mutual_agreement_arr_pipeline {
+  measure: mrr_in_mutual_agreement_pipeline {
     group_label: "Pipeline"
-    label: "$ Mutual Agreement ARR Pipeline"
+    label: "$ MRR Pipeline in Mutual Agreement"
     type: sum
-    sql: case when ${is_stage_date} then ${TABLE}.total_mutual_agreement_arr_pipeline end ;;
-    description: "For each day, the sum of ARR for opportunities in that stage. For example, total_evaluation_arr_pipeline = 1000
-    means that the sum of ARR for all opportunities under the owner for that row where stage_name =
+    sql: case when ${is_stage_date} then ${TABLE}.mrr_in_mutual_agreement_pipeline end ;;
+    description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
+    means that the sum of MRR for all opportunities under the owner for that row where stage_name =
     'Evaluation' adds up to [$]1000"
     value_format_name: usd_0
   }
 
   measure: num_emails {
     group_label: "Activities"
+    label: "# Emails"
     type: sum
     sql: ${TABLE}.num_emails ;;
     description: "Total number of demos, according to the Salesforce Task object"
@@ -295,6 +356,7 @@ view: sales_activities_daily {
 
   measure: num_calls {
     group_label: "Activities"
+    label: "# Calls"
     type: sum
     sql: ${TABLE}.num_calls ;;
     description: "Total number of calls made, according to the Salesforce Task object"
@@ -302,13 +364,29 @@ view: sales_activities_daily {
 
   measure: num_calls_answered {
     group_label: "Activities"
+    label: "# Calls Answered"
     type: sum
     sql: ${TABLE}.num_calls_answered ;;
     description: "Total number of calls where duration is set, according to the Salesforce Task object"
   }
 
+  measure: num_meetings {
+    group_label: "Activities"
+    label: "# Meetings"
+    type: sum
+    sql: ${TABLE}.num_meetings ;;
+  }
+
+  measure: num_meetings_no_show {
+    group_label: "Activities"
+    label: "# No-Show Meetings"
+    type: sum
+    sql: ${TABLE}.num_meetings_no_show ;;
+  }
+
   measure: num_demos {
     group_label: "Activities"
+    label: "# Demos"
     type: sum
     sql: ${TABLE}.num_demos ;;
     description: "Total number of demos, according to the Salesforce Task object"
@@ -316,120 +394,12 @@ view: sales_activities_daily {
 
   # Product
 
-  measure: eor_arr_closed_won {
-    group_label: "ARR by Product"
-    label: "$ ARR Closed Won - EOR"
-    type: sum
-    sql: ${TABLE}.eor_arr_closed_won ;;
-    description: "The sum of quantity for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: eor_arr_pipeline_not_closed {
-    group_label: "ARR by Product"
-    label: "$ ARR Not Yet Closed - EOR"
-    type: sum
-    sql: ${TABLE}.eor_arr_pipeline_not_closed ;;
-    description: "The sum of unit price for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: ic_arr_closed_won {
-    group_label: "ARR by Product"
-    label: "$ ARR Closed Won - IC"
-    type: sum
-    sql: ${TABLE}.ic_arr_closed_won ;;
-    description: "The sum of quantity for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: ic_arr_pipeline_not_closed {
-    group_label: "ARR by Product"
-    label: "$ ARR Not Yet Closed - IC"
-    type: sum
-    sql: ${TABLE}.ic_arr_pipeline_not_closed ;;
-    description: "The sum of unit price for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: gp_arr_closed_won {
-    group_label: "ARR by Product"
-    label: "$ ARR Closed Won - GP"
-    type: sum
-    sql: ${TABLE}.gp_arr_closed_won ;;
-    description: "The sum of quantity for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: gp_arr_pipeline_not_closed {
-    group_label: "ARR by Product"
-    label: "$ ARR Not Yet Closed - GP"
-    type: sum
-    sql: ${TABLE}.gp_arr_pipeline_not_closed ;;
-    description: "The sum of unit price for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: shield_arr_closed_won {
-    group_label: "ARR by Product"
-    label: "$ ARR Closed Won - Shield"
-    type: sum
-    sql: ${TABLE}.shield_arr_closed_won ;;
-    description: "The sum of quantity for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: shield_arr_pipeline_not_closed {
-    group_label: "ARR by Product"
-    label: "$ ARR Not Yet Closed - Shield"
-    type: sum
-    sql: ${TABLE}.shield_arr_pipeline_not_closed ;;
-    description: "The sum of unit price for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: us_payroll_arr_closed_won {
-    group_label: "ARR by Product"
-    label: "$ ARR Closed Won - US Payroll"
-    type: sum
-    sql: ${TABLE}.us_payroll_arr_closed_won ;;
-    description: "The sum of quantity for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: us_payroll_arr_pipeline_not_closed {
-    group_label: "ARR by Product"
-    label: "$ ARR Not Yet Closed - US Payroll"
-    type: sum
-    sql: ${TABLE}.us_payroll_arr_pipeline_not_closed ;;
-    description: "The sum of unit price for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: peo_arr_closed_won {
-    group_label: "ARR by Product"
-    label: "$ ARR Closed Won - PEO"
-    type: sum
-    sql: ${TABLE}.peo_arr_closed_won ;;
-    description: "The sum of quantity for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-  measure: peo_arr_pipeline_not_closed {
-    group_label: "ARR by Product"
-    label: "$ ARR Not Yet Closed - PEO"
-    type: sum
-    sql: ${TABLE}.peo_arr_pipeline_not_closed ;;
-    description: "The sum of unit price for the product in question, for all opportunities"
-    value_format_name: usd_0
-  }
-
-
   measure: eor_mrr_closed_won {
     group_label: "MRR by Product"
     label: "$ MRR Closed Won - EOR"
     type: sum
-    sql: ${TABLE}.eor_arr_closed_won / 12 ;;
+    sql: ${TABLE}.eor_mrr_closed_won ;;
+    description: "The sum of MRR for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
@@ -437,7 +407,17 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - EOR"
     type: sum
-    sql: ${TABLE}.eor_arr_pipeline_not_closed / 12 ;;
+    sql: ${TABLE}.eor_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: eor_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - EOR"
+    type: sum
+    sql: ${TABLE}.eor_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
 
@@ -445,7 +425,8 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Closed Won - IC"
     type: sum
-    sql: ${TABLE}.ic_arr_closed_won / 12 ;;
+    sql: ${TABLE}.ic_mrr_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
@@ -453,7 +434,17 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - IC"
     type: sum
-    sql: ${TABLE}.ic_arr_pipeline_not_closed / 12 ;;
+    sql: ${TABLE}.ic_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: ic_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - IC"
+    type: sum
+    sql: ${TABLE}.ic_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
 
@@ -461,7 +452,8 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Closed Won - GP"
     type: sum
-    sql: ${TABLE}.gp_arr_closed_won / 12 ;;
+    sql: ${TABLE}.gp_mrr_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
@@ -469,7 +461,17 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - GP"
     type: sum
-    sql: ${TABLE}.gp_arr_pipeline_not_closed / 12 ;;
+    sql: ${TABLE}.gp_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: gp_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - GP"
+    type: sum
+    sql: ${TABLE}.gp_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
 
@@ -477,7 +479,8 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Closed Won - Shield"
     type: sum
-    sql: ${TABLE}.shield_arr_closed_won / 12 ;;
+    sql: ${TABLE}.shield_mrr_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
@@ -485,15 +488,26 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - Shield"
     type: sum
-    sql: ${TABLE}.shield_arr_pipeline_not_closed / 12 ;;
+    sql: ${TABLE}.shield_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: shield_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - Shield"
+    type: sum
+    sql: ${TABLE}.shield_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
 
   measure: us_payroll_mrr_closed_won {
     group_label: "MRR by Product"
-    label: "$ MRR Closed Won - US Payroll"
+    label: "$ MMR Closed Won - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_arr_closed_won / 12 ;;
+    sql: ${TABLE}.us_payroll_mrr_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
@@ -501,7 +515,17 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_arr_pipeline_not_closed / 12 ;;
+    sql: ${TABLE}.us_payroll_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: us_payroll_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - US Payroll"
+    type: sum
+    sql: ${TABLE}.us_payroll_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
 
@@ -509,7 +533,8 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Closed Won - PEO"
     type: sum
-    sql: ${TABLE}.peo_arr_closed_won / 12 ;;
+    sql: ${TABLE}.peo_mrr_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
@@ -517,8 +542,17 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - PEO"
     type: sum
-    sql: ${TABLE}.peo_arr_pipeline_not_closed ;;
-    description: "The sum of unit price for the product in question, for all opportunities"
+    sql: ${TABLE}.peo_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: peo_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - PEO"
+    type: sum
+    sql: ${TABLE}.peo_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
 

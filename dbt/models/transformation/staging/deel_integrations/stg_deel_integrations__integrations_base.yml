@@ -13,6 +13,10 @@ models:
 
       - name: integration_id
         description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
+        tests:
+          - unique:
+              where: "integration_built_by = 'deel'"
+                
 
       - name: organization_uuid
         description: '{{ doc("deel_public_organization__organization_uuid") }}'
@@ -28,9 +32,6 @@ models:
 
       - name: is_activated
         description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
-
-      - name: is_fivetran_deleted
-        description: '{{ doc("common_fields__is_fivetran_deleted") }}'
 
       - name: fivetran_synced_at
         description: '{{ doc("common_fields__fivetran_synced_at") }}'

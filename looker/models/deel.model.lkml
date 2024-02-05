@@ -145,13 +145,6 @@ explore: contracts_activity {
     relationship: many_to_one
     sql_on: ${contracts_activity.contractor_profile_id} = ${contractor.profile_id} ;;
   }
-  join: eor_contracts {
-    from: fact_eor_contracts
-    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
-  }
   join: dim_eor_contracts {
     from: dim_eor_contracts
     fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email]
@@ -168,13 +161,13 @@ explore: contracts_activity {
   join: employee_contract {
     from: fact_contracts
     type: left_outer
-    sql_on: ${eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
+    sql_on: ${dim_eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
     relationship: one_to_one
   }
   join: core_ops_country_owner {
     from: dim_core_ops_country_owner
     type: left_outer
-    sql_on: ${core_ops_country_owner.country_code}::text = ${eor_contracts.employment_country} ;;
+    sql_on: ${core_ops_country_owner.country_code}::text = ${dim_eor_contracts.employment_country} ;;
     relationship: one_to_many
   }
 }
@@ -586,19 +579,19 @@ explore: parent_invoices {
     sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
   }
 
-  join: eor_contracts {
-    from: fact_eor_contracts
-    fields: [eor_contracts.eor_id]
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    fields: [dim_eor_contracts.eor_id]
     type: left_outer
     relationship: one_to_one
-    sql_on:  ${eor_contracts.contract_id} = ${fact_contracts.contract_id};;
+    sql_on:  ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id};;
   }
 
   join: eor {
     from: dim_eors
     type: left_outer
     relationship: one_to_one
-    sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
+    sql_on: ${dim_eor_contracts.eor_id} = ${eor.eor_id} ;;
   }
 
   join: organization {
@@ -775,6 +768,38 @@ explore: withdrawal_notifications {
     type: left_outer
     relationship: one_to_many
     sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
+  }
+}
+
+explore: payments_method_validations {
+  join: payments_method {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payments_method.payment_method_uuid} = ${payments_method_validations.payment_method_uuid} ;;
+  }
+  join: withdrawals {
+    from: withdrawals
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payments_method_validations.payment_method_uuid} = ${withdrawals.payments_method_uuid};;
+  }
+  join: withdrawals_payments {
+    from: payments
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${withdrawals.transaction_id} = ${withdrawals_payments.client_ref};;
+  }
+  join: withdrawal_notifications {
+    from: withdrawal_notifications
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${withdrawals_payments.payment_id};;
+  }
+  join: contractor_contracts {
+    from:  fact_contracts
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${payments_method.profile_id} = ${contractor_contracts.contractor_profile_id};;
   }
 }
 

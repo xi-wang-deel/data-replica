@@ -980,7 +980,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.end_date ;;
+    sql: ${TABLE}.sow_end_date ;;
     description: ""
   }
 
@@ -4137,7 +4137,7 @@ view: dim_eor_contracts {
   dimension: is_meal_voucher_benefit_offered {
     type: yesno
     group_label: "Benefits details"
-    sql: ${TABLE}.is_meal_voucher_benefit_offered ;;
+    sql: ${TABLE}.is_meal_voucher_offered ;;
     description: "Flag (T/F) indicating if meal voucher benefit was ever offered to an employee"
   }
 

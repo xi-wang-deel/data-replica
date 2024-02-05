@@ -448,7 +448,7 @@ final as (
         iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
         iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
         iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
-        iff(pe.is_provided_equipment_active, true, false) as has_provided_equipment_active,
+        iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
 
 
         -- Dates
