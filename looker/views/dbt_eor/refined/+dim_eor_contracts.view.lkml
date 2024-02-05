@@ -549,7 +549,7 @@ view: +dim_eor_contracts {
   dimension: is_termination_solved {
     type: yesno
     label: "Is Terminated"
-    sql:  case when ${dim_eor_contracts.termination_status} = 'COMPLETED'
+    sql:  case when ${termination_status} = 'COMPLETED'
       then true else false  end;;
   }
 
