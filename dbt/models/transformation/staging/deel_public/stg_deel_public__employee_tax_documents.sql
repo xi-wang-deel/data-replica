@@ -25,7 +25,6 @@ with final as (
         status,
         file,
 
-
         -- Numerics
 
         -- Booleans
