@@ -384,6 +384,19 @@ explore: fact_integration_sync_attempts {
   }
 }
 
+explore: fact_gp_integrations_sync_attempts {
+  view_label: "Integration (Global Payroll) sync attempts"
+  description: "This table returns sync attempts of integrations for global payroll (GP). One row per sync attempt."
+
+  from: fact_gp_integrations_sync_attempts
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_gp_integrations_sync_attempts.organization_id};;
+  }
+}
+
 explore: fact_accounting_integrations_monthly_activity {
   view_label: "» Monthly Accounting Integrations Activity"
   description: "This table returns active months of integrations per organization per month.
