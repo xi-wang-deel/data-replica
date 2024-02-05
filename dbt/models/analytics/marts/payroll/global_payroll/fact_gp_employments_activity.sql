@@ -55,6 +55,7 @@ final as (
         gp_employments.employment_id,
         gp_employments.payroll_legal_entity_id,
         gp_employments.payroll_event_id,
+        gp_employments.payroll_event_type,
         gp_employments.organization_id,
         gp_employments.contractor_profile_id,
 
@@ -73,7 +74,7 @@ final as (
 --                 and dim_date.date <= contract_with_cycle.last_payroll_end_date_no_offcycle
 
     --in Feb/23 there are cases of BW cycles with end date = start date of the previous payroll cycle
-    qualify row_number() over (partition by unique_key order by payroll_event_type desc) = 1
+    qualify row_number() over (partition by contract_oid, activity_date order by payroll_event_type desc) = 1
 
 )
 
