@@ -388,7 +388,7 @@ explore: fact_gp_integrations_sync_attempts {
   view_label: "Integration (Global Payroll) sync attempts"
   description: "This table returns sync attempts of integrations for global payroll (GP) contracts. One row per sync attempt."
 
-  from: fact_integration_sync_attempts
+  from: fact_gp_integrations_sync_attempts
   join: organization {
     from: dim_organization
     type: left_outer
