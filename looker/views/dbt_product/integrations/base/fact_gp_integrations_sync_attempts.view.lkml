@@ -9,7 +9,7 @@ view: fact_gp_integrations_sync_attempts {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:02/05/24;;
-## Updated date:02/05/24;;
+## Updated date:02/06/24;;
 ## Description:'';;
 
 #}
@@ -280,6 +280,7 @@ view: fact_gp_integrations_sync_attempts {
   measure: median_day_diff_from_created_to_activated {
     type: median
     filters: [rn: "1"]
+    group_label: "Integrations time to value metric"
     description: "median of the days difference between integration created and activated dates for every unique integration."
     sql: ${day_diff_from_created_to_activated} ;;
   }
@@ -287,6 +288,7 @@ view: fact_gp_integrations_sync_attempts {
   measure: avg_day_diff_from_created_to_activated {
     type: average
     filters: [rn: "1"]
+    group_label: "Integrations time to value metric"
     description: "average of the days difference between integration created and activated dates for every unique integration."
     sql: ${day_diff_from_created_to_activated} ;;
   }
@@ -294,6 +296,7 @@ view: fact_gp_integrations_sync_attempts {
   measure: median_day_diff_from_connected_to_activated {
     type: median
     filters: [rn: "1"]
+    group_label: "Integrations time to value metric"
     description: "median of the day difference between integration connected and activated dates for every unique integration."
     sql: ${day_diff_from_created_to_activated} ;;
   }
@@ -301,6 +304,7 @@ view: fact_gp_integrations_sync_attempts {
   measure: avg_day_diff_from_connected_to_activated {
     type: average
     filters: [rn: "1"]
+    group_label: "Integrations time to value metric"
     description: "average of the day difference between integration connected and activated dates for every unique integration."
     sql: ${day_diff_from_created_to_activated} ;;
   }
