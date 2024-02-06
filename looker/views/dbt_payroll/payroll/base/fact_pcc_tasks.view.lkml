@@ -23,8 +23,14 @@ view: fact_pcc_tasks {
 
   set: detail {
     fields: [
-    ]
-  }
+      payroll_event_id,
+      task_template_id,
+      task_name,
+      task_type,
+      task_due_at,
+      task_completed_at,
+      completed_by ]
+    }
 
 #}
 
@@ -58,6 +64,19 @@ view: fact_pcc_tasks {
     sql: ${TABLE}.is_prm ;;
     description: "Boolean field indicates whether the employee completed the task is a prm"
   }
+
+  dimension: task_completed_ontime {
+    type: yesno
+    sql: ${task_completed_at_date} <= ${task_due_at} ;;
+    description: "Boolean field indicates whether the task was completed before or on due date"
+  }
+
+  dimension: task_completed_late {
+    type: yesno
+    sql: ${task_completed_at_date} > ${task_due_at} ;;
+    description: "Boolean field indicates whether the task was completed after due date"
+  }
+
 
 
   dimension_group: phase_started {
@@ -214,11 +233,41 @@ view: fact_pcc_tasks {
 
 #{
 
-  measure: count {
+  measure: count_task {
     hidden: no
-    type: count
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of total tasks"
+    drill_fields: [detail*]
+    }
+
+  measure: count_completed_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of completed tasks"
+    filters: [task_state: "done, not_applicable"]
     drill_fields: [detail*]
   }
+
+  measure: count_completed_ontime_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of completed on-time tasks"
+    filters: [task_state: "done, not_applicable", task_completed_ontime: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_late_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of completed late tasks"
+    filters: [task_state: "done, not_applicable", task_completed_late: "yes"]
+    drill_fields: [detail*]
+  }
+
 
   measure: task_started_at {
     type: date
