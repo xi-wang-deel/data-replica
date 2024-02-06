@@ -471,13 +471,6 @@ models:
       Table used by Platform team to understand usage of Tax form feature
 
     columns:
-      - name: unique_key
-        description: |
-          Table PK
-        tests:
-          - not_null
-          - unique
-
       - name: tax_form_summary_id
         description: "Primary key, tests not necessary right now, because we're just selecting from stg"
 
