@@ -1091,6 +1091,14 @@ explore: contract {
     sql_on:  ${contract.contractor_profile_id} = ${dim_profile.profile_id};;
   }
 
+  join: signup_and_onboarding {
+    view_label: "SP Signup and Onboarding"
+    type:  left_outer
+    relationship: one_to_one
+    sql_on:  ${signup_and_onboarding.profile_id} = ${dim_profile.profile_id};;
+    fields: [signup_and_onboarding.is_onboarding_completed, signup_and_onboarding.onboarding_completed_datetime_date]
+  }
+
     join: dim_user {
       view_label: "SP User"
       type:  full_outer
