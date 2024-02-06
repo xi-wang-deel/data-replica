@@ -25,3 +25,6 @@ models:
 
       - name: is_gp_plugin_enabled
         description: '{{ doc("stg_deel_hr__integrations__is_gp_plugin_enabled") }}'
+
+      - name: legal_entity_ids
+        description: '{{ doc("stg_deel_hr__integrations__legal_entity_ids") }}'
