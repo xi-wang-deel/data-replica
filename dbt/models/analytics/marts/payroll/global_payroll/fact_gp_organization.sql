@@ -10,20 +10,18 @@
 
 with sf_first_onboarding_timestamp as (
     select
-        bo.organization_id,
-        min(opps.system_modstamp)::timestamp as first_started_onboarding_at
+        sda.organization_id,
+        min(opps.partition_date)::timestamp as first_started_onboarding_at
     from
-        {{ ref('sf_opportunities_snapshot') }} as opps
-        left join {{ ref('active_salesforce_opportunities_line_item') }} as r
-            on opps.opportunity_id = r.opportunity_id
-        left join {{ ref('active_salesforce_opportunities') }} as o
+        {{ ref('int_salesforce_opportunities') }} as o
+        left join {{ ref('int_salesforce_opportunities_daily') }} as opps
             on o.opportunity_id = opps.opportunity_id
-        left join {{ ref('base_organization') }} as bo
-            on bo.account_id = o.account_id
+        left join {{ ref('stg_salesforce_deel__accounts') }} as sda
+            on sda.account_id = o.account_id
     where
         opps.stage_name = 'Onboarding'
-        and r.product_code ilike '%GP%'
-    group by 1
+        and o.product_code_list ilike '%GP%'
+    group by all
 ),
 
 organizations as (
@@ -69,7 +67,7 @@ final as (
         left join organization_msa_upload_timestamp as msa
             on org.organization_id = msa.organization_id
         left join sf_first_onboarding_timestamp as sf
-            on sf.organization_id = org.organization_id
+            on org.organization_id = sf.organization_id
 )
 
 select *
