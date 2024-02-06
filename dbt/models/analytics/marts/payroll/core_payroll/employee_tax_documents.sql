@@ -20,7 +20,7 @@ with prepare_tax_approval as (
 count_tax_approval as (
     select
         employee_tax_document_id,
-        count(1) as total_row
+        count(*) as total_row
     from prepare_tax_approval
     group by 1
 ),
@@ -28,10 +28,10 @@ count_tax_approval as (
 document_approval_date_and_user as (
     select
         p.employee_tax_document_id,
-        max(case when p.rn = 1 then p.user_id else null end) as first_approval_user_id,
-        max(case when p.rn = c.total_row then p.user_id else null end) as last_approval_user_id,
-        max(case when p.rn = 1 then p.approved_at else null end) as first_approval_at,
-        max(case when p.rn = c.total_row then p.approved_at else null end) as last_approval_at
+        max(case when p.rn = 1 then p.user_id end) as first_approval_user_id,
+        max(case when p.rn = c.total_row then p.user_id end) as last_approval_user_id,
+        max(case when p.rn = 1 then p.approved_at end) as first_approval_at,
+        max(case when p.rn = c.total_row then p.approved_at end) as last_approval_at
     from prepare_tax_approval as p
         left join count_tax_approval as c
             on p.employee_tax_document_id = c.employee_tax_document_id
@@ -46,10 +46,10 @@ int_contracts as (
 active_contracts as (
     select
         country,
-        count(distinct case when is_active_now and contract_type_main = 'peo' then contract_oid else null end) as count_total_active_peo_contracts,
-        count(distinct case when is_active_now and contract_type_main = 'eor' then contract_oid else null end) as count_total_active_eor_contracts,
-        count(distinct case when is_active_now and contract_type_main = 'gp' then contract_oid else null end) as count_total_active_gp_contracts,
-        count(distinct case when is_active_now and contract_type_main = 'hris' then contract_oid else null end) as count_total_active_hris_contracts
+        count(distinct case when is_active_now and contract_type_main = 'peo' then contract_oid end) as count_total_active_peo_contracts,
+        count(distinct case when is_active_now and contract_type_main = 'eor' then contract_oid end) as count_total_active_eor_contracts,
+        count(distinct case when is_active_now and contract_type_main = 'gp' then contract_oid end) as count_total_active_gp_contracts,
+        count(distinct case when is_active_now and contract_type_main = 'hris' then contract_oid end) as count_total_active_hris_contracts
     from int_contracts
     where contract_type_main in ('peo', 'eor', 'gp', 'hris')
     group by country
@@ -111,7 +111,7 @@ final as (
             on d.eor_contract_id = ec.eor_contract_id
         left join int_contracts as c
             on coalesce(ec.contract_id, d.gp_contract_id, d.hris_contract_id, d.peo_contract_id) = c.contract_id
-        left join active_contracts ac
+        left join active_contracts as ac
             on dp.country = ac.country
 )
 
