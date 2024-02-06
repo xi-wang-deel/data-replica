@@ -119,6 +119,103 @@ view: fact_gp_integrations_sync_attempts {
     description: "The timestamp when the row was updated."
   }
 
+  dimension: legal_entity_ids {
+    type: string
+    sql: ${TABLE}.legal_entity_ids ;;
+    description: "The IDs of legal entitites in array, associated with the integration."
+  }
+
+  dimension: number_of_legal_entity_ids {
+    type: number
+    sql: ${TABLE}.number_of_legal_entity_ids ;;
+    description: "The number of legal entity IDs associated with the integration."
+  }
+
+  dimension: day_diff_from_created_to_activated {
+    type: number
+    sql: ${TABLE}.day_diff_from_created_to_activated ;;
+    description: "Day difference between integration created and activated dates."
+  }
+
+  dimension: day_diff_from_connected_to_activated {
+    type: number
+    sql: ${TABLE}.day_diff_from_connected_to_activated ;;
+    description: "Day difference between integration connected and activated dates."
+  }
+
+  dimension: rn {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.rn ;;
+    description: "Row number to filter by."
+  }
+
+  dimension_group: integration_created_at {
+    type: time
+    group_label: "integration timestamps"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_created_at ;;
+    description: "The timestamp when the row was created."
+  }
+
+  dimension_group: integration_connected_at {
+    type: time
+    group_label: "integration timestamps"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_connected_at ;;
+    description: "Timestamp when the integration was connected."
+  }
+
+  dimension_group: integration_activated_at {
+    type: time
+    group_label: "integration timestamps"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_activated_at ;;
+    description: "The timestamp when the integration was activated (first used)."
+  }
+
+  dimension_group: integration_deleted_at {
+    type: time
+    group_label: "integration timestamps"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_deleted_at ;;
+    description: "The timestamp when the row was deleted in the source table."
+  }
+
+
+
 #}
 
 ##################
