@@ -52,6 +52,7 @@ select
     prospects.prospect_country_name,
     prospects.prospect_company,
     prospects.prospect_company_website,
+    prospects.prospect_frontier_score,
     prospects.prospect_company_industry,
     prospects.prospect_company_size,
     prospects.prospect_company_size_segment,
