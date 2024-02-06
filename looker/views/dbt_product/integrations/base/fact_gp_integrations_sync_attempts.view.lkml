@@ -270,7 +270,42 @@ view: fact_gp_integrations_sync_attempts {
     sql: ${count_unique_employee_id_synced_with_errors}/${count_unique_employee_id} ;;
   }
 
+  measure: count_legal_entities {
+    type: sum
+    filters: [rn: "1"]
+    description: "count number of legal entity ids"
+    sql: ${number_of_legal_entity_ids} ;;
+  }
+
+  measure: median_day_diff_from_created_to_activated {
+    type: median
+    filters: [rn: "1"]
+    description: "median of the days difference between integration created and activated dates for every unique integration."
+    sql: ${day_diff_from_created_to_activated} ;;
+  }
+
+  measure: avg_day_diff_from_created_to_activated {
+    type: average
+    filters: [rn: "1"]
+    description: "average of the days difference between integration created and activated dates for every unique integration."
+    sql: ${day_diff_from_created_to_activated} ;;
+  }
+
+  measure: median_day_diff_from_connected_to_activated {
+    type: median
+    filters: [rn: "1"]
+    description: "median of the day difference between integration connected and activated dates for every unique integration."
+    sql: ${day_diff_from_created_to_activated} ;;
+  }
+
+  measure: avg_day_diff_from_connected_to_activated {
+    type: average
+    filters: [rn: "1"]
+    description: "average of the day difference between integration connected and activated dates for every unique integration."
+    sql: ${day_diff_from_created_to_activated} ;;
+  }
 
 #}
+
 
 }
