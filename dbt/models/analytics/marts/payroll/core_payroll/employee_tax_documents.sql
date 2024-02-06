@@ -22,7 +22,7 @@ count_tax_approval as (
         employee_tax_document_id,
         count(*) as total_row
     from prepare_tax_approval
-    group by 1
+    group by employee_tax_document_id
 ),
 
 document_approval_date_and_user as (
