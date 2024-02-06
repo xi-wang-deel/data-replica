@@ -29,7 +29,7 @@ view: fact_pcc_tasks {
       task_type,
       task_due_at,
       task_completed_at,
-      completed_by ]
+      completed_by_name ]
     }
 
 #}
