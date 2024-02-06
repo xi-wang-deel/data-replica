@@ -9,7 +9,7 @@ view: contractor_balances_daily {
 
 ## Owner:'HENRIQUE_MIYAMOTO' ;;
 ## Created date: 01/19/24;;
-## Updated date: 01/19/24;;
+## Updated date: 02/05/24;;
 ## Description:'Mart table for tracking contractor balances daily. Each row is the contractors end of day balance';;
 
 #}
@@ -45,12 +45,22 @@ view: contractor_balances_daily {
     type: string
     sql: ${TABLE}.admin_link_to_profile ;;
     description: "Admin url link to contractor profile"
+    link: {
+      label: "Admin link to profile"
+      url: "{{ admin_link_to_profile }}"
+    }
   }
 
   dimension: count_balance_days_type {
     type: string
     sql: ${TABLE}.count_balance_days_type ;;
     description: "Classify the daily balance in negative 30+ days, negative 0-29 days, positive 30+ days, positive 0-29 day, and zero"
+  }
+
+  dimension: last_initial_withdrawal_currency {
+    type: string
+    sql: ${TABLE}.last_initial_withdrawal_currency ;;
+    description: "Last withdrawal currency from fact_withdrawals"
   }
 
   dimension: balance_eod_usd {

@@ -47,6 +47,18 @@ view: +contractor_balances {
 #########################
 
 #{
+  dimension: is_balance_negative {
+    type: yesno
+    group_label: " Custom dimensions"
+    description: "cumulative_sum_amount_local_currency < 0"
+    sql: ${cumulative_sum_amount_local_currency} < 0;;
+  }
+  dimension: is_balance_positive {
+    type: yesno
+    group_label: " Custom dimensions"
+    description: "cumulative_sum_amount_local_currency > 0"
+    sql: ${cumulative_sum_amount_local_currency} > 0;;
+  }
 #}
 
 #################
