@@ -74,6 +74,12 @@ view: tickets_status_duration {
     sql: ${TABLE}."SOLVED_STATUS_DURATION_HOURS" ;;
   }
 
+  dimension: partial_inbetween_solved_status_duration_hours {
+    group_label: "General dimensions"
+    type: number
+    sql: ${TABLE}."PARTIAL_INBETWEEN_SOLVED_STATUS_DURATION_HOURS" ;;
+  }
+
   dimension: ticket_id {
     primary_key: yes
     type: number
@@ -214,4 +220,12 @@ view: tickets_status_duration {
     sql: ${solved_status_duration_hours} ;;
     value_format_name: duration_hours
   }
+
+  measure: avg_partial_inbetween_solved_status_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${partial_inbetween_solved_status_duration_hours} ;;
+    value_format_name: duration_hours
+  }
+
 }

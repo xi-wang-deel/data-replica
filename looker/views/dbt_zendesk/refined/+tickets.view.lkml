@@ -325,9 +325,9 @@ view: +tickets {
 
   dimension: is_l12_absorbed{
     group_label: "Ops dimensions"
-    label: "Is Ticket L1+L2 Absorbed?"
+    label: "Is Ticket L1 Absorbed?"
     type: yesno
-    sql: ${TABLE}.ticket_absorbed_by = 'L1+L2';;
+    sql: ${TABLE}.ticket_absorbed_by = 'L1';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech' and solved by groups categories ('L1 Support', 'L2 Support')
                   Business Owner: Hamdy Mohamed."
   }
@@ -336,7 +336,7 @@ view: +tickets {
     group_label: "Ops dimensions"
     label: "Is Ticket L2 Absorbed?"
     type: yesno
-    sql: ${TABLE}.ticket_absorbed_by = 'L3';;
+    sql: ${TABLE}.ticket_absorbed_by = 'L2';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
                   Business Owner: Hamdy Mohamed."
   }
@@ -631,15 +631,15 @@ view: +tickets {
     description: "Hs between ticket Creation & Solved excluding onhold & pending status"
   }
 
-  dimension: hours_to_solve_excluding_pending {
-    label: "TPT - Hours to solve excluding pending"
+  dimension: hours_to_solve_excluding_pending_and_partial_inbetween_solved {
+    label: "TPT - Hours to solve excluding pending & Partial Inbetween Solved"
     type: number
-    sql: case when(1.00 * DATEDIFF(hour,${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
-          then (1.00 * DATEDIFF(hour, ${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
+    sql: case when(1.00 * DATEDIFF(hour,${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0)>=0)
+          then (1.00 * DATEDIFF(hour, ${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0))
           else 0
           end;;
     group_label: "Processing times"
-    description: "Hs between ticket Creation & Solved excluding pending status"
+    description: "Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved"
   }
 
 
@@ -3186,43 +3186,44 @@ view: +tickets {
     description: "Median hours from initially assigned to solved or closed excluding the time in 'onhold' & 'pending'"
   }
 
-  measure: avg_hours_to_solve_excluding_pending {
+  measure: avg_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     type: average
-    group_label: "Time to Solve excluding pending (TPT)"
-    sql:  1.00 * ${hours_to_solve_excluding_pending} ;;
+    label: "Avg Hours to solve excluding pending & Partial Inbetween Solved"
+    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    sql:  1.00 * ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Average hours from initially assigned to solved or closed excluding the time in 'pending'"
+    description: "Average hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
   }
 
-  measure: median_hours_to_solve_excluding_pending {
+  measure: median_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     type: median
-    label: "Median(P50) Hours to solve excluding pending"
-    group_label: "Time to Solve excluding pending (TPT)"
-    sql:  1.00 * ${hours_to_solve_excluding_pending} ;;
+    label: "Median(P50) Hours to solve excluding pending & Partial Inbetween Solved"
+    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    sql:  1.00 * ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Median hours from initially assigned to solved or closed excluding the time in 'pending'"
+    description: "Median hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
   }
 
-  measure: p90_hours_to_solve_excluding_pending {
+  measure: p90_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     type: percentile
     percentile: 90
-    label: "P90 Hours to solve excluding pending"
-    group_label: "Time to Solve excluding pending (TPT)"
-    sql: ${hours_to_solve_excluding_pending};;
+    label: "P90 Hours to solve excluding pending & Partial Inbetween Solved"
+    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    sql: ${hours_to_solve_excluding_pending_and_partial_inbetween_solved};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
-    description: "90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'pending'"
+    description: "90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
   }
 
   measure: p90_hours_to_solve_excluding_onhold_and_pending {
     type: percentile
     percentile: 90
     label: "P90 Hours to solve excluding onhold and pending"
-    group_label: "Time to Solve excluding onhold and pending (TPT)"
+    group_label: "Time to Solve excluding onhold & pending (DPT)"
     sql: ${hours_to_solve_excluding_onhold_and_pending};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
@@ -5207,7 +5208,7 @@ view: +tickets {
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve,
-      avg_hours_to_solve_excluding_pending
+      p90_hours_to_solve_excluding_pending_and_partial_inbetween_solved
 
     ]
   }
