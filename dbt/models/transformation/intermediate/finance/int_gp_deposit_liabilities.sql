@@ -23,7 +23,8 @@ with deposits as (
         le.legal_entity_id,
         le.name as legal_entity_name,
         i.payment_amount,
-        i.payment_currency
+        i.payment_currency,
+        i.money_received_at is null as is_money_received_at_missing
     from {{ ref('stg_deel_public__hourly_report') }} as hr
         inner join {{ ref('stg_deel_public__contract') }} as c
             on hr.contract_id = c.contract_id
@@ -62,6 +63,7 @@ final as (
         amount as invoice_amount,
         iff(amount > 0, 'deposit', 'refund') as transaction_type,
         -- Booleans
+        iff(transaction_type = 'deposit', is_money_received_at_missing, null) as is_money_received_at_missing,
         -- Dates
         -- Timestamps
         transacted_date

@@ -3,7 +3,6 @@
 {{ config(
     materialized = 'table',
     schema = 'admin',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['daily']
 ) }}
 
@@ -27,7 +26,7 @@ sorted as (
     from {{ ref('stg_sorted_public__database_model_details') }}
 ),
 
-final as (
+db_union as (
     select
         table_id,
         table_db,
@@ -73,9 +72,29 @@ final as (
         data_type,
         comment
     from sorted
+),
+
+-- Map to Snowflake tables and add is_sensitive boolean for Postgres columns
+final as (
+    select distinct
+        {{ dbt_utils.generate_surrogate_key(['dbu.table_id', 'map.table_schema_snowflake', 'map.table_name_snowflake', 'column_name']) }}
+            as unique_key,
+        dbu.table_id,
+        upper(dbu.table_db) as table_db_source,
+        upper(dbu.table_schema) as table_schema_source,
+        upper(dbu.table_name) as table_name_source,
+        map.table_schema_snowflake,
+        map.table_name_snowflake,
+        upper(dbu.column_name) as column_name,
+        dbu.data_type,
+        dbu.comment as source_comment,
+        coalesce(dbu.comment like '%<code><b>SENSITIVE</b></code>%', false) as is_sensitive -- Boolean for sensitive Postgres columns
+    from db_union as dbu
+        left join {{ ref('int_fivetran_table_mapping') }} as map
+            on
+                upper(dbu.table_schema) = map.table_schema_source
+                and upper(dbu.table_name) = map.table_name_source
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['table_id' , 'table_db']) }} as unique_key,
-    *
+select *
 from final

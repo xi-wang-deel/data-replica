@@ -78,7 +78,11 @@ view: +golden_deel {
       active_contracts_with_benefits,
       misclassification_assessment_usage_level,
       pct_active_contracts_with_misclassification_assessment,
-      deel_ai_usage_level
+      deel_ai_usage_level,
+      count_made_referrals,
+      referral_made_usage_level,
+      count_closed_referrals,
+      referral_closed_usage_level
     ]
   }
 

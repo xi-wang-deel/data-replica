@@ -50,7 +50,8 @@ base_profiles as (
 base_dates_profiles as (
     select
         dim_date.date,
-        base_profiles.profile_id
+        base_profiles.profile_id,
+        base_profiles.min_date
 
     from {{ ref('dim_date') }} as dim_date
         left join base_profiles
@@ -67,7 +68,8 @@ balances_eod_fix as (
         dd.profile_id,
         base.cumulative_sum_amount_usd,
         lag(base.cumulative_sum_amount_usd) ignore nulls over (partition by dd.profile_id order by dd.date asc) as lead_balance_eod_usd,
-        coalesce(base.cumulative_sum_amount_usd, lead_balance_eod_usd) as balance_eod_usd
+        coalesce(base.cumulative_sum_amount_usd, lead_balance_eod_usd) as balance_eod_usd,
+        dd.min_date
 
     from base_dates_profiles as dd
         left join base_balances as base
@@ -83,14 +85,16 @@ balances_eod_count_positive_days as (
         profile_id,
         balance_eod_usd,
         date as balance_date,
+        min_date,
         lead(balance_eod_usd) over (partition by profile_id order by balance_date asc) as lead_balance,
         lag(balance_eod_usd) over (partition by profile_id order by balance_date asc) as lag_balance,
 
         /*
         lag_balance <= 0 will capture if this is the first date the contractor had a positive balance
         */
-        iff(lag_balance <= 0 and balance_eod_usd > 0, balance_date, null) as positive_after_zero_date,
-        iff(lag_balance >= 0 and balance_eod_usd < 0, balance_date, null) as negative_after_zero_date
+        min_date::date = balance_date as is_initial_balance_date,
+        iff((lag_balance <= 0 or is_initial_balance_date) and balance_eod_usd > 0, balance_date, null) as positive_after_zero_date,
+        iff((lag_balance >= 0 or is_initial_balance_date) and balance_eod_usd < 0, balance_date, null) as negative_after_zero_date
 
     from balances_eod_fix
 ),

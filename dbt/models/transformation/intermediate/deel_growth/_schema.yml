@@ -82,6 +82,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
 
+        - name: prospect_frontier_score
+          description: | 
+            {{ doc("base_salesforce_deel_contacts__frontier_score") }}
+
         - name: status
           description: | 
             {{ doc("stg_salesforce_deel_contacts__status") }}

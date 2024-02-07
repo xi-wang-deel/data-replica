@@ -1,6 +1,7 @@
 connection: "snowflake_analytics"
 
 include: "../views/dbt_deel_engine/*.view.lkml"
+include: "../views/dbt/*.view.lkml"
 
 explore: fact_deel_engine_rules {
   label: "Deel Engine Rules"
@@ -13,5 +14,13 @@ explore: fact_deel_engine_rules {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_deel_engine_rules.rule_id} = ${fact_deel_engine_rule_outputs.rule_id} ;;
+  }
+
+  join: dim_country  {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_deel_engine_rules.country_code} = ${dim_country.alpha_2} ;;
+    fields: [country, deel_region, subregion]
   }
 }

@@ -667,6 +667,10 @@ Shield contracts are not refunded off platform.
 GP are refunded off platform, but we have plans to refund on platform. Thus, this field is `null` for GP to indicate the flag is not definitive.
 {% enddocs %}
 
+{% docs deposit_liabilities__is_money_received_at_missing %}
+Whether or not money received at info (i.e. transacted_date) is null
+{% enddocs %}
+
 {% docs deposit_liabilities__type %}
 "this will be helpful for downstream models - set to GP for all EOR related deposits and refunds"
 {% enddocs %}

@@ -30,7 +30,7 @@ paid_1_mth_ago as (
         round(sum(inv.amount_usd)) as paid_rev_1_month_ago
     from {{ ref('fact_invoices') }} as inv
     where
-        to_char(inv.issued_at, 'YYYY') = to_char(current_date(), 'YYYY')
+        to_char(inv.issued_at, 'YYYY-MM') = to_char(current_date() - interval '2 months', 'YYYY-MM')
         and inv.contract_id = -208
         and inv.status in ('paid')
     group by 1, 2, 3
@@ -44,7 +44,7 @@ paid_2_mths_ago as (
         round(sum(inv.amount_usd)) as paid_rev_2_months_ago
     from {{ ref('fact_invoices') }} as inv
     where
-        to_char(inv.issued_at, 'YYYY') = to_char(current_date(), 'YYYY')
+        to_char(inv.issued_at, 'YYYY-MM') = to_char(current_date() - interval '3 months', 'YYYY-MM')
         and inv.contract_id = -208
         and inv.status in ('paid')
     group by 1, 2, 3

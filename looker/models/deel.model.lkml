@@ -173,6 +173,13 @@ explore: contracts_activity {
 }
 
 explore: contractor_balances {
+  view_label: "» Contractor Balances"
+  join: dim_profile {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.profile_id} = ${contractor_balances.profile_id} ;;
+  }
 }
 
 explore: fact_contracts {
@@ -1658,7 +1665,14 @@ explore: fact_paygroup_invoices {
 }
 
 explore: contract_movements_monthly {
-  label: ">> Contract movements"
+  label: "» Contract movements"
+  join: organization {
+    from: dim_organization
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract_movements_monthly.organization_id} = ${organization.id} ;;
+  }
 }
 
 explore: dim_shareholders {

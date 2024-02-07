@@ -1,6 +1,6 @@
 
 view: rpt_payroll_efficiency {
-  label: "payroll"
+  label: "rpt_payroll_efficiency"
   sql_table_name: dbt_payroll.rpt_payroll_efficiency ;;
 
 ##################
@@ -36,6 +36,7 @@ view: rpt_payroll_efficiency {
 #{
 
   dimension: month {
+    primary_key: yes
     type: date_month
     sql: ${TABLE}.date_month ;;
     description: "the month of the payroll cycle"

@@ -83,6 +83,10 @@ models:
         description: |
           {{ doc("int_golden_deel__industry") }}
 
+      - name: is_organization_churned
+        description: |
+          {{ doc("base_organization__is_churn") }}
+
       - name: csm
         description: |
           {{ doc("int_golden_deel__csm") }}

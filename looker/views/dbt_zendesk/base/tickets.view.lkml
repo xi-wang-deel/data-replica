@@ -1694,6 +1694,24 @@ view: tickets{
     description: "Hygiene Field to monitor stakeholder linked to the incident - Owner: Simone Jiao"
   }
 
+  dimension: ai_sentiment {
+    type: string
+    sql: ${TABLE}.ai_sentiment ;;
+    description: "AI assigns a sentiment to the customer messages in the conversation"
+  }
+
+  dimension: ai_sentiment_reasoning {
+    type: string
+    sql: ${TABLE}.ai_sentiment_reasoning ;;
+    description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation"
+  }
+
+  dimension: ai_sentiment_comment_count {
+    type: number
+    sql: ${TABLE}.ai_sentiment_comment_count ;;
+    description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. "
+  }
+
 
   dimension: what_action_is_required_from_payroll {
     label: "What action is required from Payroll?"

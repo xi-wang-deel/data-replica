@@ -920,6 +920,45 @@ models:
 
     columns:
       - name: gainsight_churn_reasons_id
+        description: 'Unique ID for a Gaisnight churn reason'
+        tests:
+          - unique
+          - not_null
+
+      - name: churned_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_reason") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_sub_reason") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: churned_addressable
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: int_churn_reasons
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+            
+      This model is for tracking churn reasons from the Gainsight and Historical Vitally api data. 
+      
+      We utilize this model to build a union between both tables. This is to capture all historical Vitally Churn data that captured within the Gainsight System.
+
+    columns:
+      - name: churn_reasons_id
         description: ''
         tests:
           - unique

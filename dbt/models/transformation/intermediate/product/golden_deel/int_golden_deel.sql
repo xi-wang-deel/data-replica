@@ -380,6 +380,7 @@ aggregates as (
         org.account_csm_segment,
         org.csm,
         org.industry,
+        org.is_churn as is_organization_churned,
         org.count_total_contracts_active as total_active_contracts,
         org.count_eor_contracts_active as active_eor_contracts,
         org.count_milestone_contracts_active as active_ic_milestone_contracts,
@@ -868,6 +869,7 @@ final as (
         golden_threshold,
 
         -- Booleans
+        is_organization_churned,
         is_org_chart_adopted,
         is_deel_hr_adopted,
         has_deel_iq_enabled,

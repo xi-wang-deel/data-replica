@@ -105,5 +105,5 @@ select
     {{ normalized_sum_of_columns(withdrawals, 'withdrawals_normalized_risk_score', ["rs.is_blocked"]) }},
     {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score', ["rs.is_blocked"]) }}
 from {{ ref('fincrime_individual_risk_scoring_signals') }} as rs
-    left join unique_eor_contractors as c
+    inner join unique_eor_contractors as c
         on rs.profile_id = c.contractor_profile_id

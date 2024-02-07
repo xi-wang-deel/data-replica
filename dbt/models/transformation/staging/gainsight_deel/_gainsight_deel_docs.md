@@ -569,7 +569,23 @@ Link to Success Plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__prmpim_email %}
-Email for the Payroll Manager or Payroll Implementation Manager
+Email for the Payroll Manager or Payroll Implementation Manager who was involved in the GP/USP project
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__pim_1_email %}
+Email for the first Payroll Implementation Manager who was involved in the GP/USP project
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__pim_2_email %}
+Email for the second Payroll Implementation Manager who was involved in the GP/USP project
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__prm_1_email %}
+Email for the first Payroll Manager who was involved in the GP/USP project
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__prm_2_email %}
+Email for the second Payroll Manager who was involved in the GP/USP project
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__closed_lost_objective_count %}

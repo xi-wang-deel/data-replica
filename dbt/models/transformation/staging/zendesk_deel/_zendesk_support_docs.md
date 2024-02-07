@@ -1407,3 +1407,15 @@ Agent input if screenshare was used with customer
 {% docs zendesk_support_deel_tickets__custom_destination_country_ %} 
 Destination country for mobility team
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__ai_sentiment%} 
+AI assigns a sentiment to the customer messages in the conversation
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__ai_sentiment_reasoning%} 
+AI assigns a reason for the sentiment it assigned to the customer messages in the conversation
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__ai_sentiment_comment_count%} 
+Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. 
+{% enddocs %}

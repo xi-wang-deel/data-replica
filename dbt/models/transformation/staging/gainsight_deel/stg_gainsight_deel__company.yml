@@ -22,6 +22,9 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_gainsight_deel__company__organization_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: sf_account_id
         description: |
