@@ -41,6 +41,8 @@ is_coming_from_partnership as (
 first_deposit_or_payment_per_org as (
     select
         organization_id,
+        company_size_segment,
+        legal_entity_country_code,
         first_payment_date_including_deposits
     from {{ ref('base_organization') }}
 ),
@@ -122,10 +124,17 @@ final as (
         b.revenue_key,
         b.is_revenue_switched,
         b.status,
-        b.modification_category
+        b.modification_category,
+        fdoppo.company_size_segment,
+        c.deel_region,
+        b.business_unit,
+        b.new_revenue_type
+
     from revenue as b
         left join first_deposit_or_payment_per_org as fdoppo
             on b.organization_id = fdoppo.organization_id
+        left join {{ ref('dim_country') }} as c
+            on fdoppo.legal_entity_country_code = c.alpha_2
         left join is_coming_from_partnership as icfp
             on b.organization_id = icfp.organization_id
         left join last_profile_activity as pa

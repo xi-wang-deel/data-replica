@@ -197,7 +197,9 @@ final as (
         b.revenue_key,
         b.is_revenue_switched,
         b.status,
-        b.modification_category
+        b.modification_category,
+        rs.business_unit,
+        rs.new_revenue_type
     from
         base as b
         left join fake_accounts_definition as fad
@@ -212,6 +214,8 @@ final as (
             on
                 b.account_id = fpao.account_id
                 and fpao.mth = to_char(b.revenue_date, 'YYYY-MM')
+        left join {{ ref('int_revenue_stream') }} as rs
+            on b.revenue_stream_id = rs.revenue_stream_id
 )
 
 select *

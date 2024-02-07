@@ -1466,6 +1466,13 @@ Source: JIRA  -customfield_10390 -
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__is_msa_negotiated_in_ms_word_required %}
+Service Desk: Boolean to indicate whether the MSA needs to be negotiated using MS Word -
+label: Do you require the MSA to be negotiated using MS Word? - 
+Source: JIRA  -customfield_14405 - 
+Business Owner: mark.barber@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__legal_request_type %}
 Service Desk: Legal Request Type -
 label: Legal Request Type - 
