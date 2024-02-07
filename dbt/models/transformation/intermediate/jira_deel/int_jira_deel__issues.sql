@@ -75,7 +75,7 @@
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
                             'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193',
                             'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292', 'customfield_14400',
-                              'customfield_12435') %}
+                              'customfield_12435', 'customfield_14405') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -570,6 +570,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10393', active_fh.value, null)) as impact_field,
         min(iff(active_fh.field_id = 'customfield_10391', active_fh.value, null)) as target_kpi,
         min(iff(active_fh.field_id = 'customfield_10390', field_opt.field_option_name, null)) as ticket_size,
+        min(iff(active_fh.field_id = 'customfield_14405', field_opt.field_option_name, null)) as require_msa_negotiated_in_ms_word,
         --legal_request_type
         min(iff(active_fh.field_id in ('customfield_10203', 'customfield_10412'), field_opt.field_option_name, null)) as legal_request_type,
         min(iff(active_fh.field_id = 'customfield_10413', field_opt.field_option_name, null)) as incorrectly_requested, --incorrectly_requested
@@ -1259,6 +1260,7 @@ final as ( -- final to combine all CTEs
         aifhf.impact_field,
         aifhf.target_kpi,
         aifhf.ticket_size,
+        iff(aifhf.require_msa_negotiated_in_ms_word = 'Yes', true, false) as is_msa_negotiated_in_ms_word_required,
         case
             when
                 coalesce(aifhf.legal_request_type, left(ilspr.issue_summary, (charindex(' - ', ilspr.issue_summary)) - 1)) in (

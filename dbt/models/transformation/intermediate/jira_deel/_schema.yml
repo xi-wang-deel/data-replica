@@ -1075,6 +1075,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ticket_size") }}
 
+      - name: is_msa_negotiated_in_ms_word_required
+        description: |
+          {{ doc("int_jira_deel_issues__is_msa_negotiated_in_ms_word_required") }}
+
       - name: legal_request_type
         description: |
           {{ doc("int_jira_deel_issues__legal_request_type") }}
