@@ -634,6 +634,13 @@ models:
             - organization_id
             - contract_id
 
+  - name: base_profile_organization_mapping
+    description: Profile to org mapping
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
 
   - name: base_profile_team_mapping
     description: Profile to team mapping per day
