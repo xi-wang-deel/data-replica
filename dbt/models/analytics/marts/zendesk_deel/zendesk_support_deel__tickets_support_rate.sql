@@ -1,10 +1,10 @@
--- zd_chatloads_per_active.sql
+-- zendesk_support_deel__tickets_support_rate.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with chat_loads as (
@@ -229,95 +229,117 @@ eor_terminations as (
         and et.cancelled_at is null
     group by 1
     order by 1
+),
+
+final as (
+
+    select
+    -- IDs
+        b.ticket_id,
+        b.organization_id,
+
+        -- Strings
+        b.team_name,
+        b.group_name,
+        b.group_category,
+        b.channel,
+        b.custom_domain,
+        b.domain_product_team_mapping,
+        b.program_mapping,
+        b.last_chat_load_root_cause,
+
+        -- Numerics
+        b.ticket_counts,
+        a.count_total_contracts_active,
+        a.count_eor_contracts_active,
+        a.count_gp_contracts_active,
+        a.count_contractor_contracts_active,
+        a.count_shielded_contracts_active,
+        a.count_total_contracts_active_w_work_visa,
+        a.count_eor_contracts_active_w_work_visa,
+        a.count_active_contracts_with_benefits,
+        c.total_active_clients,
+        d.total_active_contractors,
+        ea.adjustment_count,
+        ea.expense_count,
+        f.count_total_terminations,
+        f.count_regular_terminations,
+        f.count_resignations,
+        --e.payments_oshd_tickets,
+        --e.payments_oshd_tier2_tickets,
+        e.payin_oshd_tickets,
+        e.payin_oshd_tier2_tickets,
+        e.payout_oshd_tickets,
+        e.payouts_contractors_oshd_tier2_tickets,
+        e.payouts_eor_gp_payouts_oshd_tier2_tickets,
+        e.deel_card_oshd_tickets,
+        e.deel_card_oshd_tier2_tickets,
+        e.deel_advance_oshd_tickets,
+        e.deel_advance_oshd_tier2_tickets,
+        e.deel_undefined_card_and_advance_oshd_tier_3_tickets,
+        e.eor_oshd_tickets,
+        e.eor_oshd_tier2_tickets,
+        e.verification_oshd_tickets,
+        e.verification_oshd_tier2_tickets,
+        e.documents_oshd_tickets,
+        e.documents_oshd_tier2_tickets,
+        e.contracts_core_oshd_tickets,
+        e.contracts_core_oshd_tier2_tickets,
+        e.shield_oshd_tickets,
+        e.shield_oshd_tier2_tickets,
+        e.platform_oshd_tickets,
+        e.platform_oshd_tier2_tickets,
+        e.hris_oshd_tickets,
+        e.onboarding_oshd_tickets,
+        e.onboarding_oshd_tier2_tickets,
+        (e.integrations_oshd_tickets + coalesce(it.integrations_intsd_tickets, 0)) as integrations_oshd_tickets,
+        (e.integrations_oshd_tier2_tickets + coalesce(it.integrations_intsd_tier2_tickets, 0)) as integrations_oshd_tier2_tickets,
+        e.api_oshd_tickets,
+        e.api_oshd_tier2_tickets,
+        e.extra_oshd_tickets,
+        e.extra_oshd_tier2_tickets,
+        e.ex_oshd_tickets,
+        e.core_ops_oshd_tickets,
+        e.eor_tech_ops_oshd_tickets,
+        ac.total_distinct_card_users,
+        cee.zd_cards_escalated,
+        cee.zd_cards_escalated_to_techops,
+        cee.zd_cards_escalated_to_fintech,
+        cee.zd_cards_escalated_to_payments_eng,
+
+        -- Booleans
+
+        -- Dates
+        b.month,
+        b.created_at
+
+    -- Timestamps
+
+
+    -- Semi-structured data
+
+    from
+        active_contracts as a
+        left join chat_loads as b
+            on a.month = b.month
+        left join active_clients as c
+            on a.month = c.month
+        left join active_contractors as d
+            on a.month = d.month
+        left join oshd_tickets as e
+            on a.month = e.month
+        left join intsd_tickets as it
+            on a.month = it.month
+        left join active_card_users as ac
+            on a.month = ac.month
+        left join card_tickets_ever_escalated_to as cee
+            on a.month = cee.month
+        left join eor_terminations as f
+            on a.month = f.month
+        left join eor_adjustments as ea
+            on a.month = ea.month
 )
 
-select
-    b.month,
-    b.created_at,
-    b.ticket_id,
-    b.team_name,
-    b.organization_id,
-    b.group_name,
-    b.group_category,
-    b.channel,
-    b.custom_domain,
-    b.domain_product_team_mapping,
-    b.program_mapping,
-    b.last_chat_load_root_cause,
-    b.ticket_counts,
-    a.count_total_contracts_active,
-    a.count_eor_contracts_active,
-    a.count_gp_contracts_active,
-    a.count_contractor_contracts_active,
-    a.count_shielded_contracts_active,
-    a.count_total_contracts_active_w_work_visa,
-    a.count_eor_contracts_active_w_work_visa,
-    a.count_active_contracts_with_benefits,
-    c.total_active_clients,
-    d.total_active_contractors,
-    ea.adjustment_count,
-    ea.expense_count,
-    f.count_total_terminations,
-    f.count_regular_terminations,
-    f.count_resignations,
-    --e.payments_oshd_tickets,
-    --e.payments_oshd_tier2_tickets,
-    e.payin_oshd_tickets,
-    e.payin_oshd_tier2_tickets,
-    e.payout_oshd_tickets,
-    e.payouts_contractors_oshd_tier2_tickets,
-    e.payouts_eor_gp_payouts_oshd_tier2_tickets,
-    e.deel_card_oshd_tickets,
-    e.deel_card_oshd_tier2_tickets,
-    e.deel_advance_oshd_tickets,
-    e.deel_advance_oshd_tier2_tickets,
-    e.deel_undefined_card_and_advance_oshd_tier_3_tickets,
-    e.eor_oshd_tickets,
-    e.eor_oshd_tier2_tickets,
-    e.verification_oshd_tickets,
-    e.verification_oshd_tier2_tickets,
-    e.documents_oshd_tickets,
-    e.documents_oshd_tier2_tickets,
-    e.contracts_core_oshd_tickets,
-    e.contracts_core_oshd_tier2_tickets,
-    e.shield_oshd_tickets,
-    e.shield_oshd_tier2_tickets,
-    e.platform_oshd_tickets,
-    e.platform_oshd_tier2_tickets,
-    e.hris_oshd_tickets,
-    e.onboarding_oshd_tickets,
-    e.onboarding_oshd_tier2_tickets,
-    (e.integrations_oshd_tickets + coalesce(it.integrations_intsd_tickets, 0)) as integrations_oshd_tickets,
-    (e.integrations_oshd_tier2_tickets + coalesce(it.integrations_intsd_tier2_tickets, 0)) as integrations_oshd_tier2_tickets,
-    e.api_oshd_tickets,
-    e.api_oshd_tier2_tickets,
-    e.extra_oshd_tickets,
-    e.extra_oshd_tier2_tickets,
-    e.ex_oshd_tickets,
-    e.core_ops_oshd_tickets,
-    e.eor_tech_ops_oshd_tickets,
-    ac.total_distinct_card_users,
-    cee.zd_cards_escalated,
-    cee.zd_cards_escalated_to_techops,
-    cee.zd_cards_escalated_to_fintech,
-    cee.zd_cards_escalated_to_payments_eng
+select *
 from
-    active_contracts as a
-    left join chat_loads as b
-        on a.month = b.month
-    left join active_clients as c
-        on a.month = c.month
-    left join active_contractors as d
-        on a.month = d.month
-    left join oshd_tickets as e
-        on a.month = e.month
-    left join intsd_tickets as it
-        on a.month = it.month
-    left join active_card_users as ac
-        on a.month = ac.month
-    left join card_tickets_ever_escalated_to as cee
-        on a.month = cee.month
-    left join eor_terminations as f
-        on a.month = f.month
-    left join eor_adjustments as ea
-        on a.month = ea.month
+    final
