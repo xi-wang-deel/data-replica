@@ -300,7 +300,7 @@ view: fact_gp_integrations_sync_attempts {
     filters: [rn: "1"]
     group_label: "Integrations time to value metric"
     description: "median of the day difference between integration connected and activated dates for every unique integration."
-    sql: ${day_diff_from_created_to_activated} ;;
+    sql: ${day_diff_from_connected_to_activated} ;;
     value_format_name: decimal_1
   }
 
@@ -309,7 +309,7 @@ view: fact_gp_integrations_sync_attempts {
     filters: [rn: "1"]
     group_label: "Integrations time to value metric"
     description: "average of the day difference between integration connected and activated dates for every unique integration."
-    sql: ${day_diff_from_created_to_activated} ;;
+    sql: ${day_diff_from_connected_to_activated} ;;
     value_format_name: decimal_1
   }
 
