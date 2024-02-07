@@ -137,12 +137,13 @@ explore: employee_tax_documents {
   }
 
   join: dim_profile {
-    view_label: "Approver Profile Info"
+    view_label: "Last Approver Profile Info"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${employee_tax_documents.approved_by_id} = ${dim_profile.users_id} ;;
+    sql_on: ${employee_tax_documents.last_approval_user_id} = ${dim_profile.users_id} ;;
     fields: [dim_profile.email, dim_profile.name]
   }
+
 }
 
 explore: gross_to_net_payroll_reports {
@@ -776,4 +777,24 @@ explore: rpt_recurring_items_potential_adopters {
   view_label: "» Recurring Items Feature Potential Adopters"
   description: "Recurring Items Feature Potential Adopters"
 
+}
+
+explore: dim_master_country_teams {
+  label: "PRM Assignment Details"
+  view_label: "» PRM Assignment Details"
+  description: "This explore presents PRMs and the countries, entities and employees they are assigned to"
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_master_country_teams.country_code} = ${dim_legal_entity.country_code} ;;
+  }
+
+  join: dim_payroll_employments {
+    view_label: "Employees"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
+  }
 }

@@ -427,6 +427,16 @@ view: fact_jira_issues {
 
   }
 
+  dimension: is_msa_negotiated_in_ms_word_required {
+    type: yesno
+    label: "Is MSA required to be negotiated using MS Word?"
+    sql: ${TABLE}.is_msa_negotiated_in_ms_word_required ;;
+    description: "Service Desk: Boolean to indicate whether the MSA needs to be negotiated using MS Word -
+    label: Do you require the MSA to be negotiated using MS Word? -
+    Source: JIRA  -customfield_14405 -
+    Business Owner: mark.barber@deel.com."
+  }
+
   dimension: first_status_update {
     type: string
     sql: ${TABLE}.first_status_update ;;

@@ -173,6 +173,13 @@ explore: contracts_activity {
 }
 
 explore: contractor_balances {
+  view_label: "» Contractor Balances"
+  join: dim_profile {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.profile_id} = ${contractor_balances.profile_id} ;;
+  }
 }
 
 explore: fact_contracts {

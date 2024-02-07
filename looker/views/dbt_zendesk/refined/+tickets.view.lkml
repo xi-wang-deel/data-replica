@@ -334,7 +334,7 @@ view: +tickets {
 
   dimension: is_l3_absorbed{
     group_label: "Ops dimensions"
-    label: "Is Ticket L3 Absorbed?"
+    label: "Is Ticket L2 Absorbed?"
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by = 'L3';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
@@ -351,13 +351,13 @@ view: +tickets {
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count tickets that are considered L1, L2 or L3 absorbed
+    description: "Count tickets that are considered L1 or L2 absorbed
                   Business Owner: Hamdy Mohamed."
   }
 
   measure: count_l12_absorbed{
     group_label: "Ops measures"
-    label: "Count L1+L2 Absorbed"
+    label: "Count L1 Absorbed"
     type: count_distinct
     filters: {
       field: is_l12_absorbed
@@ -365,13 +365,13 @@ view: +tickets {
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count tickets that are considered L1 or L2 absorbed
+    description: "Count tickets that are considered L1 absorbed
                   Business Owner: Hamdy Mohamed."
   }
 
   measure: count_l3_absorbed{
     group_label: "Ops measures"
-    label: "Count L3 Absorbed"
+    label: "Count L2 Absorbed"
     type: count_distinct
     filters: {
       field: is_l3_absorbed
@@ -379,29 +379,29 @@ view: +tickets {
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count tickets that are considered L3 absorbed
+    description: "Count tickets that are considered L2 absorbed
                   Business Owner: Hamdy Mohamed."
   }
 
   measure: pct_l12_absorbed {
     group_label: "Ops measures"
-    label: "% L1+L2 Absorbed"
+    label: "% L1 Absorbed"
     type: number
     sql: ${count_l12_absorbed} / nullif(${count_absorbed}, 0) ;;
     value_format_name: percent_1
     drill_fields: [ticket_detail*]
-    description: "Percentage of tickets L1+L2 absorbed
+    description: "Percentage of tickets L1 absorbed
                   Business Owner: Hamdy Mohamed."
   }
 
   measure: pct_l3_absorbed {
     group_label: "Ops measures"
-    label: "% L3 Absorbed"
+    label: "% L2 Absorbed"
     type: number
     sql: ${count_l3_absorbed} / nullif(${count_absorbed}, 0) ;;
     value_format_name: percent_1
     drill_fields: [ticket_detail*]
-    description: "Percentage of tickets L3 absorbed
+    description: "Percentage of tickets L2 absorbed
                   Business Owner: Hamdy Mohamed."
   }
 
@@ -871,7 +871,7 @@ view: +tickets {
     group_label: "CX dimensions"
     type: yesno
     sql: ${has_tag_l1_escalated_to_l2_support} = 'Yes' or ${is_cx_escalated_l1_to_l2} = 'Yes';;
-    description: "True if any CX tickets has any escalation tag . These tickets have any of the following tags: 'escalated_to_l2_support' or any L3 Escalation tag ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')."
+    description: "True if any CX tickets has any escalation tag . These tickets have any of the following tags: 'escalated_to_l2_support' or any external teams Escalation tag ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')."
   }
 
   dimension: hours_between_escalated_to_l2_support_and_first_solved {
@@ -1000,7 +1000,7 @@ view: +tickets {
 # }
 
   measure: count_cx_escalated_tickets {
-    label: "Count Cx Escalated to L3"
+    label: "Count Cx Escalated to L2"
     group_label: "CX measures"
     type: count_distinct
     filters: {
@@ -1009,7 +1009,7 @@ view: +tickets {
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count Tickets Escalated by CX to any L3 team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
+    description: "Count Tickets Escalated by CX to any external team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
   }
 
   measure: count_l1_escalated_to_l2_support{
@@ -1030,7 +1030,7 @@ view: +tickets {
     filters: [is_l1_escalated_to_any_level: "Yes"]
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count Tickets Escalated by CX to any L2 or L3 teams . Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')"
+    description: "Count Tickets Escalated by CX to any external teams . Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')"
   }
 
   measure: count_escalated_from_support_tag {
@@ -1343,7 +1343,7 @@ view: +tickets {
 
   measure: cx_to_l2_or_l3_escalation_rate {
     group_label: "CX measures"
-    label: "% Tickets Escalated to L2 or L3"
+    label: "% Tickets Escalated to L2"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_cx_escalated_to_l2_or_l3} /nullif(${count},0) * 100 ;;
@@ -1961,6 +1961,7 @@ view: +tickets {
   }
 
   measure: count_jira_escalated_to_engineering_l4 {
+    label: " Count JIRA Escalated to Eng (L3)"
     type: count_distinct
     group_label: "CX measures"
     sql: case when ${is_escalated_to_jira_eng_l4} = 'Yes' then ${id} end ;;
@@ -1970,7 +1971,7 @@ view: +tickets {
 
   measure: pct_jira_escalated_to_engineering_l4 {
     type: number
-    label: " % JIRA Escalated to Eng (L4)"
+    label: " % JIRA Escalated to Eng (L3)"
     group_label: "CX measures"
     value_format: "0.0%"
     sql: ${count_jira_escalated_to_engineering_l4}* 1.0 /NULLIF(${count},0) ;;
@@ -2733,7 +2734,7 @@ view: +tickets {
   #}
 
   measure: escalation_rate2 {
-    label: "Escalation Rate (CX to L3)"
+    label: "Escalation Rate (CX to L2)"
     group_label: "CX measures"
     type: number
     value_format: "0.00%"
@@ -2743,7 +2744,7 @@ view: +tickets {
   }
 
   measure: escalation_rate_l1_to_l2_or_l3 {
-    label: "Escalation Rate (L1 to L2 or L3)"
+    label: "Escalation Rate (L1 to L2)"
     group_label: "CX measures"
     type: number
     value_format: "0.00%"

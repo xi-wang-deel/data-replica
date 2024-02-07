@@ -51,7 +51,8 @@ final as (
         target as node,
         table_reference,
         column_name,
-        listagg(distinct path, ', ') as paths,
+        array_unique_agg(path) as paths,
+        array_unique_agg(split(path, ' -> ')[0]) as source_nodes,
         boolor_agg(is_sensitive) as is_sensitive
     from network_cte
     where table_reference not like 'RAW.%'

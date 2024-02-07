@@ -253,6 +253,10 @@ Raw column name
 All possible lineages leading to the column. If there are multiple lineages, these are comma-separated.
 {% enddocs %}
 
+{% docs snowflake_column_lineage_paths__source_nodes %}
+All of the "first" nodes, or raw source nodes, of each possible path to the column.
+{% enddocs %}
+
 {% docs snowflake_column_lineage_paths__is_sensitive %}
 Boolean indicating if the columns contain sensitive data in its lineage.
 {% enddocs %}

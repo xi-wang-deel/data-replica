@@ -12,9 +12,9 @@ with final as (
         -- IDs
         unique_key,
         date,
-        is_month_last_day_or_now
+        is_month_last_day_or_now,
 
-            as hofy_equipment_id,
+        hofy_equipment_id,
         hofy_equipment_contract_id,
         hofy_organization_id,
         hofy_equipment_contract_type,
