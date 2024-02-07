@@ -119,6 +119,7 @@ final as (
             'deel_hr_enabled', profiles.is_deel_hr_enabled,
             'org_role_latest', profiles.org_role_latest,
             'team_role_latest', profiles.team_role_latest,
+            'job_title', profiles.job_title,
             'onboarding_status', profiles.onboarding_status,
             'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
             'num_active_employee_contracts', active_employee_contracts.num_active_employee_contracts,
