@@ -421,3 +421,121 @@ The user's last day in Deel
 {% docs google_sheets_deel__mkt_country_tier__mkt_region_tier %}
 Region tier of countries that are set by marketing team
 {% enddocs %}
+
+# stg_google_sheets_deel__zendesk_manual_mappings_channels
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__via_channel %}
+Dimension used to get the Zendesk original via_channel field  mapped in the gsheet to a Standardized channel name: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=809018566
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__via_channel_category %}
+Channel Category assigned to the channel in the gsheet manual mappings for each via_channel: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=809018566
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__description %}
+Description Category assigned to the channel in the gsheet manual mappings for each via_channel: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=809018566
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__logic_channel %}
+Logic used in the manual mapping to capture the channels that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=809018566
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__channel %}
+Logic used in the manual mapping to capture the channels names that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=809018566
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__logic_tags %}
+Logic used in the manual mapping to capture the tags that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=809018566
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__tags %}
+Logic used in the manual mapping to capture the tags names that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=809018566
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__sql_key %}
+SQL Logic used in the manual mapping for each row.
+{% enddocs %}
+
+# stg_google_sheets_deel__zendesk_manual_mappings__events
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__event_name %}
+Event mapped in the gsheet to a set of tags, groups or specific requesters: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__event_category %}
+Category assigned to the event in the gsheet manual mappings for each set of tags, groups or requesters: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__event_type %}
+Type of event assigned to the event in the gsheet manual mappings for each set of tags, groups or requesters: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__owner %}
+Owner of event assigned to the event in the gsheet manual mappings for each set of tags, groups or requesters: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__description %}
+Description of event assigned to the event in the gsheet manual mappings for each set of tags, groups or requesters: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__logic_tags %}
+Logic used in the manual mapping to capture the tags that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__tags %}
+Logic used in the manual mapping to capture the tags names that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__logic_tags_2 %}
+2nd Logic used in the manual mapping to capture the tags that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__tags_2 %}
+2nd Logic used in the manual mapping to capture the tags names that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__logic_tags_3 %}
+3rd Logic used in the manual mapping to capture the tags that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__tags_3 %}
+3rd Logic used in the manual mapping to capture the tags names that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__logic_group_category %}
+Logic used in the manual mapping to capture the groups that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__group_category %}
+Logic used in the manual mapping to capture the group names that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__logic_requester %}
+Logic used in the manual mapping to capture the requesters that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__requester %}
+Logic used in the manual mapping to capture the requester emails that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__sql_key %}
+SQL Logic used in the manual mapping for each row.
+{% enddocs %}
+
+# stg_google_sheets_deel__zendesk_manual_mappings__core_ops_programs
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__core_ops_program %}
+Core Ops Program mapped in the gsheet to a set of root causes or specific conditions: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=1936768050
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__logic_root_cause_1 %}
+Logic used in the manual mapping to capture the root causes that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=1936768050
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__root_cause_1 %}
+Logic used in the manual mapping to capture the root causes names that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=1936768050
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__sql_key %}
+SQL Logic used in the manual mapping for each row.
+{% enddocs %}

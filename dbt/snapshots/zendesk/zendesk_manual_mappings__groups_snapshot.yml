@@ -1,0 +1,53 @@
+version: 2
+
+snapshots:
+
+  - name: zendesk_manual_mappings__groups_snapshot
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      This model is for storing historical data for zendesk groups manual mappings.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=140024529
+
+    columns:
+      - name: group_id
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("zendesk_support_deel_groups__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("zendesk_support_deel_groups__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("zendesk_support_deel_groups__updated_at") }}
+
+      - name: group_category
+        description: |
+          {{ doc("zendesk_manual_mappings__groups_snapshot__group_category") }}
+
+      - name: group_subcategory
+        description: |
+          {{ doc("zendesk_manual_mappings__groups_snapshot__group_subcategory") }}
+
+      - name: group_status
+        description: |
+          {{ doc("zendesk_manual_mappings__groups_snapshot__group_status") }}
+
+      - name: poc
+        description: |
+          {{ doc("zendesk_manual_mappings__groups_snapshot__poc") }}
+
+      - name: description
+        description: |
+          {{ doc("zendesk_manual_mappings__groups_snapshot__description") }}
