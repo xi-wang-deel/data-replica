@@ -23,7 +23,7 @@ with deposit_paid as (
         teams.organization_id,
         o.name as organization_name,
         le.legal_entity_id,
-        le.name as entity_name,
+        le.name as legal_entity_name,
         ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform,
         i.money_received_at is null as is_money_received_at_missing
     from {{ ref('stg_deel_public__contract') }} as c
@@ -70,7 +70,7 @@ deposit_refund as (
         teams.organization_id,
         o.name as organization_name,
         le.legal_entity_id,
-        le.name as entity_name,
+        le.name as legal_entity_name,
         ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform
     from {{ ref('stg_deel_public__contract') }} as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
@@ -99,37 +99,75 @@ deposit_refund as (
 
 ),
 
+unioned as (
+    select
+        contract_oid,
+        contract_id,
+        invoice_id,
+        currency,
+        deposit_paid as invoice_amount,
+        date_trunc(day, to_date(invoice_money_received_at)) as transacted_date,
+        payment_currency,
+        deposit_payment_amount as payment_amount,
+        organization_id,
+        organization_name,
+        legal_entity_id,
+        legal_entity_name,
+        is_contract_refunded_off_platform,
+        is_money_received_at_missing,
+        'deposit' as transaction_type
+    from deposit_paid
+
+    union all
+
+    select
+        contract_oid,
+        contract_id,
+        credit_note_invoice_id as invoice_id,
+        currency,
+        credit_note_amount as invoice_amount,
+        date_trunc(day, to_date(credit_note_issue_date)) as transacted_date,
+        payment_currency,
+        refund_payment_amount as payment_amount,
+        organization_id,
+        organization_name,
+        legal_entity_id,
+        legal_entity_name,
+        is_contract_refunded_off_platform,
+        null as is_money_received_at_missing,
+        'refund' as transaction_type
+    from deposit_refund
+),
+
 final as (
     select
         -- ids
-        coalesce(dp.contract_id, dr.contract_id) as contract_id,
-        coalesce(dp.contract_oid, dr.contract_oid) as contract_oid,
-        coalesce(dp.invoice_id, dr.credit_note_invoice_id) as invoice_id,
-        coalesce(dp.organization_id, dr.organization_id) as organization_id,
-        coalesce(dp.legal_entity_id, dr.legal_entity_id) as legal_entity_id,
+        contract_id,
+        contract_oid,
+        invoice_id,
+        organization_id,
+        legal_entity_id,
+
         -- strings
-        coalesce(dp.organization_name, dr.organization_name) as organization_name,
-        coalesce(dp.entity_name, dr.entity_name) as legal_entity_name,
+        organization_name,
+        legal_entity_name,
         'eor' as type,
-        coalesce(dp.payment_currency, dr.payment_currency) as payment_currency,
-        coalesce(dp.deposit_payment_amount, dr.refund_payment_amount) as payment_amount,
-        coalesce(dp.currency, dr.currency) as deposit_currency,
+        payment_currency,
+        payment_amount,
+        currency as deposit_currency,
+        transaction_type,
 
         -- numerics
-        coalesce(dp.deposit_paid, dr.credit_note_amount) as invoice_amount,
-        iff(invoice_amount > 0, 'deposit', 'refund') as transaction_type,
+        invoice_amount,
 
         -- booleans
-        iff(dp.is_contract_refunded_off_platform = true or dr.is_contract_refunded_off_platform = true, true, false)
-            as is_contract_refunded_off_platform,
-        iff(transaction_type = 'deposit', dp.is_money_received_at_missing, null) as is_money_received_at_missing,
+        is_contract_refunded_off_platform,
+        is_money_received_at_missing,
 
         -- dates
-        date_trunc(day, to_date(coalesce(dp.invoice_money_received_at, dr.credit_note_issue_date))) as transacted_date
+        date_trunc(day, to_date(transacted_date)) as transacted_date
 
-    from deposit_paid as dp
-        full outer join deposit_refund as dr
-            on dp.contract_oid = dr.contract_oid and dp.invoice_id = dr.credit_note_invoice_id
+    from unioned
 )
 
 select *
