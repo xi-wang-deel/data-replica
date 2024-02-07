@@ -71,8 +71,9 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     org_status: org_status,
     country: country,
     deel_hr_enabled: is_deel_hr_enabled,
-    role: org_role_latest,
-    team_role: team_role_latest
+    org_role_latest: org_role_latest,
+    team_role_latest: team_role_latest,
+    job_title: job_title,
     onboarding_status: onboarding_status,
     num_active_contractor_contracts: num_active_contractor_contracts,
     num_active_employee_contracts: num_active_employee_contracts,
@@ -83,7 +84,8 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     organization_id: organization_id,
     deel_profile_id: profile_id,
     is_organization_churned: is_churn,
-    global_payroll_enabled: is_global_payroll_enabled
+    global_payroll_enabled: is_global_payroll_enabled,
+    is_deel_card_user: is_deel_card_user
 }
 {% enddocs %}
 
