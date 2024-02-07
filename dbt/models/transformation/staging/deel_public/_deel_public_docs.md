@@ -4008,7 +4008,7 @@ Thus, there is always a max of 1 row per IC with status = new.
  * declined: advance gets rejected for some reason - usually manually in Admin
  * active: current outstanding advance
  * overdue: advance has passed its due date
- * lost: overdue for some defined time (advance team says > 30 days)
+ * lost: overdue for some time, and for which we want to "give up". This status is never set in the backend code. This status is treated as overdue in all code automations, and updating to lost is left to ops either manually or through ad-hoc cleanup scripting.
  * paid: advance fully paid with fees
 {% enddocs %}
 
