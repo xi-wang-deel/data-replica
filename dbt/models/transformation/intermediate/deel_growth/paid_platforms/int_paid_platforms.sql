@@ -52,25 +52,25 @@ mvfglobal as (
 
 unioned as (
     select * from bing
-    union
+    union all
     select * from bench
-    union
+    union all
     select * from capterra
-    union
+    union all
     select * from google
-    union
+    union all
     select * from facebook
-    union
+    union all
     select * from linkedin
-    union
+    union all
     select * from peoplemanagingpeople
-    union
+    union all
     select * from quora
-    union
+    union all
     select * from tiktok
-    union
+    union all
     select * from manual_inputs
-    union
+    union all
     select * from mvfglobal
 ),
 
@@ -94,7 +94,7 @@ aggregated as (
         sum(num_platform_video_views) as num_platform_video_views,
         sum(num_platform_video_views_75) as num_platform_video_views_75
     from unioned
-    {{ dbt_utils.group_by(n=8) }}
+    {{ dbt_utils.group_by(n=8) }} -- noqa
 ),
 
 final as (

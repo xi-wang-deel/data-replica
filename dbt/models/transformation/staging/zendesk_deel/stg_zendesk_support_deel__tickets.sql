@@ -197,8 +197,12 @@ with final as (
         tic.custom_incident_comment as incident_comment,
         tic.custom_what_action_is_required_from_payroll_ as what_action_is_required_from_payroll,
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
+        tic.custom_ai_sentiment as ai_sentiment,
+        tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
+
 
         -- Numerics
+        tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,
 
         -- Booleans
         tic.allow_channelback as is_allow_channelback,

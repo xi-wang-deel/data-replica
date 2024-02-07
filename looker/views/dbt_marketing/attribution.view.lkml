@@ -191,27 +191,35 @@ view: attribution {
 #}
 
   dimension: lead_source_category {
-    group_label: "Prospect Lead Source"
+    group_label: "Prospect Details"
     description: "If value is set as 'Inbound-Marketing' or 'Inbound-Product' by Rev Ops team. It is masked as Marketing Direct. All other values expect null are masked as Marketing Influenced"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_CATEGORY" ;;
   }
 
   dimension: lead_source_assets {
-    group_label: "Prospect Lead Source"
+    group_label: "Prospect Details"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
   }
 
   dimension: prospect_status {
+    group_label: "Prospect Details"
     type: string
     sql: ${TABLE}."PROSPECT_STATUS" ;;
   }
 
   dimension: prospect_country_name {
+    group_label: "Prospect Details"
     map_layer_name: countries
     type: string
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
+  }
+
+  dimension: prospect_frontier_score {
+    group_label: "Prospect Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_FRONTIER_SCORE" ;;
   }
 
   dimension: prospect_company_name {

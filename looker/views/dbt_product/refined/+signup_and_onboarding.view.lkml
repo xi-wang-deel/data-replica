@@ -1,250 +1,33 @@
-view: signup_and_onboarding {
-  sql_table_name: "DBT_PRODUCT"."SIGNUP_AND_ONBOARDING"
-    ;;
+include: "/looker/views/dbt_product/base/signup_and_onboarding.view.lkml"
+view: +signup_and_onboarding {
 
-  dimension_group: created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+##################
+#------SETS------#
+##################
+
+#{
+  set: detail {
+    fields: [profile_id,
+             profile_type,
+             onboarding_completed_datetime_raw,
+             is_signup_completed,
+             is_onboarding_completed,
+             is_activation_completed
     ]
-    sql: ${TABLE}."CREATED_AT" ;;
   }
 
-  dimension: current_onboarding_step {
-    type: string
-    sql: ${TABLE}."CURRENT_ONBOARDING_STEP" ;;
-  }
+#}
 
-  dimension_group: current_onboarding_step {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."CURRENT_ONBOARDING_STEP_DATE" AS TIMESTAMP_NTZ) ;;
-  }
+#######################
+#  CUSTOM DIMENSIONS  #
+#######################
 
-  dimension: is_activation_completed {
-    type: yesno
-    sql: ${TABLE}."IS_ACTIVATION_COMPLETED" ;;
-  }
-
-  dimension: is_signup_completed {
-    type: yesno
-    sql: ${TABLE}."IS_SIGNUP_COMPLETED" ;;
-  }
-
-  dimension: profile_id {
-    type: number
-    primary_key: yes
-    sql: ${TABLE}."PROFILE_ID" ;;
-  }
-
-  dimension: profile_type {
-    type: string
-    sql: ${TABLE}."PROFILE_TYPE" ;;
-  }
-
-  dimension_group: first_received_payment_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_RECEIVED_PAYMENT_AT" ;;
-  }
-
-  dimension: zd_ticket_in_30day_activation {
-    type: yesno
-    sql: ${TABLE}."ZD_TICKET_IN_30DAY_ACTIVATION" ;;
-  }
-
-  dimension_group: first_contract_effective_date {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_CONTRACT_EFFECTIVE_DATE" ;;
-  }
-
-  dimension_group: first_contract_client_signed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_CONTRACT_CLIENT_SIGNED_AT" ;;
-  }
-
-  dimension_group: first_contract_contractor_signed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_CONTRACT_CONTRACTOR_SIGNED_AT" ;;
-  }
-
-  dimension_group: first_contract_created_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_CONTRACT_CREATED_AT" ;;
-  }
-
-
-  dimension_group: first_contract_updated_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_CONTRACT_UPDATED_AT" ;;
-  }
-
-  dimension: first_contract_status {
-    type: string
-    sql: ${TABLE}."FIRST_CONTRACT_STATUS" ;;
-  }
-
-  dimension: minutes_from_sign_up_start_to_contractor_signed {
-    type: number
-    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_START_TO_CONTRACTOR_SIGNED" ;;
-  }
-
-  dimension: minutes_from_sign_up_end_to_contractor_signed {
-    type: number
-    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_END_TO_CONTRACTOR_SIGNED" ;;
-  }
-
-  dimension: minutes_from_sign_up_start_to_first_invoice {
-    type: number
-    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_START_TO_FIRST_INVOICE" ;;
-  }
-
-  dimension: minutes_from_sign_up_end_to_first_invoice {
-    type: number
-    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_END_TO_FIRST_INVOICE" ;;
-  }
-
-  dimension: onboarding_csat_review_id {
-    type: number
-    sql: ${TABLE}."ONBOARDING_CSAT_REVIEW_ID" ;;
-  }
-
-    dimension: minutes_in_onboarding {
-    type: number
-    sql: ${TABLE}."MINUTES_IN_ONBOARDING" ;;
-  }
-
-  dimension_group: signup_completed_datetime {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."SIGNUP_COMPLETED_DATETIME" ;;
-  }
-
-  dimension_group: onboarding_completed_datetime {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."ONBOARDING_COMPLETED_DATETIME" ;;
-  }
-
-  dimension_group: compliance_documents_completed_datetime {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."COMPLIANCE_DOCUMENTS_COMPLETED_DATETIME" ;;
-  }
-
-  dimension: activated_30days_after_onboarding {
-    type: string
-    sql: ${TABLE}."ACTIVATED_30DAYS_AFTER_ONBOARDING" ;;
-  }
-
-  dimension: activated_60days_after_onboarding {
-    type: string
-    sql: ${TABLE}."ACTIVATED_60DAYS_AFTER_ONBOARDING" ;;
-  }
-
-  dimension: completed_signup_no_onboarding_started {
-    type: yesno
-    sql: ${TABLE}."COMPLETED_SIGNUP_NO_ONBOARDING_STARTED" ;;
-  }
-
-######## CUSTOM DIMENSIONS #########
-
+#{
 #COUNTERSIGN DIMENSIONS
   dimension: months_since_signup_created_till_contractor_signed {
     group_label: "Cohort Dimensions"
     type: number
-    sql: iff(datediff(month, ${created_date},${first_contract_contractor_signed_at_date})<0,0,datediff(month, ${created_date},${first_contract_contractor_signed_at_date}));;
+    sql: iff(datediff(month, ${created_at_date},${first_contract_contractor_signed_at_date})<0,0,datediff(month, ${created_at_date},${first_contract_contractor_signed_at_date}));;
   }
 
   dimension: time_passed_since_signup_created_till_contractor_signed {
@@ -293,7 +76,7 @@ view: signup_and_onboarding {
   dimension: months_since_signup_created_till_first_payment {
     group_label: "Cohort Dimensions"
     type: number
-    sql: iff(datediff(month, ${created_date},${first_received_payment_at_date})<0,0,datediff(month, ${created_date},${first_received_payment_at_date}));;
+    sql: iff(datediff(month, ${created_at_date},${first_invoice_paid_at_date})<0,0,datediff(month, ${created_at_date},${first_invoice_paid_at_date}));;
   }
 
   dimension: time_passed_since_signup_created_till_first_payment {
@@ -344,6 +127,12 @@ view: signup_and_onboarding {
     sql: case when ${profiles.tax_residence_country} is not null then ${profiles.tax_residence_country} else ${profiles.country} end;;
   }
 
+  dimension: minutes_in_onboarding {
+    type: number
+    description: "minutes spent in signup plus minutes in onboarding funnels"
+    sql: ${onboarding_minutes_start_to_finish} + ${signup_minutes_start_to_finish};;
+  }
+
 ######## MEASURES #########
 
   measure: count {
@@ -387,12 +176,16 @@ view: signup_and_onboarding {
     type: count_distinct
     sql:
       case
-      when ${first_received_payment_at_date} IS NOT NULL
+      when ${first_invoice_paid_at_date} IS NOT NULL
         then ${profile_id} end;;
     drill_fields: []
   }
-######## CUSTOM MEASURES #########
 
+#}
+
+#######################
+#  CUSTOM MEASURES  #
+#######################
 
   measure: signup_rate {
     type: number
@@ -513,19 +306,19 @@ view: signup_and_onboarding {
     label: "Total Onboarded over Total Signed up"
     type: number
     value_format_name: percent_0
-    sql:  ${count_onboarding_completions} / ${profiles_signups_completed};;
+    sql:  div0(${count_onboarding_completions} , ${profiles_signups_completed});;
   }
 
   measure: received_payment_without_compliance_documents {
     label: "Received payment without compliance documents"
     type: count_distinct
-    sql:  case when ${first_received_payment_at_time} is not null and ((${compliance_documents_completed_datetime_time} is null) or (datediff(second,${first_received_payment_at_time},${compliance_documents_completed_datetime_time})>0)) then ${profile_id} end;;
+    sql:  case when ${first_invoice_paid_at_raw} is not null and ((${compliance_docs_raw} is null) or (datediff(second,${first_invoice_paid_at_raw},${compliance_docs_raw})>0)) then ${profile_id} end;;
   }
 
   measure: completed_compliance_documents_after_payment {
     label: "Completed compliance documents after received payment"
     type: count_distinct
-    sql:  case when ${first_received_payment_at_time} is not null and datediff(second,${first_received_payment_at_time},${compliance_documents_completed_datetime_time})>0 then ${profile_id} end;;
+    sql:  case when ${first_invoice_paid_at_raw} is not null and datediff(second,${first_invoice_paid_at_raw},${compliance_docs_raw})>0 then ${profile_id} end;;
   }
 
   measure: received_payment_without_compliance_documents_ratio {
@@ -542,7 +335,7 @@ view: signup_and_onboarding {
     sql:  ${completed_compliance_documents_after_payment} / nullif(${total_profiles},0);;
   }
 
-   measure: count_activated_30days_after_onboarding {
+  measure: count_activated_30days_after_onboarding {
     label: "Count Activated in 30 days after Onboarding"
     type: count_distinct
     sql:  case when ${activated_30days_after_onboarding} = 'yes' then ${profile_id} end ;;
@@ -587,4 +380,5 @@ view: signup_and_onboarding {
     value_format_name: percent_0
     sql:  ${count_completed_signup_not_started_onboarding} / nullif(${profiles_signups_completed},0);;
   }
+
 }

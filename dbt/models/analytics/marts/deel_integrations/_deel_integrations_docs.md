@@ -57,3 +57,19 @@ Flag whether the month is the first active month for the integration.
 **Dev Owner**: Integrations  
 **Model description**: This table returns sync attempts of integrations that sync GP resources such as employee, expense or time off. One row per sync attempt.
 {% enddocs %}
+
+{% docs fact_gp_integrations_sync_attempts__number_of_legal_entity_ids %}
+The number of legal entity IDs associated with the integration.
+{% enddocs %}
+
+{% docs fact_gp_integrations_sync_attempts__day_diff_from_created_to_activated %}
+Day difference between integration created and activated dates.
+{% enddocs %}
+
+{% docs fact_gp_integrations_sync_attempts__day_diff_from_connected_to_activated %}
+Day difference between integration connected and activated dates.
+{% enddocs %}
+
+{% docs fact_gp_integrations_sync_attempts__rn %}
+Row number to filter by.
+{% enddocs %}

@@ -666,7 +666,9 @@ select
     t.incident_comment,
     t.what_action_is_required_from_payroll,
     t.choose_the_stakeholder,
-
+    t.ai_sentiment,
+    t.ai_sentiment_reasoning,
+    t.ai_sentiment_comment_count,
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
@@ -1034,7 +1036,7 @@ from
         on t.ticket_id = fef.ticket_id
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
-where tg.tags_sunshine_error1201 = 0
+where tg.tags_sunshine_error1201 = 0 or tg.tags_sunshine_error1201 is null
 
 
 

@@ -79,7 +79,7 @@ view: sales_activities_daily {
 
   measure: num_accounts_closed_won {
     group_label: "Accounts"
-    label: "# Accounts Created"
+    label: "# Accounts Closed Won"
     type: sum
     sql: ${TABLE}.num_accounts_closed_won ;;
     description: "The number of distinct accounts that had a Closed Won Opportunity. If an account has multiple opportunities that close on different days, they will be counted multiple times"
@@ -89,8 +89,8 @@ view: sales_activities_daily {
     group_label: "Accounts"
     label: "# Contacts Created"
     type: sum
-    sql: ${TABLE}.num_accounts_created ;;
-    description: "The number of accounts created,by Account Owner, by Contact Created At::Date"
+    sql: ${TABLE}.num_contacts_created ;;
+    description: "The number of distinct accounts that had a Closed Won Opportunity. If an account has multiple opportunities that close on different days, they will be counted multiple times"
   }
 
   measure: num_opportunities_sales_qualified {
@@ -416,7 +416,7 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - EOR"
     type: sum
-    sql: ${TABLE}.eor_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.eor_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
@@ -443,7 +443,7 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - IC"
     type: sum
-    sql: ${TABLE}.ic_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.ic_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
@@ -470,7 +470,7 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - GP"
     type: sum
-    sql: ${TABLE}.gp_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.gp_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
@@ -497,7 +497,7 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - Shield"
     type: sum
-    sql: ${TABLE}.shield_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.shield_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
@@ -524,7 +524,7 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.us_payroll_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
@@ -551,7 +551,7 @@ view: sales_activities_daily {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - PEO"
     type: sum
-    sql: ${TABLE}.peo_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.peo_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
