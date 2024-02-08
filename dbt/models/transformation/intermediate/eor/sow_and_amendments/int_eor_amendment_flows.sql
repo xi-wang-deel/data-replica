@@ -77,6 +77,7 @@ final as (
         flows.amendment_type,
         flows.document_type,
         flows.void_deadline_type,
+        flows.rejection_reason,
 
         --numerics
         flows.holidays,
