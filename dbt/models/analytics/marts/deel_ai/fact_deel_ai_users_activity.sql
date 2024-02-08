@@ -25,7 +25,7 @@ with conversations as (
 all_days as (
 
     select date as date_day
-    from {{ ref('dim_date') }}
+    from {{ ref('all_days') }}
     where
         date_day >= '2023-05-21'  -- minimum date of conversation
         and date_day <= current_date
@@ -56,6 +56,75 @@ spined as (
 
 ),
 
+daily_clients as (
+                
+    select distinct
+        date as day,
+        client_profile_id as client_id,
+        has_insights_enabled
+    from TRANSFORMATION.DBT_CONTRACTS.INT_ALL_CONTRACTS_ACTIVITY a
+        join ANALYTICS.DBT_POSTGRES_RDS.DIM_ORGANIZATION b
+        on a.organization_id = b.organization_id
+    where client_profile_id is not null
+),
+
+c30d as (
+    select
+        dateadd('day', -29, dd.date) as window_start_date_30d,
+        dd.date as window_end_date,
+        count(distinct case when has_insights_enabled then dc30.client_id end) as running_30d_insights_enabled_active_clients
+    from all_days as dd
+        inner join daily_clients as dc30
+            on dc30.day between window_start_date_30d and window_end_date
+    group by 1, 2
+),
+
+c14d as (
+    select
+        dateadd('day', -13, dd.date) as window_start_date_14d,
+        dd.date as window_end_date,
+        count(distinct case when has_insights_enabled then dc14.client_id end) as running_14d_insights_enabled_active_clients
+    from
+        all_days as dd
+        inner join daily_clients as dc14
+            on dc14.day between window_start_date_14d and window_end_date
+
+    group by 1, 2
+),
+
+c7d as (
+    select
+        dateadd('day', -6, dd.date) as window_start_date_7d,
+        dd.date as window_end_date,
+        count(distinct case when has_insights_enabled then dc7.client_id end) as running_7d_insights_enabled_active_clients
+    from
+        all_days as dd
+        inner join daily_clients as dc7
+            on dc7.day between window_start_date_7d and window_end_date
+
+    group by 1, 2
+),
+
+running_clients as (
+
+    select
+        dd.date as window_end_date,
+        c7d.window_start_date_7d,
+        c7d.running_7d_insights_enabled_active_clients,
+        c14d.window_start_date_14d,
+        c14d.running_14d_insights_enabled_active_clients,
+        c30d.window_start_date_30d,
+        c30d.running_30d_insights_enabled_active_clients
+
+
+    from all_days as dd
+        left join c30d on dd.date = c30d.window_end_date
+        left join c14d on dd.date = c14d.window_end_date
+        left join c7d on dd.date = c7d.window_end_date
+
+
+),
+
 final as (
 
     select
@@ -81,7 +150,14 @@ final as (
             partition by spined.user_id
             order by spined.date_day
             rows between 29 preceding and current row
-        ) as is_active_l30_days
+        ) as is_active_l30_days,
+
+        window_start_date_7d,
+        running_7d_insights_enabled_active_clients,
+        running_14d_insights_enabled_active_clients,
+        window_start_date_14d,
+        window_start_date_30d,
+        running_30d_insights_enabled_active_clients
 
     from spined
 
@@ -90,6 +166,9 @@ final as (
                 spined.date_day = conversations.activity_date
                 and spined.user_id = conversations.user_id
                 and spined.organization_id = conversations.organization_id
+
+        left join running_clients
+            on spined.date_day = running_clients.window_end_date
 
 )
 
