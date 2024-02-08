@@ -38,6 +38,7 @@ payroll_cycles as (
             on pc.payroll_event_id = payslips.payroll_event_external_id
         left join payslips_on_time as pot
             on pc.payroll_event_id = pot.payroll_event_external_id
+    where pc.total_employees > 0 and pc.net_salaries > 0
     group by all
 ),
 
@@ -493,15 +494,16 @@ final as (
         rpt.cycle_end_date,
         pc.experience_type,
         -- Payroll cycle quality metrics
-        case
-            when
-                rpt.was_cycle_ontime = true
-                and rpt.was_cycle_accurate = true
-                and rpt.is_single_g2n_upload = true
-                and rpt.has_customer_contact = false
-                then 1
-            else 0
-        end as perfect_cycle,
+        case  --noqa
+            when  --noqa
+                rpt.was_cycle_ontime = true  --noqa
+                and rpt.was_cycle_accurate = true  --noqa
+                and rpt.is_single_g2n_upload = true  --noqa
+                and rpt.has_customer_contact = false  --noqa
+                and rpt.was_rejected = false  --noqa
+                then true  --noqa
+            else false  --noqa
+        end as was_cycle_perfect, --noqa
         rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
         rpt.is_single_g2n_upload,
@@ -529,6 +531,7 @@ final as (
         case
             when rpt.was_cycle_ontime = false then coalesce(concat(p.stage, ':', p.status), '5.late_payslips')
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
+            when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
             when rpt.was_cycle_accurate = false then a.accuracy_status
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
             else 'perfect_cycle'
@@ -544,6 +547,9 @@ final as (
         case
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
         end as g2n_status,
+        case
+            when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
+        end as rejection_status,
         case
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
         end as customer_contact_topic,
