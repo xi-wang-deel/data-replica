@@ -10,45 +10,47 @@
 
 with final as (
     select
-        id as legal_entity_id,
-        organizationid as organization_id,
-        vatid as vat_id,
-        creatorid as creator_profile_id,
-        individualprofileid as individual_profile_id,
+        le.id as legal_entity_id,
+        le.organizationid as organization_id,
+        le.vatid as vat_id,
+        le.creatorid as creator_profile_id,
+        le.individualprofileid as individual_profile_id,
 
-        name,
-        entitytype as entity_type,
-        legaltype as legal_type,
-        registrationnumber as registration_number,
+        le.name,
+        le.entitytype as entity_type,
+        le.legaltype as legal_type,
+        le.registrationnumber as registration_number,
 
-        isdeelshield as is_deel_shield,
-        replace(address['country'], '"', '') as country_code,
-        replace(address['province'], '"', '') as province,
-        replace(address['city'], '"', '') as city,
-        replace(address['street'], '"', '') as street,
-        replace(address['zip'], '"', '') as zip,
-        useaddressaspostaladdress as is_use_addressas_postal_address,
-        is_gp_expenses_enabled,
-        onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
+        le.isdeelshield as is_deel_shield,
+        le.replace(address['country'], '"', '') as country_code,
+        le.replace(address['province'], '"', '') as province,
+        le.replace(address['city'], '"', '') as city,
+        le.replace(address['street'], '"', '') as street,
+        le.replace(address['zip'], '"', '') as zip,
+        le.useaddressaspostaladdress as is_use_addressas_postal_address,
+        le.is_gp_expenses_enabled,
+        le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
 
-        email,
-        phone,
-        debughash,
+        le.email,
+        le.phone,
+        le.debughash,
 
-        registrationaddress as registration_address,
-        address,
-        postaladdress as postal_address,
-        payment_method,
+        le.registrationaddress as registration_address,
+        le.address,
+        le.postaladdress as postal_address,
+        le.payment_method,
 
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'legalentities') }}
+        le.createdat as created_at,
+        le.updatedat as updated_at,
+        le.deletedat as deleted_at,
+        le._fivetran_deleted,
+        le._fivetran_synced
+    from {{ source('deel_public', 'legalentities') }} as le
+        left join {{ ref('bad_entities_data') }} be
     where
-        _fivetran_deleted = false
-        and deleted_at is null
+        le._fivetran_deleted = false
+        and le.deleted_at is null
+        and be.entity_id is null
 )
 
 select *
