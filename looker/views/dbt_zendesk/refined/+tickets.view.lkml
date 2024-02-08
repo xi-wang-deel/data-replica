@@ -453,14 +453,14 @@ view: +tickets {
 
   dimension: days_to_solve {
     type: number
-    sql: 1.00 * DATEDIFF(day, coalesce(${tickets_norah_history_fact.first_sent_to_norah_date},${created_date}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_date}, ${tickets_history_fact.solved_date})) ;;
+    sql: 1.00 * DATEDIFF(day, ${created_date}, ${tickets_history_fact.solved_date}) ;;
     group_label: "Processing times"
     description: "Days between ticket creation & solved"
   }
 
   dimension: days_to_first_response {
     type: number
-    sql: 1.00 * DATEDIFF(day,coalesce(${tickets_norah_history_fact.first_sent_to_norah_date},${created_date}), coalesce(${tickets_norah_history_fact.first_response_date}, ${tickets_history_fact.first_response_date})) ;;
+    sql: 1.00 * DATEDIFF(day, ${created_date},  ${tickets_history_fact.first_response_date}) ;;
     group_label: "Processing times"
     description: "Days between ticket creation & First Response"
   }
@@ -468,7 +468,7 @@ view: +tickets {
   dimension: minutes_to_first_response {
     type: number
     #value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
     group_label: "Processing times"
     description: "Minutes between ticket creation & First Response"
   }
@@ -476,7 +476,7 @@ view: +tickets {
   dimension: seconds_to_first_response {
     type: number
     #value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
+    sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
     group_label: "Processing times"
     description: "Seconds between ticket creation & First Response"
   }
@@ -484,8 +484,8 @@ view: +tickets {
   dimension: minutes_seconds_to_first_response {
     type: number
     value_format: "[hh]:mm:ss"
-    sql: case when (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 >= 0)
-          then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0)
+    sql: case when (1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0 >= 0)
+          then (1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0)
           else 0
           end;;
     group_label: "Processing times"
@@ -523,21 +523,21 @@ view: +tickets {
 
   dimension: hours_to_first_response {
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
+    sql: 1.00 * TIMESTAMPDIFF(hour, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
     group_label: "Processing times"
     description: "Hs between ticket creation & FRT"
   }
 
   dimension: minutes_to_first_assigment {
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw})) ;;
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
     group_label: "Processing times"
     description: "Minutes between ticket creation & 1st Assignement"
   }
 
   dimension: seconds_to_first_assigment {
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw})) ;;
+    sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
     group_label: "Processing times"
     description: "Seconds between ticket creation & 1st Assignement"
   }
@@ -545,15 +545,15 @@ view: +tickets {
   dimension: minutes_seconds_to_first_assigment {
     type: number
     value_format: "[hh]:mm:ss"
-    sql: (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_time},${created_time}), coalesce(${tickets_norah_history_fact.initially_assigned_time},${tickets_history_fact.initially_assigned_time})) )/ 86400.0;;
+    sql: (1.00 * TIMESTAMPDIFF(seconds, ${created_time},  ${tickets_history_fact.initially_assigned_time}) )/ 86400.0;;
     group_label: "Processing times"
     description: "Time between ticket creation & 1st Assignement"
   }
 
   dimension: minutes_between_first_assigment_and_first_response {
     type: number
-    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) >= 0)
-          then (1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})))
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond, ${tickets_history_fact.initially_assigned_raw}),  ${tickets_history_fact.first_response_raw}) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}))
           else 0
           end;;
     group_label: "Processing times"
@@ -562,8 +562,8 @@ view: +tickets {
 
   dimension: seconds_between_first_assigment_and_first_response {
     type: number
-    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) >= 0)
-          then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})))
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}) >= 0)
+          then (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}))
           else 0
           end;;
     group_label: "Processing times"
@@ -573,8 +573,8 @@ view: +tickets {
   dimension: minutes_seconds_between_first_assigment_and_first_response {
     type: number
     value_format: "[hh]:mm:ss"
-    sql: case when (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 >= 0)
-          then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0)
+    sql: case when (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0 >= 0)
+          then (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0)
           else 0
           end;;
     group_label: "Processing times"
@@ -584,36 +584,36 @@ view: +tickets {
   dimension: hours_minutes_seconds_to_solve {
     type: number
     value_format: "[hh]:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw}))/ 86400.0 ;;
+    sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ,${tickets_history_fact.solved_raw})/ 86400.0 ;;
     group_label: "Processing times"
     description: "Time between ticket Creation & Solved"
   }
 
   dimension: hours_to_solve {
     type: number
-    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
+    sql: 1.00 * DATEDIFF(hour, ${created_raw},  ${tickets_history_fact.solved_raw}) ;;
     group_label: "Processing times"
     description: "Hs between ticket Creation & Solved"
   }
 
   dimension: minutes_to_solve {
     type: number
-    sql: 1.00 * DATEDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
+    sql: 1.00 * DATEDIFF(minute, ${created_raw},${tickets_history_fact.solved_raw}) ;;
     group_label: "Processing times"
     description: "Minutes between ticket Creation & Solved"
   }
 
   dimension: minutes_to_close {
     type: number
-    sql: 1.00 * DATEDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.max_closed_raw},${tickets_history_fact.closed_raw})) ;;
+    sql: 1.00 * DATEDIFF(minute, ${created_raw},  ${tickets_history_fact.closed_raw}) ;;
     group_label: "Processing times"
     description: "Minutes between ticket Creation & Closed Status"
   }
 
   dimension: hours_to_solve_excluding_onhold {
     type: number
-    sql: case when(1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) >=0)
-          then (1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0))
+    sql: case when(1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) >=0)
+          then (1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0))
           else 0
           end;;
     group_label: "Processing times"
@@ -623,8 +623,8 @@ view: +tickets {
   dimension: hours_to_solve_excluding_onhold_and_pending {
     label: "DPT - Hours to solve excluding onhold and pending"
     type: number
-    sql: case when( 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
-          then ( 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
+    sql: case when( 1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
+          then ( 1.00 * DATEDIFF(hour, ${created_raw},  ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
           else 0
           end;;
     group_label: "Processing times"
@@ -883,121 +883,6 @@ view: +tickets {
     drill_fields: [autoclosed_detail*]
     description: "Total hs between escalated to L2 support and 1st solved."
   }
-
-
-  ####### NORAH TIME Calculations #######
-
-# dimension: norah_days_to_solve {
-#   group_label: "CX dimensions"
-#   type: number
-#   sql: 1.00 * DATEDIFF(day, ${tickets_norah_history_fact.first_sent_to_norah_date}, ${tickets_norah_history_fact.last_solved_date}) ;;
-# }
-
-# dimension: norah_days_to_first_response {
-#   group_label: "CX dimensions"
-#   type: number
-#   sql: 1.00 * DATEDIFF(day,${tickets_norah_history_fact.first_sent_to_norah_date}, ${tickets_norah_history_fact.first_response_date}) ;;
-# }
-
-# dimension: norah_minutes_to_first_response {
-#   group_label: "CX dimensions"
-#   type: number
-#   #value_format: "0.00"
-#   sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw}) ;;
-# }
-
-# dimension: norah_minutes_seconds_to_first_response {
-#   group_label: "CX dimensions"
-#   type: number
-#   value_format: "[hh]:mm:ss"
-#   sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
-# }
-
-# dimension: norah_hours_to_first_response {
-#   group_label: "CX dimensions"
-#   type: number
-#   sql: 1.00 * TIMESTAMPDIFF(hour,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw}) ;;
-# }
-
-# dimension: norah_minutes_to_first_assigment {
-#   group_label: "CX dimensions"
-#   type: number
-#   sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.initially_assigned_raw}) ;;
-# }
-
-# dimension: norah_minutes_seconds_to_first_assigment {
-#   group_label: "CX dimensions"
-#   type: number
-#   value_format: "[hh]:mm:ss"
-#   sql: (1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_time}, ${tickets_norah_history_fact.initially_assigned_time}) )/ 86400.0;;
-# }
-
-# dimension: norah_minutes_between_first_assigment_and_first_response {
-#   group_label: "CX dimensions"
-#   type: number
-#   sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw}) >= 0)
-#         then (1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw}))
-#         else 0
-#         end;;
-# }
-
-# dimension: norah_minutes_seconds_between_first_assigment_and_first_response {
-#   group_label: "CX dimensions"
-#   type: number
-#   value_format: "[hh]:mm:ss"
-#   sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
-# }
-
-# dimension: norah_minutes_between_first_assigment_and_first_solve {
-#   group_label: "CX dimensions"
-#   type: number
-#   sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_solved_by_cx_raw}) >= 0)
-#         then (1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_solved_by_cx_raw}))
-#         else 0
-#         end;;
-# }
-
-# dimension: norah_minutes_to_solve {
-#   group_label: "CX dimensions"
-#   type: number
-#   sql: 1.00 * DATEDIFF(minutes,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw}) ;;
-# }
-
-# dimension: norah_hours_minutes_seconds_to_solve {
-#   group_label: "CX dimensions"
-#   type: number
-#   value_format: "[hh]:mm:ss"
-#   sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw})/ 86400.0 ;;
-# }
-
-####### NORAH MEASURES ##########
-
-# measure: norah_avg_minutes_to_first_response {
-#   group_label: "CX measures"
-#   type: average
-#   sql: ${norah_minutes_to_first_response} ;;
-#   value_format_name: decimal_2
-#   drill_fields: [norah_response_detail*]
-#   description: "AVG Time in minutes from ticket sent to Norah until Agent 1st Response."
-# }
-
-# measure: norah_avg_minutes_handling_time {
-#   group_label: "CX measures"
-#   type: average
-#   sql: ${norah_minutes_between_first_assigment_and_first_solve} ;;
-#   value_format_name: decimal_2
-#   drill_fields: [norah_response_detail*]
-#   description: "AVG Time in minutes from Norah ticket assigned to agent until was solved or escalated."
-# }
-
-# measure: norah_avg_minutes_resolution_time {
-#   group_label: "CX measures"
-#   type: average
-#   sql: ${norah_minutes_to_solve} ;;
-#   value_format_name: decimal_2
-#   drill_fields: [norah_response_detail*]
-#   description: "AVG Time in minutes from Norah ticket assigned to agent until was last solved."
-# }
 
   measure: count_cx_escalated_tickets {
     label: "Count Cx Escalated to L2"
@@ -3119,7 +3004,7 @@ view: +tickets {
 
   measure: avg_minutes_handling_time {
     type: average
-    sql:  1.00 * datediff(minute, coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), ${tickets_history_fact.solved_raw}) ;;
+    sql:  1.00 * datediff(minute, ${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.solved_raw}) ;;
     value_format_name: decimal_2
     filters: {
       field: tickets.is_solved
@@ -5028,11 +4913,11 @@ view: +tickets {
     label_from_parameter: cohort_value_type
     type: number
     sql:  {% if cohort_value_type._parameter_value == 'contractors' %}
-            ${zd_chatloads_per_active.overall_contractors_active}
+            ${zendesk_support_deel__tickets_support_rate.overall_contractors_active}
           {% elsif cohort_value_type._parameter_value == 'clients' %}
-            ${zd_chatloads_per_active.overall_clients_active}
+            ${zendesk_support_deel__tickets_support_rate.overall_clients_active}
           {% elsif cohort_value_type._parameter_value == 'eor_contracts' %}
-            ${zd_chatloads_per_active.overall_eor_contracts}
+            ${zendesk_support_deel__tickets_support_rate.overall_eor_contracts}
           {% else %}
             NULL
           {% endif %} ;;

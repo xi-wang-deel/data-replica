@@ -1,5 +1,5 @@
-view: zd_chatloads_per_active {
-  sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_CHATLOADS_PER_ACTIVE"
+view: zendesk_support_deel__tickets_support_rate {
+  sql_table_name: "DBT_ZENDESK_SUPPORT"."ZENDESK_SUPPORT_DEEL__TICKETS_SUPPORT_RATE"
     ;;
 
   parameter: timeframe_picker {
@@ -89,50 +89,50 @@ view: zd_chatloads_per_active {
     }
   }
 
-  dimension: last_chat_load_root_cause {
-    type: string
-    sql: ${TABLE}."LAST_CHAT_LOAD_ROOT_CAUSE" ;;
-  }
+ #dimension: last_chat_load_root_cause {
+ #  type: string
+ #  sql: ${TABLE}."LAST_CHAT_LOAD_ROOT_CAUSE" ;;
+ #}
 
   dimension: team_name {
     type: string
     sql: ${TABLE}."TEAM_NAME" ;;
   }
 
-  dimension: organization_id {
-    type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
+ #dimension: organization_id {
+ #  type: number
+ #  sql: ${TABLE}."ORGANIZATION_ID" ;;
+ #}
 
-  dimension: group_name {
-    type: string
-    sql: ${TABLE}."GROUP_NAME" ;;
-  }
+ #dimension: group_name {
+ #  type: string
+ #  sql: ${TABLE}."GROUP_NAME" ;;
+ #}
 
-    dimension: group_category {
-    type: string
-    sql: ${TABLE}."GROUP_CATEGORY" ;;
-  }
+ #  dimension: group_category {
+ #  type: string
+ #  sql: ${TABLE}."GROUP_CATEGORY" ;;
+ #}
 
-  dimension: via_channel {
-    type: string
-    sql: ${TABLE}."CHANNEL" ;;
-  }
+ #dimension: via_channel {
+ #  type: string
+ #  sql: ${TABLE}."CHANNEL" ;;
+ #}
 
-  dimension: domain {
-    type: string
-    sql: ${TABLE}."CUSTOM_DOMAIN" ;;
-  }
+ #dimension: domain {
+ #  type: string
+ #  sql: ${TABLE}."CUSTOM_DOMAIN" ;;
+ #}
 
-  dimension: domain_product_team {
-    type: string
-    sql: ${TABLE}."DOMAIN_PRODUCT_TEAM_MAPPING" ;;
-  }
+ #dimension: domain_product_team {
+ #  type: string
+ #  sql: ${TABLE}."DOMAIN_PRODUCT_TEAM_MAPPING" ;;
+ #}
 
-  dimension: program_mapping {
-    type: string
-    sql: ${TABLE}."PROGRAM_MAPPING" ;;
-  }
+ #dimension: program_mapping {
+ #  type: string
+ #  sql: ${TABLE}."PROGRAM_MAPPING" ;;
+ #}
 
   dimension: count_total_contracts_active {
     type: number
@@ -945,6 +945,6 @@ measure: overall_contractors_active {
   }
 
   set: issue_details {
-    fields: [month_month, ticket_link, team_name, last_chat_load_root_cause, tickets.subject, tickets.description, ticket_counts]
+    fields: [month_month, ticket_link, team_name, tickets.custom_root_cause_support, tickets.subject, tickets.description, ticket_counts]
   }
 }
