@@ -44,7 +44,9 @@ eor as (
         transaction_type,
         transacted_date,
         is_contract_refunded_off_platform,
-        is_money_received_at_missing
+        is_money_received_at_missing,
+        is_standard_eor_deposit,
+        is_severance_eor_deposit
     from {{ ref('int_eor_deposit_liabilities') }}
 ),
 
@@ -66,7 +68,9 @@ shield as (
         transaction_type,
         transacted_date,
         false as is_contract_refunded_off_platform,
-        null as is_money_received_at_missing
+        null as is_money_received_at_missing,
+        null as is_standard_eor_deposit,
+        null as is_severance_eor_deposit
     from {{ ref('int_shield_deposit_liabilities') }}
 ),
 
@@ -88,7 +92,9 @@ gp as (
         transaction_type,
         transacted_date,
         null as is_contract_refunded_off_platform,
-        is_money_received_at_missing
+        is_money_received_at_missing,
+        null as is_standard_eor_deposit,
+        null as is_severance_eor_deposit
     from {{ ref('int_gp_deposit_liabilities') }}
 ),
 
@@ -134,6 +140,8 @@ final as (
         -- Booleans
         u.is_contract_refunded_off_platform,
         u.is_money_received_at_missing,
+        u.is_standard_eor_deposit,
+        u.is_severance_eor_deposit,
 
         -- Dates
         u.transacted_date

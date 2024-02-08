@@ -25,7 +25,18 @@ with deposit_paid as (
         le.legal_entity_id,
         le.name as legal_entity_name,
         ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform,
-        i.money_received_at is null as is_money_received_at_missing
+        i.money_received_at is null as is_money_received_at_missing,
+        -- determine if invoice for given contract has standard and/or severance deposit line items
+        count_if(
+            -- standard accrual deposit
+            (hr.type = 'deposit' and hr.deposit_accrual_type = 'STANDARD')
+            -- standard one-off/amendment deposit
+            or (hr.type = 'deposit' and hr.deposit_id is not null)
+            -- standard deposit
+            or (hr.type != 'deposit' and hr.deposit_id is not null)
+        ) > 0 as is_standard_eor_deposit,
+        -- severance accrual deposit
+        count_if(hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE') > 0 as is_severance_eor_deposit
     from {{ ref('stg_deel_public__contract') }} as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
@@ -115,7 +126,9 @@ unioned as (
         legal_entity_name,
         is_contract_refunded_off_platform,
         is_money_received_at_missing,
-        'deposit' as transaction_type
+        'deposit' as transaction_type,
+        is_standard_eor_deposit,
+        is_severance_eor_deposit
     from deposit_paid
 
     union all
@@ -135,7 +148,9 @@ unioned as (
         legal_entity_name,
         is_contract_refunded_off_platform,
         null as is_money_received_at_missing,
-        'refund' as transaction_type
+        'refund' as transaction_type,
+        null as is_standard_eor_deposit,
+        null as is_severance_eor_deposit
     from deposit_refund
 ),
 
@@ -153,16 +168,18 @@ final as (
         legal_entity_name,
         'eor' as type,
         payment_currency,
-        payment_amount,
         currency as deposit_currency,
         transaction_type,
 
         -- numerics
+        payment_amount,
         invoice_amount,
 
         -- booleans
         is_contract_refunded_off_platform,
         is_money_received_at_missing,
+        is_standard_eor_deposit,
+        is_severance_eor_deposit,
 
         -- dates
         date_trunc(day, to_date(transacted_date)) as transacted_date

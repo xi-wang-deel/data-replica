@@ -1014,6 +1014,14 @@ models:
         description: |
           {{ doc("deposit_liabilities__is_money_received_at_missing") }}
 
+      - name: is_standard_eor_deposit
+        description: |
+          {{ doc("int_eor_deposit_liabilities__is_standard_eor_deposit") }}
+
+      - name: is_severance_eor_deposit
+        description: |
+          {{ doc("int_eor_deposit_liabilities__is_severance_eor_deposit") }}
+
       - name: organization_id
         description: |
           {{ doc("int_shield_deposit_liabilities__organization_id") }}
