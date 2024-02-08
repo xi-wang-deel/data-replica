@@ -27,7 +27,7 @@ with final as (
         replace(le.address['city'], '"', '') as city,
         replace(le.address['street'], '"', '') as street,
         replace(le.address['zip'], '"', '') as zip,
-        useaddressaspostaladdress as is_use_addressas_postal_address,
+        le.useaddressaspostaladdress as is_use_addressas_postal_address,
         le.is_gp_expenses_enabled,
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
 
