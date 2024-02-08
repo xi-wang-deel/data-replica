@@ -104,6 +104,9 @@ def get_last_updated_at(
     table_name: str,
     date_col: str = "updated_at",
     date_from: str = None,
+    default: str = datetime.strptime(
+        "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
+        ).replace(tzinfo=timezone.utc)
 ) -> datetime:
     qry = f"select max({date_col}) from {database}.{schema_name}.{table_name}"
 
@@ -116,9 +119,7 @@ def get_last_updated_at(
             logging.error(
                 f"Table {table_name} was not found. Using dummy updated date.\n{e}"
             )
-            last_updated_at = datetime.strptime(
-                "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
-            ).replace(tzinfo=timezone.utc)
+            last_updated_at = default
 
     return last_updated_at
 
@@ -456,3 +457,31 @@ def write_dbt_build_log_parser_snowflake(data, context):
             auto_create_table=True,
             use_logical_type=True,
         )
+
+
+def drop_table(db: str, schema: str, table_name: str):
+    """
+    Drops the given table
+    """
+    drop_qry = f"DROP TABLE IF EXISTS {db}.{schema}.{table_name}"
+    with snowflake_connection() as con:
+        con.cursor().execute(drop_qry)
+
+    logging.info(f"{db}.{schema}.{table_name} dropped successfully")
+
+
+def create_table(db: str, schema: str, table_name: str, cols_dict: dict, drop_first: bool = False):
+    """
+    Creates a table with the given table structure
+    """
+    qry = f"""
+        CREATE TABLE IF NOT EXISTS {db}.{schema}.{table_name}
+        ({", ".join(f"{colname} {data_type}" for colname, data_type in cols_dict.items())});
+    """
+    with snowflake_connection() as con:
+        if drop_first:
+            drop_table(db=db, schema=schema, table_name=table_name)
+
+        logging.info(f"Running the query: {qry}")
+        con.cursor().execute(qry)
+        logging.info(f"{db}.{schema}.{table_name} created/already exists")
