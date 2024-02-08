@@ -1,8 +1,11 @@
+import csv
 import os
 import json
+from io import StringIO
 from deel_custom_packages.utils.looker_utils import DeelLooker
 from deel_custom_packages.utils.aws_utils import prep_copy_file, S3Interface
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+
 
 # TODO: Implement Backfill process!
 
@@ -27,18 +30,19 @@ class LookerRunInlineQuery(DeelLooker):
         data = self.make_request()
 
         # Data is split into lines for processing
-        data = data.split("\n")
+        csv_reader = csv.reader(StringIO(data))
 
         # Clean the header: replace characters and convert to lowercase with underscores
-        data[0] = (
-            data[0]
-            .replace("-", "_")
+        headers = [
+            header.replace("-", "_")
+            .lstrip()
             .replace("(", "")
             .replace(")", "")
             .replace(" ", "_")
             .lower()
-        )
-        return data
+            for header in next(csv_reader)
+        ]
+        return headers, csv_reader
 
     def load(self):
         """
@@ -46,14 +50,16 @@ class LookerRunInlineQuery(DeelLooker):
         Saves the transformed data to a CSV file and then copies it to an S3 bucket.
         Returns the prepared query for the S3 copy operation.
         """
-        data = self.transform()
+        headers, data = self.transform()
 
         # Define the path to the temporary CSV file
         path = f"/tmp/{self.file_name}.csv"
 
         # Write the transformed data to the CSV file
         with open(path, "w") as f:
-            f.writelines(data)
+            writer = csv.writer(f)
+            writer.writerow(headers)
+            writer.writerows(data)
 
         # Prepare the S3 copy query
         qry = prep_copy_file(S3Interface(), [path], "looker_history")
