@@ -234,6 +234,7 @@ sources:
       - name: worker_document_signatures
       - name: client_payroll_input_file
       - name: organization_settings
+      - name: organization_products_of_interests
       - name: equity_types
       - name: equity_grant_types
       - name: equity_files
