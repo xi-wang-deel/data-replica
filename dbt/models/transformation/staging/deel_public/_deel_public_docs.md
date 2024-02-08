@@ -3973,6 +3973,12 @@ Primary key
 
 {% docs stg_deel_public_advances__root_advance_id %}
 id of root advance in the advances chain (e.g. when user has multiple active advances)
+
+The root advance is the first created in a given advance cycle. Subsequent advances created in the same cycle constitute the advance chain for that original "root" advance.
+
+Each of the subsequent advances in a chain behave exactly like any other advance. The main thing about chains is that all the advances in the chain will share the same limit until the next cycle. So the sum of what amount the user can take in advance(s) in a given cycle is always under the calculated limit, be it through a single advance of a chain of X smaller ones.
+
+Repayment-wise though, each advance in a chain is independent at the money flow level - if a client payment comes in we will try to repay all outstanding advances in the chain. Thus, you will then find separate repayment transactions for each advance in `public.transaction`
 {% enddocs %}
 
 {% docs stg_deel_public__advances__profile_id %}
@@ -3988,13 +3994,22 @@ References public.automationrules.id
 {% enddocs %}
 
 {% docs stg_deel_public__advances__status %}
-status: new, pending, declined, active, overdue, lost, paid
+advance status: new, pending, declined, active, overdue, lost, paid
+
+* new:
 
 Every time an IC opens advance page we create an advance in status "new".
 Every time IC changes amount on the screen, we create a new advance with status "new".
 The next status could be "active", and it means the IC took the advance.
 The old advance gets deleted in postgres. Even when changing to "active" we re-create the advance, so there is always a new ID involved.
 Thus, there is always a max of 1 row per IC with status = new.
+
+ * pending: before advance gets approved
+ * declined: advance gets rejected for some reason - usually manually in Admin
+ * active: current outstanding advance
+ * overdue: advance has passed its due date
+ * lost: overdue for some time, and for which we want to "give up". This status is never set in the backend code. This status is treated as overdue in all code automations, and updating to lost is left to ops either manually or through ad-hoc cleanup scripting.
+ * paid: advance fully paid with fees
 {% enddocs %}
 
 {% docs stg_deel_public__advances__approval_required_reason %}

@@ -108,6 +108,10 @@ The category of integration in HR integrations table.
 Flag if any GP (Global Payroll) plugin is enabled for the integration.
 {% enddocs %}
 
+{% docs stg_deel_hr__integrations__legal_entity_ids %}
+The IDs of legal entitites in array, associated with the integration.
+{% enddocs %}
+
 
 # stg_deel_hr__resources
 

@@ -12,13 +12,13 @@ with final as (
     select
         -- IDs
         id as tax_form_summary_id,
+        tax_form_id,
         legal_entity_id,
         contractor_id,
 
         -- Strings
         required_tax_form,
         status,
-
 
         -- Numerics
         year,
@@ -31,7 +31,10 @@ with final as (
 
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
+
+        -- Semi-structured data
+        contracts
 
     from {{ source('deel_public', 'tax_form_summaries') }}
     where _fivetran_deleted = false

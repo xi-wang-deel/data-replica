@@ -73,6 +73,14 @@ models:
         description: |
           {{ doc("export_gainsight_profiles__country_code") }}
 
+      - name: organization_role_list
+        description: |
+          {{ doc("export_gainsight_profiles__organization_role_list") }}   
+
+      - name: is_organization_admin
+        description: |
+          {{ doc("export_gainsight_profiles__is_organization_admin") }}             
+
       - name: created_at
         description: |
           {{ doc("export_gainsight_profiles__created_at") }}

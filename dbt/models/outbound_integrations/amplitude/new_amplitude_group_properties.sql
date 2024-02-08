@@ -119,6 +119,7 @@ final as (
             'deel_hr_enabled', profiles.is_deel_hr_enabled,
             'org_role_latest', profiles.org_role_latest,
             'team_role_latest', profiles.team_role_latest,
+            'job_title', profiles.job_title,
             'onboarding_status', profiles.onboarding_status,
             'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
             'num_active_employee_contracts', active_employee_contracts.num_active_employee_contracts,
@@ -129,7 +130,8 @@ final as (
             'organization_id', profiles.last_organization_id,
             'deel_profile_id', profiles.profile_id,
             'is_organization_churned', organizations.is_churn,
-            'global_payroll_enabled', profiles.is_global_payroll_enabled
+            'global_payroll_enabled', profiles.is_global_payroll_enabled,
+            'is_deel_card_user', profiles.is_deel_card_user
         ) as group_properties,
         current_timestamp as updated_at
     from

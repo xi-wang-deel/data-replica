@@ -823,6 +823,10 @@ Date when EOR amendment will become void if not signed
 Depending on when the amendment will become void - for frontend messaging purposes
 {% enddocs %}
 
+{% docs deel_eor_experience__amendment_flows__rejection_reason %}
+Reason submitted for rejection of the amendment.
+{% enddocs %}
+
 {% docs deel_eor_experience__amendment_flows__rejection_context %}
 Additional details containing rejection reason, etc.
 {% enddocs %}

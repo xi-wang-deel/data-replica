@@ -17,28 +17,15 @@
 -- Description: snapshot for vitally aggregation. This is used to feed all active records to the vitally outbound integrations.
 -- We create snapshots for the ability to track field changes. This timestamp is used to create an incremental refresh within vitally.
 
-    with clients_stats as (
+    with client_ratings as ( -- pull in the organisation's csat ratings
         select
-            vu.vitally_accounts_id,
-            max(last_login) as last_login,
-            sum(count_new_contracts) as count_new_contracts,
-            sum(count_waiting_for_client_sign_contracts) as count_waiting_for_client_sign_contracts,
-            sum(count_waiting_for_contractor_sign_contracts) as count_waiting_for_contractor_sign_contracts,
-            sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts
-        from {{ ref('vitally_users') }} as vu
-        where user_type = 'client'
-        group by 1
-    ),
-
-    client_ratings as ( -- pull in the organisation's csat ratings
-        select
-            vu.vitally_accounts_id,
+            vu.last_organization_id as vitally_accounts_id,
             avg(case when cs.rating = 'good' then 1 else 0 end) as positive_csat_ratings,
             sum(case when cs.rating = 'good' and cs.category in ('client', 'profile_client') then 1 else 0 end)
             / nullif(sum(case when cs.category in ('client', 'profile_client') then 1 else 0 end), 0) as client_positive_csat_ratings
         from
             {{ ref('fact_csat_ratings') }} as cs
-            left join {{ ref('vitally_users') }} as vu
+            left join {{ ref('dim_profile') }} as vu
                 on cs.profile_id = vu.profile_id
         group by 1
     ),
@@ -92,13 +79,7 @@
             aca.organization_id,
             count(distinct aca.contract_id) as prev_contracts_active
         from {{ ref('int_all_contracts_activity') }} as aca
-        where
-            aca.date = (date_trunc(month, current_date) - interval '1 day')
-            and exists (
-                select 1
-                from {{ ref('vitally_users') }} as vu
-                where vu.profile_id = aca.client_profile_id and vu.vitally_accounts_id = aca.organization_id
-            )
+        where aca.date = (date_trunc(month, current_date) - interval '1 day')
         group by 1
     ),
 
@@ -217,7 +198,6 @@
         po.organization_id,
         po.account_id as sf_account_id,
         'https://admin.deel.network/organizations/' || po.organization_id || '/overview' as admin_link,
-        cs.last_login,
         po.created_date,
         po.first_payment_date,
         po.last_payment_date,
@@ -282,10 +262,6 @@
         po.count_payg_contracts_active,
         po.count_shielded_contracts_active,
         po.count_total_contracts_active_w_premium,
-        cs.count_new_contracts,
-        cs.count_waiting_for_client_sign_contracts,
-        cs.count_waiting_for_contractor_sign_contracts,
-        cs.count_waiting_for_employee_sign_contracts,
 
         po.count_countries_five_eor,
         po.count_countries_three_eor,
@@ -348,8 +324,6 @@
 
     from
         {{ ref('dim_organization') }} as po
-        left join clients_stats as cs
-            on po.organization_id = cs.vitally_accounts_id
         left join previous_3_month_revenue_comparison as pmrc3
             on po.organization_id = pmrc3.organization_id
         left join previous_6_month_revenue_comparison as pmrc6

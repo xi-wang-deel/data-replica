@@ -27,7 +27,10 @@ with final as (
         modified_date as updated_at,
         _fivetran_synced
     from {{ source('gainsight_customer_success', 'company') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and organization_id_2_gc is not null
+    qualify row_number() over (partition by organization_id_2_gc order by created_date desc) = 1
 )
 
 select *

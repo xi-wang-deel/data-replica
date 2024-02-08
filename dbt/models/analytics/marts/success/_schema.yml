@@ -471,201 +471,6 @@ models:
       - name: tags
         description: |
           {{ doc("stg_vitally_deel_notes__tags") }}
-          
-          
-
-  - name: vitally_accounts_api
-    description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
-      
-      DEV Owner: N/A
-      
-      This model is for presenting the vitally accounts data in the analytics database.
-
-    columns:
-      - name: organization_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__organization_id") }}
-        tests:
-          - unique
-
-      - name: account_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__account_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: account_owner_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__account_owner_id") }}
-
-      - name: csm_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__csm_id") }}
-
-      - name: sf_csm_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_id") }}
-
-      - name: account_executive_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__account_executive_id") }}
-
-      - name: poc_profile_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
-
-      - name: account_name
-        description: |
-          {{ doc("stg_vitally_deel_accounts__account_name") }}
-
-      - name: sf_csm_name
-        description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_name") }}
-
-      - name: sf_csm_email
-        description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
-
-      - name: obm_email
-        description: |
-          {{ doc("stg_vitally_deel_accounts__obm_email") }}
-
-      - name: obm_manager_email
-        description: |
-          {{ doc("stg_vitally_deel_accounts__obm_manager_email") }}
-
-      - name: status
-        description: |
-          {{ doc("stg_vitally_deel_accounts__status") }}
-
-      - name: handoff_tier
-        description: |
-          {{ doc("stg_vitally_deel_accounts__handoff_tier") }}
-
-      - name: cs_customer_tier
-        description: |
-          {{ doc("stg_vitally_deel_accounts__cs_customer_tier") }}
-
-      - name: onboarding_status
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_status") }}
-
-      - name: mrr
-        description: |
-          {{ doc("stg_vitally_deel_accounts__mrr") }}
-
-      - name: health_score
-        description: |
-          {{ doc("stg_vitally_deel_accounts__health_score") }}
-
-      - name: eors_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__eors_first_pay_cycle") }}
-
-      - name: ics_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__ics_first_pay_cycle") }}
-
-      - name: shield_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__shield_first_pay_cycle") }}
-
-      - name: hris_first_pay_cycle
-        description: |
-          {{ doc("stg_vitally_deel_accounts__hris_first_pay_cycle") }}
-
-      - name: pts_target_active_contracts
-        description: |
-          {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
-
-      - name: initial_mrr
-        description: |
-          {{ doc("stg_vitally_deel_accounts__initial_mrr") }}
-
-      - name: is_contacted_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_contacted_in_last_30d") }}
-
-      - name: has_responded_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__has_responded_in_last_30d") }}
-
-      - name: has_csm_sent_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__has_csm_sent_in_last_30d") }}
-
-      - name: has_csm_received_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__has_csm_received_in_last_30d") }}
-
-      - name: is_organization_churned_vitally
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
-
-      - name: is_onboarding_abandoned
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandoned") }}
-
-      - name: is_onboarding_abandonment_addressable
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}          
-
-      - name: pts_target_first_payment_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
-
-      - name: obm_assigned_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__obm_assigned_date") }}
-
-      - name: onboarding_complete_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_complete_date") }}
-
-      - name: onboarding_abandonment_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_abandonment_date") }}
-
-      - name: churned_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__churned_at") }}
-
-      - name: first_seen_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__first_seen_at") }}
-
-      - name: last_outbound_message_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_outbound_message_at") }}
-
-      - name: last_seen_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_seen_at") }}
-
-      - name: last_inbound_message_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_inbound_message_at") }}
-
-      - name: last_csm_message_received_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_csm_message_received_at") }}
-
-      - name: last_csm_message_sent_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_csm_message_sent_at") }}
-
-      - name: onboarding_check_list_completed_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_check_list_completed_at") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__created_at") }}
-
 
   - name: vitally_tasks_api
     description: |
@@ -1472,9 +1277,25 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_url") }}
 
+      - name: prm_1_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__prm_1_email") }}   
+
+      - name: prm_2_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__prm_2_email") }}   
+
+      - name: pim_1_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_1_email") }}   
+
+      - name: pim_2_email
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_2_email") }}   
+
       - name: prmpim_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}          
+          {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}             
 
       - name: success_plan_type
         description: |

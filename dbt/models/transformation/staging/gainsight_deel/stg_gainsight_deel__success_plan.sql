@@ -25,6 +25,10 @@ with final as (
         entity_name_gc as entity_name,
         'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
         prmpim_email_gc as prmpim_email,
+        prm_1_email_gc as prm_1_email,
+        prm_2_email_gc as prm_2_email,
+        pim_1_email_gc as pim_1_email,
+        pim_2_email_gc as pim_2_email,
 
         -- Numbers
         closed_won_objective_count,

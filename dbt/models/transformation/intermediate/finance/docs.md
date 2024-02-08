@@ -12,11 +12,11 @@ contract_oid
 contract_id from deel public contracts
 {% enddocs %}
 
-{% docs int_eor_deposit_liabilities__amount %}
+{% docs int_eor_deposit_liabilities__invoice_amount %}
 transactional value
 {% enddocs %}
 
-{% docs int_eor_deposit_liabilities__currency %}
+{% docs int_eor_deposit_liabilities__deposit_currency %}
 Payment currency of the contract
 {% enddocs %}
 
@@ -29,11 +29,27 @@ this will be helpful for downstream models - set to EOR for all EOR related depo
 {% enddocs %}
 
 {% docs int_eor_deposit_liabilities__transacted_date %}
-Date which is coalesced through money_received_at (deposit), and issued_at (refund)
+Date which is money_received_at (deposit), and issued_at (refund)
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__is_contract_refunded_off_platform %}
+{% docs int_eor_deposit_liabilities__is_contract_refunded_off_platform %}
 Whether or not the contract for the given deposit/refund was refunded off platform
+{% enddocs %}
+
+{% docs int_eor_deposit_liabilities__is_money_received_at_missing %}
+Whether or not money received at info (i.e. transacted_date) is null
+{% enddocs %}
+
+{% docs int_eor_deposit_liabilities__is_standard_eor_deposit %}
+Whether or not the EOR deposit invoice contains any "standard" deposit hourly report line items. 
+This field is `null` for all refunds and deposit types other than EOR.
+Note, and EOR deposit invoice can have both "standard" and "severance" line items in it.
+{% enddocs %}
+
+{% docs int_eor_deposit_liabilities__is_severance_eor_deposit %}
+Whether or not the EOR deposit invoice contains any "severance" deposit hourly report line items. 
+This field is `null` for all refunds and deposit types other than EOR.
+Note, and EOR deposit invoice can have both "standard" and "severance" line items in it.
 {% enddocs %}
 
 ## int_gp_deposit_liabilities
@@ -64,6 +80,10 @@ this will be helpful for downstream models - set to GP for all EOR related depos
 
 {% docs int_gp_deposit_liabilities__transacted_date %}
 Date which is derived from money_received_at
+{% enddocs %}
+
+{% docs int_gp_deposit_liabilities__is_money_received_at_missing %}
+Whether or not money received at info (i.e. transacted_date) is null
 {% enddocs %}
 
 ## int_shield_deposit_liabilities

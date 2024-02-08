@@ -20,6 +20,9 @@ models:
       - name: gp_external_employee_id
         description: '{{ doc("stg_deel_hr__resources__gp_external_employee_id") }}'
 
+      - name: legal_entity_ids
+        description: '{{ doc("stg_deel_hr__integrations__legal_entity_ids") }}'
+
       - name: integration_name
         description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
 
@@ -28,6 +31,18 @@ models:
 
       - name: error_message
         description: '{{ doc("stg_deel_hr__resources__error_message") }}'
+
+      - name: number_of_legal_entity_ids
+        description: '{{ doc("fact_gp_integrations_sync_attempts__number_of_legal_entity_ids") }}'      
+
+      - name: day_diff_from_created_to_activated
+        description: '{{ doc("fact_gp_integrations_sync_attempts__day_diff_from_created_to_activated") }}'
+
+      - name: day_diff_from_connected_to_activated
+        description: '{{ doc("fact_gp_integrations_sync_attempts__day_diff_from_connected_to_activated") }}'
+
+      - name: rn
+        description: '{{ doc("fact_gp_integrations_sync_attempts__rn") }}'    
 
       - name: is_synced
         description: '{{ doc("stg_deel_accounting__resources__is_synced") }}'
@@ -41,3 +56,15 @@ models:
       - name: sync_attempt_updated_at
         description: |
           {{ doc("common_fields__updated_at") }}
+
+      - name: integration_created_at
+        description: '{{ doc("common_fields__created_at") }}'
+
+      - name: integration_connected_at
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_connected_at") }}'
+
+      - name: integration_activated_at
+        description: '{{ doc("stg_deel_integrations__integrations__activated_at") }}'
+
+      - name: integration_deleted_at
+        description: '{{ doc("common_fields__deleted_at") }}'

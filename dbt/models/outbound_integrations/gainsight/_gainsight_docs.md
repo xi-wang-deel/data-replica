@@ -2,6 +2,14 @@
 User country code
 {% enddocs %}
 
+{% docs export_gainsight_profiles__organization_role_list %}
+An aggregated list of all unique organization roles a profile has at a given organization
+{% enddocs %}
+
+{% docs export_gainsight_profiles__is_organization_admin %}
+Boolean flag that returns TRUE if the profile is an organization_admin at a given organization
+{% enddocs %}
+
 {% docs export_gainsight_profiles__created_at %}
 Date when user was created on Deel platform
 {% enddocs %}

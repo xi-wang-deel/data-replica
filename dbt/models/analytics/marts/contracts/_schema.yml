@@ -485,6 +485,14 @@ models:
         description: |
           {{ doc("contract_movements__avg_days_to_reactivate") }}
 
+      - name: active_contract_count
+        description: |
+          {{ doc("contract_movements__active_contract_count") }}
+
+      - name: avg_active_duration
+        description: |
+          {{ doc("contract_movements__avg_active_duration") }}
+
 
   - name: contract_personal_information
     description: |

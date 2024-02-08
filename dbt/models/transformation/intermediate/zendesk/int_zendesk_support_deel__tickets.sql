@@ -666,7 +666,9 @@ select
     t.incident_comment,
     t.what_action_is_required_from_payroll,
     t.choose_the_stakeholder,
-
+    t.ai_sentiment,
+    t.ai_sentiment_reasoning,
+    t.ai_sentiment_comment_count,
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
@@ -901,14 +903,14 @@ select
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever in ('L1 Support', 'L2 Support')
             and tg.tag_cx_escalated = 0
-            then 'L1+L2'
+            then 'L1'
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever not in ('L1 Support', 'L2 Support')
             and tg.tags_escalated_from_support >= 1
-            then 'L3'
+            then 'L2'
     end as ticket_absorbed_by,
     leg.last_group_category_ever,
     iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,
@@ -1034,7 +1036,7 @@ from
         on t.ticket_id = fef.ticket_id
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
-where tg.tags_sunshine_error1201 = 0
+where tg.tags_sunshine_error1201 = 0 or tg.tags_sunshine_error1201 is null
 
 
 

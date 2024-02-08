@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_event_versions
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Table description: This staging model captured all versions of each payroll cycle and their status
+
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__payroll_event_id") }}
+      
+
+      - name: approved_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__approved_by") }}
+
+      - name: published_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__published_by") }}
+
+      - name: rejected_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__rejected_by") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__status") }}
+
+      - name: submitted_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__submitted_by") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__version") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__approved_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__published_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__rejected_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__submitted_at") }}

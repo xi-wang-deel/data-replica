@@ -26,3 +26,6 @@ sources:
       - name: paid_platforms_campaign_name_mapping
       - name: final_quota_carrying_team_history
       - name: data_zendesk_manual_mappings_repository_groups
+      - name: data_zendesk_manual_mappings_repository_events
+      - name: data_zendesk_manual_mappings_repository_channels
+      - name: data_zendesk_manual_mappings_repository_core_ops_programs

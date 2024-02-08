@@ -9,7 +9,7 @@ view: deposit_liabilities {
 
 ## Owner:'AARON_HOCKEY' ;;
 ## Created date:11/22/23;;
-## Updated date:01/18/24;;
+## Updated date:02/08/24;;
 ## Description:'';;
 
 #}
@@ -165,6 +165,24 @@ view: deposit_liabilities {
     type: yesno
     sql: ${TABLE}.is_contract_refunded_off_platform ;;
     description: "whether or not the contract for the deposit/refund was refunded off platform"
+  }
+
+  dimension: is_money_received_at_missing {
+    type: yesno
+    sql: ${TABLE}.is_money_received_at_missing ;;
+    description: "whether or not money received at info (i.e. transacted date) is null"
+  }
+
+  dimension: is_standard_eor_deposit {
+    type: yesno
+    sql: ${TABLE}.is_standard_eor_deposit ;;
+    description: "whether or not the EOR deposit invoice contains 'standard' deposit line items. Note, an invoice can have both 'standard' and 'severance' line items. This is 'NO' for refunds and all other deposit types, e.g. Shield, GP."
+  }
+
+  dimension: is_severance_eor_deposit {
+    type: yesno
+    sql: ${TABLE}.is_severance_eor_deposit ;;
+    description: "whether or not the EOR deposit invoice contains 'severance' deposit line items. Note, an invoice can have both 'standard' and 'severance' line items. This is 'NO' for refunds and all other deposit types, e.g. Shield, GP."
   }
 
   dimension_group: transacted {

@@ -7,7 +7,6 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 #include: "../views/dbt_zendesk/tickets.explore"
-include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 include: "../views/dbt_zendesk/cohere/*.view.lkml"
 include: "../views/dbt_aml/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
@@ -20,15 +19,15 @@ include: "../views/dbt_playvox/*/*.view.lkml"
 ################
 
 
-explore: zd_chatloads_per_active {
-  label: "Chatloads per Active"
-}
+#explore: zd_chatloads_per_active {
+#  label: "Chatloads per Active"
+#}
 explore: help_support_fast_lane {}
 
 explore: chatbot_deflection {}
 explore: zendesk_support_deel__country_tickets {
-  label: "Benefits Chatload by Month and Country"
-  description: "This Explore is for Benefits Zendesk Chatload aggregated by Month and Employee Country (based on Zendesk employee country field)"
+  label: "Benefits Ticket Rate by Month and Country"
+  description: "This Explore is for Benefits Zendesk Ticket Rate aggregated by Month and Employee Country (based on Zendesk employee country field)"
 
   join: tickets {
     from: tickets
@@ -174,11 +173,11 @@ explore: tickets {
     relationship: many_to_one
   }
 
-  join: organizations_member {
-    type: left_outer
-    sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
-    relationship: one_to_many
-  }
+ #join: organizations_member {
+ #  type: left_outer
+ #  sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
+ #  relationship: one_to_many
+ #}
 
   join: groups {
     type: left_outer
@@ -186,12 +185,12 @@ explore: tickets {
     relationship: many_to_one
   }
 
-  join: groups_members {
-    from: groups_members
-    type: left_outer
-    sql_on: ${groups_members.user_id} = ${assignee.id} ;;
-    relationship: many_to_many
-  }
+ #join: groups_members {
+ #  from: groups_members
+ #  type: left_outer
+ #  sql_on: ${groups_members.user_id} = ${assignee.id} ;;
+ #  relationship: many_to_many
+ #}
 
   join: tickets_rating {
     type: left_outer
@@ -222,11 +221,11 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: zd_chatloads_per_active {
-    from: zd_chatloads_per_active
+  join: zendesk_support_deel__tickets_support_rate {
+    from: zendesk_support_deel__tickets_support_rate
     view_label: "Support Ticket Rate"
     type: left_outer
-    sql_on: ${zd_chatloads_per_active.ticket_id} = ${tickets.id} ;;
+    sql_on: ${zendesk_support_deel__tickets_support_rate.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
   }
 
@@ -313,10 +312,10 @@ explore: tickets {
    relationship: one_to_one
  }
 
-  join: tickets_norah_history_fact{
-    relationship: one_to_one
-    sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
-  }
+# join: tickets_norah_history_fact{
+#   relationship: one_to_one
+#   sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
+# }
 
   join: employee_country {
     view_label: "Dim OPS SD Country"

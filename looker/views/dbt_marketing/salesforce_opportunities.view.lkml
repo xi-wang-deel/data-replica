@@ -249,6 +249,13 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_LEAD_SOURCE" ;;
   }
 
+  dimension: qualifying_source_type {
+    group_label: "Source / Category"
+    description: "This value is set by Rev Ops team. It uses qualifying_source_type_c field on opportunity object of salesforce"
+    type: string
+    sql: ${TABLE}."QUALIFYING_SOURCE_TYPE" ;;
+  }
+
   dimension: qualifying_source_category {
     group_label: "Source / Category"
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"

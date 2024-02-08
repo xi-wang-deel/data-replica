@@ -285,6 +285,14 @@ models:
         description:  |
           {{ doc("fintech_margin_payin__provider_variable_revenue_usd") }}
 
+      - name: provider_cross_border_revenue
+        description:  |
+          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue") }}
+
+      - name: provider_cross_border_revenue_usd
+        description:  |
+          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd") }}          
+
       - name: payment_fees_revenue
         description: |
           {{ doc("fintech_margin_payin__payment_fees_revenue") }}
@@ -1001,6 +1009,18 @@ models:
       - name: is_contract_refunded_off_platform
         description: |
           {{ doc("deposit_liabilities__is_contract_refunded_off_platform") }}
+
+      - name: is_money_received_at_missing
+        description: |
+          {{ doc("deposit_liabilities__is_money_received_at_missing") }}
+
+      - name: is_standard_eor_deposit
+        description: |
+          {{ doc("int_eor_deposit_liabilities__is_standard_eor_deposit") }}
+
+      - name: is_severance_eor_deposit
+        description: |
+          {{ doc("int_eor_deposit_liabilities__is_severance_eor_deposit") }}
 
       - name: organization_id
         description: |

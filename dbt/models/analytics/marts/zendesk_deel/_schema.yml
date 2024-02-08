@@ -497,34 +497,6 @@ models:
 
         - name: jira_link_updated_at
           description: Timestamp with jira issue last update
-    - name: zendesk_support_deel__agents_aggregations
-      description:  |
-        Table with daily aggregations to see agents performance.
-        Table links many-to-many days & user activity and therefore has no primary key.
-      columns:
-        - name: date
-          description: Shows the calendar date
-
-        - name: user_id
-          description: Link to users table
-
-        - name: agent_name
-          description: Shows the agent name
-
-        - name: support_team_lead
-          description: Shows the agent team
-
-        - name: count_daily_engagement
-          description: Shows the amount of tickets touch by agent (status changed)
-
-        - name: count_daily_pending
-          description: Shows the amount of tickets the agent marked as "pending" status
-
-        - name: count_daily_hold
-          description: Shows the amount of tickets the agent marked as "hold" status
-
-        - name: count_daily_solved
-          description: Shows the amount of tickets the agent marked as "solved" status
 
     - name: zendesk_support_deel__country_tickets
       description: |
@@ -548,3 +520,8 @@ models:
 
         - name: support_tickets_per_contract
           description: sum of tickets divided by avg count of monthly eor contracts with benefits. Gives a good indication of support required for each contract
+
+    - name: zendesk_support_deel__tickets_support_rate
+      description: |
+        Table with aggregations to see tickets by support rate by different ratios.
+        Table highlights how many support tickets are raised per different ratios

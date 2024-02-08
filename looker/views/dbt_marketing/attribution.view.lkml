@@ -191,27 +191,35 @@ view: attribution {
 #}
 
   dimension: lead_source_category {
-    group_label: "Prospect Lead Source"
+    group_label: "Prospect Details"
     description: "If value is set as 'Inbound-Marketing' or 'Inbound-Product' by Rev Ops team. It is masked as Marketing Direct. All other values expect null are masked as Marketing Influenced"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_CATEGORY" ;;
   }
 
   dimension: lead_source_assets {
-    group_label: "Prospect Lead Source"
+    group_label: "Prospect Details"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
   }
 
   dimension: prospect_status {
+    group_label: "Prospect Details"
     type: string
     sql: ${TABLE}."PROSPECT_STATUS" ;;
   }
 
   dimension: prospect_country_name {
+    group_label: "Prospect Details"
     map_layer_name: countries
     type: string
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
+  }
+
+  dimension: prospect_frontier_score {
+    group_label: "Prospect Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_FRONTIER_SCORE" ;;
   }
 
   dimension: prospect_company_name {
@@ -453,21 +461,21 @@ view: attribution {
   dimension_group: marketing_qualified {
     view_label: "Milestones"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
     sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: sales_working {
     view_label: "Milestones"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
     sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: demo_occurred {
     view_label: "Milestones"
     type: time
-    timeframes: [date, week, month, quarter, year]
+    timeframes: [day_of_week, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
@@ -484,7 +492,7 @@ view: attribution {
     view_label: "Milestones"
     description: "The date the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
     type: time
-    timeframes: [date, week, month, quarter, year]
+    timeframes: [day_of_week, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."SALES_QUALIFIED_DATE";;
@@ -494,7 +502,7 @@ view: attribution {
     view_label: "Milestones"
     description: "The date when the prospect's furthest advanced opportunity was closed"
     type: time
-    timeframes: [date, week, month, quarter, year]
+    timeframes: [day_of_week, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
@@ -504,7 +512,7 @@ view: attribution {
     view_label: "Milestones"
     description: "The time when the prospect is exposed to marketing activity"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
     sql: ${TABLE}."TOUCHED_AT";;
   }
 #}

@@ -16,13 +16,14 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['gsid', 'current_date()']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['organization_id_2_gc', 'current_date()']) }} as unique_key,
         current_date() as partition_date,
         *
     from {{ source('gainsight_customer_success', 'company') }}
     where
         _fivetran_deleted = false
         and organization_id_2_gc is not null -- remove salesforce accounts that are filtered from gainsight
+    qualify row_number() over (partition by organization_id_2_gc order by created_date desc) = 1
 )
 
 select *

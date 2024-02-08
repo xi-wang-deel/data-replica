@@ -133,6 +133,7 @@ final as (
         prospect_country_name,
         prospect_company,
         prospect_company_website,
+        prospect_frontier_score,
         prospect_company_industry,
         prospect_company_size,
         prospect_company_size_segment,
