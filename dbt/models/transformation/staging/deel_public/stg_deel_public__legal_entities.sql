@@ -22,12 +22,12 @@ with final as (
         le.registrationnumber as registration_number,
 
         le.isdeelshield as is_deel_shield,
-        le.replace(address['country'], '"', '') as country_code,
-        le.replace(address['province'], '"', '') as province,
-        le.replace(address['city'], '"', '') as city,
-        le.replace(address['street'], '"', '') as street,
-        le.replace(address['zip'], '"', '') as zip,
-        le.useaddressaspostaladdress as is_use_addressas_postal_address,
+        replace(le.address['country'], '"', '') as country_code,
+        replace(le.address['province'], '"', '') as province,
+        replace(le.address['city'], '"', '') as city,
+        replace(le.address['street'], '"', '') as street,
+        replace(le.address['zip'], '"', '') as zip,
+        useaddressaspostaladdress as is_use_addressas_postal_address,
         le.is_gp_expenses_enabled,
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
 
