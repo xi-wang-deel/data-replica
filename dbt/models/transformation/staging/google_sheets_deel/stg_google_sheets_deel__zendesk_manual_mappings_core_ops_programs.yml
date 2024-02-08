@@ -1,0 +1,29 @@
+version: 2
+
+models:
+
+  - name: stg_google_sheets_deel__zendesk_manual_mappings_core_ops_programs
+    description: |
+      Data Owner: Maciej Szturo
+
+      OPS Owner:
+
+      This model is for storing data for zendesk core ops programs manual mappings.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=140024529
+
+    columns:
+      - name: core_ops_program
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__core_ops_program") }}
+
+      - name: logic_root_cause_1
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__logic_root_cause_1") }}
+
+      - name: root_cause_1
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__root_cause_1") }}
+
+      - name: sql_key
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__sql_key") }}

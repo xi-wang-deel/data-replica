@@ -16,6 +16,8 @@ with withdrawals_revenues as (
         sum(iff(revenue_stream_id = 25, revenue_usd, 0)) as provider_fixed_revenue_usd,
         sum(iff(revenue_stream_id = 26, revenue_local_currency, 0)) as provider_variable_revenue,
         sum(iff(revenue_stream_id = 26, revenue_usd, 0)) as provider_variable_revenue_usd,
+        sum(iff(revenue_stream_id = 77, revenue_local_currency, 0)) as provider_cross_border_fee,
+        sum(iff(revenue_stream_id = 77, revenue_usd, 0)) as provider_cross_border_fee_usd,
         sum(revenue_local_currency) as revenue_in_local_currency,
         sum(revenue_usd) as revenue_in_usd,
         div0(revenue_in_usd, revenue_in_local_currency) as fx_ratio
@@ -145,6 +147,8 @@ final as (
         iff(w.is_deel_card, 0, p.fees_exchange_fixed) as payment_exchange_fixed_revenue,
         iff(w.is_deel_card, 0, r.provider_variable_revenue) as provider_variable_revenue,
         iff(w.is_deel_card, 0, r.provider_variable_revenue_usd) as provider_variable_revenue_usd,
+        iff(w.is_deel_card, 0, r.provider_cross_border_fee) as provider_cross_border_revenue,
+        iff(w.is_deel_card, 0, r.provider_cross_border_fee_usd) as provider_cross_border_revenue_usd,
         iff(r.revenue_in_local_currency > 0, p.fees_exchange_fixed * r.fx_ratio, 0)
             as payment_exchange_fixed_revenue_usd,
         iff(w.is_deel_card, 0, p.fees_exchange_variable) as payment_exchange_variable_revenue,

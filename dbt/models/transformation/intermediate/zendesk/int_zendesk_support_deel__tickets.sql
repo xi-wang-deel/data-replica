@@ -903,14 +903,14 @@ select
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever in ('L1 Support', 'L2 Support')
             and tg.tag_cx_escalated = 0
-            then 'L1+L2'
+            then 'L1'
         when
             tg.tags_auto_closed = 0
             and inbound_or_outbound = 'inbound'
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever not in ('L1 Support', 'L2 Support')
             and tg.tags_escalated_from_support >= 1
-            then 'L3'
+            then 'L2'
     end as ticket_absorbed_by,
     leg.last_group_category_ever,
     iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,

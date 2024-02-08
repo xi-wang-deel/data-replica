@@ -336,7 +336,7 @@ view: employee_tax_documents {
   measure: count_tax_active_eor_contracts {
     type: count_distinct
     sql: ${contract_oid} ;;
-    filters: [experience_type: "EOR"]
+    filters: [experience_type: "EOR", is_active_now: "Yes"]
     label: "Count Active EOR Contracts with Tax"
     group_label: "Contracts with Tax"
     description: "Total count of active EOR contracts with at least one employee tax document uploaded"
@@ -346,7 +346,7 @@ view: employee_tax_documents {
   measure: count_tax_active_gp_contracts {
     type: count_distinct
     sql: ${contract_oid} ;;
-    filters: [experience_type: "GP"]
+    filters: [experience_type: "GP", is_active_now: "Yes"]
     label: "Count Active GP Contracts with Tax"
     group_label: "Contracts with Tax"
     description: "Total count of active GP contracts with at least one employee tax document uploaded"
@@ -356,7 +356,7 @@ view: employee_tax_documents {
   measure: count_tax_active_hris_contracts {
     type: count_distinct
     sql: ${contract_oid} ;;
-    filters: [experience_type: "HRIS"]
+    filters: [experience_type: "HRIS", is_active_now: "Yes"]
     label: "Count Active HRIS Contracts with Tax"
     group_label: "Contracts with Tax"
     description: "Total count of active HRIS contracts with at least one employee tax document uploaded"
@@ -366,7 +366,7 @@ view: employee_tax_documents {
   measure: count_tax_active_peo_contracts {
     type: count_distinct
     sql: ${contract_oid} ;;
-    filters: [experience_type: "PEO"]
+    filters: [experience_type: "PEO", is_active_now: "Yes"]
     label: "Count Active PEO Contracts with Tax"
     group_label: "Contracts with Tax"
     description: "Total count of active PEO contracts with at least one employee tax document uploaded"

@@ -236,6 +236,35 @@ view: revenues {
     sql: ${TABLE}."PAYMENT_METHOD" ;;
   }
 
+  # proof of concept for core dimensions
+  dimension: business_unit {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}."BUSINESS_UNIT" ;;
+  }
+
+  dimension: new_revenue_type {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}."NEW_REVENUE_TYPE" ;;
+  }
+
+  dimension: company_size_segment {
+    label: "Company Size"
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
+    description: "Company Size segment based on the Organization."
+  }
+
+  dimension: deel_region {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}."DEEL_REGION" ;;
+    description: "Deel Region based on the Organization's Legal Entity country code."
+  }
+
+
   ####### CUSTOM DIMENSIONS #######
 
   parameter: timeframe_picker {
@@ -259,7 +288,32 @@ view: revenues {
       end ;;
   }
 
-  ####### MEAUSRES  #######
+  parameter: core_dimensions_parameter {
+    group_label: "Core Dimensions"
+    type: unquoted
+    description: "Parameter field to select a core dimension."
+    allowed_value: {
+      label: "Business Unit"
+      value: "business_unit"
+    }
+
+    allowed_value: {
+      label: "Revenue Type"
+      value: "revenue_type"
+    }
+
+    allowed_value: {
+      label: "Company Size"
+      value: "company_size"
+    }
+
+    allowed_value: {
+      label: "Deel Region"
+      value: "deel_region"
+    }
+  }
+
+  ####### MEASURES  #######
 
   measure: revenue_in_usd {
     type: sum
@@ -372,6 +426,25 @@ view: revenues {
           {% else %}
             ${TABLE}."REVENUE_DATE"
           {% endif %} ;;
+  }
+
+  dimension: dynamic_core_dimension {
+    group_label: "Core Dimensions"
+    type: string
+    description: "Uses the relevant dimension based on the field selected in core_dimensions_parameter."
+    sql:
+    {% if core_dimensions_parameter._parameter_value == 'business_unit' %}
+      ${business_unit}
+    {% elsif core_dimensions_parameter._parameter_value == 'revenue_type' %}
+      ${new_revenue_type}
+    {% elsif core_dimensions_parameter._parameter_value == 'company_size' %}
+      ${company_size_segment}
+    {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
+      ${deel_region}
+    {% else %}
+      NULL
+    {% endif %}
+    ;;
   }
 
 }

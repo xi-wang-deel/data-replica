@@ -13,6 +13,8 @@ with final as (
         table_reference,
         column_name,
         paths,
+        source_nodes,
+        source_tables,
         is_sensitive
     from {{ ref('int_snowflake_column_lineage_paths') }}
 )

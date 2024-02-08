@@ -285,6 +285,14 @@ models:
         description:  |
           {{ doc("fintech_margin_payin__provider_variable_revenue_usd") }}
 
+      - name: provider_cross_border_revenue
+        description:  |
+          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue") }}
+
+      - name: provider_cross_border_revenue_usd
+        description:  |
+          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd") }}          
+
       - name: payment_fees_revenue
         description: |
           {{ doc("fintech_margin_payin__payment_fees_revenue") }}
