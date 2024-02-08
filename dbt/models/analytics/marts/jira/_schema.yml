@@ -1453,6 +1453,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__oshd_zendesk_root_cause") }}
 
+        - name: cohd_region
+          description: |
+            {{ doc("int_jira_deel_issues__cohd_region") }}
+
         - name: psd_quality_label_reason
           description: |
             {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}

@@ -1900,6 +1900,13 @@ Source: JIRA  -customfield_12435-
 Business Owner: ivan.ivanko@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__cohd_region %}
+Service Desk: COHD -
+Field: Region
+Source: JIRA  -customfield_13734- 
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_assigned_at %}
 Service Desk: First event where field_id = 'Assignee' -
 Source: JIRA  -assignee field first update from issue_field_history_fields - 
