@@ -46,7 +46,7 @@ with final as (
         le._fivetran_deleted,
         le._fivetran_synced
     from {{ source('deel_public', 'legalentities') }} as le
-        left join {{ ref('bad_entities_data') }} be
+        left join {{ ref('bad_entities_data') }} as be
             on le.id = be.entity_id
     where
         le._fivetran_deleted = false
