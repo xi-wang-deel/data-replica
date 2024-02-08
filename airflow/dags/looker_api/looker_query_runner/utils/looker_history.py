@@ -49,7 +49,7 @@ class LookerRunInlineQuery(DeelLooker):
         data = self.transform()
 
         # Define the path to the temporary CSV file
-        path = f"/tmp/looker_api/{self.file_name}.csv"
+        path = f"/tmp/{self.file_name}.csv"
 
         # Write the transformed data to the CSV file
         with open(path, "w") as f:
