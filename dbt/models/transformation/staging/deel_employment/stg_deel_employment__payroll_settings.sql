@@ -40,8 +40,8 @@ with final as (
         left join {{ ref('bad_entities_data') }} as be
             on ps.payroll_legal_entity_id = be.entity_id
     where
-        _fivetran_deleted = false
-        and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
+        ps._fivetran_deleted = false
+        and {{ filter_out_test_entity_id('ps.payroll_legal_entity_id') }}
         and be.entity_id is null
 )
 
