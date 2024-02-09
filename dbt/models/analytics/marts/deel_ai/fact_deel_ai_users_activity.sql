@@ -32,6 +32,30 @@ all_days as (
 
 ),
 
+user_first_active_day as (
+
+    select
+        user_id,
+        organization_id,
+        min(activity_date) as first_active_day
+    from conversations
+    group by 1, 2
+
+),
+
+-- date spine to fill in missing days
+spined as (
+
+    select
+        user_first_active_day.user_id,
+        user_first_active_day.organization_id,
+        all_days.date_day
+    from user_first_active_day
+        left join all_days
+            on user_first_active_day.first_active_day <= all_days.date_day  -- all days after the user was first active
+
+),
+
 final as (
 
     select
