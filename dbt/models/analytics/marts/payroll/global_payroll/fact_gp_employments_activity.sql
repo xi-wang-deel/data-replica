@@ -57,7 +57,7 @@ final as (
         dim_date.date as activity_date,
 
         -- Timestamps
-        gp_employments.effective_date as contract_effective_date
+        gp_employments.effective_date as start_effective_date
 
     from dim_date
         inner join gp_employments
