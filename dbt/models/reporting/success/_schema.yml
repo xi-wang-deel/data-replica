@@ -4,9 +4,7 @@ models:
 
   - name: rpt_net_revenue_retention_agg
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       This model is in development.
       
@@ -42,9 +40,7 @@ models:
 
   - name: rpt_vitally_task_activity_rolling_30days
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       This model is for providing an activity view into Vitally Tasks. We will provide a view into task activity over the last 30 days. Specifically, this model is designed to provide insights into task and overdue task rates over time.
       
@@ -114,7 +110,6 @@ models:
     description: |
       Data Owner: Dennis Luo, Revenue & Growth
       
-      Slack Channel ID: C04SEHYPA85
       
       This model is for providing eor termination and associated jira ticket data. Specifically, this model is designed to provide a daily report in looker on eor termination to the customer success team.
       
@@ -203,7 +198,6 @@ models:
     description: |
       Data Owner: Dennis Luo, Revenue & Growth
       
-      Slack Channel ID: C04SEHYPA85
       
       This model is for providing eor/ic terminations and associated revenue,jira,vitally and csm org data. Specifically, this model is designed to provide a monthly report in looker on ic & eor terminations to the customer success team for the board slide deck.
       
@@ -298,9 +292,7 @@ models:
 
   - name: rpt_big_dot_gtm_pipeline
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       This model is for providing reporting data for BigDOT course completion, gong call tracking, and salesforce oppurtuntiy actiivty.
       

@@ -4,9 +4,7 @@ models:
 
   - name: stg_gong_data_cloud__conversation_contexts
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       DEV Owner: N/A
 

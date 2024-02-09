@@ -7,9 +7,7 @@ models:
 #------------------------------
   - name: int_churn_and_retention
     description:  |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract_id is present. A row in this table represent a contract per organization per month.
     columns:
@@ -223,9 +221,7 @@ models:
 
   - name: fact_churn_and_retention
     description:  |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
             
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract_id is present. A row in this table represents a contract per organization per month.
       
@@ -496,9 +492,7 @@ models:
 #------------------------------
   - name: int_csat_typeform
     description:  |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
             
       This model is for joining our typeform response data to our internally defined questions file. A row in this model represents an answer per survey.
     columns:
@@ -616,9 +610,7 @@ models:
 
   - name: int_csat_typeform_surveys
     description:  |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
             
       This model is for creating a PIVOT table for our typeform surveys.  A row in this model represents a single survey submission. 
       
@@ -717,9 +709,7 @@ models:
 
   - name: int_vitally_objects
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
             
       This model returns the Vitally-created data for tasks and notes. A row in this model represents a task or note.
       
@@ -732,81 +722,11 @@ models:
           - unique
           - not_null
 
-      - name: account_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__account_id") }}
-
-      - name: category_id
-        description: |
-          {{ doc("stg_vitally_deel_category__category_id") }}
-
-      - name: assignee_id
-        description: |
-          {{ doc("stg_vitally_deel_notes__author_id") }}
-
-      - name: type
-        description: |
-          {{ doc("int_vitally_objects__type") }}
-
-      - name: vitally_link
-        description: |
-          {{ doc("stg_vitally_deel_notes__vitally_link") }}
-
-      - name: title
-        description: |
-          {{ doc("stg_vitally_deel_notes__subject") }}
-
-      - name: description
-        description: |
-          {{ doc("stg_vitally_deel_notes__note") }}
-
-      - name: project_name
-        description: |
-          {{ doc("stg_vitally_deel_tasks__project_name") }}
-
-      - name: stage
-        description: |
-          {{ doc("stg_vitally_deel_notes__stage") }}
-
-      - name: false_handoff_reason
-        description: |
-          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
-
-      - name: number_of_eors
-        description: |
-          {{ doc("stg_vitally_deel_notes__number_of_eors") }}
-
-      - name: is_qbr_declined
-        description: |
-          {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
-
-      - name: offboarding_date
-        description: |
-          {{ doc("stg_vitally_deel_notes__offboarding_date") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_vitally_deel_tasks__due_date") }}
-
-      - name: completed_date
-        description: |
-          {{ doc("stg_vitally_deel_notes__completed_date") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_vitally_deel_notes__created_at") }}
-
-      - name: tags
-        description: |
-          {{ doc("stg_vitally_deel_notes__tags") }}
-
 
 
   - name: int_vitally_churn_reasons
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. A row in this model respresents an organization and month in which there was a churn.
       
@@ -819,26 +739,6 @@ models:
           - unique
           - not_null
 
-      - name: organization_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__organization_id") }}
-
-      - name: last_churn_month
-        description: |
-          {{ doc("stg_vitally_deel_account_history__last_churn_month") }}
-
-      - name: churned_reason
-        description: |
-          {{ doc("stg_vitally_deel_account_history__churned_reason") }}
-
-      - name: churned_sub_reason
-        description: |
-          {{ doc("stg_vitally_deel_account_history__churned_sub_reason") }}
-
-      - name: churned_addressable
-        description: |
-          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
-
       - name: mapping_key
         description: 'Mapping key used to relabel churn reasons based on a seed file for broken churn reasons'
         tests:
@@ -848,8 +748,7 @@ models:
 
   - name: int_gainsight_churn_reasons
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-            
+      Data Owner: CS Analytics Engineering            
       This model is for tracking churn reasons from the Gainsight Company api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. A row in this model respresents an organization and month in which there was a churn.
 
       We store an incremental model outputting the Gainsight Company records each day within the transformation layer of our database. With this we can track the churn reasons manually entered in Gainsight when an organization churns.
@@ -892,14 +791,61 @@ models:
 
   - name: int_churn_reasons
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
+      Data Owner: CS Analytics Engineering
             
       This model is for tracking churn reasons from the Gainsight and Historical Vitally api data. 
       
       We utilize this model to build a union between both tables. This is to capture all historical Vitally Churn data that captured within the Gainsight System.
-
     columns:
       - name: churn_reasons_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+            
+  - name: int_gainsight_activity_timeline
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for enriching our activity_timeline data with gainsight objects. On rows in this table will represent an Activity Timeline.
+    columns:
+      - name: activity_timeline_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+
+  - name: int_gainsight_task
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for enriching our cs_task data with gainsight objects. On rows in this table will represent a CS Task.
+    columns:
+      - name: task_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+
+  - name: int_gainsight_success_plan
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for enriching our success_plan data with gainsight objects. On rows in this table will represent a Success Plan.
+    columns:
+      - name: success_plan_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+
+  - name: int_gainsight_call_to_action
+    description: |
+      Data Owner: CS Analytics Engineering
+      
+      This table is for enriching our call_to_action data with gainsight objects. On rows in this table will represent a CTA.
+    columns:
+      - name: cta_id
         description: ''
         tests:
           - unique

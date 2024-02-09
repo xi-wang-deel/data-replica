@@ -296,7 +296,6 @@ final as (
         org.creator_profile_id,
         aopt.organization_payment_terms_id,
         va.poc_profile_id,
-        gc.gs_company_id,
         gc.total_workforce,
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,

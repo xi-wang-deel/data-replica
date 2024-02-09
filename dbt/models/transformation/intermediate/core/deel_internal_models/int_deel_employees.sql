@@ -57,7 +57,6 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         ju.id as jira_user_id,
         su.user_id as salesforce_user_id,
         zu.user_id as zendesk_user_id,
-        gu.user_id as gainsight_user_id,
         pc.hris_profile_id,
 
         -- Org Chart Dimensions
@@ -115,8 +114,6 @@ final as ( -- joins together all tables with Deel Org chart as the spine
             on org.deel_work_email = su.email
         left join {{ ref('int_zendesk_support_deel__users') }} as zu
             on org.deel_work_email = zu.email
-        left join {{ ref('stg_gainsight_deel__user') }} as gu
-            on org.deel_work_email = gu.email
         left join profile_contract as pc
             on org.deel_work_email = pc.work_email
 )

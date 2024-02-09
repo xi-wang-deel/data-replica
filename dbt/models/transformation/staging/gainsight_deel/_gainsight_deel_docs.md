@@ -48,12 +48,28 @@ Comments entered on the CTA object
 Name of the CTA record
 {% enddocs %}
 
+{% docs stg_gainsight_deel__call_to_action__cta_url %}
+External URL to access the CTA within Gainsight's UI
+{% enddocs %}
+
 {% docs stg_gainsight_deel__call_to_action__is_closed %}
-It indicates whether a CTA is closed
+Returns TRUE if the CTA was closed on the current day or prior
 {% enddocs %}
 
 {% docs stg_gainsight_deel__call_to_action__is_overdue %}
-Status of a CTA whether it is past the due date (True/False)
+Returns TRUE if the CTA was past its due date on the current day
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__is_due %}
+Returns TRUE if the CTA was due on the current day
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__is_open %}
+Returns TRUE if the CTA was not closed on the current day
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__is_created %}
+Returns TRUE if the CTA was created on the current day
 {% enddocs %}
 
 {% docs stg_gainsight_deel__call_to_action__over_due_type %}
@@ -128,61 +144,62 @@ Salesforce user ID for the user that created the Activity
 Salesforce user ID associated to the Activity
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_addressable_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_client_visit_request_approval %}
+Custom boolean field coming from - ant_client_visit_request_approval_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_approved_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_escalation %}
+Custom boolean field coming from - ant_escalation_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_client_visit_request_approval_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_future_expansion_opp %}
+Custom boolean field coming from - ant_future_expansion_opp_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_decision_maker_attended_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_gp_pitch %}
+Custom boolean field coming from - ant_gp_pitch_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_declined_qbr_meeting_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_sent_to_slack %}
+Custom boolean field coming from - ant_sent_to_slack_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_escalation_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__has_the_issue_been_escalated %}
+Custom boolean field coming from - ant_has_the_issue_been_escalated_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_future_expansion_opp_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_issue_raised_in_fast_lane %}
+Custom boolean field coming from - ant_issue_raised_in_fast_lane_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_gp_pitch_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_addressable %}
+Custom boolean field coming from - ant_addressable_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_has_the_issue_been_escalated_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_prod_ops_feedback_logged %}
+Custom boolean field coming from - ant_prod_ops_feedback_logged_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_integration_live_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_approved %}
+Custom boolean field coming from - ant_approved_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_issue_raised_in_fast_lane_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_integration_live %}
+Custom boolean field coming from - ant_integration_live_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_prod_ops_feedback_logged_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_declined_qbr_meeting %}
+Custom boolean field coming from - ant_declined_qbr_meeting_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_sent_to_slack_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_submitted_referral %}
+Custom boolean field coming from - ant_submitted_referral_c
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline__ant_submitted_referral_c %}
-""
+{% docs stg_gainsight_deel__activity_timeline__is_decision_maker_attended %}
+Custom boolean field coming from - ant_decision_maker_attended_c
 {% enddocs %}
+
 
 {% docs stg_gainsight_deel__activity_timeline__last_modifier_id %}
 GS User ID for the user that last updated the Activity record
@@ -357,11 +374,23 @@ Entity type entered for the CTA Task
 {% enddocs %}
 
 {% docs stg_gainsight_deel__cs_task__is_closed %}
-Status of a Task whether it is Closed or not
+Returns TRUE if the CTA task was closed on the current day or prior
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__is_due %}
+Returns TRUE if the CTA task was due on the current day
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__is_open %}
+Returns TRUE if the CTA task was not closed on the current day
 {% enddocs %}
 
 {% docs stg_gainsight_deel__cs_task__is_overdue %}
-Returns TRUE if a CTA Task is past the due date
+Returns TRUE if the CTA task was past its due date on the current day
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__is_created %}
+Returns TRUE if the CTA task was created on the current day
 {% enddocs %}
 
 {% docs stg_gainsight_deel__cs_task__over_due_type %}
@@ -588,16 +617,28 @@ Email for the first Payroll Manager who was involved in the GP/USP project
 Email for the second Payroll Manager who was involved in the GP/USP project
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__closed_lost_objective_count %}
+{% docs stg_gainsight_deel__success_plan__objective_total %}
+The total number of objectives in a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__objective_closed_won %}
+The number of objectives of status Closed Won in a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__objective_open %}
+The number of objectives of status Open in a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__objective_closed_lost %}
 The number of objectives of status Closed Lost in a success plan
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__closed_task_count %}
+{% docs stg_gainsight_deel__success_plan__task_closed %}
 The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__closed_won_objective_count %}
-The number of objectives of status Closed Won in a success plan
+{% docs stg_gainsight_deel__success_plan__task_open %}
+The number of Tasks that are open in a success plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__employees_onboarded_gp %}
@@ -633,15 +674,23 @@ Percentage of project completion
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
-Flag that indicates whether a success plan is past the due date (True/False).
+Returns TRUE if the Success Plan was past its due date on the current day
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__open_objective_count %}
-The number of objectives currently in an ‘Open’ state in a success plan
+{% docs stg_gainsight_deel__success_plan__is_due %}
+Returns TRUE if the Success Plan was due on the current day
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__open_task_count %}
-The number of Tasks currently in an ‘Open’ state in a success plan (Open tasks from all objectives in a success plan).
+{% docs stg_gainsight_deel__success_plan__is_closed %}
+Returns TRUE if the Success Plan was closed on the current day or prior
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__is_open %}
+Returns TRUE if the Success Plan not closed on the current day
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__is_created %}
+Returns TRUE if the Success Plan was created on the current day
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__success_plan_name %}
@@ -654,10 +703,6 @@ Country of onboarding project for the success plan
 
 {% docs stg_gainsight_deel__success_plan__entity_name %}
 Entity name
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__total_objective_count %}
-The total number of objectives in a success plan (Open Objective count + Closed Lost Objective Count + Closed Won Objective Count).
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__created_at %}

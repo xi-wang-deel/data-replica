@@ -3,9 +3,7 @@ version: 2
 models:
   - name: stg_gainsight_deel__da_picklist
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       DEV Owner: N/A
       
@@ -18,43 +16,3 @@ models:
         tests:
           - unique
           - not_null
-
-      - name: relationship_type_id
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__relationship_type_id") }}
-
-      - name: reporting_category_id
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__reporting_category_id") }}
-
-      - name: category
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__category") }}
-
-      - name: cta_type
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__cta_type") }}
-
-      - name: is_active
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__is_active") }}
-
-      - name: is_for_success_plan
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__is_for_success_plan") }}
-
-      - name: is_open_status
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__is_open_status") }}
-
-      - name: picklist_name
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
-
-      - name: success_plan_type
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__success_plan_type") }}
-
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist___fivetran_synced") }}

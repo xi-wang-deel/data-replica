@@ -12,10 +12,10 @@ with final as (
     select
         -- IDs
         gsid as success_plan_id,
-        created_by_id as creator_id,
-        owner_id,
+        created_by_id as gs_creator_id,
+        owner_id as gs_owner_id,
         success_plan_type_id,
-        company_id,
+        company_id as gs_company_id,
         status_id,
         vitaly_entity_id_gc as entity_id,
 
@@ -31,23 +31,27 @@ with final as (
         pim_2_email_gc as pim_2_email,
 
         -- Numbers
-        closed_won_objective_count,
-        open_objective_count,
-        closed_lost_objective_count,
-        open_task_count,
-        total_objective_count,
-        closed_task_count,
+        closed_won_objective_count as objective_closed_won,
+        open_objective_count as objective_open,
+        closed_lost_objective_count as objective_closed_lost,
+        total_objective_count as objective_total,
+        open_task_count as task_open,
+        closed_task_count as task_closed,
         of_gp_gc as employees_onboarded_gp,
         of_eors_gc as employees_onboarded_eor,
         of_hris_gc as employees_onboarded_hris,
-        of_ics_gc as employees_onboarded_ics,
+        of_ics_gc as employees_onboarded_ic,
         of_shield_gc as employees_onboarded_shield,
         of_peo_gc as employees_onboarded_peo,
         of_usp_gc as employees_onboarded_usp,
         percent_complete as percent_complete,
 
         -- Booleans
+        created_date::date = current_date() as is_created,
+        closed_date >= current_date() or closed_date is null as is_open,
+        due_date::date = current_date() as is_due,
         is_overdue,
+        closed_date <= current_date() as is_closed,
 
         -- Timestamps
         start_date::date as start_date,
