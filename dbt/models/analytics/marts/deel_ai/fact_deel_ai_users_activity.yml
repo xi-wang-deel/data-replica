@@ -39,25 +39,3 @@ models:
 
       - name: is_active_l30_days
         description: '{{ doc("fact_deel_ai_users_activity__is_active_l30_days") }}'
-
-      - name: window_end_date
-        description: '{{ doc("fact_deel_ai_users_activity__window_end_date") }}'
-
-      - name: window_start_date_7d
-        description: '{{ doc("fact_deel_ai_users_activity__window_start_date_7d") }}'
-
-      - name: window_start_date_14d
-        description: '{{ doc("fact_deel_ai_users_activity__window_start_date_14d") }}'
-
-      - name: window_start_date_30d
-        description: '{{ doc("fact_deel_ai_users_activity__window_start_date_30d") }}'
-
-      - name: running_7d_insights_enabled_active_clients
-        description: '{{ doc("fact_deel_ai_users_activity__running_7d_insights_enabled_active_clients") }}'
-
-      - name: running_14d_insights_enabled_active_clients
-        description: '{{ doc("fact_deel_ai_users_activity__running_14d_insights_enabled_active_clients") }}'
-
-      - name: running_30d_insights_enabled_active_clients
-        description: '{{ doc("fact_deel_ai_users_activity__running_30d_insights_enabled_active_clients") }}'
-
