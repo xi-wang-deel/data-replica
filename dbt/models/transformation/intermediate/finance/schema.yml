@@ -74,13 +74,9 @@ models:
         description: |
           {{ doc("int_eor_deposit_liabilities__is_money_received_at_missing") }}
 
-      - name: is_standard_eor_deposit
+      - name: deposit_type
         description: |
-          {{ doc("int_eor_deposit_liabilities__is_standard_eor_deposit") }}
-
-      - name: is_severance_eor_deposit
-        description: |
-          {{ doc("int_eor_deposit_liabilities__is_severance_eor_deposit") }}
+          {{ doc("int_eor_deposit_liabilities__deposit_type") }}
 
   - name: int_gp_deposit_liabilities
     description:  |
@@ -147,6 +143,10 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
 
+      - name: deposit_type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__deposit_type") }}
+
   - name: int_shield_deposit_liabilities
     description:  |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
@@ -211,3 +211,7 @@ models:
       - name: payment_amount
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: deposit_type
+        description: |
+          {{ doc("int_shield_deposit_liabilities__deposit_type") }}

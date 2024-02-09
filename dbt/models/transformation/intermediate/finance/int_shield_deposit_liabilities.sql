@@ -154,7 +154,8 @@ unioned as (
         sd.payment_currency,
         sd.deposit_currency,
         sd.invoice_amount,
-        sd.transacted_at
+        sd.transacted_at,
+        'standard' as deposit_type
     from shield_deposits as sd
 
     union all
@@ -172,7 +173,8 @@ unioned as (
         sdr.payment_currency,
         sdr.deposit_currency,
         sdr.invoice_amount,
-        sdr.transacted_at
+        sdr.transacted_at,
+        null as deposit_type
     from shield_deposit_refunds as sdr
 
 ),
@@ -191,6 +193,7 @@ final as (
         'shield' as type,
         payment_currency,
         deposit_currency,
+        deposit_type,
         -- Numerics
         payment_amount,
         invoice_amount,

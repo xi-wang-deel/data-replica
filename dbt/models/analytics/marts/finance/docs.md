@@ -667,6 +667,12 @@ date timestamp of transaction payout
 "deposit of refund"
 {% enddocs %}
 
+{% docs deposit_liabilities__deposit_type %}
+Null for refunds.
+"standard" or "severance" for EOR deposits.
+"standard" for Shield and GP deposits.
+{% enddocs %}
+
 {% docs deposit_liabilities__is_contract_refunded_off_platform %}
 Whether or not the contract for the given deposit/refund was refunded off platform.
 

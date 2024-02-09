@@ -58,6 +58,7 @@ final as (
         type,
         payment_currency,
         currency as deposit_currency,
+        'standard' as deposit_type,
         -- Numerics
         payment_amount,
         amount as invoice_amount,

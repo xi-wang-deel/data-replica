@@ -8,12 +8,49 @@
   )
 }}
 
-with deposit_paid as (
+with contracts as (
+    select
+        contract_id,
+        contract_oid,
+        team_id,
+        client_legal_entity_id,
+        currency
+    from {{ ref('stg_deel_public__contract') }}
+    where contract_type = 'eor'
+),
+
+deposit_hourly_report as (
+    select
+        hr.contract_id,
+        hr.invoice_id,
+        -- determine if line item for given contract and invoice is standard or severance deposit line item
+        case
+            when
+                -- standard accrual deposit
+                (hr.type = 'deposit' and hr.deposit_accrual_type = 'STANDARD')
+                -- standard one-off/amendment deposit
+                or (hr.type = 'deposit' and hr.deposit_id is not null)
+                -- standard deposit
+                or (hr.type != 'deposit' and hr.deposit_id is not null) then 'standard'
+            when hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE' then 'severance'
+        end as deposit_type,
+        coalesce(sum(hr.total), 0) as deposit_paid
+    from {{ ref('stg_deel_public__hourly_report') }} as hr
+        inner join contracts as c
+            on hr.contract_id = c.contract_id
+    where
+        (hr.type = 'deposit' or hr.deposit_id is not null)
+        and hr.deleted_at is null
+        and hr.status = 'paid'
+    group by all
+),
+
+deposit_paid as (
     select
         c.contract_oid,
         c.contract_id,
         coalesce(i.currency, c.currency) as currency,
-        coalesce(sum(hr.total), 0) as deposit_paid,
+        dhr.deposit_paid,
         i.invoice_id,
         i.issued_at as invoice_issue_date,
         i.money_received_at as invoice_money_received_at,
@@ -26,18 +63,8 @@ with deposit_paid as (
         le.name as legal_entity_name,
         ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform,
         i.money_received_at is null as is_money_received_at_missing,
-        -- determine if invoice for given contract has standard and/or severance deposit line items
-        count_if(
-            -- standard accrual deposit
-            (hr.type = 'deposit' and hr.deposit_accrual_type = 'STANDARD')
-            -- standard one-off/amendment deposit
-            or (hr.type = 'deposit' and hr.deposit_id is not null)
-            -- standard deposit
-            or (hr.type != 'deposit' and hr.deposit_id is not null)
-        ) > 0 as is_standard_eor_deposit,
-        -- severance accrual deposit
-        count_if(hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE') > 0 as is_severance_eor_deposit
-    from {{ ref('stg_deel_public__contract') }} as c
+        dhr.deposit_type
+    from contracts as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
@@ -46,15 +73,11 @@ with deposit_paid as (
             on
                 ec.eor_id = eors.eor_id
                 and (eors.is_affiliate = true or eors.is_deel = true)
-        inner join {{ ref('stg_deel_public__hourly_report') }} as hr
-            on
-                c.contract_id = hr.contract_id
-                and (hr.type = 'deposit' or hr.deposit_id is not null)
-                and hr.deleted_at is null
-                and hr.status = 'paid'
+        inner join deposit_hourly_report as dhr
+            on c.contract_id = dhr.contract_id
         inner join {{ ref('stg_deel_public__invoice') }} as i
             on
-                hr.invoice_id = i.invoice_id
+                dhr.invoice_id = i.invoice_id
                 and i.status = 'paid'
                 and i.deleted_at is null
         left join {{ ref('stg_deel_public__organizations') }} as o
@@ -63,7 +86,6 @@ with deposit_paid as (
             on
                 teams.organization_id = le.organization_id
                 and c.client_legal_entity_id = le.legal_entity_id
-    where c.contract_type = 'eor'
     group by all
 ),
 
@@ -83,7 +105,7 @@ deposit_refund as (
         le.legal_entity_id,
         le.name as legal_entity_name,
         ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform
-    from {{ ref('stg_deel_public__contract') }} as c
+    from contracts as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
@@ -106,7 +128,6 @@ deposit_refund as (
             on
                 teams.organization_id = le.organization_id
                 and c.client_legal_entity_id = le.legal_entity_id
-    where c.contract_type = 'eor'
 
 ),
 
@@ -127,8 +148,7 @@ unioned as (
         is_contract_refunded_off_platform,
         is_money_received_at_missing,
         'deposit' as transaction_type,
-        is_standard_eor_deposit,
-        is_severance_eor_deposit
+        deposit_type
     from deposit_paid
 
     union all
@@ -149,8 +169,7 @@ unioned as (
         is_contract_refunded_off_platform,
         null as is_money_received_at_missing,
         'refund' as transaction_type,
-        null as is_standard_eor_deposit,
-        null as is_severance_eor_deposit
+        null as deposit_type
     from deposit_refund
 ),
 
@@ -170,6 +189,7 @@ final as (
         payment_currency,
         currency as deposit_currency,
         transaction_type,
+        deposit_type,
 
         -- numerics
         payment_amount,
@@ -178,8 +198,6 @@ final as (
         -- booleans
         is_contract_refunded_off_platform,
         is_money_received_at_missing,
-        is_standard_eor_deposit,
-        is_severance_eor_deposit,
 
         -- dates
         date_trunc(day, to_date(transacted_date)) as transacted_date

@@ -40,16 +40,10 @@ Whether or not the contract for the given deposit/refund was refunded off platfo
 Whether or not money received at info (i.e. transacted_date) is null
 {% enddocs %}
 
-{% docs int_eor_deposit_liabilities__is_standard_eor_deposit %}
-Whether or not the EOR deposit invoice contains any "standard" deposit hourly report line items. 
-This field is `null` for all refunds and deposit types other than EOR.
-Note, and EOR deposit invoice can have both "standard" and "severance" line items in it.
-{% enddocs %}
-
-{% docs int_eor_deposit_liabilities__is_severance_eor_deposit %}
-Whether or not the EOR deposit invoice contains any "severance" deposit hourly report line items. 
-This field is `null` for all refunds and deposit types other than EOR.
-Note, and EOR deposit invoice can have both "standard" and "severance" line items in it.
+{% docs int_eor_deposit_liabilities__deposit_type %}
+Null for refunds.
+"standard" or "severance".
+This column is more useful in downstream models.
 {% enddocs %}
 
 ## int_gp_deposit_liabilities
@@ -84,6 +78,12 @@ Date which is derived from money_received_at
 
 {% docs int_gp_deposit_liabilities__is_money_received_at_missing %}
 Whether or not money received at info (i.e. transacted_date) is null
+{% enddocs %}
+
+{% docs int_gp_deposit_liabilities__deposit_type %}
+Null for refunds.
+"standard" for deposits.
+This column is more useful in downstream models.
 {% enddocs %}
 
 ## int_shield_deposit_liabilities
@@ -142,4 +142,10 @@ currency that the payment was made in
 
 {% docs int_shield_deposit_liabilities__payment_amount %}
 transactional amount of payment
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__deposit_type %}
+Null for refunds.
+"standard" for deposits.
+This column is more useful in downstream models.
 {% enddocs %}

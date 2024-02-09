@@ -998,6 +998,10 @@ models:
         description: |
           {{ doc("deposit_liabilities__transaction_type") }}
 
+      - name: deposit_type
+        description: |
+          {{ doc("deposit_liabilities__deposit_type") }}
+
       - name: type
         description: |
           {{ doc("deposit_liabilities__type") }}
@@ -1013,14 +1017,6 @@ models:
       - name: is_money_received_at_missing
         description: |
           {{ doc("deposit_liabilities__is_money_received_at_missing") }}
-
-      - name: is_standard_eor_deposit
-        description: |
-          {{ doc("int_eor_deposit_liabilities__is_standard_eor_deposit") }}
-
-      - name: is_severance_eor_deposit
-        description: |
-          {{ doc("int_eor_deposit_liabilities__is_severance_eor_deposit") }}
 
       - name: organization_id
         description: |
