@@ -11,37 +11,38 @@
 with final as (
     select
         -- IDs
-        id as payroll_settings_id,
-        icp_id,
-        payroll_legal_entity_id,
+        ps.id as payroll_settings_id,
+        ps.icp_id,
+        ps.payroll_legal_entity_id,
 
         -- Strings
-        experience_type,
-        cycle_type,
+        ps.experience_type,
+        ps.cycle_type,
 
         -- Numerics
 
         -- Booleans
-        embedded_payroll_enabled as has_embedded_payroll_enabled,
-        is_active as is_payroll_entity_setting_active,
-        is_soft_gp_enabled,
+        ps.embedded_payroll_enabled as has_embedded_payroll_enabled,
+        ps.is_active as is_payroll_entity_setting_active,
+        ps.is_soft_gp_enabled,
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        deactivated_at,
-        _fivetran_synced
+        ps.created_at,
+        ps.updated_at,
+        ps.deactivated_at,
+        ps._fivetran_synced
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_settings') }}
+    from {{ source('deel_employment', 'payroll_settings') }} as ps
+        left join {{ ref('bad_entities_data') }} as be
+            on ps.payroll_legal_entity_id = be.entity_id
     where
-        _fivetran_deleted = false
-        and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
-        and payroll_legal_entity_id not in ('70764', '86756', '85357', '84304', '84073', '79350', '73600', '68730')
-
+        ps._fivetran_deleted = false
+        and {{ filter_out_test_entity_id('ps.payroll_legal_entity_id') }}
+        and be.entity_id is null
 )
 
 select *
