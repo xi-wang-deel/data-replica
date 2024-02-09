@@ -164,7 +164,7 @@ view: fact_accounting_integrations_daily_activity {
   measure: count_organization {
     type: count_distinct
     sql: ${organization_id} ;;
-    description: "count distinct connected organizations"
+    description: "count distinct organizations"
   }
 
 
