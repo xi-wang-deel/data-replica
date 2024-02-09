@@ -443,6 +443,36 @@ Values:
     description: "Names of all current statuses as seen on the Admin Platform"
   }
 
+  dimension: amendment_items {
+    type: string
+    sql: ${TABLE}.amendment_items ;;
+    description: "Human-readable item amended"
+  }
+
+  dimension: custom_amendment_type {
+    type: string
+    sql: ${TABLE}.custom_amendment_type ;;
+    description: "For amendments with type = 'CUSTOM', indicates which field is changed (or 'Other' if not one of the defaults)"
+  }
+
+  dimension: rejection_reason {
+    type: string
+    sql: ${TABLE}.rejection_reason ;;
+    description: "Reason submitted for rejection of the amendment."
+  }
+
+  dimension: custom_amendment_context {
+    type: string
+    sql: ${TABLE}.custom_amendment_context ;;
+    description: "For amendments with type = 'CUSTOM', indicates the technical name of field changed or provides additional context"
+  }
+
+  dimension: custom_amendment_description {
+    type: string
+    sql: ${TABLE}.custom_amendment_description ;;
+    description: "For amendments with type = 'CUSTOM', description of the amendment"
+  }
+
 #}
 
 ##################
