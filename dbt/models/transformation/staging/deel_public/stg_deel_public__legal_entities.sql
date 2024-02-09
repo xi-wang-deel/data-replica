@@ -50,7 +50,7 @@ with final as (
             on le.id = be.entity_id
     where
         le._fivetran_deleted = false
-        and le.deleted_at is null
+        and le.deletedat is null
         and be.entity_id is null
         and {{ filter_out_test_entity_id('le.id') }}
 )
