@@ -25,7 +25,7 @@ with conversations as (
 all_days as (
 
     select date as date_day
-    from {{ ref('dim_dates') }}
+    from {{ ref('dim_date') }}
     where
         date_day >= '2023-05-21'  -- minimum date of conversation
         and date_day <= current_date
