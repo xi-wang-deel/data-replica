@@ -62,8 +62,8 @@ daily_clients as (
         a.date as day,
         a.client_profile_id as client_id,
         b.has_insights_enabled
-    from transformation.dbt_contracts.int_all_contracts_activity as a
-        inner join analytics.dbt_postgres_rds.dim_organization as b
+    from {{ ref( 'int_all_contracts_activity' ) }} as a
+        inner join {{ ref('dim_organization') }} as b
             on a.organization_id = b.organization_id
     where a.client_profile_id is not null
 ),
