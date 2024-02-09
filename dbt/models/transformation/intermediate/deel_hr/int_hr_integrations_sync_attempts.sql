@@ -76,7 +76,6 @@ final as (
         sync_attempts.error_message,
         sync_attempts.is_synced,
         sync_attempts.is_error,
-        sync_attempts.is_resource_active,
         gp_integrations.is_gp_plugin_enabled,
         sync_attempts.sync_attempt_created_at,
         sync_attempts.sync_attempt_updated_at,
