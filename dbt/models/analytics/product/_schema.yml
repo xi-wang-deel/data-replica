@@ -548,6 +548,46 @@ models:
         description: |
           {{ doc("deel_public_files__sv_deleted_by_id") }}
 
+  - name: dim_products_of_interests
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+        
+      Table which shows the products that clients were interested in and if they use them now, and when they started using them
+
+    columns:
+      - name: product_of_interest_id
+        description: |
+          {{ doc("dim_products_of_interests__product_of_interest_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_products_of_interests__organization_id") }}
+
+      - name: is_product_activated
+        description: |
+          {{ doc("dim_products_of_interests__is_product_activated") }}
+
+      - name: product_name
+        description: |
+          {{ doc("dim_products_of_interests__product_name") }}
+
+      - name: first_time_product_activated
+        description: |
+          {{ doc("dim_products_of_interests__first_time_product_activated") }}
+
+      - name: minutes_to_product_activation
+        description: |
+          {{ doc("dim_products_of_interests__minutes_to_product_activation") }}
+
+      - name: product_of_interest_created_at
+        description: |
+          {{ doc("dim_products_of_interests__product_of_interest_created_at") }}
+
   - name: dim_signup_and_onboarding_profile_steps
     description:  |
         Data Owner: Orest Tokovenko, Platform & HR

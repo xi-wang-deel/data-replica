@@ -133,6 +133,10 @@ The reason a lead was disqualified
 The detailed reason a lead was disqualified
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__frontier_score %}
+The score set by Frontier, on lead level
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__num_scheduled_demos %}
 The number of demos scheduled for the lead
 {% enddocs %}

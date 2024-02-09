@@ -57,3 +57,22 @@ seeds:
 
       - name: integration_name
         description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+
+  - name: bad_entities_data
+    config:
+      enabled: true
+      persist_docs: {'relation': true, 'columns': true}
+      column_types:
+        entity_id: varchar(25)
+        reason: varchar(16777216)
+    columns:
+      - name: entity_id
+        description: |
+          Entity identification. FK for entity models
+        tests:
+          - unique
+          - not_null
+
+      - name: reason
+        description: |
+          Reason for excluding entity id from dbt templates

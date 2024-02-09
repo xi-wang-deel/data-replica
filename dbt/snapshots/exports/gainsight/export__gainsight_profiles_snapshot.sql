@@ -25,6 +25,8 @@ with users as ( -- Todo: keeping legacy code from vitally - need to revisit our 
         p.domain,
         p.domain_type,
         p.country as country_code,
+        m.organization_role_list,
+        m.is_organization_admin,
         p.last_paid_invoice as max_invoice_paid_at,
         p.last_login as max_login_at
     from
@@ -66,6 +68,8 @@ final as (
         u.domain,
         u.domain_type,
         u.country_code,
+        u.organization_role_list,
+        u.is_organization_admin,
 
     -- Timestamps
         u.created_at,

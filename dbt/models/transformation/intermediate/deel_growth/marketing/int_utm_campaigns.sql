@@ -22,12 +22,12 @@ final as (
     from attribution
     where
         utm_medium in (
-            'organic', 'referral', 'nonpaid', 'article', 'free-company-profile', 'contributed-content', 'display',
-            'email-sequence', 'email', 'event-sponsored-ad', 'intent-data', 'native-ads', 'ooh', 'organic-social',
-            'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-lead-buy', 'paid-search',
-            'paid-social', 'paid-video', 'pdf', 'podcast', 'sponsored-newsletter', 'sponsored-post', 'webinar',
-            'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event',
-            'partner', 'in-app', 'self-signup', 'organic-community'
+            'free-company-profile', 'free-newsletter', 'contributed-content', 'email-sequence', 'email', 'intent-data', 'ooh', 'social', 'pdf',
+            'course', 'webinar', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app',
+            'self-signup', 'organic-community', 'article', 'ctv', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication',
+            'paid-listicle', 'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'print-ad', 'sponsored-newsletter',
+            'sponsored-post', 'int-content-synd', 'int-display', 'int-email', 'int-event', 'int-lead-buy', 'int-partner', 'int-social',
+            'int-sponsored-newsletter', 'int-webinar', 'int-website'
         )
     {{ dbt_utils.group_by(n=5) }}
 )

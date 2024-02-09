@@ -6,7 +6,9 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+--
+with renamed as (
+
     select
         -- IDs
         id::text as integration_id,
@@ -68,7 +70,47 @@ with final as (
         settings
 
     from {{ source('deel_hr', 'integrations') }}
+
+),
+
+flattened as (
+
+    select
+        renamed.integration_id,
+        array_agg(distinct f.value:legalEntityId) as legal_entity_ids
+    from renamed,
+        lateral flatten(input => renamed.settings:onboardingGPPlugin:payGroupsMapping) as f
+    group by 1
+    having array_size(legal_entity_ids) > 0
+
+),
+
+final as (
+
+    select
+        renamed.integration_id,
+        renamed.creator_profile_id,
+        renamed.organization_id,
+        flattened.legal_entity_ids,
+        renamed.type,
+        renamed.status,
+        renamed.sync_status,
+        renamed.category,
+        renamed.is_time_off_plugin_enabled,
+        renamed.is_enabled_notification_plugin,
+        renamed.is_adjustment_pending_for_approval_enabled,
+        renamed.is_contract_amendment_ready_to_sign_enabled,
+        renamed.is_adjustment_contract_ready_to_sign_enabled,
+        renamed.is_gp_plugin_enabled,
+        renamed.created_at,
+        renamed.updated_at,
+        renamed.deleted_at,
+        renamed.activated_at,
+        renamed.settings
+
+    from renamed
+        left join flattened on renamed.integration_id = flattened.integration_id
+
 )
 
-select *
-from final
+select * from final

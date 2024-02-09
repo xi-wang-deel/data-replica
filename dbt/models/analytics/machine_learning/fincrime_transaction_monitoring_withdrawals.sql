@@ -260,3 +260,5 @@ from
         on withd.withdrawer_profile_id = mdpsb.withdrawer_profile_id
     left join {{ ref('dim_profile') }} as prof
         on withd.withdrawer_profile_id = prof.profile_id
+where
+    prof.domain not in ('deel', 'letsdeel')

@@ -94,20 +94,22 @@ roles_per_org as (
     group by 1
 ),
 
+-- CUSTOM FIELDS
 custom_fields as (
     select
-        cf.organization_id,
-        max(dhr.active_count) as active_workers,
-        count(distinct case when cf.field_value is not null then cf.deel_hr_custom_usage_id end)
-            as active_workers_using_custom_fields_with_value,
-        active_workers_using_custom_fields_with_value / active_workers as percentage_active_workers_with_custom_field_value
-    from {{ ref('deel_hr_custom_field_usage') }} as cf
-        inner join {{ ref('stg_deel_hr__usage') }}
-            as dhr on cf.organization_id = dhr.organization_id
-        and dhr.snapshot_date = current_date()
-        and dhr.active_count != 0
-        and dhr.active_count is not null
-    group by 1
+        org.organization_id,
+        org.count_total_contracts_active,
+        count(distinct c.contract_id) as active_workers_using_custom_fields_with_value,
+        active_workers_using_custom_fields_with_value / org.count_total_contracts_active as percentage_active_workers_with_custom_field_value
+    from
+        {{ ref('deel_hr_custom_field_usage') }} as cf
+        inner join {{ ref('int_contracts') }} as c
+            on c.is_active_now = true and (cf.hris_profile_id = c.hris_profile_id or cf.contract_id = c.contract_id)
+        inner join {{ ref('dim_organization') }} as org
+            on c.organization_id = org.organization_id
+    where
+        cf.field_value is not null
+    group by 1, 2
 ),
 
 -- EQUITY
@@ -158,7 +160,7 @@ equipments_per_contract as (
         count(distinct any_equipment_id) as number_of_equipments
 
     from {{ ref('int_equipment_activity') }}
-    where date = current_date()
+    where date = current_date() - interval '1 day'
     group by 1
 ),
 
@@ -380,6 +382,7 @@ aggregates as (
         org.account_csm_segment,
         org.csm,
         org.industry,
+        org.is_churn as is_organization_churned,
         org.count_total_contracts_active as total_active_contracts,
         org.count_eor_contracts_active as active_eor_contracts,
         org.count_milestone_contracts_active as active_ic_milestone_contracts,
@@ -868,6 +871,7 @@ final as (
         golden_threshold,
 
         -- Booleans
+        is_organization_churned,
         is_org_chart_adopted,
         is_deel_hr_adopted,
         has_deel_iq_enabled,

@@ -49,7 +49,6 @@ final as (
 
         -- Booleans
         is_activated,
-        is_fivetran_deleted,
 
         -- Timestamps
         integration_created_at,

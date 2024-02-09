@@ -73,7 +73,7 @@ tickets as (
             on
                 t.group_id = g.group_id
                 and g.group_category in ('L1 Support', 'L2 Support')
-        left join {{ ref('zd_chatloads_per_active') }} as zd
+        left join {{ ref('zendesk_support_deel__tickets_support_rate') }} as zd
             on
                 t.ticket_id = zd.ticket_id
                 and zd.last_chat_load_root_cause ilike ('%benefits%') -- pension / health

@@ -4,9 +4,7 @@ models:
 
   - name: dim_organization_syncari
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       DEV Owner: Rev-Ops
       
@@ -97,9 +95,7 @@ models:
 
   - name: sales_product_signals_syncari
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       This model takes the most recently created product signals at the organization level, and ingests them into Salesforce through Syncari.
     columns:
@@ -154,8 +150,7 @@ models:
 
   - name: eor_product_signals_syncari
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-            
+      Data Owner: CS Analytics Engineering            
       Model Description: This model takes the most recently created EOR signals at the organization level, and ingests them into Salesforce through Syncari.
     columns:
       - name: unique_key

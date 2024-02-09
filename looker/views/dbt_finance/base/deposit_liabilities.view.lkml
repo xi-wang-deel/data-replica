@@ -9,7 +9,7 @@ view: deposit_liabilities {
 
 ## Owner:'AARON_HOCKEY' ;;
 ## Created date:11/22/23;;
-## Updated date:01/18/24;;
+## Updated date:02/08/24;;
 ## Description:'';;
 
 #}
@@ -167,11 +167,23 @@ view: deposit_liabilities {
     description: "whether or not the contract for the deposit/refund was refunded off platform"
   }
 
+  dimension: is_money_received_at_missing {
+    type: yesno
+    sql: ${TABLE}.is_money_received_at_missing ;;
+    description: "whether or not money received at info (i.e. transacted date) is null"
+  }
+
   dimension_group: transacted {
     type: time
     description: "transacted date"
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}.transacted_date ;;
+  }
+
+  dimension: deposit_type {
+    type: string
+    sql: ${TABLE}.deposit_type ;;
+    description: "'standard' or 'severance' for EOR deposits. 'standard' for Shield and GP deposits. Null for refunds."
   }
 
 #}

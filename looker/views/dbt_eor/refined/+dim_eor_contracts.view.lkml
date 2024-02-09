@@ -549,7 +549,7 @@ view: +dim_eor_contracts {
   dimension: is_termination_solved {
     type: yesno
     label: "Is Terminated"
-    sql:  case when ${dim_eor_contracts.termination_status} = 'COMPLETED'
+    sql:  case when ${termination_status} = 'COMPLETED'
       then true else false  end;;
   }
 
@@ -1674,6 +1674,56 @@ view: +dim_eor_contracts {
     label: "10) Count contract active"
     group_label: "EX - Funnel measures"
   }
+
+  measure: avg_tenure {
+    group_label: "Tenure"
+    type: average
+    sql: ${months_duration_from_start_to_end_date_or_now} ;;
+  }
+
+  measure: median_tenure {
+    group_label: "Tenure"
+    type: median
+    sql: ${months_duration_from_start_to_end_date_or_now} ;;
+  }
+
+  measure: count_i9_section_2_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "Yes"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_missed {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "Yes"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_in_3_days {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_quotes_requested_mtd {
+    type: sum
+    sql: CASE WHEN
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${created_at_raw})
+      THEN 1 END ;;
+    drill_fields: [detail_funnel*]
+    group_label:  "EX - Month to date measures"
+  }
+
 
 #}
 

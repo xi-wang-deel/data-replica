@@ -25,8 +25,6 @@ with integrations as (
     where
         integration_category = 'hris'
         and integration_connected_at is not null
-    qualify
-        row_number() over (partition by integration_id order by integration_created_at) = 1
 
 ),
 
@@ -35,6 +33,7 @@ gp_integrations as (
 
     select
         integration_id,
+        legal_entity_ids,
         is_gp_plugin_enabled
 
     from {{ ref('stg_deel_hr__integrations') }}
@@ -70,6 +69,7 @@ final as (
         integrations.integration_id,
         integrations.organization_id,
         sync_attempts.gp_external_employee_id,
+        gp_integrations.legal_entity_ids,
         integrations.integration_name,
         integrations.integration_category,
         sync_attempts.sync_resource_type,
@@ -78,7 +78,11 @@ final as (
         sync_attempts.is_error,
         gp_integrations.is_gp_plugin_enabled,
         sync_attempts.sync_attempt_created_at,
-        sync_attempts.sync_attempt_updated_at
+        sync_attempts.sync_attempt_updated_at,
+        integrations.integration_created_at,
+        integrations.integration_connected_at,
+        integrations.integration_activated_at,
+        integrations.integration_deleted_at
 
     from integrations
         inner join sync_attempts on integrations.integration_id = sync_attempts.integration_id

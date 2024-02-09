@@ -461,6 +461,10 @@ final as (
                 datediff(day, quote_requested_at_final, empc.client_signed_at)
         end as time_quote_requested_to_ea_sign_by_both_parties_days,
         case
+            when datediff(millisecond, quote_requested_at_final, ed.first_deposit_created_at) >= 0 then
+                datediff(hour, quote_requested_at_final, ed.first_deposit_created_at)
+        end as time_quote_requested_to_deposit_created_hours,
+        case
             when datediff(millisecond, ed.first_deposit_paid_at, empc.client_signed_at) > 0 then
                 datediff(hour, ed.first_deposit_paid_at, empc.client_signed_at)
         end as time_deposit_paid_to_ea_sign_by_both_parties_hours,
@@ -941,6 +945,7 @@ select
     time_quote_requested_to_ea_sign_by_both_parties_hours,
     time_quote_requested_to_ea_sign_by_both_parties_days,
     time_from_quote_request_to_quote_send_to_client_hours,
+    time_quote_requested_to_deposit_created_hours,
     time_deposit_paid_to_ea_sign_by_both_parties_hours,
 
     -- Booleans

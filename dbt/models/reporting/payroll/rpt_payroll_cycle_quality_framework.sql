@@ -38,6 +38,7 @@ payroll_cycles as (
             on pc.payroll_event_id = payslips.payroll_event_external_id
         left join payslips_on_time as pot
             on pc.payroll_event_id = pot.payroll_event_external_id
+    where pc.total_employees > 0 and pc.net_salaries > 0
     group by all
 ),
 
@@ -191,6 +192,56 @@ corrected_payslip_packages as (
     group by 1
 ),
 
+-- Payroll Rejection Metrics 
+payroll_rejected_events as (
+    select
+        e.payroll_event_id,
+        e.version,
+        e.status,
+        e.rejected_by,
+        e.rejected_at,
+        p.name,
+        p.email,
+        ide.job_title,
+        coalesce(p.email ilike '%deel.com', false) as was_rejected_by_deel
+    from {{ ref('stg_deel_employment__payroll_event_versions') }} as e
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on e.rejected_by = p.user_id
+        left join {{ ref('int_deel_employees') }} as ide
+            on p.profile_id = ide.deel_profile_id
+    where e.status = 'REJECTED'
+),
+
+rejection_metrics as (
+    select
+        payroll_event_id,
+        count(distinct version) as count_rejection,
+        count(distinct case when was_rejected_by_deel = false then version end) as count_rejected_by_client,
+        max(rejected_at) as last_rejected_at,
+        listagg(distinct name, ', ') as rejected_by_name,
+        listagg(distinct job_title, ', ') as rejected_by_job_title
+    from payroll_rejected_events
+    group by 1
+),
+
+
+-- Employees Payment Metrics
+employees_payment as (
+    select
+        r.payroll_event_id,
+        coalesce(p.expected_pay_date is not null, false) as has_payment_calendar,
+        count(distinct r.beneficiary_id) as count_contracts,
+        count(distinct case when r.request_completed_at is not null then r.beneficiary_id end) as count_paid_contracts,
+        count(distinct case when date_part(day, r.request_completed_at) <= date_part(day, p.expected_pay_date) then r.beneficiary_id end)
+            as count_contracts_paid_ontime,
+        count(distinct case when date_part(day, r.request_completed_at) > date_part(day, p.expected_pay_date) then r.beneficiary_id end)
+            as count_contracts_paid_late
+    from {{ ref('int_payment_requests') }} as r
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as p
+            on r.payroll_event_id = p.payroll_event_id
+    group by 1, 2
+),
+
 -- Payroll Quality Metrics
 quality as (
     select
@@ -219,6 +270,19 @@ quality as (
         -- Adjustment Metrics
         coalesce(adj.count_payslips_with_items_adjusted_after_publishing_date, 0) as count_payslips_with_items_adjusted_after_publishing_date,
         coalesce(adj.count_items_adjusted_on_payslip, 0) as count_items_adjusted_on_payslip,
+
+        -- Payroll Rejection Metrics
+        coalesce(rm.last_rejected_at is not null, false) as was_rejected,
+        coalesce(rm.count_rejected_by_client > 0, false) as was_rejected_by_client,
+        rm.count_rejection,
+        rm.rejected_by_name,
+        rm.rejected_by_job_title,
+
+        -- Employees Payment Metrics
+        round(ep.count_contracts_paid_ontime / ep.count_contracts, 2) as ontime_payment_rate,
+        round(ep.count_paid_contracts / ep.count_contracts, 2) as payment_rate,
+        ep.count_contracts,
+        ep.has_payment_calendar,
 
         -- PCC Metrics
         coalesce(pcc.count_pcc_messages_per_cycle, 0) as count_pcc_messages_per_cycle,
@@ -251,6 +315,10 @@ quality as (
             on pc.payroll_event_id = cpp.payroll_event_external_id
         left join g2n_by_cycle as g2n
             on pc.payroll_event_id = g2n.payroll_event_id
+        left join rejection_metrics as rm
+            on pc.payroll_event_id = rm.payroll_event_id
+        left join employees_payment as ep
+            on pc.payroll_event_id = ep.payroll_event_id
 ),
 
 -- Payroll Cycle Processing Status
@@ -426,15 +494,16 @@ final as (
         rpt.cycle_end_date,
         pc.experience_type,
         -- Payroll cycle quality metrics
-        case
-            when
-                rpt.was_cycle_ontime = true
-                and rpt.was_cycle_accurate = true
-                and rpt.is_single_g2n_upload = true
-                and rpt.has_customer_contact = false
-                then 1
-            else 0
-        end as perfect_cycle,
+        case  --noqa
+            when  --noqa
+                rpt.was_cycle_ontime = true  --noqa
+                and rpt.was_cycle_accurate = true  --noqa
+                and rpt.is_single_g2n_upload = true  --noqa
+                and rpt.has_customer_contact = false  --noqa
+                and rpt.was_rejected = false  --noqa
+                then true  --noqa
+            else false  --noqa
+        end as was_cycle_perfect, --noqa
         rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
         rpt.is_single_g2n_upload,
@@ -446,6 +515,15 @@ final as (
         rpt.count_payslips_published_on_time,
         rpt.total_payroll_packages,
         rpt.count_corrected_payroll_packages,
+        rpt.was_rejected,
+        rpt.was_rejected_by_client,
+        rpt.count_rejection,
+        rpt.rejected_by_name,
+        rpt.rejected_by_job_title,
+        rpt.ontime_payment_rate,
+        rpt.payment_rate,
+        rpt.has_payment_calendar,
+        rpt.count_contracts,
         qa.count_qa_flag,
         datediff(day, e.created_at, rpt.cycle_start_date) as entity_tenure_days,
         datediff(day, pc.first_payroll_submitted_at, pc.first_payslip_published_at) as days_to_process_payroll,
@@ -453,6 +531,7 @@ final as (
         case
             when rpt.was_cycle_ontime = false then coalesce(concat(p.stage, ':', p.status), '5.late_payslips')
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
+            when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
             when rpt.was_cycle_accurate = false then a.accuracy_status
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
             else 'perfect_cycle'
@@ -468,6 +547,9 @@ final as (
         case
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
         end as g2n_status,
+        case
+            when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
+        end as rejection_status,
         case
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
         end as customer_contact_topic,

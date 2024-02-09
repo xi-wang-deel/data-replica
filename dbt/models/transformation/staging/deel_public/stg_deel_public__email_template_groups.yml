@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_public__email_template_groups
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Givi Chopikashvili
+
+    columns:
+      - name: email_template_group_id
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__email_template_group_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__description") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__is_hidden") }}
+
+      - name: permission
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__permission") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__email_template_groups__updated_at") }}

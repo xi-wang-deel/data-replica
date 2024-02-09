@@ -49,6 +49,21 @@ view: dim_revenue_stream {
     sql: ${TABLE}."IS_SAAS" ;;
   }
 
+  dimension: business_unit {
+    type: string
+    sql:${TABLE}."BUSINESS_UNIT" ;;
+  }
+
+  dimension: new_revenue_type {
+    type: string
+    sql:${TABLE}."NEW_REVENUE_TYPE" ;;
+  }
+
+  dimension: new_revenue_stream {
+    type: string
+    sql: ${TABLE}."NEW_REVENUE_STREAM" ;;
+  }
+
   dimension: revenue_stream_type {
     type: string
     sql: case when ${revenue_stream} IN ('deelShield','dpaAgreement','equipment','advanceFee','earlyPayout','fxAdvanceFee','deelCardsDeliveryFee','deelCardsInterchange','deelCardsNewCardFee','fxDeelCards','fxDeelCardSpend','deelPremium','roots') then 'extra' else 'core' end;;

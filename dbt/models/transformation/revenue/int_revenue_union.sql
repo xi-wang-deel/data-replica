@@ -1728,6 +1728,8 @@ final as (
                     )
             else (revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) * 12
         end as arr_in_usd_new,
+        rs.business_unit,
+        rs.new_revenue_type,
         {{ dbt_utils.generate_surrogate_key(
             ['revenue_union.transaction_id',
             'revenue_union.invoice_id',
@@ -1761,6 +1763,8 @@ final as (
             on
                 revenue_union.invoice_id = manual_shift.invoice_id
                 and revenue_union.revenue_stream_id = manual_shift.revenue_stream_id
+        left join {{ ref('int_revenue_stream') }} as rs
+            on revenue_union.revenue_stream_id = rs.revenue_stream_id
 
     where
         coalesce(revenue_union.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815

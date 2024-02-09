@@ -14,6 +14,7 @@ with payment_request_parts as (
         external_id,
         method_uuid,
         method_chain_id,
+        assignee_user_id,
         automation_status,
         automation_result_message,
         automation_result_name,
@@ -83,6 +84,7 @@ select
     prs.payout_package_id,
     prp.method_uuid,
     prp.method_chain_id,
+    prp.assignee_user_id,
     epp.payroll_event_id,
 
     -- Strings

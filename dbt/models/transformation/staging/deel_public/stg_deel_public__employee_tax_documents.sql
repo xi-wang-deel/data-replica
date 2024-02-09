@@ -17,12 +17,13 @@ with final as (
         rejected_by_id,
         uploader_id,
         gp_contract_id,
+        hris_contract_id,
+        peo_contract_id,
         published_by,
 
         -- Strings
         status,
         file,
-
 
         -- Numerics
 
@@ -39,7 +40,13 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_public', 'employee_tax_documents') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
+        and {{ filter_out_test_contract_id('eor_contract_id') }}
+        and {{ filter_out_test_contract_id('gp_contract_id') }}
+        and {{ filter_out_test_contract_id('hris_contract_id') }}
+        and {{ filter_out_test_contract_id('peo_contract_id') }}
 )
 
 select *

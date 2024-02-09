@@ -13,12 +13,12 @@ with final as (
         -- IDs
         gsid as task_id,
         cta_id,
-        created_by_id as creator_id,
+        created_by_id as gs_creator_id,
         playbook_task_id,
         priority_id,
         parent_id,
         type_id,
-        company_id,
+        company_id as gs_company_id,
         status_id,
         playbook_id,
 
@@ -35,6 +35,9 @@ with final as (
         display_order,
 
         -- Booleans
+        created_date::date = current_date() as is_created,
+        is_closed = false as is_open,
+        due_date::date = current_date() as is_due,
         is_overdue,
         is_closed,
 

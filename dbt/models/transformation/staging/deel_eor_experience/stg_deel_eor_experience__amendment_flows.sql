@@ -33,6 +33,7 @@ with final as (
         amendment_type,
         document_type,
         void_deadline_type,
+        rejection_context['rejectionReason']::string as rejection_reason,
 
         --numerics
         holidays,

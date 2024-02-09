@@ -3973,6 +3973,12 @@ Primary key
 
 {% docs stg_deel_public_advances__root_advance_id %}
 id of root advance in the advances chain (e.g. when user has multiple active advances)
+
+The root advance is the first created in a given advance cycle. Subsequent advances created in the same cycle constitute the advance chain for that original "root" advance.
+
+Each of the subsequent advances in a chain behave exactly like any other advance. The main thing about chains is that all the advances in the chain will share the same limit until the next cycle. So the sum of what amount the user can take in advance(s) in a given cycle is always under the calculated limit, be it through a single advance of a chain of X smaller ones.
+
+Repayment-wise though, each advance in a chain is independent at the money flow level - if a client payment comes in we will try to repay all outstanding advances in the chain. Thus, you will then find separate repayment transactions for each advance in `public.transaction`
 {% enddocs %}
 
 {% docs stg_deel_public__advances__profile_id %}
@@ -3988,13 +3994,22 @@ References public.automationrules.id
 {% enddocs %}
 
 {% docs stg_deel_public__advances__status %}
-status: new, pending, declined, active, overdue, lost, paid
+advance status: new, pending, declined, active, overdue, lost, paid
+
+* new:
 
 Every time an IC opens advance page we create an advance in status "new".
 Every time IC changes amount on the screen, we create a new advance with status "new".
 The next status could be "active", and it means the IC took the advance.
 The old advance gets deleted in postgres. Even when changing to "active" we re-create the advance, so there is always a new ID involved.
 Thus, there is always a max of 1 row per IC with status = new.
+
+ * pending: before advance gets approved
+ * declined: advance gets rejected for some reason - usually manually in Admin
+ * active: current outstanding advance
+ * overdue: advance has passed its due date
+ * lost: overdue for some time, and for which we want to "give up". This status is never set in the backend code. This status is treated as overdue in all code automations, and updating to lost is left to ops either manually or through ad-hoc cleanup scripting.
+ * paid: advance fully paid with fees
 {% enddocs %}
 
 {% docs stg_deel_public__advances__approval_required_reason %}
@@ -5501,6 +5516,32 @@ Timestamp of when the record was last updated
 {% enddocs %}
 
 {% docs stg_deel_public__organization_settings___fivetran_synced %}
+""
+{% enddocs %}
+
+# stg_deel_public__organization_products_of_interests
+
+{% docs stg_deel_public__organization_products_of_interests__created_by_id %}
+"reference to the Profile entity who created the entry"
+{% enddocs %}
+
+{% docs stg_deel_public__organization_products_of_interests__organization_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__organization_products_of_interests__product_of_interest_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__organization_products_of_interests__product_name %}
+"the selected product that user are interested during the signup"
+{% enddocs %}
+
+{% docs stg_deel_public__organization_products_of_interests__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__organization_products_of_interests___fivetran_synced %}
 ""
 {% enddocs %}
 
@@ -7704,3 +7745,146 @@ Last time when the pricing breakpoint record was updated
 {% docs stg_deel_public__feedbacks___fivetran_synced %}
 "" 
 {% enddocs %}
+
+# stg_deel_public__email_preferences
+
+{% docs stg_deel_public__email_preferences__email_preferences_id %}
+Unique Id of the record
+{% enddocs %}
+
+{% docs stg_deel_public__email_preferences__email_template_group_id %}
+Unique Id of the template group
+{% enddocs %}
+
+{% docs stg_deel_public__email_preferences__is_opt_out %}
+Whether the user has opted out of this particulate email group
+{% enddocs %}
+
+{% docs stg_deel_public__email_preferences__notification_format %}
+If the user has decided to include this email in the daily digest
+{% enddocs %}
+
+{% docs stg_deel_public__email_preferences__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_public__email_preferences__deleted_at %}
+timestamp for record deletion
+{% enddocs %}
+
+{% docs stg_deel_public__email_preferences__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+# stg_deel_public__notifications
+
+{% docs stg_deel_public__notifications__notification_id %}
+unique identifier for the record
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__public_id %}
+unique identifier for the record public key
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__action_text %}
+What action is the user prompted to perform 
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__description %}
+Notification description
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__origin_code %}
+where is the notification orginated
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__title %}
+notification title shown
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__seen_at %}
+timestamp for record read
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_public__notifications__icon %}
+What icon is shown to the user
+{% enddocs %}
+
+ # stg_deel_public__notification_types
+
+{% docs stg_deel_public__notification_types__notification_type_id %}
+Unique identifier of the records
+{% enddocs %}
+
+{% docs stg_deel_public__notification_types__code %}
+Notification type code which describes the action
+{% enddocs %}
+
+{% docs stg_deel_public__notification_types__deel_team %}
+what team is responsible of the notification
+{% enddocs %}
+
+{% docs stg_deel_public__notification_types__description_template %}
+template for the notification type
+{% enddocs %}
+
+{% docs stg_deel_public__notification_types__title_template %}
+title for the notification type
+{% enddocs %}
+
+ # stg_deel_public__notification_settings
+
+{% docs stg_deel_public__notification_settings__notification_settings_id %}
+Unique Id for the record
+{% enddocs %}
+
+{% docs stg_deel_public__notification_settings__daily_digest_hour %}
+when did the user choose to receive its emails
+{% enddocs %}
+
+{% docs stg_deel_public__notification_settings__notification_format %}
+does the user want the edaily digest or not
+{% enddocs %}
+
+ # stg_deel_public__email_template_groups
+
+{% docs stg_deel_public__email_template_groups__email_template_group_id %}
+Unique Id for the record
+{% enddocs %}
+
+{% docs stg_deel_public__email_template_groups__description %}
+template description
+{% enddocs %}
+
+{% docs stg_deel_public__email_template_groups__is_hidden %}
+Is the template group hidden from creation
+{% enddocs %}
+
+{% docs stg_deel_public__email_template_groups__permission %}
+what team has permission to operate on this template group
+{% enddocs %}
+
+{% docs stg_deel_public__email_template_groups__title %}
+template group title
+{% enddocs %}
+
+{% docs stg_deel_public__email_template_groups__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_public__email_template_groups__deleted_at %}
+timestamp for record deletion
+{% enddocs %}
+
+{% docs stg_deel_public__email_template_groups__updated_at %}
+timestamp for record last update
+{% enddocs %}
+

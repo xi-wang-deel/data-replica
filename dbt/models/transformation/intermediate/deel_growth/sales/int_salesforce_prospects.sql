@@ -13,7 +13,7 @@ with leads as (
 
 contacts as (
     select *
-    from {{ ref('stg_salesforce_deel__contacts') }}
+    from {{ ref('base_salesforce_deel__contacts') }}
 ),
 
 contact_roles as (
@@ -79,6 +79,7 @@ lead_contact as (
         coalesce(contacts.country_name, leads.country_name) as prospect_country_name,
         leads.company as prospect_company,
         leads.website as prospect_company_website,
+        coalesce(contacts.frontier_score, leads.frontier_score) as prospect_frontier_score,
 
         -- Numerics
         coalesce(contacts.num_scheduled_demos, leads.num_scheduled_demos) as num_scheduled_demos,

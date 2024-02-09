@@ -16,7 +16,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Contractor' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Contractor Cash Advance' as new_revenue_stream
 
     union all
 
@@ -30,7 +33,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Services' as new_revenue_type,
+        'Card Delivery' as new_revenue_stream
 
     union all
 
@@ -44,7 +50,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Card Interchange' as new_revenue_stream
 
     union all
 
@@ -58,7 +67,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Services' as new_revenue_type,
+        'New Card' as new_revenue_stream
 
     union all
 
@@ -72,7 +84,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Contractor' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Deel Shield Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -86,7 +101,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2021-04-06 10:33:14' as valid_to
+        '2021-04-06 10:33:14' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -100,7 +118,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'DPA Agreement' as new_revenue_stream
 
     union all
 
@@ -114,7 +135,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Contractor' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Contractor Early Payout' as new_revenue_stream
 
     union all
 
@@ -128,7 +152,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'EOR Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -142,7 +169,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'EOR Benefits Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -156,7 +186,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'Equipment Shift' as new_revenue_stream
 
     union all
 
@@ -170,7 +203,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'FX' as new_revenue_type,
+        'Contractor Cash Advance FX' as new_revenue_stream
 
     union all
 
@@ -184,7 +220,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'FX' as new_revenue_type,
+        'Card Load FX' as new_revenue_stream
 
     union all
 
@@ -198,7 +237,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'FX' as new_revenue_type,
+        'Card Spend FX' as new_revenue_stream
 
     union all
 
@@ -212,7 +254,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -226,7 +271,11 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'FX' as new_revenue_type,
+        'Payin FX Spread' as new_revenue_stream
+
 
     union all
 
@@ -240,7 +289,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'FX' as new_revenue_type,
+        'Payout FX Spread' as new_revenue_stream
 
     union all
 
@@ -254,7 +306,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payin Provider Fixed' as new_revenue_stream
 
     union all
 
@@ -268,7 +323,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payin Provider Variable' as new_revenue_stream
 
     union all
 
@@ -282,7 +340,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2021-04-29 11:38:43' as valid_to
+        '2021-04-29 11:38:43' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -296,7 +357,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2021-04-22 10:31:25' as valid_to
+        '2021-04-22 10:31:25' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -310,7 +374,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2021-04-20 22:18:18' as valid_to
+        '2021-04-20 22:18:18' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -324,7 +391,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payout Provider FX Fixed' as new_revenue_stream
 
     union all
 
@@ -338,7 +408,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payout Provider FX Variable' as new_revenue_stream
 
     union all
 
@@ -352,7 +425,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payout Provider Fixed' as new_revenue_stream
 
     union all
 
@@ -366,7 +442,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payout Provider Variable' as new_revenue_stream
 
     union all
 
@@ -380,7 +459,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2021-04-22 07:35:44' as valid_to
+        '2021-04-22 07:35:44' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -394,7 +476,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Contractor' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Contractor Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -408,7 +493,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Contractor' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Contractor Monthly Variable Fee' as new_revenue_stream
 
     union all
 
@@ -422,7 +510,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2021-04-30 08:16:10' as valid_to
+        '2021-04-30 08:16:10' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -436,7 +527,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-01-01' as valid_from,
-        '2021-04-30 08:15:33' as valid_to
+        '2021-04-30 08:15:33' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -450,7 +544,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2021-08-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Zeitgold Sorted' as new_revenue_stream
 
     union all
 
@@ -464,7 +561,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2000-08-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Other' as new_revenue_type,
+        'Zeitgold Subrental' as new_revenue_stream
 
     union all
 
@@ -478,7 +578,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2021-10-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Contractor' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Premium Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -492,7 +595,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Global Payroll Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -506,7 +612,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2021-10-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'HRIS/People Software' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Deel Engage' as new_revenue_stream
 
     union all
 
@@ -520,7 +629,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2021-10-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Mobility' as business_unit,
+        'Services' as new_revenue_type,
+        'EOR Mobility' as new_revenue_stream
 
     union all
 
@@ -534,7 +646,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-08-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Mobility' as business_unit,
+        'Services' as new_revenue_type,
+        'Legalpad' as new_revenue_stream
 
     union all
 
@@ -548,7 +663,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-09-19' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'Hofy Equipment Monthly' as new_revenue_stream
 
     union all
 
@@ -562,7 +680,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'EOR Benefits Revenue Share' as new_revenue_stream
 
     union all
 
@@ -576,7 +697,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'EOR Equity' as new_revenue_stream
 
     union all
 
@@ -590,7 +714,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-10-06' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'WeWork All Access' as new_revenue_stream
 
     union all
 
@@ -604,7 +731,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-10-06' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'Background Checks' as new_revenue_stream
 
     union all
 
@@ -618,7 +748,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'Payroll Onboarding Offboarding' as new_revenue_stream
 
     union all
 
@@ -632,7 +765,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-12-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payroll Funding' as new_revenue_stream
 
     union all
 
@@ -646,7 +782,11 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-10-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'Partnership Revenue Share' as new_revenue_stream
+
     union all
 
     select
@@ -659,7 +799,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-10-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'Legal Consulting' as new_revenue_stream
 
     union all
 
@@ -673,7 +816,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-10-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payoneer Payin Payout' as new_revenue_stream
 
     union all
 
@@ -687,7 +833,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payroll Payin' as new_revenue_stream
 
     union all
 
@@ -701,7 +850,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-12-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'Payroll Employee Contracts' as new_revenue_stream
 
     union all
 
@@ -715,7 +867,11 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-11-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Other' as new_revenue_type,
+        'PayGroup' as new_revenue_stream
+
     union all
 
     select
@@ -728,7 +884,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Other' as new_revenue_type,
+        'CapBase' as new_revenue_stream
 
     union all
 
@@ -742,7 +901,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'Payroll New Report and Modifications' as new_revenue_stream
 
     union all
 
@@ -756,7 +918,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-11-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'DPO as a Service' as new_revenue_stream
 
     union all
 
@@ -770,7 +935,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-03-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'EOR Local Collection' as new_revenue_stream
 
     union all
 
@@ -784,7 +952,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-11-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'Services' as new_revenue_type,
+        'EOR Offboarding' as new_revenue_stream
 
     union all
 
@@ -798,7 +969,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-04-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'Payroll Offcycle' as new_revenue_stream
 
     union all
 
@@ -812,7 +986,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'Other' as new_revenue_type,
+        'EOR Setup Fee' as new_revenue_stream
 
     union all
 
@@ -826,7 +1003,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-07-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'Services' as new_revenue_type,
+        'EOR Printed Agreement' as new_revenue_stream
 
     union all
 
@@ -840,7 +1020,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Global Payroll Annual Fee Accruals' as new_revenue_stream
 
     union all
 
@@ -854,7 +1037,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'EOR Foreign Currency Contract Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -868,7 +1054,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-07-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'US Payroll Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -882,7 +1071,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-07-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'US Payroll Registration' as new_revenue_stream
 
     union all
 
@@ -896,7 +1088,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'US Franchise Registration' as new_revenue_stream
 
     union all
 
@@ -910,7 +1105,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Other' as new_revenue_type,
+        'PayGroup Accruals' as new_revenue_stream
 
     union all
 
@@ -924,7 +1122,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'Travel Insurance Monthly' as new_revenue_stream
 
     union all
 
@@ -938,7 +1139,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        null as business_unit,
+        null as new_revenue_type,
+        null as new_revenue_stream
 
     union all
 
@@ -952,7 +1156,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'Hofy Equipment Termination' as new_revenue_stream
 
     union all
 
@@ -966,7 +1173,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-01-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'Hofy Equipment Semiannual' as new_revenue_stream
 
     union all
 
@@ -980,7 +1190,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'Travel Insurance Annual' as new_revenue_stream
 
     union all
 
@@ -994,7 +1207,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-08-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Mobility' as business_unit,
+        'Other' as new_revenue_type,
+        'Other Mobility Fees' as new_revenue_stream
 
     union all
 
@@ -1008,7 +1224,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-08-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PEO Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -1022,7 +1241,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-11-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Client funds Interests' as new_revenue_type,
+        'Cash Pooling' as new_revenue_stream
 
     union all
 
@@ -1036,7 +1258,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-11-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'Services' as new_revenue_type,
+        'EOR Mass Termination Fee' as new_revenue_stream
 
     union all
 
@@ -1050,7 +1275,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-06-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Other' as new_revenue_type,
+        'Late Payment Fee' as new_revenue_stream
 
     union all
 
@@ -1064,7 +1292,10 @@ with base_stream_union as (
         false as is_mrr,
         false as is_arr,
         '2023-12-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'Payout Provider Cross Border' as new_revenue_stream
 
     union all
 
@@ -1078,7 +1309,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-12-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'Payroll Add-ons' as new_revenue_stream
 
     union all
 
@@ -1092,7 +1326,10 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-12-01' as valid_from,
-        '2999-12-31' as valid_to
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'Payroll Year End Closing' as new_revenue_stream
 
 
 )
@@ -1110,5 +1347,8 @@ select
     is_mrr,
     is_arr,
     valid_from,
-    valid_to
+    valid_to,
+    business_unit,
+    new_revenue_type,
+    new_revenue_stream
 from base_stream_union

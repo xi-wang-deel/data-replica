@@ -157,6 +157,20 @@ view: rpt_ic_eor_offboardings {
     description: "End date for a terminated contracts."
   }
 
+  dimension_group: termination_created_date {
+    group_label: "Date Dimensions"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_created_date ;;
+    description: "Date that the IC or EOR termination was created"
+  }
+
   dimension_group: desired_end {
     group_label: "Date Dimensions"
     type: time

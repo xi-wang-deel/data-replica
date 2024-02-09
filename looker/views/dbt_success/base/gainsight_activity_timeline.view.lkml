@@ -1,0 +1,268 @@
+view: gainsight_activity_timeline {
+  sql_table_name: dbt_success.gainsight_activity_timeline ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'TREVOR_PAHIGIAN' ;;
+## Created date:02/08/24;;
+## Updated date:02/08/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      activity_timeline_id,
+      organization_id,
+      sf_owner_id,
+      reporting_category,
+      type_name,
+      activity_date,
+      subject,
+      created_date
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: activity_timeline_id {
+    group_label: "Activity Timeline Dimensions"
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.activity_timeline_id ;;
+    description: "GS unique ID for the Activity Record"
+  }
+
+  dimension: organization_id {
+    group_label: "Activity Timeline FK"
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
+  }
+
+  dimension: sf_owner_id {
+    group_label: "Activity Timeline FK"
+    type: string
+    sql: ${TABLE}.sf_owner_id ;;
+    description: "Identifier for a user (Deel employee) in Salesforce"
+  }
+
+  dimension: source {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.source ;;
+    description: "The source from which an Activity is generated: Company/Relationship/CTA/Account Widget/Opportunity Widget"
+  }
+
+  dimension: reporting_category {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.reporting_category ;;
+    description: "Category of an Activity (Standard or Custom)"
+  }
+
+  dimension: type_name {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.type_name ;;
+    description: "GS Type entered on the Activity record"
+  }
+
+  dimension: subject {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.subject ;;
+    description: "Subject of an Activity"
+  }
+
+  dimension: notes_one_line_description {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.notes_one_line_description ;;
+    description: ""
+  }
+
+  dimension: notes_plain_text {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.notes_plain_text ;;
+    description: "Plain text field to remove special characters from the Activity Notes field"
+  }
+
+  dimension: notes_context {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.notes_context ;;
+    description: ""
+  }
+
+  dimension: is_client_visit_request_approval {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_client_visit_request_approval ;;
+    description: "Custom boolean field coming from - ant_client_visit_request_approval_c"
+  }
+
+  dimension: is_escalation {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_escalation ;;
+    description: "Custom boolean field coming from - ant_escalation_c"
+  }
+
+  dimension: is_future_expansion_opp {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_future_expansion_opp ;;
+    description: "Custom boolean field coming from - ant_future_expansion_opp_c"
+  }
+
+  dimension: is_gp_pitch {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_gp_pitch ;;
+    description: "Custom boolean field coming from - ant_gp_pitch_c"
+  }
+
+  dimension: is_sent_to_slack {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_sent_to_slack ;;
+    description: "Custom boolean field coming from - ant_sent_to_slack_c"
+  }
+
+  dimension: has_the_issue_been_escalated {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.has_the_issue_been_escalated ;;
+    description: "Custom boolean field coming from - ant_has_the_issue_been_escalated_c"
+  }
+
+  dimension: is_issue_raised_in_fast_lane {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_issue_raised_in_fast_lane ;;
+    description: "Custom boolean field coming from - ant_issue_raised_in_fast_lane_c"
+  }
+
+  dimension: is_addressable {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_addressable ;;
+    description: "Custom boolean field coming from - ant_addressable_c"
+  }
+
+  dimension: is_prod_ops_feedback_logged {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_prod_ops_feedback_logged ;;
+    description: "Custom boolean field coming from - ant_prod_ops_feedback_logged_c"
+  }
+
+  dimension: is_approved {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_approved ;;
+    description: "Custom boolean field coming from - ant_approved_c"
+  }
+
+  dimension: is_integration_live {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_integration_live ;;
+    description: "Custom boolean field coming from - ant_integration_live_c"
+  }
+
+  dimension: is_declined_qbr_meeting {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_declined_qbr_meeting ;;
+    description: "Custom boolean field coming from - ant_declined_qbr_meeting_c"
+  }
+
+  dimension: is_submitted_referral {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_submitted_referral ;;
+    description: "Custom boolean field coming from - ant_submitted_referral_c"
+  }
+
+  dimension: is_decision_maker_attended {
+    group_label: "Activity Timeline Booleans"
+    type: yesno
+    sql: ${TABLE}.is_decision_maker_attended ;;
+    description: "Custom boolean field coming from - ant_decision_maker_attended_c"
+  }
+
+  dimension_group: activity {
+    group_label: "Activity Timeline Dates"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.activity_at ;;
+    description: "The timestamp on which an Activity occurs"
+  }
+
+  dimension_group: created {
+    group_label: "Activity Timeline Dates"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "The timestamp on which an Activity is logged in Gainsight."
+  }
+
+  dimension: updated_at {
+    group_label: "Activity Timeline Dates"
+    type: date_time
+    sql: ${TABLE}.updated_at ;;
+    description: "Timestamp that the Activity record was last updated"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count_acitvity_timeline {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

@@ -1,5 +1,5 @@
 view: rpt_payroll_recurring_items_category {
-  label: "payroll"
+  label: "rpt_payroll_recurring_items_category"
   sql_table_name: dbt_payroll.rpt_payroll_recurring_items_category ;;
 
 ##################
@@ -35,6 +35,7 @@ view: rpt_payroll_recurring_items_category {
 #{
 
   dimension: unique_key {
+    primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "Unique key"
@@ -58,9 +59,9 @@ view: rpt_payroll_recurring_items_category {
     description: "Sub category of the recurring payroll item"
   }
 
-  dimension: payroll_item_label {
+  dimension: payroll_item_name {
     type: string
-    sql: ${TABLE}.payroll_item_sub_label ;;
+    sql: ${TABLE}.payroll_item_label ;;
     description: "Name of the recurring payroll item"
   }
 

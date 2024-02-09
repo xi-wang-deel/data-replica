@@ -338,7 +338,7 @@ final as (
         contracts.client_legal_entity_id,
         coalesce(contracts.team_id, employee_org.team_id) as team_id,
         contracts.eor_team_id,
-        eor_contracts.employee_profile_id,
+        coalesce(eor_contracts.employee_profile_id, eor_emp_contracts.employee_profile_id) as employee_profile_id,
         contracts.job_title_id,
         contracts.seniority_id,
         contracts.template_id,
@@ -423,7 +423,7 @@ final as (
         iff(contracts.invited_contractor_email is not null, 1, 0) as is_contractor_invited,
         shield_contracts.contract_id is not null as is_shielded,
         premium_contracts.contract_id is not null as is_premium,
-        eor_contracts.has_work_visa,
+        coalesce(eor_contracts.has_work_visa, eor_emp_contracts.has_work_visa) as has_work_visa,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
         coalesce(has_benefit_flag.has_benefits, false) as has_benefits,
         coalesce(was_mass_upload.was_in_mass_upload, false) as was_in_mass_upload,
@@ -537,12 +537,13 @@ final as (
         prf_client.profile_blocked_at as client_profile_blocked_at,
 
         -- Terminations
-        iff(ct.contract_id is not null, true, false) as is_contract_terminated,
-        ct.termination_reason,
-        ct.description as termination_desciption,
-        ct.is_addressable as is_termination_addressable,
-        ct.created_at as termination_created_at,
-        ct.updated_at as termination_updated_at,
+        iff(ct.contract_id is not null or (eor_ct.eor_contract_id is not null and eor_ct.status = 'COMPLETED'), true, false)
+            as is_contract_terminated,
+        coalesce(ct.termination_reason, initcap(replace(eor_ct.request_step__reason, '_', ' '))) as termination_reason,
+        coalesce(ct.description, eor_ct.request_step__reason_detail) as termination_desciption,
+        coalesce(ct.is_addressable, eor_ct.is_addressable) as is_termination_addressable,
+        coalesce(ct.created_at, eor_ct.created_at) as termination_created_at,
+        coalesce(ct.updated_at, eor_ct.updated_at) as termination_updated_at,
 
         -- Account owner
         user.name as account_owner_user_name,
@@ -569,8 +570,10 @@ final as (
             on contracts.team_id = base_team.team_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
             on contracts.contract_id = eor_contracts.contract_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eor_emp_contracts
+            on contracts.contract_id = eor_emp_contracts.employee_contract_id
         left join {{ ref('int_eor_expected_pay_dates') }} as eor_pay_dates
-            on eor_contracts.eor_id = eor_pay_dates.eor_id
+            on coalesce(eor_contracts.eor_id, eor_emp_contracts.eor_id) = eor_pay_dates.eor_id
         left join contracts_with_last_info as cs_employee
             on eor_contracts.employee_contract_id = cs_employee.contract_id
         left join inv_first_last as inv_first_last
@@ -677,6 +680,10 @@ final as (
             on contracts.contractor_profile_id = prf_contractor.profile_id
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
+        left join {{ ref('stg_deel_eor_experience__termination_flows') }} as eor_ct
+            on
+                coalesce(eor_contracts.eor_contract_id, eor_emp_contracts.eor_contract_id) = eor_ct.eor_contract_id
+                and eor_ct.status != 'CANCELLED'
         left join {{ ref('int_salesforce_users_daily') }} as user
             on sf_owner.account_owner_id = user.user_id and user.partition_date = user.max_partition_date
         left join {{ ref('int_salesforce_users_daily') }} as mgr

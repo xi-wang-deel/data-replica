@@ -49,6 +49,7 @@ with final as (
         partner_lead_source_c as partner_lead_source,
         main_value_c as main_value,
         what_are_their_main_challenges_c as main_challenge,
+        qualifying_source_type_c as qualifying_source_type,
         qualifying_source_category_c as qualifying_source_category,
         stage_of_opportunity_loss_c as loss_stage,
 

@@ -265,6 +265,20 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."PROVIDER_FIXED_REVENUE_USD" ;;
   }
 
+  dimension: provider_cross_border_revenue {
+    type: number
+    group_label: " Local Currency"
+    description: "Revenue stream id 77 realized by deel"
+    sql: ${TABLE}.provider_cross_border_revenue ;;
+  }
+
+  dimension: provider_cross_border_revenue_usd {
+    type: number
+    group_label: " USD"
+    description: "Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.provider_cross_border_revenue_usd ;;
+  }
+
   dimension: provider_fx_fee_diff_live_rate {
     type: number
     group_label: " Rates"

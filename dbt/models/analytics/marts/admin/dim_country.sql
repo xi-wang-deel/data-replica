@@ -25,6 +25,7 @@ with final as (
         c.rating,
         c.region_tier,
         c.zendesk_employee_country,
+        c.is_european_union,
         r.sales_region,
         r.sales_subregion,
         r.sales_tier,

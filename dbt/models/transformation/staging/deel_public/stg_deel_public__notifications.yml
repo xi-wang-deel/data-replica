@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_public__notifications
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Givi Chopikashvili
+
+    columns:
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+
+      - name: notification_id
+        description: |
+          {{ doc("stg_deel_public__notifications__notification_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: notification_type_id
+        description: |
+          {{ doc("stg_deel_public__notification_types__notification_type_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__notifications__public_id") }}
+
+      - name: action_text
+        description: |
+          {{ doc("stg_deel_public__notifications__action_text") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__notifications__description") }}
+
+      - name: origin_code
+        description: |
+          {{ doc("stg_deel_public__notifications__origin_code") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_public__notifications__title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__notifications__created_at") }}
+
+      - name: seen_at
+        description: |
+          {{ doc("stg_deel_public__notifications__seen_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__notifications__updated_at") }}
+
+      - name: icon
+        description: |
+          {{ doc("stg_deel_public__notifications__icon") }}

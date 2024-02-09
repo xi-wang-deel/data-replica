@@ -276,6 +276,19 @@ client_payment_settings as (
     from {{ ref('stg_deel_client_payments__client_payment_settings') }}
 ),
 
+products_of_interest as (
+    select
+        organization_id,
+        iff(count(case when product_name = 'EMPLOYER_OF_RECORD' then product_name end) = 1, true, false) as has_eor_interest,
+        iff(count(case when product_name = 'CONTRACTOR_MANAGEMENT' then product_name end) = 1, true, false) as has_ic_interest,
+        iff(count(case when product_name = 'DEEL_HR' then product_name end) = 1, true, false) as has_deel_hr_interest,
+        iff(count(case when product_name = 'GLOBAL_PAYROLL' then product_name end) = 1, true, false) as has_gp_interest,
+        iff(count(case when product_name = 'DEEL_ENGAGE' then product_name end) = 1, true, false) as has_engage_interest
+    from {{ ref('stg_deel_public__organization_products_of_interests') }}
+    group by
+        1
+),
+
 final as (
     select
         -- IDs
@@ -283,7 +296,6 @@ final as (
         org.creator_profile_id,
         aopt.organization_payment_terms_id,
         va.poc_profile_id,
-        gc.gs_company_id,
         gc.total_workforce,
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
@@ -392,6 +404,14 @@ final as (
         org.is_hris_gender_field_enabled,
         org.is_hris_ethnicity_field_enabled,
 
+        -- Booleans - Product Interest
+        coalesce(point.organization_id is not null, false) as has_product_interest,
+        coalesce(point.has_eor_interest, false) as has_eor_interest,
+        coalesce(point.has_ic_interest, false) as has_ic_interest,
+        coalesce(point.has_deel_hr_interest, false) as has_deel_hr_interest,
+        coalesce(point.has_gp_interest, false) as has_gp_interest,
+        coalesce(point.has_engage_interest, false) as has_engage_interest,
+
         -- Dates
         iff(
             falpipo.first_deposit_date is null
@@ -470,6 +490,8 @@ final as (
             on org.organization_id = org_custom_documents.organization_id
         left join client_payment_settings as cps
             on org.organization_uuid = cps.organization_uuid
+        left join products_of_interest as point
+            on org.organization_id = point.organization_id
 )
 
 select *

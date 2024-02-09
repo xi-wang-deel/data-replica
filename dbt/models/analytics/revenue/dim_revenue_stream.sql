@@ -16,5 +16,8 @@ select
     is_mrr,
     is_arr,
     valid_from,
-    valid_to
+    valid_to,
+    business_unit,
+    new_revenue_type,
+    new_revenue_stream
 from {{ ref('int_revenue_stream') }}

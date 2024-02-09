@@ -50,6 +50,44 @@ current_statuses as (
 
 ),
 
+custom_amendment_items as (
+
+    select
+        amendment_flow_id,
+        case
+            when type = 'FIELD' then initcap(regexp_replace(context, '([a-z0-9])([A-Z])', '\\1 \\2')) -- Convert from camelCase
+            else 'Other'
+        end as custom_amendment_type,
+        context as custom_amendment_context,
+        description as custom_amendment_description,
+        rejection_reason
+    from {{ ref('stg_deel_eor_experience__custom_amendment_items') }}
+
+),
+
+custom_amendment_items_aggregated as (
+
+    select
+        amendment_flow_id,
+        listagg(distinct custom_amendment_type, ', ') as custom_amendment_type,
+        listagg(distinct custom_amendment_context, ', ') as custom_amendment_context,
+        listagg(distinct custom_amendment_description, ', ') as custom_amendment_description,
+        listagg(distinct rejection_reason, ', ') as rejection_reason
+    from custom_amendment_items
+    group by 1
+
+),
+
+all_amendment_items_aggregated as (
+
+    select
+        amendment_flow_id,
+        listagg(distinct item, ', ') as amendment_items
+    from {{ ref('int_eor_amendment_flow_items') }}
+    group by 1
+
+),
+
 final as (
 
     select
@@ -68,6 +106,7 @@ final as (
         flows.x_state_template_id,
 
         --strings
+        aia.amendment_items,
         flows.job_title,
         flows.scope,
         flows.employee_nationality,
@@ -77,6 +116,10 @@ final as (
         flows.amendment_type,
         flows.document_type,
         flows.void_deadline_type,
+        coalesce(cai.rejection_reason, flows.rejection_reason) as rejection_reason,
+        cai.custom_amendment_type,
+        cai.custom_amendment_context,
+        cai.custom_amendment_description,
 
         --numerics
         flows.holidays,
@@ -119,6 +162,10 @@ final as (
             on flows.amendment_id = current_statuses.amendment_flow_id
         left join timestamps
             on flows.amendment_id = timestamps.amendment_flow_id
+        left join custom_amendment_items_aggregated as cai
+            on flows.amendment_id = cai.amendment_flow_id
+        left join all_amendment_items_aggregated as aia
+            on flows.amendment_id = aia.amendment_flow_id
 
 )
 

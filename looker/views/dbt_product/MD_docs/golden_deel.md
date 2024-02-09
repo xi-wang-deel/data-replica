@@ -174,6 +174,25 @@ navigation:
   <li>early_adoption: less than 2 workflows</li>
   <li>adopted: 2 workflows or more</li>
 
+<p><H4><u><strong>ENGAGEMENT</strong></u></H4>
+
+<br><br><strong>Key:</strong>
+  <li>No adoption: No engagement at all</li>
+  <li>Early Adoption: No points, but your client is close!</li>
+  <li>Adopted: Points!</li>
+
+<br><br><strong>Referrals made:</strong>
+<br>Explanation: Tracks referrals made by clients in the last 6 months.
+<br>Thresholds:
+  <li>no_adoption: 0 referrals made</li>
+  <li>adopted: at least 1 referral made</li>
+
+<br><br><strong>Referrals closed:</strong>
+<br>Explanation: Tracks referrals made by clients and successfully closed in the last 6 months.
+<br>Thresholds:
+  <li>no_adoption: 0 referrals made and closed</li>
+  <li>adopted: at least 1 referral made and closed</li>
+
 
 <p><H4><u><strong>CONTRACTS</strong></u></H4>
 <br><br><strong>Active contracts:</strong> Currently active contracts of a given type per organisation. Definitions of active contracts are available under this link:

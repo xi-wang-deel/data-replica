@@ -90,7 +90,7 @@ tickets as (
         sum(zd_chatloads_per_active.ticket_counts) as count_monthly_zd_tickets
     from
         {{ ref('zendesk_support_deel__tickets') }} as tickets
-        left join {{ ref('zd_chatloads_per_active') }} as zd_chatloads_per_active
+        left join {{ ref('zendesk_support_deel__tickets_support_rate') }} as zd_chatloads_per_active
             on tickets.ticket_id = zd_chatloads_per_active.ticket_id
     where
         zd_chatloads_per_active.month >= '2023-01-01' and zd_chatloads_per_active.month <= current_date()

@@ -55,7 +55,8 @@ final as ( -- use this CTE to join to a MAPPING table - this is done as the old 
         bcr.new_churn_reason as churned_reason,
         bcr.new_churn_subreason as churned_sub_reason,
         bcr.new_addressable as churned_addressable,
-        bcr.mapping_key
+        bcr.mapping_key,
+        'vitally' as root_system -- add a system reference as this is unioned with gainsight data
     from vitally_churn_reasons_deduped as vcr
         left join broken_mapping as bcr
             on vcr.mapping_key = bcr.mapping_key

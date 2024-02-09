@@ -1,9 +1,10 @@
 import os
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
+from airflow import AirflowException
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection, get_last_updated_at
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
@@ -12,6 +13,7 @@ class ZendeskApiOperator(BaseOperator):
     _ZENDES_USER = aws_secret("ZENDES_USER")
     _ZENDES_PSWD = aws_secret("ZENDESK_PASSWORD")
     AUDIT_TABLE_NAME = "zd_ticket_audit"
+    AUDIT_LOGS_TABLE_NAME = "zd_ticket_audit_logs"
     JIRA_TABLE_NAME = "zd_jira_links"
     METRICS_EVENTS_TABLE_NAME = "zd_metric_events"
 
@@ -20,6 +22,8 @@ class ZendeskApiOperator(BaseOperator):
 
         self.dataset = dataset
         self.base_url = "https://letsdeel.zendesk.com/api/v2"
+        self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+        self.schema = "api"
 
     def execute(self, context) -> None:
         if self.dataset == "audits":
@@ -38,6 +42,11 @@ class ZendeskApiOperator(BaseOperator):
         elif self.dataset == "metric_events":
             data = self._get_ticket_metric_events()
             csv_files = [write_dict_csv(self.METRICS_EVENTS_TABLE_NAME + ".csv", data)]
+
+        elif self.dataset == "audit_logs":
+            copy_query = self._get_audit_logs()
+            logging.info(copy_query)
+            return copy_query
 
         else:
             raise ValueError(f'The dataset provided "{self.dataset}" is invalid')
@@ -229,3 +238,59 @@ class ZendeskApiOperator(BaseOperator):
             id = con.cursor().execute(qry).fetchone()[0]
 
         return id
+
+    def _get_audit_logs(self, **context):
+        start_date = get_last_updated_at(
+            database=self.db,
+            schema_name=self.schema,
+            table_name=self.AUDIT_LOGS_TABLE_NAME,
+            date_col="DATE(created_at)",
+            default=None,
+        )
+        if not start_date:
+            logging.info(f"{self.AUDIT_LOGS_TABLE_NAME} does not exist, getting data for the last 30 days")
+            start_date = datetime.utcnow().date() - timedelta(days=30)
+        else:
+            logging.info(f"Getting data since {start_date}")
+        date_col = "filter[created_at][]"
+        end_date = datetime.utcnow().date()
+        url = self.base_url + f"/audit_logs.json?{date_col}={start_date}&{date_col}={end_date}&page[size]=100"
+        logging.info(f"getting data from url: {url}")
+
+        merged_audit_logs = []
+        has_more = True
+        while has_more:
+            results = make_request(
+                url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
+            )
+            if results.status_code != 200:
+                logging.error(f"ERROR IN THE API! STATUS CODE: {results.status_code}")
+                logging.error(f"RESPONSE: {results.text}")
+                raise AirflowException(f"Error in Zendesk API: {results.text}")
+            results = results.json()
+            merged_audit_logs += results["audit_logs"]
+            has_more = results["meta"]["has_more"]
+            url = results["links"]["next"]
+
+        if not merged_audit_logs:
+            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
+            logging.info(
+                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
+            )
+            if downstream_tasks:
+                self.skip(
+                    context["dag_run"], context["ti"].execution_date, downstream_tasks
+                )
+            return
+
+        csv_headers = list({key for dat in merged_audit_logs for key in dat.keys()})
+        csv_files = [
+            write_dict_csv(
+                f"{self.AUDIT_LOGS_TABLE_NAME}_delta.csv",
+                {"headers": csv_headers, "rows": merged_audit_logs}
+                )
+            ]
+        logging.info(csv_files)
+        s3 = S3Interface()
+        sql_copy = prep_copy_file(s3, csv_files, self.AUDIT_LOGS_TABLE_NAME, do_truncate=False)
+        return sql_copy

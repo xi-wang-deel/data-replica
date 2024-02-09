@@ -1,0 +1,28 @@
+-- base_salesforce_deel__contacts.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'salesforce_deel',
+    tags = ['salesforce']
+  )
+}}
+
+with accounts as (
+    select * from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+contacts as (
+    select * from {{ ref('stg_salesforce_deel__contacts') }}
+),
+
+final as (
+    select
+        contacts.*,
+        accounts.frontier_score
+    from
+        contacts
+        left join accounts
+            on contacts.account_id = accounts.account_id
+)
+
+select * from final

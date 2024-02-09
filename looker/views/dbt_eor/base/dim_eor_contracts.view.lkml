@@ -980,7 +980,7 @@ view: dim_eor_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.end_date ;;
+    sql: ${TABLE}.sow_end_date ;;
     description: ""
   }
 
@@ -4137,7 +4137,7 @@ view: dim_eor_contracts {
   dimension: is_meal_voucher_benefit_offered {
     type: yesno
     group_label: "Benefits details"
-    sql: ${TABLE}.is_meal_voucher_benefit_offered ;;
+    sql: ${TABLE}.is_meal_voucher_offered ;;
     description: "Flag (T/F) indicating if meal voucher benefit was ever offered to an employee"
   }
 
@@ -4169,6 +4169,36 @@ view: dim_eor_contracts {
     description: "Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit"
   }
 
+  dimension_group: employee_selected_health_plan_enrolled {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ENROLLED_AT" ;;
+    group_label: "Healthcare - enrollment details"
+  }
+
+  dimension: number_of_dependents_on_plan {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_DEPENDENTS_ON_PLAN" ;;
+    group_label: "Healthcare - enrollment details"
+  }
+
+  dimension: eor_health_insurance_status {
+    type: string
+    sql: ${TABLE}."EOR_HEALTH_INSURANCE_STATUS" ;;
+  }
+
+  dimension: eor_country_insurance_fee {
+    type: number
+    sql: ${TABLE}."EOR_COUNTRY_INSURANCE_FEE" ;;
+  }
 
 #}
 

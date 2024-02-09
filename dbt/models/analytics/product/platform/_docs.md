@@ -138,3 +138,120 @@ boolean value that checks if the backup email was verified on that day, or any s
 {% docs historical_users_2fa__backup_updated_date %}
 a date at which a backup email was either verified, or unverified
 {% enddocs %}
+
+# dim_notifications
+
+{% docs dim_notifications__hris_profile_id %}
+Unique identifier for the hris profile
+{% enddocs %}
+
+{% docs dim_notifications__notification_id %}
+unique identifier for the record
+{% enddocs %}
+
+{% docs dim_notifications__organization_id %}
+unique identifier for the records organization
+{% enddocs %}
+
+{% docs dim_notifications__profile_id %}
+unique identifier for the records profile
+{% enddocs %}
+
+{% docs dim_notifications__action_text %}
+What action is the user prompted to perform
+{% enddocs %}
+
+{% docs dim_notifications__code %}
+Notification type code which describes the action
+{% enddocs %}
+
+{% docs dim_notifications__deel_team %}
+what team is responsible of the notification
+{% enddocs %}
+
+{% docs dim_notifications__description %}
+Notification description
+{% enddocs %}
+
+{% docs dim_notifications__icon %}
+What icon is shown to the user
+{% enddocs %}
+
+{% docs dim_notifications__origin_code %}
+where is the notification orginated
+{% enddocs %}
+
+{% docs dim_notifications__title %}
+notification title shown
+{% enddocs %}
+
+{% docs dim_notifications__is_read %}
+if teh user has read the notification or not
+{% enddocs %}
+
+{% docs dim_notifications__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs dim_notifications__seen_at %}
+timestamp for record read
+{% enddocs %}
+
+{% docs dim_notifications__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+ # dim_email_notification_settings
+
+{% docs dim_email_notification_settings__email_preferences_id %}
+Unique Id of the record
+{% enddocs %}
+
+{% docs dim_email_notification_settings__organization_id %}
+Unique Id for the records organization
+{% enddocs %}
+
+{% docs dim_email_notification_settings__profile_id %}
+Unique Id for the records profile
+{% enddocs %}
+
+{% docs dim_email_notification_settings__daily_digest_hour %}
+when did the user choose to receive its emails
+{% enddocs %}
+
+{% docs dim_email_notification_settings__group_template_description %}
+description of the group template
+{% enddocs %}
+
+{% docs dim_email_notification_settings__group_template_permission %}
+who has permission to use the group template
+{% enddocs %}
+
+{% docs dim_email_notification_settings__group_template_title %}
+title of the group template
+{% enddocs %}
+
+{% docs dim_email_notification_settings__is_group_template_hidden %}
+is the group template hidden from creation
+{% enddocs %}
+
+{% docs dim_email_notification_settings__is_opt_out %}
+Whether the user has opted out of this particulate email group
+{% enddocs %}
+
+{% docs dim_email_notification_settings__notification_format %}
+does the user want the daily digest or not
+{% enddocs %}
+
+{% docs dim_email_notification_settings__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs dim_email_notification_settings__deleted_at %}
+timestamp for record deletion
+{% enddocs %}
+
+{% docs dim_email_notification_settings__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
