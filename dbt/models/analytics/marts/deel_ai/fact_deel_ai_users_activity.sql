@@ -153,10 +153,11 @@ final as (
         ) as is_active_l30_days,
 
         window_start_date_7d,
-        running_7d_insights_enabled_active_clients,
-        running_14d_insights_enabled_active_clients,
         window_start_date_14d,
         window_start_date_30d,
+        window_end_date,
+        running_7d_insights_enabled_active_clients,
+        running_14d_insights_enabled_active_clients,
         running_30d_insights_enabled_active_clients
 
     from spined
