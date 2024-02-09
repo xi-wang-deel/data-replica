@@ -59,13 +59,13 @@ spined as (
 daily_clients as (
 
     select distinct
-        date as day,
-        client_profile_id as client_id,
-        has_insights_enabled
+        a.date as day,
+        a.client_profile_id as client_id,
+        b.has_insights_enabled
     from transformation.dbt_contracts.int_all_contracts_activity as a
         inner join analytics.dbt_postgres_rds.dim_organization as b
             on a.organization_id = b.organization_id
-    where client_profile_id is not null
+    where a.client_profile_id is not null
 ),
 
 --running clients
@@ -73,7 +73,7 @@ c30d as (
     select
         dateadd('day', -29, dd.date_day) as window_start_date_30d,
         dd.date_day as window_end_date,
-        count(distinct case when has_insights_enabled then dc30.client_id end) as running_30d_insights_enabled_active_clients
+        count(distinct case when dc30.has_insights_enabled then dc30.client_id end) as running_30d_insights_enabled_active_clients
     from all_days as dd
         inner join daily_clients as dc30
             on dc30.day between window_start_date_30d and window_end_date
@@ -84,7 +84,7 @@ c14d as (
     select
         dateadd('day', -13, dd.date_day) as window_start_date_14d,
         dd.date_day as window_end_date,
-        count(distinct case when has_insights_enabled then dc14.client_id end) as running_14d_insights_enabled_active_clients
+        count(distinct case when dc14.has_insights_enabled then dc14.client_id end) as running_14d_insights_enabled_active_clients
     from
         all_days as dd
         inner join daily_clients as dc14
@@ -97,7 +97,7 @@ c7d as (
     select
         dateadd('day', -6, dd.date_day) as window_start_date_7d,
         dd.date_day as window_end_date,
-        count(distinct case when has_insights_enabled then dc7.client_id end) as running_7d_insights_enabled_active_clients
+        count(distinct case when dc7.has_insights_enabled then dc7.client_id end) as running_7d_insights_enabled_active_clients
     from
         all_days as dd
         inner join daily_clients as dc7
@@ -153,13 +153,13 @@ final as (
             rows between 29 preceding and current row
         ) as is_active_l30_days,
 
-        window_start_date_7d,
-        window_start_date_14d,
-        window_start_date_30d,
-        window_end_date,
-        running_7d_insights_enabled_active_clients,
-        running_14d_insights_enabled_active_clients,
-        running_30d_insights_enabled_active_clients
+        running_clients.window_start_date_7d,
+        running_clients.window_start_date_14d,
+        running_clients.window_start_date_30d,
+        running_clients.window_end_date,
+        running_clients.running_7d_insights_enabled_active_clients,
+        running_clients.running_14d_insights_enabled_active_clients,
+        running_clients.running_30d_insights_enabled_active_clients
 
     from spined
 
