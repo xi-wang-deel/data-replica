@@ -78,6 +78,16 @@ custom_amendment_items_aggregated as (
 
 ),
 
+all_amendment_items_aggregated as (
+
+    select
+        amendment_flow_id,
+        listagg(distinct item, ', ') as amendment_items
+    from {{ ref('int_eor_amendment_flow_items') }}
+    group by 1
+
+),
+
 final as (
 
     select
@@ -96,6 +106,7 @@ final as (
         flows.x_state_template_id,
 
         --strings
+        aia.amendment_items,
         flows.job_title,
         flows.scope,
         flows.employee_nationality,
@@ -153,6 +164,8 @@ final as (
             on flows.amendment_id = timestamps.amendment_flow_id
         left join custom_amendment_items_aggregated as cai
             on flows.amendment_id = cai.amendment_flow_id
+        left join all_amendment_items_aggregated as aia
+            on flows.amendment_id = aia.amendment_flow_id
 
 )
 

@@ -25,6 +25,7 @@ with final as (
         x_state_template_id,
 
         --strings
+        amendment_items,
         job_title,
         scope,
         employee_nationality,
