@@ -21,6 +21,7 @@ sources:
       - name: contract_redline_request
       - name: contract_redline_request_item
       - name: contract_redline_request_item_settings
+      - name: custom_amendment_items
       - name: fixed_adjustments
       - name: one_off_payments
       - name: payroll_verification_details

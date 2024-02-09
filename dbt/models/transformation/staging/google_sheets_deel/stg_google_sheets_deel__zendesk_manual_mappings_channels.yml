@@ -1,0 +1,45 @@
+version: 2
+
+models:
+
+  - name: stg_google_sheets_deel__zendesk_manual_mappings_channels
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      This model is for storing data for zendesk channels manual mappings.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=140024529
+
+    columns:
+      - name: via_channel
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__via_channel") }}
+
+      - name: via_channel_category
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__via_channel_category") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__description") }}
+
+      - name: logic_channel
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__logic_channel") }}
+
+      - name: channel
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__channel") }}
+
+      - name: logic_tags
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__logic_tags") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__tags") }}
+
+      - name: sql_key
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__sql_key") }}

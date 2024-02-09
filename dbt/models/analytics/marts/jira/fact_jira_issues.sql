@@ -518,6 +518,8 @@ final as (
         issues.is_opsf_nps_ai_response_related_to_phone_support,
         issues.is_platform_generated,
         issues.oshd_zendesk_root_cause,
+        issues.cohd_region,
+        issues.is_msa_negotiated_in_ms_word_required,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,

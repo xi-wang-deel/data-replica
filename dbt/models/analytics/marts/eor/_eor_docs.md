@@ -2029,6 +2029,18 @@ Type of exception. It could be 'Organization level' or 'Country level' exception
 
 ## EOR Amendment Flows
 
+{% docs eor_amendment_flows__custom_amendment_type %}
+For amendments with type = 'CUSTOM', indicates which field is changed (or 'Other' if not one of the defaults)
+{% enddocs %}
+
+{% docs eor_amendment_flows__custom_amendment_context %}
+For amendments with type = 'CUSTOM', indicates the technical name of field changed or provides additional context
+{% enddocs %}
+
+{% docs eor_amendment_flows__custom_amendment_description %}
+For amendments with type = 'CUSTOM', description of the amendment
+{% enddocs %}
+
 {% docs eor_amendment_flows__amendment_activated_timestamp %}
 Time when amendment flow was activated
 {% enddocs %}
@@ -2071,6 +2083,56 @@ Time when the amendment was cancelled by the client
 
 {% docs eor_amendment_flows__current_statuses_admin_platform_names %}
 Names of all current statuses as seen on the Admin Platform
+{% enddocs %}
+
+## EOR Amendment Flow Items
+
+{% docs eor_amendment_flow_items__unique_key %}
+Unique key consisting of amendment_item_id and custom_amendment_item_id
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__amendment_flow_id %}
+Amendment Flow ID
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__amendment_item_id %}
+Raw Amendment Item ID
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__custom_amendment_item_id %}
+ID specifically for Custom Amendment Items
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__custom_amendment_legal_ticket_id %}
+Internal Ticket identifier for Custom Amendments
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__context %}
+Technical names of amendment items. If item = 'Other (Custom)', specifies the amendment request further.
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__custom_amendment_description %}
+Description providing further context to Custom amendments.
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__custom_amendment_rejection_reason %}
+Rejection reason for Custom amendments
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__custom_amendment_status %}
+Status for Custom amendments
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__item %}
+Human-readable item amended
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__new_value %}
+New value after amendment
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__previous_value %}
+Previous value before amendment
 {% enddocs %}
 
 # EOR Redline Requests

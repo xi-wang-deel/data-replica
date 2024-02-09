@@ -15,7 +15,8 @@ with queries as (
     where
         materialization not in ('test', 'view')
         and snowflake_query_id is not null
-    qualify row_number() over (partition by model order by dbt_run_started_at desc) = 1
+        and query_started_at is not null
+    qualify row_number() over (partition by model order by query_started_at desc) = 1
 
 ),
 

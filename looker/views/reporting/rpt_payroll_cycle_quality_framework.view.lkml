@@ -81,11 +81,27 @@ view: rpt_payroll_cycle_quality_framework {
   dimension: was_cycle_accurate {
     type: yesno
     sql: ${TABLE}."WAS_CYCLE_ACCURATE" ;;
+    description: "Boolean field indicates whether the payroll cycle was accurate, meaning no deleted payslips and no adjusted items after published"
+
+  }
+
+  dimension: was_rejected {
+    type: yesno
+    sql: ${TABLE}."WAS_REJECTED" ;;
+    description: "Boolean field indicates whether the payroll cycle was rejected"
+  }
+
+  dimension: was_rejected_by_client {
+    type: yesno
+    sql: ${TABLE}."WAS_REJECTED_BY_CLIENT" ;;
+    description: "Boolean field indicates whether the payroll cycle was rejected by client"
+
   }
 
   dimension: has_customer_contact {
     type: yesno
     sql: ${TABLE}."HAS_CUSTOMER_CONTACT" ;;
+    description: "Boolean field indicates whether the payroll cycle has customer contact regarding an issue"
   }
 
   dimension: was_cycle_ontime {
@@ -105,7 +121,7 @@ view: rpt_payroll_cycle_quality_framework {
   dimension: key_driver {
     type: string
     sql: ${TABLE}.key_driver ;;
-    description: ""
+    description: "Concatenation of reasons why the payroll cycle was imperfect"
   }
 
   dimension: ontime_status {
@@ -123,7 +139,13 @@ view: rpt_payroll_cycle_quality_framework {
   dimension: accuracy_status {
     type: string
     sql: ${TABLE}.accuracy_status ;;
-    description: "The accuracy status of a payroll cycle"
+    description: "The rejection status of a payroll cycle"
+  }
+
+  dimension: rejection_status {
+    type: string
+    sql: ${TABLE}.REJECTION_STATUS ;;
+    description: "The rejection status of a payroll cycle"
   }
 
   dimension: customer_contact_topic {
@@ -144,6 +166,7 @@ view: rpt_payroll_cycle_quality_framework {
       iff(
         ${was_cycle_accurate} = true
         and ${was_cycle_ontime} = true
+        and ${was_rejected} = false
         and ${is_single_g2n_upload} = true
         and ${has_customer_contact} = false, true, false);;
   }
@@ -222,6 +245,13 @@ view: rpt_payroll_cycle_quality_framework {
     sql: ${TABLE}.count_g2n ;;
     group_label: "Payroll Quality Metrics"
     description: "count of total g2n reports"
+  }
+
+  measure: count_rejection {
+    type: sum
+    sql: ${TABLE}.count_rejection ;;
+    group_label: "Payroll Quality Metrics"
+    description: "count of payroll rejections"
   }
 
   measure: count_block_errors_g2n {

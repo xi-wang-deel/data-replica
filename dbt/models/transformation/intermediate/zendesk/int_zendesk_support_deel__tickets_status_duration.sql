@@ -13,7 +13,8 @@ with status_history as (
         updated as status_update,
         lag(value) over (partition by ticket_id order by updated desc) as next_status,
         lag(updated) over (partition by ticket_id order by updated desc) as next_status_update,
-        datediff(minutes, status_update, coalesce(next_status_update, current_timestamp())) / 60 as status_duration_hours
+        datediff(minutes, status_update, coalesce(next_status_update, current_timestamp())) / 60 as status_duration_hours,
+        rank() over (partition by ticket_id, value order by updated desc) as rank
     from
         {{ ref('stg_zendesk_support_deel__tickets_field_history') }}
     where
@@ -47,6 +48,8 @@ select
     sum(case when status_history.status = 'open' then status_history.status_duration_hours end) as open_status_duration_hours,
     sum(case when status_history.status = 'pending' then status_history.status_duration_hours end) as pending_status_duration_hours,
     sum(case when status_history.status = 'new' then status_history.status_duration_hours end) as new_status_duration_hours,
+    sum(case when status_history.status = 'solved' and status_history.rank != 1 then status_history.status_duration_hours end)
+        as partial_inbetween_solved_status_duration_hours,
     -- metrics only for EX team
     sum(
         case

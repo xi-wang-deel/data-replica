@@ -10,7 +10,6 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_zendesk/*/*.view.lkml"
-include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 include: "../views/dbt_playvox/*/*.view.lkml"
 
 ################
@@ -162,11 +161,11 @@ explore: fact_jira_issues {
       relationship: one_to_one
     }
 
-    join: zd_chatloads_per_active {
-      from: zd_chatloads_per_active
+    join: zendesk_support_deel__tickets_support_rate {
+      from: zendesk_support_deel__tickets_support_rate
       view_label: "Ι ZD Support Ticket Rate"
       type: left_outer
-      sql_on: ${zd_chatloads_per_active.ticket_id} = ${tickets.id} ;;
+      sql_on: ${zendesk_support_deel__tickets_support_rate.ticket_id} = ${tickets.id} ;;
       relationship: one_to_one
     }
 

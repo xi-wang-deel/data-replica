@@ -22,13 +22,13 @@ models:
         description: |
           {{ doc("int_eor_deposit_liabilities__contract_oid") }}
 
-      - name: amount
+      - name: invoice_amount
         description: |
-          {{ doc("int_eor_deposit_liabilities__amount") }}
+          {{ doc("int_eor_deposit_liabilities__invoice_amount") }}
 
-      - name: currency
+      - name: deposit_currency
         description: |
-          {{ doc("int_eor_deposit_liabilities__currency") }}
+          {{ doc("int_eor_deposit_liabilities__deposit_currency") }}
 
       - name: transaction_type
         description: |
@@ -68,11 +68,15 @@ models:
 
       - name: is_contract_refunded_off_platform
         description: |
-          {{ doc("int_shield_deposit_liabilities__is_contract_refunded_off_platform") }}
+          {{ doc("int_eor_deposit_liabilities__is_contract_refunded_off_platform") }}
 
       - name: is_money_received_at_missing
         description: |
-          {{ doc("int_shield_deposit_liabilities__is_money_received_at_missing") }}
+          {{ doc("int_eor_deposit_liabilities__is_money_received_at_missing") }}
+
+      - name: deposit_type
+        description: |
+          {{ doc("int_eor_deposit_liabilities__deposit_type") }}
 
   - name: int_gp_deposit_liabilities
     description:  |
@@ -139,6 +143,10 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
 
+      - name: deposit_type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__deposit_type") }}
+
   - name: int_shield_deposit_liabilities
     description:  |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
@@ -203,3 +211,7 @@ models:
       - name: payment_amount
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: deposit_type
+        description: |
+          {{ doc("int_shield_deposit_liabilities__deposit_type") }}

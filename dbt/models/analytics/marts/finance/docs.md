@@ -307,6 +307,14 @@ Revenue stream id 26 realized by deel
 Revenue stream id 26 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__provider_cross_border_revenue %}
+Revenue stream id 77 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd %}
+Revenue stream id77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd %}
 Revenue stream id 23 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
@@ -657,6 +665,12 @@ date timestamp of transaction payout
 
 {% docs deposit_liabilities__transaction_type %}
 "deposit of refund"
+{% enddocs %}
+
+{% docs deposit_liabilities__deposit_type %}
+Null for refunds.
+"standard" or "severance" for EOR deposits.
+"standard" for Shield and GP deposits.
 {% enddocs %}
 
 {% docs deposit_liabilities__is_contract_refunded_off_platform %}

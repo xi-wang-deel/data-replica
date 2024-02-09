@@ -349,6 +349,7 @@ view: tickets{
   }
 
   dimension: is_escalated_to_jira_eng_l4 {
+    label: "Is JIRA Escalated to Eng (L3)?"
     type: yesno
     sql: ${TABLE}.is_escalated_to_jira_eng_l4;;
     description: "Is true if a ticket has been escalated to JIRA in ZD and the JIRA issue type is (ENG - Escalations or Payments Operations - Escalations). Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
@@ -1807,7 +1808,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${first_escalated_date} is not null ;;
-    description: "Tickets Escalated by CX to any L3 team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX'"
+    description: "Tickets Escalated by CX to any L2 team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX'"
   }
 
   dimension: is_cx_escalated_to_fincrime {
@@ -1889,11 +1890,11 @@ view: tickets{
   }
 
   dimension: is_cx_escalated_l1_to_l2 {
-    label: " Is CX Escalated to L3"
+    label: " Is CX Escalated to L2"
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_L3" >= 1 ;;
-    description: "Tickets Escalated by CX to L3. These tags are considered as a L3 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX', 'escalate_to_kyc',
+    description: "Tickets Escalated by CX to L2. These tags are considered as a L2 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX', 'escalate_to_kyc',
                         'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal'"
   }
 

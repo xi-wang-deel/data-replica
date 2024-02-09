@@ -461,21 +461,21 @@ view: attribution {
   dimension_group: marketing_qualified {
     view_label: "Milestones"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
     sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: sales_working {
     view_label: "Milestones"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
     sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: demo_occurred {
     view_label: "Milestones"
     type: time
-    timeframes: [date, week, month, quarter, year]
+    timeframes: [day_of_week, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
@@ -492,7 +492,7 @@ view: attribution {
     view_label: "Milestones"
     description: "The date the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
     type: time
-    timeframes: [date, week, month, quarter, year]
+    timeframes: [day_of_week, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."SALES_QUALIFIED_DATE";;
@@ -502,7 +502,7 @@ view: attribution {
     view_label: "Milestones"
     description: "The date when the prospect's furthest advanced opportunity was closed"
     type: time
-    timeframes: [date, week, month, quarter, year]
+    timeframes: [day_of_week, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
@@ -512,7 +512,7 @@ view: attribution {
     view_label: "Milestones"
     description: "The time when the prospect is exposed to marketing activity"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
     sql: ${TABLE}."TOUCHED_AT";;
   }
 #}

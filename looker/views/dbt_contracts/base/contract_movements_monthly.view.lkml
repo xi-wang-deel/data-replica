@@ -34,7 +34,7 @@ view: contract_movements_monthly {
 #{
 
   dimension: unique_key {
-    group_label: "Activity core information"
+    group_label: "Origin contract"
     type: string
     primary_key: yes
     sql: ${TABLE}.unique_key ;;
@@ -42,7 +42,7 @@ view: contract_movements_monthly {
   }
 
   dimension_group: activation {
-    group_label: "Activity core information"
+    group_label: "Contract movement metrics"
     type: time
     timeframes: [
       raw,
@@ -56,14 +56,21 @@ view: contract_movements_monthly {
 
   dimension: organization_id {
     type: number
-    group_label: "Activity core information"
+    group_label: "Organization"
     sql: ${TABLE}.organization_id ;;
     description: "Related id to organization table"
   }
 
+  dimension: active_contract_count {
+    type: number
+    group_label: "Organization"
+    sql: ${TABLE}.active_contract_count ;;
+    description: "Total number of active contracts"
+  }
+
   dimension: contract_type_main {
     type: string
-    group_label: "Activity core information"
+    group_label: "Origin contract"
     sql: ${TABLE}.contract_type_main ;;
     description: "Main contract type:
     1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
@@ -75,7 +82,7 @@ view: contract_movements_monthly {
 
   dimension: contract_type_group {
     type: string
-    group_label: "Activity core information"
+    group_label: "Origin contract"
     sql: ${TABLE}.contract_type_group ;;
     description: "Shows the type of contract. There are 3 main contract types deel has;
     1. IC
@@ -89,9 +96,16 @@ view: contract_movements_monthly {
     4. PEO: peo"
   }
 
+  dimension: avg_active_duration {
+    type: number
+    group_label: "Origin contract"
+    sql: ${TABLE}.avg_active_duration ;;
+    description: "Avg days that the origin contract stayed activated"
+  }
+
   dimension: avg_days_to_reactivate {
     type: number
-    group_label: "Activity core information"
+    group_label: "Contract movement metrics"
     sql: ${TABLE}.avg_days_to_reactivate ;;
     description: "Avg days to reactivate between the previous and next contracts"
   }
@@ -101,6 +115,13 @@ view: contract_movements_monthly {
     group_label: "Contract movement metrics"
     sql: ${TABLE}.num_converted_contracts_to_ic ;;
     description: "Number of contracts that is converted to ic contract."
+  }
+
+  dimension: num_converted_contracts_to_shield {
+    type: number
+    group_label: "Contract movement metrics"
+    sql: ${TABLE}.num_converted_contracts_to_shield ;;
+    description: "Number of contracts that is converted to shield contract."
   }
 
   dimension: num_converted_contracts_to_eor {

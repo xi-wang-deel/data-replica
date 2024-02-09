@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__email_preferences
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Givi Chopikashvili
+        
+
+    columns:
+      - name: email_preferences_id
+        description: |
+          {{ doc("stg_deel_public__email_preferences__email_preferences_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: email_template_group_id
+        description: |
+          {{ doc("stg_deel_public__email_preferences__email_template_group_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: is_opt_out
+        description: |
+          {{ doc("stg_deel_public__email_preferences__is_opt_out") }}
+
+      - name: notification_format
+        description: |
+          {{ doc("stg_deel_public__email_preferences__notification_format") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__email_preferences__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__email_preferences__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__email_preferences__updated_at") }}

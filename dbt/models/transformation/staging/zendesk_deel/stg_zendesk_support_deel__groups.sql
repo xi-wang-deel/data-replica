@@ -31,7 +31,6 @@ with final as (
 
         -- Semi-structured data
 
-    /*from {{ source('zendesk_support', 'group') }}*/
     from raw.zendesk_support."GROUP" as g ---jinja for group fails so we use this
         left join {{ ref('zendesk_manual_mappings__groups_snapshot') }} as gc
             on g.id = gc.group_id

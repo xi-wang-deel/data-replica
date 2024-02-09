@@ -446,6 +446,14 @@ final as (
         base_organization.is_eor_early_invoice_enabled,
         eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
 
+        -- Booleans - Product Interest
+        base_organization.has_product_interest,
+        base_organization.has_eor_interest,
+        base_organization.has_ic_interest,
+        base_organization.has_deel_hr_interest,
+        base_organization.has_gp_interest,
+        base_organization.has_engage_interest,
+
         -- Dates
         base_organization.first_payment_date_including_deposits,
         base_organization.first_deposit_date,

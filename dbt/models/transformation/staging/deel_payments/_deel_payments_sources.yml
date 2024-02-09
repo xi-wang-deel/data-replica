@@ -9,3 +9,4 @@ sources:
       - name: payment
       - name: withdrawalnotification
       - name: method_validations
+      - name: provider_settings

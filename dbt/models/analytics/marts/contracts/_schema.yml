@@ -457,6 +457,10 @@ models:
         description: |
           {{ doc("contract_movements__num_converted_contracts_to_ic") }}
 
+      - name: num_converted_contracts_to_shield
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_shield") }}
+
       - name: num_converted_contracts_to_eor
         description: |
           {{ doc("contract_movements__num_converted_contracts_to_eor") }}
@@ -484,6 +488,14 @@ models:
       - name: avg_days_to_reactivate
         description: |
           {{ doc("contract_movements__avg_days_to_reactivate") }}
+
+      - name: active_contract_count
+        description: |
+          {{ doc("contract_movements__active_contract_count") }}
+
+      - name: avg_active_duration
+        description: |
+          {{ doc("contract_movements__avg_active_duration") }}
 
 
   - name: contract_personal_information
