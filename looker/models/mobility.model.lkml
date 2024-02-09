@@ -343,7 +343,7 @@ explore:  deel_mobility_visa_immigration_assessments {
   }
 
   join: fact_eor_contracts {
-    from: fact_eor_contracts
+    from: dim_eor_contracts
     view_label: "EOR Contracts"
     fields: [contract_id, employment_country]
     type: left_outer
@@ -633,35 +633,19 @@ explore:  deel_mobility_visa_applicants {
       relationship: one_to_one
     }
 
-    join: fact_eor_contracts {
-      from: fact_eor_contracts
-      view_label: "EOR Contracts"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${contract.contract_id} = ${fact_eor_contracts.contract_id} ;;
-    }
-
-    join: eor_contracts_base {
-      from: fact_eor_contracts_base
-      view_label: "EOR Contracts Base"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${contract.contract_id} = ${eor_contracts_base.contract_id} ;;
-    }
-
       join: eor {
         from: dim_eors
         view_label: "EOR"
         type: left_outer
         relationship: many_to_one
-        sql_on: ${eor_contracts_base.eor_id} = ${eor.eor_id} ;;
+        sql_on: ${dim_eor_contracts.eor_id} = ${eor.eor_id} ;;
       }
 
       join: eor_sow {
         from: fact_eor_sow
         view_label: "EOR Sow"
         type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
+        sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
         relationship: one_to_many
       }
 
@@ -669,7 +653,7 @@ explore:  deel_mobility_visa_applicants {
         from: fact_contracts
         view_label: "EOR Employee Contract"
         type: left_outer
-        sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract.contract_id} ;;
+        sql_on: ${dim_eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
         relationship: many_to_one
       }
 
@@ -678,14 +662,14 @@ explore:  deel_mobility_visa_applicants {
         view_label: "EOR Employment Country"
         type: left_outer
         relationship: many_to_one
-        sql_on: ${eor_contracts_base.employment_country} = ${employment_country.alpha_2} ;;
+        sql_on: ${dim_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
       }
 
       join: eor_country_data {
         from: dim_eor_country_data
         view_label: "EOR Country Data"
         type: left_outer
-        sql_on: ${eor_contracts_base.employment_country} = ${eor_country_data.country_code} and ${eor_contracts_base.country_data_version_id} = ${eor_country_data.country_data_id};;
+        sql_on: ${dim_eor_contracts.employment_country} = ${eor_country_data.country_code} and ${dim_eor_contracts.country_data_version_id} = ${eor_country_data.country_data_id};;
         relationship: many_to_one
       }
 
@@ -694,7 +678,7 @@ explore:  deel_mobility_visa_applicants {
         view_label: "EOR SP Time Offs"
         type: left_outer
         relationship: one_to_many
-        sql_on: ${eor_contracts_base.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
+        sql_on: ${dim_eor_contracts.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
         fields: [start_date_raw]
       }
 
@@ -702,7 +686,7 @@ explore:  deel_mobility_visa_applicants {
         from: fact_hourly_report
         view_label: "EOR SP Contract Hourly Report"
         type: left_outer
-        sql_on: ${eor_contracts_base.contract_id} = ${contract_hourly_report.contract_id} ;;
+        sql_on: ${dim_eor_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
         relationship: one_to_many
         fields: [reviewed_raw, created_raw, hourly_report_id]
       }
@@ -711,7 +695,7 @@ explore:  deel_mobility_visa_applicants {
         from: fact_eor_payrolls
         view_label: "EOR SP Payrolls"
         type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${payrolls.eor_contract_id} ;;
+        sql_on: ${dim_eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
         relationship: one_to_many
         fields: [lock_time]
       }
@@ -730,7 +714,7 @@ explore:  deel_mobility_visa_applicants {
         from: fact_eor_contract_benefits
         view_label: "EOR SP Contract Benefits"
         type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
+        sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
         relationship: many_to_one
         fields: [ended_raw]
       }
@@ -739,7 +723,7 @@ explore:  deel_mobility_visa_applicants {
         from: i9_sections_1
         view_label: "EOR SP I9 section 1"
         type: left_outer
-        sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_1.contract_id} ;;
+        sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_1.contract_id} ;;
         relationship: one_to_many
         fields: [status]
       }
@@ -748,7 +732,7 @@ explore:  deel_mobility_visa_applicants {
         from: i9_sections_2
         view_label: "EOR SP I9 section 2"
         type: left_outer
-        sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_2.contract_id} ;;
+        sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_2.contract_id} ;;
         relationship: one_to_many
         fields: [status]
       }
@@ -756,7 +740,7 @@ explore:  deel_mobility_visa_applicants {
   join: fact_ba_benefits {
     view_label: "Benefits Admin Contracts"
     type: left_outer
-    sql_on: ${fact_ba_benefits.contract_id} = ${eor_contracts_base.contract_id} ;;
+    sql_on: ${fact_ba_benefits.contract_id} = ${dim_eor_contracts.contract_id} ;;
     relationship: one_to_many
   }
 
@@ -1026,7 +1010,7 @@ explore: fact_eor_revenues {
   }
 
   join: revenue_eor_contracts {
-    from: fact_eor_contracts
+    from: dim_eor_contracts
     fields: []
     type: left_outer
     relationship: many_to_one
