@@ -70,8 +70,8 @@ daily_clients as (
 
 c30d as (
     select
-        dateadd('day', -29, dd.date) as window_start_date_30d,
-        dd.date as window_end_date,
+        dateadd('day', -29, dd.date_day) as window_start_date_30d,
+        dd.date_day as window_end_date,
         count(distinct case when has_insights_enabled then dc30.client_id end) as running_30d_insights_enabled_active_clients
     from all_days as dd
         inner join daily_clients as dc30
@@ -81,8 +81,8 @@ c30d as (
 
 c14d as (
     select
-        dateadd('day', -13, dd.date) as window_start_date_14d,
-        dd.date as window_end_date,
+        dateadd('day', -13, dd.date_day) as window_start_date_14d,
+        dd.date_day as window_end_date,
         count(distinct case when has_insights_enabled then dc14.client_id end) as running_14d_insights_enabled_active_clients
     from
         all_days as dd
@@ -94,8 +94,8 @@ c14d as (
 
 c7d as (
     select
-        dateadd('day', -6, dd.date) as window_start_date_7d,
-        dd.date as window_end_date,
+        dateadd('day', -6, dd.date_day) as window_start_date_7d,
+        dd.date_day as window_end_date,
         count(distinct case when has_insights_enabled then dc7.client_id end) as running_7d_insights_enabled_active_clients
     from
         all_days as dd
@@ -108,7 +108,7 @@ c7d as (
 running_clients as (
 
     select
-        dd.date as window_end_date,
+        dd.date_day as window_end_date,
         c7d.window_start_date_7d,
         c7d.running_7d_insights_enabled_active_clients,
         c14d.window_start_date_14d,
@@ -118,9 +118,9 @@ running_clients as (
 
 
     from all_days as dd
-        left join c30d on dd.date = c30d.window_end_date
-        left join c14d on dd.date = c14d.window_end_date
-        left join c7d on dd.date = c7d.window_end_date
+        left join c30d on dd.date_day = c30d.window_end_date
+        left join c14d on dd.date_day = c14d.window_end_date
+        left join c7d on dd.date_day = c7d.window_end_date
 
 
 ),
