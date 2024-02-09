@@ -72,9 +72,10 @@ view: +gainsight_success_plan {
   }
 
   measure: sum_employees_onboarded_ics {
+    label: "Sum Employees Onboarded Ic"
     group_label: "Employee Measures"
     type: sum
-    sql: ${TABLE}.employees_onboarded_ics ;;
+    sql: ${TABLE}.employees_onboarded_ic ;;
     description: "Number of ICs onboarded"
   }
 

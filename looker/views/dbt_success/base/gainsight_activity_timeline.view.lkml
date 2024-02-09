@@ -183,6 +183,7 @@ view: gainsight_activity_timeline {
   }
 
   dimension: is_integration_live {
+    group_label: "Activity Timeline Booleans"
     type: yesno
     sql: ${TABLE}.is_integration_live ;;
     description: "Custom boolean field coming from - ant_integration_live_c"

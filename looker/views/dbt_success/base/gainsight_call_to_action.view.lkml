@@ -76,13 +76,6 @@ view: gainsight_call_to_action {
     description: "The id of each organization in the Deel platform"
   }
 
-  dimension: comments {
-    group_label: "CTA Dimensions"
-    type: string
-    sql: ${TABLE}.comments ;;
-    description: "Comments entered on the CTA object"
-  }
-
   dimension: over_due_type {
     group_label: "CTA Dimensions"
     type: string

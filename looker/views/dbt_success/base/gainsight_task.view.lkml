@@ -89,13 +89,6 @@ view: gainsight_task {
     description: "Name of the CTA Task in gainsight"
   }
 
-  dimension: description {
-    group_label: "CS Task Dimensions"
-    type: string
-    sql: ${TABLE}.description ;;
-    description: "Description entered for the CTA Task"
-  }
-
   dimension: entity_type {
     group_label: "CS Task Dimensions"
     type: string
