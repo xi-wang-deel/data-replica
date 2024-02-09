@@ -99,3 +99,12 @@ sources:
 
     freshness:
       warn_after: {count: 24, period: hour}
+
+  - name: mountain
+    database: RAW
+    tables:
+      - name: campaign_group
+      - name: campaign_group_info
+
+    freshness:
+      warn_after: {count: 24, period: hour}

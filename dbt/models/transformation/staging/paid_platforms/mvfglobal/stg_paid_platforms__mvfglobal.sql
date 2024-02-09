@@ -14,6 +14,7 @@ with final as (
         clicks as num_clicks,
         spend as cost
     from {{ source('email', 'mvfglobal') }}
+    qualify row_number() over (partition by date, campaign order by _fivetran_synced desc) = 1
 )
 
 select * from final

@@ -204,4 +204,10 @@ Name of a line_item (we use this as Campaign) on Twitter
 The timestamp of when a line_item was updated on Twitter
 {% enddocs %}
 
+{% docs stg_paid_platforms_mountain_campaign_group__campaign_id %}
+Identifier of a campaign in Mountain
+{% enddocs %}
 
+{% docs stg_paid_platforms_mountain_campaign_group_info__campaign_name %}
+Name of a campaign in Mountain
+{% enddocs %}
