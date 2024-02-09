@@ -14,12 +14,6 @@ with dim_date as (
     where date <= current_date()
 ),
 
-    -- comentario apenas para me lembra rno sabado q esse codigo esta certo e agora so push prod
-    -- so ver que agora a flag is parallel nao tem nulo e portanto a soma de true + false = total
-    -- corrigindo assim o dashboard
-    -- qc and delta: https://docs.google.com/spreadsheets/d/11rqffhmQzAklOFOZ-1wWC5MSK2na-qd6uN5K2T4HTVY/edit#gid=1763979872
-    -- looker com problemas: per country https://deel.cloud.looker.com/explore/payroll/fact_gp_employments_activity?qid=a17EBZiK07U1JG2y6QfPxc&origin_space=3571&toggle=vis
-    -- per parallel flag: https://deel.cloud.looker.com/explore/payroll/fact_gp_employments_activity?qid=S0ux7AF1x9ia13TVHRk0ij&origin_space=3571&toggle=vis
 gp_employments as (
     select
         payroll.employment_id,
@@ -35,11 +29,8 @@ gp_employments as (
         contracts.contractor_profile_id,
         contracts.effective_date
     from {{ ref('int_deel_employment_payroll_events_joined') }} as payroll
---     from {{ ref('int_deel_employment_enriched') }} as employment --tem que ser a base de employment co payorll casos como https://admin.deel.network/contracts/3x2zqkp/payroll
         inner join {{ ref('int_contracts') }} as contracts
             on payroll.contract_oid = contracts.contract_oid
---         left join {{ ref('int_deel_employment_payroll_events_joined') }} as payroll
-
     where
         payroll.gp_contract_id is not null
         and contracts.contract_type = 'global_payroll'
@@ -71,7 +62,6 @@ final as (
     from dim_date
         inner join gp_employments
             on dim_date.date between gp_employments.cycle_start_date and gp_employments.cycle_end_date
---                 and dim_date.date <= contract_with_cycle.last_payroll_end_date_no_offcycle
 
     --in Feb/23 there are cases of BW cycles with end date = start date of the previous payroll cycle
     qualify row_number() over (partition by contract_oid, activity_date order by payroll_event_type desc) = 1
