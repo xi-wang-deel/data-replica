@@ -57,14 +57,14 @@ spined as (
 ),
 
 daily_clients as (
-                
+
     select distinct
         date as day,
         client_profile_id as client_id,
         has_insights_enabled
-    from TRANSFORMATION.DBT_CONTRACTS.INT_ALL_CONTRACTS_ACTIVITY a
-        join ANALYTICS.DBT_POSTGRES_RDS.DIM_ORGANIZATION b
-        on a.organization_id = b.organization_id
+    from transformation.dbt_contracts.int_all_contracts_activity as a
+        inner join analytics.dbt_postgres_rds.dim_organization as b
+            on a.organization_id = b.organization_id
     where client_profile_id is not null
 ),
 
