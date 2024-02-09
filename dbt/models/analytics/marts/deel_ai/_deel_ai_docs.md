@@ -40,7 +40,7 @@ The initial date of the timeframe window used for counting insight enabled activ
 The initial date of the timeframe window used for counting insight enabled active clients within the 7 days timeframe.
 {% enddocs %}
 
-{% docs running_active_clients__window_end_date %}
+{% docs fact_deel_ai_users_activity__window_end_date %}
 The last date of the timeframe window used for counting insight enabled active clients within the 30/14/7 days timeframe.
 {% enddocs %}
 
