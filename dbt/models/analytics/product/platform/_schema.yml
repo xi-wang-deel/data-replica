@@ -268,3 +268,140 @@ models:
       - name: type
         description: |
           {{ doc("int_compliance_documents__type") }}
+
+  - name: dim_notifications
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Givi
+        
+        Table that contains the data for all the notifications that are shown or to be shown to users
+
+    columns:
+      - name: hris_profile_id
+        description: |
+          {{ doc("dim_notifications__hris_profile_id") }}
+
+      - name: notification_id
+        description: |
+          {{ doc("dim_notifications__notification_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_notifications__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("dim_notifications__profile_id") }}
+
+      - name: action_text
+        description: |
+          {{ doc("dim_notifications__action_text") }}
+
+      - name: code
+        description: |
+          {{ doc("dim_notifications__code") }}
+
+      - name: deel_team
+        description: |
+          {{ doc("dim_notifications__deel_team") }}
+
+      - name: description
+        description: |
+          {{ doc("dim_notifications__description") }}
+
+      - name: icon
+        description: |
+          {{ doc("dim_notifications__icon") }}
+
+      - name: origin_code
+        description: |
+          {{ doc("dim_notifications__origin_code") }}
+
+      - name: title
+        description: |
+          {{ doc("dim_notifications__title") }}
+
+      - name: is_read
+        description: |
+          {{ doc("dim_notifications__is_read") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_notifications__created_at") }}
+
+      - name: seen_at
+        description: |
+          {{ doc("dim_notifications__seen_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_notifications__updated_at") }}
+
+  - name: dim_email_notification_settings
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Givi
+        
+        Table that contains data on the email preferences chosen by the organizations admins of our clients
+
+    columns:
+      - name: email_preferences_id
+        description: |
+          {{ doc("dim_email_notification_settings__email_preferences_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_email_notification_settings__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("dim_email_notification_settings__profile_id") }}
+
+      - name: daily_digest_hour
+        description: |
+          {{ doc("dim_email_notification_settings__daily_digest_hour") }}
+
+      - name: group_template_description
+        description: |
+          {{ doc("dim_email_notification_settings__group_template_description") }}
+
+      - name: group_template_permission
+        description: |
+          {{ doc("dim_email_notification_settings__group_template_permission") }}
+
+      - name: group_template_title
+        description: |
+          {{ doc("dim_email_notification_settings__group_template_title") }}
+
+      - name: is_group_template_hidden
+        description: |
+          {{ doc("dim_email_notification_settings__is_group_template_hidden") }}
+
+      - name: is_opt_out
+        description: |
+          {{ doc("dim_email_notification_settings__is_opt_out") }}
+
+      - name: notification_format
+        description: |
+          {{ doc("dim_email_notification_settings__notification_format") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_email_notification_settings__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("dim_email_notification_settings__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_email_notification_settings__updated_at") }}
+

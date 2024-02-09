@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_public__notification_types
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Givi Chopikashvili
+
+    columns:
+      - name: notification_type_id
+        description: |
+          {{ doc("stg_deel_public__notification_types__notification_type_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: code
+        description: |
+          {{ doc("stg_deel_public__notification_types__code") }}
+
+      - name: deel_team
+        description: |
+          {{ doc("stg_deel_public__notification_types__deel_team") }}
+
+      - name: description_template
+        description: |
+          {{ doc("stg_deel_public__notification_types__description_template") }}
+
+      - name: title_template
+        description: |
+          {{ doc("stg_deel_public__notification_types__title_template") }}
