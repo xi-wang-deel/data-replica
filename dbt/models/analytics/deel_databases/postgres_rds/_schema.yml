@@ -2231,6 +2231,16 @@ models:
       - name: window_end_date
         description: '{{ doc("running_active_clients__window_end_date") }}'
 
+      - name: running_7d_insights_enabled_active_clients
+        description: '{{ doc("running_active_clients__running_7d_insights_enabled_active_clients") }}'
+
+      - name: running_14d_insights_enabled_active_clients
+        description: '{{ doc("running_active_clients__running_14d_insights_enabled_active_clients") }}'
+
+      - name: running_30d_insights_enabled_active_clients
+        description: '{{ doc("running_active_clients__running_30d_insights_enabled_active_clients") }}'
+
+
   - name: running_30d_active_contractors
     description: |
       Running number of active contractors (last 30 days) measure for specific OKR-related data models.
