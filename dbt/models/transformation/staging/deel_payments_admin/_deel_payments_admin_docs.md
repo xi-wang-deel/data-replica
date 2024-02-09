@@ -24,6 +24,11 @@ Related payment method in `payments.Method.method_chain_id` table
 Related payment method version in `payments.Method.method_uuid` table
 {% enddocs %}
 
+{% docs stg_deel_payments_admin__payment_request_parts__assignee_user_id %}
+id of the user to whom the payment request part is assigned.
+References `public.Users.id` `public.profile.user_id`. 
+{% enddocs %}
+
 {% docs stg_deel_payments_admin__payment_request_parts__manual_psp %}
 Payment provider identifier that was used to send the money for this payment request part manually in the psp portal
 {% enddocs %}

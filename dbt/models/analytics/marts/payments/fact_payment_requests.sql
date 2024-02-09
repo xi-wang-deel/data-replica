@@ -19,6 +19,7 @@ select
     payout_package_id,
     method_uuid,
     method_chain_id,
+    assignee_user_id,
 
     -- Strings
     manual_psp,
