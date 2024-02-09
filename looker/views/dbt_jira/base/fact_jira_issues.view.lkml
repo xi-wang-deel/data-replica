@@ -427,6 +427,15 @@ view: fact_jira_issues {
 
   }
 
+  dimension: cohd_region {
+    type: string
+    sql: ${TABLE}.cohd_region ;;
+    description: "Service Desk: COHD -
+    Field: Region
+    Source: JIRA  -customfield_13734-
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: is_msa_negotiated_in_ms_word_required {
     type: yesno
     label: "Is MSA required to be negotiated using MS Word?"

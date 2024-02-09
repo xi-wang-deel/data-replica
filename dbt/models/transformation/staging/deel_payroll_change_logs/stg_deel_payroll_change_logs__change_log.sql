@@ -48,9 +48,12 @@ final as (
         -- Semi-structured data
 
     from {{ source('deel_payroll_change_logs', 'change_log') }} as s
-    left join checked_changes
-        on s.id = checked_changes.id
-    where s._fivetran_deleted = false
+        left join checked_changes
+            on s.id = checked_changes.id
+    where
+        s._fivetran_deleted = false
+        and {{ filter_out_test_entity_id('legal_entity_id') }}
+
 )
 
 select *

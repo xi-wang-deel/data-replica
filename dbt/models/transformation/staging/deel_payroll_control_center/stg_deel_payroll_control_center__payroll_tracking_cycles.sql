@@ -45,7 +45,9 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_payroll_control_center', 'payroll_tracking_cycles') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 
 select *

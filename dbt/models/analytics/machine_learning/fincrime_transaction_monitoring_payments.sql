@@ -31,6 +31,7 @@ with client_for_contractor_pay_ins as (
         tr.transaction_type = 'pay_in'
         and map.profile_type = 'client'
         and prof.profile_type = 'contractor'
+        and prof.domain not in ('deel', 'letsdeel')
 ),
 
 client_for_contractor_pay_ins_last_month as (

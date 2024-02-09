@@ -457,6 +457,10 @@ models:
         description: |
           {{ doc("contract_movements__num_converted_contracts_to_ic") }}
 
+      - name: num_converted_contracts_to_shield
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_shield") }}
+
       - name: num_converted_contracts_to_eor
         description: |
           {{ doc("contract_movements__num_converted_contracts_to_eor") }}

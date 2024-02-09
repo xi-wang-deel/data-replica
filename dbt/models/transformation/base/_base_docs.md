@@ -433,6 +433,30 @@ Flag responsible to define trading companies using Trading Firm TM tag. Trading 
 True if organization uses API
 {% enddocs %}
 
+{% docs base_organization__has_product_interest %}
+Did the organization admin fill in the products of interest step in the signup flow
+{% enddocs %}
+
+{% docs base_organization__has_eor_interest %}
+Did the organization admin mark interest in eor during the products of interest step in the signup flow
+{% enddocs %}
+
+{% docs base_organization__has_ic_interest %}
+Did the organization admin mark interest in ic during the products of interest step in the signup flow
+{% enddocs %}
+
+{% docs base_organization__has_deel_hr_interest %}
+Did the organization admin mark interest in deel hr during the products of interest step in the signup flow
+{% enddocs %}
+
+{% docs base_organization__has_gp_interest %}
+Did the organization admin mark interest in global payroll during the products of interest step in the signup flow
+{% enddocs %}
+
+{% docs base_organization__has_engage_interest %}
+Did the organization admin mark interest in deel hr during the products of interest step in the signup flow
+{% enddocs %}
+
 {% docs base_organization__legal_entity_city %}
 City of the legal entity of the organization with the most active contracts
 {% enddocs %}

@@ -1593,6 +1593,29 @@ models:
         description: |
           {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
 
+      - name: has_product_interest
+        description: |
+          {{ doc("base_organization__has_product_interest") }}
+
+      - name: has_eor_interest
+        description: |
+          {{ doc("base_organization__has_eor_interest") }}
+
+      - name: has_ic_interest
+        description: |
+          {{ doc("base_organization__has_ic_interest") }}
+
+      - name: has_deel_hr_interest
+        description: |
+          {{ doc("base_organization__has_deel_hr_interest") }}
+
+      - name: has_gp_interest
+        description: |
+          {{ doc("base_organization__has_gp_interest") }}
+
+      - name: has_engage_interest
+        description: |
+          {{ doc("base_organization__has_engage_interest") }}
 
       - name: is_fake_org
         description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo"

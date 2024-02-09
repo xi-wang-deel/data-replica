@@ -27,6 +27,10 @@ Activation month of the contract that has been converted into (next contracts).
 Number of contracts that is converted to ic contract.
 {% enddocs %}
 
+{% docs contract_movements__num_converted_contracts_to_shield %}
+Number of contracts that is converted to shield contract.
+{% enddocs %}
+
 {% docs contract_movements__num_converted_contracts_to_eor %}
 Number of contracts that is converted to eor contract.
 {% enddocs %}

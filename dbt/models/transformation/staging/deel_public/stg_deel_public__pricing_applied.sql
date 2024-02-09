@@ -36,8 +36,9 @@ with final as (
         -- Semi structured data
 
     from {{ source('deel_public', 'pricing_applied') }}
-    where _fivetran_deleted = false
-
+    where
+        _fivetran_deleted = false
+        and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 
 select *
