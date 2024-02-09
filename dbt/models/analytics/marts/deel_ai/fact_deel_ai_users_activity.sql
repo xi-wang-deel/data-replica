@@ -68,6 +68,7 @@ daily_clients as (
     where client_profile_id is not null
 ),
 
+--running clients
 c30d as (
     select
         dateadd('day', -29, dd.date_day) as window_start_date_30d,
