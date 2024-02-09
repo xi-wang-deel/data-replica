@@ -24,6 +24,7 @@ final as (
         cm.contract_type_group,
         count(distinct fo.contract_id) as active_contract_count,
         count(distinct case when cm.contract_type_main_next = 'ic' then cm.contract_id_next end) as num_converted_contracts_to_ic,
+        count(distinct case when cm.contract_type_main_next = 'shielded ic' then cm.contract_id_next end) as num_converted_contracts_to_shield,
         count(distinct case when cm.contract_type_main_next = 'eor' then cm.contract_id_next end) as num_converted_contracts_to_eor,
         count(distinct case when cm.contract_type_main_next = 'gp' then cm.contract_id_next end) as num_converted_contracts_to_gp,
         count(distinct case when cm.contract_type_main_next = 'hris' then cm.contract_id_next end) as num_converted_contracts_to_hris,
