@@ -2029,6 +2029,18 @@ Type of exception. It could be 'Organization level' or 'Country level' exception
 
 ## EOR Amendment Flows
 
+{% docs eor_amendment_flows__custom_amendment_type %}
+For amendments with type = 'CUSTOM', indicates which field is changed (or 'Other' if not one of the defaults)
+{% enddocs %}
+
+{% docs eor_amendment_flows__custom_amendment_context %}
+For amendments with type = 'CUSTOM', indicates the technical name of field changed or provides additional context
+{% enddocs %}
+
+{% docs eor_amendment_flows__custom_amendment_description %}
+For amendments with type = 'CUSTOM', description of the amendment
+{% enddocs %}
+
 {% docs eor_amendment_flows__amendment_activated_timestamp %}
 Time when amendment flow was activated
 {% enddocs %}

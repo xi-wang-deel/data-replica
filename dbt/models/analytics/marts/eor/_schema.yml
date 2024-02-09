@@ -5657,6 +5657,18 @@ models:
         description: |
           {{ doc("deel_eor_experience__amendment_flows__void_deadline_type") }}
 
+      - name: custom_amendment_type
+        description: |
+          {{ doc("eor_amendment_flows__custom_amendment_type") }}
+
+      - name: custom_amendment_context
+        description: |
+          {{ doc("eor_amendment_flows__custom_amendment_context") }}
+
+      - name: custom_amendment_description
+        description: |
+          {{ doc("eor_amendment_flows__custom_amendment_description") }}
+
       - name: rejection_reason
         description: |
           {{ doc("deel_eor_experience__amendment_flows__rejection_reason") }}
