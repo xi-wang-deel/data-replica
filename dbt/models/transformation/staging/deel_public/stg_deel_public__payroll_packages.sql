@@ -55,7 +55,7 @@ with final as (
 
     from {{ source('deel_public', 'payroll_packages') }} as pp
         left join {{ ref('bad_entities_data') }} as be
-            on pp.payroll_legal_entity_id = be.entity_id
+            on pp.legal_entity_id = be.entity_id
 
     where
         pp._fivetran_deleted = false
