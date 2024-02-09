@@ -64,7 +64,7 @@ final as (
             on dim_date.date between gp_employments.cycle_start_date and gp_employments.cycle_end_date
 
     --in Feb/23 there are cases of BW cycles with end date = start date of the previous payroll cycle
-    qualify row_number() over (partition by contract_oid, activity_date order by payroll_event_type desc) = 1
+    qualify row_number() over (partition by gp_employments.contract_oid, dim_date.date order by gp_employments.payroll_event_type desc) = 1
 
 )
 
