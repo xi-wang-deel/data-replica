@@ -173,23 +173,17 @@ view: deposit_liabilities {
     description: "whether or not money received at info (i.e. transacted date) is null"
   }
 
-  dimension: is_standard_eor_deposit {
-    type: yesno
-    sql: ${TABLE}.is_standard_eor_deposit ;;
-    description: "whether or not the EOR deposit invoice contains 'standard' deposit line items. Note, an invoice can have both 'standard' and 'severance' line items. This is 'NO' for refunds and all other deposit types, e.g. Shield, GP."
-  }
-
-  dimension: is_severance_eor_deposit {
-    type: yesno
-    sql: ${TABLE}.is_severance_eor_deposit ;;
-    description: "whether or not the EOR deposit invoice contains 'severance' deposit line items. Note, an invoice can have both 'standard' and 'severance' line items. This is 'NO' for refunds and all other deposit types, e.g. Shield, GP."
-  }
-
   dimension_group: transacted {
     type: time
     description: "transacted date"
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}.transacted_date ;;
+  }
+
+  dimension: deposit_type {
+    type: string
+    sql: ${TABLE}.deposit_type ;;
+    description: "'standard' or 'severance' for EOR deposits. 'standard' for Shield and GP deposits. Null for refunds."
   }
 
 #}
