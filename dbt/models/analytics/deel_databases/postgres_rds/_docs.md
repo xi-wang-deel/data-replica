@@ -421,3 +421,15 @@ The initial date of the timeframe window used for counting active clients within
 {% docs running_active_clients__window_end_date %}
 The last date of the timeframe window used for counting active clients within the 30/14/7 days timeframe.
 {% enddocs %}
+
+{% docs running_active_clients__running_30d_insights_enabled_active_clients %}
+The number of unique insight enabled active clients in the last 30 days
+{% enddocs %}
+
+{% docs running_active_clients__running_14d_insights_enabled_active_clients %}
+The number of unique insight enabled active clients in the last 14 days
+{% enddocs %}
+
+{% docs running_active_clients__running_7d_insights_enabled_active_clients %}
+The number of unique insight enabled active clients in the last 7 days
+{% enddocs %}
