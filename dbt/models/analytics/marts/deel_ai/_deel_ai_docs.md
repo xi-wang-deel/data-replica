@@ -16,7 +16,6 @@ Flag whether this user was active within the last 14 days.
 Flag whether this user was active within the last 30 days.
 {% enddocs %}
 
-
 # fact_deel_ai_conversations
 
 {% docs fact_deel_ai_conversations__conversation_pk_id %}
