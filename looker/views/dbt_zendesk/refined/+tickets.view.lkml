@@ -584,7 +584,7 @@ view: +tickets {
   dimension: hours_minutes_seconds_to_solve {
     type: number
     value_format: "[hh]:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ,${tickets_history_fact.solved_raw})/ 86400.0 ;;
+    sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw}, ${tickets_history_fact.solved_raw})/ 86400.0 ;;
     group_label: "Processing times"
     description: "Time between ticket Creation & Solved"
   }
