@@ -32,12 +32,6 @@ view: dim_salesforce_user {
     sql: ${TABLE}."MANAGER_ID" ;;
   }
 
-  dimension: gs_user_id {
-    type: string
-    hidden: yes
-    sql: ${TABLE}.gs_user_id ;;
-  }
-
   dimension: manager_name {
     type: string
     sql: ${TABLE}."MANAGER_NAME" ;;

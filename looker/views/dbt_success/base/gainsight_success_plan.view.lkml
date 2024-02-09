@@ -8,8 +8,8 @@ view: gainsight_success_plan {
 #{
 
 ## Owner:'TREVOR_PAHIGIAN' ;;
-## Created date:11/08/23;;
-## Updated date:11/08/23;;
+## Created date:02/08/24;;
+## Updated date:02/08/24;;
 ## Description:'';;
 
 #}
@@ -23,6 +23,8 @@ view: gainsight_success_plan {
   set: detail {
     fields: [
       success_plan_id,
+      organization_id,
+      sf_owner_id,
       success_plan_name,
       success_plan_status,
       success_plan_type,
@@ -48,39 +50,18 @@ view: gainsight_success_plan {
     description: "GS unique ID for the success plan object"
   }
 
-  dimension: creator_id {
-    hidden: yes
+  dimension: sf_owner_id {
+    group_label: "Success Plan FK"
     type: string
-    sql: ${TABLE}.creator_id ;;
-    description: "GS User ID for the user that created the success plan"
+    sql: ${TABLE}.sf_owner_id ;;
+    description: "Identifier for a user (Deel employee) in Salesforce"
   }
 
-  dimension: owner_id {
-    hidden: yes
+  dimension: organization_id {
+    group_label: "Success Plan FK"
     type: string
-    sql: ${TABLE}.owner_id ;;
-    description: "GS User ID for the user that owns the success plan"
-  }
-
-  dimension: success_plan_type_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.success_plan_type_id ;;
-    description: "GS type ID for the success plan"
-  }
-
-  dimension: company_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.company_id ;;
-    description: "GS company ID associated with the success plan"
-  }
-
-  dimension: status_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.status_id ;;
-    description: "GS status ID associated with the success plan"
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
   }
 
   dimension: entity_id {
@@ -137,150 +118,176 @@ view: gainsight_success_plan {
     type: string
     sql: ${TABLE}.success_plan_url ;;
     description: "Link to Success Plan"
-    link: {
-      label: "Link to Success Plan"
-      url: "{{ value }}"
-    }
   }
 
   dimension: prmpim_email {
-    group_label: "Success Plan Dimensions"
+    group_label: "PRM/PIM Dimensions"
     type: string
     sql: ${TABLE}.prmpim_email ;;
-    description: "Email for the Payroll Manager or Payroll Implementation Manager"
+    description: "Email for the Payroll Manager or Payroll Implementation Manager who was involved in the GP/USP project             "
   }
 
   dimension: prm_1_email {
-    group_label: "Success Plan Dimensions"
+    group_label: "PRM/PIM Dimensions"
     type: string
     sql: ${TABLE}.prm_1_email ;;
-    description: "Email for the first Payroll Manager who was involved in the GP/USP project"
+    description: "Email for the first Payroll Manager who was involved in the GP/USP project   "
   }
 
   dimension: prm_2_email {
-    group_label: "Success Plan Dimensions"
+    group_label: "PRM/PIM Dimensions"
     type: string
     sql: ${TABLE}.prm_2_email ;;
-    description: "Email for the second Payroll Manager who was involved in the GP/USP project"
+    description: "Email for the second Payroll Manager who was involved in the GP/USP project   "
   }
 
   dimension: pim_1_email {
-    group_label: "Success Plan Dimensions"
+    group_label: "PRM/PIM Dimensions"
     type: string
     sql: ${TABLE}.pim_1_email ;;
-    description: "Email for the first Payroll Implementation Manager who was involved in the GP/USP project"
+    description: "Email for the first Payroll Implementation Manager who was involved in the GP/USP project   "
   }
 
   dimension: pim_2_email {
-    group_label: "Success Plan Dimensions"
+    group_label: "PRM/PIM Dimensions"
     type: string
     sql: ${TABLE}.pim_2_email ;;
-    description: "Email for the second Payroll Implementation Manager who was involved in the GP/USP project"
+    description: "Email for the second Payroll Implementation Manager who was involved in the GP/USP project   "
   }
 
-  dimension: closed_won_objective_count {
-    group_label: "Success Plan Count Dimensions"
+  dimension: objective_closed_won {
+    group_label: "SP Objective Dimensions"
     type: number
-    sql: ${TABLE}.closed_won_objective_count ;;
+    sql: ${TABLE}.objective_closed_won ;;
     description: "The number of objectives of status Closed Won in a success plan"
   }
 
-  dimension: open_objective_count {
-    group_label: "Success Plan Count Dimensions"
+  dimension: objective_open {
+    group_label: "SP Objective Dimensions"
     type: number
-    sql: ${TABLE}.open_objective_count ;;
-    description: "The number of objectives currently in an ‘Open’ state in a success plan"
+    sql: ${TABLE}.objective_open ;;
+    description: "The number of objectives of status Open in a success plan"
   }
 
-  dimension: closed_lost_objective_count {
-    group_label: "Success Plan Count Dimensions"
+  dimension: objective_closed_lost {
+    group_label: "SP Objective Dimensions"
     type: number
-    sql: ${TABLE}.closed_lost_objective_count ;;
+    sql: ${TABLE}.objective_closed_lost ;;
     description: "The number of objectives of status Closed Lost in a success plan"
   }
 
-  dimension: open_task_count {
-    group_label: "Success Plan Count Dimensions"
+  dimension: objective_total {
+    group_label: "SP Objective Dimensions"
     type: number
-    sql: ${TABLE}.open_task_count ;;
-    description: "The number of Tasks currently in an ‘Open’ state in a success plan (Open tasks from all objectives in a success plan)."
+    sql: ${TABLE}.objective_total ;;
+    description: "The total number of objectives in a success plan"
   }
 
-  dimension: total_objective_count {
-    group_label: "Success Plan Count Dimensions"
+  dimension: task_open {
+    group_label: "SP Task Dimensions"
     type: number
-    sql: ${TABLE}.total_objective_count ;;
-    description: "The total number of objectives in a success plan (Open Objective count + Closed Lost Objective Count + Closed Won Objective Count)."
+    sql: ${TABLE}.task_open ;;
+    description: "The number of Tasks that are open in a success plan"
   }
 
-  dimension: closed_task_count {
-    group_label: "Success Plan Count Dimensions"
+  dimension: task_closed {
+    group_label: "SP Task Dimensions"
     type: number
-    sql: ${TABLE}.closed_task_count ;;
+    sql: ${TABLE}.task_closed ;;
     description: "The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)"
   }
 
+  dimension: percent_complete {
+    group_label: "Success Plan Dimensions"
+    type: number
+    value_format_name: percent_0
+    sql: ${TABLE}.percent_complete ;;
+    description: "Percentage of project completion"
+  }
+
   dimension: employees_onboarded_gp {
-    group_label: "Success Plan Count Dimensions"
+    group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_gp ;;
-    description: "Number of GP employees onboarded"
+    description: "Number of GP employees onboarded "
   }
 
   dimension: employees_onboarded_eor {
-    group_label: "Success Plan Count Dimensions"
+    group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_eor ;;
-    description: "Number of EOR employees onboarded"
+    description: "Number of EOR employees onboarded   "
   }
 
   dimension: employees_onboarded_hris {
-    group_label: "Success Plan Count Dimensions"
+    group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_hris ;;
-    description: "Number of HRIS direct workers onboarded"
+    description: "Number of HRIS direct workers onboarded   "
   }
 
   dimension: employees_onboarded_ics {
-    group_label: "Success Plan Count Dimensions"
+    group_label: "SP Onboarding Dimensions"
+    label: "Employees Onboarded Ic"
     type: number
-    sql: ${TABLE}.employees_onboarded_ics ;;
-    description: "Number of ICs onboarded"
+    sql: ${TABLE}.employees_onboarded_ic ;;
+    description: "Number of ICs onboarded   "
   }
 
   dimension: employees_onboarded_shield {
-    group_label: "Success Plan Count Dimensions"
+    group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_shield ;;
-    description: "Number of Shields onboarded"
-  }
-
-  dimension: employees_onboarded_usp {
-    group_label: "Success Plan Count Dimensions"
-    type: number
-    sql: ${TABLE}.employees_onboarded_usp ;;
-    description: "Number of USPs onboarded"
+    description: "Number of Shields onboarded   "
   }
 
   dimension: employees_onboarded_peo {
-    group_label: "Success Plan Count Dimensions"
+    group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded_peo ;;
-    description: "Number of PEOs onboarded"
+    description: "Number of PEOs onboarded   "
   }
 
-  dimension: percent_complete {
-    group_label: "Success Plan Count Dimensions"
+  dimension: employees_onboarded_usp {
+    group_label: "SP Onboarding Dimensions"
     type: number
-    sql: ${TABLE}.percent_complete ;;
-    description: "Percentage of project completion"
+    sql: ${TABLE}.employees_onboarded_usp ;;
+    description: "Number of USPs onboarded   "
   }
 
   dimension: is_overdue {
     group_label: "Success Plan Booleans"
     type: yesno
     sql: ${TABLE}.is_overdue ;;
-    description: "Flag that indicates whether a success plan is past the due date (True/False)."
+    description: "Returns TRUE if the Success Plan was past its due date on the current day"
+  }
+
+  dimension: is_created {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_created ;;
+    description: "Returns TRUE if the Success Plan was created on the current day"
+  }
+
+  dimension: is_open {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_open ;;
+    description: "Returns TRUE if the Success Plan not closed on the current day"
+  }
+
+  dimension: is_due {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_due ;;
+    description: "Returns TRUE if the Success Plan was due on the current day"
+  }
+
+  dimension: is_closed {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_closed ;;
+    description: "Returns TRUE if the Success Plan was closed on the current day or prior"
   }
 
   dimension: start_date {
@@ -290,18 +297,18 @@ view: gainsight_success_plan {
     description: "The date that the success plan actually started"
   }
 
-  dimension: closed_date {
-    group_label: "Success Plan Dates"
-    type: date
-    sql: ${TABLE}.closed_date ;;
-    description: "The date that the success plan closed date"
-  }
-
   dimension: due_date {
     group_label: "Success Plan Dates"
     type: date
     sql: ${TABLE}.due_date ;;
     description: "The due date of a success plan"
+  }
+
+  dimension: closed_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.closed_date ;;
+    description: "Date when success plan was closed"
   }
 
   dimension: actual_go_live_date {
@@ -349,12 +356,11 @@ view: gainsight_success_plan {
 
 #{
 
-  measure: count_sucess_plan {
+  measure: count_success_plan {
     hidden: no
     type: count
     drill_fields: [detail*]
   }
-
 
 #}
 

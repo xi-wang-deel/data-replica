@@ -5,7 +5,7 @@ view: +gainsight_success_plan {
   measure: sum_objective_closed_won {
     group_label: "Objective Measures"
     type: sum
-    sql: ${TABLE}.closed_won_objective_count ;;
+    sql: ${TABLE}.objective_closed_won ;;
     drill_fields: [detail*]
     description: "Sum of objectives of status Closed Won in a success plan"
   }
@@ -13,7 +13,7 @@ view: +gainsight_success_plan {
   measure: sum_objective_open {
     group_label: "Objective Measures"
     type: sum
-    sql: ${TABLE}.open_objective_count ;;
+    sql: ${TABLE}.objective_open ;;
     drill_fields: [detail*]
     description: "Sum of objectives currently in an ‘Open’ state in a success plan"
   }
@@ -21,7 +21,7 @@ view: +gainsight_success_plan {
   measure: sum_objective_closed_lost {
     group_label: "Objective Measures"
     type: sum
-    sql: ${TABLE}.closed_lost_objective_count ;;
+    sql: ${TABLE}.objective_closed_lost ;;
     drill_fields: [detail*]
     description: "Sum of objectives of status Closed Lost in a success plan"
   }
@@ -29,7 +29,7 @@ view: +gainsight_success_plan {
   measure: sum_task_open {
     group_label: "Task Measures"
     type: sum
-    sql: ${TABLE}.open_task_count ;;
+    sql: ${TABLE}.task_open ;;
     drill_fields: [detail*]
     description: "Sum of Tasks currently in an ‘Open’ state in a success plan (Open tasks from all objectives in a success plan)."
   }
@@ -37,7 +37,7 @@ view: +gainsight_success_plan {
   measure: sum_objective_total {
     group_label: "Objective Measures"
     type: sum
-    sql: ${TABLE}.total_objective_count ;;
+    sql: ${TABLE}.objective_total ;;
     drill_fields: [detail*]
     description: "The total number of objectives in a success plan (Open Objective count + Closed Lost Objective Count + Closed Won Objective Count)."
   }
@@ -45,7 +45,7 @@ view: +gainsight_success_plan {
   measure: sum_task_closed {
     group_label: "Task Measures"
     type: sum
-    sql: ${TABLE}.closed_task_count ;;
+    sql: ${TABLE}.task_closed ;;
     drill_fields: [detail*]
     description: "Sum of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)"
   }

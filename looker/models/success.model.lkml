@@ -96,7 +96,7 @@ explore: vitally_projects_api {
     type: left_outer
     relationship: one_to_many
     sql_on: ${vitally_projects_api.project_org_country_key} = ${csat_typeform.org_country_key}
-            and ${vitally_projects_api.project_category_id} = 'cbdddb48-6774-438f-b6a6-a3256d815e0d' ;;
+      and ${vitally_projects_api.project_category_id} = 'cbdddb48-6774-438f-b6a6-a3256d815e0d' ;;
   }
   join: dim_organization {
     view_label: "Organization"
@@ -159,32 +159,21 @@ explore: vitally_notes_api {
   }
 }
 
-explore: rpt_net_revenue_retention_agg {
-  label: "Net Revenue Retention (TESTING)"
-  view_label: "Net Revenue Retention"
+explore: gainsight_call_to_action {
+  label: "Gainsight Call to Action"
+  view_label: "Call to Action"
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
-    relationship: many_to_one
-    sql_on: ${rpt_net_revenue_retention_agg.organization_id} = ${dim_organization.id} ;;
-  }
-}
-
-explore: gainsight_call_to_action {
-  label: "CS GS All Call to Action (Testing)"
-  view_label: "Call to Action"
-  join: dim_organization {
-    view_label: "Call to Action Organization"
-    type: left_outer
     relationship: one_to_many
-    sql_on: ${gainsight_call_to_action.company_id} = ${dim_organization.gs_company_id} ;;
+    sql_on: ${gainsight_call_to_action.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_salesforce_user_cta {
     from: dim_salesforce_user
     view_label: "Call to Action Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gainsight_call_to_action.owner_id} = ${dim_salesforce_user_cta.gs_user_id} ;;
+    sql_on: ${gainsight_call_to_action.sf_owner_id} = ${dim_salesforce_user_cta.user_id} ;;
   }
   join: gainsight_task {
     view_label: "Task"
@@ -195,39 +184,67 @@ explore: gainsight_call_to_action {
 }
 
 explore: gainsight_success_plan {
-  label: "CS GS Integration (Testing)"
+  label: "Gainsight Success Plan"
   view_label: "Success Plan"
   join: dim_salesforce_user {
     view_label: "Success Plan Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gainsight_success_plan.owner_id} = ${dim_salesforce_user.gs_user_id} ;;
+    sql_on: ${gainsight_success_plan.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
   join: dim_organization {
-    view_label: "Success Plan Organization"
+    view_label: "Organization"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${gainsight_success_plan.company_id} = ${dim_organization.gs_company_id} ;;
+    sql_on: ${gainsight_success_plan.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: gainsight_call_to_action {
     view_label: "Call to Action"
     type: left_outer
     relationship: one_to_many
     sql_on: ${gainsight_success_plan.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
-    }
+  }
   join: dim_salesforce_user_cta {
     from: dim_salesforce_user
     view_label: "Call to Action Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gainsight_call_to_action.owner_id} = ${dim_salesforce_user_cta.gs_user_id} ;;
+    sql_on: ${gainsight_call_to_action.sf_owner_id} = ${dim_salesforce_user_cta.user_id} ;;
   }
   join: gainsight_task {
     view_label: "Task"
     type: left_outer
     relationship: one_to_many
     sql_on: ${gainsight_call_to_action.cta_id} = ${gainsight_task.cta_id} ;;
-    }
+  }
+}
+
+explore: gainsight_activity_timeline {
+  label: "Gainsight Activity Timeline"
+  view_label: "Activity Timeline"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gainsight_activity_timeline.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: dim_salesforce_user {
+    view_label: "Activity Timeline Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gainsight_activity_timeline.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
+  }
+}
+
+explore: rpt_net_revenue_retention_agg {
+  label: "Net Revenue Retention (TESTING)"
+  view_label: "Net Revenue Retention"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_net_revenue_retention_agg.organization_id} = ${dim_organization.id} ;;
+  }
 }
 
 explore: rpt_big_dot_gtm_pipeline {
@@ -254,6 +271,6 @@ named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
 named_value_format: currency_value_format_2dec {
-    value_format: "$0"
+  value_format: "$0"
   # strict_value_format: yes
 }
