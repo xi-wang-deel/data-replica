@@ -32,7 +32,7 @@ models:
           '{{ doc("stg_deel_integrations__resources__resource_type") }}'
         tests:
           - accepted_values:
-              values: ['notification', 'scheduled_notification', 'person', 'sync', 'ticket', 'equity', 'sso']
+              values: ['notification', 'scheduled_notification', 'person', 'sync', 'ticket', 'equity', 'sso', 'account']
               config:
                 severity: warn
 
