@@ -76,11 +76,6 @@
         group by 1, 2
     ),
 
-    int_csat_typeform_profile_latest as (
-        select *
-        from {{ ref('int_csat_typeform_profile_latest') }}
-    ),
-
     users as (
         select
             profile.profile_id,
@@ -202,16 +197,6 @@
         end as status,
         u.last_login,
 
-        -- CSAT TYPEFORM
-        cctpl.csm_rating,
-        cctpl.obm_rating,
-        cctpl.oboarding_rating,
-        cctpl.team_rating,
-        cctpl.platform_rating,
-        cctpl.last_csm_csat_submitted_at,
-        cctpl.last_obm_csat_submitted_at,
-        cctpl.last_scale_csat_submitted_at,
-
         -- CONTRACT STATS - in progress
         acs.count_total_contracts_active,
         acs.count_eor_contracts_active,
@@ -247,10 +232,5 @@
                 u.profile_id = ocs.profile_id
                 and u.user_type = ocs.user_type
                 and u.organization_id = ocs.organization_id
-
-        left join int_csat_typeform_profile_latest as cctpl
-            on
-                u.profile_id = cctpl.profile_id
-                and u.organization_id = cctpl.organization_id
 
 {% endsnapshot %}

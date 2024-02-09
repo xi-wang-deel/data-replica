@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__custom_amendment_items
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: EOR
+
+        Table description
+
+    columns:
+      - name: amendment_flow_id
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__amendment_flow_id") }}
+
+      - name: custom_amendment_item_id
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__custom_amendment_item_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__eor_contract_id") }}
+
+      - name: eor_sow_id
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__eor_sow_id") }}
+
+      - name: legal_ticket_id
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__legal_ticket_id") }}
+
+      - name: context
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__context") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__description") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__status") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_amendment_items__type") }}
