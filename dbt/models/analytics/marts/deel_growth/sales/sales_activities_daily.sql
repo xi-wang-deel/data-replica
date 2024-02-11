@@ -8,11 +8,11 @@
 ) }}
 
 {% set product_codes = [('EOR', 'eor'), ('IC', 'ic'), ('GP', 'gp'), ('SHD', 'shield'),
-    ('US Payroll [Embedded]', 'us_payroll'), ('PEO', 'peo')] %}
+    ('USP', 'us_payroll'), ('PEO', 'peo')] %}
 
 {% set stages = [('Interest', 'interest'), ('Pre-Qualification', 'pre_qualification'),
     ('Sales Qualified', 'sales_qualified'), ('Evaluation', 'evaluation'),
-    ('Proposal \ Negotiation', 'proposal_negotiation'), ('Mutual Agreement', 'mutual_agreement'),
+    ('Proposal \\\ Negotiation', 'proposal_negotiation'), ('Mutual Agreement', 'mutual_agreement'),
     ('Onboarding', 'onboarding')] %}
 
 with opportunities as (
@@ -23,8 +23,8 @@ opportunity_line_items as (
     select
         *,
         case
-            when product_code like 'PEO-%'
-                then 'PEO'
+            when product_code like 'PEO-%' then 'PEO'
+            when product_code = 'US Payroll [Embedded]' then 'USP'
             else product_code
         end as product_code_adjusted
     from {{ ref('salesforce_opportunity_line_items') }}
@@ -58,7 +58,7 @@ date_user_spine as (
     from
         dates
         inner join opportunities
-            on dates.date between opportunities.opportunity_created_at::date and current_date
+            on dates.date between opportunities.opportunity_created_at::date and current_date + 365
 ),
 
 -- Get number of opportunities by created date
@@ -67,7 +67,8 @@ opportunities_created as (
         opportunity_created_at::date as activity_date,
         opportunity_owner_id_opportunity_creation as owner_id,
         count(*) as num_opportunities_created,
-        count(case when sales_qualified_date is not null then 1 end) as num_opportunities_sales_qualified
+        count(case when sales_qualified_date is not null then 1 end) as num_opportunities_sales_qualified,
+        sum(pipeline_arr_generated) as arr_pipeline_generated
     from opportunities
     group by 1, 2
 ),
@@ -105,6 +106,7 @@ opportunities_closed as (
         count(case when stage_name = 'Closed Lost' then 1 end) as num_opportunities_closed_lost,
         count(distinct account_id) as num_accounts_closed_won,
         count(*) as num_opportunities_due_to_close,
+        count(case when stage_name not in ('Closed Won', 'Closed Lost') then 1 end) as num_opportunities_not_yet_closed,
         sum(closed_won_arr_forecast) / 12 as mrr_closed_won,
         sum(closed_lost_arr_forecast) / 12 as mrr_closed_lost,
         sum(pipeline_arr_open) / 12 as mrr_pipeline_not_closed,
@@ -155,7 +157,16 @@ line_items_aggregated as (
                     then
                         opportunity_line_items.line_item_unit_price
                         * opportunity_line_items.line_item_quantity
-            end) as {{ product.1 }}_mrr_closed_won
+            end) as {{ product.1 }}_mrr_closed_won,
+
+            sum(case
+                when
+                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    and opportunities.stage_name = 'Closed Won'
+                    then
+                        opportunity_line_items.line_item_quantity
+            end) as {{ product.1 }}_quantity_closed_won
+
             {% if not loop.last %}
                 ,
             {% endif %}
@@ -178,7 +189,21 @@ activities_aggregated as (
                 activity_sub_category = 'Call'
                 and call_duration_seconds is not null then 1
         end) as num_calls_answered,
-        count(case when activity_sub_category = 'Email' then 1 end) as num_emails,
+        count(case
+            when activity_sub_category = 'Email' and subject not like '[Outreach] [Email] [In]%'
+                then 1
+        end) as num_emails_sent,
+        count(case when subject like '[Outreach] [Email] [Out]%' then 1 end) as num_emails_sent_outreach,
+        count(case when subject like '[Outreach] [Email] [In]%' then 1 end) as num_emails_responded_outreach,
+        count(case when subject like '[Outreach] [Call]%' then 1 end) as num_calls_outreach,
+        count(case
+            when
+                subject like '[Outreach] [Call]%'
+                and call_duration_seconds is not null then 1
+        end) as num_calls_answered_outreach,
+        count(case when subject like '[Outreach] [Call]%[Left Voicemail]%' then 1 end) as num_calls_voicemail_outreach,
+        count(case when subject like '[Gong%' then 1 end) as num_calls_gong,
+        count(case when subject like '[Gong%Left Voicemail%' then 1 end) as num_calls_voicemail_gong,
         count(case when activity_type = 'Demo' then 1 end) as num_demos,
         count(case when activity_type = 'Meeting' then 1 end) as num_meetings,
         count(case when activity_type = 'Meeting' and is_no_show then 1 end) as num_meetings_no_show
@@ -224,10 +249,13 @@ final as (
         -- Opportunity Actions
         coalesce(opportunities_created.num_opportunities_created, 0) as num_opportunities_created,
         coalesce(opportunities_created.num_opportunities_sales_qualified, 0) as num_opportunities_sales_qualified,
+        coalesce(opportunities_created.arr_pipeline_generated, 0) as arr_pipeline_generated,
         coalesce(opportunities_closed.num_opportunities_closed_won, 0) as num_opportunities_closed_won,
         coalesce(opportunities_closed.num_opportunities_closed_lost, 0) as num_opportunities_closed_lost,
         coalesce(opportunities_closed.num_accounts_closed_won, 0) as num_accounts_closed_won,
         coalesce(opportunities_closed.num_opportunities_due_to_close, 0) as num_opportunities_due_to_close,
+        coalesce(opportunities_closed.num_opportunities_not_yet_closed, 0) as num_opportunities_not_yet_closed,
+        coalesce(opportunities_closed.total_sales_cycle_days, 0) as total_sales_cycle_days,
 
         -- Accounts
         coalesce(accounts_created.num_accounts_created, 0) as num_accounts_created,
@@ -247,9 +275,16 @@ final as (
         {% endfor %}
 
         -- Activities
-        coalesce(activities_aggregated.num_emails, 0) as num_emails,
+        coalesce(activities_aggregated.num_emails_sent, 0) as num_emails_sent,
         coalesce(activities_aggregated.num_calls, 0) as num_calls,
         coalesce(activities_aggregated.num_calls_answered, 0) as num_calls_answered,
+        coalesce(activities_aggregated.num_emails_sent_outreach, 0) as num_emails_sent_outreach,
+        coalesce(activities_aggregated.num_emails_responded_outreach, 0) as num_emails_responded_outreach,
+        coalesce(activities_aggregated.num_calls_outreach, 0) as num_calls_outreach,
+        coalesce(activities_aggregated.num_calls_answered_outreach, 0) as num_calls_answered_outreach,
+        coalesce(activities_aggregated.num_calls_voicemail_outreach, 0) as num_calls_voicemail_outreach,
+        coalesce(activities_aggregated.num_calls_gong, 0) as num_calls_gong,
+        coalesce(activities_aggregated.num_calls_voicemail_gong, 0) as num_calls_voicemail_gong,
         coalesce(activities_aggregated.num_demos, 0) as num_demos,
         coalesce(activities_aggregated.num_meetings, 0) as num_meetings,
         coalesce(activities_aggregated.num_meetings_no_show, 0) as num_meetings_no_show,
@@ -260,7 +295,9 @@ final as (
                 as {{ product.1 }}_mrr_pipeline_not_closed,
             coalesce(line_items_aggregated.{{ product.1 }}_mrr_pipeline_expected_to_close, 0)
                 as {{ product.1 }}_mrr_pipeline_expected_to_close,
-            coalesce(line_items_aggregated.{{ product.1 }}_mrr_closed_won, 0) as {{ product.1 }}_mrr_closed_won
+            coalesce(line_items_aggregated.{{ product.1 }}_mrr_closed_won, 0) as {{ product.1 }}_mrr_closed_won,
+            coalesce(line_items_aggregated.{{ product.1 }}_quantity_closed_won, 0) as {{ product.1 }}_quantity_closed_won
+
             {% if not loop.last %}
                 ,
             {% endif %}
