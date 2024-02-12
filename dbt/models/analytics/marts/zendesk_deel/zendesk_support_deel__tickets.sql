@@ -354,12 +354,14 @@ select
     t.custom_destination_country,
     t.incident_type,
     t.has_manager_reviewed,
+    t.is_this_a_long_process,
     t.reason_for_incident_and_action,
     t.incident_comment,
     t.what_action_is_required_from_payroll,
     t.choose_the_stakeholder,
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
+    t.manual_long_process_category,
     ur7.name as agent_filling_ticket_name,
     ur7.support_team_lead as agent_filling_ticket_team,
     ur7.pod_affiliation as agent_filling_ticket_pod,
@@ -380,7 +382,7 @@ select
     rci.domain_product_team_mapping,
     rci.program_mapping,
     jid.team_owning_the_request as jira_escalated_team_owner,
-    iff(jid.has_jira_l4_escalation >= 1 and t.jira_escalated_at is not null, true, false) as is_escalated_to_jira_eng_l4,
+    iff(jid.has_jira_l4_escalation >= 1 and t.jira_escalated_at is not null, true, false) as is_escalated_to_jira_eng_l3,
     coalesce(t.custom_root_cause_support, ti.custom_root_cause_support) as custom_root_cause_support,
     ti2.status as escalated_side_ticket_status,
     ti2.priority as escalated_side_ticket_priority,
@@ -452,7 +454,7 @@ select
     t.is_cx_escalated_to_fincrime,
     t.is_cx_escalated_to_fintech,
     t.is_cx_escalated_to_ex,
-    t.is_cx_escalated_to_l3,
+    t.is_cx_escalated_to_external_teams,
     t.is_cx_escalated_to_sales,
     t.is_cx_escalated_to_csm,
     t.is_cx_escalated_to_payroll,
@@ -621,16 +623,16 @@ select
     coalesce(cocx.channel, cocx2.channel) as cohere_channel,
     coalesce(cocx.enduser_profile_type, cocx2.enduser_profile_type) as cohere_enduser_profile_type,
 
-    ---Simplesat L3 (HRX/Payroll) & ZD integration
+    ---Simplesat L2 (HRX/Payroll) & ZD integration
     iff(
         t.last_group_category_ever not in ('L1 Support', 'L2 Support'),
         coalesce(cohrx.csat_score, cohrx2.csat_score, sshrx.agent_csat_score, t.custom_agent_csat_score), null
-    ) as l3_csat_score,
-    coalesce(cohrx.csat_followup_answer, cohrx2.csat_followup_answer, sshrx.follow_up_answer) as l3_csat_follow_up_answer,
-    coalesce(ur6.name, sshrx.ticket_team_member_name) as l3_csat_agent_name,
-    coalesce(ur6.email, sshrx.ticket_team_member_email) as l3_csat_agent_email,
-    iff(l3_csat_score is not null, coalesce(t.tag_agent_csat_at, cohrx.created_at, cohrx2.created_at, sshrx.survey_created_at), null)
-        as l3_csat_inserted_at
+    ) as l2_csat_score,
+    coalesce(cohrx.csat_followup_answer, cohrx2.csat_followup_answer, sshrx.follow_up_answer) as l2_csat_follow_up_answer,
+    coalesce(ur6.name, sshrx.ticket_team_member_name) as l2_csat_agent_name,
+    coalesce(ur6.email, sshrx.ticket_team_member_email) as l2_csat_agent_email,
+    iff(l2_csat_score is not null, coalesce(t.tag_agent_csat_at, cohrx.created_at, cohrx2.created_at, sshrx.survey_created_at), null)
+        as l2_csat_inserted_at
 
 
 from

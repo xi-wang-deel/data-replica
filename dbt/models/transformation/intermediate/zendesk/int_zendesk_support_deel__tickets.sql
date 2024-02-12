@@ -85,28 +85,28 @@ norah_spam_tagged_or_csm as (
             case
                 when
                     tg.tag in (
-                        'escalated_to_payroll',
+                        'escalate_to_kyc',
+                        'escalate_to_emp_exp',
+                        'sent_to_exp',
                         'escalated_to_employee_exp',
+                        'escalate_to_employee_experience_l1',
+                        'escalate_to_sales',
+                        'escalate_to_csm',
+                        'sent_to_csm',
+                        'escalated_to_payroll',
                         'jira_escalated', 'jira_created',
+                        'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
                         'l2_slack_consult',
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx',
-                        'escalate_to_kyc',
-                        'escalate_to_emp_exp',
-                        'sent_to_exp',
-                        'escalate_to_employee_experience_l1',
-                        'escalate_to_sales',
-                        'escalate_to_csm',
-                        'sent_to_csm',
-                        'pop_request_dlocal'
+                        'l2_escalated_to_hrx'
                     ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
                     then 1
                 else 0
             end
-        ) as tag_cx_escalated_to_l3,
+        ) as tag_cx_escalated_to_external_teams,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag in ('escalated_to_payroll', 'l2_escalated_to_payroll') or tg.tag like '%escalated_to_l3_payroll' then 1 else 0 end)
@@ -661,6 +661,7 @@ select
     t.custom_destination_country,
     t.incident_type,
     t.has_manager_reviewed,
+    t.is_this_a_long_process,
     t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
     t.reason_for_incident_and_action,
     t.incident_comment,
@@ -669,6 +670,7 @@ select
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
     t.ai_sentiment_comment_count,
+    t.manual_long_process_category,
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
@@ -721,7 +723,7 @@ select
     tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
     tg.tag_cx_escalated_to_fintech as is_cx_escalated_to_fintech,
     tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
-    tg.tag_cx_escalated_to_l3 as is_cx_escalated_to_l3,
+    tg.tag_cx_escalated_to_external_teams as is_cx_escalated_to_external_teams,
     tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
