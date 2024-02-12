@@ -192,11 +192,11 @@ explore: tickets {
  #  relationship: many_to_many
  #}
 
-  join: tickets_rating {
-    type: left_outer
-    sql_on: ${tickets_rating.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
+ #join: tickets_rating {
+ #  type: left_outer
+ #  sql_on: ${tickets_rating.ticket_id} = ${tickets.id} ;;
+ #  relationship: one_to_one
+ #}
 
   join: organization {
     from: dim_organization
