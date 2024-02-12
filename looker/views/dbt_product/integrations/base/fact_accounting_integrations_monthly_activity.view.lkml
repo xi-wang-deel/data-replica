@@ -21,7 +21,14 @@ view: fact_accounting_integrations_monthly_activity {
 #{
 
   set: detail {
-    fields: [integration_id
+    fields: [integration_id,
+      organization_id,
+      integration_name,
+      integration_category,
+      is_first_active_month,
+      is_invoice_synced,
+      is_auto_sync_enabled,
+      is_active
     ]
   }
 
