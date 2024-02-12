@@ -54,5 +54,13 @@ view: +sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: email_reply_rate {
+    group_label: "Activities"
+    label: "% Email Reply Rate"
+    type: number
+    sql: ${num_emails_responded_outreach} / nullif(${num_emails_sent_outreach}, 0) ;;
+    description: "Number of email responses divided by number of emails sent. Note: can be more than 100%, as responses get recorded at the time when they're sent, not when the initial email was"
+    value_format_name: percent_1
+  }
 
 }

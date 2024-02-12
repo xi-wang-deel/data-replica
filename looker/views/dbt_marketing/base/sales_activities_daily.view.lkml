@@ -125,6 +125,14 @@ view: sales_activities_daily {
     description: "The number of opportunities by Close Date (may not actually have closed)"
   }
 
+  measure: num_opportunities_not_yet_closed {
+    group_label: "Opportunity Closure"
+    label: "# Opportunities Not Yet Closed"
+    type: sum
+    sql: ${TABLE}.num_opportunities_due_to_close ;;
+    description: "Out of all opportunities due to close in the observed month, the number of them that are still open as of now"
+  }
+
   measure: mrr_closed_won {
     group_label: "Revenue"
     label: "$ Closed Won MRR"
@@ -203,7 +211,7 @@ view: sales_activities_daily {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Proposal / Negotiation by Close Date "
     type: sum
-    sql: ${TABLE}.num_opportunities_in_interest_by_close_date ;;
+    sql: ${TABLE}.num_opportunities_in_proposal_negotiation_by_close_date ;;
   }
 
   measure: num_opportunities_in_mutual_agreement_by_close_date{
@@ -346,12 +354,28 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
-  measure: num_emails {
+  measure: num_emails_sent {
     group_label: "Activities"
-    label: "# Emails"
+    label: "# Emails Sent"
     type: sum
-    sql: ${TABLE}.num_emails ;;
+    sql: ${TABLE}.num_emails_sent ;;
     description: "Total number of demos, according to the Salesforce Task object"
+  }
+
+  measure: num_emails_sent_outreach {
+    group_label: "Activities"
+    label: "# Emails Sent - Outreach"
+    type: sum
+    sql: ${TABLE}.num_emails_sent_outreach ;;
+    description: "Total number of emails sent registered via Outreach, according to the Salesforce Task object"
+  }
+
+  measure: num_emails_responded_outreach {
+    group_label: "Activities"
+    label: "# Emails Responded - Outreach"
+    type: sum
+    sql: ${TABLE}.num_emails_responded_outreach ;;
+    description: "Total number of emails responses via Outreach, according to the Salesforce Task object"
   }
 
   measure: num_calls {
@@ -360,6 +384,46 @@ view: sales_activities_daily {
     type: sum
     sql: ${TABLE}.num_calls ;;
     description: "Total number of calls made, according to the Salesforce Task object"
+  }
+
+  measure: num_calls_outreach {
+    group_label: "Activities"
+    label: "# Calls - Outreach"
+    type: sum
+    sql: ${TABLE}.num_calls_outreach ;;
+    description: "Total number of calls registered on Outreach, according to the Salesforce Task object"
+  }
+
+  measure: num_calls_answered_outreach {
+    group_label: "Activities"
+    label: "# Calls Answered - Outreach"
+    type: sum
+    sql: ${TABLE}.num_calls_answered_outreach ;;
+    description: "Total number of calls from Outreach being answered, according to the Salesforce Task object"
+  }
+
+  measure: num_calls_voicemail_outreach {
+    group_label: "Activities"
+    label: "# Voicemails - Outreach"
+    type: sum
+    sql: ${TABLE}.num_calls_voicemail_outreach ;;
+    description: "Total number of voicemails left from Outreach, according to the Salesforce Task object"
+  }
+
+  measure: num_calls_voicemail_gong {
+    group_label: "Activities"
+    label: "# Voicemails - Outreach"
+    type: sum
+    sql: ${TABLE}.num_calls_voicemail_gong ;;
+    description: "Total number of voicemails left from Gong, according to the Salesforce Task object"
+  }
+
+  measure: num_calls_gong {
+    group_label: "Activities"
+    label: "# Calls - Outreach"
+    type: sum
+    sql: ${TABLE}.num_calls_gong ;;
+    description: "Total number of calls registered on Outreach, according to the Salesforce Task object"
   }
 
   measure: num_calls_answered {
@@ -403,6 +467,14 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: eor_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quanity Closed Won - EOR"
+    type: sum
+    sql: ${TABLE}.eor_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
   measure: eor_mrr_pipeline_not_closed {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - EOR"
@@ -428,6 +500,14 @@ view: sales_activities_daily {
     sql: ${TABLE}.ic_mrr_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
+  }
+
+  measure: ic_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quanity Closed Won - IC"
+    type: sum
+    sql: ${TABLE}.ic_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
   }
 
   measure: ic_mrr_pipeline_not_closed {
@@ -457,6 +537,14 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: gp_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quanity Closed Won - GP"
+    type: sum
+    sql: ${TABLE}.gp_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
   measure: gp_mrr_pipeline_not_closed {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - GP"
@@ -482,6 +570,14 @@ view: sales_activities_daily {
     sql: ${TABLE}.shield_mrr_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
+  }
+
+  measure: shield_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quanity Closed Won - Shield"
+    type: sum
+    sql: ${TABLE}.shield_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
   }
 
   measure: shield_mrr_pipeline_not_closed {
@@ -511,6 +607,14 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: us_payroll_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quanity Closed Won - US Payroll"
+    type: sum
+    sql: ${TABLE}.us_payroll_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
   measure: us_payroll_mrr_pipeline_not_closed {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - US Payroll"
@@ -534,8 +638,16 @@ view: sales_activities_daily {
     label: "$ MRR Closed Won - PEO"
     type: sum
     sql: ${TABLE}.peo_mrr_closed_won ;;
-    description: "The sum of quantity for the product in question, for all opportunities"
+    description: "The sum of unit price for the product in question, for all opportunities"
     value_format_name: usd_0
+  }
+
+  measure: peo_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quanity Closed Won - PEO"
+    type: sum
+    sql: ${TABLE}.peo_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
   }
 
   measure: peo_mrr_pipeline_not_closed {
