@@ -21,7 +21,19 @@ view: fact_gp_integrations_sync_attempts {
 #{
 
   set: detail {
-    fields: [
+    fields: [integration_id,
+      organization_id,
+      sync_attempt_id,
+      gp_external_employee_id,
+      integration_name,
+      sync_resource_type,
+      error_message,
+      is_synced,
+      is_error,
+      legal_entity_ids,
+      number_of_legal_entity_ids,
+      day_diff_from_created_to_activated,
+      day_diff_from_connected_to_activated
     ]
   }
 
@@ -228,6 +240,7 @@ view: fact_gp_integrations_sync_attempts {
     type: count_distinct
     description: "count distinct sync attempt"
     sql: ${sync_attempt_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: count_synced_attempt {
@@ -235,18 +248,21 @@ view: fact_gp_integrations_sync_attempts {
     filters: [is_synced: "yes"]
     description: "count distinct successful sync attempt"
     sql: ${sync_attempt_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: count_integration_id {
     type: count_distinct
     description: "count distinct integration id"
     sql: ${integration_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: count_unique_employee_id {
     type: count_distinct
     description: "count distinct external employee id with sync attempts"
     sql: ${gp_external_employee_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: count_synced_unique_employee_id {
@@ -254,6 +270,7 @@ view: fact_gp_integrations_sync_attempts {
     filters: [is_synced: "yes"]
     description: "count distinct synced external employee id"
     sql: ${gp_external_employee_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: count_unique_employee_id_synced_with_errors {
@@ -261,6 +278,7 @@ view: fact_gp_integrations_sync_attempts {
     filters: [is_error: "yes"]
     description: "count distinct external employee id with sync errors"
     sql: ${gp_external_employee_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: pct_employee_id_synced_with_errors {
@@ -268,6 +286,7 @@ view: fact_gp_integrations_sync_attempts {
     description: "pct of external employee id with sync errors"
     value_format_name: percent_1
     sql: ${count_unique_employee_id_synced_with_errors}/${count_unique_employee_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: count_legal_entities {
@@ -275,6 +294,7 @@ view: fact_gp_integrations_sync_attempts {
     filters: [rn: "1"]
     description: "count number of legal entity ids"
     sql: ${number_of_legal_entity_ids} ;;
+    drill_fields: [detail*]
   }
 
   measure: median_day_diff_from_created_to_activated {
@@ -284,6 +304,7 @@ view: fact_gp_integrations_sync_attempts {
     description: "median of the days difference between integration created and activated dates for every unique integration."
     sql: ${day_diff_from_created_to_activated} ;;
     value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: avg_day_diff_from_created_to_activated {
@@ -293,6 +314,7 @@ view: fact_gp_integrations_sync_attempts {
     description: "average of the days difference between integration created and activated dates for every unique integration."
     sql: ${day_diff_from_created_to_activated} ;;
     value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: median_day_diff_from_connected_to_activated {
@@ -302,6 +324,7 @@ view: fact_gp_integrations_sync_attempts {
     description: "median of the day difference between integration connected and activated dates for every unique integration."
     sql: ${day_diff_from_connected_to_activated} ;;
     value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: avg_day_diff_from_connected_to_activated {
@@ -311,6 +334,7 @@ view: fact_gp_integrations_sync_attempts {
     description: "average of the day difference between integration connected and activated dates for every unique integration."
     sql: ${day_diff_from_connected_to_activated} ;;
     value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
 #}

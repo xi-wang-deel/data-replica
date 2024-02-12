@@ -21,7 +21,14 @@ view: fact_accounting_integrations_monthly_activity {
 #{
 
   set: detail {
-    fields: [integration_id
+    fields: [integration_id,
+      organization_id,
+      integration_name,
+      integration_category,
+      is_first_active_month,
+      is_invoice_synced,
+      is_auto_sync_enabled,
+      is_active
     ]
   }
 
@@ -102,7 +109,7 @@ view: fact_accounting_integrations_monthly_activity {
 ##################
 
   measure: count {
-    hidden: no
+    hidden: yes
     type: count
     drill_fields: [detail*]
   }
@@ -112,6 +119,7 @@ view: fact_accounting_integrations_monthly_activity {
     filters: [is_active: "yes"]
     sql: ${organization_id} ;;
     description: "count of organizations that have activated an accounting integration, and enabled automatic transactions syncing or synced and invoice in the last month"
+    drill_fields: [detail*]
   }
 
   measure: count_auto_sync_enabled_organization {
@@ -119,6 +127,7 @@ view: fact_accounting_integrations_monthly_activity {
     filters: [is_auto_sync_enabled: "yes"]
     sql: ${organization_id} ;;
     description: "count of organizations that enabled auto sync"
+    drill_fields: [detail*]
   }
 
 }
