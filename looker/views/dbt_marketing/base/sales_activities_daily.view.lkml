@@ -35,6 +35,27 @@ view: sales_activities_daily {
     sql: ${TABLE}.activity_date ;;
     description: "The date when the activity happened. Note: for Events, this is the date of the created_at timestamp, but the Task
     object has its own field (also called activity_date) which is used here, and can deviate from created_at"
+      html:
+      {% if is_current_period._value == "Yes" %}
+         <p style="background-color: lightgrey">{{ rendered_value }}</p>
+       {% else %}
+        {{ rendered_value }}
+       {% endif %};;
+  }
+
+  dimension_group: activity_join {
+    hidden: yes
+    description: "Date field to get user info for the correct time period from the salesforce users daily table (partition_date for past dates, current info for future periods)"
+    type: time
+    timeframes: [date]
+    sql: case when ${sales_activities_daily.activity_date} < current_date then ${sales_activities_daily.activity_date} else current_date - 1 end ;;
+  }
+
+
+  dimension: is_current_period {
+    type: yesno
+    hidden: yes
+    sql: date_trunc(${date_granularity}, ${TABLE}.activity_date) = date_trunc(${date_granularity}, current_date) ;;
   }
 
   dimension: date_granularity {
