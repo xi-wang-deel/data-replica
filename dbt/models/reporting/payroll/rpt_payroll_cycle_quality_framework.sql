@@ -549,6 +549,7 @@ final as (
         rpt.payment_date_1,
         rpt.expected_pay_date,
         rpt.has_payment_calendar,
+        rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
         rpt.is_single_g2n_upload,
         rpt.has_customer_contact,
