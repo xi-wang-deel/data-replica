@@ -131,12 +131,6 @@ explore: eor_contracts_base {
     sql_on: ${eor_sow_qes.eor_sow_id} = ${eor_sow.eor_sow_id} ;;
     relationship: many_to_one
   }
-  join: eor_amendment_timestamps {
-    from: eor_amendment_timestamps
-    type: left_outer
-    sql_on:  ${eor_sow.eor_sow_id} = ${eor_amendment_timestamps.eor_sow_id} ;;
-    relationship: one_to_one
-  }
   join: eor {
     from: dim_eors
     type: left_outer
