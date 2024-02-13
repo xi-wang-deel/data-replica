@@ -6,7 +6,16 @@
     tags = ['hourly', 'revenue']
 ) }}
 
-with final as (
+with conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate as fx_rate_from_forex
+    from {{ ref('int_forex') }}
+),
+
+final as (
     select
         tr.transaction_id,
         tr.created_at,
@@ -18,11 +27,18 @@ with final as (
         tr.currency,
         abs(a.advance_amount) as advance_amount,
         a.discount_rate,
-        abs(a.discount_amount) as amount_usd
+        case
+            when tr.currency = 'USD' then abs(a.discount_amount)
+            else abs(a.discount_amount / c.fx_rate_from_forex)
+        end as amount_usd
     from
         {{ ref('int_transactions') }} tr
-        join {{ ref('stg_deel_public__advances') }} a
+        inner join {{ ref('stg_deel_public__advances') }} a
             on a.advance_id = tr.advance_id
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and a.approved_at::date = c.conversion_date
     where
         tr.contract_id = -210
         and tr.transaction_type = 'pay_in'
