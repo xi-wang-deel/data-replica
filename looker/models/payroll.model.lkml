@@ -200,7 +200,7 @@ explore: fact_payslips {
     view_label: "Contracts"
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_payslips.contract_oid} = ${fact_contracts.contract_oid} ;;
+    sql_on: coalesce(${fact_payslips.eor_contract_id}, ${fact_payslips.global_payroll_contract_id}, ${fact_payslips.peo_contract_id}, ${fact_payslips.hris_contract_id}) = ${fact_contracts.contract_id} ;;
   }
 
   join: dim_legal_entity {
@@ -209,6 +209,20 @@ explore: fact_payslips {
     relationship: many_to_one
     sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+    fields: [
+      dim_gp_entities.has_embedded_payroll_enabled,
+      dim_gp_entities.has_pricing_set,
+      dim_gp_entities.has_customer_deliverable_document,
+      dim_gp_entities.is_soft_gp_enabled,
+      dim_gp_entities.is_gp_customer_deliverables_enabled]
+  }
+
 }
 
 explore: payroll_packages {
