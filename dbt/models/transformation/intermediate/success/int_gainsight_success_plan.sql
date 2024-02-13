@@ -81,6 +81,7 @@ final as (
         success_plan.objective_total,
         success_plan.task_open,
         success_plan.task_closed,
+        success_plan.percent_complete,
         success_plan.employees_onboarded_gp,
         success_plan.employees_onboarded_eor,
         success_plan.employees_onboarded_hris,

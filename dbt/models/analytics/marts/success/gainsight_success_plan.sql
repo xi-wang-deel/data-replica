@@ -43,6 +43,7 @@ final as (
         objective_total,
         task_open,
         task_closed,
+        percent_complete,
         employees_onboarded_gp,
         employees_onboarded_eor,
         employees_onboarded_hris,

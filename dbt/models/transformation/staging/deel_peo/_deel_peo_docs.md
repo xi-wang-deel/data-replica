@@ -161,13 +161,16 @@ Alien registration expiration in format (YYYY-MM-DD format) for employees with w
 {% enddocs %}
 
 {% docs deel_peo_contracts__activated_at %}
-Date of the record creation
-{% enddocs %}
-
-{% docs deel_peo_contracts__deactivated_at %}
 Timestamp when the contract was activated
 {% enddocs %}
 
+{% docs deel_peo_contracts__deactivated_at %}
+Timestamp when the contract was deactivated
+{% enddocs %}
+
+{% docs deel_peo_contracts__is_active %}
+Flag (T/F) indicating if contract is currently active - either before or after start date. 
+{% enddocs %}
 
 #stg_deel_peo__peo_clients
 
@@ -237,6 +240,18 @@ Null if the record has been never created on PrismHR, if not it will show the la
 
 {% docs deel_peo_clients__status_updated_at %}
 When the client status is going to be apply
+{% enddocs %}
+
+{% docs deel_peo_clients__activated_at %}
+Timestamp when PEO client was activated
+{% enddocs %}
+
+{% docs deel_peo_clients__deactivated_at %}
+Timestamp when PEO client was deactivated
+{% enddocs %}
+
+{% docs deel_peo_clients__is_active %}
+Flag (T/F) indicating if PEO client is currently active
 {% enddocs %}
 
 

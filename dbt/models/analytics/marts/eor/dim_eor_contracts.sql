@@ -101,7 +101,17 @@ final as (
                                   'is_fx_currency_allowed', 'is_ea_wet_ink_signature_required'],
                                   relation_alias = 'eorcountry', prefix = 'EOR_COUNTRY_') }},
 
-        -- EOR fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
+        -- EOR fields; Explicitly select those that already start with the desired prefix (eor_)
+        eors.eor_profile_id,
+        eors.eor_taxdata_id,
+        eors.eor_internal_name,
+        eors.eor_name,
+        eors.eor_email,
+        eors.eor_legal_name,
+        eors.eor_state,
+        eors.eor_city,
+        eors.eor_address,
+        eors.eor_zip,
         {{ dbt_utils.star(from=ref('int_eors'),
                           except=['eor_id', 'is_internal', 'eor_type', 'has_work_visa','eor_profile_id', 'eor_taxdata_id',
                                   'eor_internal_name', 'eor_name', 'eor_email','eor_legal_name', 'eor_state', 'eor_city',

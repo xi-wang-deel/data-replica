@@ -28,12 +28,14 @@ with final as (
         -- Numerics
 
         -- Booleans
-
+        is_active,
         -- Dates
 
         -- Timestamps
         created_at,
         updated_at,
+        active_date as activated_at,
+        deactivated_date as deactivated_at,
         prism_sync_date as prism_synced_at,
         status_date as status_updated_at
 

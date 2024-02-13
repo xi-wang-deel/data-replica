@@ -101,6 +101,14 @@ models:
         description: | 
           {{ doc("snowflake_column_usage__user_name") }}
 
+      - name: user_name_raw
+        description: | 
+          {{ doc("snowflake_column_usage__user_name_raw") }}
+
+      - name: user_email
+        description: | 
+          {{ doc("snowflake_column_usage__user_email") }}
+
       - name: query_start_time
         description: | 
           {{ doc("snowflake_column_usage__query_start_time") }}
@@ -120,6 +128,14 @@ models:
       - name: table_name
         description: | 
           {{ doc("snowflake_column_usage__table_name") }}
+
+      - name: column_name
+        description: | 
+          {{ doc("snowflake_column_usage__column_name") }}
+
+      - name: is_looker_query
+        description: | 
+          {{ doc("snowflake_column_usage__is_looker_query") }}
 
       - name: is_sensitive
         description: | 
@@ -149,6 +165,14 @@ models:
         description: | 
           {{ doc("snowflake_column_usage__user_name") }}
 
+      - name: user_name_raw
+        description: | 
+          {{ doc("snowflake_column_usage__user_name_raw") }}
+
+      - name: user_email
+        description: | 
+          {{ doc("snowflake_column_usage__user_email") }}
+
       - name: query_start_time
         description: | 
           {{ doc("snowflake_column_usage__query_start_time") }}
@@ -172,6 +196,10 @@ models:
       - name: column_name
         description: | 
           {{ doc("snowflake_column_usage__column_name") }}
+
+      - name: is_looker_query
+        description: | 
+          {{ doc("snowflake_column_usage__is_looker_query") }}
 
       - name: is_sensitive
         description: | 
@@ -676,3 +704,85 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: looker_query_history
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Looker query history including Snowflake query ID's and query text.
+
+    columns:
+      - name: looker_dashboard_id
+        description: |
+          {{ doc("looker_query_history__looker_dashboard_id") }}
+
+      - name: looker_history_id
+        description: |
+          {{ doc("looker_query_history__looker_history_id") }}
+
+      - name: looker_query_id
+        description: |
+          {{ doc("looker_query_history__looker_query_id") }}
+
+      - name: looker_user_id
+        description: |
+          {{ doc("looker_query_history__looker_user_id") }}
+
+      - name: snowflake_query_id
+        description: |
+          {{ doc("looker_query_history__snowflake_query_id") }}
+
+      - name: looker_dashboard_title
+        description: |
+          {{ doc("looker_query_history__looker_dashboard_title") }}
+
+      - name: looker_explore
+        description: |
+          {{ doc("looker_query_history__looker_explore") }}
+
+      - name: looker_history_result_source
+        description: |
+          {{ doc("looker_query_history__looker_history_result_source") }}
+
+      - name: looker_history_slug
+        description: |
+          {{ doc("looker_query_history__looker_history_slug") }}
+
+      - name: looker_history_status
+        description: |
+          {{ doc("looker_query_history__looker_history_status") }}
+
+      - name: looker_query_fields
+        description: |
+          {{ doc("looker_query_history__looker_query_fields") }}
+
+      - name: looker_user_name
+        description: |
+          {{ doc("looker_query_history__looker_user_name") }}
+
+      - name: query_start_time
+        description: |
+          {{ doc("looker_query_history__query_start_time") }}
+
+      - name: query_text
+        description: |
+          {{ doc("looker_query_history__query_text") }}
+
+      - name: snowflake_user_name
+        description: |
+          {{ doc("looker_query_history__snowflake_user_name") }}
+
+      - name: user_email
+        description: |
+          {{ doc("looker_query_history__user_email") }}
+
+      - name: extracted_from_looker_at
+        description: |
+          {{ doc("looker_query_history__extracted_from_looker_at") }}
+
+      - name: looker_history_created_date
+        description: |
+          {{ doc("looker_query_history__looker_history_created_date") }}
+

@@ -348,10 +348,10 @@ view: tickets{
     description: "Is true if a ticket has been escalated to JIRA in ZD. Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
   }
 
-  dimension: is_escalated_to_jira_eng_l4 {
+  dimension: is_escalated_to_jira_eng_l3 {
     label: "Is JIRA Escalated to Eng (L3)?"
     type: yesno
-    sql: ${TABLE}.is_escalated_to_jira_eng_l4;;
+    sql: ${TABLE}.is_escalated_to_jira_eng_l3;;
     description: "Is true if a ticket has been escalated to JIRA in ZD and the JIRA issue type is (ENG - Escalations or Payments Operations - Escalations). Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
   }
 
@@ -1893,9 +1893,10 @@ view: tickets{
     label: " Is CX Escalated to L2"
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}."IS_CX_ESCALATED_TO_L3" >= 1 ;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_EXTERNAL_TEAMS" >= 1 ;;
     description: "Tickets Escalated by CX to L2. These tags are considered as a L2 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX', 'escalate_to_kyc',
-                        'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal'"
+                        'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal'
+                        - Escalations within CX teams are not considered in this metric"
   }
 
   dimension: is_norah {
@@ -2180,41 +2181,41 @@ view: tickets{
 
   ###### HRX CSAT ########
 
-  dimension: l3_csat_score {
-    group_label: "L3 CSAT"
+  dimension: l2_csat_score {
+    group_label: "L2 CSAT"
     type: number
-    sql: ${TABLE}.l3_csat_score ;;
-    description: "L3 CSAT Score"
+    sql: ${TABLE}.l2_csat_score ;;
+    description: "L2 CSAT Score"
   }
 
-  dimension: l3_agent_csat_score_categories {
-    group_label: "L3 CSAT"
+  dimension: l2_agent_csat_score_categories {
+    group_label: "L2 CSAT"
     type: string
     sql: case
-            when ${l3_csat_score} in ('1','2') then 'Negative'
-            when ${l3_csat_score} in ('3') then 'Neutral'
-            when ${l3_csat_score} in ('4','5') then 'Positive'
+            when ${l2_csat_score} in ('1','2') then 'Negative'
+            when ${l2_csat_score} in ('3') then 'Neutral'
+            when ${l2_csat_score} in ('4','5') then 'Positive'
             end;;
-    description: "L3 CSAT Categories: Negative, Neutral & Positive"
+    description: "L2 CSAT Categories: Negative, Neutral & Positive"
   }
 
-  dimension: hrx_csat_agent_name {
-    group_label: "L3 CSAT"
+  dimension: l2_csat_agent_email {
+    group_label: "L2 CSAT"
     type: string
-    sql: ${TABLE}.hrx_csat_agent_name ;;
-    description: "Agent who received the L3 CSAT score"
+    sql: ${TABLE}.l2_csat_agent_email ;;
+    description: "Agent who received the L2 CSAT score"
   }
 
-  dimension: l3_csat_follow_up_answer {
-    group_label: "L3 CSAT"
+  dimension: l2_csat_follow_up_answer {
+    group_label: "L2 CSAT"
     type: string
-    sql: ${TABLE}.l3_csat_follow_up_answer ;;
-    description: "L3 CSAT followup answer score"
+    sql: ${TABLE}.l2_csat_follow_up_answer ;;
+    description: "L2 CSAT followup answer score"
   }
 
-  dimension_group: l3_csat_inserted_at {
-    label: "L3 CSAT Inserted at"
-    group_label: "L3 CSAT"
+  dimension_group: l2_csat_inserted_at {
+    label: "L2 CSAT Inserted at"
+    group_label: "L2 CSAT"
     type: time
     datatype: timestamp
     timeframes: [
@@ -2231,7 +2232,7 @@ view: tickets{
       day_of_month,
       month_name
     ]
-    sql: ${TABLE}.l3_csat_inserted_at ;;
+    sql: ${TABLE}.l2_csat_inserted_at ;;
     description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
   }
 
@@ -2596,6 +2597,22 @@ view: tickets{
         when long_process_category = 'Document Dropoff' then 'Payroll'
         when long_process_category = 'Multi Country tickets' then 'Support L1'
         when long_process_category = 'Support Escalations' then 'Support L1'"
+  }
+
+  dimension: is_this_a_long_process {
+    group_label: "OPS Long Process"
+    label: "Is Manually Marked as Long Process?"
+    type: yesno
+    sql: ${TABLE}.is_this_a_long_process;;
+    description: "True if the ZD ticket was manually marked by agent as a long process"
+  }
+
+  dimension: manual_long_process_category{
+    group_label: "OPS Long Process"
+    label: "Manual Long Process Category"
+    type: string
+    sql: ${TABLE}.manual_long_process_category;;
+    description: "Long Process Category indicated by Agent"
   }
 
   dimension: was_incorrectly_escalated {

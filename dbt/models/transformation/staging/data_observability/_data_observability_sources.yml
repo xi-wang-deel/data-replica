@@ -6,3 +6,4 @@ sources:
     tables:
       - name: fivetran_schemas
       - name: fivetran_tables
+      - name: looker_history

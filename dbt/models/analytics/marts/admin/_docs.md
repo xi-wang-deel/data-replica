@@ -170,7 +170,17 @@ Unique ID of the query
 {% enddocs %}
 
 {% docs snowflake_column_usage__user_name %}
-Snowflake user who accessed the table/column
+Snowflake user who accessed the table/column. If the query is a Looker query, shows the Snowflake user name of the Looker
+user who ran the query.
+{% enddocs %}
+
+{% docs snowflake_column_usage__user_name_raw %}
+Actual Snowflake user who accessed the table/column. For Looker queries, user_name_raw = 'LOOKER_USER'.
+{% enddocs %}
+
+{% docs snowflake_column_usage__user_email %}
+Email of the user who accessed the table/column. If the query is a Looker query, shows the email of the Looker
+user who ran the query.
 {% enddocs %}
 
 {% docs snowflake_column_usage__query_start_time %}
@@ -195,6 +205,10 @@ Name of the table queried
 
 {% docs snowflake_column_usage__column_name %}
 Name of the column queried
+{% enddocs %}
+
+{% docs snowflake_column_usage__is_looker_query %}
+Boolean indiciating whether the query was run via Looker.
 {% enddocs %}
 
 {% docs snowflake_column_usage__is_sensitive %}
@@ -259,4 +273,78 @@ All of the "first" nodes, or raw source nodes, of each possible path to the colu
 
 {% docs snowflake_column_lineage_paths__is_sensitive %}
 Boolean indicating if the columns contain sensitive data in its lineage.
+{% enddocs %}
+
+# Looker Query History 
+
+{% docs looker_query_history__looker_dashboard_id %}
+ID of Looker Dashboard through which the query was run
+{% enddocs %}
+
+{% docs looker_query_history__looker_history_id %}
+Unique ID of Looker History
+{% enddocs %}
+
+{% docs looker_query_history__looker_query_id %}
+ID of Looker query. Corresponds to each saved Looker query, not each query run. 
+{% enddocs %}
+
+{% docs looker_query_history__looker_user_id %}
+Looker User ID
+{% enddocs %}
+
+{% docs looker_query_history__snowflake_query_id %}
+Unique Snowflake Query ID. Can be joined to Snowflake Query History and Snowflake Column/Table Usage
+{% enddocs %}
+
+{% docs looker_query_history__looker_dashboard_title %}
+Title of Looker Dashboard through which the query was run
+{% enddocs %}
+
+{% docs looker_query_history__looker_explore %}
+Name of Looker Explore through which the query was run
+{% enddocs %}
+
+{% docs looker_query_history__looker_history_result_source %}
+Indicates whether query results were obtained via a Snowflake query or the Looker cache
+{% enddocs %}
+
+{% docs looker_query_history__looker_history_slug %}
+Unique Slug included in Snowflake query text
+{% enddocs %}
+
+{% docs looker_query_history__looker_history_status %}
+Query status
+{% enddocs %}
+
+{% docs looker_query_history__looker_query_fields %}
+List of Looker fields included in the query
+{% enddocs %}
+
+{% docs looker_query_history__looker_user_name %}
+Looker User Name
+{% enddocs %}
+
+{% docs looker_query_history__query_start_time %}
+Start time of Snowflake query
+{% enddocs %}
+
+{% docs looker_query_history__query_text %}
+Raw SQL text of query
+{% enddocs %}
+
+{% docs looker_query_history__snowflake_user_name %}
+Snowflake User Name (if available) of user who ran the query via Looker
+{% enddocs %}
+
+{% docs looker_query_history__user_email %}
+Looker User Email
+{% enddocs %}
+
+{% docs looker_query_history__extracted_from_looker_at %}
+Time when history data was extracted via the Looker API
+{% enddocs %}
+
+{% docs looker_query_history__looker_history_created_date %}
+Date when query was run on Looker
 {% enddocs %}

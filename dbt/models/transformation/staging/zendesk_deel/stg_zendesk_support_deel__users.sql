@@ -56,7 +56,7 @@ with final as (
 
         -- Dates
         case when u.role in ('agent', 'admin') then date_trunc(week, u.custom_support_cohort_date) end as agent_cohort,
-        case when u.role in ('agent', 'admin') then date_trunc(week, dateadd(week, 3, u.custom_support_cohort_date)) end
+        case when u.role in ('agent', 'admin') then date_trunc(week, dateadd(week, 4, u.custom_support_cohort_date)) end
             as agent_cohort_starting_flag,
 
         -- Timestamps

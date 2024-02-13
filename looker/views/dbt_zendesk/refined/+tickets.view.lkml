@@ -323,7 +323,7 @@ view: +tickets {
                   Business Owner: Hamdy Mohamed."
   }
 
-  dimension: is_l12_absorbed{
+  dimension: is_l1_absorbed{
     group_label: "Ops dimensions"
     label: "Is Ticket L1 Absorbed?"
     type: yesno
@@ -332,7 +332,7 @@ view: +tickets {
                   Business Owner: Hamdy Mohamed."
   }
 
-  dimension: is_l3_absorbed{
+  dimension: is_l2_absorbed{
     group_label: "Ops dimensions"
     label: "Is Ticket L2 Absorbed?"
     type: yesno
@@ -355,12 +355,12 @@ view: +tickets {
                   Business Owner: Hamdy Mohamed."
   }
 
-  measure: count_l12_absorbed{
+  measure: count_l1_absorbed{
     group_label: "Ops measures"
     label: "Count L1 Absorbed"
     type: count_distinct
     filters: {
-      field: is_l12_absorbed
+      field: is_l1_absorbed
       value: "Yes"
     }
     sql: ${id};;
@@ -369,12 +369,12 @@ view: +tickets {
                   Business Owner: Hamdy Mohamed."
   }
 
-  measure: count_l3_absorbed{
+  measure: count_l2_absorbed{
     group_label: "Ops measures"
     label: "Count L2 Absorbed"
     type: count_distinct
     filters: {
-      field: is_l3_absorbed
+      field: is_l2_absorbed
       value: "Yes"
     }
     sql: ${id};;
@@ -383,22 +383,22 @@ view: +tickets {
                   Business Owner: Hamdy Mohamed."
   }
 
-  measure: pct_l12_absorbed {
+  measure: pct_l1_absorbed {
     group_label: "Ops measures"
     label: "% L1 Absorbed"
     type: number
-    sql: ${count_l12_absorbed} / nullif(${count_absorbed}, 0) ;;
+    sql: ${count_l1_absorbed} / nullif(${count_absorbed}, 0) ;;
     value_format_name: percent_1
     drill_fields: [ticket_detail*]
     description: "Percentage of tickets L1 absorbed
                   Business Owner: Hamdy Mohamed."
   }
 
-  measure: pct_l3_absorbed {
+  measure: pct_l2_absorbed {
     group_label: "Ops measures"
     label: "% L2 Absorbed"
     type: number
-    sql: ${count_l3_absorbed} / nullif(${count_absorbed}, 0) ;;
+    sql: ${count_l2_absorbed} / nullif(${count_absorbed}, 0) ;;
     value_format_name: percent_1
     drill_fields: [ticket_detail*]
     description: "Percentage of tickets L2 absorbed
@@ -866,8 +866,8 @@ view: +tickets {
     description: "Ticket is solved after only one response from EX specialist. Tickest have 'norah' tag & only 1 agent responded before the ticket was solved"
   }
 
-  dimension: is_l1_escalated_to_any_level {
-    label: "Is L1 Escalated to any Level"
+  dimension: is_l1_escalated_to_any_team {
+    label: "Is L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
     group_label: "CX dimensions"
     type: yesno
     sql: ${has_tag_l1_escalated_to_l2_support} = 'Yes' or ${is_cx_escalated_l1_to_l2} = 'Yes';;
@@ -909,13 +909,14 @@ view: +tickets {
     description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
   }
 
-  measure: count_cx_escalated_to_l2_or_l3 {
+  measure: count_cx_escalated_to_any_team {
+    label: "Count L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
     group_label: "CX measures"
     type: count_distinct
-    filters: [is_l1_escalated_to_any_level: "Yes"]
+    filters: [is_l1_escalated_to_any_team: "Yes"]
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count Tickets Escalated by CX to any external teams . Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')"
+    description: "Count Tickets Escalated by CX to external teams or other CX Groups. Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')"
   }
 
   measure: count_escalated_from_support_tag {
@@ -989,6 +990,18 @@ view: +tickets {
     sql: ${id};;
     drill_fields: [ticket_detail*]
     description: "Count tickets with tag 'escalate_to_kyc'"
+  }
+
+  measure: count_cx_escalated_to_mobility {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_mobility
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'escalated_to_mobility', 'l2_escalated_to_mobility'"
   }
 
   measure: count_cx_escalated_to_ex {
@@ -1226,12 +1239,12 @@ view: +tickets {
 #   description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
 # }
 
-  measure: cx_to_l2_or_l3_escalation_rate {
+  measure: cx_to_any_team_escalation_rate {
     group_label: "CX measures"
-    label: "% Tickets Escalated to L2"
+    label: "% Tickets Escalated to any Team (CX Country Specs Or L2 External Teams)"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_cx_escalated_to_l2_or_l3} /nullif(${count},0) * 100 ;;
+    sql: 1.00 * ${count_cx_escalated_to_any_team} /nullif(${count},0) * 100 ;;
     drill_fields: [ticket_escalated_detail*]
     description: "Percentage of tickets with tags ('escalated_to_l2_support','escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
   }
@@ -1845,21 +1858,21 @@ view: +tickets {
     drill_fields: [ticket_escalated_detail*]
   }
 
-  measure: count_jira_escalated_to_engineering_l4 {
+  measure: count_jira_escalated_to_engineering_l3 {
     label: " Count JIRA Escalated to Eng (L3)"
     type: count_distinct
     group_label: "CX measures"
-    sql: case when ${is_escalated_to_jira_eng_l4} = 'Yes' then ${id} end ;;
-    filters: [is_escalated_to_jira_eng_l4: "Yes"]
+    sql: case when ${is_escalated_to_jira_eng_l3} = 'Yes' then ${id} end ;;
+    filters: [is_escalated_to_jira_eng_l3: "Yes"]
     drill_fields: [ticket_escalated_detail*]
   }
 
-  measure: pct_jira_escalated_to_engineering_l4 {
+  measure: pct_jira_escalated_to_engineering_l3 {
     type: number
     label: " % JIRA Escalated to Eng (L3)"
     group_label: "CX measures"
     value_format: "0.0%"
-    sql: ${count_jira_escalated_to_engineering_l4}* 1.0 /NULLIF(${count},0) ;;
+    sql: ${count_jira_escalated_to_engineering_l3}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [ticket_escalated_detail*]
   }
 
@@ -2105,112 +2118,112 @@ view: +tickets {
   }
 
 
-  measure: count_l3_csat_responses {
-    group_label: "L3 CSAT"
+  measure: count_l2_csat_responses {
+    group_label: "L2 CSAT"
     type: sum
-    sql: case when ${l3_csat_score} is not null then 1 else 0 end ;;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
+    sql: case when ${l2_csat_score} is not null then 1 else 0 end ;;
+    drill_fields: [l2_csat_score*]
   }
 
-  measure: avg_l3_csat_score {
-    group_label: "L3 CSAT"
+  measure: avg_l2_csat_score {
+    group_label: "L2 CSAT"
     type: average
-    sql: ${l3_csat_score} ;;
+    sql: ${l2_csat_score} ;;
     value_format_name: decimal_1
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
+    drill_fields: [l2_csat_score*]
   }
 
-  measure: pct_l3_csat_responses {
-    group_label: "L3 CSAT"
-    label: "% L3 CSAT response rate"
+  measure: pct_l2_csat_responses {
+    group_label: "L2 CSAT"
+    label: "% L2 CSAT response rate"
     type: number
-    sql: ${count_l3_csat_responses} / nullif(${count}, 0) ;;
+    sql: ${count_l2_csat_responses} / nullif(${count}, 0) ;;
     value_format_name: percent_1
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
+    drill_fields: [l2_csat_score*]
   }
 
-  dimension: is_l3_csat_score_1_or_2 {
-    group_label: "L3 CSAT"
+  dimension: is_l2_csat_score_1_or_2 {
+    group_label: "L2 CSAT"
     type: yesno
     hidden: yes
-    sql: ${l3_csat_score} in ('1','2');;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
-    description: "Flags if L3 Csat score is negative"
+    sql: ${l2_csat_score} in ('1','2');;
+    drill_fields: [l2_csat_score*]
+    description: "Flags if L2 Csat score is negative"
   }
 
-  dimension: is_l3_csat_score_3 {
-    group_label: "L3 CSAT"
+  dimension: is_l2_csat_score_3 {
+    group_label: "L2 CSAT"
     type: yesno
     hidden: yes
-    sql: ${l3_csat_score} in ('3');;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
-    description: "Flags if L3 Csat score is neutral"
+    sql: ${l2_csat_score} in ('3');;
+    drill_fields: [l2_csat_score*]
+    description: "Flags if L2 Csat score is neutral"
   }
 
 
-  dimension: is_l3_csat_score_4_or_5 {
-    group_label: "L3 CSAT"
+  dimension: is_l2_csat_score_4_or_5 {
+    group_label: "L23 CSAT"
     type: yesno
     hidden: yes
-    sql: ${l3_csat_score} in ('4','5');;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
-    description: "Flags if L3 Csat score is positive"
+    sql: ${l2_csat_score} in ('4','5');;
+    drill_fields: [l2_csat_score*]
+    description: "Flags if L2 Csat score is positive"
   }
 
-  dimension: is_l3_csat_non_positive {
-    group_label: "L3 CSAT"
+  dimension: is_l2_csat_non_positive {
+    group_label: "L2 CSAT"
     type: yesno
     hidden: yes
-    sql: ${l3_csat_score} in ('1', '2', '3');;
+    sql: ${l2_csat_score} in ('1', '2', '3');;
     drill_fields: [score_detail*]
     description: "Count tickets with CSAT score of 1, 2 or 3"
   }
 
-  measure: count_l3_csat_score_1_or_2  {
-    group_label: "L3 CSAT"
-    label: "Count L3 w/Csat 1 or 2"
+  measure: count_l2_csat_score_1_or_2  {
+    group_label: "L2 CSAT"
+    label: "Count L2 w/Csat 1 or 2"
     type: count_distinct
     filters: {
-      field: is_l3_csat_score_1_or_2
+      field: is_l2_csat_score_1_or_2
       value: "Yes"
     }
     sql: ${id};;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
-    description: "Counts if L3 Csat score is negative"
+    drill_fields: [l2_csat_score*]
+    description: "Counts if L2 Csat score is negative"
   }
 
-  measure: count_l3_csat_score_3  {
-    group_label: "L3 CSAT"
-    label: "Count L3 w/Csat 3"
+  measure: count_l2_csat_score_3  {
+    group_label: "L2 CSAT"
+    label: "Count L2 w/Csat 3"
     type: count_distinct
     filters: {
-      field: is_l3_csat_score_3
+      field: is_l2_csat_score_3
       value: "Yes"
     }
     sql: ${id};;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
-    description: "Counts if L3 Csat score is neutral"
+    drill_fields: [l2_csat_score*]
+    description: "Counts if L2 Csat score is neutral"
   }
 
-  measure: count_l3_csat_score_4_or_5  {
-    group_label: "L3 CSAT"
-    label: "Count L3 w/Csat 4 or 5"
+  measure: count_l2_csat_score_4_or_5  {
+    group_label: "L2 CSAT"
+    label: "Count L2 w/Csat 4 or 5"
     type: count_distinct
     filters: {
-      field: is_l3_csat_score_4_or_5
+      field: is_l2_csat_score_4_or_5
       value: "Yes"
     }
     sql: ${id};;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
+    drill_fields: [l2_csat_score*]
     description: "Counts if L3 Csat score is positive"
   }
 
-  measure: count_l3_csat_score_1_2_or_3  {
-    group_label: "L3 CSAT"
-    label: "Count L3 w/Csat Non-Positive (1,2,3)"
+  measure: count_l2_csat_score_1_2_or_3  {
+    group_label: "L2 CSAT"
+    label: "Count L2 w/Csat Non-Positive (1,2,3)"
     type: count_distinct
     filters: {
-      field: is_l3_csat_non_positive
+      field: is_l2_csat_non_positive
       value: "Yes"
     }
     sql: ${id};;
@@ -2219,31 +2232,31 @@ view: +tickets {
   }
 
 
-  measure: avg_l3_csat_score_negative {
-    group_label: "L3 CSAT"
-    label: "Avg % L3 w/Csat 1 or 2"
+  measure: avg_l2_csat_score_negative {
+    group_label: "L2 CSAT"
+    label: "Avg % L2 w/Csat 1 or 2"
     value_format_name: percent_1
     type: number
-    sql: ${count_l3_csat_score_1_or_2}/nullif(${count_l3_csat_responses},0) ;;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
+    sql: ${count_l2_csat_score_1_or_2}/nullif(${count_l2_csat_responses},0) ;;
+    drill_fields: [l2_csat_score*]
   }
 
-  measure: avg_l3_csat_score_neutral {
-    group_label: "L3 CSAT"
-    label: "Avg % L3 w/Csat 3"
+  measure: avg_l2_csat_score_neutral {
+    group_label: "L2 CSAT"
+    label: "Avg % L2 w/Csat 3"
     value_format_name: percent_1
     type: number
-    sql: ${count_l3_csat_score_3}/nullif(${count_l3_csat_responses},0) ;;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
+    sql: ${count_l2_csat_score_3}/nullif(${count_l2_csat_responses},0) ;;
+    drill_fields: [l2_csat_score*]
   }
 
-  measure: avg_l3_csat_score_positive {
-    group_label: "L3 CSAT"
-    label: "Avg % L3 w/Csat 4 or 5"
+  measure: avg_l2_csat_score_positive {
+    group_label: "L2 CSAT"
+    label: "Avg % L2 w/Csat 4 or 5"
     value_format_name: percent_1
     type: number
-    sql: ${count_l3_csat_score_4_or_5}/nullif(${count_l3_csat_responses},0) ;;
-    drill_fields: [ticket_detail*, l3_csat_score, l3_csat_follow_up_answer, hrx_csat_agent_name]
+    sql: ${count_l2_csat_score_4_or_5}/nullif(${count_l2_csat_responses},0) ;;
+    drill_fields: [l2_csat_score*]
   }
 
   measure: count_abandoned_chats {
@@ -2628,12 +2641,12 @@ view: +tickets {
     description: "Percentage of Ticket with a CX escalation tag: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
-  measure: escalation_rate_l1_to_l2_or_l3 {
-    label: "Escalation Rate (L1 to L2)"
+  measure: escalation_rate_cx_to_any_team {
+    label: "Escalation Rate to any Team (CX Country Specs Or L2 External Teams)"
     group_label: "CX measures"
     type: number
     value_format: "0.00%"
-    sql: ${count_cx_escalated_to_l2_or_l3} / nullif(${count},0);;
+    sql: ${count_cx_escalated_to_any_team} / nullif(${count},0);;
     drill_fields: [ticket_detail*]
     description: "Percentage of Ticket with a CX escalation tag: 'escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
@@ -5157,5 +5170,11 @@ view: +tickets {
     ]
   }
 
+  set: l2_csat_score {
+    fields: [
+      ticket_link,created_date, status, via_channel, requester.name, subject, assignee.name, groups.name,
+      l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
+    ]
+  }
 
 }

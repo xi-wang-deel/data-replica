@@ -1506,6 +1506,30 @@ explore: organization {
     sql_on:  ${dim_deel_org_chart_relationships.child_profile_work_email} = ${organization.account_owner_email} ;;
   }
 
+  join: dim_profile {
+    type: full_outer
+    sql_on: ${organization.organization_id} = ${dim_profile.last_organization_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_products_of_interests {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_products_of_interests.organization_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_notifications {
+    type: full_outer
+    sql_on: ${dim_profile.profile_id} = ${dim_notifications.profile_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_email_notification_settings {
+    type: left_outer
+    sql_on: ${dim_profile.profile_id} = ${dim_email_notification_settings.profile_id};;
+    relationship: one_to_many
+  }
+
 }
 
 
