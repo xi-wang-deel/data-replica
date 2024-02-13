@@ -4169,6 +4169,61 @@ view: dim_eor_contracts {
     description: "Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit"
   }
 
+  dimension: eor_internal_name {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_internal_name ;;
+    description: "Internal name of the EOR"
+  }
+
+  dimension: eor_name {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_name ;;
+    description: "Name of the EOR"
+  }
+
+  dimension: eor_email {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_email ;;
+    description: "Email of the EOR"
+  }
+
+  dimension: eor_legal_name {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_legal_name ;;
+    description: "Legal name of the EOR"
+  }
+
+  dimension: eor_state {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_state ;;
+    description: "State of the EOR"
+  }
+
+  dimension: eor_city {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_city ;;
+    description: "City name of the EOR"
+  }
+
+  dimension: eor_address {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_address ;;
+    description: "Address of the EOR"
+  }
+
+  dimension: eor_zip {
+    type: number
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_zip ;;
+    description: "ZIP of the EOR"
+  }
 
 #}
 
