@@ -6,7 +6,7 @@ models:
       - name: currency
         tests:
           - accepted_values:
-              values: ['USD', 'EUR']
+              values: ['USD']
 
   - name: rev_deel_cards_fee
     columns:
