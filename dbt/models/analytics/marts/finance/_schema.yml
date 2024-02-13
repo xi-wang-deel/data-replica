@@ -601,9 +601,25 @@ models:
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__is_internal_deel_contractor") }}
 
+      - name: is_deel_card
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__is_deel_card") }}
+
       - name: payment_created_at
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__payment_created_at") }}
+
+      - name: withdrawal_created_at
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__withdrawal_created_at") }}
+
+      - name: withdrawal_paid_at
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__withdrawal_paid_at") }}
+
+      - name: cards_transaction_created_at
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__cards_transaction_created_at") }}
 
       - name: tms_transaction_date
         description: |
@@ -872,6 +888,10 @@ models:
       - name: payment_exchange_fixed_revenue_usd
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
+
+      - name: count_transactions
+        description: |
+          {{ doc("monthly_fintech_margin__count_transactions") }} 
 
   - name: fintech_margin_failed_payin
     description:  |

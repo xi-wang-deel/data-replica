@@ -9,7 +9,7 @@ fintech revenue - fintech costs for each payout
 {% enddocs %}
 
 {% docs monthly_fintech_margin__month %}
-month date
+month date. It uses withdrawal paid_at for contractor withdrawals, transaction created_at for cards, invoice paid_at for payin and receiver_created_at for intercompany
 {% enddocs %}
 
 {% docs monthly_fintech_margin__provider %}
@@ -36,8 +36,12 @@ overall type of payout
 Total USD amount (final_withdrawal_amount_usd and receiver_amount_usd) for transactions with FX applied.
 {% enddocs %}
 
+{% docs monthly_fintech_margin__count_transactions %}
+Number of transactions. It counts transaction_id for contractor withdrawals and Deel Cards, invoice_id for payin and intercompany_transaction_id for intercompany
+{% enddocs %}
+
 {% docs monthly_fintech_margin__monthly_fintech_margin_id %}
-Surrogate key for fintech margins. Uses type, revenue_usd and month
+Surrogate key for fintech margins. Uses type, revenue_usd, count_transactions and month
 {% enddocs %}
 
 ## fintech margin payin
@@ -435,8 +439,24 @@ Boolean, True if the TMS transaction related to the withdrawal is flagged 'recon
 Boolean, True if the withdrawal is requested by Deel internal contractor
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__is_deel_card %}
+Boolean, True if the withdrawal payment method is deel_card
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__payment_created_at %}
+Date of withdrawal, as per platfrom. It is null for Deel Card
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__withdrawal_created_at %}
 Date of withdrawal, as per platfrom
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__withdrawal_paid_at %}
+Date of withdrawal, as per platfrom. It is null for Deel Card
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__cards_transaction_created_at %}
+Date of withdrawal, as per platfrom. It is only informed for Deel Card
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__tms_transaction_date %}

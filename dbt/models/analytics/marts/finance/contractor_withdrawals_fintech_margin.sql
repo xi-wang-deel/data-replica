@@ -106,7 +106,8 @@ fact_withdrawals as (
         transaction_currency as initial_withdrawal_currency,
         transaction_amount as initial_withdrawal_amount,
         withdrawal_amount_usd as initial_withdrawal_amount_usd,
-        created_at
+        created_at,
+        paid_at
     from {{ ref('fact_withdrawals') }}
     where
         status = 'paid'
@@ -262,12 +263,15 @@ final as (
         -- Booleans
         t.is_reconciled as tms_is_reconciled,
         c.is_internal_deel_contractor,
+        w.is_deel_card,
 
         -- Dates
 
         -- Timestamps
         p.created_at as payment_created_at,
         w.created_at as withdrawal_created_at,
+        w.paid_at as withdrawal_paid_at,
+        cards.created_at as cards_transaction_created_at,
         t.created_at as tms_transaction_date
 
         -- Semi-structured data
