@@ -30,8 +30,11 @@ payment_method_update as (
 
 active_entities as (
     select distinct payroll_legal_entity_id
-    from {{ ref('dim_gp_employments') }}
-    where actual_contract_status = 'in_progress'
+    from {{ ref('fact_payroll_entities_activity') }}
+    where
+        experience_type in ('GP', 'EOR', 'PEO')
+        --just incase there is a delay in refresh at midnight
+        and date = current_date - 1
 ),
 
 final as (
