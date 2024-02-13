@@ -32,9 +32,9 @@ final as (
             else abs(a.discount_amount / c.fx_rate_from_forex)
         end as amount_usd
     from
-        {{ ref('int_transactions') }} tr
-        inner join {{ ref('stg_deel_public__advances') }} a
-            on a.advance_id = tr.advance_id
+        {{ ref('int_transactions') }} as tr
+        inner join {{ ref('stg_deel_public__advances') }} as a
+            on tr.advance_id = a.advance_id
         left join conversion as c
             on
                 tr.currency = c.to_currency
