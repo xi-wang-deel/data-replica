@@ -58,14 +58,15 @@ published_payslips as (
     group by all
 ),
 
-active_contracts_dec_23 as (
+--current months active contract numbers
+active_contracts_current as (
     select
         country_code,
-        (count_eor_active_contracts + count_gp_active_contracts) as count_eor_gp_active_contracts_dec_23
+        (count_eor_active_contracts + count_gp_active_contracts) as count_eor_gp_active_contracts_current
     from
         active_contracts
     where
-        activity_month = '2023-12-01'
+        activity_month = '2024-01-01'
 ),
 
 is_gp_active as (
@@ -101,11 +102,11 @@ country_maturity as (
         ac.country_code,
         case
             when
-                ac.count_eor_gp_active_contracts_dec_23 >= 600
+                ac.count_eor_gp_active_contracts_current >= 600
                 and prms.count_prms >= 2
                 then 'mature'
             when
-                ac.count_eor_gp_active_contracts_dec_23 >= 120
+                ac.count_eor_gp_active_contracts_current >= 120
                 and ips.country_code is not null --is_payroll_software_in_house
                 and gp.country_code is not null --is_gp_active
                 then 'growing'
@@ -113,7 +114,7 @@ country_maturity as (
         end as country_maturity,
         ips.country_code is not null as is_payroll_software_in_house,
         gp.country_code is not null as is_gp_active
-    from active_contracts_dec_23 as ac
+    from active_contracts_current as ac
         left join is_gp_active as gp
             on ac.country_code = gp.country_code
         left join is_payroll_software_inhouse as ips
@@ -122,6 +123,31 @@ country_maturity as (
             on
                 ac.country_code = prms.country_code
                 and prms.prms_month = '2024-01-01'
+),
+
+--most common cycle type per month in each country
+common_e2e_cycle as (
+    select
+        date_trunc('month', pc.cycle_start_date) as cycle_month,
+        pe.country_code,
+        pc.cycle_type as common_cycle_type,
+        --indicator of the number of cycles per month
+        --used to estimate the number of payslips to expect
+        case
+            when pc.cycle_type = 'MONTHLY' then 1
+            when pc.cycle_type = 'BIMONTHLY' then 2
+            when pc.cycle_type = 'BIWEEKLY' then 2.16
+        end as count_cycles_per_month,
+        count(distinct pc.payroll_legal_entity_id) as entity_count
+    from
+        {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('dim_payroll_entities') }} as pe
+            on pc.payroll_legal_entity_id = pe.payroll_legal_entity_id
+    where
+        pc.experience_type in ('EOR', 'GP')
+    group by all
+    --selects the cycle type used by most entities in each contry and month
+    qualify row_number() over (partition by cycle_month, pe.country_code order by entity_count desc) = 1
 ),
 
 final as (
@@ -136,7 +162,9 @@ final as (
         prms.count_prms,
         cm.country_maturity,
         cm.is_payroll_software_in_house,
-        cm.is_gp_active
+        cm.is_gp_active,
+        cec.common_cycle_type,
+        cec.count_cycles_per_month
     from active_contracts as ac
         left join prms
             on
@@ -148,6 +176,10 @@ final as (
                 and ac.country_code = p.country_code
         left join country_maturity as cm
             on ac.country_code = cm.country_code
+        left join common_e2e_cycle as cec
+            on
+                ac.activity_month = cec.cycle_month
+                and ac.country_code = cec.country_code
     where
         ac.activity_month >= '2023-01-01'
         and ac.activity_month <= current_date()
