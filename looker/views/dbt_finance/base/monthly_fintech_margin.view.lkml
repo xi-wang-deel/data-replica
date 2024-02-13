@@ -37,7 +37,7 @@ view: monthly_fintech_margin {
     primary_key: yes
     type: string
     sql: ${TABLE}.monthly_fintech_margin_id ;;
-    description: "Surrogate key for fintech margins. Uses type, revenue_usd and month"
+    description: "Surrogate key for fintech margins. Uses type, revenue_usd, count_transactions and month"
   }
 
   dimension: sub_type {
@@ -60,7 +60,7 @@ view: monthly_fintech_margin {
 
   dimension_group: ref_ {
     type: time
-    description: "Month Date"
+    description: "Month Date. It uses withdrawal paid_at for contractor withdrawals, transaction created_at for cards, invoice paid_at for payin and receiver_created_at for intercompany"
     timeframes: [
       raw,
       month,

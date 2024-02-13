@@ -45,7 +45,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension_group: payment_created {
     type: time
-    description: "Date of withdrawal, as per platfrom"
+    description: "Date of withdrawal, as per platfrom. It is null for Deel Card"
     timeframes: [
       raw,
       time,
@@ -56,6 +56,36 @@ view: contractor_withdrawals_fintech_margin {
       year
     ]
     sql: CAST(${TABLE}."PAYMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: withdrawal_paid {
+    type: time
+    description: "Date of withdrawal being paid out, as per platfrom. It is null for Deel Card"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."WITHDRAWAL_PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: cards_transaction_created {
+    type: time
+    description: "Date of withdrawal, as per platfrom. It is only informed for Deel Card"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CARDS_TRANSACTION_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: calculated_deel_variable_fx_spread_pct {
@@ -180,6 +210,13 @@ view: contractor_withdrawals_fintech_margin {
     group_label: "Booleans"
     description: "Boolean, True if the withdrawal is requested by Deel internal contractor"
     sql: ${TABLE}."IS_INTERNAL_DEEL_CONTRACTOR" ;;
+  }
+
+  dimension: is_deel_card {
+    type: yesno
+    group_label: "Booleans"
+    description: "Boolean, True if the withdrawal payment method is deel_card"
+    sql: ${TABLE}."IS_DEEL_CARD" ;;
   }
 
   dimension: is_provider_running_fx_conversion {
