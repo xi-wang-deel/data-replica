@@ -6,31 +6,67 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with renamed as (
 
     select
-        -- IDs
         id::varchar as bill_sync_attempt_id,
         integrationid::varchar as integration_id,
         iff(contains(invoiceref, 'deel'), replace(invoiceref, 'deel'), invoiceref)::varchar as invoice_id,
 
-        -- Strings
         'bill' as sync_resource_type,
         lower(status) as sync_attempt_status,
 
-        -- Booleans
-        iff(sync_attempt_status = 'failed', true, false) as is_error,
+        -- error should not be empty string in JSON
+        iff(sync_attempt_status = 'failed' and parse_json(result)::varchar != '{}', true, false) as is_error,
         iff(sync_attempt_status = 'succeeded', true, false) as is_synced,
 
-        -- Timestamps
         createdat::timestamp as sync_attempt_created_at,
         updatedat::timestamp as sync_attempt_updated_at,
-        _fivetran_synced::timestamp as fivetran_synced_at
+        _fivetran_synced::timestamp as fivetran_synced_at,
 
-        -- Semi-structured data
+        result as v
 
     from {{ source('deel_accounting', 'bills') }}
     where _fivetran_deleted = false
+
+),
+
+final as (
+
+    select
+        -- IDs
+        bill_sync_attempt_id,
+        integration_id,
+        invoice_id,
+
+        -- Strings
+        sync_resource_type,
+        sync_attempt_status,
+        -- error stored in different JSON objects and paths
+        iff(
+            is_error,
+            coalesce(
+                v:message,
+                v:details:data:Message,
+                v:data:error,
+                v:data:Message,
+                v:details:data:Detail
+            )::varchar, null
+        ) as error_message,
+
+        -- Booleans
+        is_error,
+        is_synced,
+
+        -- Timestamps
+        sync_attempt_created_at,
+        sync_attempt_updated_at,
+        fivetran_synced_at,
+
+        -- Semi-structured data
+        v as data_json
+
+    from renamed
 
 )
 

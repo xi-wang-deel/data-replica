@@ -38,6 +38,10 @@ models:
         description: |
           {{ doc("stg_deel_accounting__bills__sync_resource_type") }}
 
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_hr__resources__error_message") }}
+
       - name: sync_attempt_created_at
         description: |
           {{ doc("common_fields__created_at") }}
