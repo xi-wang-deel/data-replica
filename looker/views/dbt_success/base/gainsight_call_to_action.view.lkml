@@ -8,8 +8,8 @@ view: gainsight_call_to_action {
 #{
 
 ## Owner:'TREVOR_PAHIGIAN' ;;
-## Created date:11/08/23;;
-## Updated date:11/08/23;;
+## Created date:02/08/24;;
+## Updated date:02/08/24;;
 ## Description:'';;
 
 #}
@@ -23,6 +23,8 @@ view: gainsight_call_to_action {
   set: detail {
     fields: [
       cta_id,
+      organization_id,
+      sf_owner_id,
       cta_name,
       cta_status,
       cta_priority,
@@ -53,67 +55,25 @@ view: gainsight_call_to_action {
     description: "The gainsight ID associated with the call_to_action (CTA)"
   }
 
-  dimension: creator_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.creator_id ;;
-    description: "GS User ID of the user that created the CTA"
-  }
-
   dimension: success_plan_id {
-    hidden: yes
+    group_label: "CTA FK"
     type: string
     sql: ${TABLE}.success_plan_id ;;
     description: "GS success plan ID associated with the CTA"
   }
 
-  dimension: reason_id {
-    hidden: yes
+  dimension: sf_owner_id {
+    group_label: "CTA FK"
     type: string
-    sql: ${TABLE}.reason_id ;;
-    description: "GS CTA Reason ID assigned to the CTA"
+    sql: ${TABLE}.sf_owner_id ;;
+    description: "Identifier for a user (Deel employee) in Salesforce"
   }
 
-  dimension: type_id {
-    hidden: yes
+  dimension: organization_id {
+    group_label: "CTA FK"
     type: string
-    sql: ${TABLE}.type_id ;;
-    description: "GS CTA Type ID assigned to the CTA"
-  }
-
-  dimension: status_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.status_id ;;
-    description: "GS CTA Status ID assigned to the CTA"
-  }
-
-  dimension: owner_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.owner_id ;;
-    description: "GS User ID of user assigned as CTA owner"
-  }
-
-  dimension: priority_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.priority_id ;;
-    description: "GS CTA Priority ID assigned to the CTA"
-  }
-
-  dimension: company_id {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.company_id ;;
-    description: "GS Company ID associated to the CTA"
-  }
-
-  dimension: comments {
-    group_label: "CTA Dimensions"
-    type: string
-    sql: ${TABLE}.comments ;;
-    description: "Comments entered on the CTA object"
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
   }
 
   dimension: over_due_type {
@@ -161,11 +121,8 @@ view: gainsight_call_to_action {
   dimension: cta_url {
     group_label: "CTA Dimensions"
     type: string
-    sql: ${TABLE}.cta_gsid_url ;;
-    link: {
-      label: "Link to the CTA in Gainsight"
-      url: "{{ value }}"
-    }
+    sql: ${TABLE}.cta_url ;;
+    description: "Link to the CTA in Gainsight   "
   }
 
   dimension: days_past_due_date {
@@ -186,14 +143,35 @@ view: gainsight_call_to_action {
     group_label: "CTA Booleans"
     type: yesno
     sql: ${TABLE}.is_overdue ;;
-    description: "Status of a CTA whether it is past the due date (True/False)"
+    description: "Returns TRUE if the CTA was past its due date on the current day"
   }
 
   dimension: is_closed {
     group_label: "CTA Booleans"
     type: yesno
     sql: ${TABLE}.is_closed ;;
-    description: "It indicates whether a CTA is closed"
+    description: "Returns TRUE if the CTA was closed on the current day or prior"
+  }
+
+  dimension: is_created {
+    group_label: "CTA Booleans"
+    type: yesno
+    sql: ${TABLE}.is_created ;;
+    description: "Returns TRUE if the CTA was created on the current day"
+  }
+
+  dimension: is_open {
+    group_label: "CTA Booleans"
+    type: yesno
+    sql: ${TABLE}.is_open ;;
+    description: "Returns TRUE if the CTA was not closed on the current day"
+  }
+
+  dimension: is_due {
+    group_label: "CTA Booleans"
+    type: yesno
+    sql: ${TABLE}.is_due ;;
+    description: "Returns TRUE if the CTA was due on the current day"
   }
 
   dimension: due_date {
@@ -240,22 +218,6 @@ view: gainsight_call_to_action {
     description: "Timestamp that the CTA record was last updated"
   }
 
-  dimension_group: _fivetran_synced {
-    hidden: yes
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}._fivetran_synced ;;
-    description: "Timestamp that the CTA record last synced with fivetran"
-  }
-
 #}
 
 ##################
@@ -265,16 +227,9 @@ view: gainsight_call_to_action {
 #{
 
   measure: count {
+    label: "Count Cta"
     hidden: no
     type: count
-    drill_fields: [detail*]
-  }
-
-  measure: count_overdue_ctas {
-    label: "Count total overdue CTAs"
-    type: count_distinct
-    sql: ${cta_id} ;;
-    filters: [is_overdue: "yes"]
     drill_fields: [detail*]
   }
 

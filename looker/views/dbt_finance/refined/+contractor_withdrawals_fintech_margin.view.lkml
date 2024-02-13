@@ -205,7 +205,13 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: currency_value_format
     sql: iff(${is_initial_and_final_currency_the_same}='Yes', 0,${final_withdrawal_amount_usd}) ;;
   }
-
+  measure: total_provider_cross_border_revenue_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${provider_cross_border_revenue_usd} ;;
+  }
   #}
 
   ###################

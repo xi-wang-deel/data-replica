@@ -14,12 +14,13 @@ with import as (
         query_id,
         user_name,
         start_time,
-        upper(query_text) as query_text,
+        query_text,
         database_name,
         query_type
     from {{ source('security_monitoring', 'query_history_archive') }}
     where
-        database_name in ('RAW', 'TRANSFORMATION', 'ANALYTICS')
+        -- Include DEV_ANALYTICS because a lot of Looker analytics occurs in that DB
+        database_name in ('RAW', 'TRANSFORMATION', 'ANALYTICS', 'DEV_ANALYTICS')
         and query_type in ('SELECT', 'CREATE_TABLE_AS_SELECT', 'CREATE_VIEW')
         and user_name not in ('ML_USER', 'amplitude_user', 'FIVETRAN_USER', 'AIRFLOW_USER')
     {% if is_incremental() %} --noqa

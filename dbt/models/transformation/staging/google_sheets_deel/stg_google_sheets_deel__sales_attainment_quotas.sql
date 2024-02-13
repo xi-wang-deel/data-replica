@@ -12,18 +12,14 @@ with final as (
         quota_month,
         name as user_name,
         user_id,
-        email,
         start_date,
         months_in_deel,
         termination_date,
         fully_ramped,
         ramp_percentage,
-        current_role_start_date,
         segment,
-        on_leave,
         region,
         subregion,
-        sales_team,
         role,
         manager,
         new_biz_quota,
@@ -33,7 +29,7 @@ with final as (
         expansion_credited_rev,
         total_revenue_credited
     from
-        {{ source('google_sheets', 'final_quota_carrying_team_history') }}
+        {{ source('google_sheets', 'sales_attainment_quotas') }}
 )
 
 select * from final

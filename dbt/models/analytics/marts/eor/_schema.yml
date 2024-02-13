@@ -5657,6 +5657,22 @@ models:
         description: |
           {{ doc("deel_eor_experience__amendment_flows__void_deadline_type") }}
 
+      - name: custom_amendment_type
+        description: |
+          {{ doc("eor_amendment_flows__custom_amendment_type") }}
+
+      - name: custom_amendment_context
+        description: |
+          {{ doc("eor_amendment_flows__custom_amendment_context") }}
+
+      - name: custom_amendment_description
+        description: |
+          {{ doc("eor_amendment_flows__custom_amendment_description") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__rejection_reason") }}
+
       - name: rejection_context
         description: |
           {{ doc("deel_eor_experience__amendment_flows__rejection_context") }}
@@ -5708,3 +5724,77 @@ models:
       - name: current_statuses_admin_platform_names
         description: |
           {{ doc("eor_amendment_flows__current_statuses_admin_platform_names") }}
+
+  - name: eor_amendment_flow_items
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Shows data on individual items amended within each EOR amendment flow
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("eor_amendment_flow_items__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amendment_flow_id
+        description: |
+          {{ doc("eor_amendment_flow_items__amendment_flow_id") }}
+
+      - name: amendment_item_id
+        description: |
+          {{ doc("eor_amendment_flow_items__amendment_item_id") }}
+
+      - name: custom_amendment_item_id
+        description: |
+          {{ doc("eor_amendment_flow_items__custom_amendment_item_id") }}
+
+      - name: custom_amendment_legal_ticket_id
+        description: |
+          {{ doc("eor_amendment_flow_items__custom_amendment_legal_ticket_id") }}
+
+      - name: amendment_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__amendment_type") }}
+
+      - name: context
+        description: |
+          {{ doc("eor_amendment_flow_items__context") }}
+
+      - name: custom_amendment_description
+        description: |
+          {{ doc("eor_amendment_flow_items__custom_amendment_description") }}
+
+      - name: custom_amendment_rejection_reason
+        description: |
+          {{ doc("eor_amendment_flow_items__custom_amendment_rejection_reason") }}
+
+      - name: custom_amendment_status
+        description: |
+          {{ doc("eor_amendment_flow_items__custom_amendment_status") }}
+
+      - name: is_admin_update
+        description: |
+          {{ doc("deel_eor_experience__amendment_flow_items__is_admin_update") }}
+
+      - name: item
+        description: |
+          {{ doc("eor_amendment_flow_items__item") }}
+
+      - name: new_value
+        description: |
+          {{ doc("eor_amendment_flow_items__new_value") }}
+
+      - name: previous_value
+        description: |
+          {{ doc("eor_amendment_flow_items__previous_value") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("eor_amendment_flow_items__unique_key") }}
+

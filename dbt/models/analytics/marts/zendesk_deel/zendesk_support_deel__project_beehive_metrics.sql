@@ -24,7 +24,7 @@ with beehive_l1_l2_tickets as (
         thf.number_of_cx_distinct_assignees,
         thf.number_of_cx_distinct_groups,
         thf.solved as last_solved_at,
-        tsd.pending_status_duration_hours,
+        (tsd.pending_status_duration_hours + tsd.partial_inbetween_solved_status_duration_hours) as pending_status_duration_hours,
         thf.first_response as first_response_at
 
     from

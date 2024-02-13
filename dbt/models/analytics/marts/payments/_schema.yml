@@ -1216,6 +1216,10 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__method_chain_id") }}
 
+      - name: assignee_user_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__assignee_user_id") }}
+
       - name: manual_psp
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__manual_psp") }}
@@ -1933,6 +1937,61 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_public__payment_cycle__created_at") }}
+
+
+  - name: dim_provider_settings
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay Out
+      
+      Table of payment provider settings, such as SLAs, Cut-Offs, etc.
+
+    columns:
+      - name: provider_settings_id
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__provider_settings_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: provider_settings_uuid
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__provider_settings_uuid") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__country") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__currency") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__provider") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__type") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__value") }}
+
+      - name: label
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__label") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__provider_settings__updated_at") }}
 
 
   - name: fact_payment_methods

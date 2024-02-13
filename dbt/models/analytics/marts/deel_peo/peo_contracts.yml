@@ -397,6 +397,33 @@ models:
         description: |
           {{ doc("int_peo_contracts__timestamp_all_mandatory_compliance_documents_submitted") }}
 
+      - name: activated_at
+        description: |
+          {{ doc("deel_peo_contracts__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("deel_peo_contracts__deactivated_at") }}
+
+      - name: is_active
+        description: |
+          {{ doc("deel_peo_contracts__is_active") }}
+
+      - name: client_activated_at
+        description: |
+          {{ doc("deel_peo_clients__activated_at") }}
+
+      - name: client_deactivated_at
+        description: |
+          {{ doc("deel_peo_clients__deactivated_at") }}
+
+      - name: is_client_active
+        description: |
+          {{ doc("deel_peo_clients__is_active") }}
+
+      - name: client_name
+        description: |
+          {{ doc("deel_peo_clients__client_name") }}
 
 
 

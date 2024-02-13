@@ -20,6 +20,7 @@ with final as (
         type as activity_type,
         inbound_product_interest_c as inbound_product_interest,
         response_status_cp_c as response_status,
+        subject,
 
         -- Numerics
         call_duration_in_seconds as call_duration_seconds,

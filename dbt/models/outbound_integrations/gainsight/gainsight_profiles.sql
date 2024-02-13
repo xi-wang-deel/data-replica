@@ -61,6 +61,10 @@ final as (
         domain,
         domain_type,
         country_code,
+        organization_role_list,
+
+        -- booleans
+        is_organization_admin,
 
         -- Timestamps
         created_at,

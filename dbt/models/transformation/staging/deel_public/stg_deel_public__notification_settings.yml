@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_public__notification_settings
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Givi Chopikashvili
+
+    columns:
+      - name: notification_settings_id
+        description: |
+          {{ doc("stg_deel_public__notification_settings__notification_settings_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: daily_digest_hour
+        description: |
+          {{ doc("stg_deel_public__notification_settings__daily_digest_hour") }}
+
+      - name: notification_format
+        description: |
+          {{ doc("stg_deel_public__notification_settings__notification_format") }}

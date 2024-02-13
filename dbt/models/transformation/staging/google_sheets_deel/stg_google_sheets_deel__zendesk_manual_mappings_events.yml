@@ -1,0 +1,77 @@
+version: 2
+
+models:
+
+  - name: stg_google_sheets_deel__zendesk_manual_mappings_events
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      This model is for storing data for zendesk tags manual mappings.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=140024529
+
+    columns:
+      - name: event_name
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__event_name") }}
+
+      - name: event_category
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__event_category") }}
+
+      - name: event_type
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__event_type") }}
+
+      - name: owner
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__owner") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__description") }}
+
+      - name: logic_tags
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__logic_tags") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__tags") }}
+
+      - name: logic_tags_2
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__logic_tags_2") }}
+
+      - name: tags_2
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__tags_2") }}
+
+      - name: logic_tags_3
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__logic_tags_3") }}
+
+      - name: tags_3
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__tags_3") }}
+
+      - name: logic_group_category
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__logic_group_category") }}
+
+      - name: group_category
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__group_category") }}
+
+      - name: logic_requester
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__logic_requester") }}
+
+      - name: requester
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__requester") }}
+
+      - name: sql_key
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__sql_key") }}

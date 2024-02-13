@@ -9,6 +9,9 @@
 
 {%- set risky_withdrawal_methods = "('pay_pal', 'binance', 'coinbase')" -%}
 
+{%- set middle_east_countries = "('AF', 'BH', 'CY', 'EG', 'IR', 'IQ', 'IL', 'JO', 'KW', 'LB', 'OM', 'PS', 'QA', 'SA', 'SY', 'TR', 'AE', 'YE')" -%}
+
+
 -- (7) Retrieve median withdrawal amount per withdrawer (profile_id) for weekly / month / quarterly
 -- Do for more than X amount of active contracts?
 with timelined_medians as (
@@ -233,6 +236,7 @@ select
     withd.payment_method,
     withd.withdrawal_amount_usd,
     withd.country,
+    withd.country in {{ middle_east_countries }} as country_in_middle_east,
     withd.account_number,
     withd.beneficiary_name,
     prof.name as profile_name,
@@ -260,3 +264,5 @@ from
         on withd.withdrawer_profile_id = mdpsb.withdrawer_profile_id
     left join {{ ref('dim_profile') }} as prof
         on withd.withdrawer_profile_id = prof.profile_id
+where
+    prof.domain not in ('deel', 'letsdeel')

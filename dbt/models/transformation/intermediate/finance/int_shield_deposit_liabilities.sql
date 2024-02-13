@@ -70,11 +70,17 @@ shield_deposits as (
         and ci.is_parent_invoice = false
         and pi.is_parent_invoice = true
         and shield_msa_invoices.invoice_id is not null
+        -- filter logic given by engineer on Shield team
         and (
             (shield_msa_invoices.status = 'paid' and ci.status = 'paid')
             or (shield_msa_invoices.status = 'refunded' and ci.status = 'failed')
             or (shield_msa_invoices.status = 'paid' and ci.status = 'refunded')
-            or (shield_deposit_refunds.shield_deposit_refund_id is not null and shield_deposit_refunds.refunded_off_platform = true)
+            or (shield_deposit_refunds.shield_deposit_refund_id is not null and (
+                -- refunded off platform
+                shield_deposit_refunds.refunded_off_platform = true
+                -- refunded on platform
+                or (shield_deposit_refunds.refunded_off_platform = false and shield_deposit_refunds.refund_status = 'PAID')
+            ))
         )
 
 ),
@@ -121,11 +127,14 @@ shield_deposit_refunds as (
         and ci.is_parent_invoice = false
         and pi.is_parent_invoice = true
         and shield_msa_invoices.invoice_id is not null
+        -- filter logic given by engineer on Shield team
         and (
             (shield_msa_invoices.status = 'refunded' and ci.status = 'failed')
             or (shield_msa_invoices.status = 'paid' and ci.status = 'refunded')
             or (shield_deposit_refunds.shield_deposit_refund_id is not null and (
+                -- refunded off platform
                 shield_deposit_refunds.refunded_off_platform = true
+                -- refunded on platform
                 or (shield_deposit_refunds.refunded_off_platform = false and shield_deposit_refunds.refund_status = 'PAID')
             ))
         )
@@ -145,7 +154,8 @@ unioned as (
         sd.payment_currency,
         sd.deposit_currency,
         sd.invoice_amount,
-        sd.transacted_at
+        sd.transacted_at,
+        'standard' as deposit_type
     from shield_deposits as sd
 
     union all
@@ -163,7 +173,8 @@ unioned as (
         sdr.payment_currency,
         sdr.deposit_currency,
         sdr.invoice_amount,
-        sdr.transacted_at
+        sdr.transacted_at,
+        null as deposit_type
     from shield_deposit_refunds as sdr
 
 ),
@@ -182,6 +193,7 @@ final as (
         'shield' as type,
         payment_currency,
         deposit_currency,
+        deposit_type,
         -- Numerics
         payment_amount,
         invoice_amount,

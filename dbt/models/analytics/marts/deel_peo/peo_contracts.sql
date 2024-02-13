@@ -56,6 +56,8 @@ with final as (
         admin_contract_status,
         job_title,
         employee_email,
+        invited_email,
+        client_name,
 
         employee_emergency_contact_phone,
         employee_emergency_contact_name,
@@ -96,6 +98,8 @@ with final as (
         is_employee_profile_created,
         is_prism_employee_profile_created,
         is_prism_client_profile_created,
+        is_active,
+        is_client_active,
         has_accepted_electronic_consent_fill,
         is_waiting_for_ssn,
 
@@ -127,6 +131,10 @@ with final as (
         created_at,
         updated_at,
         employee_profile_created_at,
+        activated_at,
+        deactivated_at,
+        client_activated_at,
+        client_deactivated_at,
         i9_section_1_approved_at,
         i9_section_1_rejected_at,
 

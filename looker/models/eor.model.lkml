@@ -34,16 +34,16 @@ access_grant: can_access_pii_data {
 # BASE EXPLORE, USE FOR EXTENDS
 
 explore: eor_contracts_base {
-  from: fact_eor_contracts
+  from: dim_eor_contracts
   view_name: eor_contracts_base
   view_label: "EOR Contracts"
 
-  join: dim_eor_contracts {
-    view_label: "EOR Contracts Consolidated"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${eor_contracts_base.contract_id} = ${dim_eor_contracts.contract_id} ;;
-  }
+  # join: dim_eor_contracts {
+  #   view_label: "EOR Contracts Consolidated"
+  #   type: left_outer
+  #   relationship: one_to_one
+  #   sql_on: ${eor_contracts_base.contract_id} = ${dim_eor_contracts.contract_id} ;;
+  # }
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
@@ -130,12 +130,6 @@ explore: eor_contracts_base {
     type: left_outer
     sql_on: ${eor_sow_qes.eor_sow_id} = ${eor_sow.eor_sow_id} ;;
     relationship: many_to_one
-  }
-  join: eor_amendment_timestamps {
-    from: eor_amendment_timestamps
-    type: left_outer
-    sql_on:  ${eor_sow.eor_sow_id} = ${eor_amendment_timestamps.eor_sow_id} ;;
-    relationship: one_to_one
   }
   join: eor {
     from: dim_eors
@@ -580,7 +574,7 @@ explore: eors {
 
   join: eor_contracts_base {
     view_label: "EOR Contracts"
-    from: fact_eor_contracts
+    from: dim_eor_contracts
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_id} = ${eors.eor_id} ;;
@@ -611,7 +605,7 @@ explore: eor_payslip_approvals {
   }
   join: eor_contracts {
     view_label: "EOR Contracts"
-    from: fact_eor_contracts
+    from: dim_eor_contracts
     fields: [eor_contracts.employment_country, eor_contracts.eor_id]
     type: left_outer
     relationship: many_to_one

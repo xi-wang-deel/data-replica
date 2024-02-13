@@ -9,7 +9,7 @@ view: deposit_liabilities {
 
 ## Owner:'AARON_HOCKEY' ;;
 ## Created date:11/22/23;;
-## Updated date:02/05/24;;
+## Updated date:02/08/24;;
 ## Description:'';;
 
 #}
@@ -178,6 +178,12 @@ view: deposit_liabilities {
     description: "transacted date"
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}.transacted_date ;;
+  }
+
+  dimension: deposit_type {
+    type: string
+    sql: ${TABLE}.deposit_type ;;
+    description: "'standard' or 'severance' for EOR deposits. 'standard' for Shield and GP deposits. Null for refunds."
   }
 
 #}

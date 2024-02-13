@@ -1,0 +1,43 @@
+-- stg_data_observability__looker_query_history.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'data_team',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+
+        -- Primary Key
+        history_id as looker_history_id,
+
+        -- IDs
+        history_slug,
+        query_id,
+        query_slug,
+        user_id,
+        dashboard_id_user_defined_only,
+
+        -- Strings
+        history_status,
+        history_result_source,
+        query_explore,
+        user_name,
+        user_email,
+        dashboard_title,
+
+        -- Dates
+        history_created_date,
+
+        -- Timestamps
+        inserted_at,
+
+        -- Semi-structured Data
+        parse_json(query_fields)::array as query_fields
+
+    from {{ source('data_observability', 'looker_history') }}
+)
+
+select *
+from final

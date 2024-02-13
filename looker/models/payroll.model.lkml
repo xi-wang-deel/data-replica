@@ -136,13 +136,24 @@ explore: employee_tax_documents {
     sql_on: ${employee_tax_documents.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
-  join: dim_profile {
-    view_label: "Approver Profile Info"
+  join: last_approver_profile {
+    from: dim_profile
+    view_label: "Last Approver Profile Info"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${employee_tax_documents.approved_by_id} = ${dim_profile.users_id} ;;
-    fields: [dim_profile.email, dim_profile.name]
+    sql_on: ${employee_tax_documents.last_approval_user_id} = ${last_approver_profile.users_id} ;;
+    fields: [last_approver_profile.email, last_approver_profile.name]
   }
+
+  join: first_approver_profile {
+    from: dim_profile
+    view_label: "First Approver Profile Info"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${employee_tax_documents.first_approval_user_id} = ${first_approver_profile.users_id} ;;
+    fields: [first_approver_profile.email, first_approver_profile.name]
+  }
+
 }
 
 explore: gross_to_net_payroll_reports {

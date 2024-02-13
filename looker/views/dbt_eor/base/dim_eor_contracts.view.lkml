@@ -4224,6 +4224,37 @@ view: dim_eor_contracts {
     sql: ${TABLE}.eor_zip ;;
     description: "ZIP of the EOR"
   }
+  
+  dimension_group: employee_selected_health_plan_enrolled {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ENROLLED_AT" ;;
+    group_label: "Healthcare - enrollment details"
+  }
+
+  dimension: number_of_dependents_on_plan {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_DEPENDENTS_ON_PLAN" ;;
+    group_label: "Healthcare - enrollment details"
+  }
+
+  dimension: eor_health_insurance_status {
+    type: string
+    sql: ${TABLE}."EOR_HEALTH_INSURANCE_STATUS" ;;
+  }
+
+  dimension: eor_country_insurance_fee {
+    type: number
+    sql: ${TABLE}."EOR_COUNTRY_INSURANCE_FEE" ;;
+  }
 
 #}
 

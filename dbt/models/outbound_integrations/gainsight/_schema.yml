@@ -4,9 +4,7 @@ models:
 
   - name: gainsight_profiles
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       Model Description: This model is for presenting Profile level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Person data. 
       
@@ -73,6 +71,14 @@ models:
         description: |
           {{ doc("export_gainsight_profiles__country_code") }}
 
+      - name: organization_role_list
+        description: |
+          {{ doc("export_gainsight_profiles__organization_role_list") }}   
+
+      - name: is_organization_admin
+        description: |
+          {{ doc("export_gainsight_profiles__is_organization_admin") }}             
+
       - name: created_at
         description: |
           {{ doc("export_gainsight_profiles__created_at") }}
@@ -97,9 +103,7 @@ models:
 
   - name: gainsight_organizations
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       Model Description: This model is for presenting organization level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Company data. 
       
@@ -412,9 +416,7 @@ models:
 
   - name: gainsight_events
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       Model Description: This model is for presenting Event records for Gainsight consumption.
       

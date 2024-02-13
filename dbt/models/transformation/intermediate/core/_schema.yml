@@ -1,0 +1,265 @@
+version: 2
+
+models:
+  - name: int_contract_addon_activation_dates
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: TBD
+      
+      This model is a log of activation dates of contract addons.
+    
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_contract_addon_activation_dates__product_id") }}
+
+      - name: product_type
+        description: |
+          {{ doc("int_contract_addon_activation_dates__product_type") }}
+
+      - name: service_type
+        description: |
+          {{ doc("int_contract_addon_activation_dates__service_type") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_contract_addon_activation_dates__is_active") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_contract_addon_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_contract_addon_activation_dates__deactivated_at") }}
+
+  - name: int_profile
+    description: |
+      Owner: Penko Atanaschev
+      Table with dimensions for the Deel Profiles. One user can have multiple profiles. Profiles are typically clients, contractors, EOR, direct_employee.
+    columns:
+      - name: profile_id
+        description: "Primary key - Id of the profile. It has to be unique"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_uuid
+        description: |
+          {{ doc("stg_deel_public__profile__profile_uuid") }}
+
+      - name: user_id
+        description: "Id of the user to which the profile belongs to"
+
+      - name: team_id
+        description: "Id of the team to which the profile belongs to. Teams are collection of people in a company
+         e.g. a department or smaller - a team within a department. Up to managers to decide how they want to divide up their people"
+
+      - name: profile_type
+        description: "The type of the profile - currently we have client, contractor, direct_employee, icp. EORs are define by column is_employee"
+
+      - name: is_employee
+        description: "True/False - If the profile is an employee (EOR)"
+
+      - name: created_at
+        description: "Timestamp of the creation of the profile"
+
+      - name: email
+        description: "Email of the profile"
+
+      - name: domain
+        description: "domain of the email of the profile"
+
+      - name: domain_type
+        description: "Is the domain professional of private."
+        tests:
+          - accepted_values:
+              values: [ 'private_domain', 'professional_domain' ]
+
+      - name: name
+        description: "Name of the profile - personal name or company name"
+
+      - name: country
+        description: "Country code of the profile"
+
+      - name: kyc
+        description: "KYC status. Current values are approved, suspected, rejected, trusted or no status - null"
+
+      - name: job_title
+        description: "Title of the job of the profile, if any"
+
+      - name: is_compliance_review_confirmed
+        description: "True/False - is the compliance review confirmed"
+
+      - name: last_organization_id
+        description: "The id of the last organization of the profile"
+
+      - name: first_name
+        description: "First name of the profile owner"
+
+      - name: last_name
+        description: "Last name of the profile owner"
+
+      - name: birth_date
+        description: "Birth data of the profile owner"
+
+      - name: age
+        description: "Age of the profile owner"
+
+      - name: age_bracket
+        description: "In which age diapason it falls into"
+
+      - name: residential_country
+        description: "Country code of residential country"
+
+      - name: residential_province
+        description: "Province code of residential province"
+
+      - name: city
+        description: "City of the profile registration"
+
+      - name: street
+        description: "Street of profile registration"
+
+      - name: zip
+        description: "Zip code"
+
+      - name: phone_number
+        description: "Phone number"
+
+      - name: legal_company_name
+        description: "Name of the legal company to which this profile belongs"
+
+      - name: is_churn
+        description: "True/False - if its a client profile and the last payment was made more than 2 months ago then it is considered churned"
+
+      - name: last_paid_invoice
+        description: "Timestamp of the last paid invoice (only consider type PAYMENT)"
+
+      - name: last_sf_contact_id
+        description: "Last salesforce contract id"
+
+      - name: team_status
+        description: "The status of the team belonging. Accepted values are team_member, no_team, team_owner (manager)"
+        tests:
+          - accepted_values:
+              values: [ 'team_member', 'no_team', 'team_owner' ]
+
+      - name: org_status
+        description: "The status of the organization belonging. Accepted values are org_member, org_owner, no_org "
+        tests:
+          - accepted_values:
+              values: [ 'org_member', 'org_owner', 'no_org' ]
+
+      - name: team_role_latest
+        description: |
+          {{ doc("deel_public__organization_profiles__team_role_latest") }}
+
+      - name: org_role_latest
+        description: |
+          {{ doc("deel_public__organization_profiles__org_role_latest") }}
+
+      - name: last_login
+        description: "Last login of the profile in Deel's app"
+
+      - name: is_opportunity_with_that_domain
+        description: ""
+
+      - name: is_first_profile_with_domain
+        description: "True/False - checks if this is the first profile for this domain"
+
+      - name: is_self_signup
+        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true"
+
+      - name: card_user_id
+        description: "Deel card user id"
+
+      - name: is_deel_card_user
+        description: "Is the profile using a Deel card"
+
+      - name: got_deel_card_at
+        description: "Timestamp of when the profile got its Deel card"
+
+      - name: has_active_deel_card
+        description: "Does the profile have a Deel card and have at least one active Deel card"
+
+      - name: is_active_deel_card_user
+        description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
+
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("base_organization__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("base_organization__is_global_payroll_enabled") }}   
+
+      - name: total_advances
+        description: "Total number of received advances for the profile"
+
+      - name: advance_user_type
+        description: "Type of the advance usage. Accepted values are : no advances, repeat (when multiple advances), one-time (got advance only once)"
+        tests:
+          - accepted_values:
+              values: [ 'no advances', 'repeat', 'one-time' ]
+
+      - name: preferred_withdrawal_method
+        description: "The preferred method of withdrawal. Only for contractors"
+
+      - name: preferred_withdrawal_currency
+        description: "The currency of the preferred withdrawal. Only for contractors"
+
+      - name: total_contractor_uploaded_files
+        description: "Total number of uploaded files per contractor. Only for contractors"
+
+      - name: user_source_type
+        description: "Source of the user. Currently the source might be : referral and firstbase"
+        tests:
+          - accepted_values:
+              values: [ 'referral', 'firstbase' ]
+
+      - name: is_eligible_for_advance
+        description: "True if contractor is eligible for deel advance"
+
+      - name: engage_billing_status
+        description: "status of the billing situation of the engage plugin for a given company"
+
+      - name: first_client_invoice_at
+        description: "The first instance when the user pays or gets paid through Deel"
+
+      - name: last_email_login_at
+        description: "Last login date per email"
+
+      - name: email_onboarded_at
+        description: "Date when an email started to use the platform or was deemed Onboarded"
+
+      - name: onboarding_status
+        description: |
+          {{ doc("int_profile__onboarding_status") }}
+
+  - name: int_team_profiles
+    description: |
+      Owner: Analytics Engineering
+      TBD
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

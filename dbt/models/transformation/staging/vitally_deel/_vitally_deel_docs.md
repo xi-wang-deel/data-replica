@@ -325,39 +325,6 @@ Timestamp that the record was last updated in our database.
 
 
 
-
-{% docs stg_vitally_deel_conversations__conversation_id %}
-Vitally's unique ID for the Conversation
-{% enddocs %}
-
-{% docs stg_vitally_deel_conversations__external_id %}
-Deel Team's unique ID for the Conversation
-{% enddocs %}
-
-{% docs stg_vitally_deel_conversations__subject %}
-The subject of the Conversation.
-{% enddocs %}
-
-{% docs stg_vitally_deel_conversations__created_at %}
-Timestamp that the conversation was created in Vitally.
-{% enddocs %}
-
-{% docs stg_vitally_deel_conversations__updated_at %}
-Timestamp that the conversation was last updated in Vitally.
-{% enddocs %}
-
-{% docs stg_vitally_deel_conversations__dbt_updated_at %}
-Timestamp that the conversation was last updated in our database.
-{% enddocs %}
-
-
-
-
-
-
-
-
-
 {% docs stg_vitally_deel_notes__note_id %}
 Vitally's unique ID for the Note
 {% enddocs %}

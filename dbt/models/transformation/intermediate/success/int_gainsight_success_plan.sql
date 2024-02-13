@@ -1,0 +1,128 @@
+-- int_gainsight_success_plan.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'success',
+    tags = ['gainsight']
+  )
+}}
+
+with success_plan as (
+    select *
+    from {{ ref('stg_gainsight_deel__success_plan') }}
+),
+
+success_plan_picklist as (
+    select *
+    from {{ ref('stg_gainsight_deel__da_picklist') }}
+    where category like 'success_plan_%'
+),
+
+gs_user as (
+    select
+        gs_user_id,
+        sf_user_id,
+        email as user_email
+    from {{ ref('stg_gainsight_deel__user') }}
+),
+
+gs_company as (
+    select
+        gs_company_id,
+        sf_account_id,
+        organization_id
+    from {{ ref('stg_gainsight_deel__company') }}
+),
+
+call_to_action_latest as ( -- for each success plan get the latest non completed call to action i.e. objective
+    select distinct
+        success_plan_id,
+        due_date,
+        cta_name
+    from {{ ref('int_gainsight_call_to_action') }}
+    where cta_status in ('Work In Progress', 'New')
+    qualify row_number() over (partition by success_plan_id order by due_date, cta_name) = 1
+),
+
+final as (
+    select
+        -- IDs
+        success_plan.success_plan_id,
+        success_plan.gs_creator_id,
+        success_plan.gs_owner_id,
+        gs_user.sf_user_id as sf_owner_id,
+        gs_user.user_email as owner_email,
+        success_plan.success_plan_type_id,
+        success_plan.gs_company_id,
+        gs_company.sf_account_id,
+        gs_company.organization_id,
+        success_plan.status_id,
+        success_plan.entity_id,
+
+        -- Strings
+        success_plan.success_plan_name,
+        success_plan.success_plan_country,
+        success_plan_type.picklist_name as success_plan_type,
+        success_plan_status.picklist_name as success_plan_status,
+        call_to_action.cta_name as current_status,
+        success_plan.entity_name,
+        success_plan.success_plan_url,
+        success_plan.prmpim_email,
+        success_plan.prm_1_email,
+        success_plan.prm_2_email,
+        success_plan.pim_1_email,
+        success_plan.pim_2_email,
+
+        -- Numbers
+        success_plan.objective_closed_won,
+        success_plan.objective_open,
+        success_plan.objective_closed_lost,
+        success_plan.objective_total,
+        success_plan.task_open,
+        success_plan.task_closed,
+        success_plan.percent_complete,
+        success_plan.employees_onboarded_gp,
+        success_plan.employees_onboarded_eor,
+        success_plan.employees_onboarded_hris,
+        success_plan.employees_onboarded_ic,
+        success_plan.employees_onboarded_shield,
+        success_plan.employees_onboarded_peo,
+        success_plan.employees_onboarded_usp,
+
+        -- Booleans
+        success_plan.is_created,
+        success_plan.is_open,
+        success_plan.is_due,
+        success_plan.is_overdue,
+        success_plan.is_closed,
+
+        -- Timestamps
+        success_plan.start_date,
+        success_plan.due_date,
+        success_plan.created_date,
+        success_plan.closed_date,
+        success_plan.actual_go_live_date,
+        success_plan.planned_go_live_date,
+
+        -- Timestamps
+        success_plan.created_at,
+        success_plan.updated_at,
+        success_plan._fivetran_synced
+
+    from
+        success_plan
+        left join success_plan_picklist as success_plan_status
+            on success_plan.status_id = success_plan_status.picklist_id
+        left join success_plan_picklist as success_plan_type
+            on success_plan.success_plan_type_id = success_plan_type.picklist_id
+        left join call_to_action_latest as call_to_action
+            on success_plan.success_plan_id = call_to_action.success_plan_id
+        left join gs_user as gs_user
+            on success_plan.gs_owner_id = gs_user.gs_user_id
+        left join gs_company as gs_company
+            on success_plan.gs_company_id = gs_company.gs_company_id
+)
+
+select *
+from final

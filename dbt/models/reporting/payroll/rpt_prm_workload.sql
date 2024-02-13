@@ -90,7 +90,7 @@ tickets as (
         sum(zd_chatloads_per_active.ticket_counts) as count_monthly_zd_tickets
     from
         {{ ref('zendesk_support_deel__tickets') }} as tickets
-        left join {{ ref('zd_chatloads_per_active') }} as zd_chatloads_per_active
+        left join {{ ref('zendesk_support_deel__tickets_support_rate') }} as zd_chatloads_per_active
             on tickets.ticket_id = zd_chatloads_per_active.ticket_id
     where
         zd_chatloads_per_active.month >= '2023-01-01' and zd_chatloads_per_active.month <= current_date()
@@ -118,9 +118,9 @@ csat_table as (
     select
         date_trunc('month', tickets_history_fact.solved) as date_month,
         employee_country.alpha_2 as country_code,
-        avg(tickets.l3_csat_score) as avg_l3_csat_score,
-        count(distinct case when tickets.l3_csat_score in ('4', '5') then tickets.ticket_id end)
-        / nullif(coalesce(sum(case when tickets.l3_csat_score is not null then 1 else 0 end), 0), 0) as avg_l3_csat_score_positive
+        avg(tickets.l2_csat_score) as avg_l2_csat_score,
+        count(distinct case when tickets.l2_csat_score in ('4', '5') then tickets.ticket_id end)
+        / nullif(coalesce(sum(case when tickets.l2_csat_score is not null then 1 else 0 end), 0), 0) as avg_l2_csat_score_positive
     from
         {{ ref('zendesk_support_deel__tickets') }} as tickets
         left join {{ ref('zendesk_support_deel__users') }} as requester
@@ -275,7 +275,7 @@ final as (
         gp_onboarding.count_gp_organization_onboarding,
         oc.monthly_off_cycles_count,
         zd.count_zd_sla_tpt_breaches,
-        csat.avg_l3_csat_score_positive,
+        csat.avg_l2_csat_score_positive,
         -- Booleans
         cp.is_l2_country_pods,
         -- Dates

@@ -1453,6 +1453,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__oshd_zendesk_root_cause") }}
 
+        - name: cohd_region
+          description: |
+            {{ doc("int_jira_deel_issues__cohd_region") }}
+
         - name: psd_quality_label_reason
           description: |
             {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
@@ -1540,6 +1544,10 @@ models:
         - name: ticket_size
           description: |
             {{ doc("int_jira_deel_issues__ticket_size") }}
+
+        - name: is_msa_negotiated_in_ms_word_required
+          description: |
+            {{ doc("int_jira_deel_issues__is_msa_negotiated_in_ms_word_required") }}
 
         - name: legal_request_type
           description: |

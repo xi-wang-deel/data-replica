@@ -97,6 +97,7 @@ select
     opportunities.onboarding_journey_types,
     opportunities.main_value,
     opportunities.main_challenge,
+    opportunities.qualifying_source_type,
     opportunities.qualifying_source_category,
     opportunities.loss_stage,
 

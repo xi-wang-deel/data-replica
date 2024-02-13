@@ -50,6 +50,10 @@ mvfglobal as (
     select * from {{ ref('int_paid_platforms_mvfglobal') }}
 ),
 
+mountain as (
+    select * from {{ ref('int_paid_platforms_mountain') }}
+),
+
 unioned as (
     select * from bing
     union all
@@ -72,6 +76,8 @@ unioned as (
     select * from manual_inputs
     union all
     select * from mvfglobal
+    union all
+    select * from mountain
 ),
 
 aggregated as (

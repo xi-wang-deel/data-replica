@@ -20,6 +20,8 @@ from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
     remove_table_duplicates,
     snowflake_connection,
+    create_table,
+    drop_table
 )
 from configs.customer_support import TABLES
 
@@ -170,8 +172,103 @@ remove_duplicates = PythonOperator(
     dag=dag, task_id="remove_duplicates", python_callable=check_duplicate_step
 )
 
+audit_logs_delta_cols = {
+    "created_at": "TIMESTAMP_TZ",
+    "actor_id": "BIGINT",
+    "action": "VARCHAR",
+    "id": "BIGINT",
+    "change_description": "VARCHAR",
+    "ip_address": "VARCHAR",
+    "source_label": "VARCHAR",
+    "url": "VARCHAR",
+    "source_type": "VARCHAR",
+    "action_label": "VARCHAR",
+    "source_id": "BIGINT",
+    "actor_name": "VARCHAR",
+}
+audit_cols = {
+    "_audit_created_date": "TIMESTAMP_TZ",
+    "_audit_created_by": "VARCHAR",
+    }
+audit_logs_cols = {**audit_logs_delta_cols, **audit_cols}
+raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+
+
+def load_delta(ti):
+    copy_query = ti.xcom_pull(task_ids="zd_logs_get_data", key="return_value")
+    logging.info(f"Loading data into {raw_db}.API.ZD_TICKET_AUDIT_LOGS_DELTA...")
+
+    with snowflake_connection() as conn:
+        cursor = conn.cursor()
+        for statement in copy_query.split(";"):
+            cursor.execute(statement)
+    logging.info(copy_query)
+
+
+def merge_data():
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+    merge_sql = f"""
+        insert into {raw_db}.API.ZD_TICKET_AUDIT_LOGS
+        select delta.*,
+            current_timestamp() as _audit_created_date,
+            'AIRFLOW' as _audit_created_by
+        from {raw_db}.API.ZD_TICKET_AUDIT_LOGS_DELTA as delta
+        left join {raw_db}.API.ZD_TICKET_AUDIT_LOGS as main
+            on delta.id = main.id
+        where main.id is null;
+    """
+    with snowflake_connection() as conn:
+        cursor = conn.cursor()
+        res = cursor.execute(merge_sql)
+    logging.info(f"Load finished, inserted {res.rowcount} rows.")
+
+
+zd_logs_get_data = ZendeskApiOperator(
+    task_id="zd_logs_get_data",
+    execution_timeout=timedelta(minutes=60),
+    dataset="audit_logs",
+    dag=dag,
+)
+zd_logs_create_table = PythonOperator(
+    dag=dag,
+    task_id="zd_logs_create_table",
+    provide_context=True,
+    python_callable=create_table,
+    op_kwargs={"db": raw_db, "schema": "api", "table_name": "zd_ticket_audit_logs", "cols_dict": audit_logs_cols}
+)
+zd_logs_create_delta = PythonOperator(
+    dag=dag,
+    task_id="zd_logs_create_delta",
+    provide_context=True,
+    python_callable=create_table,
+    op_kwargs={
+        "db": raw_db,
+        "schema": "api",
+        "table_name": "zd_ticket_audit_logs_delta",
+        "cols_dict": audit_logs_delta_cols
+    }
+)
+zd_logs_load_delta = PythonOperator(
+    dag=dag,
+    task_id="zd_logs_load_delta",
+    python_callable=load_delta,
+)
+zd_logs_merge_data = PythonOperator(
+    dag=dag,
+    task_id="zd_logs_merge_data",
+    python_callable=merge_data,
+)
+zd_logs_drop_delta = PythonOperator(
+    dag=dag,
+    task_id="zd_logs_drop_delta",
+    provide_context=True,
+    python_callable=drop_table,
+    op_kwargs={"db": raw_db, "schema": "api", "table_name": "zd_ticket_audit_logs_delta"}
+)
 stage_zendesk >> dbt_build
 zd_audits >> stage_audits >> remove_duplicates >> dbt_build
 zd_jira_links >> stage_links >> remove_duplicates >> dbt_build
 zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
 call_playvox >> stage_playvox >> remove_duplicates >> dbt_build
+[zd_logs_get_data, zd_logs_create_delta] >> zd_logs_load_delta >> zd_logs_merge_data >> zd_logs_drop_delta
+zd_logs_create_table >> zd_logs_merge_data >> zd_logs_drop_delta

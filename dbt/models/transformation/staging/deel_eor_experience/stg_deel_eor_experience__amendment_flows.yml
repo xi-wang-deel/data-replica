@@ -134,6 +134,10 @@ models:
         description: |
           {{ doc("deel_eor_experience__amendment_flows__void_deadline_type") }}
 
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_eor_experience__amendment_flows__rejection_reason") }}
+
       - name: rejection_context
         description: |
           {{ doc("deel_eor_experience__amendment_flows__rejection_context") }}

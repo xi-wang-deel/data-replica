@@ -44,7 +44,8 @@ eor as (
         transaction_type,
         transacted_date,
         is_contract_refunded_off_platform,
-        is_money_received_at_missing
+        is_money_received_at_missing,
+        deposit_type
     from {{ ref('int_eor_deposit_liabilities') }}
 ),
 
@@ -66,7 +67,8 @@ shield as (
         transaction_type,
         transacted_date,
         false as is_contract_refunded_off_platform,
-        null as is_money_received_at_missing
+        null as is_money_received_at_missing,
+        deposit_type
     from {{ ref('int_shield_deposit_liabilities') }}
 ),
 
@@ -88,7 +90,8 @@ gp as (
         transaction_type,
         transacted_date,
         null as is_contract_refunded_off_platform,
-        is_money_received_at_missing
+        is_money_received_at_missing,
+        deposit_type
     from {{ ref('int_gp_deposit_liabilities') }}
 ),
 
@@ -110,7 +113,8 @@ unioned as (
 final as (
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['u.contract_id' , 'u.invoice_id','u.invoice_amount', 'u.hourly_report_id']) }} as deposits_liability_key,
+        {{ dbt_utils.generate_surrogate_key(['u.contract_id' , 'u.invoice_id','u.invoice_amount', 'u.deposit_type', 'u.hourly_report_id']) }}
+            as deposits_liability_key,
         u.contract_id,
         u.contract_oid,
         u.invoice_id,
@@ -125,6 +129,7 @@ final as (
         u.payment_currency,
         u.deposit_currency,
         u.transaction_type,
+        u.deposit_type,
 
         -- Numerics
         u.payment_amount,

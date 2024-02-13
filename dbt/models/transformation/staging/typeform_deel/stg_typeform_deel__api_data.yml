@@ -4,9 +4,7 @@ models:
 
   - name: stg_typeform_deel__api_data
     description:  |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       DEV Owner: N/A
 

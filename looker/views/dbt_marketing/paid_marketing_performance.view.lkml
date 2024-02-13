@@ -8,13 +8,7 @@ view: paid_marketing_performance {
 #{
   dimension_group: traffic {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [day_of_week, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."TRAFFIC_DATE" ;;

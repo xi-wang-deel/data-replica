@@ -144,6 +144,7 @@ explore: salesforce_opportunities {
   }
 
   join: opportunity_sdr_owner_opportunity_creation {
+    fields: []
     view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
@@ -197,12 +198,11 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_accounts.bdr_account_owner_id} = ${bdr_account_owner.user_id} ;;
   }
 
-  join: sdr_account_owner {
-    fields: []
+  join: sdr_opportunity_owner {
     view_label: "Users"
     from:  salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_account_owner.user_id} ;;
+    sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id} = ${sdr_opportunity_owner.user_id} ;;
   }
 
   join: csm {
@@ -264,8 +264,9 @@ explore: sales_activities_daily {
     view_label: "Owner"
     relationship: one_to_one
     sql_on: ${sales_activities_daily.owner_id} = ${salesforce_users_daily.user_id}
-      and ${sales_activities_daily.activity_date} = ${salesforce_users_daily.partition_date} ;;
+      and ${sales_activities_daily.activity_join_date} = ${salesforce_users_daily.partition_date} ;;
   }
+
   join: sales_attainment_quotas {
     relationship: one_to_one
     sql_on: ${sales_activities_daily.owner_id} = ${sales_attainment_quotas.user_id}

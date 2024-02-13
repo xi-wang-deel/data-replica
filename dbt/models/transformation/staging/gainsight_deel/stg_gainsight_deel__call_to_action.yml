@@ -3,106 +3,16 @@ version: 2
 models:
   - name: stg_gainsight_deel__call_to_action
     description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: CS Analytics Engineering      
       
       DEV Owner: N/A
       
       This model is for staging the gainsight_customer_success.call_to_action source.
 
     columns:
-      - name: company_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__company_id") }}
-
-      - name: creator_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__creator_id") }}
-
       - name: cta_id
         description: |
           {{ doc("stg_gainsight_deel__call_to_action__cta_id") }}
         tests:
           - unique
           - not_null
-
-      - name: owner_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__owner_id") }}
-
-      - name: priority_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__priority_id") }}
-
-      - name: reason_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__reason_id") }}
-
-      - name: status_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__status_id") }}
-
-      - name: success_plan_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__success_plan_id") }}
-
-      - name: type_id
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__type_id") }}
-
-      - name: age
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__age") }}
-
-      - name: comments
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__comments") }}
-
-      - name: cta_name
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__cta_name") }}
-
-      - name: is_closed
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__is_closed") }}
-
-      - name: is_overdue
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__is_overdue") }}
-
-      - name: over_due_type
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__over_due_type") }}
-
-      - name: closed_date
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__closed_date") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__created_at") }}
-
-      - name: created_date
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__created_date") }}
-
-      - name: days_past_due_date
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__days_past_due_date") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__due_date") }}
-
-      - name: original_due_date
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__original_due_date") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action__updated_at") }}
-
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_gainsight_deel__call_to_action___fivetran_synced") }}

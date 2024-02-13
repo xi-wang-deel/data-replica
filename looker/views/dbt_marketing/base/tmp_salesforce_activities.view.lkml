@@ -57,6 +57,12 @@ view: tmp_salesforce_activities {
     description: "A specific type of event or task, subtype of activity_sub_category"
   }
 
+  dimension: subject {
+    type: string
+    sql: ${TABLE}.subject ;;
+    description: "Subject of the activity in Salesforce"
+  }
+
   dimension: inbound_product_interest {
     type: string
     sql: ${TABLE}.inbound_product_interest ;;

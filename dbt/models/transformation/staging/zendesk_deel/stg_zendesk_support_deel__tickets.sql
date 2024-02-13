@@ -6,7 +6,72 @@
     tags = ['zendesk_support']
 ) }}
 
-with final as (
+{% set my_seed_channel_mapping_query %}
+ select via_channel, via_channel_category, sql_key from {{ ref('stg_google_sheets_deel__zendesk_manual_mappings_channels') }}
+{% endset %}
+
+{% set results_channels = run_query(my_seed_channel_mapping_query) %}
+{% if execute %}
+    {% set results_mapping_channels = results_channels.rows.values() %}
+{% else %}
+        {% set results_mapping_channels = [] %}
+    {% endif %}
+
+{% set my_seed_ops_program_mapping_query %}
+ select core_ops_program, sql_key from {{ ref('stg_google_sheets_deel__zendesk_manual_mappings_core_ops_programs') }}
+{% endset %}
+
+{% set results_ops_programs = run_query(my_seed_ops_program_mapping_query) %}
+{% if execute %}
+    {% set results_mapping_ops_programs = results_ops_programs.rows.values() %}
+{% else %}
+        {% set results_mapping_ops_programs = [] %}
+    {% endif %}
+
+
+with tickets as (
+    select *
+    from {{ source('zendesk_support', 'ticket') }}
+),
+
+tickets_tags as (
+    select
+        ticket_id,
+        iff(tag in ('phone_support_ticket'), 'phone_support_ticket', false) as tag
+
+    from {{ source('zendesk_support', 'ticket_tag') }}
+    where tag = 'phone_support_ticket'
+),
+
+channel_mappings as (
+    select
+        id,
+        case
+            {% for row in results_mapping_channels %}
+                when {{ row[2] }} then {{ row[0] }}
+                {% if not loop.last %}
+                {% else %}
+                else via_channel
+                {% endif %}
+            {% endfor %}
+        end as via_channel,
+        case
+            {% for row in results_mapping_channels %}
+                when {{ row[2] }} then {{ row[1] }}
+                {% if not loop.last %}
+                {% else %}
+                else via_channel
+                {% endif %}
+            {% endfor %}
+        end as via_channel_category
+    from
+        tickets
+    left join tickets_tags
+        on tickets.id = tickets_tags.ticket_id
+
+),
+
+final as (
     select
 
         -- IDs
@@ -42,7 +107,8 @@ with final as (
         tic.subject,
         tic.type,
         tic.url,
-        tic.via_channel,
+        b.via_channel,
+        b.via_channel_category,
         tic.via_source_from_title,
         tic.via_source_rel,
         tic.custom_root_cause_employee_experience_,
@@ -117,78 +183,11 @@ with final as (
             tic.custom_ticket_escalated_from
         ) as escalated_side_ticket,
         case
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__eor_invoices__incorrect_amount',
-                    'eor__managing_existing_contract__eor_invoices__incorrect_deposit_amount',
-                    'eor__managing_existing_contract__eor_invoices__invoice_detail_request',
-                    'eor__managing_existing_contract__eor_invoices__missing_items_from_invoice'
-                )
-                then 'Invoice'
-            when tic.custom_root_cause_support ilike 'eor__managing_existing_contract__health_benefits__payout' then 'Healthcare'
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__payroll_taxes__employee_tax_document__year_end_tax_documents',
-                    'eor__managing_existing_contract__payroll_taxes__employee_tax_document__tax_declarations',
-                    'eor__managing_existing_contract__payroll_taxes__general_country_taxation_question',
-                    'eor__managing_existing_contract__payroll_taxes__tax_breakdown'
-                )
-                then 'Tax'
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_net_salary',
-                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_gross_salary',
-                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_prorata_salary',
-                    'eor__managing_existing_contract__terminations__final_payout__incorrect_prorata_salary_calculation'
-                )
-                then 'QA and Automation'
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrectly_taxed_adjustments',
-                    'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_allowance',
-                    'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_bonus',
-                    'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_expense'
-                )
-                then 'Adjustment'
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_salary_payment',
-                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_taxation'
-                )
-                then 'Payroll Processing'
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__terminations__final_payout__missing_13th/14th_salary',
-                    'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_13th/14th_salary'
-                )
-                then '13th/14th paycheck'
-            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payroll__one-off_payment_request' then 'Off cycle payroll'
-            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payroll__overtime_payment_request' then 'Overtime'
-            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payslip__incorrect_employee_details' then 'Employee Details'
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__payslip__payslip_availability/missing_payslip',
-                    'eor__managing_existing_contract__payslip__unknown/dipsuted_deductions'
-                ) then 'Payslips'
-            when tic.custom_root_cause_support = 'eor__managing_existing_contract__pension__contribution_changes' then 'Pension'
-            when tic.custom_root_cause_support = 'eor__managing_existing_contract__terminations__deposit_refund' then 'Deposit'
-            when
-                tic.custom_root_cause_support
-                in (
-                    'eor__managing_existing_contract__terminations__final_payout__severance_payout',
-                    'eor__managing_existing_contract__terminations__final_payout__vacation_accrual_payout'
-                )
-                then 'Offboarding Payments'
-            when tic.custom_root_cause_support = 'eor__managing_existing_contract__time-off__time-off_payment_calculation' then 'Time Off'
-            when tic.custom_root_cause_support = 'eor__setup_stage__quote__deposit_-_common_questions/issues' then 'Quotes'
-            when tic.custom_root_cause_support ilike 'gp__%' then 'Global Payroll'
+            {% for row in results_mapping_ops_programs %}
+                when {{ row[1] }} then {{ row[0] }}
+                {% else %}
+                null
+            {% endfor %}
         end as core_ops_program,
         tic.custom_timezone,
         tic.custom_destination_country,
@@ -199,7 +198,7 @@ with final as (
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
         tic.custom_ai_sentiment as ai_sentiment,
         tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
-
+        tic.custom_long_process as manual_long_process_category,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,
@@ -211,6 +210,7 @@ with final as (
         tic.custom_jira_active_ as is_custom_jira_active_,
         tic.custom_manager_involved as was_manager_involved,
         tic.custom_manager_reviewed as has_manager_reviewed,
+        tic.custom_is_this_a_long_process_ as is_this_a_long_process,
         case
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'potential_payroll_qa_error' then 'Yes'
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'no_potential_payroll_qa_error' then 'No'
@@ -226,7 +226,9 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'ticket') }} as tic
+    from tickets as tic
+    left join channel_mappings as b
+        on tic.id = b.id
 
 )
 

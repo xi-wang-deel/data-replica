@@ -24,5 +24,8 @@ sources:
       - name: paid_channels_budget_target
       - name: manual_revenue_shift
       - name: paid_platforms_campaign_name_mapping
-      - name: final_quota_carrying_team_history
+      - name: sales_attainment_quotas
       - name: data_zendesk_manual_mappings_repository_groups
+      - name: data_zendesk_manual_mappings_repository_events
+      - name: data_zendesk_manual_mappings_repository_channels
+      - name: data_zendesk_manual_mappings_repository_core_ops_programs

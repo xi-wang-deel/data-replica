@@ -16,7 +16,6 @@ with final as (
         amendment_id,
 
         --ids
-
         eor_contract_id,
         eor_sow_id,
         seniority_id,
@@ -26,6 +25,7 @@ with final as (
         x_state_template_id,
 
         --strings
+        amendment_items,
         job_title,
         scope,
         employee_nationality,
@@ -35,6 +35,10 @@ with final as (
         amendment_type,
         document_type,
         void_deadline_type,
+        rejection_reason,
+        custom_amendment_type,
+        custom_amendment_context,
+        custom_amendment_description,
 
         --numerics
         holidays,

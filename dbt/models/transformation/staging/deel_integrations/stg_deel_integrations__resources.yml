@@ -30,11 +30,6 @@ models:
       - name: resource_type
         description: |
           '{{ doc("stg_deel_integrations__resources__resource_type") }}'
-        tests:
-          - accepted_values:
-              values: ['notification', 'scheduled_notification', 'person', 'sync', 'ticket', 'equity', 'sso']
-              config:
-                severity: warn
 
       - name: resource_status
         description: |

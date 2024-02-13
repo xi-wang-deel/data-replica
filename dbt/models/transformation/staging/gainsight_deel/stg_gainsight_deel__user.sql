@@ -11,9 +11,9 @@
 with final as (
     select
         -- IDs
-        gsid as user_id,
+        gsid as gs_user_id,
         sfdc_user_id as sf_user_id,
-        manager as manager_id,
+        manager as gs_manager_id,
 
         -- Strings
         license_type,
