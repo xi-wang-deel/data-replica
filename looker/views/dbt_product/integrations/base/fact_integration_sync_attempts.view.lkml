@@ -84,6 +84,12 @@ view: fact_integration_sync_attempts {
     description: "The type of resource associated with sync attempt e.g. `bill`"
   }
 
+  dimension: error_message {
+    type: string
+    sql: ${TABLE}.error_message ;;
+    description: "The error message for the sync attempt failed."
+  }
+
   dimension: is_synced {
     type: yesno
     sql: ${TABLE}.is_synced ;;

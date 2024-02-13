@@ -29,6 +29,9 @@ models:
       - name: sync_resource_type
         description: '{{ doc("stg_deel_accounting__bills__sync_resource_type") }}'
 
+      - name: error_message
+        description: '{{ doc("stg_deel_hr__resources__error_message") }}'
+
       - name: is_synced
         description: '{{ doc("stg_deel_accounting__resources__is_synced") }}'
 

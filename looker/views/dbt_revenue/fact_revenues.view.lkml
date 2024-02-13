@@ -447,4 +447,21 @@ view: revenues {
     ;;
   }
 
+  dimension: filter_main_dimensions_only {
+    group_label: "Core Dimensions"
+    type:  yesno
+    description: "Used as a filter to only show specific values after the core_dimensions_parameter has been selected."
+    sql:
+    {% if core_dimensions_parameter._parameter_value == 'business_unit' %}
+      ${business_unit} in ('Contractor', 'EOR', 'Financial Services', 'Payroll', 'Mobility')
+    {% elsif core_dimensions_parameter._parameter_value == 'revenue_type' %}
+      ${new_revenue_type} in ('SaaS Subscription', 'FX', 'Payment Processing', 'Services', 'Client funds Interests')
+    {% elsif core_dimensions_parameter._parameter_value == 'company_size' %}
+      coalesce(${company_size_segment}, 'null') not in ('No SF Data')
+    {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
+      true
+    {% endif %}
+    ;;
+  }
+
 }
