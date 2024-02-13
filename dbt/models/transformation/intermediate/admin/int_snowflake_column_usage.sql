@@ -7,7 +7,6 @@
     on_schema_change = 'append_new_columns'
 ) }}
 
--- Inner join on Query History to keep only relevant records
 with access_history_filtered as (
 
     select acc.*
@@ -46,24 +45,41 @@ columns_flattened as (
     from tables_flattened as tf, lateral flatten(input => column_json:columns) as f
 ),
 
+user_emails as (
+
+    select
+        name,
+        email
+    from {{ ref('stg_snowflake_security_monitoring__t_users_archive') }}
+    qualify row_number() over (partition by name order by run_timestamp desc) = 1
+
+),
+
 final as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['cols.query_id', 'cols.reference', 'cols.column_name']) }} as unique_key,
         cols.query_id,
-        cols.user_name,
+        coalesce(lqh.snowflake_user_name, cols.user_name) as user_name,
+        cols.user_name as user_name_raw,
+        coalesce(lqh.user_email, u.email) as user_email,
         cols.query_start_time,
         cols.reference,
         cols.db,
         cols.table_schema,
         cols.table_name,
         cols.column_name,
+        cols.user_name = 'LOOKER_USER' as is_looker_query,
         coalesce(lin.is_sensitive, false) as is_sensitive
     from columns_flattened as cols
         left join {{ ref('int_snowflake_column_lineage_paths') }} as lin
             on
                 cols.reference = lin.table_reference
                 and cols.column_name = lin.column_name
+        left join {{ ref('int_looker_query_history') }} as lqh
+            on cols.query_id = lqh.snowflake_query_id
+        left join user_emails as u
+            on coalesce(lqh.snowflake_user_name, cols.user_name) = u.name
 )
 
 select *
