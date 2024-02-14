@@ -317,6 +317,10 @@ models:
         description: |
           {{ doc("fintech_margin_payin__fintech_revenue_usd") }}
 
+      - name: fintech_fx_shield_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_fx_shield_revenue_usd") }}          
+
       - name: service_fees_revenue
         description: |
           {{ doc("fintech_margin_payin__service_fees_revenue") }}

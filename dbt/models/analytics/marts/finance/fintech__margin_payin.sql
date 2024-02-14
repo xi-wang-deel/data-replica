@@ -11,7 +11,12 @@
 }}
 
 with payin_revenues as (
-    select *
+    select
+        parent_invoice_id,
+        revenue_stream_id,
+        revenue_category,
+        revenue_local_currency,
+        revenue_usd
     from {{ ref('transactional_revenue') }}
 ),
 
@@ -140,6 +145,26 @@ tms_base_table as (
 fact_invoices as (
     select *
     from {{ ref('fact_invoices') }}
+    where
+        (is_parent_invoice = true or (is_parent_invoice = false and parent_invoice_id is null))
+        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        and status = 'paid'
+),
+
+fx_shield_revenue_usd as (
+    select
+        fi.parent_invoice_id as internal_msa_parent_invoice_id,
+        sum(revenue.fintech_revenue_usd) as fintech_fx_shield_revenue_usd
+
+    from fact_invoices as i
+        left join aggregated_payin_revenue as revenue
+            on revenue.parent_invoice_id = i.invoice_id
+        left join {{ ref('fact_invoices') }} as fi
+            on fi.invoice_id = i.shield_msa_invoice_id
+    where
+        i.payment_method in ('internal')
+        and revenue.fintech_revenue is not null
+    group by all
 ),
 
 child_invoice_total_amount as (
@@ -212,6 +237,7 @@ final as (
         r.shield_revenue_usd,
         r.fintech_revenue,
         r.fintech_revenue_usd,
+        sr.fintech_fx_shield_revenue_usd,
         r.service_fees_revenue,
         r.service_fees_revenue_usd,
         round((i.payment_amount - i.amount - i.deel_fee - r.fintech_revenue), 2) as fintech_revenue_reconciliation,
@@ -251,11 +277,10 @@ final as (
             on t.financial_account_id = a.financial_account_id
         left join child_invoice_total_amount as ci
             on i.invoice_id = ci.invoice_id
+        left join fx_shield_revenue_usd as sr
+            on i.invoice_id = sr.internal_msa_parent_invoice_id
     where
-        (i.is_parent_invoice = true or (i.is_parent_invoice = false and i.parent_invoice_id is null))
-        and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-        and i.status = 'paid'
-        and i.payment_method not in ('internal', 'client_balance')
+        i.payment_method not in ('internal', 'client_balance')
 )
 
 select
@@ -307,6 +332,7 @@ select
     shield_revenue_usd,
     fintech_revenue,
     fintech_revenue_usd,
+    fintech_fx_shield_revenue_usd,
     service_fees_revenue,
     service_fees_revenue_usd,
     fintech_revenue_reconciliation,
