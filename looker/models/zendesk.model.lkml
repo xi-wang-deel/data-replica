@@ -22,7 +22,7 @@ include: "../views/dbt_playvox/*/*.view.lkml"
 #explore: zd_chatloads_per_active {
 #  label: "Chatloads per Active"
 #}
-explore: help_support_fast_lane {}
+#explore: help_support_fast_lane {}
 
 explore: chatbot_deflection {}
 explore: zendesk_support_deel__country_tickets {
@@ -284,33 +284,33 @@ explore: tickets {
     relationship: one_to_many
   }
 
-  join: evaluations {
-    from: playvox_deel__evaluations
-   view_label: "Playvox"
-    type: left_outer
-    sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
+# join: evaluations {
+#   from: playvox_deel__evaluations
+#  view_label: "Playvox"
+#   type: left_outer
+#   sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+#   relationship: one_to_one
+# }
 
-  join: sections {
-    from: playvox_deel__sections
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
-    and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
-    relationship: one_to_one
-  }
+# join: sections {
+#   from: playvox_deel__sections
+#   view_label: "Playvox"
+#   type: left_outer
+#   sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+#   and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
+#   relationship: one_to_one
+# }
 
 
-  join: questions {
-    from: playvox_deel__questions
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
-          and ${questions.scorecard_id} = ${sections.scorecard_id}
-          and ${questions.section_id} = ${sections.section_id} ;;
-    relationship: one_to_one
-  }
+# join: questions {
+#   from: playvox_deel__questions
+#   view_label: "Playvox"
+#   type: left_outer
+#   sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+#         and ${questions.scorecard_id} = ${sections.scorecard_id}
+#         and ${questions.section_id} = ${sections.section_id} ;;
+#   relationship: one_to_one
+# }
 
 
   join: employee_country {
