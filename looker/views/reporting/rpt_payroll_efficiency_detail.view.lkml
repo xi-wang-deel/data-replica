@@ -10,7 +10,7 @@ view: rpt_payroll_efficiency_detail {
 
 ## Owner:Kamau Waiharo ;;
 ## Created date:02/02/2024;;
-## Updated date:02/02/24;;
+## Updated date:14/02/24;;
 ## Description:'this view stores core payroll efficiency metrics';;
 
 #}
@@ -64,6 +64,19 @@ view: rpt_payroll_efficiency_detail {
     description: "Is GP Active"
   }
 
+  dimension: common_cycle_type {
+    type: string
+    sql: ${TABLE}.common_cycle_type ;;
+    description: "Most common cycles type per month in each country"
+  }
+
+  dimension: e2e_cycles_per_month {
+    type: number
+    sql: ${TABLE}.count_cycles_per_month ;;
+    description: "Number of end to end cycles (based on most common cycle type) per month in each country"
+  }
+
+
 #}
 
 ##################
@@ -106,6 +119,7 @@ view: rpt_payroll_efficiency_detail {
     sql: ${TABLE}.count_eor_payslips;;
     description: "The number of EOR Payslips"
   }
+
 
 #}
 
