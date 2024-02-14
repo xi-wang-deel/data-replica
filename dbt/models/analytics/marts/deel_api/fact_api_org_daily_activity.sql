@@ -15,6 +15,7 @@ with ingest as (
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
         regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
+        regexp_substr(raw_endpoint, '\/(v[1-9])', 1, 1, 'i', 1) as api_version,
         count(distinct case when resource = 'gp' then worker_id end)
             over (partition by activity_month, organization_id)
             as count_monthly_distinct_gp_worker_id,
@@ -35,6 +36,7 @@ final as (
         activity_month,
         organization_id,
         resource,
+        api_version,
         count(iff(method = 'post', request_id, null)) as count_post,
         count(iff(method = 'patch', request_id, null)) as count_patch,
         count(iff(method = 'delete', request_id, null)) as count_delete,
@@ -67,13 +69,14 @@ final as (
 
     from ingest
 
-    group by 1, 2, 3, 4, 13, 14
+    group by 1, 2, 3, 4, 5, 14, 15
 )
 
 select
     activity_date,
     organization_id,
     resource,
+    api_version,
     count_post,
     count_patch,
     count_delete,
