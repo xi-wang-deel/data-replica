@@ -2,6 +2,29 @@ include: "/looker/views/dbt_success/base/gainsight_success_plan.view.lkml"
 
 view: +gainsight_success_plan {
 
+  dimension: is_onboarding_delayed {
+    group_label: "SP Onboarding Dimensions"
+    type: yesno
+    sql: ${TABLE}.actual_go_live_date > ${TABLE}.planned_go_live_date;;
+    description: "Returns TRUE when actual_go_live_date is after planned_go_live_date"
+  }
+
+  dimension: days_onboarding_delay_diff {
+    group_label: "SP Onboarding Dimensions"
+    type: duration_day
+    sql_start:  ${TABLE}.planned_go_live_date ;;
+    sql_end: ${TABLE}.actual_go_live_date;;
+    description: "Number of day between actual_go_live_date and planned_go_live_date (+/-)"
+    hidden: yes
+  }
+
+  dimension: days_onboarding_delay {
+    group_label: "SP Onboarding Dimensions"
+    type: number
+    sql: case when ${days_onboarding_delay_diff} > 0 then ${days_onboarding_delay_diff} else 0 end ;;
+    description: "Number of day between actual_go_live_date and planned_go_live_date"
+  }
+
   measure: sum_objective_closed_won {
     group_label: "Objective Measures"
     type: sum
