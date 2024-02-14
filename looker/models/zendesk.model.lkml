@@ -129,11 +129,11 @@ explore: tickets {
    relationship: many_to_many
  }
 
-  join: tickets_close_dates {
-    type: left_outer
-    sql_on: ${tickets.id} = ${tickets_close_dates.ticket_id} ;;
-    relationship: one_to_one
-  }
+ #join: tickets_close_dates {
+ #  type: left_outer
+ #  sql_on: ${tickets.id} = ${tickets_close_dates.ticket_id} ;;
+ #  relationship: one_to_one
+ #}
 
   join: assignee {
     from: users
@@ -284,38 +284,34 @@ explore: tickets {
     relationship: one_to_many
   }
 
- join: evaluations {
-   from: playvox_deel__evaluations
-  view_label: "Playvox"
-   type: left_outer
-   sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
-   relationship: one_to_one
- }
-
- join: sections {
-   from: playvox_deel__sections
+  join: evaluations {
+    from: playvox_deel__evaluations
    view_label: "Playvox"
-   type: left_outer
-   sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
-   and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
-   relationship: one_to_one
- }
+    type: left_outer
+    sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
+
+  join: sections {
+    from: playvox_deel__sections
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+    and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
+    relationship: one_to_one
+  }
 
 
- join: questions {
-   from: playvox_deel__questions
-   view_label: "Playvox"
-   type: left_outer
-   sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
-         and ${questions.scorecard_id} = ${sections.scorecard_id}
-         and ${questions.section_id} = ${sections.section_id} ;;
-   relationship: one_to_one
- }
+  join: questions {
+    from: playvox_deel__questions
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+          and ${questions.scorecard_id} = ${sections.scorecard_id}
+          and ${questions.section_id} = ${sections.section_id} ;;
+    relationship: one_to_one
+  }
 
-# join: tickets_norah_history_fact{
-#   relationship: one_to_one
-#   sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
-# }
 
   join: employee_country {
     view_label: "Dim OPS SD Country"
