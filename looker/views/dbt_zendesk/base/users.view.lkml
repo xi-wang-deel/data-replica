@@ -364,7 +364,7 @@ view: users {
   dimension_group: agent_cohort_starting_flag {
     type: time
     sql: ${TABLE}.agent_cohort_starting_flag ;;
-    description: "3 weeks after the Agent cohort started"
+    description: "4 weeks after the Agent cohort started"
   }
 
     dimension_group: employee_start_date {

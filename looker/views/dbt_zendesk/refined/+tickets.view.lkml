@@ -71,19 +71,19 @@ view: +tickets {
   }
 
   # Customize: Define what makes a ticket created and escalated the same day
-  dimension: is_created_escalated_same_day {
-    type: yesno
-    hidden:  yes
-    sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) then true end ;;
-    description: "Custom Filter to capture tickets created & escalated the same day"
-  }
+ #dimension: is_created_escalated_same_day {
+ #  type: yesno
+ #  hidden:  yes
+ #  sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) then true end ;;
+ #  description: "Custom Filter to capture tickets created & escalated the same day"
+ #}
 
-  dimension: is_created_escalated_or_solved_same_day {
-    type: yesno
-    hidden:  yes
-    sql: case when ((date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date)) or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
-    description: "Custom Filter to capture tickets created & escalated the same day or created & solved the same day"
-  }
+ #dimension: is_created_escalated_or_solved_same_day {
+ #  type: yesno
+ #  hidden:  yes
+ #  sql: case when ((date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date)) or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
+ #  description: "Custom Filter to capture tickets created & escalated the same day or created & solved the same day"
+ #}
 
   # Customize: Define your subject category buckets
   dimension: subject_category {
@@ -427,11 +427,11 @@ view: +tickets {
     description: "Hs between last Agent Comment and current timestamp"
   }
 
-  dimension: hours_since_last_requestor_comment {
+  dimension: hours_since_last_requester_comment {
     type: number
-    sql: datediff(minute, ${last_requestor_comment_created_at_time}, current_timestamp()) / 60  ;;
+    sql: datediff(minute, ${last_requester_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
-    description: "Hs between Requestor Comment and current timestamp"
+    description: "Hs between Requester Comment and current timestamp"
   }
 
   measure: median_times_reopened {
@@ -889,7 +889,7 @@ view: +tickets {
     group_label: "CX measures"
     type: count_distinct
     filters: {
-      field: is_escalated_by_cx
+      field: is_cx_escalated_l1_to_l2
       value: "Yes"
     }
     sql: ${id};;
@@ -2442,21 +2442,21 @@ view: +tickets {
     description: "Percentage of tickets in 'solved' status with no Escalated by CX tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', , 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
-  measure: count_created_escalated_same_day_tickets {
-    group_label: "CX measures"
-    type: count
-    filters: [is_created_escalated_same_day: "Yes"]
-    drill_fields: [ticket_detail*]
-    description: "Count Tickets created & escalated the same day"
-  }
+ #measure: count_created_escalated_same_day_tickets {
+ #  group_label: "CX measures"
+ #  type: count
+ #  filters: [is_created_escalated_same_day: "Yes"]
+ #  drill_fields: [ticket_detail*]
+ #  description: "Count Tickets created & escalated the same day"
+ #}
 
-  measure: count_created_escalated_or_solved_same_day {
-    group_label: "CX measures"
-    type: count
-    filters: [is_created_escalated_or_solved_same_day: "Yes"]
-    drill_fields: [ticket_detail*]
-    description: "Count Tickets created & solved the same day"
-  }
+ #measure: count_created_escalated_or_solved_same_day {
+ #  group_label: "CX measures"
+ #  type: count
+ #  filters: [is_created_escalated_or_solved_same_day: "Yes"]
+ #  drill_fields: [ticket_detail*]
+ #  description: "Count Tickets created & solved the same day"
+ #}
 
   measure: count_resolution_sla_breached {
     group_label: "CX measures"
@@ -2651,14 +2651,14 @@ view: +tickets {
     description: "Percentage of Ticket with a CX escalation tag: 'escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
-  measure: escalation_rate {
-    group_label: "CX measures"
-    type: number
-    value_format: "0.00%"
-    sql: ${count_created_escalated_same_day_tickets} / nullif(${count_created_escalated_or_solved_same_day},0);;
-    drill_fields: [ticket_detail*]
-    description: "Custom percentage calculation of total tickets created&escalated the same day over total created&escalated or created&solved the same day"
-  }
+ #measure: escalation_rate {
+ #  group_label: "CX measures"
+ #  type: number
+ #  value_format: "0.00%"
+ #  sql: ${count_created_escalated_same_day_tickets} / nullif(${count_created_escalated_or_solved_same_day},0);;
+ #  drill_fields: [ticket_detail*]
+ #  description: "Custom percentage calculation of total tickets created&escalated the same day over total created&escalated or created&solved the same day"
+ #}
 
   measure: count_mtd_tickets {
     type: count_distinct
@@ -4511,7 +4511,7 @@ view: +tickets {
           when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
           else true
           end ;;
-    description: "Requestor: Anilcan, exclude following custom root causes prior 14th November 2022:
+    description: "Requester: Anilcan, exclude following custom root causes prior 14th November 2022:
     eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
     eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
     eor__managing_existing_contract__payslip__item_clarification"
@@ -5025,7 +5025,7 @@ view: +tickets {
     fields: [created_date, created_month, priority, last_chat_load_root_cause, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
       is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
-      last_agent_comment_created_at_raw, last_requestor_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
+      last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
       count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx
@@ -5069,7 +5069,7 @@ view: +tickets {
       times_reopened,
       number_of_comments,
       hours_since_last_agent_comment,
-      hours_since_last_requestor_comment,
+      hours_since_last_requester_comment,
       time_from_created_to_now_hours,
       time_from_created_to_now_business_hours
     ]

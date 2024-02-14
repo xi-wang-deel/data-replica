@@ -298,7 +298,7 @@ quality as (
                 coalesce(pp.min_request_created_at, l.liability_created_at) is null or pc.expected_pay_date is null
                 then 'missing_payment_timestamp_or_calendar'
             when
-                date_part(day, coalesce(pp.min_request_created_at, l.liability_created_at)) <= date_part(day, pc.expected_pay_date)
+                date_trunc(day, coalesce(pp.min_request_created_at, l.liability_created_at)) <= date_trunc(day, pc.expected_pay_date)
                 then 'paid_on_time'
             else 'paid_late'
         end
@@ -544,7 +544,7 @@ final as (
             else 'good'
         end as cycle_quality,
         -- Interim Payment Metrics
-        coalesce(date_part(day, rpt.payment_date_1) <= date_part(day, rpt.expected_pay_date), false) as was_payment_ontime,
+        coalesce(date_trunc(day, rpt.payment_date_1) <= date_trunc(day, rpt.expected_pay_date), false) as was_payment_ontime,
         rpt.payment_status,
         rpt.payment_date_1,
         rpt.expected_pay_date,

@@ -221,7 +221,7 @@ view: playvox_deel__evaluations {
     hidden: yes
     type: yesno
     sql: ${TABLE}.agent_cohort_flag ;;
-    description: "Agents official starting day after 3 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding          "
+    description: "Agents official starting day after 4 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding          "
   }
 
   dimension_group: agent_cohort_starting_flag {
@@ -237,7 +237,7 @@ view: playvox_deel__evaluations {
       year
     ]
     sql: ${TABLE}.agent_cohort_starting_flag ;;
-    description: "Agents official starting day after 3 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding"
+    description: "Agents official starting day after 4 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding"
   }
 
   dimension: evaluation_time {
