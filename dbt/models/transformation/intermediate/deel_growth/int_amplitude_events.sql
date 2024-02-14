@@ -26,6 +26,7 @@ final as (
         amplitude_id,
         session_id,
         _session_id,
+        organization_id,
         user_id,
         contractor_profile_id,
         client_profile_id,
