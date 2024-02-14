@@ -250,6 +250,7 @@ view: revenues {
   }
 
   dimension: account_csm_segment {
+    label: "Account CSM Segment"
     group_label: "Core Dimensions"
     type: string
     sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
