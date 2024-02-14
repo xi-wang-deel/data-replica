@@ -89,6 +89,14 @@ models:
         description: |
           {{ doc("contractor_balances__has_currently_active_contract") }}
 
+      - name: is_paired_margin_model
+        description: |
+          {{ doc("contractor_balances__is_paired_margin_model") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("contractor_balances__is_amount_consistent") }}          
+
       - name: currently_active_contract_oids
         description: |
           {{ doc("contractor_balances__currently_active_contract_oids") }}
@@ -235,7 +243,11 @@ models:
 
       - name: fintech_invoice_payment_status
         description: |
-          {{ doc("fintech_margin_payin__fintech_invoice_payment_status") }}                    
+          {{ doc("fintech_margin_payin__fintech_invoice_payment_status") }}
+
+      - name: fintech_invoice_payment_sub_status
+        description: |
+          {{ doc("fintech_margin_payin__fintech_invoice_payment_sub_status") }}          
 
       - name: amount
         description: |

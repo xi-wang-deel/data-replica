@@ -66,6 +66,10 @@ Type of the reconciliation. It has 4 options (i) one invoice one transaction (ii
 Gives more granularity to the invoice_status, it uses the fintech_cost_reconciliation to define each new status. It Creates a new status for: fully paid, overpaid, major underpaid, underpaid and unpaid
 {% enddocs %}
 
+{% docs fintech_margin_payin__fintech_invoice_payment_sub_status %}
+Breakdown for the fintech_invoice_payment_status, it categorizes patterns in the fintech_cost_reconciliation
+{% enddocs %}
+
 {% docs fintech_margin_payin__payment_currency %}
 denomination of currency paid in
 {% enddocs %}
@@ -543,6 +547,14 @@ Whether or not the contractor profile currently has an active contract
 
 {% docs contractor_balances__currently_active_contract_oids %}
 List of contract oids pertaining to currently active contracts connected to the contractor
+{% enddocs %}
+
+{% docs contractor_balances__is_paired_margin_model %}
+boolean to check if transaction is paired with margin model
+{% enddocs %}
+
+{% docs contractor_balances__is_amount_consistent %}
+boolean to check if amount is consistent. For payout it compares with initial withdrawal amount from contractor_withdrawals_fintech_margin and for pay_in with invoice amount
 {% enddocs %}
 
 {% docs contractor_balances__created_at %}
