@@ -217,7 +217,7 @@ explore: revenues {
 
   join: contracts {
     from: fact_contracts
-    fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
+    fields: [contracts.status, contracts.is_shielded, contracts.is_premium, contracts.contract_type, contracts.admin_dash_link]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
