@@ -22,6 +22,7 @@ view: +fintech__margin_payin {
     allowed_value: { value: "provider" }
     allowed_value: { value: "financial account name" }
     allowed_value: { value: "payment method" }
+    allowed_value: { value: "fintech invoice payment status" }
   }
 
   parameter: timeframe_picker {
@@ -53,6 +54,8 @@ view: +fintech__margin_payin {
       WHEN {% parameter payin_parameter_filter %} = 'provider' THEN ${provider}
       WHEN {% parameter payin_parameter_filter %} = 'financial account name' THEN ${name}
       WHEN {% parameter payin_parameter_filter %} = 'payment method' THEN ${payment_method}
+      WHEN {% parameter payin_parameter_filter %} = 'fintech invoice payment status' THEN ${fintech_invoice_payment_status}
+
     END ;;
   }
 #}
