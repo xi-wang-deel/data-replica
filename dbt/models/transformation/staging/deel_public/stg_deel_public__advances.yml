@@ -122,3 +122,15 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__advances___fivetran_synced") }}
+
+      - name: exchange_currency
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_currency") }}
+
+      - name: exchange_amount
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_amount") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_rate") }}

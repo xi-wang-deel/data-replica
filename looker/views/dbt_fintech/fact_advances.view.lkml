@@ -325,6 +325,24 @@ view: fact_advances {
     description: "The percentage of advance limit taken in buckets."
   }
 
+  dimension: exchange_currency {
+    type: string
+    sql: ${TABLE}."EXCHANGE_CURRENCY" ;;
+    description: "Target currency for amount exchange from USD."
+  }
+
+  dimension: exchange_amount {
+    type: number
+    sql: ${TABLE}."EXCHANGE_AMOUNT" ;;
+    description: "Amount after exchange from USD into target currency."
+  }
+
+  dimension: exchange_rate {
+    type: number
+    sql: ${TABLE}."EXCHANGE_RATE" ;;
+    description: "Exchange rate from USD to target currency."
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
@@ -450,6 +468,13 @@ view: fact_advances {
     type: average
     value_format_name: decimal_2
     sql: ${advance_amount};;
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_exchange_amount {
+    type: sum
+    value_format_name: decimal_1
+    sql: ${exchange_amount};;
     drill_fields: [contractor_id, status]
   }
 
