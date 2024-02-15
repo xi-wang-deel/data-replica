@@ -17,6 +17,7 @@ models:
             - activity_date
             - resource
             - organization_id
+            - api_version
 
     columns:
       - name: activity_date
@@ -33,6 +34,9 @@ models:
 
       - name: resource
         description: '{{ doc("fact_api_org_daily_activity__resource") }}'
+
+      - name: api_version
+        description: '{{ doc("fact_api_org_daily_activity__api_version") }}'
 
       - name: count_post
         description: '{{ doc("fact_api_org_daily_activity__count_post") }}'

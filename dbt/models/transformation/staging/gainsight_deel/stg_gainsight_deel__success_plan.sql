@@ -44,7 +44,7 @@ with final as (
         of_shield_gc as employees_onboarded_shield,
         of_peo_gc as employees_onboarded_peo,
         of_usp_gc as employees_onboarded_usp,
-        percent_complete as percent_complete,
+        percent_complete / 100.0 as percent_complete,
 
         -- Booleans
         created_date::date = current_date() as is_created,

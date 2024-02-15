@@ -22,6 +22,7 @@ with final as (
         approvalrequiredreason as approval_required_reason,
         limit_version,
         tos_version,
+        exchange_currency,
 
         -- Numerics
         limit_amount,
@@ -29,6 +30,8 @@ with final as (
         advanceamount as advance_amount,
         discountrate as discount_rate,
         discountamount as discount_amount,
+        exchange_amount,
+        exchange_rate,
 
         -- Booleans
         _fivetran_deleted,

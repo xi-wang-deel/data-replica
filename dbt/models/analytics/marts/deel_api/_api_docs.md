@@ -28,6 +28,10 @@ Active usage implies that organization making at least 1 post, patch, put or del
 platform resource the request is using
 {% enddocs %}
 
+{% docs fact_api_org_daily_activity__api_version %}
+the api version used e.g. v1, v2, etc
+{% enddocs %}
+
 {% docs fact_api_org_daily_activity__count_post %}
 number of requests that are using POST request type
 {% enddocs %}
