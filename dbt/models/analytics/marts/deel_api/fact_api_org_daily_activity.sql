@@ -68,8 +68,7 @@ final as (
         array_size(array_unique_agg(resource) over (partition by activity_month, organization_id)) as monthly_unique_resource_used_count
 
     from ingest
-
-        {{ dbt_utils.group_by(7) }}
+    {{ dbt_utils.group_by(7) }}
 )
 
 select
