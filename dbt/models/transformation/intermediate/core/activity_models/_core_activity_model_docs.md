@@ -337,3 +337,125 @@ Whether the date is the last day of the given month or the current date
 {% docs int_contract_addon_daily__business_unit %}
 Business unit (always benefit)
 {% enddocs %}
+
+# int_organization_deelhr_daily
+
+{% docs int_organization_deelhr_daily__unique_key %}
+Serves as the primary key for the table, uniquely identifying each record
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__organization_id %}
+Unique identifier for each organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_direct_employees %}
+The total number of direct employees associated with the organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__custom_data_reports_used_on_date_times %}
+Tracks the number of times custom data reports were accessed by the organization on a given date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__custom_fields_used_on_date_times %}
+Indicates how many times custom fields were utilized by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__dashboards_used_on_date_times %}
+The count of dashboard accesses by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__direct_employees_logged_in_on_count %}
+Number of direct employees who logged in on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__direct_employees_onboarded_times %}
+Number of times direct employees were onboarded on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__employee_active_count %}
+Total count of active employees within the organization as of the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__employee_offboarding_count %}
+Counts the number of employees offboarded on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__employee_onboarding_count %}
+The number of employee onboarding instances on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_deel_hr_churned %}
+Indicates whether the organization has churned from Deel HR as of the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_deel_hr_enabled %}
+Indicates whether Deel HR is enabled for the organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_org_deel_hr_activated %}
+Denotes if the organization has activated Deel HR features as of the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__mass_edits_used_on_date_times %}
+Tracks the number of mass edit operations performed by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__org_chart_used_on_date_times %}
+Number of times the organization chart feature was accessed on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__time_offs_used_on_date_times %}
+Count of time-off requests or management actions by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__workflow_used_on_date_times %}
+Indicates the number of times workflow-related features were used by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__are_direct_employees_logged_in_on_date %}
+Boolean flag indicating if any direct employee logged in on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__are_direct_employees_onboarded_on_date %}
+Boolean flag showing whether any direct employees were onboarded on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__deel_hr_last_enabled_at %}
+Date when Deel HR was last enabled for the organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_custom_data_reports_used_on_date %}
+Boolean flag indicating whether custom data reports were accessed on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_custom_fields_used_on_date %}
+Shows whether custom fields were used by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_dashboards_used_on_date %}
+Indicates if dashboards were accessed by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_deel_hr_feature_active_on_date %}
+Boolean flag denoting if any Deel HR feature was active for the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_mass_edits_used_on_date %}
+Reflects whether mass edits were performed by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_org_chart_used_on_date %}
+Indicates if the org chart feature was utilized by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_time_offs_used_on_date %}
+Shows if any time-off related features were used by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_workflow_used_on_date %}
+Boolean flag indicating if workflow features were used by the organization on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__spine_date %}
+The date corresponding to the data record, serving as a reference point for the aggregated information
+{% enddocs %}

@@ -458,6 +458,18 @@ explore: dim_gp_entities {
     fields: [dim_country.country, dim_country.count]
   }
 
+  join: payroll_packages {
+    view_label: "Payroll Package"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${payroll_packages.legal_entity_id} ;;
+    fields: [
+      payroll_packages.payroll_package_id,
+      payroll_packages.legal_entity_id,
+      payroll_packages.package_type,
+      payroll_packages.count]
+  }
+
 }
 
 explore: fact_gp_employments_activity {

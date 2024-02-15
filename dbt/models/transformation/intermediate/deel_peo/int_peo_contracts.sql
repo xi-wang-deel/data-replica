@@ -364,7 +364,7 @@ final as (
         compliance_documents_agg.has_all_mandatory_compliance_documents_required_before_start,
         compliance_documents_agg.has_w4_submitted,
 
-        iff(i9sec1.i9_section1_status = 'submitted', true, false) as has_i9_section1_submitted,
+        iff(i9sec1.i9_section1_status in ('submitted', 'approved'), true, false) as has_i9_section1_submitted,
         iff(i9ri.representative_invitation_id is not null, true, false) as has_i9_section2_representative_elected,
         iff(i9sec2.i9_section2_status in ('submitted', 'approved'), true, false) as has_i9_section2_submitted_by_representative,
 

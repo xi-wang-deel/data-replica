@@ -39,7 +39,7 @@ prms as (
         count(distinct deel_work_email) as count_prms
     from {{ ref('dim_master_country_teams') }}
     where
-        manager_type in ('prm', 'prm_backup')
+        manager_type in ('prm')
         and deel_work_email != ''
     group by all
 ),

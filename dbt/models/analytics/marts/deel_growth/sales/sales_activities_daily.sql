@@ -68,7 +68,18 @@ opportunities_created as (
         opportunity_owner_id_opportunity_creation as owner_id,
         count(*) as num_opportunities_created,
         count(case when sales_qualified_date is not null then 1 end) as num_opportunities_sales_qualified,
-        sum(pipeline_arr_generated) as arr_pipeline_generated
+        sum(pipeline_arr_generated) as arr_pipeline_generated,
+        count(case when stage_name = 'Closed Won' then 1 end) as num_opportunities_closed_won_by_creation_date,
+        count(case when stage_name = 'Closed Lost' then 1 end) as num_opportunities_closed_lost_by_creation_date,
+        {% for stage in stages %}
+            count(
+                case when stage_name = '{{ stage.0 }}' then 1
+                end
+            ) as num_opportunities_in_{{ stage.1 }}_by_creation_date
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
     from opportunities
     group by 1, 2
 ),
@@ -165,7 +176,15 @@ line_items_aggregated as (
                     and opportunities.stage_name = 'Closed Won'
                     then
                         opportunity_line_items.line_item_quantity
-            end) as {{ product.1 }}_quantity_closed_won
+            end) as {{ product.1 }}_quantity_closed_won,
+
+            count(distinct case
+                when
+                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    and opportunities.stage_name = 'Closed Won'
+                    then
+                        accounts.account_id
+            end) as {{ product.1 }}_logos_closed_won
 
             {% if not loop.last %}
                 ,
@@ -175,6 +194,8 @@ line_items_aggregated as (
         opportunity_line_items
         inner join opportunities
             on opportunity_line_items.opportunity_id = opportunities.opportunity_id
+        left join accounts
+            on opportunities.account_id = accounts.account_id
     group by 1, 2
 ),
 
@@ -268,6 +289,8 @@ final as (
 
         -- Pipeline
         {% for stage in stages %}
+            coalesce(opportunities_created.num_opportunities_in_{{ stage.1 }}_by_creation_date, 0)
+                as num_opportunities_in_{{ stage.1 }}_by_creation_date,
             coalesce(opportunities_closed.num_opportunities_in_{{ stage.1 }}_by_close_date, 0)
                 as num_opportunities_in_{{ stage.1 }}_by_close_date,
             coalesce(opportunity_stages.num_{{ stage.1 }}_opportunities, 0) as num_{{ stage.1 }}_opportunities,
@@ -296,8 +319,8 @@ final as (
             coalesce(line_items_aggregated.{{ product.1 }}_mrr_pipeline_expected_to_close, 0)
                 as {{ product.1 }}_mrr_pipeline_expected_to_close,
             coalesce(line_items_aggregated.{{ product.1 }}_mrr_closed_won, 0) as {{ product.1 }}_mrr_closed_won,
-            coalesce(line_items_aggregated.{{ product.1 }}_quantity_closed_won, 0) as {{ product.1 }}_quantity_closed_won
-
+            coalesce(line_items_aggregated.{{ product.1 }}_quantity_closed_won, 0) as {{ product.1 }}_quantity_closed_won,
+            coalesce(line_items_aggregated.{{ product.1 }}_logos_closed_won, 0) as {{ product.1 }}_logos_closed_won
             {% if not loop.last %}
                 ,
             {% endif %}
