@@ -10,7 +10,8 @@
 }}
 
 with old_logs as (
-    select *,
+    select
+        *,
         null as worker_id,  --this is an old logs with no worker_id info and latest data stops in dec 2023
         'v1' as api_version --only v1 exists in this old logs with no worker_id info and latest data stops in dec 2023
     from {{ ref('stg_data_dog__external_api_logs') }}
@@ -18,7 +19,8 @@ with old_logs as (
 ),
 
 new_logs as (
-    select *,
+    select
+        *,
         regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
         regexp_substr(raw_endpoint, '\/(v[1-9])', 1, 1, 'i', 1) as api_version
     from {{ ref('stg_api__raw_datadog_logs') }}
@@ -89,4 +91,4 @@ final as (
 
 select *
 from final
-where try_to_number(organization_id) is not null -- api data has org ids as non-integer, add filter to avoid broken joins downstream
+where try_to_number(organization_id) is not null  -- api data has org ids as non-integer, add filter to avoid broken joins downstream
