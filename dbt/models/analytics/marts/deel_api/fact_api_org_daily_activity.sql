@@ -69,7 +69,7 @@ final as (
 
     from ingest
 
-        as {{ dbt_utils.group_by(7) }}
+        {{ dbt_utils.group_by(7) }}
 )
 
 select
