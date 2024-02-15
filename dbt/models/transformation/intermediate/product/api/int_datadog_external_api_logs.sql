@@ -12,8 +12,8 @@
 with old_logs as (
     select
         *,
-        null as worker_id,  --this is an old logs with no worker_id info and latest data stops in dec 2023
-        'v1' as api_version --only v1 exists in this old logs with no worker_id info and latest data stops in dec 2023
+        null as worker_id,  --this is an old logs with no worker_id info and latest data stops in dec 2022
+        'v1' as api_version --only v1 exists in this old logs with no worker_id info and latest data stops in dec 2022
     from {{ ref('stg_data_dog__external_api_logs') }}
     where requested_at >= '2022-11-01'
 ),
