@@ -67,6 +67,12 @@ view: dim_legal_entity {
     sql: ${TABLE}."PROVINCE" ;;
   }
 
+  dimension: payment_method {
+    type: string
+    sql: ${TABLE}."PAYMENT_METHOD" ;;
+    description: "payment method of the entity, e.g, DEEL vs SELF"
+  }
+
   dimension: city {
     type: string
     sql: ${TABLE}."CITY" ;;

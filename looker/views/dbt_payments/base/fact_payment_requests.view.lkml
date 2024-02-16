@@ -401,7 +401,7 @@ view: fact_payment_requests {
   }
 
   dimension: treasury_id {
-    type: number
+    type: string
     sql: ${TABLE}."TREASURY_ID ;;
     description: "ID of treasury transaction from debit_confirmation_data JSON"
   }
