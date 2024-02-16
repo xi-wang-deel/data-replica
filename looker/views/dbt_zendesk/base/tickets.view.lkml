@@ -2687,10 +2687,18 @@ view: tickets{
 
   dimension: has_l1_voice_mail_tag {
     group_label: "Tags"
-    label: "Has Voicemail Tag?"
+    label: "Has Voicemail Callback Tag?"
     type: yesno
     sql: ${TABLE}.has_l1_voice_mail_tag ;;
     description: "Is true if ticket has these tags ('l1_voice_mail')."
+  }
+
+  dimension: has_scheduled_call_tag {
+    group_label: "Tags"
+    label: "Has Scheduled Call Tag?"
+    type: yesno
+    sql: ${TABLE}.has_scheduled_call_tag ;;
+    description: "Is true if ticket has these tags ('scheduled_call')."
   }
 
   dimension: has_cx_transfer_to_another_pod_tag {
