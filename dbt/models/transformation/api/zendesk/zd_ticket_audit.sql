@@ -1,6 +1,6 @@
 {{ config(
     materialized = "incremental",
-    schema = "zendesk",
+    schema = "api_zendesk",
     tags = ["zendesk_api_audits"],
     unique_key = "audit_key",
 ) }}

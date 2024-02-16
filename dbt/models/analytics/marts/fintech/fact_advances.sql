@@ -27,6 +27,7 @@ with final as (
         out_of_limit_bucket,
         created_date_category,
         custom_status,
+        exchange_currency,
 
         -- Numerics
         advance_amount,
@@ -47,6 +48,8 @@ with final as (
         internal_repayment_amount,
         internal_repayments_count,
         fx_revenue_usd,
+        exchange_amount,
+        exchange_rate,
 
         -- Booleans
         is_overdue_for_over_2_days,

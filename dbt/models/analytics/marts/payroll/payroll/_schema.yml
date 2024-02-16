@@ -1168,6 +1168,10 @@ models:
       - name: completed_by_name
         description: |
           {{ doc("fact_pcc_tasks__completed_by_name") }}
+      
+      - name: completed_by_email
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_email") }}
 
       - name: completed_by_title
         description: |
@@ -1220,6 +1224,10 @@ models:
       - name: task_completed_at
         description: |
           {{ doc("fact_pcc_tasks__task_completed_at") }}
+
+      - name: action_source
+        description: |
+          {{ doc("fact_pcc_tasks__action_source") }}
 
       - name: task_created_at
         description: |

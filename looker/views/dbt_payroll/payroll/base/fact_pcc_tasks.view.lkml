@@ -27,9 +27,11 @@ view: fact_pcc_tasks {
       task_template_id,
       task_name,
       task_type,
+      task_state,
       task_due_at,
       task_completed_at,
-      completed_by_name ]
+      completed_by_name,
+      action_source]
     }
 
 #}
@@ -225,6 +227,12 @@ view: fact_pcc_tasks {
     description: "Order of the task and task name"
   }
 
+  dimension: action_source {
+    type: string
+    sql: ${TABLE}.action_source ;;
+    description: "Source of the task completion action. e.g, PCC"
+  }
+
 #}
 
 ##################
@@ -250,12 +258,31 @@ view: fact_pcc_tasks {
     drill_fields: [detail*]
   }
 
+  measure: count_completed_in_pcc_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of completed tasks in PCC"
+    filters: [task_state: "done, not_applicable", action_source: "PCC"]
+    drill_fields: [detail*]
+  }
+
+
   measure: count_completed_ontime_task {
     hidden: no
     type: count_distinct
     sql: ${unique_key} ;;
     description: "Count of completed on-time tasks"
     filters: [task_state: "done, not_applicable", task_completed_ontime: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_ontime_in_pcc_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of completed on-time tasks in PCC"
+    filters: [task_state: "done, not_applicable", task_completed_ontime: "yes", action_source: "PCC"]
     drill_fields: [detail*]
   }
 
@@ -266,6 +293,20 @@ view: fact_pcc_tasks {
     description: "Count of completed late tasks"
     filters: [task_state: "done, not_applicable", task_completed_late: "yes"]
     drill_fields: [detail*]
+  }
+
+  measure: task_completion_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_task}/ NULLIF(${count_task},0) ;;
+    description: "Task completion rate"
+  }
+
+  measure: pcc_adoption_rate{
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_in_pcc_task}/ NULLIF(${count_task},0) ;;
+    description: "Task completion in PCC rate, also PCC adoption rate"
   }
 
 

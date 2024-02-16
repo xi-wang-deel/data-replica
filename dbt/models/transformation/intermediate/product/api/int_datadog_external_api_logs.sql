@@ -10,13 +10,19 @@
 }}
 
 with old_logs as (
-    select *
+    select
+        *,
+        null as worker_id,  --this is an old logs with no worker_id info and latest data stops in dec 2022
+        'v1' as api_version --only v1 exists in this old logs with no worker_id info and latest data stops in dec 2022
     from {{ ref('stg_data_dog__external_api_logs') }}
     where requested_at >= '2022-11-01'
 ),
 
 new_logs as (
-    select *
+    select
+        *,
+        regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
+        regexp_substr(raw_endpoint, '\/(v[1-9])', 1, 1, 'i', 1) as api_version
     from {{ ref('stg_api__raw_datadog_logs') }}
 ),
 
@@ -29,12 +35,14 @@ final as (
         profile_id,
         oauth_client_id,
         resource_id,
+        worker_id,
 
         -- Strings
         base_url,
         raw_endpoint,
         method,
         resource,
+        api_version,
 
         -- Numerics
         status_code,
@@ -57,12 +65,14 @@ final as (
         profile_id,
         oauth_client_id,
         resource_id,
+        worker_id,
 
         -- Strings
         base_url,
         raw_endpoint,
         method,
         resource,
+        api_version,
 
         -- Numerics
         status_code::number as status_code, -- Todo: Casting this here because the stg file is an incremental model and doesn't allow for casting anymore

@@ -80,6 +80,12 @@ final as (
         accounts.account_company_size_segment,
         accounts.account_industry,
         accounts.owned_entities,
+        accounts.crunchbase_url,
+        accounts.crunchbase_categories,
+        accounts.crunchbase_acquired_by,
+        accounts.crunchbase_country,
+        accounts.crunchbase_latest_round_funding_type_series,
+        accounts.crunchbase_all_investors,
 
         -- Numerics
         accounts.account_initial_mrr,
@@ -88,13 +94,17 @@ final as (
         accounts.pre_qualification_completion_score,
         accounts.account_status,
         accounts.account_source,
+        accounts.crunchbase_rank,
+        accounts.crunchbase_latest_round_money_raised_in_usd,
+        accounts.crunchbase_number_of_acquisitions,
 
         -- Booleans
         accounts.is_reseller,
 
         -- Timestamps
         accounts.account_created_at,
-        accounts.bda_account_status_date
+        accounts.bda_account_status_date,
+        accounts.crunchbase_latest_round_date
     from
         accounts
         left join accounts_daily

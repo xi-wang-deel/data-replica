@@ -388,6 +388,40 @@ view: fact_payment_requests {
     description: "The date when the payment_request_part should be executed to reach the beneficiary's bank account on time"
   }
 
+  dimension: is_third_party_package {
+    type: yesno
+    sql: ${TABLE}.package_name ilike 'TP%' ;;
+    description: "Boolean field indicates whether the payout package is a third party liabilities package"
+  }
+
+  dimension: is_debit_confirmed {
+    type: yesno
+    sql: ${TABLE}."IS_DEBIT_CONFIRMED ;;
+    description: "Boolean field indicates if the money has reached the beneficiary's account"
+  }
+
+  dimension: treasury_id {
+    type: number
+    sql: ${TABLE}."TREASURY_ID ;;
+    description: "ID of treasury transaction from debit_confirmation_data JSON"
+  }
+
+  dimension_group: debit_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."DEBIT_CONFIRMED_AT" ;;
+    description: "Timestamp when the debit was confirmed from debit_confirmation_data JSON"
+  }
+
+
   ##### MEASURES #####
 
   measure: count {
@@ -508,6 +542,41 @@ view: fact_payment_requests {
     description: "Percentage of packages that has been successfully executed automatically"
     value_format_name: "percent_2"
     sql: DIV0(${count_packages_executed_automatically}, ${count_packages});;
+  }
+
+  measure: count_third_party_packages {
+    type: count_distinct
+    sql: ${package_id}  ;;
+    filters: [is_third_party_package: "yes"]
+    description: "Distinct count of third party liabilities packages"
+  }
+
+  measure: count_debit_confirmed_requests {
+    type: count_distinct
+    sql: ${request_id} ;;
+    filters: [is_debit_confirmed: "yes"]
+    description: "Distinct count of payment requests where money has reached the beneficiary's account"
+  }
+
+  measure: count_automated_debit_confirmed_requests {
+    type: count_distinct
+    sql: ${request_id} ;;
+    filters: [treasury_id: "-NULL", is_debit_confirmed: "yes"]
+    description: "Distinct count of payment requests that has been successfully executed automatically and where money has reached the beneficiary's account"
+  }
+
+  measure: pct_debit_confirmed_requests {
+    type: number
+    description: "Percentage of requests where money has reached the beneficiary's account out of total number of requests"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_debit_confirmed_requests}, ${count_request_ids});;
+  }
+
+  measure: pct_automated_debit_confirmed_requests {
+    type: number
+    description: "Percentage of requests that has been successfully executed automatically and where money has reached the beneficiary's account out of total number of requests"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_automated_debit_confirmed_requests}, ${count_request_ids});;
   }
 
 }
