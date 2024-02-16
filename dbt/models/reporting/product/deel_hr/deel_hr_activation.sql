@@ -91,12 +91,10 @@ current_workers as (
 habit_moment as (
     select
         organization_id,
-        active_count,
-        snapshot_date as habit_date,
-        row_number() over (partition by organization_id order by snapshot_date asc) as n
+        min(snapshot_date) as habit_date
     from {{ ref('deel_hr_usage') }}
     where active_count >= 3
-    qualify n = 1
+    group by 1
 ),
 
 org_chart_transform as (
