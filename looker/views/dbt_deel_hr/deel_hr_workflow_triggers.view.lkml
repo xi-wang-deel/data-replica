@@ -135,7 +135,7 @@ view: deel_hr_workflow_triggers {
   measure: count_of_different_triggers {
     hidden: no
     type: count_distinct
-    sql: ${TABLE}.hris_trigger_type_id ;;
+    sql: ${hris_trigger_type_id};;
     }
 #}
 
