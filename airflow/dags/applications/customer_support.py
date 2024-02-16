@@ -21,7 +21,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     remove_table_duplicates,
     snowflake_connection,
     create_table,
-    drop_table
+    drop_table,
 )
 from configs.customer_support import TABLES
 
@@ -53,7 +53,7 @@ default_args = {
 
 dag = DAG(
     dag_id="customer_support",
-    schedule_interval="*/10 * * * *",
+    schedule_interval="*/30 * * * *",
     tags=["zendesk", "playvox", "fivetran", "api", "dbt"],
     default_args=default_args,
     description="Fetch zendesk and playvox data and create data models",
@@ -72,6 +72,7 @@ stage_zendesk = FivetranOperator(
     fivetran_conn_id="fivetran_conn",
     connector_id="peach_dispatched",
     execution_timeout=timedelta(minutes=60),
+    poll_frequency=60,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
     deferrable=False,
@@ -189,7 +190,7 @@ audit_logs_delta_cols = {
 audit_cols = {
     "_audit_created_date": "TIMESTAMP_TZ",
     "_audit_created_by": "VARCHAR",
-    }
+}
 audit_logs_cols = {**audit_logs_delta_cols, **audit_cols}
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 
@@ -234,7 +235,12 @@ zd_logs_create_table = PythonOperator(
     task_id="zd_logs_create_table",
     provide_context=True,
     python_callable=create_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": "zd_ticket_audit_logs", "cols_dict": audit_logs_cols}
+    op_kwargs={
+        "db": raw_db,
+        "schema": "api",
+        "table_name": "zd_ticket_audit_logs",
+        "cols_dict": audit_logs_cols,
+    },
 )
 zd_logs_create_delta = PythonOperator(
     dag=dag,
@@ -245,8 +251,8 @@ zd_logs_create_delta = PythonOperator(
         "db": raw_db,
         "schema": "api",
         "table_name": "zd_ticket_audit_logs_delta",
-        "cols_dict": audit_logs_delta_cols
-    }
+        "cols_dict": audit_logs_delta_cols,
+    },
 )
 zd_logs_load_delta = PythonOperator(
     dag=dag,
@@ -263,12 +269,21 @@ zd_logs_drop_delta = PythonOperator(
     task_id="zd_logs_drop_delta",
     provide_context=True,
     python_callable=drop_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": "zd_ticket_audit_logs_delta"}
+    op_kwargs={
+        "db": raw_db,
+        "schema": "api",
+        "table_name": "zd_ticket_audit_logs_delta",
+    },
 )
 stage_zendesk >> dbt_build
 zd_audits >> stage_audits >> remove_duplicates >> dbt_build
 zd_jira_links >> stage_links >> remove_duplicates >> dbt_build
 zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
 call_playvox >> stage_playvox >> remove_duplicates >> dbt_build
-[zd_logs_get_data, zd_logs_create_delta] >> zd_logs_load_delta >> zd_logs_merge_data >> zd_logs_drop_delta
+(
+    [zd_logs_get_data, zd_logs_create_delta]
+    >> zd_logs_load_delta
+    >> zd_logs_merge_data
+    >> zd_logs_drop_delta
+)
 zd_logs_create_table >> zd_logs_merge_data >> zd_logs_drop_delta
