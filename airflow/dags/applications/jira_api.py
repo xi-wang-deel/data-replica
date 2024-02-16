@@ -79,6 +79,7 @@ audit_logs_delta_cols = {
     "SUMMARY": "VARCHAR",
     "CREATED": "TIMESTAMP_TZ",
     "AUTHORACCOUNTID": "VARCHAR",
+    "DESCRIPTION": "VARCHAR",
 }
 airflow_audit_cols = {
     "_audit_created_date": "TIMESTAMP_TZ",
