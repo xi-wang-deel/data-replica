@@ -325,6 +325,14 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__payroll_event_created_at") }}
 
+      - name: g2n_created_at
+        description: |
+          {{ doc("fact_payroll_cycles__g2n_created_at") }}
+
+      - name: g2n_updated_at
+        description: |
+          {{ doc("fact_payroll_cycles__g2n_updated_at") }}
+
   - name: payroll_packages
     description:  |
         Data Owner: Joao Ducatti, Payroll

@@ -288,7 +288,15 @@
 {% enddocs %}
 
 {% docs fact_payroll_cycles__payroll_event_created_at %}
-""
+"Date when the payroll cycle (event) was created"
+{% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_created_at %}
+"Date when the G2N report was created"
+{% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_updated_at %}
+"Last date when the G2N report was updated"
 {% enddocs %}
 
 # payroll_packages
