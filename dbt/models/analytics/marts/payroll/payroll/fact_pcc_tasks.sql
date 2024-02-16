@@ -30,10 +30,11 @@ with all_tasks as (
         t.assigned_to,
         t.completed_by,
         a.action_source,
-        ide.name as completed_by_name,
+        pro.name as completed_by_name,
+        pro.email as completed_by_email,
         ide.job_title as completed_by_title,
         ide.department,
-        ide.is_prm,
+        coalesce(ide.is_prm = true, false) as is_prm,
         row_number() over (partition by c.cycle_id, t.template_id order by t.completed_at desc nulls last, t.created_at desc nulls last) as rank_task
     from {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }} as c
         left join {{ ref('stg_deel_payroll_control_center__payroll_tracking_phases') }} as p
@@ -77,6 +78,7 @@ final as (
         department,
         is_prm,
         completed_by_name,
+        completed_by_email,
         completed_by_title
     from all_tasks
     where rank_task = 1

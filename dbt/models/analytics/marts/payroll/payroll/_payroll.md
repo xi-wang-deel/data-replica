@@ -710,6 +710,15 @@ Due date of the task
 Timestamp the task was started at
 {% enddocs %}
 
+{% docs fact_pcc_tasks__action_source %}
+Source of the action, should be PCC meaning Payroll Control Center
+{% enddocs %}
+
+{% docs fact_pcc_tasks__completed_by_email %}
+Email of the user who completed the task
+{% enddocs %}
+
+
 # dim_master_country_teams
 
 {% docs dim_master_country_teams__deel_profile_id %}
