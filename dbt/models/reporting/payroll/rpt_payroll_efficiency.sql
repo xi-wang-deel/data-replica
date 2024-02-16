@@ -22,6 +22,18 @@ prms as (
     where
         start_date is not null
         and is_prm = true
+        and job_title not in (
+            'Associate Director, Payroll Operations',
+            'Lead Country Manager',
+            'Lead Country Manager, Operations',
+            'Manager, Payroll',
+            'Manager, Payroll Operations',
+            'Regional Manager, Payroll Operations',
+            'Senior Payroll Executive',
+            'Senior Executive, Payroll Services',
+            'Senior Regional Operation Manager',
+            'Team Leader - Payroll Services'
+        )
 ),
 
 prm_spine as (
