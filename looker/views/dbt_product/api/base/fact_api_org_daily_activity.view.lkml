@@ -60,9 +60,9 @@ view: fact_api_org_daily_activity {
     description: "platform resource the request is using"
   }
 
-  dimension: api_resource {
+  dimension: api_version {
     type: string
-    sql: ${TABLE}.api_resource ;;
+    sql: ${TABLE}.api_version ;;
     description: "the api version used e.g. v1, v2, etc"
   }
 
@@ -70,7 +70,7 @@ view: fact_api_org_daily_activity {
     type: string
     primary_key: yes
     hidden: yes
-    sql: ${activity_date_raw}||${organization_id}||${resource} || ${api_resource} ;;
+    sql: ${activity_date_raw}||${organization_id}||${resource} || ${api_version} ;;
   }
 
   dimension: count_post {
@@ -184,6 +184,12 @@ view: fact_api_org_daily_activity {
     type: count_distinct
     sql: ${resource} ;;
     description: "count of unique resource synced"
+  }
+
+  measure: count_unique_api_versions {
+    type: count_distinct
+    sql: ${api_version} ;;
+    description: "count of unique api versions synced"
   }
 
   measure: total_monthly_unique_workers_synced {
