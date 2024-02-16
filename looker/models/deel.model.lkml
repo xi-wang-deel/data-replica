@@ -338,17 +338,11 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${deposits.contract_id} ;;
   }
   join: fact_eor_contracts {
-    from: fact_eor_contracts
+    from: dim_eor_contracts
     type: left_outer
     sql_on: ${fact_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
     relationship: one_to_one
     fields: [fact_eor_contracts.eor_id, fact_eor_contracts.contract_id]
-  }
-  join: dim_eors {
-    from: dim_eors
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
 
 #join: simplesat_hrx_nps_contractor_surveys {
@@ -592,13 +586,6 @@ explore: parent_invoices {
     type: left_outer
     relationship: one_to_one
     sql_on:  ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id};;
-  }
-
-  join: eor {
-    from: dim_eors
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${dim_eor_contracts.eor_id} = ${eor.eor_id} ;;
   }
 
   join: organization {
