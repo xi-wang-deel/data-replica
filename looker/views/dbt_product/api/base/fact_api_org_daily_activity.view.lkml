@@ -60,11 +60,17 @@ view: fact_api_org_daily_activity {
     description: "platform resource the request is using"
   }
 
+  dimension: api_version {
+    type: string
+    sql: ${TABLE}.api_version ;;
+    description: "the api version used e.g. v1, v2, etc"
+  }
+
   dimension: pk {
     type: string
     primary_key: yes
     hidden: yes
-    sql: ${activity_date_raw}||${organization_id}||${resource} ;;
+    sql: ${activity_date_raw}||${organization_id}||${resource} || ${api_version} ;;
   }
 
   dimension: count_post {
@@ -180,6 +186,12 @@ view: fact_api_org_daily_activity {
     description: "count of unique resource synced"
   }
 
+  measure: count_unique_api_versions {
+    type: count_distinct
+    sql: ${api_version} ;;
+    description: "count of unique api versions synced"
+  }
+
   measure: total_monthly_unique_workers_synced {
     type: sum_distinct
     sql_distinct_key: ${activity_date_month}||${organization_id} ;;
@@ -227,6 +239,13 @@ view: fact_api_org_daily_activity {
     group_label: "API request measures"
     sql: ${count_get} ;;
     description: "total number of requests that are using GET request type"
+  }
+
+  measure: toal_requests {
+    type: sum
+    group_label: "API request measures"
+    sql: ${count_post} + ${count_patch} + ${count_delete} + ${count_put} + ${count_get} ;;
+    description: "total number of requests"
   }
 
 #}
