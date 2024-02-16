@@ -4,7 +4,8 @@
     schema = 'marketing',
     materialized = 'incremental',
     unique_key = 'event_uuid',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    on_schema_change='append_new_columns'
 ) }}
 
 with events as (
@@ -56,6 +57,9 @@ final as (
         event_area,
         event_action,
         event_category,
+        product,
+        event_product,
+        slide_name,
 
         -- Booleans
         is_deel_internal,
