@@ -251,3 +251,15 @@ models:
       - name: debtor_details
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__debtor_details") }}
+
+      - name: treasury_id
+        description: |
+          {{ doc("int_payment_requests__treasury_id") }}
+
+      - name: debit_confirmed_at
+        description: |
+          {{ doc("int_payment_requests__debit_confirmed_at") }}
+
+      - name: is_debit_confirmed
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_request_parts__is_debit_confirmed") }}
