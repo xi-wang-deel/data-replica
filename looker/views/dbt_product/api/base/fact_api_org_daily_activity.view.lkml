@@ -21,7 +21,9 @@ view: fact_api_org_daily_activity {
 #{
 
   set: detail {
-    fields: [
+    fields: [organization_id,
+      resource,
+      api_version
     ]
   }
 
@@ -178,18 +180,21 @@ view: fact_api_org_daily_activity {
     type: count_distinct
     sql: ${organization_id} ;;
     description: "count of unique organizations"
+    drill_fields: [detail*]
   }
 
   measure: count_unique_resource_synced {
     type: count_distinct
     sql: ${resource} ;;
     description: "count of unique resource synced"
+    drill_fields: [detail*]
   }
 
   measure: count_unique_api_versions {
     type: count_distinct
     sql: ${api_version} ;;
     description: "count of unique api versions synced"
+    drill_fields: [detail*]
   }
 
   measure: total_monthly_unique_workers_synced {
@@ -197,6 +202,7 @@ view: fact_api_org_daily_activity {
     sql_distinct_key: ${activity_date_month}||${organization_id} ;;
     sql: ${count_monthly_distinct_worker_id} ;;
     description: "Total number of unique workers synced"
+    drill_fields: [detail*]
   }
 
   measure: total_unique_workers_synced_via_gp_endpoints {
@@ -204,6 +210,7 @@ view: fact_api_org_daily_activity {
     sql_distinct_key: ${activity_date_month}||${organization_id} ;;
     sql: ${count_monthly_distinct_gp_worker_id} ;;
     description: "Total number of unique gp workers synced"
+    drill_fields: [detail*]
   }
 
   measure: toal_post_requests {
@@ -211,6 +218,7 @@ view: fact_api_org_daily_activity {
     group_label: "API request measures"
     sql: ${count_post} ;;
     description: "total number of requests that are using POST request type"
+    drill_fields: [detail*]
   }
 
   measure: toal_patch_requests {
@@ -218,6 +226,7 @@ view: fact_api_org_daily_activity {
     group_label: "API request measures"
     sql: ${count_patch} ;;
     description: "total number of requests that are using PATCH request type"
+    drill_fields: [detail*]
   }
 
   measure: toal_delete_requests {
@@ -225,6 +234,7 @@ view: fact_api_org_daily_activity {
     group_label: "API request measures"
     sql: ${count_delete} ;;
     description: "total number of requests that are using DELETE request type"
+    drill_fields: [detail*]
   }
 
   measure: toal_put_requests {
@@ -232,6 +242,7 @@ view: fact_api_org_daily_activity {
     group_label: "API request measures"
     sql: ${count_put} ;;
     description: "total number of requests that are using PUT request type"
+    drill_fields: [detail*]
   }
 
   measure: toal_get_requests {
@@ -239,6 +250,7 @@ view: fact_api_org_daily_activity {
     group_label: "API request measures"
     sql: ${count_get} ;;
     description: "total number of requests that are using GET request type"
+    drill_fields: [detail*]
   }
 
   measure: toal_requests {
@@ -246,6 +258,7 @@ view: fact_api_org_daily_activity {
     group_label: "API request measures"
     sql: ${count_post} + ${count_patch} + ${count_delete} + ${count_put} + ${count_get} ;;
     description: "total number of requests"
+    drill_fields: [detail*]
   }
 
 #}
