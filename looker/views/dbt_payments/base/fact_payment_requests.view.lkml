@@ -561,7 +561,7 @@ view: fact_payment_requests {
   measure: count_automated_debit_confirmed_requests {
     type: count_distinct
     sql: ${request_id} ;;
-    filters: [treasury_id: "-NULL", is_debit_confirmed: "yes"]
+    filters: [treasury_id: "NOT NULL", is_debit_confirmed: "yes"]
     description: "Distinct count of payment requests that has been successfully executed automatically and where money has reached the beneficiary's account"
   }
 
