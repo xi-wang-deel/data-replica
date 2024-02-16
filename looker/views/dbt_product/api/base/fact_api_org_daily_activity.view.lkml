@@ -241,6 +241,13 @@ view: fact_api_org_daily_activity {
     description: "total number of requests that are using GET request type"
   }
 
+  measure: toal_requests {
+    type: sum
+    group_label: "API request measures"
+    sql: ${count_post} + ${count_patch} + ${count_delete} + ${count_put} + ${count_get} ;;
+    description: "total number of requests"
+  }
+
 #}
 
 }
