@@ -490,7 +490,8 @@ def execute_query(query, returns_results: bool = False, log: str = "Query succes
             logging.info(log)
 
     except snowflake.connector.errors.ProgrammingError as e:
-        print(f"An error occurred while executing the query: {e}")
+        error = f"An error occurred while executing the query: {e}"
+        raise Exception(error)
 
 
 def drop_table(db: str, schema: str, table_name: str):
