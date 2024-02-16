@@ -4084,6 +4084,18 @@ Whether or not the record has been deleted via Fivetran
 Timestamp when the record was synced via Fivetran
 {% enddocs %}
 
+{% docs stg_deel_public__advances__exchange_currency %}
+Target currency for amount exchange from USD
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_amount %}
+Amount after exchange from USD into target currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_rate %}
+Exchange rate from USD to target currency
+{% enddocs %}
+
 
 # stg_deel_public__gp_one_off_invoices
 

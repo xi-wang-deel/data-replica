@@ -168,7 +168,7 @@ view: +dim_eor_contracts {
     type: number
     sql:
       case
-        when ${eor.is_internal} = false then ${TABLE}."FIRST_MONTH_SALARY"
+        when ${is_internal} = false then ${TABLE}."FIRST_MONTH_SALARY"
         else
           {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
             ${TABLE}."FIRST_MONTH_SALARY"
@@ -183,7 +183,7 @@ view: +dim_eor_contracts {
     type: number
     sql:
       case
-        when ${eor.is_internal} = false then ${TABLE}."SALARY"
+        when ${is_internal} = false then ${TABLE}."SALARY"
         else
           {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
             ${TABLE}."SALARY"
@@ -198,7 +198,7 @@ view: +dim_eor_contracts {
     type: number
     sql:
       case
-        when ${eor.is_internal} = false then ${TABLE}."SALARY_USD"
+        when ${is_internal} = false then ${TABLE}."SALARY_USD"
         else
           {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
             ${TABLE}."SALARY_USD"
@@ -463,14 +463,14 @@ view: +dim_eor_contracts {
     type: yesno
     group_label: "Payroll report filters"
     sql: case
-          when ${eor.payroll_cycle_type} = 'MONTHLY'
+          when ${eor_payroll_cycle_type} = 'MONTHLY'
             and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
             and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
-          when ${eor.payroll_cycle_type} != 'MONTHLY'
+          when ${eor_payroll_cycle_type} != 'MONTHLY'
             and day({% parameter date_selector %}) > 14
             and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
             and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
-          when ${eor.payroll_cycle_type} != 'MONTHLY'
+          when ${eor_payroll_cycle_type} != 'MONTHLY'
             and day({% parameter date_selector %}) <= 14
             and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %})
             and date_trunc('month', {% parameter date_selector %}) + interval '3 day' then 'true'
@@ -483,7 +483,7 @@ view: +dim_eor_contracts {
     type: yesno
     group_label: "Payroll report filters"
     sql: case
-          when day({% parameter date_selector %}) < 10 and ${eor.payroll_cycle_type} != 'BIMONTHLY' then 'false'
+          when day({% parameter date_selector %}) < 10 and ${eor_payroll_cycle_type} != 'BIMONTHLY' then 'false'
           else 'true'
         end;;
   }
@@ -492,8 +492,8 @@ view: +dim_eor_contracts {
     type: yesno
     group_label: "Payroll report filters"
     sql:  case
-            when ${eor.is_internal} is null or ${eor.is_internal} = 'false' or
-              (${eor.is_internal} = 'true' and ${eor.country} not in ('IL', 'US', 'DE', 'GB'))
+            when ${is_internal} is null or ${is_internal} = 'false' or
+              (${is_internal} = 'true' and ${employment_country} not in ('IL', 'US', 'DE', 'GB'))
               then 'true'
             else 'false'
           end
@@ -572,9 +572,9 @@ view: +dim_eor_contracts {
     type: yesno
     group_label: "Payroll report filters"
     sql:  case
-            when ${eor.payroll_cycle_type} = 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+            when ${eor_payroll_cycle_type} = 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
               and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '15 day') then 'true'
-            when ${eor.payroll_cycle_type} != 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+            when ${eor_payroll_cycle_type} != 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
               and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '1 month') then 'true'
             when convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
               and ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id} then 'true'

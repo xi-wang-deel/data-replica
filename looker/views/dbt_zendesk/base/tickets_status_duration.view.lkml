@@ -80,6 +80,19 @@ view: tickets_status_duration {
     sql: ${TABLE}."PARTIAL_INBETWEEN_SOLVED_STATUS_DURATION_HOURS" ;;
   }
 
+  dimension: open_status_duration_hours_before_first_escalation {
+    group_label: "General dimensions"
+    type: number
+    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS_BEFORE_FIRST_ESCALATION" ;;
+  }
+
+  dimension: is_open_status_duration_before_first_escalation_higher_20m {
+    group_label: "General dimensions"
+    type: yesno
+    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS_BEFORE_FIRST_ESCALATION"* 60 > 20 ;;
+    description: "Flags as true if Tickets were escalated after being opened for more than 20 minutes"
+  }
+
   dimension: ticket_id {
     primary_key: yes
     type: number
@@ -226,6 +239,16 @@ view: tickets_status_duration {
     type: average
     sql: ${partial_inbetween_solved_status_duration_hours} ;;
     value_format_name: duration_hours
+  }
+
+
+  measure: count_open_status_duration_before_first_escalation_higher_20m {
+    group_label: "General dimensions"
+    label: "Count Tickets escalated after opened for more than 20 minutes"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    filters: [is_open_status_duration_before_first_escalation_higher_20m: "Yes"]
+    description: "Count Tickets that were escalated after being opened for more than 20 minutes"
   }
 
 }

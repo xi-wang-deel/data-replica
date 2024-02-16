@@ -202,7 +202,7 @@ view: +fact_treasury_transactions {
     label: "Percentage Reconciled Transactions (Window)"
     value_format_name: percent_1
     description: "Percentage of reconciled transactions (count_reconciled_transactions / Total)"
-    sql: ${count_reconciled_transactions}/${count} ;;
+    sql: DIV0(${count_reconciled_transactions},${count}) ;;
     drill_fields: [detail*]
   }
   measure: percentage_unreconciled_transactions {
@@ -211,7 +211,7 @@ view: +fact_treasury_transactions {
     label: "Percentage unreconciled Transactions (Window)"
     value_format_name: percent_1
     description: "Percentage of unreconciled transactions (count_unreconciled_transactions / Total)"
-    sql: ${count_unreconciled_transactions}/${count} ;;
+    sql: DIV0(${count_unreconciled_transactions},${count}) ;;
     drill_fields: [detail*]
   }
   #}

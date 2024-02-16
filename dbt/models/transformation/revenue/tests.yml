@@ -1,13 +1,6 @@
 version: 2
 
 models:
-  - name: rev_advance_fee
-    columns:
-      - name: currency
-        tests:
-          - accepted_values:
-              values: ['USD']
-
   - name: rev_deel_cards_fee
     columns:
       - name: currency

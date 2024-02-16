@@ -16,7 +16,7 @@ log = logging.getLogger(__name__)
 
 
 def make_request(
-    url: str, headers: dict = None, req_timeout=60, **kwargs
+    url: str, headers: dict = None, params: dict = None, req_timeout=60, **kwargs
 ) -> requests.models.Response:
     """Helper function for HTTP requests"""
     session = requests.Session()
@@ -35,7 +35,7 @@ def make_request(
     session.mount("https://", adapter)
 
     session.auth = kwargs.get("auth")
-    response = session.get(url, timeout=req_timeout)
+    response = session.get(url, timeout=req_timeout, params=params)
 
     return response
 

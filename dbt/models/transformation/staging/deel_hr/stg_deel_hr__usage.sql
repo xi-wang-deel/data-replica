@@ -25,6 +25,8 @@ with final as (
         user_ids
 
     from {{ source('deel_public', 'hris_usage_snapshots') }}
+    -- removing duplicate rows (about 1400), keeping the most recent one
+    qualify row_number() over (partition by organization_id, snapshot_date order by snapshot_date desc) = 1
 )
 
 select *

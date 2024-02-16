@@ -633,14 +633,6 @@ explore:  deel_mobility_visa_applicants {
       relationship: one_to_one
     }
 
-      join: eor {
-        from: dim_eors
-        view_label: "EOR"
-        type: left_outer
-        relationship: many_to_one
-        sql_on: ${dim_eor_contracts.eor_id} = ${eor.eor_id} ;;
-      }
-
       join: eor_sow {
         from: fact_eor_sow
         view_label: "EOR Sow"

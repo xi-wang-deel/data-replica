@@ -1173,7 +1173,7 @@ view: tickets{
     description: "Timestamp for last Agent Comment"
   }
 
-  dimension_group: last_requestor_comment_created_at {
+  dimension_group: last_requester_comment_created_at {
     type: time
     datatype: timestamp
     timeframes: [
@@ -1182,7 +1182,7 @@ view: tickets{
       time
     ]
     sql: ${TABLE}.last_requestor_comment_created_at ;;
-    description: "Timestamp for last Requestor Comment"
+    description: "Timestamp for last Requester Comment"
   }
 
   dimension_group: last_employee_experience_comment_created_at {
@@ -1916,7 +1916,7 @@ view: tickets{
   dimension: is_csm_email_to_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') ;;
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1  ;;
     description: "Tickets Fwd to Norah Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as fwded to Norah Help Desk"
   }
 
@@ -1924,7 +1924,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql:${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} = 'Employee Experience L1' ;;
+    sql:${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1  ;;
     description: "Tickets Fwd to Norah EX Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Employee Experience L1') is considered as fwded to HRX/EX Help Desk"
   }
 
@@ -1939,7 +1939,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah', 'Employee Experience L1', 'Support L1') ;;
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 ;;
     description: "CSM owned Tickets Fwd to Norah in ZD. These tags are considered as a CSM ticket: 'csm_email', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as CSM owned Tickets Fwded to Norah in ZD"
   }
 
@@ -2687,10 +2687,18 @@ view: tickets{
 
   dimension: has_l1_voice_mail_tag {
     group_label: "Tags"
-    label: "Has Voicemail Tag?"
+    label: "Has Voicemail Callback Tag?"
     type: yesno
     sql: ${TABLE}.has_l1_voice_mail_tag ;;
     description: "Is true if ticket has these tags ('l1_voice_mail')."
+  }
+
+  dimension: has_scheduled_call_tag {
+    group_label: "Tags"
+    label: "Has Scheduled Call Tag?"
+    type: yesno
+    sql: ${TABLE}.has_scheduled_call_tag ;;
+    description: "Is true if ticket has these tags ('scheduled_call')."
   }
 
   dimension: has_cx_transfer_to_another_pod_tag {

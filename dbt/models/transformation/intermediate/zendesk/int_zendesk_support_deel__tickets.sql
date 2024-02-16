@@ -51,7 +51,7 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_created',
+                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -84,7 +84,7 @@ norah_spam_tagged_or_csm as (
         sum(
             case
                 when
-                    tg.tag in (
+                    (tg.tag in (
                         'escalate_to_kyc',
                         'escalate_to_emp_exp',
                         'sent_to_exp',
@@ -94,7 +94,7 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_created',
+                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -102,7 +102,7 @@ norah_spam_tagged_or_csm as (
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
                         'l2_escalated_to_hrx'
-                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
+                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
                     then 1
                 else 0
             end
@@ -226,6 +226,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
+        sum(case when tg.tag = 'scheduled_call' then 1 else 0 end) as tags_scheduled_call,
         sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
         sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201,
         sum(case when tg.tag = 'fintech_rfi' then 1 else 0 end) as tags_fintech_rfi,
@@ -296,7 +297,7 @@ tags_inserted_at as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_created',
+                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -328,7 +329,7 @@ tags_inserted_at as (
     from
         zd_tickets_tag_history as tg
     where
-        tg.tag in (
+        (tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
             'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult',
             'jira_escalated', 'jira_created',
@@ -357,7 +358,7 @@ tags_inserted_at as (
             'escalated_to_fintech',
             'agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5'
 
-        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
         and tg.is_tagged = true
         and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -370,7 +371,7 @@ first_escalated_at as (
     from
         zd_tickets_tag_history as tg
     where
-        tg.tag in (
+        (tg.tag in (
             'escalate_to_kyc',
             'escalate_to_emp_exp',
             'sent_to_exp',
@@ -380,7 +381,7 @@ first_escalated_at as (
             'escalate_to_csm',
             'sent_to_csm',
             'escalated_to_payroll',
-            'jira_escalated', 'jira_created',
+            'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
             'pop_request_dlocal',
             'escalated_to_mobility',
             'escalated_to_fintech',
@@ -388,7 +389,7 @@ first_escalated_at as (
             'l2_escalated_to_payroll',
             'l2_escalated_to_mobility',
             'l2_escalated_to_hrx'
-        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
         and tg.is_tagged = true
     group by 1
 ),
@@ -919,6 +920,7 @@ select
     iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
     iff(tg.tags_smb = 0, false, true) as has_smb_tag,
     iff(tg.tags_l1_voice_mail = 0, false, true) as has_l1_voice_mail_tag,
+    iff(tg.tags_scheduled_call = 0, false, true) as has_scheduled_call_tag,
     iff(tg.tags_cx_transfer_to_another_pod = 0, false, true) as has_cx_transfer_to_another_pod_tag,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
@@ -970,7 +972,7 @@ select
     ewh.hrx_form_sla_breached_explain_what_happened,
     wwb.hrx_form_why_was_sla_breached,
 
-    fet.first_escalated_at,
+    iff(tg.tag_cx_escalated_to_external_teams > 0, fet.first_escalated_at, null) as first_escalated_at,
 
     pt.zd_profile_type,
     atg.admin_tag,

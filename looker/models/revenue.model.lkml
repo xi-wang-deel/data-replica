@@ -117,7 +117,7 @@ explore: revenues {
     from:  dim_country
     type: full_outer
     relationship: many_to_one
-    sql_on: ${revenue_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+    sql_on: ${dim_eor_contracts.eor_country_code} = ${employment_country.alpha_2} ;;
   }
 
   join: master_country_teams {
@@ -199,25 +199,9 @@ explore: revenues {
     fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name]
   }
 
-  join: revenue_eor_contracts {
-    from: fact_eor_contracts
-    fields: []
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${revenue_contracts.contract_id} = ${revenue_eor_contracts.contract_id} ;;
-  }
-
-  join: revenue_eors {
-    from: dim_eors
-    fields: [revenue_eors.eor_type]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${revenue_eor_contracts.eor_id} = ${revenue_eors.eor_id} ;;
-  }
-
   join: contracts {
     from: fact_contracts
-    fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
+    fields: [contracts.status, contracts.is_shielded, contracts.is_premium, contracts.contract_type, contracts.admin_dash_link]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;

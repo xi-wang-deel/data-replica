@@ -7,7 +7,7 @@
     full_refresh = false
 ) }}
 
-select 
+select
     {{ dbt_utils.generate_surrogate_key(['response_id', 'field_id']) }} as unique_record_id,
     response_id,
     field_id as answer_field_id,

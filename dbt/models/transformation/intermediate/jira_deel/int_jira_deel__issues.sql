@@ -75,7 +75,13 @@
                             'customfield_14286', 'customfield_14287', 'customfield_14288', 'customfield_14246', 'customfield_14247',
                             'customfield_14249', 'customfield_14250', 'customfield_14251', 'customfield_13132', 'customfield_14193',
                             'customfield_14308', 'customfield_14310', 'customfield_14309', 'customfield_14292', 'customfield_14400',
-                              'customfield_12435', 'customfield_14405', 'customfield_13734') %}
+                            'customfield_12435', 'customfield_14405', 'customfield_13734', 'customfield_14438', 'customfield_12982',
+                            'customfield_11275', 'customfield_14008', 'customfield_14009', 'customfield_13467', 'customfield_13470',
+                            'customfield_13471', 'customfield_13737', 'customfield_13739', 'customfield_13740', 'customfield_14417',
+                            'customfield_14418', 'customfield_14419', 'customfield_14420', 'customfield_14421', 'customfield_14422',
+                            'customfield_14423', 'customfield_14424', 'customfield_14425', 'customfield_14426', 'customfield_14428',
+                            'customfield_14415', 'customfield_14427', 'customfield_13448'
+                              ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -441,6 +447,27 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_12915', field_opt.field_option_name, null)) as pf_reporter_team,
         min(iff(active_fh.field_id = 'customfield_12773', active_fh.value, null)) as pf_product_team,
         min(iff(active_fh.field_id = 'customfield_14058', active_fh.value, null)) as pf_closed_lost_deal_link,
+        --product_customer_interview_project
+        min(iff(active_fh.field_id = 'customfield_13737', field_opt.field_option_name, null)) as pci_interview_type,
+        min(iff(active_fh.field_id = 'customfield_14427', field_opt.field_option_name, null)) as pci_product_vertical,
+        min(iff(active_fh.field_id = 'customfield_14428', field_opt.field_option_name, null)) as pci_product_team_list,
+        min(iff(active_fh.field_id = 'customfield_13467', active_fh.value, null)) as pci_interview_insights,
+        min(iff(active_fh.field_id = 'customfield_13470', active_fh.value, null)) as pci_interview_date,
+        min(iff(active_fh.field_id = 'customfield_13471', active_fh.value, null)) as pci_interview_recording_link,
+        min(iff(active_fh.field_id = 'customfield_14415', field_opt.field_option_name, null)) as pci_interview_outcome,
+        min(iff(active_fh.field_id = 'customfield_13448', active_fh.value, null)) as pci_client_name,
+        min(iff(active_fh.field_id = 'customfield_13739', active_fh.value, null)) as pci_worker_id,
+        min(iff(active_fh.field_id = 'customfield_13740', active_fh.value, null)) as pci_worker_name,
+        min(iff(active_fh.field_id = 'customfield_14417', active_fh.value, null)) as pci_comment1,
+        min(iff(active_fh.field_id = 'customfield_14426', active_fh.value, null)) as pci_comment2,
+        min(iff(active_fh.field_id = 'customfield_14425', active_fh.value, null)) as pci_comment3,
+        min(iff(active_fh.field_id = 'customfield_14424', active_fh.value, null)) as pci_comment4,
+        min(iff(active_fh.field_id = 'customfield_14423', active_fh.value, null)) as pci_comment5,
+        min(iff(active_fh.field_id = 'customfield_14418', active_fh.value, null)) as pci_url5,
+        min(iff(active_fh.field_id = 'customfield_14419', active_fh.value, null)) as pci_url4,
+        min(iff(active_fh.field_id = 'customfield_14420', active_fh.value, null)) as pci_url3,
+        min(iff(active_fh.field_id = 'customfield_14421', active_fh.value, null)) as pci_url2,
+        min(iff(active_fh.field_id = 'customfield_14422', active_fh.value, null)) as pci_url1,
         --ops_feedback_project
         min(iff(active_fh.field_id = 'customfield_12814', field_opt.field_option_name, null)) as opsf_business_unit,
         min(iff(active_fh.field_id = 'customfield_12817', field_opt.field_option_name, null)) as opsf_churn_risk_score,
@@ -672,7 +699,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14193', field_opt.field_option_name, null)) as issue_urgency,
         min(iff(active_fh.field_id = 'customfield_14292', field_opt.field_option_name, null)) as is_platform_generated,
         min(iff(active_fh.field_id = 'customfield_12435', field_opt.field_option_name, null)) as oshd_zendesk_root_cause,
-        min(iff(active_fh.field_id = 'customfield_13734', field_opt.field_option_name, null)) as cohd_region
+        min(iff(active_fh.field_id = 'customfield_13734', field_opt.field_option_name, null)) as cohd_region,
+        min(iff(active_fh.field_id = 'customfield_14438', field_opt.field_option_name, null)) as manual_long_process_category
 
 
 
@@ -709,6 +737,8 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         --cxaa_project
         --product_feedback_project
         min(iff(active_imh.field_id = 'customfield_12729', active_imh.value, null)) as pf_product_category,
+        min(iff(active_imh.field_id = 'customfield_14008', active_imh.value, null)) as pf_product_category_per_pm,
+        min(iff(active_imh.field_id = 'customfield_14009', active_imh.value, null)) as pf_product_subcategory_per_pm,
         --ops_feedback_project
         --payroll_service_desk
         array_to_string(array_agg(iff(active_imh.field_id = 'customfield_12981', field_opt.field_option_name, null)), ', ')
@@ -719,6 +749,8 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         min(iff(active_imh.field_id = 'customfield_14114', active_imh.value, null)) as data_stakeholder_team,
         min(iff(active_imh.field_id = 'customfield_14115', active_imh.value, null)) as data_action_taken,
         --other_projects
+        listagg(iff(active_imh.field_id in ('customfield_10919', 'customfield_10920'), field_opt.field_option_name, null), ', ')
+            as all_countries_multiselect,
         --OSHD/COHD using multiselect instead of regular logic
         min(iff(active_imh.field_id in {{ oshd_subcategory_field_id_list }}, field_opt.field_option_name, null)) as oshd_subcategory
 
@@ -730,10 +762,11 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         active_imh.field_id in (
             'customfield_10895', 'customfield_10927', 'customfield_13878', 'customfield_13868',--go_to_market_project2
             'customfield_12541',--global_mobility_project
-            'customfield_12729', --product_feedback_project
+            'customfield_12729', 'customfield_14008', 'customfield_14009', --product_feedback_project
             'customfield_12981',--payroll_service_desk
             'customfield_13802',--eor_compliance
-            'customfield_14114', 'customfield_14115' -- date_team_project
+            'customfield_14114', 'customfield_14115', -- date_team_project
+            'customfield_10919', 'customfield_10920'
         )
         or active_imh.field_id in {{ oshd_subcategory_field_id_list }}
     group by 1
@@ -1128,6 +1161,30 @@ final as ( -- final to combine all CTEs
         aifhf.pf_product_team,
         aifhf.pf_closed_lost_deal_link,
         aimfhf.pf_product_category,
+        aimfhf.pf_product_category_per_pm,
+        aimfhf.pf_product_subcategory_per_pm,
+
+        --product_customer_interview_project
+        aifhf.pci_interview_type,
+        aifhf.pci_product_vertical,
+        aifhf.pci_product_team_list,
+        aifhf.pci_interview_insights,
+        try_to_date(aifhf.pci_interview_date) as pci_interview_date,
+        aifhf.pci_interview_recording_link,
+        aifhf.pci_interview_outcome,
+        aifhf.pci_client_name,
+        aifhf.pci_worker_id,
+        aifhf.pci_worker_name,
+        aifhf.pci_comment1,
+        aifhf.pci_comment2,
+        aifhf.pci_comment3,
+        aifhf.pci_comment4,
+        aifhf.pci_comment5,
+        aifhf.pci_url5,
+        aifhf.pci_url4,
+        aifhf.pci_url3,
+        aifhf.pci_url2,
+        aifhf.pci_url1,
 
         --ops_feedback_project
         aifhf.opsf_business_unit,
@@ -1348,6 +1405,9 @@ final as ( -- final to combine all CTEs
         -----GPKTLO_project
         aifhf.issue_urgency,
 
+        ---Other projects multiselect
+        aimfhf.all_countries_multiselect,
+
         -----issue_field_history_fields
         ifhfds.first_assigned_at,
         ifhfds.was_ever_onhold_on_3rd_party,
@@ -1559,6 +1619,7 @@ final as ( -- final to combine all CTEs
             when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification Issues', 'Other Issues')
                 then 'Deel Card RFI cases'
         end as long_process_category,
+        aifhf.manual_long_process_category,
         case
             when long_process_category = 'Mobility Sales Processes' then 'Mobility'
             when long_process_category = 'MSA Reviews and Negotiations' then 'Legal'

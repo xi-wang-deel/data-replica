@@ -118,6 +118,13 @@ JSON with automation result
 <b>SENSITIVE</b> JSON with the payment provider response after the payment request was initiated
 {% enddocs %}
 
+{% docs stg_deel_payments_admin__payment_request_parts__is_debit_confirmed %}
+Indicates if the money has reached the beneficiary's account
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_request_parts__debit_confirmation_data %}
+<b>SENSITIVE</b> JSON with the metadata related the debit confirmation, it can contain treasuryId and information from banks
+{% enddocs %}
 
 # stg_deel_payments_admin__payment_requests
 

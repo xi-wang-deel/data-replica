@@ -11,15 +11,16 @@
 with sf_first_onboarding_timestamp as (
     select
         sda.organization_id,
-        min(opps.partition_date)::timestamp as first_started_onboarding_at
+        min(case when opps.stage_name = 'Onboarding' then opps.partition_date::timestamp end) as first_started_onboarding_at,
+        min(case when opps.stage_name = 'Closed Won' then opps.partition_date::timestamp end) as closed_won_at
     from
         {{ ref('int_salesforce_opportunities') }} as o
         left join {{ ref('int_salesforce_opportunities_daily') }} as opps
             on o.opportunity_id = opps.opportunity_id
         left join {{ ref('stg_salesforce_deel__accounts') }} as sda
-            on sda.account_id = o.account_id
+            on o.account_id = sda.account_id
     where
-        opps.stage_name = 'Onboarding'
+        opps.stage_name in ('Onboarding', 'Closed Won')
         and o.product_code_list ilike '%GP%'
     group by all
 ),
@@ -28,8 +29,11 @@ organizations as (
     select
         organization_id,
         min(first_payroll_cycle_generated_at) as first_payroll_cycle_generated_at,
-        min(first_payroll_cycle_completed_at) as first_payroll_cycle_completed_at
-    from {{ ref('dim_gp_entities_historical') }}
+        min(first_payroll_cycle_completed_at) as first_payroll_cycle_completed_at,
+        min(created_at) as first_entity_created_at,
+        min(first_parallel_payroll_cycle_generated_at) as first_parallel_payroll_cycle_generated_at,
+        min(first_regular_payroll_cycle_generated_at) as first_regular_payroll_cycle_generated_at
+    from {{ ref('dim_gp_entities') }}
     where organization_id is not null
     group by 1
 ),
@@ -45,14 +49,28 @@ organization_msa_upload_timestamp as ( -- note: msa is signed at organization / 
     group by 1
 ),
 
+organization_employees as (
+    select
+        organization_id,
+        min(contract_created_at) as first_contract_created_at
+    from {{ ref('dim_gp_employments') }}
+    group by 1
+),
+
 final as (
     select
         org.organization_id,
 
+        sf.closed_won_at,
         msa.gp_msa_uploaded_at,
         sf.first_started_onboarding_at,
+        org.first_entity_created_at,
+        emp.first_contract_created_at,
         org.first_payroll_cycle_generated_at,
         org.first_payroll_cycle_completed_at,
+        org.first_parallel_payroll_cycle_generated_at,
+        org.first_regular_payroll_cycle_generated_at,
+
 
         -- this is the new GP entity onboarding metric. Previously we used MSA upload to payroll cycle completed
         case
@@ -68,6 +86,8 @@ final as (
             on org.organization_id = msa.organization_id
         left join sf_first_onboarding_timestamp as sf
             on org.organization_id = sf.organization_id
+        left join organization_employees as emp
+            on org.organization_id = emp.organization_id
 )
 
 select *

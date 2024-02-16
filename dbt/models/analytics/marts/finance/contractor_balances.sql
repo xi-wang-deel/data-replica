@@ -216,6 +216,20 @@ contractor_balances_with_consecutive_negative_balance_counter as (
     from contractor_balances_with_grouped_transactions
 ),
 
+contractor_withdrawals_fintech_margin as (
+    select
+        transaction_id,
+        initial_withdrawal_amount_usd
+    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
+),
+
+fintech__margin_payin as (
+    select invoice_id
+    from analytics.dbt_finance.fintech__margin_payin
+    qualify row_number() over (partition by invoice_id order by issued_at asc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -252,7 +266,9 @@ final as (
         do.name = 'Deel HQ' as is_deel_internal,
         iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
         ac.currently_active_contract_oids, -- String field, but logically belongs here
-
+        iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
+        iff(cb.transaction_type = 'pay_out', cb.amount_usd - cwm.initial_withdrawal_amount_usd < 1, cb.amount_usd - fi.amount_usd < 1)
+            as is_amount_consistent,
         -- Dates
 
         -- Timestamps
@@ -269,6 +285,16 @@ final as (
             on dp.last_organization_id = do.organization_id
         left join active_contracts as ac
             on cb.profile_id = ac.contractor_profile_id
+        left join contractor_withdrawals_fintech_margin as cwm
+            on
+                cb.transaction_id = cwm.transaction_id
+                and cb.transaction_type = 'pay_out'
+        left join {{ ref('fact_invoices') }} as fi
+            on
+                cb.transaction_id = fi.contractor_tx_id
+                and cb.transaction_type = 'pay_in'
+        left join fintech__margin_payin as fmp
+            on fi.parent_invoice_id = fmp.invoice_id
 )
 
 select *

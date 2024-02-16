@@ -82,12 +82,15 @@ advances_decorated as (
         adv.approval_required_reason,
         adv.limit_version,
         adv.tos_version,
+        adv.exchange_currency,
 
         adv.advance_amount,
         adv.discount_amount,
         adv.discount_rate,
         adv.purchased_amount,
         adv.limit_amount,
+        adv.exchange_amount,
+        adv.exchange_rate,
 
         adv.created_at,
         adv.pending_at,
@@ -189,6 +192,7 @@ final as (
         adv.out_of_limit_bucket,
         adv.created_date_category,
         adv.custom_status,
+        adv.exchange_currency,
 
         -- Numerics
         adv.advance_amount,
@@ -209,6 +213,8 @@ final as (
         coalesce(rep.internal_repayment_amount, 0) as internal_repayment_amount,
         coalesce(rep.internal_repayments_count, 0) as internal_repayments_count,
         rev.fx_revenue_usd,
+        adv.exchange_amount,
+        adv.exchange_rate,
 
         -- Booleans
         adv.is_overdue_for_over_2_days,
