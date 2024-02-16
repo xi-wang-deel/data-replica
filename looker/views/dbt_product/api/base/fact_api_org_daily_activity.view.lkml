@@ -60,11 +60,17 @@ view: fact_api_org_daily_activity {
     description: "platform resource the request is using"
   }
 
+  dimension: api_resource {
+    type: string
+    sql: ${TABLE}.api_resource ;;
+    description: "the api version used e.g. v1, v2, etc"
+  }
+
   dimension: pk {
     type: string
     primary_key: yes
     hidden: yes
-    sql: ${activity_date_raw}||${organization_id}||${resource} ;;
+    sql: ${activity_date_raw}||${organization_id}||${resource} || ${api_resource} ;;
   }
 
   dimension: count_post {
