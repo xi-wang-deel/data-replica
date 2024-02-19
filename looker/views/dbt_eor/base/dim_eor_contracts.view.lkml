@@ -2129,6 +2129,27 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: onboarding_post_active_tasks {
+    type: string
+    sql: ${TABLE}.onboarding_post_active_tasks ;;
+    description: ""
+  }
+
+  dimension_group: onboarding_cancelled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_cancelled_at ;;
+    description: ""
+  }
+
   dimension_group: onboarding_employee_clicked_activation_link_timestamp {
     type: time
     timeframes: [
@@ -4390,6 +4411,7 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."EOR_COUNTRY_START_DATE_BUFFER" ;;
   }
+
 
 #}
 
