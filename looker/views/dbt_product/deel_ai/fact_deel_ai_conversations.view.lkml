@@ -152,6 +152,13 @@ view: fact_deel_ai_conversations {
     description: "Yes if score is given"
   }
 
+  dimension: is_feedback_group_given_flag  {
+    type: yesno
+    hidden: yes
+    sql: ${feedback_group} is NULL ;;
+    description: "Yes if score is given"
+  }
+
   dimension: ai_type {
     type: string
     group_label: "AI / Engine info"
@@ -225,6 +232,30 @@ view: fact_deel_ai_conversations {
     filters: [is_score_given_flag: "yes"]
     sql: ${feedback_score} ;;
     description: "Average / Mean feedback score"
+  }
+
+  measure: count_answers_given_feedback_groups {
+    label: "Number of answers with feedback groups"
+    type: count_distinct
+    filters: [is_feedback_group_given_flag: "yes"]
+    sql: ${conversation_content_id} ;;
+    description: "Number of answers with feedback groups"
+  }
+
+  measure: count_amazing_answer {
+    hidden: yes
+    type: count_distinct
+    filters: [feedback_group: "amazing"]
+    sql: ${conversation_content_id} ;;
+    description: "» Count of amazing answers"
+  }
+
+  measure: perc_answers_with_amazing_feedback {
+    label: "Percentage of answers given amazing feedback"
+    type: number
+    value_format: "0.0"
+    sql: ${count_amazing_answer}/${count_answers_given_feedback_groups} ;;
+    description: "Percentage of answers given amazing feedback (out of all with feedbacks given)"
   }
 
   measure: avg_cost_per_query {
