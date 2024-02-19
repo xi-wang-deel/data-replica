@@ -138,6 +138,14 @@ Revenue stream id 20 realized by deel
 Revenue stream id 20 realized by deel, in USD (converted at the moment the payin is processed by Deel)
 {% enddocs %}
 
+{% docs fintech_margin_payin__late_payment_fee_revenue %}
+Revenue stream id 76 realized by deel
+{% enddocs %}
+
+{% docs fintech_margin_payin__late_payment_fee_revenue_usd %}
+Revenue stream id 76 realized by deel, in USD (converted at the moment the payin is processed by Deel)
+{% enddocs %}
+
 {% docs fintech_margin_payin__shield_revenue %}
 Shield revenue realized by deel in all child invoices included in the parent_invoice being paid. This not a Fintech revenue component, but comes as a bridge between amount and payment_amount
 {% enddocs %}
