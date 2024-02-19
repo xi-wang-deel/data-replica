@@ -1,4 +1,4 @@
--- new_amplitude_user_properties.sql
+-- amplitude_user_properties.sql
 
 {{ config(
     materialized = 'incremental',
