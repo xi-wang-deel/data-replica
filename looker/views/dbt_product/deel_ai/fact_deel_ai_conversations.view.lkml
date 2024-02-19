@@ -14,6 +14,22 @@ view: fact_deel_ai_conversations {
 ############
 
 #{
+
+  set: detail {
+    fields: [conversation_content_id,
+      conversation_id,
+      user_id,
+      user_type,
+      question,
+      answer,
+      feedback,
+      feedback_group,
+      feedback_score,
+      gpt_type,
+      cost_per_query
+    ]
+  }
+
 #}
 
 ##################
@@ -210,12 +226,14 @@ view: fact_deel_ai_conversations {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     description: "» Count of question/answer"
+    drill_fields: [detail*]
   }
 
   measure: count_conversation {
     type: count_distinct
     sql: ${conversation_id} ;;
     description: "» Count of conversations. 1 conversation can contain multiple questions/answers"
+    drill_fields: [detail*]
   }
 
   measure: count_unique_user {
@@ -223,6 +241,7 @@ view: fact_deel_ai_conversations {
     group_label: "User"
     sql: ${user_id}  ;;
     description: "Count of unique user_id"
+    drill_fields: [detail*]
   }
 
   measure: count_unique_organization {
@@ -230,6 +249,7 @@ view: fact_deel_ai_conversations {
     group_label: "User"
     sql: ${organization_id}  ;;
     description: "Count of unique organizations. Only Deel users (clients) have associated organizations"
+    drill_fields: [detail*]
   }
 
   measure: avg_feedback_score {
@@ -240,6 +260,7 @@ view: fact_deel_ai_conversations {
     filters: [has_feedback_score: "yes"]
     sql: ${feedback_score} ;;
     description: "Average / Mean feedback score"
+    drill_fields: [detail*]
   }
 
   measure: count_answers_given_feedback_groups {
@@ -249,6 +270,7 @@ view: fact_deel_ai_conversations {
     filters: [has_feedback_group: "yes"]
     sql: ${conversation_content_id} ;;
     description: "Number of answers with feedback groups"
+    drill_fields: [detail*]
   }
 
   measure: count_amazing_answer {
@@ -257,6 +279,7 @@ view: fact_deel_ai_conversations {
     filters: [feedback_group: "amazing"]
     sql: ${conversation_content_id} ;;
     description: "Count of amazing answers"
+    drill_fields: [detail*]
   }
 
   measure: perc_answers_with_amazing_feedback {
@@ -266,6 +289,7 @@ view: fact_deel_ai_conversations {
     sql: ${count_amazing_answer}/NULLIF(${count_answers_given_feedback_groups},0) ;;
     description: "Percentage of answers given amazing feedback (out of all with feedbacks given)"
     value_format_name: "percent_1"
+    drill_fields: [detail*]
   }
 
   measure: avg_cost_per_query {
@@ -275,6 +299,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${cost_per_query} ;;
     description: "Average Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: sum_cost_per_query {
@@ -284,6 +309,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${cost_per_query} ;;
     description: "Sum Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: avg_routing_cost_per_query {
@@ -293,6 +319,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${routing_cost} ;;
     description: "Average Routing Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: sum_routing_cost_per_query {
@@ -302,6 +329,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${routing_cost}} ;;
     description: "Sum Routing Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: avg_answer_generation_cost_per_query {
@@ -311,6 +339,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${answer_generation_cost} ;;
     description: "Average Answer Generation Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: sum_answer_generation_cost_per_query {
@@ -320,5 +349,6 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${answer_generation_cost} ;;
     description: "Sum Answer Generation Cost per Query in USD"
+    drill_fields: [detail*]
   }
 }
