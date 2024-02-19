@@ -145,18 +145,17 @@ view: fact_deel_ai_conversations {
     description: " created timestamp of the question"
   }
 
-  dimension: is_score_given_flag  {
+  dimension: has_feedback_score  {
     type: yesno
     hidden: yes
     sql: ${feedback_score} >= 1  ;;
     description: "Yes if score is given"
   }
 
-  dimension: is_feedback_group_given_flag  {
+  dimension: has_feedback_group  {
     type: yesno
-    hidden: yes
     sql: ${feedback_group} is NULL ;;
-    description: "Yes if score is given"
+    description: "has feedback group"
   }
 
   dimension: ai_type {
@@ -229,7 +228,7 @@ view: fact_deel_ai_conversations {
     label: "Avg Feedback Score"
     type: average
     value_format: "0.0"
-    filters: [is_score_given_flag: "yes"]
+    filters: [has_feedback_score: "yes"]
     sql: ${feedback_score} ;;
     description: "Average / Mean feedback score"
   }
@@ -237,7 +236,7 @@ view: fact_deel_ai_conversations {
   measure: count_answers_given_feedback_groups {
     label: "Number of answers with feedback groups"
     type: count_distinct
-    filters: [is_feedback_group_given_flag: "yes"]
+    filters: [has_feedback_score: "yes"]
     sql: ${conversation_content_id} ;;
     description: "Number of answers with feedback groups"
   }
@@ -253,9 +252,9 @@ view: fact_deel_ai_conversations {
   measure: perc_answers_with_amazing_feedback {
     label: "Percentage of answers given amazing feedback"
     type: number
-    value_format: "0.0"
     sql: ${count_amazing_answer}/${count_answers_given_feedback_groups} ;;
     description: "Percentage of answers given amazing feedback (out of all with feedbacks given)"
+    value_format_name: "percent_1"
   }
 
   measure: avg_cost_per_query {
