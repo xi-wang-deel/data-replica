@@ -63,6 +63,14 @@ view: playvox_deel__evaluations {
     description: "The user's name"
   }
 
+  dimension: user_status {
+    group_label: "Evaluations"
+    label: "Agent Status"
+    type: string
+    sql: ${TABLE}.user_status ;;
+    description: "The user's status in Playvox (Active or Inactive)"
+  }
+
   dimension: support_team_lead {
     group_label: "Evaluations"
     type: string
