@@ -145,17 +145,25 @@ view: fact_deel_ai_conversations {
     description: " created timestamp of the question"
   }
 
+  dimension: has_feedback  {
+    type: yesno
+    group_label: "Feedback info"
+    sql: ${feedback} is not null  ;;
+    description: "Yes if there is feedback given"
+  }
+
   dimension: has_feedback_score  {
     type: yesno
-    hidden: yes
+    group_label: "Feedback info"
     sql: ${feedback_score} >= 1  ;;
     description: "Yes if score is given"
   }
 
   dimension: has_feedback_group  {
     type: yesno
-    sql: ${feedback_group} is NULL ;;
-    description: "has feedback group"
+    group_label: "Feedback info"
+    sql: ${feedback_group} is not null ;;
+    description: "has feedback category"
   }
 
   dimension: ai_type {
@@ -226,6 +234,7 @@ view: fact_deel_ai_conversations {
 
   measure: avg_feedback_score {
     label: "Avg Feedback Score"
+    group_label: "Performance metrics"
     type: average
     value_format: "0.0"
     filters: [has_feedback_score: "yes"]
@@ -235,24 +244,26 @@ view: fact_deel_ai_conversations {
 
   measure: count_answers_given_feedback_groups {
     label: "Number of answers with feedback groups"
+    group_label: "Performance metrics"
     type: count_distinct
-    filters: [has_feedback_score: "yes"]
+    filters: [has_feedback_group: "yes"]
     sql: ${conversation_content_id} ;;
     description: "Number of answers with feedback groups"
   }
 
   measure: count_amazing_answer {
-    hidden: yes
+    group_label: "Performance metrics"
     type: count_distinct
     filters: [feedback_group: "amazing"]
     sql: ${conversation_content_id} ;;
-    description: "» Count of amazing answers"
+    description: "Count of amazing answers"
   }
 
   measure: perc_answers_with_amazing_feedback {
     label: "Percentage of answers given amazing feedback"
+    group_label: "Performance metrics"
     type: number
-    sql: ${count_amazing_answer}/${count_answers_given_feedback_groups} ;;
+    sql: ${count_amazing_answer}/NULLIF(${count_answers_given_feedback_groups},0) ;;
     description: "Percentage of answers given amazing feedback (out of all with feedbacks given)"
     value_format_name: "percent_1"
   }
