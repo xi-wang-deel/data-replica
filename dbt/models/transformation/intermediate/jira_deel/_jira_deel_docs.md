@@ -633,6 +633,13 @@ Source: JIRA  -customfield_14058 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__pf_product_roadmap_candidate_for %}
+Product Feedback Project: Product roadmap candidate for -
+label: Product roadmap candidate for - 
+Source: JIRA  -customfield_14481 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_product_category %}
 Product Feedback Project: Product Category -
 label: Product Category - 

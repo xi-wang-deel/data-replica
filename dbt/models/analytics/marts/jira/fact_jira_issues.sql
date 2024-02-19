@@ -326,6 +326,7 @@ final as (
         issues.pf_reporter_team,
         issues.pf_product_team,
         issues.pf_closed_lost_deal_link,
+        issues.pf_product_roadmap_candidate_for,
         issues.opsf_business_unit,
         issues.opsf_churn_risk_score,
         issues.opsf_type_of_issue,

@@ -1065,6 +1065,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__pf_product_team") }}
 
+        - name: pf_product_roadmap_candidate_for
+          description: |
+            {{ doc("int_jira_deel_issues__pf_product_roadmap_candidate_for") }}
+
         - name: pf_product_category
           description: |
             {{ doc("int_jira_deel_issues__pf_product_category") }}

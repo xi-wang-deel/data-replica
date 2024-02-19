@@ -80,7 +80,7 @@
                             'customfield_13471', 'customfield_13737', 'customfield_13739', 'customfield_13740', 'customfield_14417',
                             'customfield_14418', 'customfield_14419', 'customfield_14420', 'customfield_14421', 'customfield_14422',
                             'customfield_14423', 'customfield_14424', 'customfield_14425', 'customfield_14426', 'customfield_14428',
-                            'customfield_14415', 'customfield_14427', 'customfield_13448'
+                            'customfield_14415', 'customfield_14427', 'customfield_13448', 'customfield_14481'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -447,6 +447,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_12915', field_opt.field_option_name, null)) as pf_reporter_team,
         min(iff(active_fh.field_id = 'customfield_12773', active_fh.value, null)) as pf_product_team,
         min(iff(active_fh.field_id = 'customfield_14058', active_fh.value, null)) as pf_closed_lost_deal_link,
+        min(iff(active_fh.field_id = 'customfield_14481', field_opt.field_option_name, null)) as pf_product_roadmap_candidate_for,
         --product_customer_interview_project
         min(iff(active_fh.field_id = 'customfield_13737', field_opt.field_option_name, null)) as pci_interview_type,
         min(iff(active_fh.field_id = 'customfield_14427', field_opt.field_option_name, null)) as pci_product_vertical,
@@ -1160,6 +1161,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_reporter_team,
         aifhf.pf_product_team,
         aifhf.pf_closed_lost_deal_link,
+        aifhf.pf_product_roadmap_candidate_for,
         aimfhf.pf_product_category,
         aimfhf.pf_product_category_per_pm,
         aimfhf.pf_product_subcategory_per_pm,
