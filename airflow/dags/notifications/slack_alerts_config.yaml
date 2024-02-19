@@ -102,13 +102,13 @@
 - name: empty_utm_mediums
   owner: Petter
   type: send_if_true
-  schedule_interval: '@daily'
+  schedule_interval: '0 6 * * *'
   channel: C04SEHYPA85
   message: |
-    Yesterday we had an increase in prospect with empty UTMs:
+    Yesterday we had an increase in prospects with empty UTMs:
     
     https://deel.cloud.looker.com/looks/5956
     
     Please investigate!
   query_path: alert_queries/empty_utm_mediums.sql
-    
+  dbt_command: "dbt --use-experimental-parser --select empty_utm_mediums"
