@@ -13,9 +13,12 @@
 {% set properties = [
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
     'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'max_stage_name', 'csm_name',
-    'csm_email_alias', 'csm_calendar_link', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request', 'has_used_workflows',
-    'deel_hr_enabled', 'has_active_eor', 'has_active_ic', 'first_contract_start_date', 'first_shield_contractor_start_date',
-    'num_active_contracts', 'is_main_poc', 'has_paid_invoice', 'is_scale_control_group'] %}
+    'csm_email_alias', 'csm_calendar_link', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request',
+    'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'has_active_ic', 'first_contract_start_date',
+    'first_shield_contractor_start_date', 'num_active_contracts', 'is_main_poc', 'has_paid_invoice', 'is_scale_control_group',
+    'has_multiple_entities', 'account_company_hq_country_name', 'survey_submission_list', 'product_of_interest_list',
+    'has_embedded_payroll_enabled', 'has_active_gp', 'has_active_shield', 'has_active_peo', 'current_accounting_software',
+    'current_hris', 'current_contractor_eor_provider', 'current_domestic_payroll_provider'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -64,6 +67,20 @@ invoices as (
     where is_paid
 ),
 
+embedded_payroll as (
+    select distinct organization_id
+    from {{ ref('dim_gp_entities') }}
+    where has_embedded_payroll_enabled
+),
+
+products_of_interest as (
+    select * from {{ ref('dim_products_of_interests') }}
+),
+
+application_survey_submissions as (
+    select * from {{ ref('application_survey_submissions') }}
+),
+
 contractor_contracts as (
     select
         contractor_profile_id,
@@ -88,15 +105,22 @@ organization_contracts as (
             when
                 is_shielded
                 and contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
-                and is_active_now
                 then created_at
         end) as first_shield_contractor_start_date,
-        max(case when contract_type = 'eor' and is_active_now then 1 end) as has_active_eor,
+        max(case when contract_type = 'eor' then 1 end) as has_active_eor,
         max(case
             when
                 contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
-                and is_active_now then 1
+                then 1
         end) as has_active_ic,
+        max(case when contract_type = 'global_payroll' then 1 end) as has_active_gp,
+        max(case
+            when
+                is_shielded
+                and contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
+                then 1
+        end) as has_active_shield,
+        max(case when contract_type = 'peo' then 1 end) as has_active_peo,
         count(case
             when
                 contract_type = 'eor'
@@ -128,6 +152,11 @@ salesforce as (
         salesforce_accounts.account_name as salesforce_account_name,
         salesforce_accounts.account_csm_segment,
         salesforce_accounts.owned_entities,
+        salesforce_accounts.account_company_hq_country_name,
+        salesforce_accounts.current_accounting_software,
+        salesforce_accounts.current_hris,
+        salesforce_accounts.current_contractor_eor_provider,
+        salesforce_accounts.current_domestic_payroll_provider,
         max(salesforce_opportunities.stage_name_ordered) as max_stage_name
     from
         salesforce_accounts
@@ -136,7 +165,7 @@ salesforce as (
                 salesforce_accounts.account_id = salesforce_opportunities.account_id
                 and salesforce_opportunities.onboarding_journey_types = 'Deel HR - Drip Campaign'
                 and salesforce_opportunities.stage_name = 'Onboarding'
-    group by 1, 2, 3, 4, 5
+    {{ dbt_utils.group_by(n=10) }}
 ),
 
 csm as (
@@ -152,30 +181,58 @@ csm as (
 
 ),
 
+survey_submissions_by_organization as (
+    select
+        organization_id,
+        listagg(distinct application_name, ', ') within group (order by application_name) as survey_submission_list
+    from application_survey_submissions
+    group by 1
+),
+
+products_of_interest_by_organization as (
+    select
+        organization_id,
+        listagg(distinct product_name, ', ') within group (order by product_name) as product_of_interest_list
+    from products_of_interest
+    group by 1
+),
+
 organization_properties as (
     select
         -- IDs
         organizations.organization_id,
         organizations.poc_profile_id,
         organizations.poc_email,
+        organizations.count_entities > 1 as has_multiple_entities,
         salesforce.salesforce_account_name,
+        salesforce.account_company_hq_country_name,
         split_part(organizations.company_size_segment, ': ', 2) as company_size,
         split_part(organizations.company_size_segment, ': ', 1) as company_segment,
         salesforce.owned_entities,
         salesforce.account_csm_segment,
         salesforce.max_stage_name,
+        salesforce.current_accounting_software,
+        salesforce.current_hris,
+        salesforce.current_contractor_eor_provider,
+        salesforce.current_domestic_payroll_provider,
         csm.name as csm_name,
         csm.email_alias as csm_email_alias,
         csm.calendar_link as csm_calendar_link,
+        survey_submissions_by_organization.survey_submission_list,
+        products_of_interest_by_organization.product_of_interest_list,
         organization_contracts.num_eors_last_30_days,
         eors_by_country.max_num_eors_by_country,
         time_off_requests.organization_id is not null as has_had_timeoff_request,
         workflows.organization_id is not null as has_used_workflows,
         invoices.organization_id is not null as has_paid_invoice,
+        embedded_payroll.organization_id is not null as has_embedded_payroll_enabled,
         right(organizations.organization_id::varchar, 1) = '0' as is_scale_control_group,
         organizations.deel_hr_enabled,
         organization_contracts.has_active_eor = 1 as has_active_eor,
         organization_contracts.has_active_ic = 1 as has_active_ic,
+        organization_contracts.has_active_gp = 1 as has_active_gp,
+        organization_contracts.has_active_shield = 1 as has_active_shield,
+        organization_contracts.has_active_peo = 1 as has_active_peo,
         organization_contracts.first_contract_start_date,
         organization_contracts.first_shield_contractor_start_date
 
@@ -194,6 +251,12 @@ organization_properties as (
             on salesforce.csm_id = csm.user_id
         left join invoices
             on organizations.organization_id = invoices.organization_id
+        left join embedded_payroll
+            on organizations.organization_id = embedded_payroll.organization_id
+        left join survey_submissions_by_organization
+            on organizations.organization_id = survey_submissions_by_organization.organization_id
+        left join products_of_interest_by_organization
+            on organizations.organization_id = products_of_interest_by_organization.organization_id
 ),
 
 roles as (
@@ -233,16 +296,24 @@ users_all_orgs as (
         coalesce(profiles.last_name, '') as last_name,
         coalesce(roles.role, '') as role,
         coalesce(profiles.profile_type, '') as profile_type,
+        coalesce(organization_properties.has_multiple_entities, false) as has_multiple_entities,
         coalesce(profiles.is_eligible_for_advance, false) as is_eligible_for_advance,
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
+        coalesce(organization_properties.account_company_hq_country_name, '') as account_company_hq_country_name,
         coalesce(organization_properties.company_size, '') as company_size,
         coalesce(organization_properties.company_segment, '') as company_segment,
         coalesce(organization_properties.owned_entities, '') as owned_entities,
         coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
         coalesce(organization_properties.max_stage_name, '') as max_stage_name,
+        coalesce(organization_properties.current_accounting_software, '') as current_accounting_software,
+        coalesce(organization_properties.current_hris, '') as current_hris,
+        coalesce(organization_properties.current_contractor_eor_provider, '') as current_contractor_eor_provider,
+        coalesce(organization_properties.current_domestic_payroll_provider, '') as current_domestic_payroll_provider,
         coalesce(organization_properties.csm_name, '') as csm_name,
         coalesce(organization_properties.csm_email_alias, '') as csm_email_alias,
         coalesce(organization_properties.csm_calendar_link, '') as csm_calendar_link,
+        coalesce(organization_properties.survey_submission_list, '') as survey_submission_list,
+        coalesce(organization_properties.product_of_interest_list, '') as product_of_interest_list,
         coalesce(organization_properties.num_eors_last_30_days, 0) as num_eors_last_30_days,
         coalesce(organization_properties.max_num_eors_by_country, 0) as max_num_eors_by_country,
         coalesce(contractor_contracts.num_active_contracts, 0) as num_active_contracts,
@@ -251,7 +322,11 @@ users_all_orgs as (
         coalesce(organization_properties.deel_hr_enabled, false) as deel_hr_enabled,
         coalesce(organization_properties.has_active_eor, false) as has_active_eor,
         coalesce(organization_properties.has_active_ic, false) as has_active_ic,
+        coalesce(organization_properties.has_active_ic, false) as has_active_gp,
+        coalesce(organization_properties.has_active_ic, false) as has_active_shield,
+        coalesce(organization_properties.has_active_ic, false) as has_active_peo,
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
+        coalesce(organization_properties.has_embedded_payroll_enabled, false) as has_embedded_payroll_enabled,
         coalesce(organization_properties.is_scale_control_group, false) as is_scale_control_group,
         organization_properties.first_contract_start_date as first_contract_start_date,
         organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
