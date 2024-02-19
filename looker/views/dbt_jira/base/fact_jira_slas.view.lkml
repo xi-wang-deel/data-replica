@@ -37,7 +37,8 @@ view: fact_jira_slas {
   dimension: sla_name {
     type: string
     sql: ${TABLE}.sla_name ;;
-    description: "Name of the SLA applied"
+    description: "Name of the SLA applied.
+                Jira FRT & NRT SLAs are only valid from 19 February"
   }
 
   dimension: sla_goal_duration_hs {

@@ -107,11 +107,11 @@ view: tickets{
     description: "L1 Support assignes a root cause to identify and address the underlying issues related to the ticket"
   }
 
-  dimension: custom_root_cause_employee_experience {
-    type: string
-    sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
-    description: "L2 HRX assignes a root cause to identify and address the underlying issues related to the ticket"
-  }
+ dimension: custom_root_cause_employee_experience {
+   type: string
+   sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
+   description: "L2 HRX assignes a root cause to identify and address the underlying issues related to the ticket"
+ }
 
   dimension: ticket_absorbed_by{
     group_label: "Ops dimensions"

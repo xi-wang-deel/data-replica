@@ -56,7 +56,7 @@ view: +dim_jira_status_duration {
     type: number
     label: "Hours to resolve from reopened"
     value_format_name: duration_hours
-    sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60;;
+    sql: datediff('minute', ${fact_jira_issues.created_at_time}, ${fact_jira_issues.resolved_at_raw}) / 60;;
     description: "Dimension created for EX purposes (EX Performance dashboard). Hours to resolve excluding Reopened status."
   }
 
@@ -64,7 +64,7 @@ view: +dim_jira_status_duration {
     type: number
     label: "Hours to resolve excluding onhold"
     value_format_name: duration_hours
-    sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
+    sql: datediff('minute', ${fact_jira_issues.created_at_time}, ${fact_jira_issues.resolved_at_raw}) / 60 - ${total_hours_as_onhold} ;;
     description: "Dimension created for EX purposes (EX Performance dashboard). Hours to resolve excluding Onhold status."
   }
 

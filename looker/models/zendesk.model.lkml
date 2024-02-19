@@ -6,8 +6,6 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
-#include: "../views/dbt_zendesk/tickets.explore"
-include: "../views/dbt_zendesk/cohere/*.view.lkml"
 include: "../views/dbt_aml/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -18,7 +16,7 @@ include: "../views/dbt_playvox/*/*.view.lkml"
 #---EXPLORES---#
 ################
 
-explore: chatbot_deflection {}
+#explore: chatbot_deflection {}
 
 explore: zendesk_support_deel__country_tickets {
   label: "Benefits Ticket Rate by Month and Country"
@@ -245,13 +243,13 @@ explore: tickets {
     relationship: many_to_one
   }
 
-  join: jira_slas {
-    from: fact_jira_slas
-    view_label: "Ι Jira SLAs"
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
-    relationship: one_to_many
-  }
+ join: jira_slas {
+   from: fact_jira_slas
+   view_label: "Ι Jira SLAs"
+   type: left_outer
+   sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+   relationship: one_to_many
+ }
 
   join: employee_country {
     view_label: "Dim OPS SD Country"
