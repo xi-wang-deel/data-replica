@@ -4385,7 +4385,11 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."EOR_SIGNER_NAME_ON_SOW_AND_EA" ;;
   }
-
+  dimension: eor_country_start_date_buffer {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_COUNTRY_START_DATE_BUFFER" ;;
+  }
 
 #}
 
