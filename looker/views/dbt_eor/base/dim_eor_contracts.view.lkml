@@ -2135,21 +2135,6 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: onboarding_cancelled_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.onboarding_cancelled_at ;;
-    description: ""
-  }
-
   dimension_group: onboarding_employee_clicked_activation_link_timestamp {
     type: time
     timeframes: [
