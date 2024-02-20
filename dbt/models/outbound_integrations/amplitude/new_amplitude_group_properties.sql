@@ -1,4 +1,4 @@
--- amplitude_group_properties.sql
+-- new_amplitude_group_properties.sql
 
 {{ config(
     materialized = 'incremental',
