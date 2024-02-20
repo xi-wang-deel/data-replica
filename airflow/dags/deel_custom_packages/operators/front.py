@@ -101,7 +101,7 @@ class FrontApiOperator(BaseOperator):
         print(file_path)
 
         query = prep_copy_file(
-            s3, [file_path], "front", do_truncate=False, add_column_quotes=True
+            s3, [file_path], "front", do_truncate=True, add_column_quotes=True
         )
         print(query)
         return query

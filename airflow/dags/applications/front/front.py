@@ -2,9 +2,11 @@ from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.operators.front import FrontApiOperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
 
 
@@ -178,4 +180,12 @@ for endpoint in ["messages", "events"]:
 
         extract >> load
         groups.append(tg)
-create_schema >> groups
+
+transform = BashOperator(
+    dag=dag,
+    task_id="dbt_build",
+    bash_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
+    on_failure_callback=send_dbt_failure_alert,
+)
+
+create_schema >> groups >> transform
