@@ -1359,12 +1359,24 @@ explore: fact_deel_ai_users_activity {
     from: fact_deel_ai_users_activity
     label: "Deel AI Users Activity"
     view_label: "Deel AI Users Activity"
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_deel_ai_users_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: fact_deel_ai_conversations {
   label: "Deel AI conversations"
   view_label: "Deel AI conversations"
   description: "This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations"
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_deel_ai_conversations.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 # VALUE FORMATS

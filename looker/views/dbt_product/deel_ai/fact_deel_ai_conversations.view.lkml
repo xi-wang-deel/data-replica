@@ -14,6 +14,22 @@ view: fact_deel_ai_conversations {
 ############
 
 #{
+
+  set: detail {
+    fields: [conversation_content_id,
+      conversation_id,
+      user_id,
+      user_type,
+      question,
+      answer,
+      feedback,
+      feedback_group,
+      feedback_score,
+      gpt_type,
+      cost_per_query
+    ]
+  }
+
 #}
 
 ##################
@@ -145,11 +161,25 @@ view: fact_deel_ai_conversations {
     description: " created timestamp of the question"
   }
 
-  dimension: is_score_given_flag  {
+  dimension: has_feedback  {
     type: yesno
-    hidden: yes
+    group_label: "Feedback info"
+    sql: ${feedback} is not null  ;;
+    description: "Yes if there is feedback given"
+  }
+
+  dimension: has_feedback_score  {
+    type: yesno
+    group_label: "Feedback info"
     sql: ${feedback_score} >= 1  ;;
     description: "Yes if score is given"
+  }
+
+  dimension: has_feedback_group  {
+    type: yesno
+    group_label: "Feedback info"
+    sql: ${feedback_group} is not null ;;
+    description: "has feedback category"
   }
 
   dimension: ai_type {
@@ -196,12 +226,14 @@ view: fact_deel_ai_conversations {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     description: "» Count of question/answer"
+    drill_fields: [detail*]
   }
 
   measure: count_conversation {
     type: count_distinct
     sql: ${conversation_id} ;;
     description: "» Count of conversations. 1 conversation can contain multiple questions/answers"
+    drill_fields: [detail*]
   }
 
   measure: count_unique_user {
@@ -209,6 +241,7 @@ view: fact_deel_ai_conversations {
     group_label: "User"
     sql: ${user_id}  ;;
     description: "Count of unique user_id"
+    drill_fields: [detail*]
   }
 
   measure: count_unique_organization {
@@ -216,15 +249,47 @@ view: fact_deel_ai_conversations {
     group_label: "User"
     sql: ${organization_id}  ;;
     description: "Count of unique organizations. Only Deel users (clients) have associated organizations"
+    drill_fields: [detail*]
   }
 
   measure: avg_feedback_score {
     label: "Avg Feedback Score"
+    group_label: "Performance metrics"
     type: average
     value_format: "0.0"
-    filters: [is_score_given_flag: "yes"]
+    filters: [has_feedback_score: "yes"]
     sql: ${feedback_score} ;;
     description: "Average / Mean feedback score"
+    drill_fields: [detail*]
+  }
+
+  measure: count_answers_given_feedback_groups {
+    label: "Number of answers with feedback groups"
+    group_label: "Performance metrics"
+    type: count_distinct
+    filters: [has_feedback_group: "yes"]
+    sql: ${conversation_content_id} ;;
+    description: "Number of answers with feedback groups"
+    drill_fields: [detail*]
+  }
+
+  measure: count_amazing_answer {
+    group_label: "Performance metrics"
+    type: count_distinct
+    filters: [feedback_group: "amazing"]
+    sql: ${conversation_content_id} ;;
+    description: "Count of amazing answers"
+    drill_fields: [detail*]
+  }
+
+  measure: perc_answers_with_amazing_feedback {
+    label: "Percentage of answers given amazing feedback"
+    group_label: "Performance metrics"
+    type: number
+    sql: ${count_amazing_answer}/NULLIF(${count_answers_given_feedback_groups},0) ;;
+    description: "Percentage of answers given amazing feedback (out of all with feedbacks given)"
+    value_format_name: "percent_1"
+    drill_fields: [detail*]
   }
 
   measure: avg_cost_per_query {
@@ -234,6 +299,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${cost_per_query} ;;
     description: "Average Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: sum_cost_per_query {
@@ -243,6 +309,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${cost_per_query} ;;
     description: "Sum Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: avg_routing_cost_per_query {
@@ -252,6 +319,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${routing_cost} ;;
     description: "Average Routing Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: sum_routing_cost_per_query {
@@ -261,6 +329,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${routing_cost}} ;;
     description: "Sum Routing Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: avg_answer_generation_cost_per_query {
@@ -270,6 +339,7 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${answer_generation_cost} ;;
     description: "Average Answer Generation Cost per Query in USD"
+    drill_fields: [detail*]
   }
 
   measure: sum_answer_generation_cost_per_query {
@@ -279,5 +349,6 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${answer_generation_cost} ;;
     description: "Sum Answer Generation Cost per Query in USD"
+    drill_fields: [detail*]
   }
 }
