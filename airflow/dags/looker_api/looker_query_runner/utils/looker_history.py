@@ -70,7 +70,7 @@ class LookerRunInlineQuery(DeelLooker):
         qry = prep_copy_file(S3Interface(), [path], "looker_history")
         return qry
 
-    def backfill(self, start_date, end_date):
+    def backfill(self, start_date, end_date, batch_size=7):
         """
         backfills data up to 90 days in batches of 7 days.
         the backfill will write the files a backfill folder in the staging folder.
@@ -90,14 +90,14 @@ class LookerRunInlineQuery(DeelLooker):
             start_date = min_start_date
             log.info(f"START DATE > 90 days AGO, NEW START DATE: {start_date}")
         while end_date > start_date:
-            curr_end_date = start_date + timedelta(days=7)
+            curr_end_date = start_date + timedelta(days=batch_size)
             if curr_end_date > end_date:
                 curr_end_date = end_date
             qry["filters"][
                 "history.created_date"
             ] = f"{start_date.strftime('%Y-%m-%d')} to {curr_end_date.strftime('%Y-%m-%d')}"
-            start_date = curr_end_date
             self.func_kwargs["body"] = qry
+            log.info(f"Processing batch from {start_date} to {curr_end_date}")
             headers, data = self.transform()
             file_name = f"{self.file_name}_{start_date.strftime('%Y-%m-%d')}_{curr_end_date.strftime('%Y-%m-%d')}"
             path = self._write_csv(file_name, headers, data)
@@ -115,6 +115,7 @@ class LookerRunInlineQuery(DeelLooker):
                 file_format = (format_name = csv_format skip_header = 1
                     FIELD_OPTIONALLY_ENCLOSED_BY = '"');
             """
+            start_date = curr_end_date
         return copy_sql
 
 
