@@ -113,6 +113,24 @@
   query_path: alert_queries/empty_utm_mediums.sql
   dbt_command: "dbt --use-experimental-parser build --select empty_utm_mediums"
 
+- name: finance_payin_margin_high_reconciliations
+  owner: Akio
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06KMN02ZBN
+  message: |
+    Pay-in Margin reconciliations above 10k USD (Revenue and costs)
+  query_path: alert_queries/finance_payin_margin_high_reconciliations.sql
+
+- name: finance_contractor_withdrawal_margin_high_reconciliations
+  owner: Akio
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06KMN02ZBN
+  message: |
+    Contractor Withdrawal Margin reconciliations above 10k USD
+  query_path: alert_queries/finance_contractor_withdrawal_margin_high_reconciliations.sql
+
 - name: zd_audit_log_changes
   owner: Javier Gamboa
   type: send_query_results
@@ -147,5 +165,4 @@
     
     Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
   query_path: alert_queries/jira_audit_log_changes.sql
-
 
