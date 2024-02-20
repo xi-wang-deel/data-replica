@@ -26,7 +26,8 @@ Loads looker history onto Snowflake.
 In order to run the dag in backfill mode, execute the dag with the below config:
 {
   "start_date": "YYYY-MM-DD",
-  "end_date": "YYYY-MM-DD"
+  "end_date": "YYYY-MM-DD",
+  "batch_size": "num_of_days"
 }
 
 """
@@ -56,11 +57,12 @@ def looker_history_dag():
             try:
                 start_date = context["dag_run"].conf.get("start_date")
                 end_date = context["dag_run"].conf.get("end_date")
+                batch_size = context["dag_run"].conf.get("batch_size", 7)
                 qry = prepare_query("")
                 func_kwargs["body"] = qry
-                looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)
+                looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name, batch_size)
                 return looker_qry_runner.backfill(
-                    start_date=start_date, end_date=end_date
+                    start_date=start_date, end_date=end_date, batch_size=batch_size
                 )
             except KeyError:
                 raise KeyError(
@@ -68,6 +70,7 @@ def looker_history_dag():
                 {
                     'start_date': 'YYYY-MM-DD',
                     'end_date': 'YYYY-MM-DD',
+                    'batch_size': 'num_of_days'
                 }
             """
                 )
