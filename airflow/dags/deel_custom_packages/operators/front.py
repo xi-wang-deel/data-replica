@@ -56,12 +56,8 @@ class FrontApiOperator(BaseOperator):
         return self._fetch_records(endpoint=self.report_type)
 
     def _create_export(self):
-        logging.info(f"Calling URL {BASE_URL}")
-        logging.info(f"Payload :{self.payload}")
-        logging.info(f"Headers :{self.headers}")
         response = requests.post(BASE_URL, json=self.payload, headers=self.headers)
 
-        # print(response.text)
         return response
 
     def _get_file_link(self, url):
@@ -82,7 +78,7 @@ class FrontApiOperator(BaseOperator):
         token = aws_secret("FRONT_API_TOKEN_AIRFLOW")
         self.headers["authorization"] = f"Bearer {token}"
 
-        table_name = f"front_{endpoint}_api_data"
+        table_name = f"t_front_{endpoint}_api_data"
 
         logging.info(f"Calling URL {table_name}")
         r = self._create_export().json()
@@ -104,6 +100,8 @@ class FrontApiOperator(BaseOperator):
 
         print(file_path)
 
-        query = prep_copy_file(s3, [file_path], "front")
+        query = prep_copy_file(
+            s3, [file_path], "front", do_truncate=False, add_column_quotes=True
+        )
         print(query)
         return query
