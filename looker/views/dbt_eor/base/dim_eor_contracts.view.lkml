@@ -4287,6 +4287,11 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."EOR_COUNTRY_CODE" ;;
   }
+  dimension: eor_is_countersign_enabled {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_COUNTERSIGN_ENABLED" ;;
+  }
   dimension_group: eor_auto_quote_validation_enabled_at {
     type: time
     timeframes: [
