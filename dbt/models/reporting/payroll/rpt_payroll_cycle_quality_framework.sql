@@ -294,9 +294,8 @@ quality as (
         pc.expected_pay_date,
         coalesce(pc.expected_pay_date is not null, false) as has_payment_calendar,
         case
-            when
-                coalesce(pp.min_request_created_at, l.liability_created_at) is null or pc.expected_pay_date is null
-                then 'missing_payment_timestamp_or_calendar'
+            when pc.expected_pay_date is null then 'missing_calendar'
+            when coalesce(pp.min_request_created_at, l.liability_created_at) is null then 'missing_payment_timestamp'
             when
                 date_trunc(day, coalesce(pp.min_request_created_at, l.liability_created_at)) <= date_trunc(day, pc.expected_pay_date)
                 then 'paid_on_time'
@@ -532,7 +531,8 @@ final as (
         end as was_cycle_perfect, --noqa
         case
             when rpt.payment_status = 'paid_late' then 'bad'
-            when rpt.payment_status = 'missing_payment_timestamp_or_calendar' then 'N/A'
+            when rpt.payment_status = 'missing_calendar' then 'missing_calendar'
+            when rpt.payment_status = 'missing_payment_timestamp' then 'missing_payment_timestamp'
             when
                 rpt.was_cycle_ontime = true
                 and rpt.was_cycle_accurate = true

@@ -13,12 +13,16 @@ with final as (
         unique_key,
         query_id,
         user_name,
+        user_name_raw,
+        user_email,
         query_start_time,
         reference,
         db,
         table_schema,
         table_name,
-        column_name
+        column_name,
+        is_looker_query,
+        is_sensitive
     from {{ ref('snowflake_column_usage') }}
     where is_sensitive
 
