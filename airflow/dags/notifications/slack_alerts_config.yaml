@@ -111,4 +111,4 @@
     
     Please investigate!
   query_path: alert_queries/empty_utm_mediums.sql
-  dbt_command: "dbt --use-experimental-parser --select empty_utm_mediums"
+  dbt_command: "dbt --use-experimental-parser build --select empty_utm_mediums"

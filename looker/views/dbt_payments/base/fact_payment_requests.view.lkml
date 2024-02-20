@@ -400,11 +400,13 @@ view: fact_payment_requests {
     description: "Boolean field indicates if the money has reached the beneficiary's account"
   }
 
+
   dimension: treasury_id {
     type: string
     sql: ${TABLE}."TREASURY_ID ;;
     description: "ID of treasury transaction from debit_confirmation_data JSON"
   }
+
 
   dimension_group: debit_confirmed {
     type: time
@@ -558,12 +560,12 @@ view: fact_payment_requests {
     description: "Distinct count of payment requests where money has reached the beneficiary's account"
   }
 
-  measure: count_automated_debit_confirmed_requests {
-    type: count_distinct
-    sql: ${request_id} ;;
-    filters: [treasury_id: "-NULL", is_debit_confirmed: "yes"]
-    description: "Distinct count of payment requests that has been successfully executed automatically and where money has reached the beneficiary's account"
-  }
+ measure: count_automated_debit_confirmed_requests {
+   type: count_distinct
+   sql: ${request_id} ;;
+   filters: [treasury_id: "-NULL", is_debit_confirmed: "yes"]
+   description: "Distinct count of payment requests that has been successfully executed automatically and where money has reached the beneficiary's account"
+ }
 
   measure: pct_debit_confirmed_requests {
     type: number
@@ -572,11 +574,11 @@ view: fact_payment_requests {
     sql: DIV0(${count_debit_confirmed_requests}, ${count_request_ids});;
   }
 
-  measure: pct_automated_debit_confirmed_requests {
-    type: number
-    description: "Percentage of requests that has been successfully executed automatically and where money has reached the beneficiary's account out of total number of requests"
-    value_format_name: "percent_2"
-    sql: DIV0(${count_automated_debit_confirmed_requests}, ${count_request_ids});;
-  }
+ measure: pct_automated_debit_confirmed_requests {
+   type: number
+   description: "Percentage of requests that has been successfully executed automatically and where money has reached the beneficiary's account out of total number of requests"
+   value_format_name: "percent_2"
+   sql: DIV0(${count_automated_debit_confirmed_requests}, ${count_request_ids});;
+ }
 
 }

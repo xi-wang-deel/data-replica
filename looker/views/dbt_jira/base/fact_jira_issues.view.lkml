@@ -823,7 +823,7 @@ view: fact_jira_issues {
 
 
 
-  dimension_group: created_day{
+  dimension_group: created_at{
     type: time
     label: "Created At"
     timeframes: [
@@ -905,7 +905,7 @@ dimension_group: sla_start_timer{
     Business Owner: ."
   }
 
-  dimension_group: resolution_day{
+  dimension_group: resolved_at{
     type: time
     label: "Resolved at"
     timeframes: [
@@ -2996,6 +2996,17 @@ dimension_group: sla_start_timer{
                   Source: JIRA customfield_12894 -
                   Business Owner: Jaafar Al Tell"
     }
+
+  dimension: pf_product_roadmap_candidate_for {
+    type: string
+    label: "Product Roadmap Candidate For"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_product_roadmap_candidate_for ;;
+    description: "Product Feedback Project: Product roadmap candidate for -
+                  label: Product roadmap candidate for -
+                  Source: JIRA  -customfield_14481 -
+                  Business Owner: ivan.ivanko@deel.com."
+  }
 
   dimension: pf_product_category {
     type: string

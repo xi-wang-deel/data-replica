@@ -79,8 +79,6 @@ view: fact_pcc_tasks {
     description: "Boolean field indicates whether the task was completed after due date"
   }
 
-
-
   dimension_group: phase_started {
     type: time
     timeframes: [
@@ -213,6 +211,18 @@ view: fact_pcc_tasks {
     type: string
     sql: ${TABLE}.completed_by_name ;;
     description: "Name of the Deel employee who completed the task"
+  }
+
+  dimension: completed_by_email {
+    type: string
+    sql: ${TABLE}.completed_by_email ;;
+    description: "Email of the user who completed the task, coule be internal email or client email"
+  }
+
+  dimension: is_deel_internal {
+    type: yesno
+    sql: ${TABLE}.completed_by_email ilike '%deel.com%';;
+    description: "Boolean field indicates whether the user who completed the task is a deel employee"
   }
 
   dimension: completed_by_title {

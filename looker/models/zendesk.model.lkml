@@ -6,8 +6,6 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
-#include: "../views/dbt_zendesk/tickets.explore"
-include: "../views/dbt_zendesk/cohere/*.view.lkml"
 include: "../views/dbt_aml/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -18,13 +16,8 @@ include: "../views/dbt_playvox/*/*.view.lkml"
 #---EXPLORES---#
 ################
 
+#explore: chatbot_deflection {}
 
-#explore: zd_chatloads_per_active {
-#  label: "Chatloads per Active"
-#}
-#explore: help_support_fast_lane {}
-
-explore: chatbot_deflection {}
 explore: zendesk_support_deel__country_tickets {
   label: "Benefits Ticket Rate by Month and Country"
   description: "This Explore is for Benefits Zendesk Ticket Rate aggregated by Month and Employee Country (based on Zendesk employee country field)"
@@ -129,26 +122,11 @@ explore: tickets {
    relationship: many_to_many
  }
 
- #join: tickets_close_dates {
- #  type: left_outer
- #  sql_on: ${tickets.id} = ${tickets_close_dates.ticket_id} ;;
- #  relationship: one_to_one
- #}
-
   join: assignee {
     from: users
     relationship: many_to_one
     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
   }
-
- #join: dim_deel_org_chart_relationships {
- #  view_label: "Assignee"
- #  from: dim_deel_org_chart_relationships
- #  type: left_outer
- #  sql_on: ${assignee.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
- #  relationship: many_to_one
- #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
- #}
 
   join: requester {
     from: users
@@ -156,11 +134,13 @@ explore: tickets {
     sql_on: ${tickets.requester_id} = ${requester.id} ;;
   }
 
-  join: tickets_commenter {
-    from: users
-    relationship: many_to_one
-    sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
-  }
+ join: tickets_commenter {
+  view_label: "Tickets Comment"
+   from: users
+   relationship: many_to_one
+   sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
+  fields: [tickets_commenter.email,tickets_commenter.is_agent, tickets_commenter.name, tickets_commenter.profile_type]
+ }
 
   join: tickets_history_fact {
     relationship: one_to_one
@@ -173,24 +153,11 @@ explore: tickets {
     relationship: many_to_one
   }
 
- #join: organizations_member {
- #  type: left_outer
- #  sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
- #  relationship: one_to_many
- #}
-
   join: groups {
     type: left_outer
     sql_on: ${tickets.group_id} = ${groups.id} ;;
     relationship: many_to_one
   }
-
- #join: groups_members {
- #  from: groups_members
- #  type: left_outer
- #  sql_on: ${groups_members.user_id} = ${assignee.id} ;;
- #  relationship: many_to_many
- #}
 
  #join: tickets_rating {
  #  type: left_outer
@@ -229,13 +196,13 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: tickets_escalations_to_emp_exp {
-    from: tickets_escalations
-    view_label: "Escalations to EX team"
-    type: left_outer
-    sql_on: ${tickets.id} = ${tickets_escalations_to_emp_exp.ticket_id} ;;
-    relationship: one_to_one
-  }
+ #join: tickets_escalations_to_emp_exp {
+ #  from: tickets_escalations
+ #  view_label: "Escalations to EX team"
+ #  type: left_outer
+ #  sql_on: ${tickets.id} = ${tickets_escalations_to_emp_exp.ticket_id} ;;
+ #  relationship: one_to_one
+ #}
 
   join: tickets_status_duration {
     from: tickets_status_duration
@@ -276,42 +243,13 @@ explore: tickets {
     relationship: many_to_one
   }
 
-  join: jira_slas {
-    from: fact_jira_slas
-    view_label: "Ι Jira SLAs"
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
-    relationship: one_to_many
-  }
-
-# join: evaluations {
-#   from: playvox_deel__evaluations
-#  view_label: "Playvox"
-#   type: left_outer
-#   sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
-#   relationship: one_to_one
-# }
-
-# join: sections {
-#   from: playvox_deel__sections
-#   view_label: "Playvox"
-#   type: left_outer
-#   sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
-#   and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
-#   relationship: one_to_one
-# }
-
-
-# join: questions {
-#   from: playvox_deel__questions
-#   view_label: "Playvox"
-#   type: left_outer
-#   sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
-#         and ${questions.scorecard_id} = ${sections.scorecard_id}
-#         and ${questions.section_id} = ${sections.section_id} ;;
-#   relationship: one_to_one
-# }
-
+ join: jira_slas {
+   from: fact_jira_slas
+   view_label: "Ι Jira SLAs"
+   type: left_outer
+   sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+   relationship: one_to_many
+ }
 
   join: employee_country {
     view_label: "Dim OPS SD Country"
