@@ -101,10 +101,10 @@ gp_pricing as (
 ),
 
 funding_request_g2n_feature as (
-    select 
+    select
         legal_entity_id,
         created_at
-    from {{ ref('stg_deel_public__legal_entity_settings')}}
+    from {{ ref('stg_deel_public__legal_entity_settings') }}
     where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
     qualify row_number() over (partition by legal_entity_id order by created_at desc) = 1
 ),
@@ -198,7 +198,7 @@ final as (
         left join gp_pricing
             on settings.payroll_legal_entity_id = gp_pricing.legal_entity_id
         left join funding_request_g2n_feature as fr
-            on fr.legal_entity_id = settings.payroll_legal_entity_id
+            on settings.payroll_legal_entity_id = fr.legal_entity_id
 )
 
 select * exclude row_num
