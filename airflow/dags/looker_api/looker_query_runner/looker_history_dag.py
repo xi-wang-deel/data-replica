@@ -1,3 +1,4 @@
+import logging as log
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -20,6 +21,16 @@ default_args = {
 SOURCE_TABLE = "RAW.API.LOOKER_HISTORY"
 DESTINATION_TABLE = "RAW.DATA_OBSERVABILITY.LOOKER_HISTORY"
 
+"""
+Loads looker history onto Snowflake.
+In order to run the dag in backfill mode, execute the dag with the below config:
+{
+  "start_date": "YYYY-MM-DD",
+  "end_date": "YYYY-MM-DD"
+}
+
+"""
+
 
 @dag(
     schedule="30 2 * * *",
@@ -34,24 +45,41 @@ def looker_history_dag():
     @task
     def get_data_and_load_to_s3(**context):
 
-        if context["dag_run"].conf:
-            query_filter = context["dag_run"].conf.get("query_filter")
-        else:
-            start_date = context["data_interval_start"].strftime("%Y-%m-%d %H:%M:%S")
-            end_date = context["data_interval_end"].strftime("%Y-%m-%d %H:%M:%S")
-            query_filter = f"{start_date} to {end_date}"
-
-        print("QUERY FILTER:", query_filter)
-        qry = prepare_query(query_filter)
         table_name = "looker_history"
         func_kwargs = {
             "result_format": "csv",
             "limit": -1,
-            "body": qry,
         }
         func = "run_inline_query"
-        looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)
-        return looker_qry_runner.load()
+
+        if context["dag_run"].conf:
+            try:
+                start_date = context["dag_run"].conf.get("start_date")
+                end_date = context["dag_run"].conf.get("end_date")
+                qry = prepare_query("")
+                func_kwargs["body"] = qry
+                looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)
+                return looker_qry_runner.backfill(
+                    start_date=start_date, end_date=end_date
+                )
+            except KeyError:
+                raise KeyError(
+                    """start_date or end_date keys not found. Make sure you passed a dict with the below format:
+                {
+                    'start_date': 'YYYY-MM-DD',
+                    'end_date': 'YYYY-MM-DD',
+                }
+            """
+                )
+        else:
+            start_date = context["data_interval_start"].strftime("%Y-%m-%d %H:%M:%S")
+            end_date = context["data_interval_end"].strftime("%Y-%m-%d %H:%M:%S")
+            query_filter = f"{start_date} to {end_date}"
+            log.info("QUERY FILTER:", query_filter)
+            qry = prepare_query(query_filter)
+            func_kwargs["body"] = qry
+            looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)
+            return looker_qry_runner.load()
 
     load_delta = SnowflakeOperator(
         task_id="load_delta_table",
