@@ -1,19 +1,19 @@
-# amplitude_group_properties
+# new_amplitude_group_properties
 
-{% docs amplitude_users__profile_uuid %}
+{% docs new_amplitude_users__profile_uuid %}
 Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
 which is used in the back-end
 {% enddocs %}
 
-{% docs amplitude_users__profile_type %}
+{% docs new_amplitude_users__profile_type %}
 The worker type (employee, contractor, client, etc) of a specific profile under an user account
 {% enddocs %}
 
-{% docs amplitude_users__is_employee %}
+{% docs new_amplitude_users__is_employee %}
 If a specific worker profile is of the employee type or not.
 {% enddocs %}
 
-{% docs amplitude_users__group_properties %}
+{% docs new_amplitude_users__group_properties %}
 A dictionary to map status to value, based on dim_profile, dim_organization and fact_contracts data:
 {
     team_status: team_status,
@@ -38,14 +38,14 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
 }
 {% enddocs %}
 
-# amplitude_user_properties
+# new_amplitude_user_properties
 
-{% docs amplitude_users__user_uuid %}
+{% docs new_amplitude_users__user_uuid %}
 Front-end id used in the app for user accounts, that uniquely corresponds to a user_id 
 which is used in the back-end
 {% enddocs %}
 
-{% docs amplitude_users__user_properties %}
+{% docs new_amplitude_users__user_properties %}
 A dictionary to map status to value, based on dim_user:
 {
     hashed_email: hashed_email
