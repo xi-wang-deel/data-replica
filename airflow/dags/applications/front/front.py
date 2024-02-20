@@ -157,6 +157,13 @@ create_schema = SnowflakeOperator(
     snowflake_conn_id="snowflake_load_conn",
 )
 
+transform = BashOperator(
+    dag=dag,
+    task_id="dbt_build",
+    bash_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
+    on_failure_callback=send_dbt_failure_alert,
+)
+
 for endpoint in ["messages", "events"]:
     groups = []
     with TaskGroup(group_id=endpoint, dag=dag) as tg:
@@ -178,14 +185,5 @@ for endpoint in ["messages", "events"]:
             dag=dag,
         )
 
-        extract >> load
+        create_schema >> extract >> load >> transform
         groups.append(tg)
-
-transform = BashOperator(
-    dag=dag,
-    task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
-    on_failure_callback=send_dbt_failure_alert,
-)
-
-create_schema >> groups >> transform
