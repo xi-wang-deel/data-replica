@@ -221,6 +221,10 @@ Boolean retuns true if org is an equity enabled org. This is only required for e
 Timestamp when the org became equity enabled. This is only required for eor employees
 {% enddocs %}
 
+{% docs dim_organization__onboarding_check_list_completed_at %}
+Date the organization has completed all onboarding steps on the platform
+{% enddocs %}
+
 
 # fact_poa_verifications
 

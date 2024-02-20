@@ -7,72 +7,9 @@
     tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
 ) }}
 
---------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
-with first_date_for_organization_profiles_input as ( -- noqa: PRS
-    select
-        base_team.organization_id,
-        min(public_profile.created_at) as first_profile_date
-    from
-        {{ ref('base_team') }} as base_team
-        inner join {{ ref('stg_deel_public__team_profiles') }} as team_profiles
-            on base_team.team_id = team_profiles.team_id
-        inner join {{ ref('stg_deel_public__profile') }} as public_profile
-            on team_profiles.profile_id = public_profile.profile_id
-    where
-        public_profile.created_at is not null
-    group by 1
-),
-
-first_date_for_organization_contracts_input as (
-    select
-        organization_id,
-        min(created_at) as first_contract_date
-    from
-        {{ ref('int_contracts') }}
-    where
-        created_at is not null
-    group by 1
-),
-
-first_date_for_organization_invoices_input as (
-    select
-        base_team.organization_id,
-        min(base_invoices.created_at) as first_invoice_date
-    from
-        {{ ref('base_team') }} as base_team
-        inner join {{ ref('base_invoices') }} as base_invoices
-            on base_team.team_id = base_invoices.team_id
-    where
-        base_invoices.created_at is not null
-    group by 1
-),
-
-first_date_for_organization as (
-    select
-        base_team.organization_id,
-        min(
-            least(
-                coalesce(base_team.created_at, '2999-12-31'),
-                coalesce(first_date_for_organization_profiles_input.first_profile_date, '2999-12-31'),
-                coalesce(first_date_for_organization_contracts_input.first_contract_date, '2999-12-31'),
-                coalesce(first_date_for_organization_invoices_input.first_invoice_date, '2999-12-31')
-            )
-        ) as first_org_date
-    from
-        {{ ref('base_team') }} as base_team
-        left join first_date_for_organization_profiles_input as first_date_for_organization_profiles_input
-            on base_team.organization_id = first_date_for_organization_profiles_input.organization_id
-        left join first_date_for_organization_contracts_input as first_date_for_organization_contracts_input
-            on base_team.organization_id = first_date_for_organization_contracts_input.organization_id
-        left join first_date_for_organization_invoices_input as first_date_for_organization_invoices_input
-            on base_team.organization_id = first_date_for_organization_invoices_input.organization_id
-    group by 1
-    order by 1 desc
-),
-
 --------- Revenue CTEs ---------------
 --fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
-fake_org_definition as ( -- todo: check if this field is still utilized and required by the business, if yes more to transformation
+with fake_org_definition as ( -- todo: check if this field is still utilized and required by the business, if yes more to transformation
     select
         fact_revenues_base.organization_id,
         count(distinct to_char(fact_revenues_base.revenue_date, 'YYYY-MM')) as unique_revenue_months,
@@ -226,6 +163,14 @@ count_country_eor_by_org as (
     from count_contract_by_country
     where contracts_active >= 3 -- min value needed for output
     group by 1
+),
+
+--------- Onboarding CTE -----------------
+organization_onboarding as (
+    select
+        organization_id,
+        onboarding_completed_datetime as onboarding_check_list_completed_at
+    from {{ ref('fact_signup_and_onboarding_organizations') }}
 ),
 
 --------- Integration CTEs ---------------
@@ -465,6 +410,7 @@ final as (
         base_organization.max_churn_month,
 
         -- Timestamps
+        oo.onboarding_check_list_completed_at,
         base_organization.deel_hr_access_status_changed_at,
         base_organization.first_due_date,
         base_organization.max_eor_overdue_invoice_due_at,
@@ -473,7 +419,7 @@ final as (
         base_organization.msa_client_first_signature_timestamp,
         base_organization.pts_target_first_payment_date,
         base_organization.churn_predicted_at,
-        coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date,
+        base_organization.created_at as created_date,
 
 
         -- Timestamps - Product Activation
@@ -494,10 +440,6 @@ final as (
         -- Semi Structured Data
 
     from {{ ref('base_organization') }} as base_organization
-        left join first_date_for_organization
-            on
-                base_organization.organization_id = first_date_for_organization.organization_id
-                and first_date_for_organization.first_org_date is not null
         left join fake_org_definition
             on base_organization.organization_id = fake_org_definition.organization_id
         left join organization_saas_revenue_latest_6months
@@ -524,6 +466,8 @@ final as (
             on base_organization.organization_id = ccebo.organization_id
         left join {{ ref('stg_deel_public__equity_enabled_organizations') }} as eeo
             on base_organization.organization_id = eeo.organization_id
+        left join organization_onboarding as oo
+            on base_organization.organization_id = oo.organization_id
 )
 
 select *

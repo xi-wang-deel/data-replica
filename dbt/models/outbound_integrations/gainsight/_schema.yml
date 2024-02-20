@@ -398,7 +398,7 @@ models:
 
       - name: onboarding_check_list_completed_at
         description: |
-          {{ doc("export_gainsight_organizations__onboarding_check_list_completed_at") }}
+          {{ doc("dim_organization__onboarding_check_list_completed_at") }}
 
       - name: churn_predicted_at
         description: |
