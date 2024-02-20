@@ -103,7 +103,7 @@ gp_pricing as (
 funding_request_g2n_feature as (
     select
         legal_entity_id,
-        created_at
+        created_at as funding_request_g2n_feature_enabled_at
     from {{ ref('stg_deel_public__legal_entity_settings') }}
     where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
     qualify row_number() over (partition by legal_entity_id order by created_at desc) = 1
@@ -169,7 +169,7 @@ final as (
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
         fpce.first_parallel_payroll_cycle_generated_at,
-        fr.created_at,
+        fr.funding_request_g2n_feature_enabled_at,
 
         -- p90 calculation
         row_number() over (order by time_to_onboard_entity_days) as row_num,
