@@ -112,3 +112,40 @@
     Please investigate!
   query_path: alert_queries/empty_utm_mediums.sql
   dbt_command: "dbt --use-experimental-parser build --select empty_utm_mediums"
+
+- name: zd_audit_log_changes
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06DZ6CTCDQ
+  message: |
+    Please find below the list of main changes in Zendesk in the last 24 hours:
+
+    Automations
+    Groups
+    Macros
+    Rules
+    SLA policies
+    Triggers
+    
+    Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
+  query_path: alert_queries/zendesk_audit_log_changes.sql
+
+- name: jira_audit_log_changes
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06DZ6CTCDQ
+  message: |
+    Please find below the list of main changes in Zendesk in the last 24 hours:
+
+    Projects
+    Workflows
+    Applications
+    Notifications
+    Custom Fields
+    
+    Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
+  query_path: alert_queries/jira_audit_log_changes.sql
+
+
