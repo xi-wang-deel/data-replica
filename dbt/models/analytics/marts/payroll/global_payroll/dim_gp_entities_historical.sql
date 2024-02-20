@@ -103,10 +103,10 @@ gp_pricing as (
 funding_request_g2n_feature as (
     select
         legal_entity_id,
-        created_at as funding_request_g2n_feature_enabled_at
+        max(created_at) as funding_request_g2n_feature_enabled_at
     from {{ ref('stg_deel_public__legal_entity_settings') }}
     where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
-    qualify row_number() over (partition by legal_entity_id order by created_at desc) = 1
+    group by 1
 ),
 
 final as (
