@@ -212,4 +212,11 @@ Boolean field indicates whether the payment released was before or on due date
 Tasks completion rate overall
 {% enddocs %}
 
+{% docs rpt_pcc_by_payroll_cycle__days_to_process_payroll_cycles %}
+Days to complete processing a payroll cycle, from task 5 - client payroll submission to task 28 - payment released.
+{% enddocs %}
+
+{% docs rpt_pcc_by_payroll_cycle__hours_to_process_payroll_cycles %}
+Hours to complete processing a payroll cycle, from task 5 - client payroll submission to task 28 - payment released.
+{% enddocs %}
 
