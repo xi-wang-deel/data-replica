@@ -21,17 +21,17 @@ calendar as (
 gross_to_net as (
     select
         payroll_event_external_id,
-        total_cost as employer_cost,
+        employer_cost,
         liabilities,
         net_salaries,
-        created_at as g2n_created_at,
-        updated_at as g2n_updated_at,
-        total_employees as g2n_total_employees,
-        count_contracts_discrepancies as g2n_contracts_discrepancies
+        g2n_created_at,
+        g2n_updated_at,
+        g2n_total_employees,
+        g2n_contracts_discrepancies
     from {{ ref('int_g2n_reports') }}
     where
         has_blocking_errors = false
-        and deleted_at is null
+        and g2n_deleted_at is null
 ),
 
 client_report_contracts as (
