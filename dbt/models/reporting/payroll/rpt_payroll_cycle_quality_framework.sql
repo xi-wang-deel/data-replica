@@ -13,7 +13,7 @@ with payslips_on_time as (
         count_if(published_at::date <= expected_payslips_published_date::date) as count_payslips_published_on_time
     from {{ ref('fact_payslips') }}
     where published_at is not null
-    group by 1
+    group by payroll_event_external_id
 ),
 
 payroll_cycles as (
@@ -23,7 +23,7 @@ payroll_cycles as (
         le.country_code,
         pc.cycle_start_date,
         pc.cycle_end_date,
-        pc.total_employees,
+        pc.g2n_total_employees,
         pc.last_payroll_submitted_at,
         pc.last_payroll_approved_at,
         pc.expected_pay_date,
@@ -40,7 +40,7 @@ payroll_cycles as (
             on pc.payroll_event_id = payslips.payroll_event_external_id
         left join payslips_on_time as pot
             on pc.payroll_event_id = pot.payroll_event_external_id
-    where pc.total_employees > 0 and pc.net_salaries > 0
+    where pc.g2n_total_employees > 0 and pc.net_salaries > 0
     group by all
 ),
 
@@ -62,7 +62,7 @@ zendesk_payroll_tickets as (
     where
         t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
         and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
-    group by 1, 2
+    group by month, country
 ),
 
 -- count of payslips by cycle start month and country code
@@ -76,7 +76,7 @@ payslips_by_cycle_month as (
         left join {{ ref('int_contracts') }} as c
             on fp.contract_oid = c.contract_oid
     where fp.published_at is not null
-    group by 1, 2
+    group by cycle_month, country
 ),
 
 g2n_by_cycle as (
@@ -86,7 +86,7 @@ g2n_by_cycle as (
         count(case when has_blocking_errors = true then g2n_report_id end) as count_block_errors_g2n,
         count(case when deleted_at is not null then g2n_report_id end) as count_deleted_g2n
     from {{ ref('stg_deel_public__g2n_report') }}
-    group by 1
+    group by payroll_event_id
 ),
 
 tickets_per_payslip_by_month_country as (
@@ -124,7 +124,7 @@ pcc_messages as (
     where
         psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
         and psm.affected_employee_contract_id is not null
-    group by 1
+    group by payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 1
@@ -135,7 +135,7 @@ count_items_changed as ( -- count of payroll items that were changed
         count(distinct payroll_report_item_id) as count_updated_items
     from {{ ref('stg_deel_employment__payroll_report_items') }}
     where last_change_by is not null
-    group by 1
+    group by employment_payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 2
@@ -156,7 +156,7 @@ items_by_payroll_event as ( -- getting number of updated items per contract id a
         left join count_items_changed
             on epe.employment_payroll_event_id = count_items_changed.employment_payroll_event_id
     where prc.system_name = 'CONTRACT_OID'
-    group by 1, 2
+    group by contract_oid, payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 3
@@ -177,7 +177,7 @@ adjustments_per_payslip as (
     where
         i.last_updated_at is not null
         and coalesce(dateadd(day, 7, i.last_updated_at) > fp.expected_payslips_published_date, false) = true
-    group by 1
+    group by payroll_event_id
 ),
 
 -- Corrected Payroll Packages
@@ -191,7 +191,7 @@ corrected_payslip_packages as (
     from
         {{ ref('stg_deel_public__payroll_packages') }}
     where payroll_event_external_id is not null
-    group by 1
+    group by payroll_event_external_id
 ),
 
 -- Payroll Rejection Metrics 
@@ -223,7 +223,7 @@ rejection_metrics as (
         listagg(distinct name, ', ') as rejected_by_name,
         listagg(distinct job_title, ', ') as rejected_by_job_title
     from payroll_rejected_events
-    group by 1
+    group by payroll_event_id
 ),
 
 -- Interim Payment Metrics
@@ -236,7 +236,7 @@ payout_packages as (
         min(pr.request_completed_at) as min_request_completed_at,
         max(pr.request_completed_at) as max_request_completed_at
     from {{ ref('fact_payment_requests') }} as pr
-    group by 1
+    group by payroll_event_id
 ),
 
 
@@ -261,7 +261,7 @@ quality as (
         pc.cycle_end_date,
         pc.last_payroll_submitted_at,
         pc.last_payroll_approved_at,
-        pc.total_employees,
+        pc.g2n_total_employees,
 
         -- Payslip Metrics
         pc.count_payslips,
@@ -422,7 +422,7 @@ payroll_process_concat as (
         max(case when rank_status = 3 then (concat(stage, ':', status)) end) as status_3rd,
         max(case when rank_status = 4 then (concat(stage, ':', status)) end) as status_4th
     from payroll_process_status
-    group by 1
+    group by payroll_event_id
 ),
 
 -- Payroll Accuracy Status
@@ -505,7 +505,7 @@ qa_flags as (
         listagg(distinct flag_type, ', ') within group (order by flag_type) as flag_type,
         count(distinct flag_id) as count_qa_flag
     from {{ ref('payroll_qa_flags') }}
-    group by 1
+    group by payroll_event_id
 ),
 
 final as (
@@ -565,7 +565,7 @@ final as (
         rpt.count_rejection,
         rpt.rejected_by_name,
         rpt.rejected_by_job_title,
-        rpt.total_employees,
+        rpt.g2n_total_employees,
         qa.count_qa_flag,
         datediff(day, e.created_at, rpt.cycle_start_date) as entity_tenure_days,
         datediff(day, pc.first_payroll_submitted_at, pc.first_payslip_published_at) as days_to_process_payroll,
