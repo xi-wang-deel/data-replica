@@ -419,6 +419,7 @@ final as (
         base_organization.msa_client_first_signature_timestamp,
         base_organization.pts_target_first_payment_date,
         base_organization.churn_predicted_at,
+        base_organization.eor_early_invoice_enabled_at,
         base_organization.created_at as created_date,
 
 

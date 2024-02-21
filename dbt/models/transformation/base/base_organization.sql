@@ -501,6 +501,7 @@ final as (
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
+        org.eor_early_invoice_enabled_at,
         coalesce(first_date_for_organization.first_org_date, org.created_at) as created_at,
 
         -- Timestamps - Product Activation
@@ -556,7 +557,7 @@ final as (
         left join equity_by_org as equity
             on org.organization_id = equity.organization_id
         left join trading_companies as tc
-            on tc.organization_id = org.organization_id
+            on org.organization_id = tc.organization_id
         left join org_custom_documents
             on org.organization_id = org_custom_documents.organization_id
         left join client_payment_settings as cps
