@@ -15,10 +15,10 @@ with final as (
         contract_id::string as contract_id,
 
         -- Strings
-        category::string as category,
-        employee::string as employee_name,
-        data_type::string as data_type,
-        column_name::string as column_name,
+        category,
+        employeeemployee_name,
+        data_type,
+        column_name,
 
         -- Numerics
 
