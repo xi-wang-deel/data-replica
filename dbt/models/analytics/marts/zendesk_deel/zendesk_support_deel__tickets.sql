@@ -124,25 +124,31 @@ zd_all_metrics_events as (
         count(case when metric = 'requester_wait_time' then ticket_id end) as count_requester_wait_time,
         count(case when metric = 'reply_time' and instance_id = 1 then ticket_id end) as count_first_reply_time,
         count(case when metric = 'reply_time' and instance_id != 1 then ticket_id end) as count_next_reply_time,
+        count(case when metric = 'periodic_update_time' then ticket_id end) as count_periodic_update_time,
         count(case when metric = 'agent_work_time' and sla_breached_at is not null then ticket_id end) as count_agent_work_time_breach,
         count(case when metric = 'requester_wait_time' and sla_breached_at is not null then ticket_id end) as count_requester_wait_time_breach,
         count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then ticket_id end)
             as count_first_reply_time_breach,
         count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then ticket_id end)
             as count_next_reply_time_breach,
+        count(case when metric = 'periodic_update_time' and sla_breached_at is not null then ticket_id end) as count_periodic_update_time_breach,
         max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_breached_at end) as agent_work_time_breached_at,
         max(case when metric = 'requester_wait_time' and sla_breached_at is not null then sla_breached_at end) as requester_wait_time_breached_at,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_breached_at end)
             as first_reply_time_breached_at,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end)
             as next_reply_time_breached_at,
+        max(case when metric = 'periodic_update_time' and sla_breached_at is not null then sla_breached_at end) as periodic_update_time_breached_at,
         max(case when metric = 'agent_work_time' then sla_name end) as agent_work_time_sla_name,
         max(case when metric = 'requester_wait_time' then sla_name end) as requester_wait_time_sla_name,
         max(case when metric = 'reply_time' and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
         max(case when metric = 'reply_time' and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
+        max(case when metric = 'periodic_update_time' then sla_name end) as periodic_update_time_sla_name,
         max(case when metric = 'agent_work_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as total_minutes_agent_work_time,
         max(case when metric = 'requester_wait_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
             as total_minutes_requester_wait_time,
+        max(case when metric = 'periodic_update_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
+            as total_minutes_periodic_update_time,
         avg(case when metric = 'reply_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
         avg(case when metric = 'reply_time' and instance_id != 1 then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
     from {{ ref('int_zendesk_support_deel__slas') }}
@@ -391,8 +397,10 @@ select
     ame.requester_wait_time_sla_name,
     ame.first_reply_time_sla_name,
     ame.next_reply_time_sla_name,
+    ame.periodic_update_time_sla_name,
     ame.total_minutes_agent_work_time,
     ame.total_minutes_requester_wait_time,
+    ame.total_minutes_periodic_update_time,
     ame.avg_min_first_reply_time,
     ame.avg_min_next_reply_time,
     ti3.handoff_destination as escalated_ticket_handoffed_to,
@@ -415,10 +423,12 @@ select
     ame.count_requester_wait_time,
     ame.count_first_reply_time,
     ame.count_next_reply_time,
+    ame.count_periodic_update_time,
     ame.count_agent_work_time_breach,
     ame.count_requester_wait_time_breach,
     ame.count_first_reply_time_breach,
     ame.count_next_reply_time_breach,
+    ame.count_periodic_update_time_breach,
 
     -- Booleans
     t.brand_is_active,
@@ -458,6 +468,7 @@ select
     t.is_cx_escalated_to_sales,
     t.is_cx_escalated_to_csm,
     t.is_cx_escalated_to_payroll,
+    t.is_cx_escalated_to_techops,
     t.is_cx_escalated_to_jira,
     t.is_cx_escalated_to_dlocal,
     t.is_cx_escalated_to_mobility,
@@ -521,7 +532,10 @@ select
     iff(ame.count_requester_wait_time_breach > 0, true, false) as is_requester_wait_time_sla_breached,
     iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
     iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
+    iff(ame.count_periodic_update_time > 0, true, false) as is_periodic_update_time_sla_breached,
     t.has_autoclosed_tag,
+    t.has_ai_sentiment_tag,
+    t.has_negative_sentiment_tag,
     t.has_tag_l2_slack_consult,
     t.has_smb_pooled_scale_tag,
     t.has_pooled_scale_tx_to_support_tag,
@@ -581,6 +595,7 @@ select
     ame.requester_wait_time_breached_at,
     ame.first_reply_time_breached_at,
     ame.next_reply_time_breached_at,
+    ame.periodic_update_time_breached_at,
     ucab.first_status_update_after_breach_at,
     ucab.first_comment_after_breach_at,
 

@@ -37,10 +37,14 @@ with tickets as (
 tickets_tags as (
     select
         ticket_id,
-        iff(tag in ('phone_support_ticket'), 'phone_support_ticket', false) as tag
+        case
+            when tag in ('phone_support_ticket') then 'phone_support_ticket'
+            when tag in ('scheduled_call') then 'scheduled_call'
+            when tag in ('client_node_slack_ticket') then 'client_node_slack_ticket'
+        end as tag
 
     from {{ source('zendesk_support', 'ticket_tag') }}
-    where tag = 'phone_support_ticket'
+    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket')
 ),
 
 channel_mappings as (

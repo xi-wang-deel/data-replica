@@ -24,11 +24,8 @@ incremental_count_of_cx_distinct_assignees as (
         t.updated,
         t.value,
         row_number() over (partition by t.ticket_id, t.value order by t.updated asc) as number_of_distinct_assignees,
-        iff(t.group_assigned in (
-            'Support L1', 'Norah', 'People', 'Payments', 'Platform', 'People Emails and Jira',
-            'People Emails and Jira - Priority', 'Payments Emails and Jira',
-            'Payments Emails and Jira - Priority', 'Platform Emails and Jira',
-            'Platform Emails and Jira - Priority'
+        iff(t.group_assigned_category in (
+            'L1 Support', 'L2 Support'
         ), row_number() over (partition by t.ticket_id, t.value order by t.updated asc), null) as number_of_cx_distinct_assignees
     from ticket_field_history as t
     where
@@ -64,7 +61,6 @@ select
     t.group_updated_at,
     t.group_assigned,
     t.group_assigned_category,
-    t.is_support_l1_group,
     t.new_status,
     t.previous_status,
     t.following_status,
@@ -81,7 +77,6 @@ select
     t.assigned_agent_cohort_flag,
     t.assigned_agent_timezone,
     t.custom_country,
-    t.is_agent_support_l1_group,
     t.was_reopened,
     t.tag,
     t.reopened_by,

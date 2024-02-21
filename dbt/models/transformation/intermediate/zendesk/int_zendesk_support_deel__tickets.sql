@@ -51,6 +51,7 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
+                        'escalated_to_techops',
                         'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
@@ -94,6 +95,7 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
+                        'escalated_to_techops',
                         'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
@@ -111,6 +113,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag in ('escalated_to_payroll', 'l2_escalated_to_payroll') or tg.tag like '%escalated_to_l3_payroll' then 1 else 0 end)
             as tag_cx_escalated_to_payroll,
+        sum(case when tg.tag = 'escalated_to_techops' then 1 else 0 end) as tag_cx_escalated_to_techops,
         sum(case when tg.tag like 'jira_%' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
         sum(case when tg.tag in ('escalated_to_mobility', 'l2_escalated_to_mobility') or tg.tag like '%escalated_to_l3_mobility' then 1 else 0 end)
@@ -240,7 +243,9 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pay-in_notifications' then 1 else 0 end) as tags_pay_in_notifications,
         sum(case when tg.tag = 'pay_in_overdue_invoices' then 1 else 0 end) as tags_pay_in_overdue_invoices,
         sum(case when tg.tag = 'document_dropoff' then 1 else 0 end) as tags_document_dropoff,
-        sum(case when tg.tag = 'multi_country_l1_ticket' then 1 else 0 end) as tags_multi_country_l1_ticket
+        sum(case when tg.tag = 'multi_country_l1_ticket' then 1 else 0 end) as tags_multi_country_l1_ticket,
+        sum(case when tg.tag = 'ai-sentiment' then 1 else 0 end) as tags_ai_sentiment,
+        sum(case when tg.tag = 'negative_sentiment' then 1 else 0 end) as tags_negative_sentiment
 
     from
         zd_tickets_tag as tg
@@ -297,6 +302,7 @@ tags_inserted_at as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
+                        'escalated_to_techops',
                         'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
@@ -331,7 +337,7 @@ tags_inserted_at as (
     where
         (tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
-            'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult',
+            'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult', 'escalated_to_techops',
             'jira_escalated', 'jira_created',
             'escalated_to_mobility', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx',
             'support_internal_sla_breach',
@@ -381,6 +387,7 @@ first_escalated_at as (
             'escalate_to_csm',
             'sent_to_csm',
             'escalated_to_payroll',
+            'escalated_to_techops',
             'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
             'pop_request_dlocal',
             'escalated_to_mobility',
@@ -728,6 +735,7 @@ select
     tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
+    tg.tag_cx_escalated_to_techops as is_cx_escalated_to_techops,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
     tg.tag_cx_escalated_to_dlocal as is_cx_escalated_to_dlocal,
     tg.tag_cx_escalated_to_mobility as is_cx_escalated_to_mobility,
@@ -898,6 +906,8 @@ select
         when long_process_category = 'Support Escalations' then 'Support L1'
     end as long_process_team,
     iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
+    iff(tg.tags_ai_sentiment = 0, false, true) as has_ai_sentiment_tag,
+    iff(tg.tags_negative_sentiment = 0, false, true) as has_negative_sentiment_tag,
     iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated > 1, false, true) as has_tag_l2_slack_consult,
     case
         when
