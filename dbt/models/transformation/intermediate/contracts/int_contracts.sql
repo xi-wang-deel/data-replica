@@ -331,7 +331,7 @@ time_tracking as (
         pc.contract_id,
         max(c.is_hourly) as is_hourly -- Should only have 1 value per contract, but the group by enforces uniqueness
     from {{ ref('stg_deel_time_tracking__contracts') }} as c
-    left join {{ ref('stg_deel_public__contract') }} as pc
+        left join {{ ref('stg_deel_public__contract') }} as pc
             on c.contract_oid = pc.contract_oid
     group by 1
 ),
