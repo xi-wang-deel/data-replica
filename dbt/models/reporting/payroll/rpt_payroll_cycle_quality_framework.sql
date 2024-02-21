@@ -76,7 +76,7 @@ payslips_by_cycle_month as (
         left join {{ ref('int_contracts') }} as c
             on fp.contract_oid = c.contract_oid
     where fp.published_at is not null
-    group by cycle_month, country
+    group by cycle_month, c.country
 ),
 
 g2n_by_cycle as (
@@ -124,7 +124,7 @@ pcc_messages as (
     where
         psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
         and psm.affected_employee_contract_id is not null
-    group by payroll_event_id
+    group by psm.payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 1
@@ -156,7 +156,7 @@ items_by_payroll_event as ( -- getting number of updated items per contract id a
         left join count_items_changed
             on epe.employment_payroll_event_id = count_items_changed.employment_payroll_event_id
     where prc.system_name = 'CONTRACT_OID'
-    group by contract_oid, payroll_event_id
+    group by contract_oid, pe.payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 3
@@ -177,7 +177,7 @@ adjustments_per_payslip as (
     where
         i.last_updated_at is not null
         and coalesce(dateadd(day, 7, i.last_updated_at) > fp.expected_payslips_published_date, false) = true
-    group by payroll_event_id
+    group by i.payroll_event_id
 ),
 
 -- Corrected Payroll Packages
@@ -236,7 +236,7 @@ payout_packages as (
         min(pr.request_completed_at) as min_request_completed_at,
         max(pr.request_completed_at) as max_request_completed_at
     from {{ ref('fact_payment_requests') }} as pr
-    group by payroll_event_id
+    group by pr.payroll_event_id
 ),
 
 
