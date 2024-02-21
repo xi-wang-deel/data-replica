@@ -971,6 +971,9 @@ models:
       - name: updated_at
         description: ""
 
+      - name: deletion_type
+        description: "this tracks how profiles delete their accounts using one of two ways: admin or self-serve"
+
 
 
 
