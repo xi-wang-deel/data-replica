@@ -223,6 +223,13 @@ explore: salesforce_prospects {
             and ${salesforce_prospects.prospect_created_date} = ${prospect_owner.partition_date};;
   }
 
+  join: prospect_sdr_owner {
+    view_label: "Users: Prospect SDR Owner"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_prospects.prospect_sdr_owner} = ${prospect_sdr_owner.user_id} ;;
+  }
+
   join: prospect_owner_geo {
     view_label: "Prospect Owner Geo"
     from: dim_country
