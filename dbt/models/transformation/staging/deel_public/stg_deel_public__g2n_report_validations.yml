@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_public__g2n_report_validations
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Staging model for database with contracts discrepancies between client payroll report and G2N report  
+
+    columns:
+      - name: g2n_report_validation_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__g2n_report_validation_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__g2n_report_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__contract_oid") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__category") }}
+
+      - name: column_name
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__column_name") }}
+
+      - name: data_type
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__data_type") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__employee_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__updated_at") }}

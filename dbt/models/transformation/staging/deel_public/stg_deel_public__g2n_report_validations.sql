@@ -1,0 +1,43 @@
+-- stg_deel_public__g2n_report_validations.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+        -- IDs
+        id as g2n_report_validation_id,
+        g2n_report_id,
+        oid as contract_oid,
+        contract_id,
+
+        -- Strings
+        category,
+        employee as employee_name,
+        data_type,
+        column_name,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+
+        created_at,
+        updated_at
+
+        -- Semi-structured data
+
+    from {{ source('deel_public', 'g2n_report_validations') }}
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
+)
+
+select *
+from final

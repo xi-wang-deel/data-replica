@@ -275,7 +275,7 @@ view: rpt_payroll_cycle_quality_framework {
 
   measure: total_employees {
     type: sum
-    sql: ${TABLE}.total_employees ;;
+    sql: ${TABLE}.g2n_total_employees ;;
     group_label: "Payroll Quality Metrics"
     description: "Active employees in each payroll cycle"
   }
