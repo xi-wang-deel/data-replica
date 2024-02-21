@@ -1416,6 +1416,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}   
 
+      - name: days_onboarding_delay
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_delay") }}   
+
       - name: is_overdue
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
@@ -1435,6 +1439,10 @@ models:
       - name: is_created
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_created") }}
+
+      - name: is_onboarding_delayed
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_onboarding_delayed") }}
 
       - name: success_plan_name
         description: |

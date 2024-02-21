@@ -83,7 +83,7 @@ explore: eor_contracts_base {
   join: country {
     from: dim_country
     type: left_outer
-    sql_on: ${eor_contracts_base.employment_country} = ${country.alpha_2} ;;
+    sql_on: ${eor_contracts_base.eor_country_code} = ${country.alpha_2} ;;
     relationship: many_to_one
   }
   join: country_employer_checks {
@@ -131,17 +131,11 @@ explore: eor_contracts_base {
     sql_on: ${eor_sow_qes.eor_sow_id} = ${eor_sow.eor_sow_id} ;;
     relationship: many_to_one
   }
-  join: eor {
-    from: dim_eors
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${eor_contracts_base.eor_id} = ${eor.eor_id} ;;
-  }
   join: eor_country {
     view_label: "Eor"
     from: dim_country
     type: left_outer
-    sql_on: ${eor.country} = ${eor_country.alpha_2} ;;
+    sql_on: ${eor_contracts_base.eor_country_code} = ${eor_country.alpha_2} ;;
     fields: [country]
     relationship: one_to_one
   }
@@ -169,7 +163,8 @@ explore: eor_contracts_base {
     view_label: "Organization Deposit Rules"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${organization_eor_deposit_rules.organization_id} = ${organization.id} ;;
+    sql_on: ${organization_eor_deposit_rules.organization_id} = ${organization.id}
+      and ${organization_eor_deposit_rules.country} = ${eor_contracts_base.employment_country} ;;
   }
 
   join: payrolls {
@@ -230,6 +225,14 @@ explore: eor_contracts_base {
     sql_on: ${contract_personal_information.contract_id} = ${eor_contracts_base.contract_id}  ;;
     relationship: one_to_one
     required_access_grants: [can_access_pii_data]
+  }
+  join: payroll_settings_and_schedules {
+    view_label: "EOR Payroll settings and schedules"
+    from: payroll_settings_and_schedules
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payroll_settings_and_schedules.payroll_legal_entity_id} = ${eor_contracts_base.eor_legal_entity_id}
+      and  ${payroll_settings_and_schedules.icp_id} = ${eor_contracts_base.eor_icp_id} ;;
   }
 
 }
@@ -431,20 +434,20 @@ explore: eor_contracts {
   join: eor_employee_onboarding_flows {
     from: fact_eor_employee_onboarding_flows
     type: left_outer
-    relationship: one_to_many
+    relationship: one_to_one
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_onboarding_flows.eor_contract_id} ;;
   }
   join: eor_employee_onboarding_funnel_and_cohorts {
     from: eor_employee_onboarding_funnel_and_cohorts
     type: left_outer
     relationship: one_to_one
-    sql_on: ${eor_employee_onboarding_funnel_and_cohorts.onboarding_id} = ${eor_employee_onboarding_flows.onboarding_id} ;;
+    sql_on: ${eor_employee_onboarding_funnel_and_cohorts.onboarding_id} = ${eor_contracts_base.onboarding_onboarding_id} ;;
   }
   join: eor_employee_onboarding_logs {
     from: fact_eor_employee_onboarding_logs
     type: left_outer
-    relationship: many_to_one
-    sql_on: ${eor_employee_onboarding_logs.onboarding_flow_id} = ${eor_employee_onboarding_flows.onboarding_id} ;;
+    relationship: one_to_many
+    sql_on: ${eor_employee_onboarding_logs.onboarding_flow_id} = ${eor_contracts_base.onboarding_onboarding_id} ;;
   }
   join: eor_employee_onboarding_escalations {
     from: eor_employee_onboarding_escalations
@@ -570,15 +573,7 @@ explore: eor_contracts {
 explore: eors {
   from: dim_eors
   view_name: eors
-  extends: [eor_contracts_base]
 
-  join: eor_contracts_base {
-    view_label: "EOR Contracts"
-    from: dim_eor_contracts
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${eor_contracts_base.eor_id} = ${eors.eor_id} ;;
-  }
   join: payroll_settings_and_schedules {
     view_label: "EOR Payroll settings and schedules"
     from: payroll_settings_and_schedules
@@ -610,12 +605,6 @@ explore: eor_payslip_approvals {
     type: left_outer
     relationship: many_to_one
     sql_on: ${payslips.eor_contract_id} = ${eor_contracts.eor_contract_id} ;;
-  }
-  join: eor {
-    from: dim_eors
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
   }
   join: gp_contracts {
     from: fact_contracts

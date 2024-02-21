@@ -1065,9 +1065,101 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__pf_product_team") }}
 
+        - name: pf_product_roadmap_candidate_for
+          description: |
+            {{ doc("int_jira_deel_issues__pf_product_roadmap_candidate_for") }}
+
         - name: pf_product_category
           description: |
             {{ doc("int_jira_deel_issues__pf_product_category") }}
+
+        - name: pf_product_category_per_pm
+          description: |
+            {{ doc("int_jira_deel_issues__pf_product_category_per_pm") }}
+
+        - name: pf_product_subcategory_per_pm
+          description: |
+            {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
+
+        - name: pci_interview_type
+          description: |
+            {{ doc("int_jira_deel_issues__pci_interview_type") }}
+
+        - name: pci_product_vertical
+          description: |
+            {{ doc("int_jira_deel_issues__pci_product_vertical") }}
+
+        - name: pci_product_team_list
+          description: |
+            {{ doc("int_jira_deel_issues__pci_product_team_list") }}
+
+        - name: pci_interview_insights
+          description: |
+            {{ doc("int_jira_deel_issues__pci_interview_insights") }}
+
+        - name: pci_interview_date
+          description: |
+            {{ doc("int_jira_deel_issues__pci_interview_date") }}
+
+        - name: pci_interview_recording_link
+          description: |
+            {{ doc("int_jira_deel_issues__pci_interview_recording_link") }}
+
+        - name: pci_interview_outcome
+          description: |
+            {{ doc("int_jira_deel_issues__pci_interview_outcome") }}
+
+        - name: pci_client_name
+          description: |
+            {{ doc("int_jira_deel_issues__pci_client_name") }}
+
+        - name: pci_worker_id
+          description: |
+            {{ doc("int_jira_deel_issues__pci_worker_id") }}
+
+        - name: pci_worker_name
+          description: |
+            {{ doc("int_jira_deel_issues__pci_worker_name") }}
+
+        - name: pci_comment1
+          description: |
+            {{ doc("int_jira_deel_issues__pci_comment1") }}
+
+        - name: pci_comment2
+          description: |
+            {{ doc("int_jira_deel_issues__pci_comment2") }}
+
+        - name: pci_comment3
+          description: |
+            {{ doc("int_jira_deel_issues__pci_comment3") }}
+
+        - name: pci_comment4
+          description: |
+            {{ doc("int_jira_deel_issues__pci_comment4") }}   
+
+        - name: pci_comment5
+          description: |
+            {{ doc("int_jira_deel_issues__pci_comment5") }}
+
+        - name: pci_url1
+          description: |
+            {{ doc("int_jira_deel_issues__pci_url1") }}
+
+        - name: pci_url2
+          description: |
+            {{ doc("int_jira_deel_issues__pci_url2") }}
+
+        - name: pci_url3
+          description: |
+            {{ doc("int_jira_deel_issues__pci_url3") }}
+
+        - name: pci_url4
+          description: |
+            {{ doc("int_jira_deel_issues__pci_url4") }}
+
+        - name: pci_url5
+          description: |
+            {{ doc("int_jira_deel_issues__pci_url5") }}
 
         - name: opsf_business_unit
           description: |
@@ -1989,6 +2081,10 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__ea_redlining_contract_oid") }}
 
+        - name: manual_long_process_category
+          description: |
+            {{ doc("int_jira_deel_issues__manual_long_process_category") }}
+
         - name: long_process_category
           description: |
             {{ doc("int_jira_deel_issues__long_process_category") }}
@@ -2012,6 +2108,10 @@ models:
         - name: issue_urgency
           description: |
             {{ doc("int_jira_deel_issues__issue_urgency") }}
+
+        - name: all_countries_multiselect
+          description: |
+            {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
 
         - name: has_linked_dr_issues
           description: |

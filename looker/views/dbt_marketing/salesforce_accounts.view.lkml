@@ -155,6 +155,66 @@ view: salesforce_accounts {
     sql: ${TABLE}."ACCOUNT_WEBSITE" ;;
   }
 
+  dimension: crunchbase_latest_round_date {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_latest_round_date ;;
+  }
+
+  dimension: crunchbase_url {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_url ;;
+  }
+
+  dimension: crunchbase_rank {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_rank ;;
+  }
+
+  dimension: crunchbase_categories {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_categories ;;
+  }
+
+  dimension: crunchbase_latest_round_funding_type_series {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_latest_round_funding_type_series ;;
+  }
+
+  dimension: crunchbase_latest_round_money_raised_in_usd {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_latest_round_money_raised_in_usd ;;
+  }
+
+  dimension: crunchbase_country {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_country ;;
+  }
+
+  dimension: crunchbase_acquired_by {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_acquired_by ;;
+  }
+
+  dimension: crunchbase_number_of_acquisitions {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_number_of_acquisitions ;;
+  }
+
+  dimension: crunchbase_all_investors {
+    group_label: "Crunchbase"
+    type: string
+    sql: ${TABLE}.crunchbase_all_investors ;;
+  }
+
   dimension: account_type {
     type: string
     sql: ${TABLE}."ACCOUNT_TYPE" ;;
@@ -213,8 +273,10 @@ view: salesforce_accounts {
     sql: ${TABLE}."NUM_CONTACTS" ;;
   }
 
-  measure: count {
-    type: count
-    drill_fields: [account_name, account_billing_country_name]
+  measure: num_accounts {
+    type: count_distinct
+    label: "# Accounts"
+    sql: ${account_id} ;;
+    drill_fields: [account_name, account_status, account_id, account_created_date]
   }
 }

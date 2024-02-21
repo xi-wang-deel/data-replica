@@ -20,6 +20,7 @@ with final as (
         message,
         message_category,
         team_name,
+        product_vertical,
         open_replay_session_id,
         created_at,
         updated_at

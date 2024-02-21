@@ -27,9 +27,11 @@ view: fact_pcc_tasks {
       task_template_id,
       task_name,
       task_type,
+      task_state,
       task_due_at,
       task_completed_at,
-      completed_by_name ]
+      completed_by_name,
+      action_source]
     }
 
 #}
@@ -76,8 +78,6 @@ view: fact_pcc_tasks {
     sql: ${task_completed_at_date} > ${task_due_at} ;;
     description: "Boolean field indicates whether the task was completed after due date"
   }
-
-
 
   dimension_group: phase_started {
     type: time
@@ -213,6 +213,18 @@ view: fact_pcc_tasks {
     description: "Name of the Deel employee who completed the task"
   }
 
+  dimension: completed_by_email {
+    type: string
+    sql: ${TABLE}.completed_by_email ;;
+    description: "Email of the user who completed the task, coule be internal email or client email"
+  }
+
+  dimension: is_deel_internal {
+    type: yesno
+    sql: ${TABLE}.completed_by_email ilike '%deel.com%';;
+    description: "Boolean field indicates whether the user who completed the task is a deel employee"
+  }
+
   dimension: completed_by_title {
     type: string
     sql: ${TABLE}.completed_by_title ;;
@@ -223,6 +235,12 @@ view: fact_pcc_tasks {
     type: string
     sql: concat(${TABLE}.task_template_id, ':', ${TABLE}.task_name) ;;
     description: "Order of the task and task name"
+  }
+
+  dimension: action_source {
+    type: string
+    sql: ${TABLE}.action_source ;;
+    description: "Source of the task completion action. e.g, PCC"
   }
 
 #}
@@ -250,12 +268,31 @@ view: fact_pcc_tasks {
     drill_fields: [detail*]
   }
 
+  measure: count_completed_in_pcc_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of completed tasks in PCC"
+    filters: [task_state: "done, not_applicable", action_source: "PCC"]
+    drill_fields: [detail*]
+  }
+
+
   measure: count_completed_ontime_task {
     hidden: no
     type: count_distinct
     sql: ${unique_key} ;;
     description: "Count of completed on-time tasks"
     filters: [task_state: "done, not_applicable", task_completed_ontime: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_ontime_in_pcc_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of completed on-time tasks in PCC"
+    filters: [task_state: "done, not_applicable", task_completed_ontime: "yes", action_source: "PCC"]
     drill_fields: [detail*]
   }
 
@@ -266,6 +303,20 @@ view: fact_pcc_tasks {
     description: "Count of completed late tasks"
     filters: [task_state: "done, not_applicable", task_completed_late: "yes"]
     drill_fields: [detail*]
+  }
+
+  measure: task_completion_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_task}/ NULLIF(${count_task},0) ;;
+    description: "Task completion rate"
+  }
+
+  measure: pcc_adoption_rate{
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_in_pcc_task}/ NULLIF(${count_task},0) ;;
+    description: "Task completion in PCC rate, also PCC adoption rate"
   }
 
 

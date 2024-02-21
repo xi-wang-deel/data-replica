@@ -33,6 +33,7 @@ with final as (
 
         -- Booleans
         is_manually_paid::boolean as is_manually_paid,
+        is_debit_confirmed::boolean as is_debit_confirmed,
 
         -- Dates
 
@@ -48,7 +49,8 @@ with final as (
         debtor_details,
         payment_request_payload,
         psp_request_payload,
-        psp_response_payload
+        psp_response_payload,
+        debit_confirmation_data
     from {{ source('deel_payments_admin', 'payment_request_parts') }}
     where
         true

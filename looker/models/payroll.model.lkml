@@ -458,6 +458,13 @@ explore: dim_gp_entities {
     fields: [dim_country.country, dim_country.count]
   }
 
+  join: dim_gp_general_ledger {
+    view_label: "General Ledge Report"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_gp_general_ledger.payroll_legal_entity_id} ;;
+  }
+
   join: payroll_packages {
     view_label: "Payroll Package"
     type: left_outer

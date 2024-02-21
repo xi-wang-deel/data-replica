@@ -89,6 +89,7 @@ final as (
         success_plan.employees_onboarded_shield,
         success_plan.employees_onboarded_peo,
         success_plan.employees_onboarded_usp,
+        success_plan.days_onboarding_delay,
 
         -- Booleans
         success_plan.is_created,
@@ -96,6 +97,7 @@ final as (
         success_plan.is_due,
         success_plan.is_overdue,
         success_plan.is_closed,
+        success_plan.is_onboarding_delayed,
 
         -- Timestamps
         success_plan.start_date,

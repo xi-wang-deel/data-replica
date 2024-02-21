@@ -75,13 +75,13 @@ view: +fact_treasury_reconciliations {
   measure: pct_reconciled {
     type: number
     value_format_name: percent_1
-    sql: ${count_reconciled}/${count} ;;
+    sql: DIV0(${count_reconciled}, ${count}) ;;
     drill_fields: [detail*]
   }
   measure: pct_not_reconciled {
     type: number
     value_format_name: percent_1
-    sql: ${count_not_reconciled}/${count} ;;
+    sql: DIV0(${count_not_reconciled}, ${count}) ;;
     drill_fields: [detail*]
   }
 #}

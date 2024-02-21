@@ -28,6 +28,7 @@ with final as (
         website as account_website,
         cs_customer_tier_c as cs_customer_tier,
         billing_country as account_billing_country_name,
+        company_hq_c as account_company_hq_country_name,
         type as account_type,
         partner_channel_c_c as partner_channel,
         partner_type_c_c as partner_type,
@@ -57,6 +58,10 @@ with final as (
         crunchbase_country_c as crunchbase_country,
         crunchbase_latest_round_funding_type_series_c as crunchbase_latest_round_funding_type_series,
         crunchbase_all_investors_c as crunchbase_all_investors,
+        current_accounting_software_c as current_accounting_software,
+        current_hris_c as current_hris,
+        current_contractor_eor_provider_c as current_contractor_eor_provider,
+        current_domestic_payroll_c as current_domestic_payroll_provider,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,

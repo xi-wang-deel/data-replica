@@ -102,13 +102,67 @@
 - name: empty_utm_mediums
   owner: Petter
   type: send_if_true
-  schedule_interval: '@daily'
+  schedule_interval: '0 6 * * *'
   channel: C04SEHYPA85
   message: |
-    Yesterday we had an increase in prospect with empty UTMs:
+    Yesterday we had an increase in prospects with empty UTMs:
     
     https://deel.cloud.looker.com/looks/5956
     
     Please investigate!
   query_path: alert_queries/empty_utm_mediums.sql
+  dbt_command: "dbt --use-experimental-parser build --select empty_utm_mediums"
+
+- name: finance_payin_margin_high_reconciliations
+  owner: Akio
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06KMN02ZBN
+  message: |
+    Pay-in Margin reconciliations above 10k USD (Revenue and costs)
+  query_path: alert_queries/finance_payin_margin_high_reconciliations.sql
+
+- name: finance_contractor_withdrawal_margin_high_reconciliations
+  owner: Akio
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06KMN02ZBN
+  message: |
+    Contractor Withdrawal Margin reconciliations above 10k USD
+  query_path: alert_queries/finance_contractor_withdrawal_margin_high_reconciliations.sql
+
+- name: zd_audit_log_changes
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06DZ6CTCDQ
+  message: |
+    Please find below the list of main changes in Zendesk in the last 24 hours:
+
+    Automations
+    Groups
+    Macros
+    Rules
+    SLA policies
+    Triggers
     
+    Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
+  query_path: alert_queries/zendesk_audit_log_changes.sql
+
+- name: jira_audit_log_changes
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06DZ6CTCDQ
+  message: |
+    Please find below the list of main changes in Zendesk in the last 24 hours:
+
+    Projects
+    Workflows
+    Applications
+    Notifications
+    Custom Fields
+    
+    Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
+  query_path: alert_queries/jira_audit_log_changes.sql
+

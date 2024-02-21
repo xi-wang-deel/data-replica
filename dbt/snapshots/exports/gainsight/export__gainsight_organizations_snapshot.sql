@@ -80,18 +80,10 @@
             min_eor_overdue_invoice_due_at,
             max_churn_month,
             max_discount_ic_end_at,
+            onboarding_check_list_completed_at,
             churn_predicted_at,
             created_date
         from {{ ref('dim_organization') }}
-    ),
-
-    --------- Import onboarding activity metrics ---------
-    -- Todo: need to move this to dim_org
-    organization_onboarding as (
-        select
-            organization_id,
-            onboarding_completed_datetime as onboarding_check_list_completed_at
-        from {{ ref('fact_signup_and_onboarding_organizations') }}
     ),
 
     --------- Import revenue monthly aggregations ---------
@@ -274,7 +266,7 @@
 
             -- Timestamps
             o.min_eor_overdue_invoice_due_at as min_invoice_eor_outstanding_at,
-            oo.onboarding_check_list_completed_at,
+            o.onboarding_check_list_completed_at,
             o.churn_predicted_at
 
         from
@@ -291,8 +283,6 @@
                 on o.organization_id = lsmac.organization_id
             left join current_payg_no_work_submitted as nws
                 on o.organization_id = nws.organization_id
-            left join organization_onboarding as oo
-                on o.organization_id = oo.organization_id
     )
 
     select *

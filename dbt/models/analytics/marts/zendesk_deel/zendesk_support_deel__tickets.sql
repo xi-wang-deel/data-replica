@@ -527,6 +527,7 @@ select
     t.has_pooled_scale_tx_to_support_tag,
     t.has_smb_tag,
     t.has_l1_voice_mail_tag,
+    t.has_scheduled_call_tag,
     t.has_cx_transfer_to_another_pod_tag,
     rpt.requester_previous_ticket_has_autoclosed_tag,
 

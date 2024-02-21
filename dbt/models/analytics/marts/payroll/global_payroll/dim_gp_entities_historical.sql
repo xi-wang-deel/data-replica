@@ -100,6 +100,15 @@ gp_pricing as (
     from {{ ref('int_gp_pricing') }}
 ),
 
+funding_request_g2n_feature as (
+    select
+        legal_entity_id,
+        max(created_at) as funding_request_g2n_feature_enabled_at
+    from {{ ref('stg_deel_public__legal_entity_settings') }}
+    where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -130,6 +139,7 @@ final as (
             row_number() over (partition by entities.organization_id order by first_cycle.first_payroll_cycle_generated_at asc) = 1,
             false
         ) as is_first_onboarded_entity, -- first entity to onboard logic
+        fr.legal_entity_id is not null as has_funding_request_g2n_enabled,
 
         -- Numerics
         active_payroll_event.open_payroll_events,
@@ -159,6 +169,7 @@ final as (
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
         fpce.first_parallel_payroll_cycle_generated_at,
+        fr.funding_request_g2n_feature_enabled_at,
 
         -- p90 calculation
         row_number() over (order by time_to_onboard_entity_days) as row_num,
@@ -186,6 +197,8 @@ final as (
             on settings.payroll_legal_entity_id = cd.legal_entity_id
         left join gp_pricing
             on settings.payroll_legal_entity_id = gp_pricing.legal_entity_id
+        left join funding_request_g2n_feature as fr
+            on settings.payroll_legal_entity_id = fr.legal_entity_id
 )
 
 select * exclude row_num

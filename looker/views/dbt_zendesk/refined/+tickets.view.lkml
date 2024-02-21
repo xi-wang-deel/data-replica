@@ -3968,14 +3968,14 @@ view: +tickets {
     description: "AVG Time in hours from last update to now."
   }
 
-  measure: ex_avg_hours_from_last_comment_to_now {
-    group_label: "HRX measures"
-    type: average
-    sql: ${ex_hours_from_last_comment_to_now} ;;
-    value_format_name: duration_hours
-    drill_fields: [response_detail*]
-    description: "AVG Time in hours from last comment to now."
-  }
+ #measure: ex_avg_hours_from_last_comment_to_now {
+ #  group_label: "HRX measures"
+ #  type: average
+ #  sql: ${ex_hours_from_last_comment_to_now} ;;
+ #  value_format_name: duration_hours
+ #  drill_fields: [response_detail*]
+ #  description: "AVG Time in hours from last comment to now."
+ #}
 
   measure: ex_avg_days_from_last_comment_or_update_to_now {
     group_label: "HRX measures"
@@ -3995,27 +3995,27 @@ view: +tickets {
     description: "Median Time in hours from last update to now."
   }
 
-  measure: ex_count_distinct_one_touch_solved {
-    group_label: "HRX measures"
-    label: "Count Distinct one touch solved"
-    type: count_distinct
-    filters: {
-      field: ex_is_one_touch_solved
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved after only one response from EX specialist."
-  }
+ measure: ex_count_distinct_one_touch_solved {
+   group_label: "HRX measures"
+   label: "Count Distinct one touch solved"
+   type: count_distinct
+   filters: {
+     field: ex_is_one_touch_solved
+     value: "Yes"
+   }
+   sql: ${id};;
+   drill_fields: [ticket_detail*]
+   description: "Count tickets solved after only one response from EX specialist."
+ }
 
-  measure: ex_pct_one_touch_solved {
-    group_label: "HRX measures"
-    label: "% one touch solved"
-    type: number
-    sql: 1.00 * ${ex_count_distinct_one_touch_solved}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    description: "Percentage of tickets solved after only one response from EX specialist."
-  }
+ measure: ex_pct_one_touch_solved {
+   group_label: "HRX measures"
+   label: "% one touch solved"
+   type: number
+   sql: 1.00 * ${ex_count_distinct_one_touch_solved}/nullif(${count_solved_tickets},0) ;;
+   drill_fields: [ticket_detail*]
+   description: "Percentage of tickets solved after only one response from EX specialist."
+ }
 
   #measures first assignement inside/outside SLA
   measure: ex_count_first_assignment_inside_sla {
@@ -4647,12 +4647,12 @@ view: +tickets {
     value_format_name: duration_hours
   }
 
-  dimension: ex_is_one_touch_solved {
-    group_label: "HRX dimensions"
-    type: yesno
-    sql: coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
-    description: "Ticket is solved after only one response from EX specialist."
-  }
+ dimension: ex_is_one_touch_solved {
+   group_label: "HRX dimensions"
+   type: yesno
+   sql: coalesce(${tickets.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
+   description: "Ticket is solved after only one response from EX specialist."
+ }
 
   dimension: ex_is_first_assignment_inside_sla {
     group_label: "HRX dimensions"
@@ -4719,13 +4719,13 @@ view: +tickets {
     value_format_name: duration_hours
   }
 
-  dimension: ex_hours_from_last_comment_to_now {
-    group_label: "HRX dimensions"
-    type: number
-    sql: datediff(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
-    description: "Time in hours from last comment to now."
-    value_format_name: duration_hours
-  }
+ # dimension: ex_hours_from_last_comment_to_now {
+ #   group_label: "HRX dimensions"
+ #   type: number
+ #   sql: datediff(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
+ #   description: "Time in hours from last comment to now."
+ #   value_format_name: duration_hours
+ # }
 
   dimension: ex_hours_from_last_comment_or_update_to_now {
     group_label: "HRX dimensions"
@@ -5022,7 +5022,7 @@ view: +tickets {
 
 
   set: tickets_view_pure_set {
-    fields: [created_date, created_month, priority, last_chat_load_root_cause, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
+    fields: [created_date, created_month, priority, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
       is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,

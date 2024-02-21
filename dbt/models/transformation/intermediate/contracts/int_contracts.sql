@@ -325,6 +325,17 @@ provided_equipments as (
     group by 1
 ),
 
+time_tracking as (
+
+    select
+        pc.contract_id,
+        max(c.is_hourly) as is_hourly -- Should only have 1 value per contract, but the group by enforces uniqueness
+    from {{ ref('stg_deel_time_tracking__contracts') }} as c
+        left join {{ ref('stg_deel_public__contract') }} as pc
+            on c.contract_oid = pc.contract_oid
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -449,6 +460,7 @@ final as (
         iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
         iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
         iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
+        iff(tt.is_hourly, true, false) as is_hourly,
 
 
         -- Dates
@@ -706,6 +718,8 @@ final as (
             on contracts.contract_id = addons.contract_id
         left join provided_equipments as pe
             on contracts.contract_id = pe.contract_id
+        left join time_tracking as tt
+            on contracts.contract_id = tt.contract_id
 )
 
 select *

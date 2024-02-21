@@ -10,17 +10,7 @@
   )
 }}
 
-with payin_revenues as (
-    select
-        parent_invoice_id,
-        revenue_stream_id,
-        revenue_category,
-        revenue_local_currency,
-        revenue_usd
-    from {{ ref('transactional_revenue') }}
-),
-
-aggregated_payin_revenue as (
+with aggregated_payin_revenue as (
     select
         parent_invoice_id,
         sum(iff(revenue_stream_id = 16, revenue_local_currency, 0)) as fx_payin_spread,
@@ -31,13 +21,15 @@ aggregated_payin_revenue as (
         sum(iff(revenue_stream_id = 19, revenue_usd, 0)) as provider_variable_revenue_usd,
         sum(iff(revenue_stream_id = 20, revenue_local_currency, 0)) as payment_fees_revenue,
         sum(iff(revenue_stream_id = 20, revenue_usd, 0)) as payment_fees_revenue_usd,
+        sum(iff(revenue_stream_id = 76, revenue_local_currency, 0)) as late_payment_fee_revenue,
+        sum(iff(revenue_stream_id = 76, revenue_usd, 0)) as late_payment_fee_revenue_usd,
         sum(iff(revenue_stream_id = 29, revenue_local_currency, 0)) as service_fees_revenue,
         sum(iff(revenue_stream_id = 29, revenue_usd, 0)) as service_fees_revenue_usd,
         sum(iff(revenue_stream_id = 5, revenue_local_currency, 0)) as shield_revenue,
         sum(iff(revenue_stream_id = 5, revenue_usd, 0)) as shield_revenue_usd,
         sum(iff(revenue_category = 'Fintech invoice', revenue_local_currency, 0)) as fintech_revenue,
         sum(iff(revenue_category = 'Fintech invoice', revenue_usd, 0)) as fintech_revenue_usd
-    from payin_revenues
+    from {{ ref('transactional_revenue') }}
     where revenue_category = 'Fintech invoice' or revenue_stream_id in (5, 29)
     group by 1
 ),
@@ -158,9 +150,9 @@ fx_shield_revenue_usd as (
 
     from fact_invoices as i
         left join aggregated_payin_revenue as revenue
-            on revenue.parent_invoice_id = i.invoice_id
+            on i.invoice_id = revenue.parent_invoice_id
         left join {{ ref('fact_invoices') }} as fi
-            on fi.invoice_id = i.shield_msa_invoice_id
+            on i.shield_msa_invoice_id = fi.invoice_id
     where
         i.payment_method in ('internal')
         and revenue.fintech_revenue is not null
@@ -233,6 +225,8 @@ final as (
         r.provider_variable_revenue_usd,
         r.payment_fees_revenue,
         r.payment_fees_revenue_usd,
+        r.late_payment_fee_revenue,
+        r.late_payment_fee_revenue_usd,
         r.shield_revenue,
         r.shield_revenue_usd,
         r.fintech_revenue,
@@ -240,14 +234,15 @@ final as (
         sr.fintech_fx_shield_revenue_usd,
         r.service_fees_revenue,
         r.service_fees_revenue_usd,
-        round((i.payment_amount - i.amount - i.deel_fee - r.fintech_revenue), 2) as fintech_revenue_reconciliation,
-        round((i.payment_amount_usd - i.amount_usd - deel_fee_usd - r.fintech_revenue_usd), 2) as fintech_revenue_reconciliation_usd,
+        round((i.payment_amount - i.amount - i.deel_fee - (r.fintech_revenue - r.late_payment_fee_revenue)), 2) as fintech_revenue_reconciliation,
+        round((i.payment_amount_usd - i.amount_usd - deel_fee_usd - (r.fintech_revenue_usd - r.late_payment_fee_revenue_usd)), 2)
+            as fintech_revenue_reconciliation_usd,
         t.total_fees,
         t.total_fees * (t.total_cashin_usd / t.total_cashin) as total_fees_usd,
         t.total_cashin,
         t.total_cashin_usd,
-        (r.fintech_revenue - t.total_fees) as fintech_margin,
-        (r.fintech_revenue_usd - (t.total_fees * (t.total_cashin_usd / t.total_cashin))) as fintech_margin_usd,
+        (coalesce(r.fintech_revenue, 0) - coalesce(t.total_fees, 0)) as fintech_margin,
+        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.total_fees, 0) * (coalesce(t.total_cashin_usd / t.total_cashin, 0)))) as fintech_margin_usd,
         case
             when
                 client_payment_invoice_type = 'one invoice many transactions - multiple currencies'
@@ -268,7 +263,8 @@ final as (
         i.paid_at,
         i.money_received_at
 
-    from fact_invoices as i
+    from
+        fact_invoices as i
         left join aggregated_payin_revenue as r
             on i.invoice_id = r.parent_invoice_id
         left join tms_base_table as t
@@ -343,6 +339,8 @@ select
     provider_variable_revenue_usd,
     payment_fees_revenue,
     payment_fees_revenue_usd,
+    late_payment_fee_revenue,
+    late_payment_fee_revenue_usd,
     shield_revenue,
     shield_revenue_usd,
     fintech_revenue,

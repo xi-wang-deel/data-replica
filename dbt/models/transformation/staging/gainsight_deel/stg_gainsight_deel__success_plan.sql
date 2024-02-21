@@ -45,6 +45,11 @@ with final as (
         of_peo_gc as employees_onboarded_peo,
         of_usp_gc as employees_onboarded_usp,
         percent_complete / 100.0 as percent_complete,
+        iff(
+            planned_go_live_date_gc::date <= actual_go_live_date_gc::date,
+            datediff(days, planned_go_live_date_gc::date, actual_go_live_date_gc::date),
+            null
+        ) as days_onboarding_delay,
 
         -- Booleans
         created_date::date = current_date() as is_created,
@@ -52,6 +57,7 @@ with final as (
         due_date::date = current_date() as is_due,
         is_overdue,
         closed_date <= current_date() as is_closed,
+        actual_go_live_date_gc::date > planned_go_live_date_gc::date as is_onboarding_delayed,
 
         -- Timestamps
         start_date::date as start_date,

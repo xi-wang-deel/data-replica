@@ -117,7 +117,11 @@ models:
 
       - name: min_eor_overdue_invoice_due_at
         description: |
-          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}            
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}           
+
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}   
 
       - name: created_at
         description: |
