@@ -24,7 +24,6 @@ with final as (
 
         --dates
         expiration_date::date as expiration_date,
-
         --timestamps
         created_at,
         updated_at
