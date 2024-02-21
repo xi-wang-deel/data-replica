@@ -1532,6 +1532,10 @@ models:
         description: |
           {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
+
       - name: is_ea_redlining_allowed
         description: ''
 

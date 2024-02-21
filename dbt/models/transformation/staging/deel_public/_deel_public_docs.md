@@ -4436,6 +4436,10 @@ Most recent due_date across current overdue invoices for EOR contacts
 Earliest due_date across current overdue invoices for EOR contacts
 {% enddocs %}
 
+{% docs deel_public_organization__eor_early_invoice_enabled_at %}
+Time when EOR Early Invoices were enabled for the organization
+{% enddocs %}
+
 {% docs deel_public_organization__createdat %}
 {% enddocs %}
 

@@ -1897,7 +1897,7 @@ view: dim_organization {
     type: count_distinct
     group_label: "Product Interest Measures"
     sql: ${organization_id} ;;
-    filters: [has_deel_hr_interest: "true"]
+    filters: [has_engage_interest: "true"]
   }
 
   measure: pctg_organizations_with_product_interest {
