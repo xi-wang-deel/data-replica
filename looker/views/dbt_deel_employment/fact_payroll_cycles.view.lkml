@@ -325,6 +325,14 @@ view: fact_payroll_cycles {
     description: "YES if the entity has Deel Payroll Connect enabled"
   }
 
+  dimension: has_g2n_contract_discrepancy {
+    label: "Has G2N contract discrepancy"
+    type: yesno
+    group_label: "Payroll Flags"
+    sql: iff(${TABLE}.g2n_contracts_discrepancies > 0, true, false) ;;
+    description: "YES if the payroll cycle has contract discrepancy between client payroll report and G2N report"
+  }
+
   dimension: has_embedded_payroll_enabled {
     type: yesno
     group_label: "Payroll Flags"
@@ -358,10 +366,26 @@ view: fact_payroll_cycles {
 
   dimension: total_employees {
     type: number
-    group_label: "Payroll Information"
+    group_label: "Payroll Contracts"
     hidden: yes
     sql: ${TABLE}.g2n_total_employees ;;
     description: "G2N total employee per G2N report"
+  }
+
+  dimension: g2n_contracts_discrepancies {
+    type: number
+    group_label: "Payroll Contracts"
+    hidden: yes
+    sql: ${TABLE}.g2n_contracts_discrepancies ;;
+    description: "Number of contracts with discrepancy comparing with payroll client report"
+  }
+
+  dimension: client_report_contracts {
+    type: number
+    group_label: "Payroll Contracts"
+    hidden: yes
+    sql: ${TABLE}.count_client_report_contracts ;;
+    description: "number of contracts in client payroll report"
   }
 
   dimension_group: cycle_start {
