@@ -17,7 +17,7 @@
                                'customfield_12627', 'customfield_12628', 'customfield_12629', 'customfield_12697', 'customfield_12698',
                                'customfield_12710', 'customfield_12711', 'customfield_12719', 'customfield_12740', 'customfield_12748',
                                'customfield_12749', 'customfield_12802', 'customfield_12983', 'customfield_12989', 'customfield_13411',
-                               'customfield_13484', 'customfield_13513') %}
+                               'customfield_13484', 'customfield_13513', 'customfield_14455') %}
 
 with int_jira_changelogs as (
     select

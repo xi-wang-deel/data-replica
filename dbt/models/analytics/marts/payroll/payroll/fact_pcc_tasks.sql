@@ -31,7 +31,7 @@ with all_tasks as (
         t.completed_by,
         a.action_source,
         pro.name as completed_by_name,
-        pro.email as completed_by_email,
+        replace(lower(pro.email), '+prm', '') as completed_by_email,
         ide.job_title as completed_by_title,
         ide.department,
         coalesce(ide.is_prm = true, false) as is_prm,

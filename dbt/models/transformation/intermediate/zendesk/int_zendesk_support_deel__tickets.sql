@@ -226,6 +226,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
+        sum(case when tg.tag = 'scheduled_call' then 1 else 0 end) as tags_scheduled_call,
         sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
         sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201,
         sum(case when tg.tag = 'fintech_rfi' then 1 else 0 end) as tags_fintech_rfi,
@@ -919,6 +920,7 @@ select
     iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
     iff(tg.tags_smb = 0, false, true) as has_smb_tag,
     iff(tg.tags_l1_voice_mail = 0, false, true) as has_l1_voice_mail_tag,
+    iff(tg.tags_scheduled_call = 0, false, true) as has_scheduled_call_tag,
     iff(tg.tags_cx_transfer_to_another_pod = 0, false, true) as has_cx_transfer_to_another_pod_tag,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,

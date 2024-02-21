@@ -14,6 +14,7 @@ select
 
     -- Strings
     eval.agent,
+    eval.user_status,
     eval.support_team_lead,
     eval.pod_affiliation,
     eval.team_leader,

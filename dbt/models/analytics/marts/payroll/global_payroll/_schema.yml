@@ -236,37 +236,55 @@ models:
       
       Table storing active global payroll contracts in day granularity.
     columns:
-      - name: _surrogate_key
+      - name: unique_key
         description: Surrogate key generated with the fields "activity_date" and "contract_oid"
         tests:
           - not_null
           - unique
 
-      - name: activity_date
-        description: Date of active GP contracts in the format 'YYYY-MM-DD'
-
-      - name: employment_id
-        description: Employment ID of the contract
-
       - name: contract_oid
-        description: Contract OID
-
-      - name: payroll_legal_entity_id
-        description: Entity ID of the contract
-        tests:
-          - not_null
+        description: |
+          {{ doc("fact_gp_employments_activity__contract_oid") }}
 
       - name: contractor_profile_id
-        description: FK ID for profile models. It is the ID of the GP contractor in profile models
+        description: |
+          {{ doc("fact_gp_employments_activity__contractor_profile_id") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("fact_gp_employments_activity__employment_id") }}
 
       - name: gp_contract_id
-        description: GP contract ID
+        description: |
+          {{ doc("fact_gp_employments_activity__gp_contract_id") }}
 
       - name: organization_id
-        description: Client ID
+        description: |
+          {{ doc("fact_gp_employments_activity__organization_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_gp_employments_activity__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_gp_employments_activity__payroll_legal_entity_id") }}
+
+      - name: is_parallel_payroll
+        description: |
+          {{ doc("fact_gp_employments_activity__is_parallel_payroll") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_gp_employments_activity__payroll_event_type") }}
+
+      - name: activity_date
+        description: |
+          {{ doc("fact_gp_employments_activity__activity_date") }}
 
       - name: start_effective_date
-        description: GP Employees` start date
+        description: |
+          {{ doc("fact_gp_employments_activity__start_effective_date") }}
 
   - name: fact_gp_offcycle_payroll_requests
     description: |

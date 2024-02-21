@@ -433,20 +433,20 @@ explore: eor_contracts {
   join: eor_employee_onboarding_flows {
     from: fact_eor_employee_onboarding_flows
     type: left_outer
-    relationship: one_to_many
+    relationship: one_to_one
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_onboarding_flows.eor_contract_id} ;;
   }
   join: eor_employee_onboarding_funnel_and_cohorts {
     from: eor_employee_onboarding_funnel_and_cohorts
     type: left_outer
     relationship: one_to_one
-    sql_on: ${eor_employee_onboarding_funnel_and_cohorts.onboarding_id} = ${eor_employee_onboarding_flows.onboarding_id} ;;
+    sql_on: ${eor_employee_onboarding_funnel_and_cohorts.onboarding_id} = ${eor_contracts_base.onboarding_onboarding_id} ;;
   }
   join: eor_employee_onboarding_logs {
     from: fact_eor_employee_onboarding_logs
     type: left_outer
-    relationship: many_to_one
-    sql_on: ${eor_employee_onboarding_logs.onboarding_flow_id} = ${eor_employee_onboarding_flows.onboarding_id} ;;
+    relationship: one_to_many
+    sql_on: ${eor_employee_onboarding_logs.onboarding_flow_id} = ${eor_contracts_base.onboarding_onboarding_id} ;;
   }
   join: eor_employee_onboarding_escalations {
     from: eor_employee_onboarding_escalations

@@ -532,7 +532,7 @@ explore: mobility_tickets_over_time_by_type {
     sql_where: ${mobility_tickets_over_time_by_type.type} = 'jira';;
     fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_summary, fact_jira_issues.issue_type,
       fact_jira_issues.issue_description, fact_jira_issues.all_countries, fact_jira_issues.gm_country , fact_jira_issues.gm_contract_id ,
-      fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_day_date]
+      fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_at_date]
   }
 }
 
@@ -982,7 +982,7 @@ explore:  deel_mobility_visa_applicants {
       sql_where: ${all_mobility_tickets.type} = 'jira';;
       fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_summary, fact_jira_issues.issue_type,
         fact_jira_issues.issue_description, fact_jira_issues.all_countries, fact_jira_issues.gm_country , fact_jira_issues.gm_contract_id ,
-        fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_day_date,
+        fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_at_date,
         fact_jira_issues.global_mobility_ticket_category, fact_jira_issues.issue_project_key]
     }
 }

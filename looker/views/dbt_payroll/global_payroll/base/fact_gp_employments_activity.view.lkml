@@ -14,12 +14,12 @@ view: fact_gp_employments_activity {
 #---DIMENSIONS---#
 ##################
 
-  dimension: _surrogate_key {
+  dimension: unique_key {
     group_label: "ID"
     hidden: yes
     description: "PK. It is a random string"
     type: string
-    sql: ${TABLE}."_SURROGATE_KEY" ;;
+    sql: ${TABLE}."UNIQUE_KEY" ;;
   }
 
   dimension_group: activity_date {

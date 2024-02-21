@@ -213,7 +213,7 @@ class ZendeskApiOperator(BaseOperator):
             select
                 to_varchar(ifnull(dateadd(h, -3, max(created_at)), '2010-01-01'),
                 'yyyy-mm-dd hh:mm:ss')
-            from {target_db}.dbt_zendesk.{self.AUDIT_TABLE_NAME};
+            from {target_db}.dbt_api_zendesk.{self.AUDIT_TABLE_NAME};
         """
         with snowflake_connection() as con:
             max_date = con.cursor().execute(qry).fetchone()[0]

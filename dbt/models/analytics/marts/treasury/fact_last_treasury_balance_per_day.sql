@@ -52,4 +52,3 @@ select
 
 from
     {{ ref('stg_deel_treasury__date_balances') }}
-where balance is not null

@@ -8,6 +8,7 @@ with users as (
     select
         u.user_id,
         concat(u.name, ' ', u.last_name) as full_name,
+        u.status as user_status,
         zdu.support_team_lead,
         zdu.pod_affiliation,
         zdu.user_age as agent_age,
@@ -27,6 +28,7 @@ final as (
         pe.jira_issue_key_id,
         pe.agent_id,
         u1.full_name as agent,
+        u1.user_status,
         u1.support_team_lead,
         u1.pod_affiliation,
         u1.agent_age,
@@ -111,6 +113,7 @@ select
 
     -- Strings
     agent,
+    user_status,
     support_team_lead,
     pod_affiliation,
     team_leader,

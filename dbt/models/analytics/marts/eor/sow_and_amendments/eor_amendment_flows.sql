@@ -69,6 +69,7 @@ with final as (
         amendment_ea_sent_signed_by_employee_timestamp,
         amendment_rejected_by_deel_timestamp,
         amendment_cancelled_by_client_timestamp,
+        amendment_ea_countersigned_by_deel_timestamp,
 
         --semi structured data
         machine_instance,

@@ -39,7 +39,10 @@ message - The message to be sent to the channel. If you have a long or multiline
 
 query_path - the query path of the query to be executed which we expect to be in the alert_queries folder. 
 
-## optional fields
+### optional fields
 We currently have one optional field in the config
 
 dbt_command - a dbt command to be run before the alert is executed.
+
+
+Once you merge your diff, go to [airflow UI](https://ff1f63a2-184a-4492-af7d-628733b5b544-vpce.c17.eu-west-1.airflow.amazonaws.com/home) and turn on the dag (You must turn on VPN and log in to AWS to access this). If you do not have access to airflow UI, ask for an account to be created for you in #ask-it channel, but in the meantime, ask reach out to Data Platform team to turn it on for you.

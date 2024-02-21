@@ -772,7 +772,7 @@ view: salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
+    fields: [opportunity_name, opportunity_created_date, first_demo_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
   }
 
 

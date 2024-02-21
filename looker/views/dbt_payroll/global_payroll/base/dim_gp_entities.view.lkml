@@ -173,6 +173,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."HAS_CUSTOMER_DELIVERABLE_DOCUMENT" ;;
   }
 
+  dimension: has_funding_request_g2n_enabled {
+    group_label: "GP Features"
+    description: "Yes if entity has enabled new way of calculation liabilities"
+    type: yesno
+    sql: ${TABLE}."HAS_FUNDING_REQUEST_G2N_ENABLED" ;;
+  }
+
   dimension: number_chart_account {
     hidden: no
     label: "Chart of Account"
@@ -298,6 +305,22 @@ view: dim_gp_entities {
       year
     ]
     sql: CAST(${TABLE}."GP_CUSTOMER_DELIVERABLES_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: funding_request_g2n_feature_enabled_at {
+    group_label: "Feature Date Fields"
+    description: "Time when legal entity enabled new way of calculation liabilities"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FUNDING_REQUEST_G2N_FEATURE_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
 

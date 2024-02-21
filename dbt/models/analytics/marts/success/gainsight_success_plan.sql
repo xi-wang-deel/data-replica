@@ -51,6 +51,7 @@ final as (
         employees_onboarded_shield,
         employees_onboarded_peo,
         employees_onboarded_usp,
+        days_onboarding_delay,
 
         -- Booleans
         is_created,
@@ -58,6 +59,7 @@ final as (
         is_due,
         is_overdue,
         is_closed,
+        is_onboarding_delayed,
 
         -- Timestamps
         start_date,

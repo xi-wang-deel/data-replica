@@ -1639,6 +1639,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__deel_countersign_ea_at") }}
 
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
+
       - name: deel_sign_sow_at
         description: |
           {{ doc("dim_eor_contracts__deel_sign_sow_at") }}
@@ -5720,6 +5724,10 @@ models:
       - name: amendment_cancelled_by_client_timestamp
         description: |
           {{ doc("eor_amendment_flows__amendment_cancelled_by_client_timestamp") }}
+
+      - name: amendment_ea_countersigned_by_deel_timestamp
+        description: |
+          {{ doc("eor_amendment_flows__amendment_ea_countersigned_by_deel_timestamp") }}
 
       - name: current_statuses_admin_platform_names
         description: |

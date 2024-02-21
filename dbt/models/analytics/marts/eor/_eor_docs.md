@@ -2081,6 +2081,10 @@ Time when the amendment was rejected by Deel
 Time when the amendment was cancelled by the client
 {% enddocs %}
 
+{% docs eor_amendment_flows__amendment_ea_countersigned_by_deel_timestamp %}
+Time when the EA was countersigned by Deel
+{% enddocs %}
+
 {% docs eor_amendment_flows__current_statuses_admin_platform_names %}
 Names of all current statuses as seen on the Admin Platform
 {% enddocs %}

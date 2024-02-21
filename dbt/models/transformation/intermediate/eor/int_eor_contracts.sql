@@ -357,6 +357,7 @@ final as (
         -- Organization Data
         org.name as organization_name,
         org.eor_early_invoice_currency,
+        org.eor_early_invoice_enabled_at,
 
         -- Country Data
         ec.employment_country,
@@ -1039,6 +1040,7 @@ select
     msa_deel_signed_at,
     msa_client_signed_at,
     step_signup_at,
+    eor_early_invoice_enabled_at,
     first_deposit_created_at,
     first_deposit_due_at,
     first_deposit_paid_at,

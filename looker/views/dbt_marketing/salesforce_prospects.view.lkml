@@ -15,6 +15,18 @@ view: salesforce_prospects {
     sql: ${TABLE}."PROSPECT_COMPANY_SIZE" ;;
   }
 
+  dimension: prospect_frontier_score {
+    group_label: "Company Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_FRONTIER_SCORE" ;;
+  }
+
+  dimension: prospect_sdr_owner {
+    group_label: "Company Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_SDR_OWNER" ;;
+  }
+
   dimension: prospect_company_size_segment {
     group_label: "Company Details"
     type: string
