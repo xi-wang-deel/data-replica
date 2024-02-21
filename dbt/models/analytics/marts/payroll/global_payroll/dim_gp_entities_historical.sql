@@ -47,9 +47,9 @@ entities_w_active_payroll_event as (
 first_payroll_cycle_by_entity as (
     select
         payroll_legal_entity_id,
-        min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at,
-        min(first_cycle_generated_end_date) as first_payroll_cycle_completed_at
-    from {{ ref('dim_gp_employments') }}
+        min(cycle_start_date) as first_payroll_cycle_generated_at,
+        min(cycle_end_date) as first_payroll_cycle_completed_at
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
     group by 1
 ),
 
