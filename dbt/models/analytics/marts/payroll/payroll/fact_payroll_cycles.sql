@@ -49,7 +49,7 @@ recurring_items as (
         sum(active_employee_recurring_items) as total_recurring_items,
         sum(amount_recurring_items) as recurring_items_amount
     from {{ ref('fact_employee_payroll_cycles') }}
-    group by 1
+    group by payroll_event_id
 ),
 
 scheduled_publish as (
@@ -262,7 +262,7 @@ final as (
             on pe.payroll_event_id = items.payroll_event_id
         left join scheduled_publish
             on pe.payroll_event_id = scheduled_publish.payroll_event_id
-        left join client_report_contracts crc
+        left join client_report_contracts as crc
             on pe.payroll_event_id = crc.payroll_event_id
 )
 
