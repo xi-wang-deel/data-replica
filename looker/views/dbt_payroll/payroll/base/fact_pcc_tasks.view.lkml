@@ -319,6 +319,12 @@ view: fact_pcc_tasks {
     description: "Task completion in PCC rate, also PCC adoption rate"
   }
 
+  measure: prm_pcc_adoption_rate{
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_in_pcc_task}/ NULLIF(${count_completed_task},0) ;;
+    description: "Task completion in PCC/ all tasks completed"
+  }
 
   measure: task_started_at {
     type: date

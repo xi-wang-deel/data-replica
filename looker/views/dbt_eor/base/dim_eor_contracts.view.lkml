@@ -4401,7 +4401,20 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."EOR_COUNTRY_START_DATE_BUFFER" ;;
   }
-
+  dimension_group: eor_early_invoice_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_EARLY_INVOICE_ENABLED_AT" ;;
+  }
 
 #}
 
