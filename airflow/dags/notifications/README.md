@@ -39,6 +39,7 @@ message - The message to be sent to the channel. If you have a long or multiline
     Everybody stay calm!
 
 ```
+If you need to mention a user in you message, write is as `<@UserID>` where UserID is the user's slack ID (Refer above to see how to get it)
 
 query_path - the query path of the query to be executed which we expect to be in the alert_queries folder. 
 
