@@ -163,7 +163,8 @@ explore: eor_contracts_base {
     view_label: "Organization Deposit Rules"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${organization_eor_deposit_rules.organization_id} = ${organization.id} ;;
+    sql_on: ${organization_eor_deposit_rules.organization_id} = ${organization.id}
+      and ${organization_eor_deposit_rules.country} = ${eor_contracts_base.employment_country} ;;
   }
 
   join: payrolls {
