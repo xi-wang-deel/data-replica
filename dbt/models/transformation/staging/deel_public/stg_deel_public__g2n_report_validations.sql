@@ -16,7 +16,7 @@ with final as (
 
         -- Strings
         category,
-        employee_name,
+        employee as employee_name,
         data_type,
         column_name,
 
