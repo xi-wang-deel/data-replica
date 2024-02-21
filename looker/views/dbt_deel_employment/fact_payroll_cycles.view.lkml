@@ -329,7 +329,7 @@ view: fact_payroll_cycles {
     label: "Has G2N contract discrepancy"
     type: yesno
     group_label: "Payroll Flags"
-    sql: iff(${TABLE}.g2n_contracts_discrepancies > 0, true, false) ;;
+    sql: ${TABLE}.g2n_contracts_discrepancies > 0 ;;
     description: "YES if the payroll cycle has contract discrepancy between client payroll report and G2N report"
   }
 
