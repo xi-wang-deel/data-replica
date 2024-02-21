@@ -33,7 +33,9 @@ with timestamps as (
         max(case when amendment_transition_step = 'REJECT' then next_status_timestamp end)
             as amendment_rejected_by_deel_timestamp,
         max(case when amendment_transition_step = 'CANCEL' then next_status_timestamp end)
-            as amendment_cancelled_by_client_timestamp
+            as amendment_cancelled_by_client_timestamp,
+        max(case when amendment_transition_step = 'EA_COUNTERSIGN' then next_status_timestamp end)
+            as amendment_ea_countersigned_by_deel_timestamp
     from {{ ref('int_eor_amendment_logs_aggregated') }}
     group by 1
 
@@ -150,6 +152,7 @@ final as (
         timestamps.amendment_ea_sent_signed_by_employee_timestamp,
         timestamps.amendment_rejected_by_deel_timestamp,
         timestamps.amendment_cancelled_by_client_timestamp,
+        timestamps.amendment_ea_countersigned_by_deel_timestamp,
 
         --semi structured data
         flows.machine_instance,

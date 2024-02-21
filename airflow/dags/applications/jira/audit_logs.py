@@ -56,7 +56,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id="jira_api",
+    dag_id="jira_api_audit_logs",
     schedule_interval=dag_params["schedule_interval"],
     tags=["api", "jira", "backfill"],
     default_args=default_args,

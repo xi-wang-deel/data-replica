@@ -16,9 +16,11 @@ view: +tmp_salesforce_activities {
   }
 
   measure: num_activity_types {
+    label: "# Activities"
     description: "The number of distinct types of activity types (e.g. Email, Call, Event) undertaken"
     type: count_distinct
     sql: ${activity_type} ;;
+    drill_fields: [activity_id, subject, activity_date, activity_category, activity_sub_category]
   }
 
   measure: num_calls {

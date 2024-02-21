@@ -273,8 +273,10 @@ view: salesforce_accounts {
     sql: ${TABLE}."NUM_CONTACTS" ;;
   }
 
-  measure: count {
-    type: count
-    drill_fields: [account_name, account_billing_country_name]
+  measure: num_accounts {
+    type: count_distinct
+    label: "# Accounts"
+    sql: ${account_id} ;;
+    drill_fields: [account_name, account_status, account_id, account_created_date]
   }
 }
