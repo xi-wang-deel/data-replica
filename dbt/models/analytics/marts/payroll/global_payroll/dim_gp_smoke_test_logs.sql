@@ -158,7 +158,7 @@ g2n_with_no_bank_details as ( -- this cte finds employees on g2n w/o bank detail
     where
         pm.payment_method_id is null
         and g2n.net_pay::string is not null
-        and g2.deleted_at is null
+        and g2.g2n_deleted_at is null
         and e.payment_method = 'DEEL'
         and date_trunc('month', pe2.cycle_start_date) = date_trunc('month', current_date)
         and e.employee_start_date <= pe2.cycle_end_date
