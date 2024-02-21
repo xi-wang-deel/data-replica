@@ -325,6 +325,10 @@ with a single user_id. This id is only used in the back-end of the app"
 "team that owns the review"
 {% enddocs %}
 
+{% docs fact_admin_csat_ratings__product_vertical %}
+"the product vertical that owns the review"
+{% enddocs %}
+
 {% docs fact_admin_csat_ratings__created_at %}
 "Date when the record was created"
 {% enddocs %}
