@@ -116,19 +116,23 @@
 - name: finance_payin_margin_high_reconciliations
   owner: Akio
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 8 * * *'
   channel: C06KMN02ZBN
   message: |
     Pay-in Margin reconciliations above 10k USD (Revenue and costs)
+    check dashboard to see full list: https://deel.cloud.looker.com/looks/6127
+
   query_path: alert_queries/finance_payin_margin_high_reconciliations.sql
 
 - name: finance_contractor_withdrawal_margin_high_reconciliations
   owner: Akio
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 8 * * *'
   channel: C06KMN02ZBN
   message: |
     Contractor Withdrawal Margin reconciliations above 10k USD
+    check dashboard to see full list: https://deel.cloud.looker.com/looks/6128
+
   query_path: alert_queries/finance_contractor_withdrawal_margin_high_reconciliations.sql
 
 - name: zd_audit_log_changes
