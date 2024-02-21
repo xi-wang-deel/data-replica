@@ -360,7 +360,7 @@ view: fact_payroll_cycles {
     type: number
     group_label: "Payroll Information"
     hidden: yes
-    sql: ${TABLE}.total_employees ;;
+    sql: ${TABLE}.g2n_total_employees ;;
     description: "G2N total employee per G2N report"
   }
 
