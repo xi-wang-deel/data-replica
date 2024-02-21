@@ -1,4 +1,4 @@
--- int_g2n_reports
+-- int_g2n_reports.sql
 
 {{
   config(
@@ -53,7 +53,7 @@ final as (
         -- Strings
 
         -- Numerics
-        g2n.total_cost as employer_cost,
+        g2n.employer_cost,
         g2n.number_of_validations,
         g2n.net_salaries,
         g2n.liabilities,
@@ -75,9 +75,9 @@ final as (
         g2n.work_cycle_start,
         g2n.work_cycle_end,
         g2n.pay_date,
-        g2n.created_at as g2n_created_at,
-        g2n.deleted_at as g2n_deleted_at,
-        g2n.updated_at as g2n_updated_at
+        g2n.g2n_created_at,
+        g2n.g2n_deleted_at,
+        g2n.g2n_updated_at
     from g2n_report as g2n
         left join count_g2n_employees as g2n_employee
             on g2n.g2n_report_id = g2n_employee.g2n_report_id
