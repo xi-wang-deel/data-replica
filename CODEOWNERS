@@ -49,6 +49,8 @@
 # All staging dbt model changes to Vitally require Trevor approval
 /dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel
 
+# All staging dbt model changes to Vitally require Trevor approval
+/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel
 
 # All dbt model changes to Core require Trevor, Elijah, or Petter's approval
 /dbt/models/transformation/intermediate/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
