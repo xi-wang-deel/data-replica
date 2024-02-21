@@ -138,7 +138,7 @@
 - name: zd_audit_log_changes
   owner: Javier Gamboa
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 6 * * *'
   channel: C06DZ6CTCDQ
   message: |
     Please find below the list of main changes in Zendesk in the last 24 hours:
@@ -156,10 +156,10 @@
 - name: jira_audit_log_changes
   owner: Javier Gamboa
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 6 * * *'
   channel: C06DZ6CTCDQ
   message: |
-    Please find below the list of main changes in Zendesk in the last 24 hours:
+    Please find below the list of main changes in JIRA in the last 24 hours:
 
     Projects
     Workflows
