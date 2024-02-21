@@ -120,6 +120,14 @@ view: +peo_contracts {
     description: "Count PEO contracts"
   }
 
+  measure: count_peo_clients {
+    type: count_distinct
+    label: "Count PEO clients"
+    sql: ${organization_id} ;;
+    drill_fields: [detail*]
+    description: "Count PEO clients"
+  }
+
 #}
 
 #########################################

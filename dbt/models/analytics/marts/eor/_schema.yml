@@ -1639,6 +1639,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__deel_countersign_ea_at") }}
 
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
+
       - name: deel_sign_sow_at
         description: |
           {{ doc("dim_eor_contracts__deel_sign_sow_at") }}

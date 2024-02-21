@@ -92,13 +92,6 @@ explore: dim_deel_employment_employments {
     sql_on: ${contract.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
 
-  join: eor {
-    from: dim_eors
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_eor_contracts.eor_id} = ${eor.eor_id} ;;
-  }
-
   join: eor_sow {
     from: fact_eor_sow
     type: left_outer

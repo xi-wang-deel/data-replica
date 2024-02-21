@@ -24,6 +24,8 @@ gross_to_net as (
         g2n.total_cost as employer_cost,
         g2n.liabilities,
         g2n.net_salaries,
+        g2n.created_at as g2n_created_at,
+        g2n.updated_at as g2n_updated_at,
         count(distinct g2ni.contract_oid) as total_employees
     from {{ ref('stg_deel_public__g2n_report_items') }} as g2ni
         left join {{ ref('stg_deel_public__g2n_report') }} as g2n
@@ -32,7 +34,7 @@ gross_to_net as (
         g2n.has_blocking_errors = false
         and g2n.deleted_at is null
         and g2ni.deleted_at is null
-    group by 1, 2, 3, 4
+    {{ dbt_utils.group_by(n=6) }}
 ),
 
 recurring_items as (
@@ -238,7 +240,9 @@ final as (
         calendar.first_payslip_published_at,
         coalesce(calendar.last_payslip_published_at, scheduled_publish.published_at) as last_payslip_published_at,
         scheduled_publish.published_at as auto_published_at,
-        scheduled_publish.created_at as auto_publish_created_at
+        scheduled_publish.created_at as auto_publish_created_at,
+        g2n.g2n_created_at,
+        g2n.g2n_updated_at
 
     from payroll_events as pe
         left join calendar

@@ -2,6 +2,9 @@ import csv
 import os
 import json
 from io import StringIO
+from datetime import datetime, timedelta
+from dateutil.parser import parse
+import logging as log
 from deel_custom_packages.utils.looker_utils import DeelLooker
 from deel_custom_packages.utils.aws_utils import prep_copy_file, S3Interface
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
@@ -44,6 +47,14 @@ class LookerRunInlineQuery(DeelLooker):
         ]
         return headers, csv_reader
 
+    def _write_csv(self, file_name, headers, data):
+        path = f"/tmp/{file_name}.csv"
+        with open(path, "w") as f:
+            writer = csv.writer(f)
+            writer.writerow(headers)
+            writer.writerows(data)
+        return path
+
     def load(self):
         """
         Stores transformed data in S3.
@@ -52,18 +63,60 @@ class LookerRunInlineQuery(DeelLooker):
         """
         headers, data = self.transform()
 
-        # Define the path to the temporary CSV file
-        path = f"/tmp/{self.file_name}.csv"
-
         # Write the transformed data to the CSV file
-        with open(path, "w") as f:
-            writer = csv.writer(f)
-            writer.writerow(headers)
-            writer.writerows(data)
+        path = self._write_csv(self.file_name, headers, data)
 
         # Prepare the S3 copy query
         qry = prep_copy_file(S3Interface(), [path], "looker_history")
         return qry
+
+    def backfill(self, start_date, end_date, batch_size=7):
+        """
+        backfills data up to 90 days in batches of 7 days.
+        the backfill will write the files a backfill folder in the staging folder.
+        This is done in order to no interfere with the normal process.
+        We need to review the S3 interface lib to make things a bit more flexible.
+        """
+        raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+        copy_sql = (
+            f"use schema {raw_db}.api; truncate table {raw_db}.api.{self.file_name}; "
+        )
+        start_date = parse(start_date)
+        end_date = parse(end_date)
+        min_start_date = datetime.utcnow() - timedelta(days=90)
+        qry = self.func_kwargs["body"]
+        s3 = S3Interface()
+        if min_start_date > start_date:
+            start_date = min_start_date
+            log.info(f"START DATE > 90 days AGO, NEW START DATE: {start_date}")
+        while end_date > start_date:
+            curr_end_date = start_date + timedelta(days=batch_size)
+            if curr_end_date > end_date:
+                curr_end_date = end_date
+            qry["filters"][
+                "history.created_date"
+            ] = f"{start_date.strftime('%Y-%m-%d')} to {curr_end_date.strftime('%Y-%m-%d')}"
+            self.func_kwargs["body"] = qry
+            log.info(f"Processing batch from {start_date} to {curr_end_date}")
+            headers, data = self.transform()
+            file_name = f"{self.file_name}_{start_date.strftime('%Y-%m-%d')}_{curr_end_date.strftime('%Y-%m-%d')}"
+            path = self._write_csv(file_name, headers, data)
+
+            # TODO: We really need a more flexible s3 lib to allow us to easily write backfill scripts.
+            s3.write(
+                file_path=path,
+                key_folder=f"staging/{self.file_name}_backfill",
+                s3_file_name=file_name + ".csv",
+            )
+            copy_sql += f"""
+
+                copy into {raw_db}.api.{self.file_name}({headers})
+                from @s3_stage/{self.file_name}_backfill/{file_name}
+                file_format = (format_name = csv_format skip_header = 1
+                    FIELD_OPTIONALLY_ENCLOSED_BY = '"');
+            """
+            start_date = curr_end_date
+        return copy_sql
 
 
 def append_delta_rows(source_table, destination_table, join_key: list):

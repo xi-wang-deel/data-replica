@@ -198,7 +198,7 @@ final as (
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
         tic.custom_ai_sentiment as ai_sentiment,
         tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
-        tic.custom_long_process as manual_long_process_category,
+        iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,

@@ -21,7 +21,10 @@ with payment_request_parts as (
         automation_result_reason,
         automation_result,
         execution_date,
-        initiated_at
+        initiated_at,
+        is_debit_confirmed,
+        debit_confirmation_data['treasuryId'] as treasury_id,
+        debit_confirmation_data['debitConfirmedAt'] as debit_confirmed_at
     from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
     -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by payment_request_id order by updated_at desc) = 1
@@ -86,6 +89,7 @@ select
     prp.method_chain_id,
     prp.assignee_user_id,
     epp.payroll_event_id,
+    prp.treasury_id,
 
     -- Strings
     prs.manual_psp,
@@ -121,6 +125,7 @@ select
     (prr.payment_request_id is not null) as is_payment_retried,
     (coalesce(prs.external_id, prp.external_id) is not null) as is_payment_executed_via_api,
     (prp.external_id is not null) as is_package_executed_via_api,
+    prp.is_debit_confirmed,
 
     -- Dates
     prs.payroll_cycle_start,
@@ -139,6 +144,7 @@ select
     prr.request_first_retried_at,
     prr.request_last_retried_at,
     prp.execution_date,
+    prp.debit_confirmed_at,
 
     -- JSON
     prs.psp_request_payload,

@@ -103,7 +103,7 @@ view: rpt_ic_eor_offboardings {
     type: number
     group_label: "Contract Dimensions"
     sql: ${TABLE}.eor_contract_id ;;
-    description: "EOR contract ID that allows to join to fact_eor_contracts table."
+    description: "EOR contract ID that allows to join to dim_eor_contracts table."
   }
 
   dimension: termination_id {
@@ -216,7 +216,7 @@ view: rpt_ic_eor_offboardings {
       year
     ]
     sql: ${TABLE}.eor_anticipated_or_realized_end_date ;;
-    description: "Termination date of EOR if empty then use last SOW end date from fact_eor_contracts"
+    description: "Termination date of EOR if empty then use last SOW end date from dim_eor_contracts"
   }
 
   dimension: request_step_reason {

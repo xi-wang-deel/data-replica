@@ -288,7 +288,15 @@
 {% enddocs %}
 
 {% docs fact_payroll_cycles__payroll_event_created_at %}
-""
+"Date when the payroll cycle (event) was created"
+{% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_created_at %}
+"Date when the G2N report was created"
+{% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_updated_at %}
+"Last date when the G2N report was updated"
 {% enddocs %}
 
 # payroll_packages
@@ -709,6 +717,15 @@ Due date of the task
 {% docs fact_pcc_tasks__task_started_at %}
 Timestamp the task was started at
 {% enddocs %}
+
+{% docs fact_pcc_tasks__action_source %}
+Source of the action, should be PCC meaning Payroll Control Center
+{% enddocs %}
+
+{% docs fact_pcc_tasks__completed_by_email %}
+Email of the user who completed the task
+{% enddocs %}
+
 
 # dim_master_country_teams
 

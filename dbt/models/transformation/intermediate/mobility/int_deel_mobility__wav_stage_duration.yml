@@ -22,7 +22,7 @@ models:
               config:
                 severity: warn
               values: ['BACKLOG', 'WAITING_ASSIGNMENT', 'WAITING_LEGAL', 'WAITING_EMPLOYEE_INFO', 'WAITING_EMPLOYEE_DOCUMENT', 'WAITING_PARTNER',
-            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED', 'CANCELLED', 'WAITING_SUBMISSION']
+                      'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED', 'CANCELLED', 'WAITING_SUBMISSION', 'REOPENED']
 
       - name: valid_from
         description: |

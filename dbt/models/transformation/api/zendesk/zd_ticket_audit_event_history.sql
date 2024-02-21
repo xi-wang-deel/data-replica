@@ -1,6 +1,6 @@
 {{ config(
     materialized = "incremental",
-    schema = "zendesk",
+    schema = "api_zendesk",
     tags = ["zendesk_api_audits"],
     unique_key = "audit_history_key",
     on_schema_change = "append_new_columns"

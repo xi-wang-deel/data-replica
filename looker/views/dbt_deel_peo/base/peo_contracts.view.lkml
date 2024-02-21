@@ -751,6 +751,58 @@ view: peo_contracts {
     description: "I9 section 1 rejection timestamp (PEO clients have the option to reject or approve an I9 if they choose to or if data is wrong)"
   }
 
+  dimension_group: activated_at {
+    type: time
+    group_label: "Activity details"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: ${TABLE}.activated_at ;;
+  }
+
+  dimension_group: deactivated_at {
+    type: time
+    group_label: "Activity details"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: ${TABLE}.deactivated_at ;;
+  }
+
+  dimension: is_active {
+    type: yesno
+    group_label: "Activity details"
+    sql: ${TABLE}.is_active ;;
+  }
+
+  dimension_group: client_activated_at {
+    type: time
+    group_label: "Activity details"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: ${TABLE}.client_activated_at ;;
+  }
+
+  dimension_group: client_deactivated_at {
+    type: time
+    group_label: "Activity details"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: ${TABLE}.client_deactivated_at ;;
+  }
+
+  dimension: is_client_active {
+    type: yesno
+    group_label: "Activity details"
+    sql: ${TABLE}.is_client_active ;;
+  }
+
 
 #}
 

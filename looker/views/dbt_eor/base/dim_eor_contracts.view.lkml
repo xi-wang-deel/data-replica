@@ -2129,6 +2129,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: onboarding_post_active_tasks {
+    type: string
+    sql: ${TABLE}.onboarding_post_active_tasks ;;
+    description: ""
+  }
+
   dimension_group: onboarding_employee_clicked_activation_link_timestamp {
     type: time
     timeframes: [
@@ -4224,7 +4230,7 @@ view: dim_eor_contracts {
     sql: ${TABLE}.eor_zip ;;
     description: "ZIP of the EOR"
   }
-  
+
   dimension_group: employee_selected_health_plan_enrolled {
     type: time
     timeframes: [
@@ -4255,6 +4261,147 @@ view: dim_eor_contracts {
     type: number
     sql: ${TABLE}."EOR_COUNTRY_INSURANCE_FEE" ;;
   }
+
+  dimension: eor_payroll_cycle_type {
+    type: number
+    group_label: "Payroll"
+    sql: ${TABLE}."EOR_PAYROLL_CYCLE_TYPE" ;;
+  }
+  dimension: eor_legal_entity_id {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_LEGAL_ENTITY_ID" ;;
+  }
+  dimension: eor_icp_id {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_ICP_ID" ;;
+  }
+  dimension: eor_icp_name {
+    type: string
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_ICP_NAME" ;;
+  }
+  dimension: eor_country_code {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_COUNTRY_CODE" ;;
+  }
+  dimension: eor_is_countersign_enabled {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_COUNTERSIGN_ENABLED" ;;
+  }
+  dimension_group: eor_auto_quote_validation_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EOR_AUTO_QUOTE_VALIDATION_ENABLED_AT" ;;
+    group_label: "EOR"
+  }
+  dimension: eor_billing_legal_entity_id {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_BILLING_LEGAL_ENTITY_ID" ;;
+  }
+  dimension: eor_billing_legal_entity_name {
+    type: string
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_BILLING_LEGAL_ENTITY_NAME" ;;
+  }
+  dimension: eor_profile_id {
+    type: string
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_PROFILE_ID" ;;
+  }
+  dimension: eor_has_health_insurance {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_HAS_HEALTH_INSURANCE" ;;
+  }
+  dimension: eor_is_affiliate {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_AFFILIATE" ;;
+  }
+  dimension: eor_is_auto_quote_validation_enabled {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_AUTO_QUOTE_VALIDATION_ENABLED" ;;
+  }
+  dimension: eor_is_countersigned_enabled {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_COUNTERSIGNED_ENABLED" ;;
+  }
+  dimension: eor_is_deel {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_DEEL" ;;
+  }
+  dimension: eor_is_enabled {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_ENABLED" ;;
+  }
+  dimension: eor_is_internal {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_IS_INTERNAL" ;;
+  }
+  dimension: eor_last_health_provider_id {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_LAST_HEALTH_PROVIDER_ID" ;;
+  }
+  dimension: eor_legal_entity_phone_number {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_LEGAL_ENTITY_PHONE_NUMBER" ;;
+  }
+  dimension: eor_legal_entity_registration_number {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_LEGAL_ENTITY_REGISTRATION_NUMBER" ;;
+  }
+  dimension: eor_legal_entity_vat_id {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_LEGAL_ENTITY_VAT_ID" ;;
+  }
+  dimension: eor_quote_currency {
+    type: string
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_QUOTE_CURRENCY" ;;
+  }
+  dimension: eor_sample_ea_file_name {
+    type: string
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_SAMPLE_EA_FILE_NAME" ;;
+  }
+  dimension: eor_signatory_position {
+    type: string
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_SIGNATORY_POSITION" ;;
+  }
+  dimension: eor_signer_name_on_sow_and_ea {
+    type: string
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_SIGNER_NAME_ON_SOW_AND_EA" ;;
+  }
+  dimension: eor_country_start_date_buffer {
+    type: number
+    group_label: "EOR"
+    sql: ${TABLE}."EOR_COUNTRY_START_DATE_BUFFER" ;;
+  }
+
 
 #}
 

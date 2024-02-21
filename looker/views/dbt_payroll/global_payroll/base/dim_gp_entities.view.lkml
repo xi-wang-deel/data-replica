@@ -17,6 +17,15 @@ view: dim_gp_entities {
     default_value: "Date"
   }
 
+  set: details {
+    fields: [
+      payroll_legal_entity_id,
+      legal_entity_name,
+      organization_id,
+      country_code
+    ]
+  }
+
 
 ##################
 #---DIMENSIONS---#
@@ -172,7 +181,8 @@ view: dim_gp_entities {
   }
 
   dimension: number_chart_account {
-    hidden: yes
+    hidden: no
+    label: "Chart of Account"
     group_label: "Entity Information"
     description: "Number of chart accounts"
     type: number
@@ -404,6 +414,6 @@ view: dim_gp_entities {
     group_label: "Count metrics"
     description: "Count of total entities"
     type: count
-    drill_fields: [legal_entity_name]
+    drill_fields: [details*]
   }
 }

@@ -119,6 +119,7 @@ view: fact_payroll_cycles {
 
   dimension: employments_w_recurring_items {
     type: number
+    group_label: "Recurring Items"
     sql: ${TABLE}.employments_w_recurring_items ;;
     description: "Number of employments in that cycle with recurring items"
   }
@@ -137,12 +138,14 @@ view: fact_payroll_cycles {
 
   dimension: total_recurring_items {
     type: number
+    group_label: "Recurring Items"
     sql: ${TABLE}.total_recurring_items ;;
     description: "Number of recurring items related to that payroll cycle"
   }
 
   dimension: recurring_items_amount {
     type: number
+    group_label: "Recurring Items"
     sql: ${TABLE}.recurring_items_amount ;;
     description: "Sum of value of recurring items related to that payroll cycle"
   }
@@ -764,6 +767,36 @@ view: fact_payroll_cycles {
     sql: ${TABLE}.auto_publish_created_at ;;
     description: "Timestamp for when the auto publish action was created for the payslip on entity + cycle level"
     group_label: "Auto-Publish Timestamps"
+  }
+
+  dimension_group: g2n_created {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.g2n_created_at ;;
+    description: "Date when the G2N report was created"
+    group_label: "G2N Timestamps"
+  }
+
+  dimension_group: g2n_updated_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.g2n_updated_at ;;
+    description: "Last date when the G2N report was updated"
+    group_label: "G2N Timestamps"
   }
 
 #}
