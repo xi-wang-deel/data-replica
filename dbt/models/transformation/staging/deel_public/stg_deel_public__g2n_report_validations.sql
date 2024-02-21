@@ -9,14 +9,14 @@
 with final as (
     select
         -- IDs
-        id::string as g2n_report_validation_id,
-        g2n_report_id::string as g2n_report_id,
-        oid::string as contract_oid,
-        contract_id::string as contract_id,
+        id as g2n_report_validation_id,
+        g2n_report_id,
+        oid as contract_oid,
+        contract_id,
 
         -- Strings
         category,
-        employeeemployee_name,
+        employee_name,
         data_type,
         column_name,
 
