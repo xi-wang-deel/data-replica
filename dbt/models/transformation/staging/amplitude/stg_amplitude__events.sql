@@ -25,6 +25,7 @@ final as (
         user_properties['EMPLOYEE'] as employee_profile_id,
         user_properties['DIRECT_EMPLOYEE'] as direct_employee_profile_id,
         user_properties['HRIS_DIRECT_EMPLOYEE'] as hris_employee_profile_id,
+        user_properties['PEO_EMPLOYEE'] as peo_employee_profile_id,
         -- remove the @ from the user_id, casting to int from varchar
         -- replace(user_id, '@', '') as user_id,
         user_id,

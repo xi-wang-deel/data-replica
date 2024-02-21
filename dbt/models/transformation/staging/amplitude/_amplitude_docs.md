@@ -57,6 +57,7 @@ The type of account the user is on:
 - HRIS_DIRECT_EMPLOYEE
 - ICP
 - TAX_ADVISOR
+- PEO_EMPLOYEE
 {% enddocs %}
 
 {% docs stg_amplitude_events__event_category %}
