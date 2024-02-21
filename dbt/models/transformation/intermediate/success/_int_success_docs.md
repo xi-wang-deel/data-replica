@@ -437,19 +437,3 @@ Unique ID of either task of note.
 {% docs int_vitally_objects__type %}
 Type of object, including notes and tasks.
 {% enddocs %}
-
-
-
-
-
-
-
-
-
-
-
-
-
-{% docs int_vitally_churn_reasons__vitally_churn_reasons_id %}
-Surrogate key representing and organization during a churn month.
-{% enddocs %}
