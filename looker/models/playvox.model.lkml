@@ -6,8 +6,11 @@ include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
 include: "../views/dbt_zendesk/base/users.view.lkml"
 include: "../views/dbt_zendesk/base/groups.view.lkml"
 include: "../views/dbt_zendesk/base/voice_calls_metrics.view.lkml"
+include: "../views/dbt_zendesk/refined/+voice_calls_metrics.view.lkml"
 include: "../views/dbt_zendesk/base/tickets_history_fact.view.lkml"
+include: "../views/dbt_zendesk/refined/+tickets_history_fact.view.lkml"
 include: "../views/dbt_zendesk/base/tickets_field_history.view.lkml"
+include: "../views/dbt_zendesk/refined/+tickets_field_history.view.lkml"
 include: "../views/dbt_playvox/base/playvox_deel__evaluations.view.lkml"
 include: "../views/dbt_playvox/base/playvox_deel__questions.view.lkml"
 include: "../views/dbt_playvox/base/playvox_deel__sections.view.lkml"
@@ -70,7 +73,7 @@ explore: playvox_evaluations {
    from: users
    relationship: many_to_one
    sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
-  fields: [assignee.support_agent_name, assignee.pod_affiliation, assignee.support_team]
+  fields: [assignee.name, assignee.pod_affiliation, assignee.support_team]
  }
 
  join: tickets_history_fact {

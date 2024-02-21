@@ -3,7 +3,24 @@ include: "tickets.view.lkml"
 view: tickets{
   sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets ;;
 
-  ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/tickets
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/21;;
+## Updated date:12/14/24;;
+## Description:' 'Tickets base table;;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: id {
     primary_key: yes
@@ -519,6 +536,12 @@ view: tickets{
     description: "Is true if agent requester wait time was breached at least once."
   }
 
+  dimension: is_periodic_update_time_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_periodic_update_time_sla_breached ;;
+    description: "Is true if periodic update time SLA was breached at least once."
+  }
+
   dimension: is_first_reply_sla_breached {
     type: yesno
     sql: ${TABLE}.is_first_reply_sla_breached ;;
@@ -542,6 +565,13 @@ view: tickets{
     type: number
     hidden: yes
     sql: ${TABLE}.total_minutes_requester_wait_time ;;
+    description: "Total Minutes Time spent in SLA Response."
+  }
+
+  dimension: total_minutes_periodic_update_time {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.total_minutes_periodic_update_time ;;
     description: "Total Minutes Time spent in SLA Response."
   }
 
@@ -588,6 +618,22 @@ view: tickets{
     ]
     sql: ${TABLE}.requester_wait_time_breached_at ;;
     description: "Requester Wait Time SLA breach Timestamp"
+  }
+
+  dimension_group: periodic_update_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.periodic_update_time_breached_at ;;
+    description: "Periodic Wait Time SLA breach Timestamp"
   }
 
   dimension_group: first_reply_time_breached_at {
@@ -644,6 +690,12 @@ view: tickets{
     type: string
     sql: ${TABLE}.next_reply_time_sla_name ;;
     description: "SLA Name assigned to Next Reply Time metric"
+  }
+
+  dimension: periodic_update_time_sla_name {
+    type: string
+    sql: ${TABLE}.periodic_update_time_sla_name ;;
+    description: "SLA Name assigned to Periodic Update Time metric"
   }
 
   dimension_group: first_status_update_after_breach_at {
@@ -1311,7 +1363,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Payment (Isaac) tickets"
     type: yesno
-    sql: ${TABLE}."IS_ISAAC" = 1 ;;
+    sql: ${TABLE}."IS_ISAAC" >= 1 ;;
     description: "Tickets handled by Isaac Team(Payment) in ZD. True if tickets have the following tags: 'assigned_to_isaac'"
   }
 
@@ -1319,7 +1371,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is People (Layla) tickets"
     type: yesno
-    sql: ${TABLE}."IS_LAYLA" = 1 and ${TABLE}.is_client_pod = 0;;
+    sql: ${TABLE}."IS_LAYLA" >= 1 and ${TABLE}.is_client_pod = 0;;
     description: "Tickets handled by Layla Team(People) in ZD. True if tickets have the following tags: 'assigned_to_layla' and do not have 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
   }
 
@@ -1327,7 +1379,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Client POD tickets"
     type: yesno
-    sql: ${TABLE}.is_client_pod = 1   ;;
+    sql: ${TABLE}.is_client_pod >= 1   ;;
     description: "Tickets handled by Client POD in ZD. True if tickets have the following tags: 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'or any 'client_phone_support_ticket"
   }
 
@@ -1335,7 +1387,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Core POD tickets"
     type: yesno
-    sql: ${TABLE}.is_core_pod = 1   ;;
+    sql: ${TABLE}.is_core_pod >= 1   ;;
     description: "Tickets handled by Core POD in ZD. True if tickets have the following tags: 'cx_core_team'"
   }
 
@@ -1343,7 +1395,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Country POD tickets"
     type: yesno
-    sql: ${TABLE}.is_country_pod = 1   ;;
+    sql: ${TABLE}.is_country_pod >= 1   ;;
     description: "Tickets handled by Country POD in ZD. True if tickets have the following tags: 'cx_country_team', 'cx_country_team_l2'"
   }
 
@@ -1351,7 +1403,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is R&C POD tickets"
     type: yesno
-    sql: ${TABLE}.is_reviews_pod = 1   ;;
+    sql: ${TABLE}.is_reviews_pod >= 1   ;;
     description: "Tickets handled by Reviews & Complaints POD in ZD. True if tickets have the following tags: 'reviews_ticket'"
   }
 
@@ -1852,6 +1904,13 @@ view: tickets{
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_PAYROLL" >= 1 ;;
     description: "Tickets Escalated by CX to Payroll Managers. These tags are considered as a CX Escalation to Payroll: 'escalated_to_payroll', 'l2_escalated_to_payroll'"
+  }
+
+  dimension: is_cx_escalated_to_techops {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_TECHOPS" >= 1 ;;
+    description: "Tickets Escalated by CX to TechOps . These tags are considered as a CX Escalation to Techops: 'escalated_to_techops'"
   }
 
   dimension: is_cx_escalated_to_jira {
@@ -2662,6 +2721,22 @@ view: tickets{
     description: "Is true if ticket has any of the autoclosed tags ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed')."
   }
 
+  dimension: has_ai_sentiment_tag {
+    group_label: "Tags"
+    label: "Has AI-Sentiment Tag?"
+    type: yesno
+    sql: ${TABLE}.has_ai_sentiment_tag ;;
+    description: "Is true if ticket has the tag: 'ai-sentiment'. Business Owner: Albert Luque"
+  }
+
+  dimension: has_negative_sentiment_tag {
+    group_label: "Tags"
+    label: "Has AI Negative Sentiment Tag?"
+    type: yesno
+    sql: ${TABLE}.has_negative_sentiment_tag ;;
+    description: "Is true if ticket has the tag: 'negative_sentiment'. Business Owner: Albert Luque"
+  }
+
   dimension: has_smb_pooled_scale_tag {
     group_label: "Tags"
     label: "Has smb_-_pooled_scale Tag?"
@@ -2763,4 +2838,7 @@ view: tickets{
     sql: ${TABLE}.requester_previous_ticket_recipient ;;
     description: "Indicates the Requesters' previous Ticket Recipient"
   }
+
+#}
+
 }

@@ -1,10 +1,386 @@
 include: "/looker/views/dbt_zendesk/base/tickets.view.lkml"
 view: +tickets {
 
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/21;;
+## Updated date:12/14/24;;
+## Description:' 'Tickets extended table;;
+
+#}
+
+##################
+#---SETS.     ---#
+##################
+
+#{
+
+
+  set: dts_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, agent_filling_ticket_name, custom_was_screen_sharing_used, custom_is_the_relevant_information_available_in_open_deel, custom_would_you_suggest_adding_it_in_open_deel, custom_agent_feedback]
+  }
+
+  set: hygiene_detail {
+    fields: [ticket_link , created_date, status, via_channel, agent_assigned_atm_incident_raised, team_assigned_atm_incident_raised, pod_agent_assigned_atm_incident_raised, incident_type, reason_for_incident_and_action, incident_comment, tag_l1_incident_at_time , tag_l1_incident_reviewed_at_time, avg_minutes_incident_to_review]
+  }
+
+  set: breached_at_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time, requester_wait_time_breached_at_time,  periodic_update_time_breached_at_time]
+  }
+
+  set: sla_resolution_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_resolution_sla, count_responses_resolution_sla_breached, pct_resolution_sla_responses_breached ]
+  }
+
+  set: sla_requester_wait_time_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_requester_wait_time_sla, count_responses_requester_wait_time_sla_breached, pct_requester_wait_time_sla_responses_breached, are_hours_between_ticket_breached_and_following_status_update_less_24, are_hours_between_ticket_breached_and_following_comment_less_24 ]
+  }
+
+  set: sla_periodic_update_time_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_periodic_update_time_sla, count_responses_periodic_update_time_sla_breached, pct_periodic_update_time_sla_responses_breached]
+  }
+
+  set: sla_first_reply_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_first_reply_sla, count_responses_first_reply_sla_breached, pct_first_reply_sla_responses_breached ]
+  }
+
+  set: sla_next_reply_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
+  }
+
+  set: autoclosed_detail {
+    fields: [ticket_link , requester.email, recipient, created_time, has_autoclosed_tag, requester_previous_ticket_id, requester_previous_ticket_created_at_time, requester_previous_ticket_has_autoclosed_tag, requester_previous_ticket_recipient, hours_between_ticket_created_and_previous_autoclosed]
+  }
+
+
+  set: tickets_view_pure_set {
+    fields: [created_date, created_month, priority, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
+      is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+      group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
+      last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
+      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+      first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
+      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month, is_client_pod, is_norah, weeks_csat_cohort_week_number
+
+    ]
+  }
+
+  set: detail {
+    fields: [
+      id,
+      forum_topics.name,
+      forum_topics.id,
+      brands.name,
+      brands.id,
+      groups.name,
+      groups.id,
+      organizations.name,
+      organizations.id,
+      tickets_comment.count,
+      tickets_field_history.count,
+      tickets_tag.count,
+      tickets_tag_history.count
+    ]
+  }
+
+  set: ticket_detail {
+    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
+  }
+
+  set: HRX_ticket_detail {
+    fields: [
+      ticket_link,
+      standardised_custom_employee_country,
+      priority,
+      created_time,
+      requester.name,
+      assignee.name,
+      groups.name,
+      status,
+      times_reopened,
+      number_of_comments,
+      hours_since_last_agent_comment,
+      hours_since_last_requester_comment,
+      time_from_created_to_now_hours,
+      time_from_created_to_now_business_hours
+    ]
+  }
+
+  set: ticket_escalated_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, was_incorrectly_escalated, escalator_name  ]
+  }
+
+  set: side_ticket_escalated_detail {
+    fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_side_ticket_id, escalated_side_ticket_status, escalated_ticket_assignee, escalated_at_raw, escalated_ticket_handoffed_to]
+  }
+
+  set: cs_aggregates {
+    fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
+    ]
+  }
+
+  set: score_detail {
+    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback, csat_resolved_question_answer, csat_reconnect_question_answer ]
+  }
+
+  set: response_detail {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
+      hours_minutes_seconds_to_solve,
+      p90_hours_to_solve_excluding_pending_and_partial_inbetween_solved
+
+    ]
+  }
+
+  set: response_detail2 {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      tickets_first_ever_assignee.first_ever_assignee_id,
+      tickets_first_ever_assignee.first_ever_assignee_name,
+      groups.name,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
+      hours_minutes_seconds_to_solve,
+      is_chats_frt_breach_higher_2m,
+      is_email_frt_breach_higher_8hs
+    ]
+  }
+
+  set: response_detail3 {
+    fields: [
+      ticket_link,
+      via_channel,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
+      hours_minutes_seconds_to_solve,
+      minutes_to_solve,
+      tickets_history_fact.total_number_of_distinct_assignees,
+      minutes_to_fintech_first_response
+
+    ]
+  }
+
+  set: response_detail4 {
+    fields: [
+      ticket_link,
+      via_channel,
+      minutes_seconds_to_first_response,
+      hours_to_first_status_update,
+
+    ]
+  }
+
+  set: csm_response_detail {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      csm_minutes_seconds_to_first_response
+    ]
+  }
+
+  set: l2_csat_score {
+    fields: [
+      ticket_link,created_date, status, via_channel, requester.name, subject, assignee.name, groups.name,
+      l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
+    ]
+  }
+
+  #}
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+
+
+  dimension: hrx_daily_tasks_is_high_time {
+    type: yesno
+    sql: case
+            when ${status} in ('open', 'new') and ${ex_first_response_raw} is null then ${time_from_created_to_now_business_hours} > 24
+            when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is null then ${time_from_created_to_now_business_hours} > 48
+            when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is not null then ${time_from_created_to_now_business_hours} > 120
+        end ;;
+    group_label: "HRX dimensions"
+    description: "Flag - is high time reached:
+    - if not responded for over 24h
+    - if responded but not first resolved for over 48h
+    - if responded and firts resolved but still acitonable for over 5 days"
+  }
+
+
+  dimension: hrx_daily_tasks_is_aged_or_expired {
+    type: yesno
+    sql: ${time_from_created_to_now_hours} > 14 * 24 and ${status} in ('open', 'new', 'hold', 'pending');;
+    group_label: "HRX dimensions"
+    description: "Custom Filter to captura tickets that are aged or expired - created over 14 days ago."
+  }
+
+  dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
+    type: yesno
+    sql: case
+          when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
+          else true
+          end ;;
+    description: "Requester: Anilcan, exclude following custom root causes prior 14th November 2022:
+    eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
+    eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
+    eor__managing_existing_contract__payslip__item_clarification"
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_ticket_created {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
+
+  dimension: dynamic_timeframe_ticket_solved {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${solved_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${solved_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${solved_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${solved_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - solved_at."
+  }
+
+
+  dimension: dynamic_timeframe_created {
+    group_label: "HRX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
+
+  dimension: dynamic_timeframe_updated {
+    group_label: "HRX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${updated_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${updated_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${updated_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${updated_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - updated date."
+  }
+
+  dimension: dynamic_timeframe_resolved {
+    group_label: "HRX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${ex_resolution_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${ex_resolution_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${ex_resolution_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${ex_resolution_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - resolution date."
+  }
+
+  parameter: name_select {
+    type: string
+  }
+
   dimension: sample_trigger {
     sql: random();;
     description: "Custom Randomizer to get a sample of tickets"
   }
+
+  ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
+  dimension: months_since_user_created{
+    type: number
+    sql: datediff(month, ${enduser_profile.created_date}, ${created_date})  ;;
+  }
+
+
+  parameter: cohort_value_type {
+    group_label: "Parameters"
+    type: unquoted
+    allowed_value: { label: "Active Contractors" value: "contractors"}
+    allowed_value: {label: "Active Clients" value: "clients"}
+    allowed_value: {label: "Active EOR Employees" value: "eor_contracts"}
+
+  }
+
+  measure: cohort_field_denom {
+    group_label: "Parameter Fields"
+    label_from_parameter: cohort_value_type
+    type: number
+    sql:  {% if cohort_value_type._parameter_value == 'contractors' %}
+            ${zendesk_support_deel__tickets_support_rate.overall_contractors_active}
+          {% elsif cohort_value_type._parameter_value == 'clients' %}
+            ${zendesk_support_deel__tickets_support_rate.overall_clients_active}
+          {% elsif cohort_value_type._parameter_value == 'eor_contracts' %}
+            ${zendesk_support_deel__tickets_support_rate.overall_eor_contracts}
+          {% else %}
+            NULL
+          {% endif %} ;;
+    value_format: "0"
+  }
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   # Customize: Configure your ticket priority settings
   dimension: priority{
@@ -70,21 +446,6 @@ view: +tickets {
     description: "Custom Filter to capture tickets coming from Binance Form, ticket has a binance tag or requester has a binance email"
   }
 
-  # Customize: Define what makes a ticket created and escalated the same day
- #dimension: is_created_escalated_same_day {
- #  type: yesno
- #  hidden:  yes
- #  sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) then true end ;;
- #  description: "Custom Filter to capture tickets created & escalated the same day"
- #}
-
- #dimension: is_created_escalated_or_solved_same_day {
- #  type: yesno
- #  hidden:  yes
- #  sql: case when ((date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date)) or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
- #  description: "Custom Filter to capture tickets created & escalated the same day or created & solved the same day"
- #}
-
   # Customize: Define your subject category buckets
   dimension: subject_category {
     sql: CASE
@@ -130,14 +491,6 @@ view: +tickets {
       ;;
     description: "Custom calculation to get the time between current date & last status update"
   }
-
-  measure: days_since_last_updated {
-    type: number
-    sql: datediff(hour, max(${last_updated_time}), current_timestamp())/24;;
-    value_format: "0.0"
-    description: "Custom calculation to get the time between current date & last status update"
-  }
-
 
   dimension: hs_since_handoff{
     type: number
@@ -247,70 +600,6 @@ view: +tickets {
     description: "True if less than 24hs between ticket TPT breached and following Comment."
   }
 
-  measure: average_hours_between_ticket_breached_and_following_status_update {
-    group_label: "Status Update after TPT Breach"
-    label: "Average Hs between Ticket TPT Breached & Following Status Update"
-    type: average
-    sql: ${hours_between_ticket_breached_and_following_status_update} ;;
-    value_format_name: duration_hours
-    drill_fields: [sla_requester_wait_time_detail*]
-    description: "Total hs between ticket TPT breached and following status update."
-  }
-
-  measure: count_status_updated_after_breach_within_24hs {
-    group_label: "Status Update after TPT Breach"
-    label: "Count TPT SLAs with status Update after breach within 24hs"
-    type: count_distinct
-    sql: case
-            when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${id}
-         end ;;
-    filters: [are_hours_between_ticket_breached_and_following_status_update_less_24: "Yes"]
-    drill_fields: [sla_requester_wait_time_detail*]
-    description: "Count TPT SLAs with status Update after breach within 24hs"
-  }
-
-  measure: pct_status_updated_after_breach_within_24hs {
-    group_label: "Status Update after TPT Breach"
-    label: "% TPT SLAs with status Update after breach within 24hs"
-    type: number
-    sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
-    drill_fields: [sla_requester_wait_time_detail*]
-    value_format_name: percent_1
-    description: "Percentage TPT SLAs with status Update after breach within 24hs"
-  }
-
-  measure: average_hours_between_ticket_breached_and_following_comment {
-    group_label: "Comment after TPT Breach"
-    label: "Average Hs between Ticket TPT Breached & Following Comment"
-    type: average
-    sql: ${hours_between_ticket_breached_and_following_comment} ;;
-    value_format_name: duration_hours
-    drill_fields: [sla_requester_wait_time_detail*]
-    description: "Total hs between ticket TPT breached and following Comment."
-  }
-
-  measure: count_comment_after_breach_within_24hs {
-    group_label: "Comment after TPT Breach"
-    label: "Count TPT SLAs with Comment after breach within 24hs"
-    type: count_distinct
-    sql: case
-            when ${are_hours_between_ticket_breached_and_following_comment_less_24} = 'Yes' then ${id}
-         end ;;
-    filters: [are_hours_between_ticket_breached_and_following_comment_less_24: "Yes"]
-    drill_fields: [sla_requester_wait_time_detail*]
-    description: "Count TPT SLAs with Comment after breach within 24hs"
-  }
-
-  measure: pct_comment_after_breach_within_24hs {
-    group_label: "Comment after TPT Breach"
-    label: "% TPT SLAs with Comment after breach within 24hs"
-    type: number
-    sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
-    drill_fields: [sla_requester_wait_time_detail*]
-    value_format_name: percent_1
-    description: "Percentage TPT SLAs with Comment after breach within 24hs"
-  }
-
 
   #### CUSTOM ABSORPTION DIMENSIONS ####
 
@@ -341,72 +630,6 @@ view: +tickets {
                   Business Owner: Hamdy Mohamed."
   }
 
-  measure: count_absorbed{
-    group_label: "Ops measures"
-    label: "Count Absorbed"
-    type: count_distinct
-    filters: {
-      field: is_absorbed
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets that are considered L1 or L2 absorbed
-                  Business Owner: Hamdy Mohamed."
-  }
-
-  measure: count_l1_absorbed{
-    group_label: "Ops measures"
-    label: "Count L1 Absorbed"
-    type: count_distinct
-    filters: {
-      field: is_l1_absorbed
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets that are considered L1 absorbed
-                  Business Owner: Hamdy Mohamed."
-  }
-
-  measure: count_l2_absorbed{
-    group_label: "Ops measures"
-    label: "Count L2 Absorbed"
-    type: count_distinct
-    filters: {
-      field: is_l2_absorbed
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets that are considered L2 absorbed
-                  Business Owner: Hamdy Mohamed."
-  }
-
-  measure: pct_l1_absorbed {
-    group_label: "Ops measures"
-    label: "% L1 Absorbed"
-    type: number
-    sql: ${count_l1_absorbed} / nullif(${count_absorbed}, 0) ;;
-    value_format_name: percent_1
-    drill_fields: [ticket_detail*]
-    description: "Percentage of tickets L1 absorbed
-                  Business Owner: Hamdy Mohamed."
-  }
-
-  measure: pct_l2_absorbed {
-    group_label: "Ops measures"
-    label: "% L2 Absorbed"
-    type: number
-    sql: ${count_l2_absorbed} / nullif(${count_absorbed}, 0) ;;
-    value_format_name: percent_1
-    drill_fields: [ticket_detail*]
-    description: "Percentage of tickets L2 absorbed
-                  Business Owner: Hamdy Mohamed."
-  }
-
-#### CUSTOM DIMENSIONS ####
-
   dimension: status_description_ordered {
     type: string
     sql: case
@@ -432,21 +655,6 @@ view: +tickets {
     sql: datediff(minute, ${last_requester_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
     description: "Hs between Requester Comment and current timestamp"
-  }
-
-  measure: median_times_reopened {
-    type: number
-    sql: median(${times_reopened}) ;;
-    drill_fields: [ticket_detail*]
-    description: "Median times a Ticket was reopened."
-  }
-
-  measure: avg_times_reopened {
-    type: average
-    value_format: "0.00"
-    sql: ${times_reopened} ;;
-    drill_fields: [ticket_detail*]
-    description: "Average times a Ticket was reopened."
   }
 
   #### TIME TO X fields ####
@@ -499,26 +707,6 @@ view: +tickets {
     sql: (1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
     group_label: "Processing times"
     description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
-  }
-
-  measure: avg_fintech_hs_to_first_response {
-    type: average
-    value_format: "[hh]:mm:ss"
-    group_label: "Time to Response [hs]"
-    label: "Average Fintech hs to Reponse after CX escalation"
-    sql: ${minutes_to_fintech_first_response};;
-    drill_fields: [response_detail3*]
-    description: "Average Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
-  }
-
-  measure: median_fintech_hs_to_first_response {
-    type: number
-    value_format: "[hh]:mm:ss"
-    group_label: "Time to Response [hs]"
-    label: "Median Fintech hs to Reponse after CX Escalation"
-    sql: median(${minutes_to_fintech_first_response});;
-    drill_fields: [response_detail3*]
-    description: "Median Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
   }
 
   dimension: hours_to_first_response {
@@ -735,114 +923,6 @@ view: +tickets {
     description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4', 'cx_core_team', 'cx_country_team', 'cx_country_team_l2', 'reviews_ticket'"
   }
 
-  measure: average_minutes_agent_work_time {
-    group_label: "CX measures"
-    type: average
-    value_format: "0.00"
-    sql: ${total_minutes_agent_work_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'Agent Work Time' SLA."
-  }
-
-  measure: average_minutes_requester_wait_time {
-    group_label: "CX measures"
-    type: average
-    value_format: "0.00"
-    sql: ${total_minutes_requester_wait_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'Requester Wait Time' SLA."
-  }
-
-  measure: average_minutes_first_reply_time {
-    group_label: "CX measures"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'First Reply Time' SLA."
-  }
-
-  measure: average_hs_first_reply_time {
-    group_label: "CX measures"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Hs to complete 'First Reply Time' SLA."
-  }
-
-  measure: average_minutes_next_reply_time {
-    group_label: "CX measures"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'Next Reply Time' SLA."
-  }
-
-  measure: average_hs_next_reply_time {
-    group_label: "CX measures"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Hs to complete 'Next Reply Time' SLA."
-  }
-
-  measure: median_minutes_agent_work_time {
-    group_label: "CX measures"
-    type: median
-    value_format: "0.00"
-    sql: ${total_minutes_agent_work_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'Agent Work Time' SLA."
-  }
-
-  measure: median_minutes_requester_wait_time {
-    group_label: "CX measures"
-    type: median
-    value_format: "0.00"
-    sql: ${total_minutes_requester_wait_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'Requester Wait Time' SLA."
-  }
-
-  measure: median_minutes_first_reply_time {
-    group_label: "CX measures"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'First Reply Time' SLA."
-  }
-
-  measure: median_hs_first_reply_time {
-    group_label: "CX measures"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Hs to complete 'First Reply Time' SLA."
-  }
-
-  measure: median_minutes_next_reply_time {
-    group_label: "CX measures"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'Next Reply Time' SLA."
-  }
-
-  measure: median_hs_next_reply_time {
-    group_label: "CX measures"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Hs to complete 'Next Reply Time' SLA."
-  }
-
   dimension: is_zd_norah_resolved {
     group_label: "CX dimensions"
     type: yesno
@@ -884,405 +964,12 @@ view: +tickets {
     description: "Total hs between escalated to L2 support and 1st solved."
   }
 
-  measure: count_cx_escalated_tickets {
-    label: "Count Cx Escalated to L2"
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_l1_to_l2
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Tickets Escalated by CX to any external team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
-  }
-
-  measure: count_l1_escalated_to_l2_support{
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: has_tag_l1_escalated_to_l2_support
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
-  }
-
-  measure: count_cx_escalated_to_any_team {
-    label: "Count L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
-    group_label: "CX measures"
-    type: count_distinct
-    filters: [is_l1_escalated_to_any_team: "Yes"]
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Tickets Escalated by CX to external teams or other CX Groups. Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')"
-  }
-
-  measure: count_escalated_from_support_tag {
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: has_tags_escalated_from_support
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with 'escalated_from_support' tag"
-  }
-
-
- #measure: count_cx_escalated_l1_to_l2 {
- #  label: "Count CX Escalated to L3"
- #  group_label: "CX measures"
- #  type: count_distinct
- #  filters: {
- #    field: is_cx_escalated_l1_to_l2
- #    value: "Yes"
- #  }
- #  sql: ${id};;
- #  drill_fields: [ticket_detail*]
- #  description: "True if any CX tickets has any escalation tag . These tickets have any of the following tags: 'escalated_to_l2_support' or any L3 Escalation tag ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')."
- #}
-
-  measure: count_cx_l2_misescalated {
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: has_tags_l2_misescalated
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'l2_misescalated'"
-  }
-
-  measure: count_tickets_with_tag_frt_is_breached{
-    group_label: "CX measures"
-    label: "Count FRT Breached - SoP v2"
-    type: count_distinct
-    filters: {
-      field: has_tags_frt_is_breached
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'frt_is_breached' & 'notify_control_1'"
-  }
-
-  measure: pct_with_tag_frt_is_breached {
-    group_label: "CX measures"
-    label: "% FRT Breached - SoP v2"
-    type: number
-    sql: ${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0) ;;
-    value_format_name: percent_1
-    drill_fields: [ticket_detail*]
-    description: "Percentage of tickets with tag 'frt_is_breached' & 'notify_control_1'"
-  }
-
-  measure: count_cx_escalated_to_fincrime {
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_to_fincrime
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'escalate_to_kyc'"
-  }
-
-  measure: count_cx_escalated_to_mobility {
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_to_mobility
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'escalated_to_mobility', 'l2_escalated_to_mobility'"
-  }
-
-  measure: count_cx_escalated_to_ex {
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_to_ex
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tags: ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility')"
-  }
-
-  measure: count_cx_escalated_to_sales {
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_to_sales
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'escalate_to_sales'"
-  }
-
-  measure: count_cx_escalated_to_payroll{
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_to_payroll
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'escalated_to_payroll'"
-  }
-
-  measure: count_tickets_sent_to_fastlane{
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: is_sent_to_fastlane
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets sent to Fastlane( have tags: 'fastlane_approved' or 'fastlane_declined'"
-  }
-
-  measure: count_cx_escalated_to_csm {
-    group_label: "CX to CSM measures"
-    type: count_distinct
-    filters: {
-      field: is_cx_escalated_to_csm
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with CSM Escalation tags ('escalate_to_csm', 'sent_to_csm')"
-  }
-
-  measure: count_tickets_with_tag_client_churn_risk {
-    group_label: "CX to CSM measures"
-    type: count_distinct
-    filters: {
-      field: has_tag_client_churn_risk
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'client_churn_risk' tag"
-  }
-
-  measure: count_tickets_with_tag_csm_to_call_client_or_request_to_call_client {
-    group_label: "CX to CSM measures"
-    type: count_distinct
-    filters: {
-      field: has_tag_csm_to_call_client_or_request_to_call_client
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'csm_to_call_client_or_request_to_call_client' tags"
-  }
-
-  measure: count_tickets_with_tag_upset_client {
-    group_label: "CX to CSM measures"
-    type: count_distinct
-    filters: {
-      field: has_tag_upset_client
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'upset_client' tag "
-  }
-
-  measure: count_norah_tickets {
-    group_label: "CX measures"
-    label: "Count Norah tickets"
-    type: count_distinct
-    filters: {
-      field: is_norah
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' tag "
-  }
-
-  measure: count_norah_escalated_tickets {
-    group_label: "CX measures"
-    label: "Count Norah tickets"
-    type: count_distinct
-    filters: {
-      field: is_norah_escalated_by_cx
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' tag  & any Escalated by CX tag ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility')"
-  }
-
-
-  measure: count_csm_emails {
-    group_label: "CX measures"
-    label: "Count CSM Emails"
-    type: count_distinct
-    filters: {
-      field: is_csm_email
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'csm_email' tag"
-  }
-
-  measure: count_csm_emails_to_norah {
-    group_label: "CX measures"
-    label: "Count CSM Emails Sent to Norah"
-    type: count_distinct
-    filters: {
-      field: is_csm_email_to_norah
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' & 'csm_email' tag"
-  }
-
-  measure: count_csm_emails_to_norah_ex {
-    group_label: "CX measures"
-    label: "Count CSM Norah Emails Sent to EX1 "
-    type: count_distinct
-    filters: {
-      field: is_csm_email_to_norah_ex1
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' & 'csm_email' tag sent to group 'Employee Experience'"
-  }
-
-  measure: count_slack_norah_tickets {
-    group_label: "CX measures"
-    label: "Count Slack Norah Tickets"
-    type: count_distinct
-    filters: {
-      field: is_slack_norah
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Tickets with 'halp' tag"
-  }
-
-  measure: count_csm_owned_tickets {
-    group_label: "CX measures"
-    label: "Count CSM Owned tickets"
-    type: count_distinct
-    filters: {
-      field: is_csm_owned
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' & 'csm_email' tag not sent to other Zendesk Groups"
-  }
-
-# measure: csm_emails_transitioned_to_ex_norah_rate {
-#   group_label: "CX measures"
-#   label: "% CSM Emails Transitioned to EX Norah"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 1.00 * ${count_csm_emails_to_norah_ex} /nullif(${count_csm_emails},0) * 100 ;;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: csm_emails_transitioned_to_norah_rate {
-#   group_label: "CX measures"
-#   label: "% CSM Emails Transitioned to Norah"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 1.00 * ${count_csm_emails_to_norah} /nullif(${count_csm_emails},0) * 100 ;;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: cx_norah_first_resolution_rate {
-#   group_label: "CX measures"
-#   label: "% Norah First Resolution Rate (not Escalated)"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 100 - (1.00 * ${count_norah_escalated_tickets} /nullif(${count_norah_tickets},0) * 100) ;;
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-  measure: cx_first_resolution_rate {
-    group_label: "CX measures"
-    label: "% First Resolution Rate (not Escalated)"
-    type: number
-    value_format: "0.00\%"
-    sql: 100 - (1.00 * ${count_cx_escalated_tickets} /nullif(${count},0) * 100) ;;
-    drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of tickets with CX escalated tag ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
-  }
-
-# measure: cx_l1_to_l2_escalation_rate {
-#   group_label: "CX measures"
-#   label: "% Tickets Escalated to L3"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 1.00 * ${count_cx_escalated_l1_to_l2} /nullif(${count},0) * 100 ;;
-#   drill_fields: [ticket_escalated_detail*]
-#   description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
-# }
-
-  measure: cx_to_any_team_escalation_rate {
-    group_label: "CX measures"
-    label: "% Tickets Escalated to any Team (CX Country Specs Or L2 External Teams)"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_cx_escalated_to_any_team} /nullif(${count},0) * 100 ;;
-    drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of tickets with tags ('escalated_to_l2_support','escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
-  }
-
-  measure: count_zd_norah_resolved {
-    group_label: "CX measures"
-    label: "Count Norah tickets resolved in ZD"
-    type: count_distinct
-    filters: {
-      field: is_zd_norah_resolved
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Norah tickets resolved in ZD"
-  }
-
-  measure: count_jira_norah_resolved {
-    group_label: "CX measures"
-    label: "Count Norah tickets resolved in JIRA"
-    type: count_distinct
-    filters: {
-      field: is_jira_norah_resolved
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Norah tickets resolved in JIRA"
-  }
-
-
-  measure: norah_zd_resolution_rate {
-    group_label: "CX measures"
-    label: "% Norah Tickets Resolved in ZD"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_zd_norah_resolved}/nullif(${count_zd_norah_resolved}+ ${count_jira_norah_resolved},0) * 100 ;;
-    drill_fields: [ticket_detail*]
+  dimension: has_ai_sentiment_and_negative_sentiment_tag{
+    group_label: "Tags"
+    label: "Has AI-Sentiment & Negative Sentiment Tags?"
+    type: yesno
+    sql: ${has_ai_sentiment_tag} = true and ${has_negative_sentiment_tag} = true;;
+    description: "True if ticket was has both tags: 'ai-sentiment' & 'negative_sentiment'."
   }
 
 ############################################################################################
@@ -1395,16 +1082,6 @@ view: +tickets {
           when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then 'internal'
           when ${TABLE}."IS_CSM_EMAIL" = 1 and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then 'client' end;;
   }
-
-  # dimension: cs_escalation_type{
-  #   type:  string
-  #   sql: case
-  #         when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" <> 'customer_success__partner_request' OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then 'OBM/CSM owned'
-  #         when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" = 'customer_success__partner_request' then 'OBM/CSM partner'
-  #         when ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2') then 'OBM/CSM to Norah'
-  #         when ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then 'OBM/CSM to EX'
-  #         when ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') then 'OBM/CSM to Other' end;;
-  # }
 
   dimension: cs_kpi_links {
     group_label: "CS Ops dimensions"
@@ -1632,105 +1309,6 @@ view: +tickets {
     drill_fields: [csm_response_detail*]
   }
 
-
-  ###########   CSATS    ######################
-
-  measure: csat_resolved_question_answer_yes {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_resolved_question_answer: "Yes"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_resolved_question_answer_no {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_resolved_question_answer: "No"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_resolved_question_answer_offered {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_resolved_question_seen: "Yes"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_resolved_rate {
-    group_label: "CX CSAT"
-    label: " CSAT Resolved Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:(${csat_resolved_question_answer_yes}+${csat_resolved_question_answer_no})/nullif(${csat_resolved_question_answer_offered},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Answered / Total Offered"
-  }
-
-  measure: csat_reconnect_question_answer_yes {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_reconnect_question_answer: "Yes"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_reconnect_question_answer_no {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_reconnect_question_answer: "No"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_reconnect_question_answer_offered {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_reconnect_question_seen: "Yes"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_reconnect_rate {
-    group_label: "CX CSAT"
-    label: " CSAT reconnect Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:(${csat_reconnect_question_answer_yes}+${csat_reconnect_question_answer_no})/nullif(${csat_reconnect_question_answer_offered},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Answered / Total Offered"
-  }
-
-  measure: csat_cohere_offered {
-    group_label: "CX CSAT"
-    type: count
-    filters: [cohere_csat_status: "Offered"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_cohere_replied {
-    group_label: "CX CSAT"
-    type: count
-    filters: [cohere_csat_status: "Replied"]
-    drill_fields: [score_detail*]
-  }
-
-  measure: csat_cohere_repsonse_rate {
-    group_label: "CX CSAT"
-    label: "CSAT Cohere Response Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:(${csat_cohere_replied})/nullif(${csat_cohere_replied}+ ${csat_cohere_offered},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Answered / Total Offered"
-  }
-
-  measure: csat_overall_response_rate {
-    group_label: "CX CSAT"
-    label: " CSAT Overall Response Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:${csat_cohere_replied}/nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "CSAT Cohere Response Rate / ( CSAT Resolved Question Total Offered - CSAT Reconnect answered 'Yes') * 100"
-  }
-
   dimension_group: initially_assigned{
     group_label: "CX dimensions"
     #hidden:  yes
@@ -1769,247 +1347,6 @@ view: +tickets {
     type: number
     sql: 1.00 * TIMESTAMPDIFF(hour, ${initially_assigned_raw}, ${first_status_update_by_agent_raw}) ;;
     description: "Time in minutes from ticket being assigned to CX to first  status change."
-  }
-
-  measure: avg_minutes_to_first_status_update {
-    type: average
-    group_label: "CX measures"
-    sql:  ${minutes_to_first_status_update} ;;
-    value_format_name: decimal_2
-    drill_fields: [response_detail*]
-    description: "Average minutes from ticket being assigned to CX to first  status change."
-  }
-
-  measure: median_minutes_to_first_status_update {
-    type: number
-    group_label: "CX measures"
-    sql:  median(${minutes_to_first_status_update}) ;;
-    value_format_name: decimal_2
-    drill_fields: [response_detail*]
-    description: "Median minutes from ticket being assigned for CX to first  status change."
-  }
-
-  measure: count_incorrectly_escalated {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
-    filters: [was_incorrectly_escalated: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-    description: "Counts when ZD ticket has the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
-  }
-
-  measure: incorrectly_escalated_percentage {
-    type: number
-    group_label: "CX measures"
-    value_format: "0.00%"
-    sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of ZD tickets that have the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
-  }
-
-  measure: count_incorrect_level_raise_reason {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${has_incorrect_level_raise_reason} = 'Yes' then ${id} end ;;
-    filters: [has_incorrect_level_raise_reason: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-    description: "Counts when Ticket has any of the following Internal Help tags: 'Escalation  - Spekit - missing/unclear info', 'Escalation - L2 process not documented', 'Escalation - CKB - unclear/missing info', 'Assistance - Spekit - missing/unnecessary info', 'Assistance - CKB - unclear/missing info', 'Assistance - no defined process '."
-  }
-
-  measure: incorrect_level_raise_reason_percentage {
-    type: number
-    group_label: "CX measures"
-    value_format: "0.00%"
-    sql: ${count_incorrect_level_raise_reason}* 1.0 /NULLIF(${count_cx_escalated_to_payroll} + ${count_cx_escalated_to_payroll},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of Tickets that have tag tag_l1_incorrect_level_raise_at / L1 tickets Escalated to Payroll or HRX"
-  }
-
-  measure: count_delayed_handoff {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_delayed_handoff} = 'Yes' then ${id} end ;;
-    filters: [is_delayed_handoff: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: count_handoffed {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_handoffed} = 'Yes' then ${id} end ;;
-    filters: [is_handoffed: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: delayed_handoff_percentage {
-    type: number
-    label: " Delayed Handoffed %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_delayed_handoff}* 1.0 /NULLIF(${count_handoffed},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: count_jira_escalated {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_jira_escalated} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: count_jira_escalated_to_engineering_l3 {
-    label: " Count JIRA Escalated to Eng (L3)"
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_escalated_to_jira_eng_l3} = 'Yes' then ${id} end ;;
-    filters: [is_escalated_to_jira_eng_l3: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: pct_jira_escalated_to_engineering_l3 {
-    type: number
-    label: " % JIRA Escalated to Eng (L3)"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_jira_escalated_to_engineering_l3}* 1.0 /NULLIF(${count},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: count_jira_escalated_and_internally_breached {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_jira_escalated} = 'Yes' and ${is_internally_breached} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: jira_escalated_1st_internal_breach_percentage {
-    type: number
-    label: " JIRA Escalated 1st Internal Breach %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_jira_escalated_and_internally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: count_jira_escalated_and_externally_breached {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_jira_escalated} = 'Yes' and ${is_externally_breached} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes",is_externally_breached: "Yes" ]
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: jira_escalated_2ns_external_breach_percentage {
-    type: number
-    label: " JIRA Escalated 2nd External Breach %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_jira_escalated_and_externally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: count_jira_escalated_and_extendedly_breached {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_jira_escalated} = 'Yes' and ${is_extendedly_breached} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes",is_extendedly_breached: "Yes" ]
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: jira_escalated_3rd_extendedly_breach_percentage {
-    type: number
-    label: " JIRA Escalated 3rd Extendedly Breach %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_jira_escalated_and_extendedly_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
-
-  measure: count_cx_slack_escalated {
-    type: count_distinct
-    label: "Count CX Escalated to Slack Consult"
-    group_label: "CX measures"
-    sql: case when ${is_cx_escalated_to_slack} = 'Yes' then ${id} end ;;
-    filters: [is_cx_escalated_to_slack: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-    description: "Count tickets Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any other escalation tags ( to prevent gaps in escalation flows)'
-                  Business Owner: Hamdy Mohamed."
-  }
-
-  measure: count_voicemail_tickets {
-    type: count_distinct
-    label: "Count Voicemail Tickets"
-    group_label: "CX measures"
-    sql: case when ${has_l1_voice_mail_tag} = 'Yes' then ${id} end ;;
-    filters: [has_l1_voice_mail_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with the following voicemail tags: 'l1_voice_mail'
-                  Business Owner: Eyal Zur."
-  }
-
-  measure: count_tickets_with_pod_reassigments_l1 {
-    type: count_distinct
-    label: "Count Tickets with POD reassignments (L1)"
-    group_label: "CX measures"
-    sql: case when ${has_cx_transfer_to_another_pod_tag} = 'Yes' then ${id} end ;;
-    filters: [has_cx_transfer_to_another_pod_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-    description: "Count tickets that has any tag starting like this:('cx_transfer_to_')
-    Business Owner: Eyal Zur."
-  }
-
-  measure: pct_tickets_with_pod_reassigments_l1 {
-    group_label: "CX measures"
-    label: "% Tickets with POD reassignments (L1) "
-    type: number
-    value_format_name: percent_0
-    sql: 1.00 * ${count_tickets_with_pod_reassigments_l1}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    description: "Percentage of tickets that has any tag starting like this:('cx_transfer_to_')
-    Business Owner: Eyal Zur."
-  }
-
-
-  ###################
-  #                 #
-  # MEASURES FOR BO #
-  ###################
-
-  measure: count_tickets_with_poa_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_poa_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
-
-  measure: count_tickets_with_advance_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_advance_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
-
-  measure: count_tickets_with_eor_quote_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_eor_quote_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
-
-  measure: count_tickets_with_amendment_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_eor_amendment_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
-
-  measure: count_tickets_with_eor_quote_or_amendment_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_eor_quote_or_amendment_tag: "Yes"]
-    drill_fields: [ticket_detail*]
   }
 
 
@@ -2259,60 +1596,18 @@ view: +tickets {
     drill_fields: [l2_csat_score*]
   }
 
-  measure: count_abandoned_chats {
-    group_label: "CX measures"
-    label: "Count Abandoned Chats"
-    type: count_distinct
-    filters: {
-      field: is_chat_abandoned_by_enduser_after_5m_rt
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count chats enduser never replied back (and first response time was higher than 5m)"
-  }
-
-  measure: count_chats_with_tag_non_responsive {
-    group_label: "CX measures"
-    label: "Count chats tagged as Non-Responsive"
-    type: count_distinct
-    filters: {
-      field: has_tags_user_non_responsive
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
-  }
-
-  measure: pct_abandoned_chats {
-    group_label: "CX measures"
-    label: "% abandoned chats "
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_abandoned_chats}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    description: "Percentage of chats enduser never replied back (and first response time was higher than 5m)"
-  }
-
-  measure: pct_nonresponsive {
-    group_label: "CX measures"
-    label: "% Non-Responsive "
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_chats_with_tag_non_responsive}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    description: "Percentage of chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
-  }
-
 
 
   ################################################################################################
 
 
-##############################################################
-#                            MEASURES                        #
-##############################################################
+  #}
+
+##################
+#---MEASURES. ---#
+##################
+
+#{
 
   measure: count {
     label: "Count Tickets"
@@ -2442,22 +1737,6 @@ view: +tickets {
     description: "Percentage of tickets in 'solved' status with no Escalated by CX tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', , 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
- #measure: count_created_escalated_same_day_tickets {
- #  group_label: "CX measures"
- #  type: count
- #  filters: [is_created_escalated_same_day: "Yes"]
- #  drill_fields: [ticket_detail*]
- #  description: "Count Tickets created & escalated the same day"
- #}
-
- #measure: count_created_escalated_or_solved_same_day {
- #  group_label: "CX measures"
- #  type: count
- #  filters: [is_created_escalated_or_solved_same_day: "Yes"]
- #  drill_fields: [ticket_detail*]
- #  description: "Count Tickets created & solved the same day"
- #}
-
   measure: count_resolution_sla_breached {
     group_label: "CX measures"
     label: "Count tickets with Resolution SLA breached"
@@ -2532,6 +1811,15 @@ view: +tickets {
     description: "Count each Instance in a Ticket where 'next reply time' SLA was breached"
   }
 
+  measure: count_responses_periodic_update_time_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with Periodic Update Time SLA breached"
+    type: sum
+    sql:  ${TABLE}.count_periodic_update_time_breach;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Count each Instance in a Ticket where 'periodic update time' SLA was breached"
+  }
+
   measure: count_responses_resolution_sla {
     group_label: "CX measures"
     label: "Count total responses for resolution SLA "
@@ -2566,6 +1854,15 @@ view: +tickets {
     sql:  ${TABLE}.count_next_reply_time ;;
     drill_fields: [sla_next_reply_detail*]
     description: "Count total Instances in a Ticket for 'next reply time' SLA"
+  }
+
+  measure: count_responses_periodic_update_time_sla {
+    group_label: "CX measures"
+    label: "Count total responses for Periodic Update Time SLA "
+    type: sum
+    sql:  ${TABLE}.count_periodic_update_time ;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Count total Instances in a Ticket for 'periodic update time' SLA"
   }
 
   measure: pct_resolution_sla_responses_breached {
@@ -2606,6 +1903,16 @@ view: +tickets {
     sql: 1.00 * ${count_responses_next_reply_sla_breached}/nullif(${count_responses_next_reply_sla},0) * 100 ;;
     drill_fields: [sla_next_reply_detail*]
     description: "Percentage of Instances in a Ticket where 'next reply time' SLA was breached"
+  }
+
+  measure: pct_periodic_update_time_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA Periodic Update Time Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_periodic_update_time_sla_breached}/nullif(${count_responses_periodic_update_time_sla},0) * 100 ;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Percentage of Instances in a Ticket where 'periodic update time' SLA was breached"
   }
 
   measure: count_inbound {
@@ -2650,15 +1957,6 @@ view: +tickets {
     drill_fields: [ticket_detail*]
     description: "Percentage of Ticket with a CX escalation tag: 'escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
-
- #measure: escalation_rate {
- #  group_label: "CX measures"
- #  type: number
- #  value_format: "0.00%"
- #  sql: ${count_created_escalated_same_day_tickets} / nullif(${count_created_escalated_or_solved_same_day},0);;
- #  drill_fields: [ticket_detail*]
- #  description: "Custom percentage calculation of total tickets created&escalated the same day over total created&escalated or created&solved the same day"
- #}
 
   measure: count_mtd_tickets {
     type: count_distinct
@@ -3968,15 +3266,6 @@ view: +tickets {
     description: "AVG Time in hours from last update to now."
   }
 
- #measure: ex_avg_hours_from_last_comment_to_now {
- #  group_label: "HRX measures"
- #  type: average
- #  sql: ${ex_hours_from_last_comment_to_now} ;;
- #  value_format_name: duration_hours
- #  drill_fields: [response_detail*]
- #  description: "AVG Time in hours from last comment to now."
- #}
-
   measure: ex_avg_days_from_last_comment_or_update_to_now {
     group_label: "HRX measures"
     type: average
@@ -4478,121 +3767,6 @@ view: +tickets {
     description: "Total minutes between new ticket created after requesters' previous ticket was autoclosed."
   }
 
-
-  ###################  PARAMETERS###################  ###################  ###################  ###################
-
-
-
-  dimension: hrx_daily_tasks_is_high_time {
-    type: yesno
-    sql: case
-            when ${status} in ('open', 'new') and ${ex_first_response_raw} is null then ${time_from_created_to_now_business_hours} > 24
-            when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is null then ${time_from_created_to_now_business_hours} > 48
-            when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is not null then ${time_from_created_to_now_business_hours} > 120
-        end ;;
-    group_label: "HRX dimensions"
-    description: "Flag - is high time reached:
-    - if not responded for over 24h
-    - if responded but not first resolved for over 48h
-    - if responded and firts resolved but still acitonable for over 5 days"
-  }
-
-
-  dimension: hrx_daily_tasks_is_aged_or_expired {
-    type: yesno
-    sql: ${time_from_created_to_now_hours} > 14 * 24 and ${status} in ('open', 'new', 'hold', 'pending');;
-    group_label: "HRX dimensions"
-    description: "Custom Filter to captura tickets that are aged or expired - created over 14 days ago."
-  }
-
-  dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
-    type: yesno
-    sql: case
-          when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
-          else true
-          end ;;
-    description: "Requester: Anilcan, exclude following custom root causes prior 14th November 2022:
-    eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
-    eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
-    eor__managing_existing_contract__payslip__item_clarification"
-  }
-
-  parameter: timeframe_picker {
-    label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
-    default_value: "Date"
-  }
-
-  dimension: dynamic_timeframe_ticket_created {
-    group_label: "CX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - created_at."
-  }
-
-  dimension: dynamic_timeframe_ticket_solved {
-    group_label: "CX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${solved_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${solved_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${solved_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${solved_quarter})
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - solved_at."
-  }
-
-
-  dimension: dynamic_timeframe_created {
-    group_label: "HRX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - created_at."
-  }
-
-  dimension: dynamic_timeframe_updated {
-    group_label: "HRX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${updated_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${updated_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${updated_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${updated_quarter})
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - updated date."
-  }
-
-  dimension: dynamic_timeframe_resolved {
-    group_label: "HRX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${ex_resolution_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${ex_resolution_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${ex_resolution_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${ex_resolution_quarter})
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - resolution date."
-  }
-
   dimension: ex_minutes_to_first_assignment {
     type: number
     sql: datediff(minute, ${created_time}, ${ex_first_assigned_time}) ;;
@@ -4905,36 +4079,19 @@ view: +tickets {
   }
 
 
-  ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
-  dimension: months_since_user_created{
-    type: number
-    sql: datediff(month, ${enduser_profile.created_date}, ${created_date})  ;;
-  }
-
-
-  parameter: cohort_value_type {
-    group_label: "Parameters"
-    type: unquoted
-    allowed_value: { label: "Active Contractors" value: "contractors"}
-    allowed_value: {label: "Active Clients" value: "clients"}
-    allowed_value: {label: "Active EOR Employees" value: "eor_contracts"}
-
-  }
-
-  measure: cohort_field_denom {
-    group_label: "Parameter Fields"
-    label_from_parameter: cohort_value_type
-    type: number
-    sql:  {% if cohort_value_type._parameter_value == 'contractors' %}
-            ${zendesk_support_deel__tickets_support_rate.overall_contractors_active}
-          {% elsif cohort_value_type._parameter_value == 'clients' %}
-            ${zendesk_support_deel__tickets_support_rate.overall_clients_active}
-          {% elsif cohort_value_type._parameter_value == 'eor_contracts' %}
-            ${zendesk_support_deel__tickets_support_rate.overall_eor_contracts}
-          {% else %}
-            NULL
-          {% endif %} ;;
-    value_format: "0"
+  dimension_group: solved {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql:${tickets_history_fact.solved_raw} ;;
   }
 
 ##########################################################
@@ -4957,224 +4114,1052 @@ view: +tickets {
 
 
 
-  #######################
+  measure: days_since_last_updated {
+    type: number
+    sql: datediff(hour, max(${last_updated_time}), current_timestamp())/24;;
+    value_format: "0.0"
+    description: "Custom calculation to get the time between current date & last status update"
+  }
+
+  measure: average_hours_between_ticket_breached_and_following_status_update {
+    group_label: "Status Update after TPT Breach"
+    label: "Average Hs between Ticket TPT Breached & Following Status Update"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_status_update} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Total hs between ticket TPT breached and following status update."
+  }
+
+  measure: count_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after TPT Breach"
+    label: "Count TPT SLAs with status Update after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${id}
+         end ;;
+    filters: [are_hours_between_ticket_breached_and_following_status_update_less_24: "Yes"]
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Count TPT SLAs with status Update after breach within 24hs"
+  }
+
+  measure: pct_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after TPT Breach"
+    label: "% TPT SLAs with status Update after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    value_format_name: percent_1
+    description: "Percentage TPT SLAs with status Update after breach within 24hs"
+  }
+
+  measure: average_hours_between_ticket_breached_and_following_comment {
+    group_label: "Comment after TPT Breach"
+    label: "Average Hs between Ticket TPT Breached & Following Comment"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_comment} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Total hs between ticket TPT breached and following Comment."
+  }
+
+  measure: count_comment_after_breach_within_24hs {
+    group_label: "Comment after TPT Breach"
+    label: "Count TPT SLAs with Comment after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_comment_less_24} = 'Yes' then ${id}
+         end ;;
+    filters: [are_hours_between_ticket_breached_and_following_comment_less_24: "Yes"]
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Count TPT SLAs with Comment after breach within 24hs"
+  }
+
+  measure: pct_comment_after_breach_within_24hs {
+    group_label: "Comment after TPT Breach"
+    label: "% TPT SLAs with Comment after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    value_format_name: percent_1
+    description: "Percentage TPT SLAs with Comment after breach within 24hs"
+  }
+
+  measure: count_absorbed{
+    group_label: "Ops measures"
+    label: "Count Absorbed"
+    type: count_distinct
+    filters: {
+      field: is_absorbed
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L1 or L2 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_l1_absorbed{
+    group_label: "Ops measures"
+    label: "Count L1 Absorbed"
+    type: count_distinct
+    filters: {
+      field: is_l1_absorbed
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L1 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_l2_absorbed{
+    group_label: "Ops measures"
+    label: "Count L2 Absorbed"
+    type: count_distinct
+    filters: {
+      field: is_l2_absorbed
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L2 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: pct_l1_absorbed {
+    group_label: "Ops measures"
+    label: "% L1 Absorbed"
+    type: number
+    sql: ${count_l1_absorbed} / nullif(${count_absorbed}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets L1 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: pct_l2_absorbed {
+    group_label: "Ops measures"
+    label: "% L2 Absorbed"
+    type: number
+    sql: ${count_l2_absorbed} / nullif(${count_absorbed}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets L2 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: avg_fintech_hs_to_first_response {
+    type: average
+    value_format: "[hh]:mm:ss"
+    group_label: "Time to Response [hs]"
+    label: "Average Fintech hs to Reponse after CX escalation"
+    sql: ${minutes_to_fintech_first_response};;
+    drill_fields: [response_detail3*]
+    description: "Average Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
+  }
+
+  measure: median_fintech_hs_to_first_response {
+    type: number
+    value_format: "[hh]:mm:ss"
+    group_label: "Time to Response [hs]"
+    label: "Median Fintech hs to Reponse after CX Escalation"
+    sql: median(${minutes_to_fintech_first_response});;
+    drill_fields: [response_detail3*]
+    description: "Median Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
+  }
+
+  measure: average_minutes_agent_work_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${total_minutes_agent_work_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'Agent Work Time' SLA."
+  }
+
+  measure: average_minutes_requester_wait_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${total_minutes_requester_wait_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: average_minutes_periodic_update_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${total_minutes_periodic_update_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'Periodic Wait Time' SLA."
+  }
+
+  measure: average_minutes_first_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'First Reply Time' SLA."
+  }
+
+  measure: average_hs_first_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Hs to complete 'First Reply Time' SLA."
+  }
+
+  measure: average_minutes_next_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'Next Reply Time' SLA."
+  }
+
+  measure: average_hs_next_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Hs to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_minutes_agent_work_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${total_minutes_agent_work_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Agent Work Time' SLA."
+  }
+
+  measure: median_minutes_requester_wait_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${total_minutes_requester_wait_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: median_minutes_periodic_update_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${total_minutes_periodic_update_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Periodic Wait Time' SLA."
+  }
+
+  measure: median_minutes_first_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_hs_first_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hs to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_minutes_next_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_hs_next_reply_time {
+    group_label: "CX measures"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hs to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_times_reopened {
+    type: number
+    sql: median(${times_reopened}) ;;
+    drill_fields: [ticket_detail*]
+    description: "Median times a Ticket was reopened."
+  }
+
+  measure: avg_times_reopened {
+    type: average
+    value_format: "0.00"
+    sql: ${times_reopened} ;;
+    drill_fields: [ticket_detail*]
+    description: "Average times a Ticket was reopened."
+  }
+
+  measure: count_cx_escalated_tickets {
+    label: "Count Cx Escalated to L2"
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_l1_to_l2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Tickets Escalated by CX to any external team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
+  }
+
+  measure: count_l1_escalated_to_l2_support{
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_l1_escalated_to_l2_support
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
+  }
+
+  measure: count_cx_escalated_to_any_team {
+    label: "Count L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
+    group_label: "CX measures"
+    type: count_distinct
+    filters: [is_l1_escalated_to_any_team: "Yes"]
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Tickets Escalated by CX to external teams or other CX Groups. Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')"
+  }
+
+  measure: count_escalated_from_support_tag {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: has_tags_escalated_from_support
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with 'escalated_from_support' tag"
+  }
+
+  measure: count_cx_l2_misescalated {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: has_tags_l2_misescalated
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'l2_misescalated'"
+  }
+
+  measure: count_tickets_with_tag_frt_is_breached{
+    group_label: "CX measures"
+    label: "Count FRT Breached - SoP v2"
+    type: count_distinct
+    filters: {
+      field: has_tags_frt_is_breached
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'frt_is_breached' & 'notify_control_1'"
+  }
+
+  measure: pct_with_tag_frt_is_breached {
+    group_label: "CX measures"
+    label: "% FRT Breached - SoP v2"
+    type: number
+    sql: ${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets with tag 'frt_is_breached' & 'notify_control_1'"
+  }
+
+  measure: count_cx_escalated_to_fincrime {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_fincrime
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'escalate_to_kyc'"
+  }
+
+  measure: count_cx_escalated_to_mobility {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_mobility
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'escalated_to_mobility', 'l2_escalated_to_mobility'"
+  }
+
+  measure: count_cx_escalated_to_ex {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_ex
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tags: ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility')"
+  }
+
+  measure: count_cx_escalated_to_sales {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_sales
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'escalate_to_sales'"
+  }
+
+  measure: count_cx_escalated_to_payroll{
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_payroll
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'escalated_to_payroll'"
+  }
+
+  measure: count_cx_escalated_to_techops{
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_techops
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'escalated_to_techops'"
+  }
+
+  measure: count_tickets_sent_to_fastlane{
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_sent_to_fastlane
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets sent to Fastlane( have tags: 'fastlane_approved' or 'fastlane_declined'"
+  }
+
+  measure: count_cx_escalated_to_csm {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_csm
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with CSM Escalation tags ('escalate_to_csm', 'sent_to_csm')"
+  }
+
+  measure: count_tickets_with_tag_client_churn_risk {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_client_churn_risk
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'client_churn_risk' tag"
+  }
+
+  measure: count_tickets_with_tag_csm_to_call_client_or_request_to_call_client {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_csm_to_call_client_or_request_to_call_client
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'csm_to_call_client_or_request_to_call_client' tags"
+  }
+
+  measure: count_tickets_with_tag_upset_client {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_upset_client
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'upset_client' tag "
+  }
+
+  measure: count_norah_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
+    type: count_distinct
+    filters: {
+      field: is_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'Norah' tag "
+  }
+
+  measure: count_norah_escalated_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
+    type: count_distinct
+    filters: {
+      field: is_norah_escalated_by_cx
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'Norah' tag  & any Escalated by CX tag ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility')"
+  }
 
 
+  measure: count_csm_emails {
+    group_label: "CX measures"
+    label: "Count CSM Emails"
+    type: count_distinct
+    filters: {
+      field: is_csm_email
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'csm_email' tag"
+  }
+
+  measure: count_csm_emails_to_norah {
+    group_label: "CX measures"
+    label: "Count CSM Emails Sent to Norah"
+    type: count_distinct
+    filters: {
+      field: is_csm_email_to_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'Norah' & 'csm_email' tag"
+  }
+
+  measure: count_csm_emails_to_norah_ex {
+    group_label: "CX measures"
+    label: "Count CSM Norah Emails Sent to EX1 "
+    type: count_distinct
+    filters: {
+      field: is_csm_email_to_norah_ex1
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'Norah' & 'csm_email' tag sent to group 'Employee Experience'"
+  }
+
+  measure: count_slack_norah_tickets {
+    group_label: "CX measures"
+    label: "Count Slack Norah Tickets"
+    type: count_distinct
+    filters: {
+      field: is_slack_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Tickets with 'halp' tag"
+  }
+
+  measure: count_csm_owned_tickets {
+    group_label: "CX measures"
+    label: "Count CSM Owned tickets"
+    type: count_distinct
+    filters: {
+      field: is_csm_owned
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with 'Norah' & 'csm_email' tag not sent to other Zendesk Groups"
+  }
+
+  measure: cx_first_resolution_rate {
+    group_label: "CX measures"
+    label: "% First Resolution Rate (not Escalated)"
+    type: number
+    value_format: "0.00\%"
+    sql: 100 - (1.00 * ${count_cx_escalated_tickets} /nullif(${count},0) * 100) ;;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Percentage of tickets with CX escalated tag ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
+  }
+
+  measure: cx_to_any_team_escalation_rate {
+    group_label: "CX measures"
+    label: "% Tickets Escalated to any Team (CX Country Specs Or L2 External Teams)"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_cx_escalated_to_any_team} /nullif(${count},0) * 100 ;;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Percentage of tickets with tags ('escalated_to_l2_support','escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
+  }
+
+  measure: count_zd_norah_resolved {
+    group_label: "CX measures"
+    label: "Count Norah tickets resolved in ZD"
+    type: count_distinct
+    filters: {
+      field: is_zd_norah_resolved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Norah tickets resolved in ZD"
+  }
+
+  measure: count_jira_norah_resolved {
+    group_label: "CX measures"
+    label: "Count Norah tickets resolved in JIRA"
+    type: count_distinct
+    filters: {
+      field: is_jira_norah_resolved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Norah tickets resolved in JIRA"
+  }
 
 
-  dimension_group: solved {
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql:${tickets_history_fact.solved_raw} ;;
+  measure: norah_zd_resolution_rate {
+    group_label: "CX measures"
+    label: "% Norah Tickets Resolved in ZD"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_zd_norah_resolved}/nullif(${count_zd_norah_resolved}+ ${count_jira_norah_resolved},0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
+###########   CSATS    ######################
+
+  measure: csat_resolved_question_answer_yes {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_resolved_question_answer: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_resolved_question_answer_no {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_resolved_question_answer: "No"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_resolved_question_answer_offered {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_resolved_question_seen: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_resolved_rate {
+    group_label: "CX CSAT"
+    label: " CSAT Resolved Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:(${csat_resolved_question_answer_yes}+${csat_resolved_question_answer_no})/nullif(${csat_resolved_question_answer_offered},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "Answered / Total Offered"
+  }
+
+  measure: csat_reconnect_question_answer_yes {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_reconnect_question_answer: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_reconnect_question_answer_no {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_reconnect_question_answer: "No"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_reconnect_question_answer_offered {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_reconnect_question_seen: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_reconnect_rate {
+    group_label: "CX CSAT"
+    label: " CSAT reconnect Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:(${csat_reconnect_question_answer_yes}+${csat_reconnect_question_answer_no})/nullif(${csat_reconnect_question_answer_offered},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "Answered / Total Offered"
+  }
+
+  measure: csat_cohere_offered {
+    group_label: "CX CSAT"
+    type: count
+    filters: [cohere_csat_status: "Offered"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_cohere_replied {
+    group_label: "CX CSAT"
+    type: count
+    filters: [cohere_csat_status: "Replied"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_cohere_repsonse_rate {
+    group_label: "CX CSAT"
+    label: "CSAT Cohere Response Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:(${csat_cohere_replied})/nullif(${csat_cohere_replied}+ ${csat_cohere_offered},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "Answered / Total Offered"
+  }
+
+  measure: csat_overall_response_rate {
+    group_label: "CX CSAT"
+    label: " CSAT Overall Response Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:${csat_cohere_replied}/nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "CSAT Cohere Response Rate / ( CSAT Resolved Question Total Offered - CSAT Reconnect answered 'Yes') * 100"
+  }
+
+  measure: avg_minutes_to_first_status_update {
+    type: average
+    group_label: "CX measures"
+    sql:  ${minutes_to_first_status_update} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Average minutes from ticket being assigned to CX to first  status change."
+  }
+
+  measure: median_minutes_to_first_status_update {
+    type: number
+    group_label: "CX measures"
+    sql:  median(${minutes_to_first_status_update}) ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median minutes from ticket being assigned for CX to first  status change."
+  }
+
+  measure: count_incorrectly_escalated {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
+    filters: [was_incorrectly_escalated: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+    description: "Counts when ZD ticket has the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
+  }
+
+  measure: incorrectly_escalated_percentage {
+    type: number
+    group_label: "CX measures"
+    value_format: "0.00%"
+    sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Percentage of ZD tickets that have the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
+  }
+
+  measure: count_incorrect_level_raise_reason {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${has_incorrect_level_raise_reason} = 'Yes' then ${id} end ;;
+    filters: [has_incorrect_level_raise_reason: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+    description: "Counts when Ticket has any of the following Internal Help tags: 'Escalation  - Spekit - missing/unclear info', 'Escalation - L2 process not documented', 'Escalation - CKB - unclear/missing info', 'Assistance - Spekit - missing/unnecessary info', 'Assistance - CKB - unclear/missing info', 'Assistance - no defined process '."
+  }
+
+  measure: incorrect_level_raise_reason_percentage {
+    type: number
+    group_label: "CX measures"
+    value_format: "0.00%"
+    sql: ${count_incorrect_level_raise_reason}* 1.0 /NULLIF(${count_cx_escalated_to_payroll} + ${count_cx_escalated_to_payroll},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Percentage of Tickets that have tag tag_l1_incorrect_level_raise_at / L1 tickets Escalated to Payroll or HRX"
+  }
+
+  measure: count_delayed_handoff {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_delayed_handoff} = 'Yes' then ${id} end ;;
+    filters: [is_delayed_handoff: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_handoffed {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_handoffed} = 'Yes' then ${id} end ;;
+    filters: [is_handoffed: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: delayed_handoff_percentage {
+    type: number
+    label: " Delayed Handoffed %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_delayed_handoff}* 1.0 /NULLIF(${count_handoffed},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated_to_engineering_l3 {
+    label: " Count JIRA Escalated to Eng (L3)"
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_escalated_to_jira_eng_l3} = 'Yes' then ${id} end ;;
+    filters: [is_escalated_to_jira_eng_l3: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: pct_jira_escalated_to_engineering_l3 {
+    type: number
+    label: " % JIRA Escalated to Eng (L3)"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_to_engineering_l3}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated_and_internally_breached {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' and ${is_internally_breached} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: jira_escalated_1st_internal_breach_percentage {
+    type: number
+    label: " JIRA Escalated 1st Internal Breach %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_and_internally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated_and_externally_breached {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' and ${is_externally_breached} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes",is_externally_breached: "Yes" ]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: jira_escalated_2ns_external_breach_percentage {
+    type: number
+    label: " JIRA Escalated 2nd External Breach %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_and_externally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated_and_extendedly_breached {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' and ${is_extendedly_breached} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes",is_extendedly_breached: "Yes" ]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: jira_escalated_3rd_extendedly_breach_percentage {
+    type: number
+    label: " JIRA Escalated 3rd Extendedly Breach %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_and_extendedly_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_cx_slack_escalated {
+    type: count_distinct
+    label: "Count CX Escalated to Slack Consult"
+    group_label: "CX measures"
+    sql: case when ${is_cx_escalated_to_slack} = 'Yes' then ${id} end ;;
+    filters: [is_cx_escalated_to_slack: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+    description: "Count tickets Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any other escalation tags ( to prevent gaps in escalation flows)'
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_voicemail_tickets {
+    type: count_distinct
+    label: "Count Voicemail Tickets"
+    group_label: "CX measures"
+    sql: case when ${has_l1_voice_mail_tag} = 'Yes' then ${id} end ;;
+    filters: [has_l1_voice_mail_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with the following voicemail tags: 'l1_voice_mail'
+    Business Owner: Eyal Zur."
+  }
+
+  measure: count_tickets_with_pod_reassigments_l1 {
+    type: count_distinct
+    label: "Count Tickets with POD reassignments (L1)"
+    group_label: "CX measures"
+    sql: case when ${has_cx_transfer_to_another_pod_tag} = 'Yes' then ${id} end ;;
+    filters: [has_cx_transfer_to_another_pod_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that has any tag starting like this:('cx_transfer_to_')
+    Business Owner: Eyal Zur."
+  }
+
+  measure: pct_tickets_with_pod_reassigments_l1 {
+    group_label: "CX measures"
+    label: "% Tickets with POD reassignments (L1) "
+    type: number
+    value_format_name: percent_0
+    sql: 1.00 * ${count_tickets_with_pod_reassigments_l1}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets that has any tag starting like this:('cx_transfer_to_')
+    Business Owner: Eyal Zur."
+  }
+
+
+  ###################
+  #                 #
+  # MEASURES FOR BO #
+  ###################
+
+  measure: count_tickets_with_poa_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_poa_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_advance_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_advance_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_eor_quote_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_eor_quote_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_amendment_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_eor_amendment_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_eor_quote_or_amendment_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_eor_quote_or_amendment_tag: "Yes"]
+    drill_fields: [ticket_detail*]
   }
 
 
 
-  #############   PARAMETERS   ################
+  measure: count_abandoned_chats {
+    group_label: "CX measures"
+    label: "Count Abandoned Chats"
+    type: count_distinct
+    filters: {
+      field: is_chat_abandoned_by_enduser_after_5m_rt
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count chats enduser never replied back (and first response time was higher than 5m)"
+  }
 
-  parameter: name_select {
-    type: string
+  measure: count_chats_with_tag_non_responsive {
+    group_label: "CX measures"
+    label: "Count chats tagged as Non-Responsive"
+    type: count_distinct
+    filters: {
+      field: has_tags_user_non_responsive
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
+  }
+
+  measure: pct_abandoned_chats {
+    group_label: "CX measures"
+    label: "% abandoned chats "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_abandoned_chats}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+    description: "Percentage of chats enduser never replied back (and first response time was higher than 5m)"
+  }
+
+  measure: pct_nonresponsive {
+    group_label: "CX measures"
+    label: "% Non-Responsive "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_chats_with_tag_non_responsive}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+    description: "Percentage of chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
   }
 
 
-  #############   SETS    ################
-
-  set: dts_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, agent_filling_ticket_name, custom_was_screen_sharing_used, custom_is_the_relevant_information_available_in_open_deel, custom_would_you_suggest_adding_it_in_open_deel, custom_agent_feedback]
-  }
-
-  set: hygiene_detail {
-    fields: [ticket_link , created_date, status, via_channel, agent_assigned_atm_incident_raised, team_assigned_atm_incident_raised, pod_agent_assigned_atm_incident_raised, incident_type, reason_for_incident_and_action, incident_comment, tag_l1_incident_at_time , tag_l1_incident_reviewed_at_time, avg_minutes_incident_to_review]
-  }
-
-  set: breached_at_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time, requester_wait_time_breached_at_time ]
-  }
-
-  set: sla_resolution_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_resolution_sla, count_responses_resolution_sla_breached, pct_resolution_sla_responses_breached ]
-  }
-
-  set: sla_requester_wait_time_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_requester_wait_time_sla, count_responses_requester_wait_time_sla_breached, pct_requester_wait_time_sla_responses_breached, are_hours_between_ticket_breached_and_following_status_update_less_24, are_hours_between_ticket_breached_and_following_comment_less_24 ]
-  }
-
-  set: sla_first_reply_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_first_reply_sla, count_responses_first_reply_sla_breached, pct_first_reply_sla_responses_breached ]
-  }
-
-  set: sla_next_reply_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
-  }
-
-  set: autoclosed_detail {
-    fields: [ticket_link , requester.email, recipient, created_time, has_autoclosed_tag, requester_previous_ticket_id, requester_previous_ticket_created_at_time, requester_previous_ticket_has_autoclosed_tag, requester_previous_ticket_recipient, hours_between_ticket_created_and_previous_autoclosed]
-  }
-
-
-  set: tickets_view_pure_set {
-    fields: [created_date, created_month, priority, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
-      is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
-      group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
-      last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
-      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
-      first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
-      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month, is_client_pod, is_norah, weeks_csat_cohort_week_number
-
-    ]
-  }
-
-  # ----- Sets of fields for drilling ------
-  set: detail {
-    fields: [
-      id,
-      forum_topics.name,
-      forum_topics.id,
-      brands.name,
-      brands.id,
-      groups.name,
-      groups.id,
-      organizations.name,
-      organizations.id,
-      tickets_comment.count,
-      tickets_field_history.count,
-      tickets_tag.count,
-      tickets_tag_history.count
-    ]
-  }
-
-  set: ticket_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
-  }
-
-  set: HRX_ticket_detail {
-    fields: [
-      ticket_link,
-      standardised_custom_employee_country,
-      priority,
-      created_time,
-      requester.name,
-      assignee.name,
-      groups.name,
-      status,
-      times_reopened,
-      number_of_comments,
-      hours_since_last_agent_comment,
-      hours_since_last_requester_comment,
-      time_from_created_to_now_hours,
-      time_from_created_to_now_business_hours
-    ]
-  }
-
-  set: ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, was_incorrectly_escalated, escalator_name  ]
-  }
-
-  set: side_ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_side_ticket_id, escalated_side_ticket_status, escalated_ticket_assignee, escalated_at_raw, escalated_ticket_handoffed_to]
-  }
-
-  set: cs_aggregates {
-    fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
-    ]
-  }
-
-  set: score_detail {
-    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback, csat_resolved_question_answer, csat_reconnect_question_answer ]
-  }
-
-  set: response_detail {
-    fields: [
-      ticket_link,
-      created_date,
-      status,
-      via_channel,
-      requester.name,
-      subject,
-      assignee.name,
-      groups.name,
-      minutes_seconds_to_first_assigment,
-      minutes_seconds_between_first_assigment_and_first_response,
-      minutes_seconds_to_first_response,
-      hours_minutes_seconds_to_solve,
-      p90_hours_to_solve_excluding_pending_and_partial_inbetween_solved
-
-    ]
-  }
-
-  set: response_detail2 {
-    fields: [
-      ticket_link,
-      created_date,
-      status,
-      via_channel,
-      requester.name,
-      subject,
-      tickets_first_ever_assignee.first_ever_assignee_id,
-      tickets_first_ever_assignee.first_ever_assignee_name,
-      groups.name,
-      minutes_seconds_to_first_assigment,
-      minutes_seconds_between_first_assigment_and_first_response,
-      minutes_seconds_to_first_response,
-      hours_minutes_seconds_to_solve,
-      is_chats_frt_breach_higher_2m,
-      is_email_frt_breach_higher_8hs
-    ]
-  }
-
-  set: response_detail3 {
-    fields: [
-      ticket_link,
-      via_channel,
-      minutes_seconds_to_first_assigment,
-      minutes_seconds_between_first_assigment_and_first_response,
-      minutes_seconds_to_first_response,
-      hours_minutes_seconds_to_solve,
-      minutes_to_solve,
-      tickets_history_fact.total_number_of_distinct_assignees,
-      minutes_to_fintech_first_response
-
-    ]
-  }
-
-  set: response_detail4 {
-    fields: [
-      ticket_link,
-      via_channel,
-      minutes_seconds_to_first_response,
-      hours_to_first_status_update,
-
-    ]
-  }
-
-  set: csm_response_detail {
-    fields: [
-      ticket_link,
-      created_date,
-      status,
-      via_channel,
-      requester.name,
-      subject,
-      assignee.name,
-      groups.name,
-      csm_minutes_seconds_to_first_response
-    ]
-  }
-
-  set: l2_csat_score {
-    fields: [
-      ticket_link,created_date, status, via_channel, requester.name, subject, assignee.name, groups.name,
-      l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
-    ]
-  }
+  #}
 
 }

@@ -1,10 +1,36 @@
 view: zd_jira_links {
-
-
   sql_table_name: dbt_zendesk_support.zendesk_support_deel__jira_links ;;
 
+##################
+#---VIEW ADMIN---#
+##################
 
-  ######## DIMENSIONS ########
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/21;;
+## Updated date:12/14/24;;
+## Description:' 'JIRA linked to tickets base model;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: jira_detail {
+    fields: [ zendesk_ticket_id_link, jira_issue_link]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: ticket_id {
     type: number
@@ -68,22 +94,20 @@ view: zd_jira_links {
     description: "Time the Jira Ticket was updated in ZDt"
   }
 
+#}
 
-######## MEASURES ########
+
+##################
+#---MEASURES---  #
+##################
+
+#{
 
   measure: count_jira_linked_tickets {
     type: count
     drill_fields: [jira_detail*]
   }
 
-  set: jira_detail {
-    fields: [ zendesk_ticket_id_link, jira_issue_link]
-  }
-
-
-
-
-
-
+#}
 
 }
