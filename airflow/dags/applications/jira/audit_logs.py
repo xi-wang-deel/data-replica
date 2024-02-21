@@ -25,14 +25,14 @@ def set_start_and_schedule(backfill_variable: str) -> dict:
         - sets the `schedule_interval` to `@monthly`
 
     If the variable does not have a value (is empty)
-        - sets the `start_date` to 3 months ago
+        - sets the `start_date` to the beginning of the month
         - sets `backfill` to False.
         - sets the `schedule_interval` to `@daily`
 
     Returns these three values in a dictionary.
     """
-    _3_months_ago = datetime.utcnow().date() - timedelta(days=90)
-    start_date = _3_months_ago.strftime("%Y-%m-%d")
+    current_date = datetime.utcnow()
+    start_date = datetime(current_date.year, current_date.month, 1).strftime("%Y-%m-%d")
     schedule_interval = "@daily"
     backfill = False
 
