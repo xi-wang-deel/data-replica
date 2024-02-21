@@ -904,6 +904,12 @@ view: fact_contracts {
       description: "Shows whether there is any active provided equipment related to this contract"
     }
 
+    dimension: is_hourly {
+      group_label: "Contract Info"
+      type: yesno
+      sql: ${TABLE}.is_hourly ;;
+      description: "Shows whether the contract is an hourly (time tracking) contract."
+    }
 
     dimension: has_travel_insurance_active {
       group_label: "Addon/Feature"
