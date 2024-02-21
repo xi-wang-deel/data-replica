@@ -115,7 +115,7 @@ funding_request_g2n_feature as (
         max(created_at) as funding_request_g2n_feature_enabled_at
     from {{ ref('stg_deel_public__legal_entity_settings') }}
     where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
-    group by 1
+    group by legal_entity_id
 ),
 
 final as (
