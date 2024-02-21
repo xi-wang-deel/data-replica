@@ -19,6 +19,15 @@ count_entities as (
     from gp_entity_settings
 ),
 
+active_contracts as (
+    select
+        payroll_legal_entity_id,
+        count(distinct contract_oid) as count_active_gp_contracts
+    from {{ ref('fact_gp_employments_activity') }}
+    where activity_date = current_date()
+    group by payroll_legal_entity_id
+),
+
 entities as (
     select *
     from {{ ref('dim_legal_entity') }}
@@ -41,7 +50,7 @@ entities_w_active_payroll_event as (
     where
         cycle_state in ('LOCKED', 'OPEN')
         and experience_type = 'GP'
-    group by 1
+    group by payroll_legal_entity_id
 ),
 
 first_payroll_cycle_by_entity as (
@@ -50,7 +59,7 @@ first_payroll_cycle_by_entity as (
         min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at,
         min(first_cycle_generated_end_date) as first_payroll_cycle_completed_at
     from {{ ref('dim_gp_employments') }}
-    group by 1
+    group by payroll_legal_entity_id
 ),
 
 first_parallel_cycle_date_by_entity as (
@@ -59,7 +68,7 @@ first_parallel_cycle_date_by_entity as (
         min(cycle_start_date) as first_parallel_payroll_cycle_generated_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_parallel_cycle = true
-    group by 1
+    group by payroll_legal_entity_id
 ),
 
 first_regular_cycle_date_by_entity as (
@@ -68,7 +77,7 @@ first_regular_cycle_date_by_entity as (
         min(cycle_start_date) as first_regular_payroll_cycle_generated_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_regular_cycle = true
-    group by 1
+    group by payroll_legal_entity_id
 ),
 
 payment_method_update as (
@@ -76,7 +85,7 @@ payment_method_update as (
         legal_entity_id,
         min(case when payment_method = 'DEEL' then updated_at::date end) as switched_to_deel_payment_at
     from entities
-    group by 1
+    group by legal_entity_id
 ),
 
 chart_accounts as (
@@ -84,7 +93,7 @@ chart_accounts as (
         payroll_legal_entity_id,
         count(gp_gl_chart_account_id) as number_chart_account
     from {{ ref('stg_deel_employment__global_ledger_chart_accounts') }}
-    group by 1
+    group by payroll_legal_entity_id
 ),
 
 customer_deliverables as (
@@ -92,7 +101,7 @@ customer_deliverables as (
         legal_entity_id,
         count(distinct customer_deliverable_id) as count_customer_deliverables
     from {{ ref('int_gp_customer_deliverables') }}
-    group by 1
+    group by legal_entity_id
 ),
 
 gp_pricing as (
@@ -106,7 +115,7 @@ funding_request_g2n_feature as (
         max(created_at) as funding_request_g2n_feature_enabled_at
     from {{ ref('stg_deel_public__legal_entity_settings') }}
     where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
-    group by 1
+    group by legal_entity_id
 ),
 
 final as (
@@ -145,6 +154,7 @@ final as (
         active_payroll_event.open_payroll_events,
         coalesce(chart_accounts.number_chart_account, 0) as number_chart_account,
         cd.count_customer_deliverables,
+        coalesce(active_contracts.count_active_gp_contracts, 0) as count_active_gp_contracts,
 
         -- Timestamps
         entities.gp_employee_app_access_allowed_at,
@@ -180,6 +190,8 @@ final as (
             on settings.payroll_legal_entity_id = entities.legal_entity_id
         left join active_entities
             on settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
+        left join active_contracts
+            on settings.payroll_legal_entity_id = active_contracts.payroll_legal_entity_id
         left join payment_method_update
             on settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
         left join first_payroll_cycle_by_entity as first_cycle
