@@ -94,7 +94,7 @@ def looker_history_dag():
     @task
     def load_destination():
         append_delta_rows(
-            SOURCE_TABLE, DESTINATION_TABLE, ["history_id", "query_id", "user_id"]
+            SOURCE_TABLE, DESTINATION_TABLE, ["history_id"]
         )
 
     (get_data_and_load_to_s3() >> load_delta >> load_destination())
