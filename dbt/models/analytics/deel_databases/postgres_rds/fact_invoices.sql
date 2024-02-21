@@ -126,6 +126,7 @@ with final as (
         period_end,
         period_start,
         saas_fee_service_report_period,
+        one_off_tool_invoice_service_period_date,
 
         -- Timestamps
         due_date,
