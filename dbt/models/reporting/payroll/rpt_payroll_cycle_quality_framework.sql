@@ -84,8 +84,8 @@ g2n_by_cycle as (
         payroll_event_external_id as payroll_event_id,
         count(distinct g2n_report_id) as count_g2n,
         count(case when has_blocking_errors = true then g2n_report_id end) as count_block_errors_g2n,
-        count(case when deleted_at is not null then g2n_report_id end) as count_deleted_g2n
-    from {{ ref('stg_deel_public__g2n_report') }}
+        count(case when g2n_deleted_at is not null then g2n_report_id end) as count_deleted_g2n
+    from {{ ref('int_g2n_reports') }}
     group by payroll_event_external_id
 ),
 
