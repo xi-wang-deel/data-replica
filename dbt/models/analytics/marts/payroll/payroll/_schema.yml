@@ -541,9 +541,9 @@ models:
           description: |
             {{ doc("gross_to_net_payroll_reports__updater_id") }}
 
-        - name: count_contracts_discrepancies
+        - name: g2n_contracts_discrepancies
           description: |
-            {{ doc("gross_to_net_payroll_reports__count_contracts_discrepancies") }}
+            {{ doc("gross_to_net_payroll_reports__g2n_contracts_discrepancies") }}
 
         - name: has_blocking_errors
           description: |
@@ -565,13 +565,13 @@ models:
           description: |
             {{ doc("gross_to_net_payroll_reports__number_of_validations") }}
 
-        - name: total_cost
+        - name: employer_cost
           description: |
-            {{ doc("gross_to_net_payroll_reports__total_cost") }}
+            {{ doc("gross_to_net_payroll_reports__employer_cost") }}
 
-        - name: total_employees
+        - name: g2n_total_employees
           description: |
-            {{ doc("gross_to_net_payroll_reports__total_employees") }}
+            {{ doc("gross_to_net_payroll_reports__g2n_total_employees") }}
 
         - name: total_paid_through_deel
           description: |
@@ -585,21 +585,21 @@ models:
           description: |
             {{ doc("gross_to_net_payroll_reports__work_cycle_start") }}
 
-        - name: created_at
+        - name: g2n_created_at
           description: |
-            {{ doc("gross_to_net_payroll_reports__created_at") }}
+            {{ doc("gross_to_net_payroll_reports__g2n_created_at") }}
 
-        - name: deleted_at
+        - name: g2n_deleted_at
           description: |
-            {{ doc("gross_to_net_payroll_reports__deleted_at") }}
+            {{ doc("gross_to_net_payroll_reports__g2n_deleted_at") }}
 
         - name: pay_date
           description: |
             {{ doc("gross_to_net_payroll_reports__pay_date") }}
 
-        - name: updated_at
+        - name: g2n_updated_at
           description: |
-            {{ doc("gross_to_net_payroll_reports__updated_at") }}
+            {{ doc("gross_to_net_payroll_reports__g2n_updated_at") }}
 
   - name: fact_payslips
     description: |

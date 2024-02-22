@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        id::string as g2n_report_id,
+        id as g2n_report_id,
         payroll_event_id,
         client_legal_entity_id,
         payroll_event_external_id,
@@ -20,7 +20,7 @@ with final as (
         -- Strings
 
         -- Numerics
-        total_cost,
+        total_cost as employer_cost,
         number_of_validations,
         net_salaries,
         liabilities,
@@ -36,9 +36,9 @@ with final as (
         work_cycle_start,
         work_cycle_end,
         pay_date,
-        created_at,
-        deleted_at,
-        updated_at,
+        created_at as g2n_created_at,
+        deleted_at as g2n_deleted_at,
+        updated_at as g2n_updated_at,
 
         -- Semi-structured data
         report_data_old,

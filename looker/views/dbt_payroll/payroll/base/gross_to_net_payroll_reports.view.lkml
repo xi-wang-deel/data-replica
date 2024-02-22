@@ -80,7 +80,7 @@ view: gross_to_net_payroll_reports {
     hidden: yes
     group_label: "G2N Information"
     type: number
-    sql: ${TABLE}.total_cost ;;
+    sql: ${TABLE}.employer_cost ;;
     description: "G2N Employer cost"
   }
 
@@ -116,10 +116,11 @@ view: gross_to_net_payroll_reports {
   }
 
   dimension: total_employees {
+    label: "G2N Total Employees"
     type: number
     group_label: "G2N Information"
     hidden: yes
-    sql: ${TABLE}.total_employees ;;
+    sql: ${TABLE}.g2n_total_employees ;;
     description: "Number of contracts present in the G2N report"
   }
 
@@ -193,7 +194,7 @@ view: gross_to_net_payroll_reports {
       quarter,
       year
     ]
-    sql: ${TABLE}.created_at ;;
+    sql: ${TABLE}.g2n_created_at ;;
     description: "Date field when G2N was created"
   }
 
@@ -208,7 +209,7 @@ view: gross_to_net_payroll_reports {
       quarter,
       year
     ]
-    sql: ${TABLE}.deleted_at ;;
+    sql: ${TABLE}.g2n_deleted_at ;;
     description: "Date field when G2N was deleted "
   }
 
@@ -223,7 +224,7 @@ view: gross_to_net_payroll_reports {
       quarter,
       year
     ]
-    sql: ${TABLE}.updated_at ;;
+    sql: ${TABLE}.g2n_updated_at ;;
     description: "Date field when G2N was updated"
   }
 

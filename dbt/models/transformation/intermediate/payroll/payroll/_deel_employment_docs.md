@@ -207,7 +207,7 @@ ID of payroll cycle
 G2N updater ID
 {% enddocs %}
 
-{% docs int_g2n_reports__count_contracts_discrepancies %}
+{% docs int_g2n_reports__g2n_contracts_discrepancies %}
 number of contracts with discrepancy comparing with payroll client report
 {% enddocs %}
 
@@ -231,11 +231,11 @@ count the number of errors that occurred during the G2N report generation
 count the number of validation items that occurred during the G2N report generation
 {% enddocs %}
 
-{% docs int_g2n_reports__total_cost %}
+{% docs int_g2n_reports__employer_cost %}
 g2n total cost
 {% enddocs %}
 
-{% docs int_g2n_reports__total_employees %}
+{% docs int_g2n_reports__g2n_total_employees %}
 number of contracts in g2n report 
 {% enddocs %}
 
@@ -251,11 +251,11 @@ payroll cycle end date
 payroll cycle start date
 {% enddocs %}
 
-{% docs int_g2n_reports__created_at %}
+{% docs int_g2n_reports__g2n_created_at %}
 creation date of the g2n validation record
 {% enddocs %}
 
-{% docs int_g2n_reports__deleted_at %}
+{% docs int_g2n_reports__g2n_deleted_at %}
 deleted timestamp for g2n report record
 {% enddocs %}
 
@@ -263,6 +263,6 @@ deleted timestamp for g2n report record
 expected pay date from the calendar
 {% enddocs %}
 
-{% docs int_g2n_reports__updated_at %}
+{% docs int_g2n_reports__g2n_updated_at %}
 last time when the g2n report record was updated
 {% enddocs %}
