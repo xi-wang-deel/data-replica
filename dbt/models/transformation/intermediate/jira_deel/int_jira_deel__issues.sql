@@ -80,7 +80,7 @@
                             'customfield_13471', 'customfield_13737', 'customfield_13739', 'customfield_13740', 'customfield_14417',
                             'customfield_14418', 'customfield_14419', 'customfield_14420', 'customfield_14421', 'customfield_14422',
                             'customfield_14423', 'customfield_14424', 'customfield_14425', 'customfield_14426', 'customfield_14428',
-                            'customfield_14415', 'customfield_14427', 'customfield_13448', 'customfield_14481'
+                            'customfield_14415', 'customfield_14427', 'customfield_13448', 'customfield_14481', 'customfield_13900'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -358,7 +358,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13701', field_opt.field_option_name, null)) as gtm_product_governance_closed_tickets,
         min(iff(active_fh.field_id = 'customfield_13704', field_opt.field_option_name, null)) as gtm_stakeholder_governance_closed_tickets,
         min(iff(active_fh.field_id = 'customfield_13709', field_opt.field_option_name, null)) as gtm_successful_compliance,
-        min(iff(active_fh.field_id = 'customfield_13689', field_opt.field_option_name, null)) as gtm_stakeholder_ticket_type,
+        min(iff(active_fh.field_id = 'customfield_13689', field_opt.field_option_name, null)) as gtm_ticket_type,
+        min(iff(active_fh.field_id = 'customfield_13900', field_opt.field_option_name, null)) as gtm_stakeholder_ticket_type,
         min(iff(active_fh.field_id = 'customfield_13777', field_opt.field_option_name, null)) as gtm_stakeholder_governance_team_level_compliance,
         min(iff(active_fh.field_id = 'customfield_13799', active_fh.value, null)) as gtm_product_team,
         min(iff(active_fh.field_id = 'customfield_13863', field_opt.field_option_name, null)) as gtm_release_type,
@@ -1068,6 +1069,7 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_product_governance_closed_tickets,
         aifhf.gtm_stakeholder_governance_closed_tickets,
         aifhf.gtm_successful_compliance,
+        aifhf.gtm_ticket_type,
         aifhf.gtm_stakeholder_ticket_type,
         aifhf.gtm_stakeholder_governance_team_level_compliance,
         aifhf.gtm_product_team,
@@ -1620,6 +1622,8 @@ final as ( -- final to combine all CTEs
                 then 'Client payment reconciliation - Fintech'
             when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification Issues', 'Other Issues')
                 then 'Deel Card RFI cases'
+            when aifhf.oshd_request_type2 = 'Terminations' then 'Terminations'
+            when aifhf.oshd_request_type2 = 'Resignations' then 'Resignations'
         end as long_process_category,
         aifhf.manual_long_process_category,
         case
@@ -1635,6 +1639,8 @@ final as ( -- final to combine all CTEs
             when long_process_category = 'EOR Termination - Deposit to Pay Final Invoices' then 'Fintech Support'
             when long_process_category = 'Client payment reconciliation - Fintech' then 'Fintech Support'
             when long_process_category = 'Deel Card RFI cases' then 'Fintech Support'
+            when long_process_category = 'Terminations' then 'HRX'
+            when long_process_category = 'Resignations' then 'HRX'
         end as long_process_team
 
 

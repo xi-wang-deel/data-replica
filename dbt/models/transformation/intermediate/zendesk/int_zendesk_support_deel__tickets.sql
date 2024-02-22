@@ -908,9 +908,9 @@ select
     iff(
         t.created_at <= '2024-01-15', -- check if the date is before january 15th
         case
-            when is_norah >= 1 then 'norah'
+            when is_norah >= 1 and is_client_pod = 0 then 'norah'
             when is_client_pod >= 1 then 'client'
-            when is_layla >= 1 then 'country'
+            when is_layla >= 1 and is_client_pod = 0 then 'country'
             when is_country_pod >= 1 then 'country'
             when is_isaac >= 1 then 'core'
             when is_core_pod >= 1 then 'core'
