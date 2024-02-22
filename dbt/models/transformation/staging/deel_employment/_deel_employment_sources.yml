@@ -24,3 +24,4 @@ sources:
       - name: payout_request_changelogs
       - name: payout_requests
       - name: payroll_event_versions
+      - name: global_ledger_logs
