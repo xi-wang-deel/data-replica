@@ -459,3 +459,12 @@ Boolean flag indicating if workflow features were used by the organization on th
 {% docs int_organization_deelhr_daily__spine_date %}
 The date corresponding to the data record, serving as a reference point for the aggregated information
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_hr_habit_active_on_date %}
+Boolean flag that indicates if the habit is active on the date - once a habit or setup date is established, it will be forever true
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_hr_setup_active_on_date %}
+Boolean flag that indicates if the setup is active on the date - once a habit or setup date is established, it will be forever true
+{% enddocs %}
+

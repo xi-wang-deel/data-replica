@@ -538,3 +538,12 @@ models:
       - name: spine_date
         description: |
           {{ doc("int_organization_deelhr_daily__spine_date") }}
+
+      - name: is_hr_habit_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_hr_habit_active_on_date") }}
+
+      - name: is_hr_setup_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_hr_setup_active_on_date") }}
+

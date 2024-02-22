@@ -167,6 +167,14 @@ logins as ( -- calculating the number of logins per organization by date
     group by mapping.organization_id, events.created_at::date
 ),
 
+deel_hr_activation as (
+    select
+        organization_id,
+        setup_date,
+        habit_date
+    from {{ ref('deel_hr_activation') }}
+),
+
 hr_records as ( -- import hr records - used to calculate employee counts
     select *
     from {{ ref('stg_deel_hr__usage') }}
@@ -195,7 +203,7 @@ cross_join as ( -- cross join date_spine with hr_org_ranges to create a date ran
         and hr_org_ranges.end_date
 ),
 
-final as (
+joined as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.organization_id', 'cross_join.date']) }} as unique_key,
         cross_join.date,
@@ -226,6 +234,15 @@ final as (
         coalesce(org_chart.count_relationships is not null, false) as is_org_chart_used_on_date,
         coalesce(logins.count_logins, 0) as direct_employees_logged_in_on_count,
         coalesce(logins.count_logins is not null, false) as are_direct_employees_logged_in_on_date,
+        -- calculating the earliest date on which the HR habit and setup became active for each organization
+        min(case when coalesce(deel_hr_activation_habit.habit_date is not null, false) then cross_join.date end) over (
+            partition by cross_join.organization_id
+            order by cross_join.date
+        ) as habit_activation_date,
+        min(case when coalesce(deel_hr_activation_setup.setup_date is not null, false) then cross_join.date end) over (
+            partition by cross_join.organization_id
+            order by cross_join.date
+        ) as setup_activation_date,
         -- calculate if any of the features are active on the date
         iff(
             is_custom_fields_used_on_date
@@ -291,6 +308,22 @@ final as (
             on
                 cross_join.organization_id = logins.organization_id
                 and cross_join.date = logins.created_date
+        left join deel_hr_activation as deel_hr_activation_habit
+            on
+                cross_join.organization_id = deel_hr_activation_habit.organization_id
+                and cross_join.date = deel_hr_activation_habit.habit_date
+        left join deel_hr_activation as deel_hr_activation_setup
+            on
+                cross_join.organization_id = deel_hr_activation_setup.organization_id
+                and cross_join.date = deel_hr_activation_setup.setup_date
+),
+
+final as (
+    select
+        *,
+        coalesce(date >= habit_activation_date, false) as is_hr_habit_active_on_date,
+        coalesce(date >= setup_activation_date, false) as is_hr_setup_active_on_date
+    from joined
 )
 
 select *
