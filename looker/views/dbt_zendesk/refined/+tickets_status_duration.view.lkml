@@ -188,6 +188,7 @@ view: +tickets_status_duration {
     type: count_distinct
     sql: ${ticket_id} ;;
     filters: [is_open_status_duration_before_first_escalation_higher_20m: "Yes"]
+    drill_fields: [tickets.ticket_detail*, is_open_status_duration_before_first_escalation_higher_20m]
     description: "Count Tickets that were escalated after being opened for more than 20 minutes"
   }
 
