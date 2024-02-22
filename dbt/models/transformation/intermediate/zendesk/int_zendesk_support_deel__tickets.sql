@@ -905,6 +905,27 @@ select
         when long_process_category = 'Multi Country tickets' then 'Support L1'
         when long_process_category = 'Support Escalations' then 'Support L1'
     end as long_process_team,
+    iff(
+        t.created_at <= '2024-01-15', -- check if the date is before january 15th
+        case
+            when is_norah >= 1 then 'norah'
+            when is_client_pod >= 1 then 'client'
+            when is_layla >= 1 then 'country'
+            when is_country_pod >= 1 then 'country'
+            when is_isaac >= 1 then 'core'
+            when is_core_pod >= 1 then 'core'
+            when is_reviews_pod >= 1 then 'r&c'
+            else 'core'
+        end,
+        case
+            when is_norah >= 1 then 'norah'
+            when is_client_pod >= 1 then 'client'
+            when is_country_pod >= 1 then 'country'
+            when is_core_pod >= 1 then 'core'
+            when is_reviews_pod >= 1 then 'r&c'
+            else 'core'
+        end
+    ) as tagged_pod,
     iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
     iff(tg.tags_ai_sentiment = 0, false, true) as has_ai_sentiment_tag,
     iff(tg.tags_negative_sentiment = 0, false, true) as has_negative_sentiment_tag,

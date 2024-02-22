@@ -147,7 +147,7 @@ zd_all_metrics_events as (
         max(case when metric = 'agent_work_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as total_minutes_agent_work_time,
         max(case when metric = 'requester_wait_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
             as total_minutes_requester_wait_time,
-        max(case when metric = 'periodic_update_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
+        max(case when metric = 'periodic_update_time' then business_minutes_used_to_fulfill_sla end)
             as total_minutes_periodic_update_time,
         avg(case when metric = 'reply_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
         avg(case when metric = 'reply_time' and instance_id != 1 then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
@@ -502,6 +502,7 @@ select
     t.incorrect_level_raise_reason,
     t.long_process_category,
     t.long_process_team,
+    t.tagged_pod,
     t.ticket_absorbed_by,
     t.is_handoff_breached,
     t.is_internally_breached,
@@ -532,7 +533,7 @@ select
     iff(ame.count_requester_wait_time_breach > 0, true, false) as is_requester_wait_time_sla_breached,
     iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
     iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
-    iff(ame.count_periodic_update_time > 0, true, false) as is_periodic_update_time_sla_breached,
+    iff(ame.count_periodic_update_time_breach > 0, true, false) as is_periodic_update_time_sla_breached,
     t.has_autoclosed_tag,
     t.has_ai_sentiment_tag,
     t.has_negative_sentiment_tag,
@@ -658,9 +659,9 @@ from
     left join last_comment as lc
         on t.ticket_id = lc.ticket_id
     left join {{ ref('int_simplesat__cx_csat_surveys') }} as ss
-        on t.ticket_id = ss.external_id
+        on t.ticket_id::string = ss.external_id::string
     left join {{ ref('int_simplesat__hrx_csat_surveys') }} as sshrx
-        on t.ticket_id = sshrx.external_id
+        on t.ticket_id::string = sshrx.external_id::string
     left join {{ ref('int_zendesk_support_deel__users') }} as ur2
         on t.custom_agent_owning_csat_id = ur2.user_id
     left join {{ ref('int_zendesk_support_deel__users') }} as ur3
