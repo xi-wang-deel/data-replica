@@ -18,9 +18,9 @@ with orgs_with_placeholder as ( -- import organization object
     union all
 
     select -- add in placeholder field for records with no org id
-        'no_organization_attributed',
+        'no_organization_attributed' as organization_id,
         'n/a' as account_id,
-        '2018-11-14'::date
+        '2018-11-14'::date as created_at
 ),
 
 distinct_business_unit as ( -- import business unit object
@@ -74,8 +74,6 @@ final as (
         left join distinct_business_unit as dbu
     where d.date between '2018-11-14' and current_date()
 --         and organization_id in ('3742', '4936', '64939', '24695', 'no_organization_attributed')
-    order by date, organization_id, business_unit
-
 )
 
 select *

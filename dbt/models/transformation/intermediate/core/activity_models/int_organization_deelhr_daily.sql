@@ -207,9 +207,10 @@ joined as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.organization_id', 'cross_join.date']) }} as unique_key,
         cross_join.date,
-        cross_join.organization_id,
+        cross_join.organization_id::text as organization_id,
         prod_activations.is_deel_hr_enabled,
         prod_activations.deel_hr_last_enabled_at,
+        'hris' as business_unit,
         coalesce(not prod_activations.is_deel_hr_enabled is not null, false) as is_deel_hr_churned,
         hr_records.onboarding_count as employee_onboarding_count,
         hr_records.active_count as employee_active_count,
@@ -232,7 +233,7 @@ joined as (
         coalesce(onboarding_direct_employees.count_onboarding is not null, false) as are_direct_employees_onboarded_on_date,
         coalesce(org_chart.count_relationships, 0) as org_chart_used_on_date_times,
         coalesce(org_chart.count_relationships is not null, false) as is_org_chart_used_on_date,
-        coalesce(logins.count_logins, 0) as direct_employees_logged_in_on_count,
+        coalesce(logins.count_logins, 0) as direct_employees_logged_in_on_date_count,
         coalesce(logins.count_logins is not null, false) as are_direct_employees_logged_in_on_date,
         -- calculating the earliest date on which the HR habit and setup became active for each organization
         min(case when coalesce(deel_hr_activation_habit.habit_date is not null, false) then cross_join.date end) over (

@@ -88,6 +88,12 @@ api_usage_by_org_by_day as (
     from {{ ref('int_organization_api_daily') }}
 ),
 
+deel_hr_by_org_by_day as (
+    select *
+    from {{ ref('int_organization_deelhr_daily') }}
+),
+
+
 final as ( -- join all activity tables to the data spine
     select
         {{ dbt_utils.generate_surrogate_key(['dos.date', 'dos.organization_id', 'dos.business_unit']) }} as unique_key,
@@ -154,7 +160,27 @@ final as ( -- join all activity tables to the data spine
         round(rod.arr_usd, 2) as arr_usd,
 
         -- boolean check
-        rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active
+        rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active,
+
+        -- deel hr
+        deel_hr.is_deel_hr_enabled,
+        deel_hr.deel_hr_last_enabled_at,
+        deel_hr.is_deel_hr_churned,
+        deel_hr.employee_onboarding_count,
+        deel_hr.employee_active_count,
+        deel_hr.employee_offboarding_count,
+        deel_hr.direct_employees_logged_in_on_date_count,
+        deel_hr.org_chart_used_on_date_times,
+        deel_hr.direct_employees_onboarded_times,
+        deel_hr.dashboards_used_on_date_times,
+        deel_hr.custom_data_reports_used_on_date_times,
+        deel_hr.mass_edits_used_on_date_times,
+        deel_hr.time_offs_used_on_date_times,
+        deel_hr.workflow_used_on_date_times,
+        deel_hr.custom_fields_used_on_date_times,
+        deel_hr.is_deel_hr_feature_active_on_date,
+        deel_hr.is_hr_habit_active_on_date,
+        deel_hr.is_hr_setup_active_on_date
 
     from
         organization_spine_daily as dos
@@ -214,6 +240,11 @@ final as ( -- join all activity tables to the data spine
                 dos.date::date = api.date::date
                 and dos.organization_id = api.organization_id
                 and dos.business_unit = api.business_unit
+        left join deel_hr_by_org_by_day as deel_hr
+            on
+                dos.date = deel_hr.date
+                and dos.organization_id = deel_hr.organization_id
+                and dos.business_unit = deel_hr.business_unit
 )
 
 select *
