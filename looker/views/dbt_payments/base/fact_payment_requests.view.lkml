@@ -396,14 +396,14 @@ view: fact_payment_requests {
 
   dimension: is_debit_confirmed {
     type: yesno
-    sql: ${TABLE}."IS_DEBIT_CONFIRMED ;;
+    sql: ${TABLE}."IS_DEBIT_CONFIRMED" ;;
     description: "Boolean field indicates if the money has reached the beneficiary's account"
   }
 
 
   dimension: treasury_id {
     type: string
-    sql: ${TABLE}."TREASURY_ID ;;
+    sql: ${TABLE}."TREASURY_ID" ;;
     description: "ID of treasury transaction from debit_confirmation_data JSON"
   }
 
@@ -580,5 +580,4 @@ view: fact_payment_requests {
    value_format_name: "percent_2"
    sql: DIV0(${count_automated_debit_confirmed_requests}, ${count_request_ids});;
  }
-
 }
