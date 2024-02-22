@@ -19,6 +19,15 @@ count_entities as (
     from gp_entity_settings
 ),
 
+active_contracts as (
+    select
+        payroll_legal_entity_id,
+        count(distinct contract_oid) as count_active_gp_contracts
+    from {{ ref('fact_gp_employments_activity') }}
+    where activity_date = current_date()
+    group by payroll_legal_entity_id
+),
+
 entities as (
     select *
     from {{ ref('dim_legal_entity') }}
@@ -47,9 +56,9 @@ entities_w_active_payroll_event as (
 first_payroll_cycle_by_entity as (
     select
         payroll_legal_entity_id,
-        min(cycle_start_date) as first_payroll_cycle_generated_at,
-        min(cycle_end_date) as first_payroll_cycle_completed_at
-    from {{ ref('int_payroll_calendar_steps_mapped') }}
+        min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at,
+        min(first_cycle_generated_end_date) as first_payroll_cycle_completed_at
+    from {{ ref('dim_gp_employments') }}
     group by payroll_legal_entity_id
 ),
 
@@ -145,6 +154,7 @@ final as (
         active_payroll_event.open_payroll_events,
         coalesce(chart_accounts.number_chart_account, 0) as number_chart_account,
         cd.count_customer_deliverables,
+        coalesce(active_contracts.count_active_gp_contracts, 0) as count_active_gp_contracts,
 
         -- Timestamps
         entities.gp_employee_app_access_allowed_at,
@@ -180,6 +190,8 @@ final as (
             on settings.payroll_legal_entity_id = entities.legal_entity_id
         left join active_entities
             on settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
+        left join active_contracts
+            on settings.payroll_legal_entity_id = active_contracts.payroll_legal_entity_id
         left join payment_method_update
             on settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
         left join first_payroll_cycle_by_entity as first_cycle

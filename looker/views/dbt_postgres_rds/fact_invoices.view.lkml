@@ -681,6 +681,15 @@ view: fact_invoices {
     sql: ${TABLE}."SAAS_FEE_SERVICE_REPORT_PERIOD" ;;
   }
 
+  dimension_group: one_off_tool_invoice_service_period_date {
+    description: "Reporting period for service report associated with invoices created using the one off tool"
+    type: time
+    timeframes: [
+      month
+    ]
+    sql: ${TABLE}."ONE_OFF_TOOL_INVOICE_SERVICE_PERIOD_DATE" ;;
+  }
+
   dimension: refunded_invoice_type {
     type: string
     description: "Type of Invoice that was Refunded (shows up on Credit Note invoices)"

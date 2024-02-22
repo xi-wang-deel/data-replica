@@ -531,6 +531,10 @@ models:
         description: |
           {{ doc("base_invoices__saas_fee_service_report_period") }}
 
+      - name: one_off_tool_invoice_service_period_date
+        description: |
+          {{ doc("base_invoices__one_off_tool_invoice_service_period_date") }}
+
       - name: due_date
         description: |
           {{ doc("stg_deel_public__invoice__due_date") }}

@@ -19,8 +19,8 @@ with final as (
         u._fivetran_synced
     from
         {{ source('jira', 'user') }} as u
-        left join {{ source('google_sheets', 'jira_users') }} as g --to retrieve missing emails bcs of JIRA default PII settings
-            on u.id = g.user_id
+        left join {{ source('api', 'jira_users') }} as g
+            on u.id = g.account_id
 )
 
 select *

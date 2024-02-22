@@ -26,14 +26,14 @@ final as (
         -- Strings
 
         -- Numerics
-        g2n.total_cost,
+        g2n.employer_cost,
         g2n.number_of_validations,
         g2n.net_salaries,
         g2n.liabilities,
         g2n.total_paid_through_deel,
         g2n.number_of_errors,
-        g2n.total_employees,
-        g2n.count_contracts_discrepancies,
+        g2n.g2n_total_employees,
+        g2n.g2n_contracts_discrepancies,
 
         -- Booleans
         g2n.has_blocking_errors,
@@ -44,9 +44,9 @@ final as (
         g2n.work_cycle_start,
         g2n.work_cycle_end,
         g2n.pay_date,
-        g2n.created_at,
-        g2n.deleted_at,
-        g2n.updated_at
+        g2n.g2n_created_at,
+        g2n.g2n_deleted_at,
+        g2n.g2n_updated_at
     from g2n_report as g2n
 )
 

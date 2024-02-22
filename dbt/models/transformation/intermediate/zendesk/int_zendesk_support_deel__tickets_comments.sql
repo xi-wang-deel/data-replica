@@ -14,10 +14,10 @@ with tickets as (
 assignee_group as (
     select
         gm.user_id,
-        count(distinct case when g.name in ('Employee Experience', 'Employee Experience L2', 'HR Experience') then gm.user_id end)
+        count(distinct case when g.group_category in ('HR Experience') then gm.user_id end)
             as is_employee_experience,
-        count(distinct case when g.name in ('Support L1', 'Support L1') then gm.user_id end) as is_customer_support,
-        count(distinct case when g.name in ('Payroll') then gm.user_id end) as is_payroll
+        count(distinct case when g.group_category in ('Support L1', 'Support L2') then gm.user_id end) as is_customer_support,
+        count(distinct case when g.group_category in ('Payroll') then gm.user_id end) as is_payroll
     from {{ ref('stg_zendesk_support_deel__groups_members') }} as gm
         left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on gm.group_id = g.group_id

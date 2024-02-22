@@ -23,7 +23,6 @@ pricebook as (
 
 products as (
     select * from {{ ref('stg_salesforce_legalpad__product2') }}
-    where is_active = true
 ),
 
 joins_t as (
@@ -44,6 +43,7 @@ joins_t as (
         -- booleans
         pricebookentry.is_active,
         pricebook.is_active as pricebook_is_active,
+        products.is_active as product_is_active,
 
         -- numerics
         pricebookentry.unit_price,
@@ -53,12 +53,16 @@ joins_t as (
     from
         pricebookentry
         left join pricebook
-            on pricebook.pricebook_id = pricebookentry.pricebook_2_id
+            on pricebookentry.pricebook_2_id = pricebook.pricebook_id
         left join products
-            on products.product_id = pricebookentry.product_2_id
+            on pricebookentry.product_2_id = products.product_id
 )
 
 select *
-from joins_t
-where pricebook_is_active is not null and product_id is not null
+from
+    joins_t
+where
+    pricebook_is_active is not null
+    and
+    product_id is not null
 order by product_id

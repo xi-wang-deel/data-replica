@@ -62,7 +62,7 @@ zendesk_payroll_tickets as (
     where
         t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
         and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
-    group by month, country
+    group by date_trunc(month, t.created_at), d.alpha_2
 ),
 
 -- count of payslips by cycle start month and country code
@@ -76,7 +76,7 @@ payslips_by_cycle_month as (
         left join {{ ref('int_contracts') }} as c
             on fp.contract_oid = c.contract_oid
     where fp.published_at is not null
-    group by cycle_month, c.country
+    group by date_trunc(month, fp.cycle_start), c.country
 ),
 
 g2n_by_cycle as (
@@ -84,9 +84,9 @@ g2n_by_cycle as (
         payroll_event_external_id as payroll_event_id,
         count(distinct g2n_report_id) as count_g2n,
         count(case when has_blocking_errors = true then g2n_report_id end) as count_block_errors_g2n,
-        count(case when deleted_at is not null then g2n_report_id end) as count_deleted_g2n
-    from {{ ref('stg_deel_public__g2n_report') }}
-    group by payroll_event_id
+        count(case when g2n_deleted_at is not null then g2n_report_id end) as count_deleted_g2n
+    from {{ ref('int_g2n_reports') }}
+    group by payroll_event_external_id
 ),
 
 tickets_per_payslip_by_month_country as (
@@ -156,7 +156,7 @@ items_by_payroll_event as ( -- getting number of updated items per contract id a
         left join count_items_changed
             on epe.employment_payroll_event_id = count_items_changed.employment_payroll_event_id
     where prc.system_name = 'CONTRACT_OID'
-    group by contract_oid, pe.payroll_event_id
+    group by pri.value, pe.payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 3

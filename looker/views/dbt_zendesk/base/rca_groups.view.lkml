@@ -1,7 +1,40 @@
 view: rca_groups {
   sql_table_name: dbt_machine_learning.zd_rca_groups ;;
 
-  # This is a WIP to try and cluster tickets within a root cause to detect exactly the problem.
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JULIEN_DENES' ;;
+## Created date:02/14/23;;
+## Updated date:02/14/24;;
+## Description:' 'This is a WIP to try and cluster tickets within a root cause to detect exactly the problem.;;
+
+#}
+
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+  # Explore cluster's tickets (temp)
+  set: group_details {
+    fields: [tickets.id, tickets.last_chat_load_root_cause,
+      group, group_summary, keywords.problem_statement]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: ticket_id {
     type: number
@@ -62,14 +95,20 @@ view: rca_groups {
     description: "Time at which clusters were computed"
   }
 
+
+#}
+
+##################
+#---MEASURES---  #
+##################
+
+#{
+
   measure: count {
     type: count
     drill_fields: []
   }
 
-  # Explore cluster's tickets (temp)
-  set: group_details {
-    fields: [tickets.id, tickets.last_chat_load_root_cause,
-             group, group_summary, keywords.problem_statement]
-  }
+#}
+
 }

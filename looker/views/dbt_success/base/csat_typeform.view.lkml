@@ -138,20 +138,6 @@ view: csat_typeform {
     sql: ${TABLE}."SURVEY_ID" ;;
   }
 
-  dimension: survey_score {
-    group_label: "Survey Dimensions"
-    description: "Positive or negative score derived from specified answers. Logic defined in documentation page."
-    type: string
-    sql: ${TABLE}."SURVEY_SCORE" ;;
-  }
-
-  dimension: survey_score_numeric {
-    group_label: "Survey Dimensions"
-    description: "Positive results are given a value of 1 and negative results given a value of 0."
-    type: number
-    sql: ${TABLE}."SURVEY_SCORE_NUMERIC" ;;
-  }
-
   dimension: survey_type {
     group_label: "Survey Dimensions"
     type: string
@@ -256,21 +242,13 @@ view: csat_typeform {
     drill_fields: [answer_details*]
   }
 
-  measure: avg_survey_score_numeric {
-    description: "Average score across surveys. Positive results are given a value of 1 and negative a value of 0."
-    type: average_distinct
-    value_format: "0.00"
-    sql_distinct_key: ${survey_id} ;;
-    sql: ${survey_score_numeric} ;;
-    drill_fields: [survey_details*]
-  }
 
   set: answer_details {
     fields: [survey_id, answer_id, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, question_category, answer_value, submitted_at_date]
   }
 
   set: survey_details {
-    fields: [survey_id, survey_score, survey_score_numeric, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, submitted_at_date, count_answers]
+    fields: [survey_id, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, submitted_at_date, count_answers]
   }
 
 }

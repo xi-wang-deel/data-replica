@@ -1,8 +1,34 @@
-include: "tickets_tag.view.lkml"
-
 
 view: tickets_tag {
   sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_tag ;;
+
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/21;;
+## Updated date:12/14/24;;
+## Description:' 'Tickets tags base model;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: pk {
     hidden: yes
@@ -15,19 +41,25 @@ view: tickets_tag {
     sql: ${TABLE}.tag ;;
   }
 
- #dimension: team_name {
- #  type: string
- #  sql: ${TABLE}.team_name ;;
- #}
-
   dimension: ticket_id {
     type: number
     # hidden: yes
     sql: ${TABLE}.ticket_id ;;
   }
 
+#}
+
+##################
+#---MEASURES---  #
+##################
+
+#{
+
   measure: count {
     type: count
     drill_fields: [tickets.id]
   }
+
+  #}
+
 }

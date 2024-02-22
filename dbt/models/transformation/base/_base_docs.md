@@ -276,6 +276,10 @@ This indicates that the credit note invoice is only for management fees.
 Reporting period for SaaS fee service report associated with the invoice
 {% enddocs %}
 
+{% docs base_invoices__one_off_tool_invoice_service_period_date %}
+Service period for invoices created using the one off invoice tool. `null` otherwise.
+{% enddocs %}
+
 {% docs base_invoices__deleted_at %}
 If the invoice record has been hard deleted then this is when the record was synced to the data warehouse via Fivetran.
 Otherwise, it is the timestamp when the record was (soft) deleted.

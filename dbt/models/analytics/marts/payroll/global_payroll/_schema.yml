@@ -428,6 +428,10 @@ models:
         description: |
           Time when legal entity enabled GP customer deliverables
 
+      - name: count_active_gp_contracts
+        description: |
+          Number of active GP contracts
+
   - name: dim_gp_smoke_test_logs
     description: |
       Data Owner: Elijah Evans, Payroll Analytics

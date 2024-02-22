@@ -241,7 +241,7 @@ view: +fact_payroll_cycles {
 
   measure: g2n_employer_cost {
     type: sum
-    group_label: "G2N Metrics"
+    group_label: "G2N and Payroll Report Metrics"
     label: "G2N Employer Cost"
     description: "G2N total employer cost per G2N report"
     sql: ${employer_cost} ;;
@@ -249,7 +249,7 @@ view: +fact_payroll_cycles {
 
   measure: g2n_liabilities {
     type: sum
-    group_label: "G2N Metrics"
+    group_label: "G2N and Payroll Report Metrics"
     label: "G2N Liability"
     description: "G2N total liability per G2N report"
     sql: ${liabilities} ;;
@@ -257,7 +257,7 @@ view: +fact_payroll_cycles {
 
   measure: g2n_net_salaries {
     type: sum
-    group_label: "G2N Metrics"
+    group_label: "G2N and Payroll Report Metrics"
     label: "G2N Net Salary"
     description: "G2N total net salaries per G2N report"
     sql: ${net_salaries} ;;
@@ -265,10 +265,26 @@ view: +fact_payroll_cycles {
 
   measure: g2n_total_employee {
     type: sum
-    group_label: "G2N Metrics"
+    group_label: "G2N and Payroll Report Metrics"
     label: "G2N Total Employees"
     description: "G2N total employee (contract) per G2N report"
     sql: ${total_employees} ;;
+  }
+
+  measure: count_g2n_contracts_discrepancies {
+    type: sum
+    group_label: "G2N and Payroll Report Metrics"
+    label: "G2N Contracts Discrepancies"
+    description: "Number of contracts with discrepancy between client payroll report and G2N report"
+    sql: ${g2n_contracts_discrepancies} ;;
+  }
+
+  measure: count_client_report_contracts {
+    type: sum
+    group_label: "G2N and Payroll Report Metrics"
+    label: "Client Payroll Report Contracts"
+    description: "Number of contracts in client payroll report"
+    sql: ${client_report_contracts} ;;
   }
 
   measure: count_entities_w_recurring_items {

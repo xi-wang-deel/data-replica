@@ -68,7 +68,7 @@ select
             when
                 tfh.field_name = 'status'
                 and tfh.value in ('hold', 'closed', 'solved')
-                and (tfh.user_role = 'agent' or tfh.is_support_l1_group = 'Yes')
+                and (tfh.user_role = 'agent')
                 then tfh.updated
         end
     ) as first_updated_status,

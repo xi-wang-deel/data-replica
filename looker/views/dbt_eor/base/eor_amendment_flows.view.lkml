@@ -419,6 +419,21 @@ Values:
     description: "Time when the amendment was cancelled by the client"
   }
 
+  dimension_group: amendment_ea_countersigned_by_deel_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.amendment_ea_countersigned_by_deel_timestamp ;;
+    description: "Time when the amendment was countersigned by Deel"
+  }
+
   dimension: machine_instance {
     type: string
     sql: ${TABLE}.machine_instance ;;

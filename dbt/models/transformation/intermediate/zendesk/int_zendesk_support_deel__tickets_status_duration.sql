@@ -49,6 +49,7 @@ first_escalated_at as (
             'escalate_to_csm',
             'sent_to_csm',
             'escalated_to_payroll',
+            'escalated_to_techops',
             'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
             'pop_request_dlocal',
             'escalated_to_mobility',

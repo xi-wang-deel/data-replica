@@ -4,7 +4,25 @@ include: "groups.view.lkml"
 view: groups {
   sql_table_name: dbt_zendesk_support.zendesk_support_deel__groups ;;
 
-  ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/groups
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:12/14/21;;
+## Updated date:12/14/24;;
+## Description:' 'Groups base table;;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: id {
     primary_key: yes
@@ -62,14 +80,16 @@ view: groups {
     description: "The time of the last update of the group"
   }
 
-  dimension: url {
-    type: string
-    sql: ${TABLE}.url ;;
-    description: "The API URL of this group"
-  }
+ #dimension: url {
+ #  type: string
+ #  sql: ${TABLE}.url ;;
+ #  description: "The API URL of this group"
+ #}
 
-  measure: count {
-    type: count
-    drill_fields: [id, name, groups_members.count, organizations.count, tickets.count]
-  }
+#}
+
+# measure: count {
+#   type: count
+#   drill_fields: [id, name, groups_members.count, organizations.count, tickets.count]
+# }
 }

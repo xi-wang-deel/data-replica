@@ -175,7 +175,8 @@ final as (
         end as is_all_workforce_in_deel,
         to_date(org.deel_hr_access_status_changed_at) as dhr_enabled_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then to_date(sd.snapshot_date) end as setup_date,
-        hm.habit_date as habit_date,
+        case when setup_date is not null then to_date(torad.request_approved_date) end as aha_date,
+        case when aha_date is not null then hm.habit_date end as habit_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then sd.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then datediff(day, dhr_enabled_date, setup_date) end

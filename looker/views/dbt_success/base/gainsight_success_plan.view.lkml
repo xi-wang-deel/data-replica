@@ -255,6 +255,13 @@ view: gainsight_success_plan {
     description: "Number of USPs onboarded   "
   }
 
+  dimension: days_onboarding_delay {
+    group_label: "SP Onboarding Dimensions"
+    type: number
+    sql: ${TABLE}.days_onboarding_delay ;;
+    description: "Number of days between the planned and actual go-live date for a CS Success Plan Onboarding"
+  }
+
   dimension: is_overdue {
     group_label: "Success Plan Booleans"
     type: yesno
@@ -288,6 +295,13 @@ view: gainsight_success_plan {
     type: yesno
     sql: ${TABLE}.is_closed ;;
     description: "Returns TRUE if the Success Plan was closed on the current day or prior"
+  }
+
+  dimension: is_onboarding_delayed {
+    group_label: "SP Onboarding Dimensions"
+    type: yesno
+    sql: ${TABLE}.is_onboarding_delayed ;;
+    description: "Returns TRUE when actual_go_live_date is after planned_go_live_date"
   }
 
   dimension: start_date {
