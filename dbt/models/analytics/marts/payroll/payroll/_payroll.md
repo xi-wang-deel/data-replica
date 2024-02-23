@@ -323,6 +323,27 @@ number of contracts with discrepancy comparing with payroll client report
 number of contracts in client payroll report
 {% enddocs %}
 
+{% docs fact_payroll_cycles__has_gl_generation_error %}
+TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__gl_log_type %}
+GL log type
+{% enddocs %}
+
+{% docs fact_payroll_cycles__global_ledger_report_id %}
+Global Ledger report ID
+{% enddocs %}
+
+{% docs fact_payroll_cycles__global_ledger_log_id %}
+Global Ledger Log ID
+{% enddocs %}
+
+
 # payroll_packages
 
 {% docs payroll_packages__gp_gl_template_id %}
