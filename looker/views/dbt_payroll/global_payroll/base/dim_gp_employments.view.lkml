@@ -152,21 +152,6 @@ view: dim_gp_employments {
     sql: ${TABLE}."WAS_CREATED_VIA_MASS_UPLOAD" ;;
   }
 
-  dimension_group: first_cycle_generated_start {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."FIRST_CYCLE_GENERATED_START_DATE" ;;
-  }
-
   dimension: gp_contract_id {
     type: number
     sql: ${TABLE}."GP_CONTRACT_ID" ;;
@@ -255,22 +240,6 @@ view: dim_gp_employments {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."BANK_DETAILS_COMPLETED_AT" ;;
-  }
-
-
-  dimension_group: last_cycle_generated_start {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."LAST_CYCLE_GENERATED_START_DATE" ;;
   }
 
   dimension_group: leaver_cycle_start {

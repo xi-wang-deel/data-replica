@@ -7,13 +7,28 @@
     tags = ['zendesk_support']
 ) }}
 
-with min_conversation as (
+with first_escalated_at as (
     select
         ticket_id,
-        min(created) as created
+        first_escalated_at
     from
-        {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
-    where role = 'agent' --and comment_sequence = 1
+        {{ ref('int_zendesk_support_deel__tickets') }}
+),
+
+
+min_conversation as (
+    select
+        bc.ticket_id,
+        min(bc.created) as created,
+        count(distinct case
+            when bc.created < fe.first_escalated_at
+                then bc.user_id
+        end) as number_of_distinct_assignees_commenting_before_first_escalated
+    from
+        {{ ref('int_zendesk_support_deel__tickets_base_conversation') }} as bc
+        left join first_escalated_at as fe
+            on bc.ticket_id = fe.ticket_id
+    where bc.role = 'agent' --and comment_sequence = 1
     group by 1
 )
 
@@ -21,7 +36,7 @@ select
 
     -- IDs
     tfh.ticket_id,
-
+    tc.number_of_distinct_assignees_commenting_before_first_escalated,
     -- Strings
 
 
@@ -45,6 +60,44 @@ select
             )
             then tfh.value
     end) as number_of_cx_distinct_groups,
+    sum(case
+        when
+            tfh.field_name = 'assignee_id' and tfh.value is not null
+            and tfh.updated < t.first_escalated_at
+            then 1
+        else 0
+    end) as number_of_assignee_changes_before_first_escalated,
+    count(distinct case
+        when
+            tfh.field_name = 'assignee_id'
+            and tfh.updated < t.first_escalated_at
+            then tfh.value
+    end) as number_of_distinct_assignees_before_first_escalated,
+    count(distinct case
+        when
+            tfh.field_name = 'assignee_id'
+            and tfh.group_assigned_category in (
+                'L1 Support', 'L2 Support'
+            )
+            and tfh.updated < t.first_escalated_at
+            then tfh.value
+    end) as number_of_cx_distinct_assignees_before_first_escalated,
+    count(distinct case
+        when
+            tfh.field_name = 'group_id'
+            and tfh.updated < t.first_escalated_at
+            then tfh.value
+    end) as number_of_distinct_groups_before_first_escalated,
+    count(distinct case
+        when
+            tfh.field_name = 'group_id'
+            and tfh.group_assigned_category in (
+                'L1 Support', 'L2 Support'
+            )
+            and tfh.updated < t.first_escalated_at
+            then tfh.value
+    end) as number_of_cx_distinct_groups_before_first_escalated,
+
 
     -- Booleans
 
@@ -108,4 +161,6 @@ from
         on tfh.ticket_id = tc.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_escalations') }} as te
         on tfh.ticket_id = te.ticket_id
-group by tfh.ticket_id, tc.created--noqa: AM06
+    left join first_escalated_at as t
+        on tfh.ticket_id = t.ticket_id
+group by tfh.ticket_id, tc.number_of_distinct_assignees_commenting_before_first_escalated, tc.created--noqa: AM06

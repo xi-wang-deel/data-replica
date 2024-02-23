@@ -1415,6 +1415,14 @@ view: tickets{
     description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD. True if tickets don't have the following tags : 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1', 'reviews_ticket'"
   }
 
+  dimension: pod_name {
+    label: "Tagged POD"
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.tagged_pod ;;
+    description: "POD Classification according to these tags:'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4', 'cx_core_team', 'cx_country_team', 'cx_country_team_l2', 'reviews_ticket' & also considering these 2 tags before January 15th 2024 ('assigned_to_isaac', 'assigned_to_layla',). All untagged tickets are considered as POD Core"
+  }
+
   dimension: is_long_hold_exit {
     group_label: "CX dimensions"
     label: "Has Long_Hold_ Exit Tag"

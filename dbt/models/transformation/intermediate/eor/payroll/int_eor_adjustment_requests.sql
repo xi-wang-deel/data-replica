@@ -93,6 +93,17 @@ eor_contract as (
             on ec.contract_id = c.contract_id
 ),
 
+payout_packages as (
+    select
+        payroll_event_id,
+        is_completed
+    from {{ ref('stg_deel_employment__payout_packages') }}
+    where
+        payout_type not in ('EOR_LIABILITIES', 'GP_LIABILITIES')
+    group by 1, 2
+
+),
+
 final as (
     select
         -- IDs
@@ -252,10 +263,8 @@ final as (
             on ar.adjustment_category_id = ac.adjustment_category_id
         left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} as acg
             on ac.adjustment_category_group_id = acg.adjustment_category_group_id
-        left join {{ ref('stg_deel_employment__payout_packages') }} as pp
-            on
-                ar.payroll_event_id = pp.payroll_event_id
-                and pp.payout_type != 'EOR_LIABILITIES'
+        left join payout_packages as pp
+            on ar.payroll_event_id = pp.payroll_event_id
         left join {{ ref('stg_deel_employment__payroll_report_columns') }} as prc
             on ar.payroll_report_column_id = prc.payroll_report_column_id
         left join last_verification as lv

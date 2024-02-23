@@ -468,3 +468,8 @@ Boolean flag that indicates if the habit is active on the date - once a habit or
 Boolean flag that indicates if the setup is active on the date - once a habit or setup date is established, it will be forever true
 {% enddocs %}
 
+{% docs int_organization_deelhr_daily__direct_employees_logged_in_on_date_count %}
+The count of hris employees logged in an the specified date
+{% enddocs %}
+
+

@@ -64,14 +64,6 @@ models:
         description:
           Start date of employee's first payroll cycle with leaver label
 
-      - name: first_cycle_generated_start_date
-        description:
-          Start date of employee's first payroll cycle at deel
-
-      - name: last_cycle_generated_start_date
-        description:
-          Start date of employee's last generated payroll cycle at deel, including one-off payments after termination
-
       - name: completion_date
         description:
           End date of GP employee's contract

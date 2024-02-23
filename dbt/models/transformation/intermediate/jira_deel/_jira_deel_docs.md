@@ -118,6 +118,10 @@ This field is one out of three responsible to define the Successful GTM complian
 This field defines if the GTM epic was compliant or not. It is defined based on the following fields : gtm_product_governance_compliance, gtm_product_governance_epic_delays and gtm_stakeholder_governance_closed_tickets.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gtm_ticket_type %}
+This filed is used to identify the type of GTM ticket.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gtm_stakeholder_ticket_type %}
 This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project.
 {% enddocs %}

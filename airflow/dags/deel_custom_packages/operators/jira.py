@@ -15,14 +15,24 @@ class JiraApiOperator(BaseOperator, SkipMixin):
     - dataset - determines the endpoint to be used to get the data. See execute function for all options.
     - backfill - defaults to False. Backfills the data where applicable.
     - cursor - defaults to None. used to paginate where applicable.
+    - is_paginated - defaults to true. Used to determine if only one API call is made or several based on pagination.
     """
-    def __init__(self, dataset: str, backfill: bool = False, cursor: str = None, *args, **kwargs):
+    def __init__(
+            self,
+            dataset: str,
+            backfill: bool = False,
+            cursor: str = None,
+            is_paginated : bool = True,
+            *args,
+            **kwargs,
+            ):
         super().__init__(*args, **kwargs)
         self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.schema = "api"
         self.table_name = dataset
         self.backfill = backfill
         self.cursor = cursor
+        self.is_paginated = is_paginated
         self.email = aws_secret("JIRA_AUTH_EMAIL")
         self.token = aws_secret("JIRA_AUTH_TOKEN")
         self.organization_id = aws_secret("JIRA_ORGANIZATION_ID")
@@ -32,7 +42,12 @@ class JiraApiOperator(BaseOperator, SkipMixin):
 
     def execute(self, context):
         if self.table_name == "jira_audit_logs":
-            copy_query = self._get_data(exact_url="auditing/record", backfill=self.backfill, context=context)
+            copy_query = self._get_data(
+                exact_url="auditing/record",
+                is_paginated=self.is_paginated,
+                backfill=self.backfill,
+                context=context,
+            )
             return copy_query
 
         elif self.table_name == "jira_users":
@@ -40,10 +55,25 @@ class JiraApiOperator(BaseOperator, SkipMixin):
             self.xcom_push(context, key='last_known_cursor', value=last_known_cursor)
             return copy_query
 
-    def _get_data(self, exact_url: str, backfill: bool, context: dict):
+        elif self.table_name == "jira_custom_field_values":
+            copy_query = self._get_data(
+                exact_url="issue/createmeta?&expand=projects.issuetypes.fields",
+                is_paginated=self.is_paginated,
+                backfill=self.backfill,
+                context=context,
+            )
+            return copy_query
+
+    def _get_data(self, exact_url: str, is_paginated: bool, backfill: bool, context: dict):
         """
         Get the data from the API and store it as a CSV in S3
         """
+        url = self.base_user_url + exact_url
+        headers = {
+            "Accept": "application/json"
+        }
+        auth = (self.email, self.token)
+
         last_ds = datetime.strptime(context['ds'], "%Y-%m-%d").date()
         current_ds = last_ds + timedelta(days=1)
         from_ds = last_ds
@@ -56,35 +86,39 @@ class JiraApiOperator(BaseOperator, SkipMixin):
             from_ds = last_month_start_ds
             to_ds = current_month_start_ds
 
-        logging.info(f"Getting data from {from_ds} to {to_ds}")
-        url = self.base_user_url + exact_url
-        params = {
-            "from": from_ds,
-            "to": to_ds,
-            "offset": 0,
-        }
-        headers = {
-            "Accept": "application/json"
-        }
-        auth = (self.email, self.token)
+        if is_paginated:
+            logging.info(f"Getting data from {from_ds} to {to_ds}")
+            params = {
+                "from": from_ds,
+                "to": to_ds,
+                "offset": 0,
+            }
+            has_more = True
+            merged_data = []
+            while has_more:
+                logging.info(f"getting data from url: {url} with params: {params}")
+                response = make_request(url=url, headers=headers, auth=auth, params=params)
+                if response.status_code != 200:
+                    logging.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
+                    logging.error(f"RESPONSE: {response.text}")
+                    raise AirflowException(f"Error in Jira the API: {response.text}")
 
-        has_more = True
-        merged_data = []
-        while has_more:
-            logging.info(f"getting data from url: {url} with params: {params}")
-            response = make_request(url=url, headers=headers, auth=auth, params=params)
+                results = response.json()
+
+                if results["records"]:
+                    merged_data += results["records"]
+                    params["offset"] += 1000
+                else:
+                    has_more = False
+        else:
+            logging.info(f"getting data from url: {url}")
+            response = make_request(url=url, headers=headers, auth=auth)
             if response.status_code != 200:
                 logging.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
                 logging.error(f"RESPONSE: {response.text}")
                 raise AirflowException(f"Error in Jira the API: {response.text}")
 
-            results = response.json()
-
-            if results["records"]:
-                merged_data += results["records"]
-                params["offset"] += 1000
-            else:
-                has_more = False
+            merged_data = response.json()
 
         if not merged_data:
             downstream_tasks = context["task"].get_flat_relatives(upstream=False)
@@ -97,7 +131,27 @@ class JiraApiOperator(BaseOperator, SkipMixin):
                 )
             return
 
-        merged_data = list(map(lambda d: {**d, 'created': d['created'][:-5] + 'Z'}, merged_data))
+        # Table specific transformations
+        if self.table_name == "jira_audit_logs":
+            merged_data = list(map(lambda d: {**d, 'created': d['created'][:-5] + 'Z'}, merged_data))
+
+        if self.table_name == "jira_custom_field_values":
+            custom_fields = set()
+            custom_field_values = []
+            for project in merged_data["projects"]:
+                for issue_type in project["issuetypes"]:
+                    for field, field_details in issue_type["fields"].items():
+                        if (
+                            field.startswith("customfield_")
+                            and field not in custom_fields
+                            and "allowedValues" in set(field_details.keys())
+                        ):
+                            custom_fields.add(field)
+                            custom_field_values.append(
+                                {"id": field, "allowed_values": field_details["allowedValues"]}
+                            )
+            merged_data = custom_field_values
+
         csv_headers = list({key for dat in merged_data for key in dat.keys()})
         csv_files = [
             write_dict_csv(

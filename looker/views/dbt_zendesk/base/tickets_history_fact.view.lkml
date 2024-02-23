@@ -301,6 +301,48 @@ view: tickets_history_fact {
     description: "Number of distinct CX groups for a ticket"
   }
 
+  dimension: number_of_assignee_changes_before_first_escalated {
+    group_label: "Facts before 1st Escalation"
+    type: number
+    sql: ${TABLE}.number_of_assignee_changes_before_first_escalated ;;
+    description: "Number of times the assignee changed for a ticket before 1st Escalation (including initial assignemnt)"
+  }
+
+  dimension: number_of_distinct_assignees_before_first_escalated {
+    group_label: "Facts before 1st Escalation"
+    type: number
+    sql: ${TABLE}.number_of_distinct_assignees_before_first_escalated ;;
+    description: "Number of distinct assignees for a ticket before 1st Escalation"
+  }
+
+  dimension: number_of_cx_distinct_assignees_before_first_escalated {
+    group_label: "Facts before 1st Escalation"
+    type: number
+    sql: ${TABLE}.number_of_cx_distinct_assignees_before_first_escalated ;;
+    description: "Number of distinct CX assignees for a ticket before 1st Escalation"
+  }
+
+  dimension: number_of_distinct_groups_before_first_escalated {
+    group_label: "Facts before 1st Escalation"
+    type: number
+    sql: ${TABLE}.number_of_distinct_groups_before_first_escalated ;;
+    description: "Number of distinct groups for a ticket before 1st Escalation"
+  }
+
+  dimension: number_of_cx_distinct_groups_before_first_escalated {
+    group_label: "Facts before 1st Escalation"
+    type: number
+    sql: ${TABLE}.number_of_cx_distinct_groups_before_first_escalated ;;
+    description: "Number of distinct CX groups for a ticket before 1st Escalation"
+  }
+
+  dimension: number_of_distinct_assignees_commenting_before_first_escalated {
+    group_label: "Facts before 1st Escalation"
+    type: number
+    sql: ${TABLE}.number_of_distinct_assignees_commenting_before_first_escalated ;;
+    description: "Number of distinct Assignees making public comments in the ticket before 1st Escalation"
+  }
+
 #}
 
 }

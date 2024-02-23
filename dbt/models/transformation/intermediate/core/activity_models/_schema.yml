@@ -547,3 +547,9 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__is_hr_setup_active_on_date") }}
 
+      - name: direct_employees_logged_in_on_date_count
+        description: |
+          {{ doc("int_organization_deelhr_daily__direct_employees_logged_in_on_date_count") }}
+
+
+

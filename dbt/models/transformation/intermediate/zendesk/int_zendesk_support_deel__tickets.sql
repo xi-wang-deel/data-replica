@@ -908,9 +908,9 @@ select
     iff(
         t.created_at <= '2024-01-15', -- check if the date is before january 15th
         case
-            when is_norah >= 1 then 'norah'
+            when is_norah >= 1 and is_client_pod = 0 then 'norah'
             when is_client_pod >= 1 then 'client'
-            when is_layla >= 1 then 'country'
+            when is_layla >= 1 and is_client_pod = 0 then 'country'
             when is_country_pod >= 1 then 'country'
             when is_isaac >= 1 then 'core'
             when is_core_pod >= 1 then 'core'
@@ -926,10 +926,11 @@ select
             else 'core'
         end
     ) as tagged_pod,
-    iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
-    iff(tg.tags_ai_sentiment = 0, false, true) as has_ai_sentiment_tag,
-    iff(tg.tags_negative_sentiment = 0, false, true) as has_negative_sentiment_tag,
-    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated > 1, false, true) as has_tag_l2_slack_consult,
+    iff(tg.tags_auto_closed >= 1, true, false) as has_autoclosed_tag,
+    iff(tg.tags_ai_sentiment >= 1, true, false) as has_ai_sentiment_tag,
+    iff(tg.tags_negative_sentiment >= 1, true, false) as has_negative_sentiment_tag,
+    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated_to_slack_consult is null or tg.tag_cx_escalated >= 1, false, true)
+        as has_tag_l2_slack_consult,
     case
         when
             tg.tags_auto_closed = 0
@@ -947,12 +948,12 @@ select
             then 'L2'
     end as ticket_absorbed_by,
     leg.last_group_category_ever,
-    iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,
-    iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
-    iff(tg.tags_smb = 0, false, true) as has_smb_tag,
-    iff(tg.tags_l1_voice_mail = 0, false, true) as has_l1_voice_mail_tag,
-    iff(tg.tags_scheduled_call = 0, false, true) as has_scheduled_call_tag,
-    iff(tg.tags_cx_transfer_to_another_pod = 0, false, true) as has_cx_transfer_to_another_pod_tag,
+    iff(tg.tags_smb_pooled_scale >= 1, true, false) as has_smb_pooled_scale_tag,
+    iff(tg.tags_pooled_escale_tx_to_support >= 1, true, false) as has_pooled_scale_tx_to_support_tag,
+    iff(tg.tags_smb >= 1, true, false) as has_smb_tag,
+    iff(tg.tags_l1_voice_mail >= 1, true, false) as has_l1_voice_mail_tag,
+    iff(tg.tags_scheduled_call >= 1, true, false) as has_scheduled_call_tag,
+    iff(tg.tags_cx_transfer_to_another_pod >= 1, true, false) as has_cx_transfer_to_another_pod_tag,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
     tia.tag_jira_escalated_at as jira_escalated_at,

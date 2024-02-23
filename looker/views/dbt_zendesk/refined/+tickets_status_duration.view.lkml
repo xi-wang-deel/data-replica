@@ -36,6 +36,13 @@ view: +tickets_status_duration {
     description: "Flags as true if Tickets were escalated after being opened for more than 20 minutes"
   }
 
+  dimension: open_status_duration_minutes_before_first_escalation {
+    group_label: "General dimensions"
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS_BEFORE_FIRST_ESCALATION"* 60 ;;
+  }
+
   dimension: ex_actionable_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
@@ -188,7 +195,7 @@ view: +tickets_status_duration {
     type: count_distinct
     sql: ${ticket_id} ;;
     filters: [is_open_status_duration_before_first_escalation_higher_20m: "Yes"]
-    drill_fields: [tickets.ticket_detail*, is_open_status_duration_before_first_escalation_higher_20m]
+    drill_fields: [tickets.ticket_detail*, is_open_status_duration_before_first_escalation_higher_20m, open_status_duration_minutes_before_first_escalation]
     description: "Count Tickets that were escalated after being opened for more than 20 minutes"
   }
 
