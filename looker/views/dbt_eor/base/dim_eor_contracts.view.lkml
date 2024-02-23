@@ -865,6 +865,8 @@ view: dim_eor_contracts {
       time,
       date,
       week,
+      day_of_week,
+      day_of_week_index,
       month,
       quarter,
       year
