@@ -24,3 +24,8 @@ sources:
       - name: payout_request_changelogs
       - name: payout_requests
       - name: payroll_event_versions
+      - name: payroll_taxes
+      - name: payroll_adjustment_items
+      - name: payroll_adjustments
+
+
