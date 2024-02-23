@@ -76,7 +76,16 @@ final as (
                 and sa.section_id = sc.section_id
                 and sa.question_id = sc.question_id
                 and sa.scorecard_id = sc.scorecard_id
-    where eq.scorecard_question_key is not null
+    where
+        eq.scorecard_question_key is not null
+        and eq.description not in (
+            'Saved Spot',
+            'Did the agent proactively offer and encourage the user to complete a CSAT survey at the end of the interaction? - ONLY FOR SOLVED TICKETS',--noqa
+            'Did the agent use the appropriate professional tone and language?',
+            'Did the agent close the ticket in a timely manner?',
+            'Did the agent respond to the user in a timely manner?',
+            'Could the resolution time for this ticket have been shorter?'
+        )
 )
 
 select
@@ -93,7 +102,11 @@ select
 
     -- Strings
     section_name,
-    question_name,
+    iff(
+        question_name
+        = 'Did the agent correctly select the root cause, reference the appropriate OD article accurately, and choose the right employee country when necessary?',--noqa
+        'Did the agent correctly select the root cause and choose the right employee country when necessary?', question_name
+    ) as question_name,
     question_remediation_tip,
     question_comment,
     question_label,

@@ -71,5 +71,15 @@ view: +dim_gp_entities {
     drill_fields: [details*]
   }
 
+  measure: count_active_gp_contracts {
+    group_label: "Contract metrics"
+    label: "Count Active GP contracts"
+    description: "Number of active gp contracts"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_active_gp_contracts ;;
+    drill_fields: [details*]
+  }
+
 
 }

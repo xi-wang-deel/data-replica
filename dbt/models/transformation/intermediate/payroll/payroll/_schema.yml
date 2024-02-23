@@ -487,3 +487,95 @@ models:
       - name: start_date
         description: |
           {{ doc("int_deel_master_country_teams__start_date") }}
+
+  - name: int_g2n_reports
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Intermediate model with g2n report data 
+
+    columns:
+      - name: g2n_report_id
+        description: |
+          {{ doc("int_g2n_reports__g2n_report_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_g2n_reports__client_legal_entity_id") }}
+
+      - name: icp_country_id
+        description: |
+          {{ doc("int_g2n_reports__icp_country_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("int_g2n_reports__payroll_event_external_id") }}
+
+      - name: updater_id
+        description: |
+          {{ doc("int_g2n_reports__updater_id") }}
+
+      - name: g2n_contracts_discrepancies
+        description: |
+          {{ doc("int_g2n_reports__g2n_contracts_discrepancies") }}
+
+      - name: has_blocking_errors
+        description: |
+          {{ doc("int_g2n_reports__has_blocking_errors") }}
+
+      - name: liabilities
+        description: |
+          {{ doc("int_g2n_reports__liabilities") }}
+
+      - name: net_salaries
+        description: |
+          {{ doc("int_g2n_reports__net_salaries") }}
+
+      - name: number_of_errors
+        description: |
+          {{ doc("int_g2n_reports__number_of_errors") }}
+
+      - name: number_of_validations
+        description: |
+          {{ doc("int_g2n_reports__number_of_validations") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("int_g2n_reports__employer_cost") }}
+
+      - name: g2n_total_employees
+        description: |
+          {{ doc("int_g2n_reports__g2n_total_employees") }}
+
+      - name: total_paid_through_deel
+        description: |
+          {{ doc("int_g2n_reports__total_paid_through_deel") }}
+
+      - name: work_cycle_end
+        description: |
+          {{ doc("int_g2n_reports__work_cycle_end") }}
+
+      - name: work_cycle_start
+        description: |
+          {{ doc("int_g2n_reports__work_cycle_start") }}
+
+      - name: g2n_created_at
+        description: |
+          {{ doc("int_g2n_reports__g2n_created_at") }}
+
+      - name: g2n_deleted_at
+        description: |
+          {{ doc("int_g2n_reports__g2n_deleted_at") }}
+
+      - name: pay_date
+        description: |
+          {{ doc("int_g2n_reports__pay_date") }}
+
+      - name: g2n_updated_at
+        description: |
+          {{ doc("int_g2n_reports__g2n_updated_at") }}

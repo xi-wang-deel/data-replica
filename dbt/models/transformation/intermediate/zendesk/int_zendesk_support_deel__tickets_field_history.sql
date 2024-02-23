@@ -284,9 +284,6 @@ select
     last_value(group_category ignore nulls)
         over (partition by t.ticket_id order by t.updated, group_category rows between unbounded preceding and current row)
         as group_assigned_category,
-    iff(sp.support_user_id is not null and t.user_id not in ('387334646758', '384010408438'), 'Yes', null) as is_support_l1_group,
-    iff(sp2.support_user_id is not null, 'Yes', null) as is_agent_support_l1_group,
-    --iff(ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null, null, ca.new_status) as new_status,
     case
         when
             ca.new_status = 'reopened'

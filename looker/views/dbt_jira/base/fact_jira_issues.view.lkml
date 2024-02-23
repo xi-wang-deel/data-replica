@@ -2264,6 +2264,14 @@ dimension_group: sla_start_timer{
     description: "This field defines if the GTM epic was compliant or not. It is defined based on the following fields : gtm_product_governance_compliance, gtm_product_governance_epic_delays and gtm_stakeholder_governance_closed_tickets"
   }
 
+  dimension: gtm_ticket_type {
+    label: "GTM Ticket Type"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}."GTM_TICKET_TYPE";;
+    description: "This filed is used to identify the type of GTM ticket."
+  }
+
   dimension: gtm_stakeholder_ticket_type {
     label: "Stakeholder Ticket Type"
     group_label: "GTM"

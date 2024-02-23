@@ -14,7 +14,8 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
-include: "../views/dbt_zendesk/base/*.view.lkml"
+include: "../views/dbt_zendesk/base/agent_handling_time.view.lkml"
+include: "../views/dbt_zendesk/refined/+agent_handling_time.view.lkml"
 
 
 

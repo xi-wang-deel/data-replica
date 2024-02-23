@@ -23,7 +23,7 @@ where
     t.status != 'deleted'
     and (t.via_channel != 'side_conversation' or t.via_channel is null)
     and (t.form_name != 'Support Internal requests' or t.form_name is null)
-    and (t.first_group_ever in ('Support L1', 'Norah') or g.name in ('Support L1', 'Norah'))
+    and g.group_category = 'L1 Support'
     and t.last_chat_load_root_cause is not null
-    and t.last_chat_load_root_cause not like '%other%'
+    and t.last_chat_load_root_cause not like '%other__%'
     and m.organization_id is not null

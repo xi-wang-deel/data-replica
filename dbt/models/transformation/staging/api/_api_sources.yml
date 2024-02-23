@@ -49,3 +49,4 @@ sources:
       - name: interest_rates
       - name: front_events_api_data
       - name: front_messages_api_data
+      - name: jira_users

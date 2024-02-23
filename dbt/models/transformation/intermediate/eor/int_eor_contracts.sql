@@ -139,7 +139,8 @@ termination_end_date as (
     select
         eor_contract_id,
         end_date,
-        status
+        status,
+        created_at
     from {{ ref('stg_deel_eor_experience__termination_flows') }}
     where status != 'CANCELLED'
 ),
@@ -594,6 +595,7 @@ final as (
         iff(eoradj.has_fixed_adjustment_from_quote_flow > 0, true, false) as has_fixed_adjustment_from_quote_flow,
 
         -- Termination End Date
+        ted.created_at as termination_requested_at,
         iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz, null) as termination_completed_end_date,
         iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz, null)
             as is_tenure_shorter_than_6_months,
@@ -1044,6 +1046,7 @@ select
     first_deposit_created_at,
     first_deposit_due_at,
     first_deposit_paid_at,
+    termination_requested_at,
     bank_info_updated_at,
     last_onhold_note_created_at,
     last_profile_note_created_at,

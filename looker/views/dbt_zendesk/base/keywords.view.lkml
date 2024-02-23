@@ -1,6 +1,25 @@
 view: keywords {
   sql_table_name: dbt_machine_learning.zd_keywords ;;
 
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JULIEN_DENES' ;;
+## Created date:02/14/23;;
+## Updated date:02/14/24;;
+## Description:' 'Keywords base table;;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
   dimension: ticket_id {
     type: number
     primary_key: yes
@@ -47,8 +66,19 @@ view: keywords {
     description: "Time at which keywords were extracted"
   }
 
+#}
+
+##################
+#---MEASURES---  #
+##################
+
+#{
+
   measure: count {
     type: count
     drill_fields: []
   }
+
+#}
+
 }

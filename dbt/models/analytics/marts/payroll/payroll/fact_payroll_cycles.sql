@@ -20,21 +20,26 @@ calendar as (
 
 gross_to_net as (
     select
-        g2n.payroll_event_external_id,
-        g2n.total_cost as employer_cost,
-        g2n.liabilities,
-        g2n.net_salaries,
-        g2n.created_at as g2n_created_at,
-        g2n.updated_at as g2n_updated_at,
-        count(distinct g2ni.contract_oid) as total_employees
-    from {{ ref('stg_deel_public__g2n_report_items') }} as g2ni
-        left join {{ ref('stg_deel_public__g2n_report') }} as g2n
-            on g2ni.g2n_report_id = g2n.g2n_report_id
+        payroll_event_external_id,
+        employer_cost,
+        liabilities,
+        net_salaries,
+        g2n_created_at,
+        g2n_updated_at,
+        g2n_total_employees,
+        g2n_contracts_discrepancies
+    from {{ ref('int_g2n_reports') }}
     where
-        g2n.has_blocking_errors = false
-        and g2n.deleted_at is null
-        and g2ni.deleted_at is null
-    {{ dbt_utils.group_by(n=6) }}
+        has_blocking_errors = false
+        and g2n_deleted_at is null
+),
+
+client_report_contracts as (
+    select
+        payroll_event_id,
+        count(employment_payroll_event_id) as count_client_report_contracts
+    from {{ ref('int_deel_employment_payroll_events_joined') }}
+    group by payroll_event_id
 ),
 
 recurring_items as (
@@ -44,7 +49,7 @@ recurring_items as (
         sum(active_employee_recurring_items) as total_recurring_items,
         sum(amount_recurring_items) as recurring_items_amount
     from {{ ref('fact_employee_payroll_cycles') }}
-    group by 1
+    group by payroll_event_id
 ),
 
 scheduled_publish as (
@@ -194,7 +199,9 @@ final as (
         g2n.employer_cost,
         g2n.liabilities,
         g2n.net_salaries,
-        g2n.total_employees,
+        g2n.g2n_total_employees,
+        g2n.g2n_contracts_discrepancies,
+        crc.count_client_report_contracts,
         items.employments_w_recurring_items,
         items.total_recurring_items,
         items.recurring_items_amount,
@@ -255,6 +262,8 @@ final as (
             on pe.payroll_event_id = items.payroll_event_id
         left join scheduled_publish
             on pe.payroll_event_id = scheduled_publish.payroll_event_id
+        left join client_report_contracts as crc
+            on pe.payroll_event_id = crc.payroll_event_id
 )
 
 select *

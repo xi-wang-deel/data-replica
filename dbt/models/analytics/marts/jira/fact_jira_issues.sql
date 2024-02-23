@@ -222,6 +222,7 @@ final as (
         issues.gtm_product_governance_closed_tickets,
         issues.gtm_stakeholder_governance_closed_tickets,
         issues.gtm_successful_compliance,
+        issues.gtm_ticket_type,
         issues.gtm_stakeholder_ticket_type,
         issues.gtm_stakeholder_governance_team_level_compliance,
         issues.gtm_product_team,

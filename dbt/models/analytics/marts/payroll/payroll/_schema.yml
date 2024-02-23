@@ -333,6 +333,30 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__g2n_updated_at") }}
 
+      - name: employer_cost
+        description: |
+          {{ doc("fact_payroll_cycles__employer_cost") }}
+
+      - name: liabilities
+        description: |
+          {{ doc("fact_payroll_cycles__liabilities") }}
+
+      - name: net_salaries
+        description: |
+          {{ doc("fact_payroll_cycles__net_salaries") }}
+
+      - name: g2n_total_employees
+        description: |
+          {{ doc("fact_payroll_cycles__g2n_total_employees") }}
+
+      - name: g2n_contracts_discrepancies
+        description: |  
+          {{ doc("fact_payroll_cycles__g2n_contracts_discrepancies") }}
+
+      - name: count_client_report_contracts
+        description: |  
+          {{ doc("fact_payroll_cycles__count_client_report_contracts") }}
+
   - name: payroll_packages
     description:  |
         Data Owner: Joao Ducatti, Payroll
@@ -473,9 +497,7 @@ models:
   - name: gross_to_net_payroll_report_items
     description: |
       Data Owner: Joao Ducatti, Payroll Data
-      
       Slack Channel ID: C05BGTUMZ9Q
-
       DEV Owner: Core Payroll
 
       This model is for surfacing the Gross to Net Payroll Report Items in the Analytics database.
@@ -489,20 +511,95 @@ models:
 
   - name: gross_to_net_payroll_reports
     description: |
-      Data Owner: Joao Ducatti, Payroll Data
-      
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: Core Payroll
-
-      This model is for surfacing the Gross to Net Payroll Report data in the Analytics database.
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Analytics model with g2n report data
 
     columns:
-      - name: g2n_report_id
-        description: 'Unique key for each row'
-        tests:
-          - unique
-          - not_null
+        - name: g2n_report_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_report_id") }}
+          tests:
+            - not_null
+            - unique
+
+        - name: client_legal_entity_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__client_legal_entity_id") }}
+
+        - name: icp_country_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__icp_country_id") }}
+
+        - name: payroll_event_external_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__payroll_event_external_id") }}
+
+        - name: updater_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__updater_id") }}
+
+        - name: g2n_contracts_discrepancies
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_contracts_discrepancies") }}
+
+        - name: has_blocking_errors
+          description: |
+            {{ doc("gross_to_net_payroll_reports__has_blocking_errors") }}
+
+        - name: liabilities
+          description: |
+            {{ doc("gross_to_net_payroll_reports__liabilities") }}
+
+        - name: net_salaries
+          description: |
+            {{ doc("gross_to_net_payroll_reports__net_salaries") }}
+
+        - name: number_of_errors
+          description: |
+            {{ doc("gross_to_net_payroll_reports__number_of_errors") }}
+
+        - name: number_of_validations
+          description: |
+            {{ doc("gross_to_net_payroll_reports__number_of_validations") }}
+
+        - name: employer_cost
+          description: |
+            {{ doc("gross_to_net_payroll_reports__employer_cost") }}
+
+        - name: g2n_total_employees
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_total_employees") }}
+
+        - name: total_paid_through_deel
+          description: |
+            {{ doc("gross_to_net_payroll_reports__total_paid_through_deel") }}
+
+        - name: work_cycle_end
+          description: |
+            {{ doc("gross_to_net_payroll_reports__work_cycle_end") }}
+
+        - name: work_cycle_start
+          description: |
+            {{ doc("gross_to_net_payroll_reports__work_cycle_start") }}
+
+        - name: g2n_created_at
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_created_at") }}
+
+        - name: g2n_deleted_at
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_deleted_at") }}
+
+        - name: pay_date
+          description: |
+            {{ doc("gross_to_net_payroll_reports__pay_date") }}
+
+        - name: g2n_updated_at
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_updated_at") }}
 
   - name: fact_payslips
     description: |

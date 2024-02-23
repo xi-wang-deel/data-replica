@@ -30,8 +30,8 @@ rev_stats as (
         to_char(fr.revenue_date, 'YYYY-MM') as month,
         rs.revenue_stream,
         rs.revenue_category,
-        round(sum(fr.revenue_in_usd)) as actual_revenue,
-        round(sum(case when date_part('day', fr.revenue_date) <= date_part('day', current_timestamp) - 1 then fr.revenue_in_usd else 0 end))
+        sum(fr.revenue_in_usd) as actual_revenue,
+        sum(case when date_part('day', fr.revenue_date) <= date_part('day', current_timestamp) - 1 then fr.revenue_in_usd else 0 end)
             as actual_revenue_mtd
     from
         {{ ref('fact_revenues') }} as fr
@@ -70,8 +70,8 @@ eor_revenue_input as (
 )
 
 select
-    rf.revenue_stream,
-    rf.month,
+    coalesce(rf.revenue_stream, rs.revenue_stream) as revenue_stream,
+    coalesce(rf.month, rs.month) as month,
     case
         when rf.month = (to_char(current_timestamp, 'YYYY-MM')) then 1
         else 0
@@ -95,7 +95,7 @@ select
     end as eom_projected_revenue
 from
     {{ source('google_sheets', 'revenue_forecast_input') }} as rf
-    left join rev_stats as rs
+    full join rev_stats as rs
         on
             rf.revenue_stream = rs.revenue_stream
             and rf.month = rs.month

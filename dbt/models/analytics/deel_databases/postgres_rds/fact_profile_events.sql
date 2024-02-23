@@ -19,7 +19,11 @@ with final as (
         new_event_value,
         payment_transaction_id,
         created_at,
-        updated_at
+        updated_at,
+        case
+            when actor_type = 'AdminAgent' and type = 'account.deletion' then 'Deleted by Admin'
+            when actor_type = 'Profile' and type = 'account.deletion' then 'Deleted by User'
+        end as deletion_type
     from {{ ref('stg_deel_public__profile_events') }}
 )
 
