@@ -1,0 +1,54 @@
+version: 2
+
+models:  
+  - name: stg_deel_tax_store__taxes
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table contains comprehensive information about various tax types and their associated details. 
+
+    columns:
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: agency_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__agency_id") }}
+
+      - name: entity_rate_field_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__entity_rate_field_id") }}
+
+      - name: jurisdiction_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__jurisdiction_id") }}
+
+      - name: tax_agency_id_field_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_agency_id_field_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__name") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_code") }}
+
+      - name: tax_type
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__updated_at") }}
