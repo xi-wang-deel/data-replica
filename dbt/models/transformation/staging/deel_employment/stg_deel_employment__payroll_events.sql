@@ -16,6 +16,8 @@ with final as (
         reference as payroll_cycle_reference,
         payroll_schedule_id,
         payroll_calendar_id,
+        global_ledger_report_id,
+        global_ledger_log_id,
 
         -- Strings
         state,
@@ -23,6 +25,7 @@ with final as (
         type as payroll_event_type,
 
         -- Numerics
+        current_version as payroll_current_version,
 
         -- Booleans
         is_created_by_admin,
