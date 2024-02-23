@@ -31,7 +31,6 @@ profiles as (
         {% if is_incremental() %}
             and created_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
         {% endif %}
-    qualify row_number() over (partition by user_id order by created_at desc) = 1
 ),
 
 amplitude_events as (
