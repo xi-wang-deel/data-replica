@@ -596,7 +596,7 @@ explore: fact_admin_tags {
     from: dim_legal_entity
     type: left_outer
     relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${dim_legal_entity.organization_id} ;;
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id} ;;
   }
 }
 

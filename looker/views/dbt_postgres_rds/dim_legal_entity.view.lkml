@@ -56,6 +56,21 @@ view: dim_legal_entity {
     description: "True if legal entity enabled GP plugin integration."
   }
 
+  dimension: is_missing_information {
+    type: yesno
+    sql: ${TABLE}."IS_MISSING_INFORMATION" ;;
+    description: "True if legal entity has 'missing info' as indicated in admin.
+
+    This check consists of: legal entity vat_id, legal entity registration number,
+    or organization industry being null or not.
+
+    Note, this is not a completely accurate check, since the 'missing info' label in admin
+    requires from frontend logic we are not able to reproduce.
+
+    Namely, there is a check for valid legal entity registration number in the frontend. Here,
+    we simply just check if the registration number is null or not."
+  }
+
   dimension: country_code {
     type: string
     map_layer_name: countries
