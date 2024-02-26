@@ -16,6 +16,7 @@ with final as (
         -- Strings
         a.type as message_type,
         a.blurb as message_blurb,
+        a.body as message_body,
 
         -- Numerics
 

@@ -17,31 +17,39 @@ models:
 
       - name: inbox_id
         description: |
-          {{ doc("front_deel_inbox__inbox_id") }}
+          {{ doc("stg_front_deel_inbox__inbox_id") }}
         tests:
           - not_null
 
       - name: inbox_address
         description: |
-          {{ doc("front_deel_inbox__inbox_address") }}
+          {{ doc("stg_front_deel_inbox__inbox_address") }}
 
       - name: inbox_type
         description: |
-          {{ doc("front_deel_inbox__inbox_type") }}
+          {{ doc("stg_front_deel_inbox__inbox_type") }}
 
       - name: inbox_name
         description: |
-          {{ doc("front_deel_inbox__inbox_name") }}
+          {{ doc("stg_front_deel_inbox__inbox_name") }}
 
       - name: inbox_sender_account
         description: |
-          {{ doc("front_deel_inbox__inbox_sender_account") }}
+          {{ doc("stg_front_deel_inbox__inbox_sender_account") }}
+
+      - name: is_deeler_personal_inbox
+        description: |
+          {{ doc("stg_front_deel_inbox__is_deeler_personal_inbox") }}
+
+      - name: is_legalpad_personal_inbox
+        description: |
+          {{ doc("stg_front_deel_inbox__is_legalpad_personal_inbox") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_inbox__fivetran_synced") }}
+          {{ doc("stg_front_deel_inbox__fivetran_synced") }}
 
       - name: fivetran_deleted
         description: |
-          {{ doc("front_deel_inbox__fivetran_deleted") }}
+          {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
 

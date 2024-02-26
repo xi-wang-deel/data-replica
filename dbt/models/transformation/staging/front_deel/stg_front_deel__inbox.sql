@@ -20,6 +20,8 @@ with final as (
         -- Numerics
 
         -- Booleans
+        iff(inbox_address like '%.%@deel.com', true, false) as is_deeler_personal_inbox,
+        iff(inbox_address like '%.%@legalpad.io', true, false) as is_legalpad_personal_inbox,
 
         -- Dates
 

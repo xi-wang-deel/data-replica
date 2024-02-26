@@ -17,34 +17,34 @@ models:
 
       - name: message_id
         description: |
-          {{ doc("front_deel_attachment__message_id") }}
+          {{ doc("stg_front_deel_attachment__message_id") }}
         tests:
           - not_null
 
       - name: attachment_file_name
         description: |
-          {{ doc("front_deel_attachment__attachment_file_name") }}
+          {{ doc("stg_front_deel_attachment__attachment_file_name") }}
 
       - name: attachment_url
         description: |
-          {{ doc("front_deel_attachment__attachment_url") }}
+          {{ doc("stg_front_deel_attachment__attachment_url") }}
 
       - name: attachment_type
         description: |
-          {{ doc("front_deel_attachment__attachment_type") }}
+          {{ doc("stg_front_deel_attachment__attachment_type") }}
 
       - name: attachment_index_in_message
         description: |
-          {{ doc("front_deel_attachment__attachment_index_in_message") }}
+          {{ doc("stg_front_deel_attachment__attachment_index_in_message") }}
 
       - name: attachment_size
         description: |
-          {{ doc("front_deel_attachment__attachment_size") }}
+          {{ doc("stg_front_deel_attachment__attachment_size") }}
 
       - name: is_attachment_in_line
         description: |
-          {{ doc("front_deel_attachment__is_attachment_in_line") }}
+          {{ doc("stg_front_deel_attachment__is_attachment_in_line") }}
           
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_attachment__fivetran_synced") }}
+          {{ doc("stg_front_deel_attachment__fivetran_synced") }}

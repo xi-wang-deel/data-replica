@@ -17,27 +17,27 @@ models:
 
       - name: comment_id
         description: |
-          {{ doc("front_deel_comment__comment_id") }}
+          {{ doc("stg_front_deel_comment__comment_id") }}
         tests:
           - not_null
 
       - name: conversation_id
         description: |
-          {{ doc("front_deel_comment__conversation_id") }}
+          {{ doc("stg_front_deel_comment__conversation_id") }}
 
       - name: author_id
         description: |
-          {{ doc("front_deel_comment__author_id") }}
+          {{ doc("stg_front_deel_comment__author_id") }}
 
       - name: comment_body
         description: |
-          {{ doc("front_deel_comment__comment_body") }}
+          {{ doc("stg_front_deel_comment__comment_body") }}
 
       - name: comment_posted_at
         description: |
-          {{ doc("front_deel_comment__comment_posted_at") }}
+          {{ doc("stg_front_deel_comment__comment_posted_at") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_comment__fivetran_synced") }}
+          {{ doc("stg_front_deel_comment__fivetran_synced") }}
 

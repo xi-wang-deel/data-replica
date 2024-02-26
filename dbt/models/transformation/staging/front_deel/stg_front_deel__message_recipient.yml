@@ -17,27 +17,27 @@ models:
 
       - name: message_id
         description: |
-          {{ doc("front_deel_message__message_id") }}
+          {{ doc("stg_front_deel_message__message_id") }}
         tests:
           - not_null
 
       - name: contact_id
         description: |
-          {{ doc("front_deel_message_recipient__contact_id") }}
+          {{ doc("stg_front_deel_message_recipient__contact_id") }}
 
       - name: message_recipient_account
         description: |
-          {{ doc("front_deel_message_recipient__message_recipient_account") }}
+          {{ doc("stg_front_deel_message_recipient__message_recipient_account") }}
 
       - name: message_recipient_role
         description: |
-          {{ doc("front_deel_message_recipient__message_recipient_role") }}
+          {{ doc("stg_front_deel_message_recipient__message_recipient_role") }}
 
       - name: message_recipient_index
         description: |
-          {{ doc("front_deel_message_recipient__message_recipient_index") }}
+          {{ doc("stg_front_deel_message_recipient__message_recipient_index") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_inbox__fivetran_synced") }}
+          {{ doc("stg_front_deel_inbox__fivetran_synced") }}
 

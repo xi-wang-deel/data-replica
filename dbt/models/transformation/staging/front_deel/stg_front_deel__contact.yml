@@ -17,31 +17,31 @@ models:
 
       - name: contact_id
         description: |
-          {{ doc("front_deel_contact__contact_id") }}
+          {{ doc("stg_front_deel_contact__contact_id") }}
         tests:
           - not_null
 
       - name: contact_name
         description: |
-          {{ doc("front_deel_contact__contact_name") }}
+          {{ doc("stg_front_deel_contact__contact_name") }}
 
       - name: contact_description
         description: |
-          {{ doc("front_deel_contact__contact_description") }}
+          {{ doc("stg_front_deel_contact__contact_description") }}
 
       - name: contact_avatar_url
         description: |
-          {{ doc("front_deel_contact__contact_avatar_url") }}
+          {{ doc("stg_front_deel_contact__contact_avatar_url") }}
 
       - name: is_contact_a_spammer
         description: |
-          {{ doc("front_deel_contact__is_contact_a_spammer") }}
+          {{ doc("stg_front_deel_contact__is_contact_a_spammer") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_contact__fivetran_synced") }}
+          {{ doc("stg_front_deel_contact__fivetran_synced") }}
 
       - name: fivetran_deleted
         description: |
-          {{ doc("front_deel_contact__fivetran_deleted") }}
+          {{ doc("stg_front_deel_contact__fivetran_deleted") }}
 
