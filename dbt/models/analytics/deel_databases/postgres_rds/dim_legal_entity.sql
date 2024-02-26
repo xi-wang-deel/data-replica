@@ -49,6 +49,9 @@ final as (
         coalesce(gp_doc.legal_entity_setting_id is not null, false) as is_gp_customer_deliverables_enabled,
         le.is_gp_expenses_enabled,
         coalesce(gi.is_gp_plugin_enabled, false) as is_gp_plugin_enabled,
+        -- FE logic for missing info: https://github.com/letsdeel/admin/blob/eccd94bd4337b59eba95f8c39089c4260a567d2b/src/stores/OrganizationStore.ts,
+        -- hasMissingDetailsLabel function
+        le.vat_id is null or le.registration_number is null or base_org.industry is null as is_missing_information,
 
         -- Timestamps
         gi.gp_plugin_enabled_at,
@@ -73,6 +76,8 @@ final as (
                 le.legal_entity_id = gp_doc.legal_entity_id
                 and gp_doc.key = 'IS_GP_CUSTOMER_DELIVERABLES_ENABLED'
                 and gp_doc.value
+        left join {{ ref('base_organization') }} as base_org
+            on le.organization_id = base_org.organization_id
 )
 
 select *

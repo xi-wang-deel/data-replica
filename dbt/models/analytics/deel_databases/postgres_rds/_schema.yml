@@ -1052,6 +1052,22 @@ models:
       - name: is_deel_shield
         description: "True/False - if the entity has Deel shield activated"
 
+      - name: is_missing_information
+        description: |
+          Whether or not the entity has "missing info" as indicated in admin.
+          
+          This check consists of: legal entity vat_id, legal entity registration number,
+          or organization industry being null or not.
+          
+          Note, this is not a completely accurate check, since the "missing info" label in admin
+          requires from frontend logic we are not able to reproduce. 
+          
+          Namely, there is a check for valid legal entity registration number in the frontend. Here,
+          we simply just check if the registration number is null or not.
+          
+          For reference, link to frontend logic: https://github.com/letsdeel/admin/blob/eccd94bd4337b59eba95f8c39089c4260a567d2b/src/stores/OrganizationStore.ts,
+          `hasMissingDetailsLabel` function.
+
       - name: country_code
         description: "Code of the country to which the entity belongs"
 
