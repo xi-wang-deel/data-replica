@@ -96,11 +96,11 @@ eor_contract as (
 payout_packages as (
     select
         payroll_event_id,
-        is_completed
+        max(is_completed) as is_completed
     from {{ ref('stg_deel_employment__payout_packages') }}
     where
         payout_type not in ('EOR_LIABILITIES', 'GP_LIABILITIES')
-    group by 1, 2
+    group by 1
 
 ),
 
