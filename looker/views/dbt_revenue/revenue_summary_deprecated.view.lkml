@@ -1,4 +1,4 @@
-view: revenue_summary {
+view: revenue_summary_deprecated {
   sql_table_name: "DBT_REVENUE"."REVENUE_SUMMARY"
     ;;
 

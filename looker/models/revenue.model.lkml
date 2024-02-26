@@ -9,6 +9,8 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
+include: "../views/dbt_revenue/base/*.view.lkml"
+include: "../views/dbt_revenue/refined/*.view.lkml"
 include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_client_payments/refined/+fact_payment_statement_fx_fees_comparisons.view.lkml"
@@ -149,7 +151,7 @@ explore: revenues {
   }
 
   join: revenue_monthly_targets {
-    from:  revenue_summary
+    from:  revenue_summary_deprecated
     type: full_outer
     relationship: many_to_many
     sql_on: ${revenue_stream.revenue_stream} = ${revenue_monthly_targets.revenue_stream}  ;;
@@ -380,6 +382,21 @@ explore: eor_driver_tree {
     type: left_outer
     relationship: many_to_one
     sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
+  }
+}
+
+explore: revenue_summary {
+  view_label: "» Revenue Summary"
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_revenue/explore_revenue_summary.md"
+  fields: [ALL_FIELDS*,
+    -dim_revenue_stream.count
+    ]
+
+  join: dim_revenue_stream {
+    view_label: "Revenue Stream"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_summary.revenue_stream} = ${dim_revenue_stream.revenue_stream} ;;
   }
 }
 
