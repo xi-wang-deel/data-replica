@@ -11,9 +11,7 @@
 with payslips as (
     select *
     from {{ ref('stg_deel_public__payslips') }}
-    where
-        is_fivetran_deleted = false
-        and deleted_at is null
+    where deleted_at is null
 ),
 
 payslip_calendar as (
@@ -79,6 +77,13 @@ employment as (
     from {{ ref('stg_deel_employment__employments') }}
 ),
 
+user as (
+    select
+        user_id,
+        email
+    from {{ ref('stg_deel_public__users') }}
+),
+
 final as (
     select
         -- IDs
@@ -95,8 +100,12 @@ final as (
         eps.uploader_user_id,
         eps.global_payroll_details_id,
         pp.uploader_id,
+        eps.published_by,
 
         -- Strings
+        publisher.email as publisher_email,
+        uploader.email as uploader_email,
+        rejector.email as rejector_email,
         eps.payroll_event_external_type,
         eps.filename,
         eps.status,
@@ -136,7 +145,6 @@ final as (
         end as payslip_publishing_status,
 
         -- Numerics
-        eps.published_by,
         calendar_comparison.payslip_publishing_datediff,
         calendar_comparison.days_till_expected_payslip_publishing,
 
@@ -174,6 +182,12 @@ final as (
             on eps.payslip_id = pa.payslip_id
         left join calendar_comparison
             on eps.payslip_id = calendar_comparison.payslip_id
+        left join user as publisher
+            on eps.published_by = publisher.user_id
+        left join user as uploader
+            on eps.uploader_user_id = uploader.user_id
+        left join user as rejector
+            on eps.rejected_by_user_id = rejector.user_id
 )
 
 select *
