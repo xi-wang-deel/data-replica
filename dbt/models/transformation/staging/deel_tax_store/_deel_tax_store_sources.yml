@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: deel_tax_store
+    database: RAW
+    tables:
+      - name: taxes

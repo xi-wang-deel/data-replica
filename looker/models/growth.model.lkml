@@ -161,7 +161,7 @@ explore: salesforce_opportunities {
   }
 
   join: partnership_manager {
-    fields: []
+    fields: [name]
     view_label: "Users"
     from: salesforce_users
     relationship: many_to_one
@@ -184,7 +184,7 @@ explore: salesforce_opportunities {
   }
 
   join: true_partnership_manager {
-    fields: []
+    fields: [name]
     view_label: "Users"
     from:  salesforce_users
     relationship: many_to_one

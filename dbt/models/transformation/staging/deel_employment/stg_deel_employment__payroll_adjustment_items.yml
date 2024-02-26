@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_adjustment_items
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Sebastian Blasetti
+        
+        This table represents payroll adjustment items on a per-employee basis.
+
+    columns:
+      - name: payroll_adjustment_item_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__payroll_adjustment_item_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: employment_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__employment_id") }}
+
+      - name: payroll_adjustment_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__payroll_adjustment_id") }}
+
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__tax_id") }}
+
+      - name: gross_wages
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__gross_wages") }}
+
+      - name: subject_wages_without_limit
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__subject_wages_without_limit") }}
+
+      - name: tax_amount
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__tax_amount") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__tax_rate") }}
+
+      - name: taxable_wages
+        description: |
+          {{ doc("stg_deel_employment__payroll_adjustment_items__taxable_wages") }}
+

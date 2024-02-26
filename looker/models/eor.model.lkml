@@ -431,12 +431,6 @@ explore: eor_contracts {
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
 
-  join: eor_employee_onboarding_flows {
-    from: fact_eor_employee_onboarding_flows
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_onboarding_flows.eor_contract_id} ;;
-  }
   join: eor_employee_onboarding_funnel_and_cohorts {
     from: eor_employee_onboarding_funnel_and_cohorts
     type: left_outer
