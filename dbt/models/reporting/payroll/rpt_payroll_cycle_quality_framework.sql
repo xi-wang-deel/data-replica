@@ -417,10 +417,10 @@ payroll_process_status as (
 payroll_process_concat as (
     select
         payroll_event_id,
-        max(case when rank_status = 1 then (concat(stage, ':', status)) end) as status_1st,
-        max(case when rank_status = 2 then (concat(stage, ':', status)) end) as status_2nd,
-        max(case when rank_status = 3 then (concat(stage, ':', status)) end) as status_3rd,
-        max(case when rank_status = 4 then (concat(stage, ':', status)) end) as status_4th
+        max(case when stage = '1.submitted' then (concat(stage, ':', status)) end) as status_1st,
+        max(case when stage = '2.prm uploaded' then (concat(stage, ':', status)) end) as status_2nd,
+        max(case when stage = '3.published' then (concat(stage, ':', status)) end) as status_3rd,
+        max(case when stage = '4.approved' then (concat(stage, ':', status)) end) as status_4th
     from payroll_process_status
     group by payroll_event_id
 ),
@@ -582,17 +582,21 @@ final as (
         case
             when
                 rpt.was_cycle_ontime = false
-                then coalesce(array_to_string(array_construct_compact(cc.status_1st, cc.status_2nd, cc.status_3rd, cc.status_4th), ','),'5.late_payslips') --noqa
+                then coalesce(nullif(array_to_string(array_construct_compact(cc.status_1st, cc.status_2nd, cc.status_3rd, cc.status_4th), ','),''),'5.late_payslips') --noqa
         end as ontime_status,
-        case
-            when rpt.was_cycle_accurate = false then a.accuracy_status
-        end as accuracy_status,
+        cc.status_1st as payroll_submitted_status,
+        cc.status_2nd as prm_uploaded_status,
+        cc.status_3rd as payroll_published_status,
+        cc.status_4th as payroll_approval_status,
         case
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
         end as g2n_status,
         case
             when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
         end as rejection_status,
+        case
+            when rpt.was_cycle_accurate = false then a.accuracy_status
+        end as accuracy_status,
         case
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
         end as customer_contact_topic,
