@@ -27,7 +27,7 @@ with final as (
 
     from {{ source('deel_employment', 'global_ledger_logs') }}
     where
-        not _fivetran_deleted
+        _fivetran_deleted = false
         and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
 )
 
