@@ -166,6 +166,7 @@ final as ( -- join all activity tables to the data spine
         deel_hr.is_deel_hr_enabled,
         deel_hr.deel_hr_last_enabled_at,
         deel_hr.is_deel_hr_churned,
+
         deel_hr.employee_onboarding_count,
         deel_hr.employee_active_count,
         deel_hr.employee_offboarding_count,
@@ -178,10 +179,21 @@ final as ( -- join all activity tables to the data spine
         deel_hr.time_offs_used_on_date_times,
         deel_hr.workflow_used_on_date_times,
         deel_hr.custom_fields_used_on_date_times,
-        deel_hr.is_deel_hr_feature_active_on_date,
-        deel_hr.is_hr_habit_active_on_date,
-        deel_hr.is_hr_setup_active_on_date
 
+        deel_hr.is_hr_habit_active_on_date,
+        deel_hr.is_hr_setup_active_on_date,
+        deel_hr.is_custom_fields_used_on_date,
+        deel_hr.is_workflow_used_on_date,
+        deel_hr.is_custom_data_reports_used_on_date,
+        deel_hr.is_dashboards_used_on_date,
+        deel_hr.are_direct_employees_logged_in_on_date,
+        deel_hr.are_direct_employees_onboarded_on_date,
+        deel_hr.is_time_offs_used_on_date,
+        deel_hr.is_org_deel_hr_activated,
+        deel_hr.is_org_chart_used_on_date,
+        deel_hr.is_mass_edits_used_on_date,
+
+        deel_hr.is_deel_hr_feature_active_on_date
     from
         organization_spine_daily as dos
         left join account_owner_by_org_by_day as aood
