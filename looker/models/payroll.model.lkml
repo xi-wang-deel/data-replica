@@ -533,6 +533,8 @@ explore: fact_gp_employments_activity {
     relationship: many_to_one
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_employments_activity.payroll_event_id};;
   }
+
+
 }
 
 explore: fact_gp_offcycle_payroll_requests {

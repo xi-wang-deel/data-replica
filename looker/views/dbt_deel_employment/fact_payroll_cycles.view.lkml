@@ -82,6 +82,34 @@ view: fact_payroll_cycles {
     description: "FK for calendar database. Identify the payroll calendar configuration"
   }
 
+  dimension: global_ledger_report_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.global_ledger_report_id ;;
+    description: "Global Ledger report ID"
+  }
+
+  dimension: global_ledger_log_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.global_ledger_log_id ;;
+    description: "Global Ledger log ID"
+  }
+
+  dimension: gl_log_type {
+    type: string
+    group_label: "GL information"
+    sql: ${TABLE}.gl_log_type ;;
+    description: "Type of General Ledger log. It could be: AUDIT, CONSOLIDATED or EMPLOYEE"
+  }
+
+  dimension: payroll_current_version {
+    type: string
+    group_label: "Payroll Information"
+    sql: ${TABLE}.payroll_current_version ;;
+    description: "The current version of the same payroll cycle"
+  }
+
   dimension: payroll_cycle_reference {
     type: string
     group_label: "Payroll Information"
@@ -331,6 +359,14 @@ view: fact_payroll_cycles {
     group_label: "Payroll Flags"
     sql: ${TABLE}.g2n_contracts_discrepancies > 0 ;;
     description: "YES if the payroll cycle has contract discrepancy between client payroll report and G2N report"
+  }
+
+  dimension: has_gl_generation_error {
+    label: "Has GL generation error"
+    type: yesno
+    group_label: "GL information"
+    sql: ${TABLE}.has_gl_generation_error ;;
+    description: "TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null. Flag with accurate information from 16th Feb 2024, the date when the database in the backend was created"
   }
 
   dimension: has_embedded_payroll_enabled {
