@@ -76,8 +76,16 @@ The payslip publishing status, comparing the first payroll`s payslip published d
 
 # dim_gp_general_ledger
 
+{% docs dim_gp_general_ledger__unique_key %}
+Table PK. Concatenation of gl template id and gl report id
+{% enddocs %}
+
 {% docs dim_gp_general_ledger__gp_gl_template_id %}
 "The template ID used in the GP General Ledger report"
+{% enddocs %}
+
+{% docs dim_gp_general_ledger__gp_gl_report_id %}
+General Ledger report ID
 {% enddocs %}
 
 {% docs dim_gp_general_ledger__payroll_legal_entity_id %}

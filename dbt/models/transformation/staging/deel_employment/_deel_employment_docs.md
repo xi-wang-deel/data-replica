@@ -264,6 +264,18 @@ Name of the chart account
 ""
 {% enddocs %}
 
+{% docs stg_deel_employment__payroll_events___payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_events___global_ledger_report_id %}
+Global Ledger report ID
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_events___global_ledger_log_id %}
+Global Ledger Log ID
+{% enddocs %}
+
 # stg_deel_employment__payout_request_changelogs
 
 {% docs stg_deel_employment__payout_request_changelogs__payout_request_changelogs_id %}
@@ -610,4 +622,22 @@ Created at timestamp of the adjustment
 
 {% docs stg_deel_employment__payroll_adjustments__updated_at %}
 Updated at timestamp of the adjustment
+{% enddocs %}
+
+# stg_deel_employment__global_ledger_logs
+
+{% docs stg_deel_employment__global_ledger_logs__global_ledger_log_id %}
+Global Ledger Log table PK
+{% enddocs %}
+
+{% docs stg_deel_employment__global_ledger_logs__payroll_legal_entity_id %}
+Entity ID
+{% enddocs %}
+
+{% docs stg_deel_employment__global_ledger_logs__type %}
+GL log type
+{% enddocs %}
+
+{% docs stg_deel_employment__global_ledger_logs__created_at %}
+GL log creation date
 {% enddocs %}

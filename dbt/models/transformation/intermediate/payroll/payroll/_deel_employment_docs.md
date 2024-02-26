@@ -131,6 +131,22 @@ payroll event id
 ""
 {% enddocs %}
 
+{% docs int_payroll_events__payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs int_payroll_events__global_ledger_report_id %}
+Global Ledger report ID
+{% enddocs %}
+
+{% docs int_payroll_events__global_ledger_log_id %}
+Global Ledger Log ID
+{% enddocs %}
+
+{% docs int_payroll_events__has_gl_generation_error %}
+TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null
+{% enddocs %}
+
 # int_deel_master_country_teams
 
 {% docs int_deel_master_country_teams__deel_profile_id %}

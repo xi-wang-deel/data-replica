@@ -73,3 +73,15 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_employment__payroll_events___fivetran_synced") }}
+
+      - name: payroll_current_version
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___payroll_current_version") }}
+
+      - name: global_ledger_report_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___global_ledger_report_id") }}
+
+      - name: global_ledger_log_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___global_ledger_log_id") }}
