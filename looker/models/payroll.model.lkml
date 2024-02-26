@@ -478,6 +478,18 @@ explore: dim_gp_entities {
       payroll_packages.count]
   }
 
+  join: fact_payroll_cycles {
+    view_label: "Global Payroll cycle"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
+    sql_where: ${fact_payroll_cycles.experience_type} = 'GP' ;;
+    fields: [
+      fact_payroll_cycles.payroll_event_id,
+      fact_payroll_cycles.global_ledger_log_id
+    ]
+  }
+
 }
 
 explore: fact_gp_employments_activity {
