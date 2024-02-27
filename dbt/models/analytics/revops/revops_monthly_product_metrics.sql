@@ -7,9 +7,9 @@
   )
 }}
 
-with int_revops_monthly_product_metrics as (
+with base_revops_monthly_product_metrics as (
     select *
-    from {{ ref('int_revops_monthly_product_metrics') }}
+    from {{ ref('base_revops_monthly_product_metrics') }}
     where date_trunc('month', analysed_month) >= '2023-1-1'
 ),
 
@@ -24,7 +24,7 @@ final as (
         uc.analysed_month,
         uc.organization_id,
         do.account_id,
-        do.account_name,
+        left(do.account_name, 40) as account_name, --limiting the number of characters to 40 due limitations from syncari
         uc.account_owner_id,
         uc.partnership_manager_id,
         uc.revenue_category,
@@ -47,7 +47,7 @@ final as (
         concat(uc.revenue_category, '_', do.account_id) as parent_external_id,
         concat(to_char(uc.analysed_month, 'YYYY-MM'), '_', uc.revenue_category, '_', do.account_id) as child_external_id
     from
-        int_revops_monthly_product_metrics as uc
+        base_revops_monthly_product_metrics as uc
         left join dim_org as do
             on uc.organization_id = do.organization_id
 

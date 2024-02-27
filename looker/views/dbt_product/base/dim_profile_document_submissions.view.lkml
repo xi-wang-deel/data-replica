@@ -53,6 +53,12 @@ view: dim_profile_document_submissions {
     description: "Primary Key - Unique identifier for the file submission"
   }
 
+  dimension: file_type {
+    type: number
+    sql: ${TABLE}.file_type ;;
+    description: "If we requested document is compliance or custom"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
@@ -64,8 +70,38 @@ view: dim_profile_document_submissions {
       quarter,
       year
     ]
-    sql: ${TABLE}.created_at ;;
+    sql: ${TABLE}.file_created_at ;;
     description: "Timestamp indicating when this entry in the document submissions table was created"
+  }
+
+  dimension_group: requested_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.requested_at ;;
+    description: "Timestamp indicating when the document was requested"
+  }
+
+  dimension_group: profile_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.profile_created_at ;;
+    description: "Timestamp indicating when the profile was created"
   }
 
   dimension: profile_type {
