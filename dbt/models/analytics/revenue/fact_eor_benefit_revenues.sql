@@ -1,3 +1,4 @@
+--fact_eor_benefit_revenues.sql
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -32,12 +33,13 @@ with final as (
         r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue,
         r.health_allowance_usd,
         r.health_provider_name,
-        r.insurance_premium_paid_usd
+        r.insurance_premium_paid_usd,
+        r.life_insurance_fee_usd
         --r.revenue_premium_share_usd --NOT YET CATEGORIZED AS REVENUE - FOR BENEFIT INTERNAL USE ONLY
         -- Elijah removed the revenue_premium_share_usd logic from the upstream model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
 
     from
-        {{ ref('rev_eor_benefit_hourly_reports') }} r
+        {{ ref('rev_eor_benefit_hourly_reports') }} as r
 
     union all
 
@@ -67,12 +69,13 @@ with final as (
         r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue,
         r.health_allowance_usd,
         r.health_provider_name,
-        r.insurance_premium_paid_usd
+        r.insurance_premium_paid_usd,
+        r.life_insurance_fee_usd
         --r.revenue_premium_share_usd --NOT YET CATEGORIZED AS REVENUE - FOR BENEFIT INTERNAL USE ONLY
         -- Elijah removed the revenue_premium_share_usd logic from the upstream model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
 
     from
-        {{ ref('rev_eor_benefit_service_reports') }} r
+        {{ ref('rev_eor_benefit_service_reports') }} as r
 )
 
-    select * from final
+select * from final

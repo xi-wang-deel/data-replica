@@ -21,7 +21,10 @@ invoice_data as (
         hr.hourly_report_id::number(38, 0) as report_id,
         inv.invoice_id,
         inv.invoice_oid,
-        inv.contract_id,
+        case
+            when inv.contract_id > 0 then inv.contract_id
+            else hr.contract_id
+        end as contract_id,
         inv.status,
         inv.transaction_id,
         inv.created_at as invoice_created_at,
@@ -37,6 +40,8 @@ invoice_data as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
         sum(iff(hr.type = 'health_allowance', hr.total / fx_rate, 0)) as health_allowance_usd,
+        sum(iff(hr.type = 'life_insurance_fee', hr.total, 0)) as life_insurance_fee,
+        sum(iff(hr.type = 'life_insurance_fee', hr.total / fx_rate, 0)) as life_insurance_fee_usd,
         sum(
             case
                 when hr.type in ('pension') and hr.total in (0, 14, 15) then hr.total
@@ -57,7 +62,7 @@ invoice_data as (
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and (
-            hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
+            hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance', 'life_insurance_fee')
             or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee'))
         ) --noqa: PRS
     {{ dbt_utils.group_by(17) }}
@@ -134,6 +139,8 @@ final as (
         inv.health_allowance_usd,
         inv.pension_fee,
         div0null(inv.pension_fee, inv.fx_rate) as pension_fee_usd,
+        inv.life_insurance_fee,
+        inv.life_insurance_fee_usd,
         iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
         insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
         hiar.date_month,
