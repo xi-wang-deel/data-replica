@@ -1,0 +1,43 @@
+-- stg_deel_employment__third_parties.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_employment',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as third_party_id,
+        external_method_id,
+
+        -- Strings
+        name as third_party_name,
+        label as third_party_label,
+        country as third_party_country,
+        type as third_party_type,
+
+        -- Numerics
+
+
+        -- Booleans
+
+
+        -- Dates
+
+        -- Timestamps
+        created_at,
+        updated_at
+
+        -- Semi-structured data
+
+    from {{ source('deel_employment', 'third_parties') }}
+    where
+        _fivetran_deleted = false
+)
+
+select *
+from final
