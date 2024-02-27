@@ -223,6 +223,7 @@ final as (
         calendar.is_liability_payment_uploaded,
         calendar.is_salary_payment_uploaded,
         calendar.is_gl_report_uploaded,
+        calendar.is_gpgl_report_uploaded,
         calendar.is_liabilities_report_uploaded,
         calendar.is_g2n_report_uploaded,
         pe.is_soft_gp_enabled,

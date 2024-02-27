@@ -343,6 +343,10 @@ Global Ledger report ID
 Global Ledger Log ID
 {% enddocs %}
 
+{% docs fact_payroll_cycles__is_gpgl_report_uploaded %}
+Boolean flag to identify whether the payroll cycle has a general ledger generated through the platform 
+{% enddocs %}
+
 
 # payroll_packages
 
