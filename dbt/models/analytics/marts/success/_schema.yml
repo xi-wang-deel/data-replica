@@ -1440,6 +1440,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_created") }}
 
+      - name: is_cancelled
+        description: |
+          {{ doc("int_gainsight_success_plan__is_cancelled") }}          
+
       - name: is_onboarding_delayed
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_onboarding_delayed") }}
@@ -1463,6 +1467,10 @@ models:
       - name: closed_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
+
+      - name: cancelled_date
+        description: |
+          {{ doc("int_gainsight_success_plan__cancelled_date") }}          
 
       - name: actual_go_live_date
         description: |
