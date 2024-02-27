@@ -134,5 +134,72 @@ models:
       - name: soonest_termination_requested_at
         description: |
           {{ doc("eor_overlapping_contracts__soonest_termination_requested_at") }}
+          
+        
+
+  - name: eor_incorrect_quote_validation_reports
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Logs of feedback given by clients during the process of EOR contract creation, specifically filling job title and scope.
+        Also shows the first contract created after each report. If time between the report and contract creation is less than 1 hour,
+        assumes that it is the same contract being created.
+
+    columns:
+      - name: quote_validation_report_id
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__quote_validation_report_id") }}
+
+      - name: reporter_user_id
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__reporter_user_id") }}
+
+      - name: additional_info
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__additional_info") }}
+
+      - name: contract_id_first_created_after_report
+        description: |
+          {{ doc("eor_incorrect_quote_validation_reports__contract_id_first_created_after_report") }}
+
+      - name: contract_oid_first_created_after_report
+        description: |
+          {{ doc("eor_incorrect_quote_validation_reports__contract_oid_first_created_after_report") }}
+
+      - name: eor_contract_id_first_created_after_report
+        description: |
+          {{ doc("eor_incorrect_quote_validation_reports__eor_contract_id_first_created_after_report") }}
+
+      - name: incorrect_job_scope_result
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__incorrect_job_scope_result") }}
+
+      - name: incorrect_job_title_result
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__incorrect_job_title_result") }}
+
+      - name: job_scope
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__job_scope") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__job_title") }}
+
+      - name: time_from_report_to_first_contract_creation_minutes
+        description: |
+          {{ doc("eor_incorrect_quote_validation_reports__time_from_report_to_first_contract_creation_minutes") }}
+
+      - name: was_contract_creation_completed
+        description: |
+          {{ doc("eor_incorrect_quote_validation_reports__was_contract_creation_completed") }}
+
+      - name: contract_first_created_after_report_at
+        description: |
+          {{ doc("eor_incorrect_quote_validation_reports__contract_first_created_after_report_at") }}
+
+
 
 
