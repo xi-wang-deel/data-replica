@@ -9,8 +9,8 @@
 ## Updated date:10/02/23;;
 ## Description:'Data Owner: Orest Tokovenko, Platform & HR\nSlack Channel ID: C05B5SLE8CX\nDev Owner: None\n\nA combination of manual and automated background checks and their respective statuses\n';;
 
-view: manual_vs_product_background_checks {
-  sql_table_name: "DBT_PRODUCT"."MANUAL_VS_PRODUCT_BACKGROUND_CHECKS" ;;
+view: fact_combined_background_checks {
+  sql_table_name: "DBT_PRODUCT"."FACT_COMBINED_BACKGROUND_CHECKS" ;;
 
 #}
 

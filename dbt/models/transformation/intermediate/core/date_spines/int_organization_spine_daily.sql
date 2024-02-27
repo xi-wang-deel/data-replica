@@ -2,9 +2,11 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
     schema = 'core',
-    tags = ['daily', 'core']
+    tags = ['daily', 'core'],
+    on_schema_change = 'append_new_columns',
+    unique_key = 'unique_key'
   )
 }}
 
@@ -72,9 +74,14 @@ final as (
         left join orgs_enhanced as org
             on d.date between org.created_at and current_date()
         left join distinct_business_unit as dbu
-    where d.date between '2018-11-14' and current_date()
---         and organization_id in ('3742', '4936', '64939', '24695', 'no_organization_attributed')
+    where
+        d.date between '2018-11-14' and current_date()
+        --         and organization_id in ('3742', '4936', '64939', '24695', 'no_organization_attributed')
 )
 
 select *
 from final
+-- inserting only the dates that do not already exist in the target table
+{% if is_incremental() %} --noqa
+    where date > (select max(date) from {{ this }})
+{% endif %}

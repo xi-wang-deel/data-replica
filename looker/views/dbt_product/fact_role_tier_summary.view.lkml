@@ -1,5 +1,5 @@
-view: new_roles_per_organization {
-  sql_table_name: "DBT_PRODUCT"."NEW_ROLES_PER_ORGANIZATION"
+view: fact_role_tier_summary {
+  sql_table_name: "DBT_PRODUCT"."FACT_ROLE_TIER_SUMMARY"
     ;;
 
   dimension: organization_id {

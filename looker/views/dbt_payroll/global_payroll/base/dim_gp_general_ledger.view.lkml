@@ -34,11 +34,17 @@ view: dim_gp_general_ledger {
 #{
 
   dimension: gp_gl_template_id {
-    primary_key: yes
     group_label: "ID"
     type: string
     sql: ${TABLE}.gp_gl_template_id ;;
     description: "The template ID used in the GP General Ledger report"
+  }
+
+  dimension: gp_gl_report_id {
+    group_label: "ID"
+    type: string
+    sql: ${TABLE}.gp_gl_report_id ;;
+    description: "General Ledger report id"
   }
 
   dimension: payroll_legal_entity_id {

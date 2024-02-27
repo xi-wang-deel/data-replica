@@ -595,3 +595,63 @@ models:
       - name: g2n_updated_at
         description: |
           {{ doc("int_g2n_reports__g2n_updated_at") }}
+
+  - name: int_third_parties
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Intermediate model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_third_parties__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: external_method_id
+        description: |
+          {{ doc("int_third_parties__external_method_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_third_parties__legal_entity_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("int_third_parties__third_party_id") }}
+
+      - name: default_payer
+        description: |
+          {{ doc("int_third_parties__default_payer") }}
+
+      - name: remittance_cadence
+        description: |
+          {{ doc("int_third_parties__remittance_cadence") }}
+
+      - name: third_party_country
+        description: |
+          {{ doc("int_third_parties__third_party_country") }}
+
+      - name: third_party_label
+        description: |
+          {{ doc("int_third_parties__third_party_label") }}
+
+      - name: third_party_name
+        description: |
+          {{ doc("int_third_parties__third_party_name") }}
+
+      - name: third_party_type
+        description: |
+          {{ doc("int_third_parties__third_party_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_third_parties__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_third_parties__updated_at") }}
