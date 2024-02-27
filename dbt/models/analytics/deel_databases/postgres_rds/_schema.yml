@@ -1757,6 +1757,10 @@ models:
       - name: max_deleted_integration_activated_at
         description: "The most recent activated_at when deleted_at is not null (deleted) for all integrations per organization"
 
+      - name: insights_enabled_at
+        description: |
+          {{ doc("deel_public_organization__insights_enabled_at") }}
+
       - name: is_org_equity_enabled
         description: |
           {{ doc("dim_organization__is_org_equity_enabled") }}

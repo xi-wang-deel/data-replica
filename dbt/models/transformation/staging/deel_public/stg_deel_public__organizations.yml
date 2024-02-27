@@ -123,6 +123,10 @@ models:
         description: |
           {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}   
 
+      - name: insights_enabled_at
+        description: |
+          {{ doc("deel_public_organization__insights_enabled_at") }}
+
       - name: created_at
         description: |
           {{ doc("deel_public_organization__createdat") }}

@@ -498,6 +498,7 @@ final as (
         falpipo.first_due_date,
         org.max_eor_overdue_invoice_due_at,
         org.min_eor_overdue_invoice_due_at,
+        org.insights_enabled_at,
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
