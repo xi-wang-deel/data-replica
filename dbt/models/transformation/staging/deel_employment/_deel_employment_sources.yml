@@ -28,3 +28,5 @@ sources:
       - name: payroll_adjustment_items
       - name: payroll_adjustments
       - name: global_ledger_logs
+      - name: third_parties
+      - name: third_parties_settings
