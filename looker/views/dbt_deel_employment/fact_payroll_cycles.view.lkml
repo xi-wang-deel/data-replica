@@ -164,6 +164,13 @@ view: fact_payroll_cycles {
     description: "Boolean for if cycle was published using auto publish setting."
   }
 
+  dimension: is_gpgl_report_uploaded {
+    label: "Is GP GL report uploaded"
+    type: yesno
+    sql: ${TABLE}.is_gpgl_report_uploaded ;;
+    description: "Boolean to identify if the payroll cycle has General Ledger report generated"
+  }
+
   dimension: total_recurring_items {
     type: number
     group_label: "Recurring Items"
