@@ -77,6 +77,19 @@ gp_contracts as (
     where fc.contract_type = 'global_payroll'
 ),
 
+--employees who move within entities in the same org
+employees_entity_transfer as (
+    select gp_contracts.contractor_profile_id
+    from
+        gp_employments
+        left join gp_contracts
+            on gp_employments.contract_oid = gp_contracts.contract_oid
+    group by 1
+    having
+        count(distinct gp_contracts.organization_id) = 1
+        and count(distinct gp_employments.payroll_legal_entity_id) > 1
+),
+
 final as (
     select
         -- IDs
@@ -118,6 +131,7 @@ final as (
             row_number() over (partition by gp_contracts.contractor_profile_id order by gp_contracts.created_at asc) = 1,
             false
         ) as is_profiles_first_gp_contract, -- first gp contract logic for onboarding filtering
+        eet.contractor_profile_id is not null as is_employee_entity_transfer,
 
         -- Timestamps
         gpeo.user_created_at,
@@ -145,6 +159,8 @@ final as (
             on gpa.last_profile_id = gp_contracts.contractor_profile_id
         left join {{ ref('int_gp_employee_onboarding') }} as gpeo
             on gpeo.employment_id = gp_employments.employment_id
+        left join employees_entity_transfer as eet
+            on gp_contracts.contractor_profile_id = eet.contractor_profile_id
 )
 
 select *

@@ -16,6 +16,7 @@ with final as (
         last_modified_by as sf_last_modifier_id,
         gs_created_by_user_id as gs_creator_id,
         activity_id,
+        context_id,
         author_id as gs_owner_id,
         gs_company_id,
         account_id as sf_account_id,
@@ -24,6 +25,8 @@ with final as (
         -- Strings
         user_email,
         notes_plain_text,
+        trim(milestone_type_name) as milestone_type_name,
+        context_name as context_name,
         type_name,
         reporting_category,
         source,

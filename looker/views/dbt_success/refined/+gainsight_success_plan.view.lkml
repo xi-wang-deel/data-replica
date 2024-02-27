@@ -2,6 +2,12 @@ include: "/looker/views/dbt_success/base/gainsight_success_plan.view.lkml"
 
 view: +gainsight_success_plan {
 
+# #####################
+# MEASURES
+# #####################
+
+#{
+
   measure: sum_days_onboarding_delay {
     group_label: "SP Onboarding Measures"
     type: sum
@@ -106,4 +112,7 @@ view: +gainsight_success_plan {
     sql: ${TABLE}.employees_onboarded_peo ;;
     description: "Number of PEOs onboarded"
   }
+
+#}
+
 }

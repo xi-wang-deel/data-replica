@@ -58,6 +58,7 @@ final as (
         is_open,
         is_due,
         is_overdue,
+        is_cancelled,
         is_closed,
         is_onboarding_delayed,
 
@@ -66,6 +67,7 @@ final as (
         due_date,
         created_date,
         closed_date,
+        cancelled_date,
         actual_go_live_date,
         planned_go_live_date,
 

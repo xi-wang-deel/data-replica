@@ -23,6 +23,31 @@ view: rpt_payroll_cycle_quality_framework {
 
   set: detail {
     fields: [
+      payroll_event_id,
+      payroll_legal_entity_id,
+      cycle_start_date,
+      cycle_end_date,
+      cycle_quality,
+      key_driver,
+      payroll_submitted_status,
+      prm_uploaded_status,
+      payroll_published_status,
+      payroll_approval_status,
+      was_cycle_ontime,
+      g2n_status,
+      rejection_status,
+      payment_status,
+      accuracy_status,
+      customer_contact_topic,
+      was_rejected,
+      is_single_g2n_upload,
+      was_payment_ontime,
+      was_cycle_accurate,
+      has_customer_contact,
+      count_payslips,
+      count_payslips_published_on_time,
+      count_g2n,
+      total_employees
     ]
   }
 
@@ -170,6 +195,30 @@ view: rpt_payroll_cycle_quality_framework {
     description: "Boolean field indicates whether the payroll cycle paid employees ontime"
   }
 
+  dimension: payroll_submitted_status {
+    type: string
+    sql: ${TABLE}.payroll_submitted_status ;;
+    description: "The status of client submitting their payroll, this is the first step in payroll processing flow"
+  }
+
+  dimension: prm_uploaded_status {
+    type: string
+    sql: ${TABLE}.prm_uploaded_status ;;
+    description: "The status of prm uploading payroll, this is the second step in payroll processing flow"
+  }
+
+  dimension: payroll_published_status {
+    type: string
+    sql: ${TABLE}.payroll_published_status ;;
+    description: "The status of payroll publishing, this is the third step in payroll processing flow"
+  }
+
+  dimension: payroll_approval_status {
+    type: string
+    sql: ${TABLE}.payroll_approval_status ;;
+    description: "The status of payroll approval, this is the fourth step in payroll processing flow"
+  }
+
   dimension: ontime_status {
     type: string
     sql: ${TABLE}.ontime_status ;;
@@ -239,9 +288,10 @@ view: rpt_payroll_cycle_quality_framework {
 
 #{
 
-  measure: count {
+  measure: count_payroll_cycles {
     hidden: no
-    type: count
+    type: count_distinct
+    sql:  ${TABLE}.payroll_event_id;;
     drill_fields: [detail*]
   }
 
