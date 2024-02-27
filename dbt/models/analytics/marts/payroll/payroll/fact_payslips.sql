@@ -104,7 +104,7 @@ final as (
 
         -- Strings
         publisher.email as publisher_email,
-        uploader.email as uploader_email,
+        uploader.email as uploader_user_email,
         rejector.email as rejector_email,
         eps.payroll_event_external_type,
         eps.filename,
