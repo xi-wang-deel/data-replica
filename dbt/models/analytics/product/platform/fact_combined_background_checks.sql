@@ -1,4 +1,4 @@
--- manual_vs_product_background_checks.sql
+-- fact_combined_background_checks.sql
 
 {{ config(
     materialized = 'table',

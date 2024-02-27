@@ -1,0 +1,192 @@
+version: 2
+
+models:
+    - name: front_deel__teammates
+      description:  |
+        Data Owner: Hannah Webb
+      
+        Slack Channel ID: 
+  
+        DEV Owner: N/A
+  
+        Model Description: "Dim Front Teammates" creates a profile for each Deel/Legalpad user of Front. It can be used to drill down into actions on Fact Conversations and Fact Messages.
+
+      columns:
+        - name: teammate_id
+          description: |
+            {{ doc("stg_front_deel_teammate__teammate_id") }}
+
+          tests:
+            - not_null
+            - unique
+        - name: teammate_email
+          description: |
+            {{ doc("stg_front_deel_teammate__teammate_email") }}
+
+        - name: teammate_username
+          description: |
+            {{ doc("stg_front_deel_teammate__teammate_username") }}
+
+        - name: teammate_first_name
+          description: |
+            {{ doc("stg_front_deel_teammate__teammate_first_name") }}
+
+        - name: teammate_last_name
+          description: |
+            {{ doc("stg_front_deel_teammate__teammate_last_name") }}
+
+        - name: team_name
+          description: |
+            {{ doc("stg_front_deel_team__team_name") }}
+
+        - name: is_teammate_admin
+          description: |
+            {{ doc("stg_front_deel_teammate__is_teammate_admin") }}
+
+        - name: is_teammate_available
+          description: |
+            {{ doc("stg_front_deel_teammate__is_teammate_available") }}
+
+    - name: front_deel__conversations
+      description:  |
+        Data Owner: Hannah Webb
+      
+        Slack Channel ID: 
+  
+        DEV Owner: N/A
+  
+        Model Description: "Fact Front Conversations" is on a conversation level.
+
+      columns:
+        - name: conversation_id
+          description: |
+            {{ doc("stg_front_deel_conversation__conversation_id") }}
+          tests:
+            - not_null
+            - unique
+
+        - name: teammate_id
+          description: |
+            {{ doc("stg_front_deel_conversation__teammate_id") }}
+
+        - name: conversation_recipient
+          description: |
+            {{ doc("stg_front_deel_conversation__conversation_recipient") }}
+
+        - name: conversation_status
+          description: |
+            {{ doc("stg_front_deel_conversation__conversation_status") }}
+
+        - name: conversation_subject
+          description: |
+            {{ doc("stg_front_deel_conversation__conversation_subject") }}
+
+        - name: conversation_created_at
+          description: |
+            {{ doc("stg_front_deel_conversation__conversation_created_at") }}
+
+        - name: conversation_inbox_names
+          description: |
+            {{ doc("int_front_deel_conversation__conversation_inbox_names") }}
+
+        - name: conversation_inbox_sender_accounts
+          description: |
+            {{ doc("int_front_deel_conversation__conversation_inbox_sender_accounts") }}
+
+        - name: conversation_tag_names
+          description: |
+            {{ doc("int_front_deel_conversation__conversation_tag_names") }}
+
+        - name: message_type
+          description: |
+            {{ doc("stg_front_deel_message__message_type") }}
+
+        - name: inbox_type
+          description: |
+            {{ doc("stg_front_deel_inbox__inbox_type") }}
+
+        - name: inbound_message_count
+          description: |
+            {{ doc("front_conversations__inbound_message_count") }}
+
+        - name: outbound_message_count
+          description: |
+            {{ doc("front_conversations__outbound_message_count") }}
+
+        - name: conversation_initiation_direction
+          description: |
+            {{ doc("front_conversations__conversation_initiation_direction") }}
+
+        - name: last_message_direction
+          description: |
+            {{ doc("front_conversations__last_message_direction") }}
+
+        - name: last_message_in_conversation_created_at
+          description: |
+            {{ doc("front_conversations__last_message_in_conversation_created_at") }}
+
+    - name: front_deel__messages
+      description:  |
+        Data Owner: Hannah Webb
+      
+        Slack Channel ID: 
+  
+        DEV Owner: N/A
+  
+        Model Description: "Fact Front Messages" is on a message level.
+
+      columns:
+        - name: message_id
+          description: |
+            {{ doc("stg_front_deel_message__message_id") }}
+          tests:
+            - not_null
+            - unique
+
+        - name: conversation_id
+          description: |
+            {{ doc("stg_front_deel_message__conversation_id") }}
+
+        - name: message_created_at
+          description: |
+            {{ doc("stg_front_deel_message__message_created_at") }}
+
+        - name: author_id
+          description: |
+            {{ doc("stg_front_deel_message__author_id") }}
+
+        - name: message_type
+          description: |
+            {{ doc("stg_front_deel_message__message_type") }}
+
+        - name: message_blurb
+          description: |
+            {{ doc("stg_front_deel_message__message_blurb") }}
+
+        - name: message_direction
+          description: |
+            {{ doc("int_front_deel_messages__message_direction") }}
+
+        - name: attachment_count
+          description: |
+            {{ doc("int_front_deel_messages__attachment_count") }}
+
+        - name: next_replied_at
+          description: |
+            {{ doc("int_front_deel_messages__next_replied_at") }}
+
+        - name: previous_incoming_message_at
+          description: |
+            {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+
+        - name: first_message_in_conversation
+          description: |
+            {{ doc("front_messages__first_message_in_conversation") }}
+
+        - name: first_inbound_message_in_conversation
+          description: |
+            {{ doc("front_messages__first_inbound_message_in_conversation") }}
+
+        - name: first_outbound_message_in_conversation
+          description: |
+            {{ doc("front_messages__first_outbound_message_in_conversation") }}

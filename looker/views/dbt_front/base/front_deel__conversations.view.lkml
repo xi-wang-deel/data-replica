@@ -1,0 +1,167 @@
+view: front_deel__conversations {
+  sql_table_name: dbt_front.front_deel__conversations ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HANNAH_WEBB' ;;
+## Created date:02/26/24;;
+## Updated date:02/26/24;;
+## Description:' "Fact Front Conversations" is on a conversation level. ';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: conversation_id {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}.conversation_id ;;
+    description: "Conversation Table Unique Identifier"
+  }
+
+  dimension: teammate_id {
+    type: string
+    sql: ${TABLE}.teammate_id ;;
+    description: "Teammate Table Unique Identifier"
+  }
+
+  dimension: conversation_recipient {
+    type: string
+    sql: ${TABLE}.conversation_recipient ;;
+    description: "Account that received the conversation. Usually is the sender of the last incoming message."
+  }
+
+  dimension: conversation_status {
+    type: string
+    sql: ${TABLE}.conversation_status ;;
+    description: "The status of the conversation; assigned, unassigned, archived or deleted"
+  }
+
+  dimension: conversation_subject {
+    type: string
+    sql: ${TABLE}.conversation_subject ;;
+    description: "THe subject line of the first message of the conversation"
+  }
+
+  dimension: conversation_inbox_names {
+    type: string
+    sql: ${TABLE}.conversation_inbox_names ;;
+    description: "List of the inboxes this conversation was sent to. Excludes personal inboxes."
+  }
+
+  dimension: conversation_inbox_sender_accounts {
+    type: string
+    sql: ${TABLE}.conversation_inbox_sender_accounts ;;
+    description: "List of the email addresses linked to the conversation inboxes. Excludes personal inboxes"
+  }
+
+  dimension: conversation_tag_names {
+    type: string
+    sql: ${TABLE}.conversation_tag_names ;;
+    description: "List of the tags attached to this conversation"
+  }
+
+  dimension: inbox_type {
+    type: string
+    sql: ${TABLE}.inbox_type ;;
+    description: "Inbox type depending on the channel (i.e:gmail)"
+  }
+
+  dimension: conversation_initiation_direction {
+    type: string
+    sql: ${TABLE}.conversation_initiation_direction ;;
+    description: "Indicates whether the conversation started with an 'inbound' or 'outbound' message"
+  }
+
+  dimension: last_message_direction {
+    type: string
+    sql: ${TABLE}.last_message_direction ;;
+    description: "Indicates whether the last message sent in the conversation was 'inbound' or 'outbound'"
+    }
+
+    dimension: message_type {
+    type: string
+    sql: ${TABLE}.message_type ;;
+    description: "Message channel type i.e: email"
+  }
+
+  dimension: inbound_message_count {
+    type: number
+    sql: ${TABLE}.inbound_message_count ;;
+    description: "Number of incoming messages into the conversation."
+  }
+
+  dimension: outbound_message_count {
+    type: number
+    sql: ${TABLE}.outbound_message_count ;;
+    description: "Number of outbound messages from the conversation."
+  }
+
+  dimension_group: conversation_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.conversation_created_at ;;
+    description: "Conversation Creation timestamp"
+  }
+
+  dimension_group: last_message_in_conversation_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_message_in_conversation_created_at ;;
+    description: "Timestamp that the last message in the conversation was sent"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

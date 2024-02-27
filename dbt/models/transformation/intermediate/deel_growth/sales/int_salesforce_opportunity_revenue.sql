@@ -25,7 +25,7 @@ revenue as (
 line_item_prices as (
     select
         opportunity_id,
-        line_item_unit_price * line_item_quantity as initial_price,
+        dealhub_expected_mrr as initial_price,
         case when product_code like 'ESU%' then 1 else 12 end as yearly_multiplier,
         initial_price * yearly_multiplier as arr_forecast
     from line_items

@@ -17,15 +17,15 @@ models:
 
       - name: comment_id
         description: |
-          {{ doc("front_deel_comment_mention__comment_id") }}
+          {{ doc("stg_front_deel_comment_mention__comment_id") }}
         tests:
           - not_null
 
       - name: teammate_id
         description: |
-          {{ doc("front_deel_comment_mention__teammate_id") }}
+          {{ doc("stg_front_deel_comment_mention__teammate_id") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_comment_mention__fivetran_synced") }}
+          {{ doc("stg_front_deel_comment_mention__fivetran_synced") }}
 

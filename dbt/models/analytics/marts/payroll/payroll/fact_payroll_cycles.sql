@@ -18,6 +18,13 @@ calendar as (
     from {{ ref('int_payroll_calendar_steps_mapped') }}
 ),
 
+gl_log as (
+    select
+        global_ledger_log_id,
+        type
+    from {{ ref('stg_deel_employment__global_ledger_logs') }}
+),
+
 gross_to_net as (
     select
         payroll_event_external_id,
@@ -90,7 +97,8 @@ final as (
         pe.payroll_legal_entity_id,
         pe.icp_id,
         calendar.payroll_calendar_id,
-
+        pe.global_ledger_report_id,
+        pe.global_ledger_log_id,
 
         -- Strings
         pe.payroll_cycle_reference,
@@ -99,6 +107,7 @@ final as (
         pe.cycle_type,
         pe.experience_type,
         pe.payroll_event_type,
+        gll.type as gl_log_type,
 
         case
             when calendar_comparison.payroll_submission_datediff = 0
@@ -205,13 +214,16 @@ final as (
         items.employments_w_recurring_items,
         items.total_recurring_items,
         items.recurring_items_amount,
+        pe.payroll_current_version,
 
         -- Booleans
+        pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
         pe.is_payroll_entity_setting_active,
         pe.has_embedded_payroll_enabled,
         calendar.is_liability_payment_uploaded,
         calendar.is_salary_payment_uploaded,
         calendar.is_gl_report_uploaded,
+        calendar.is_gpgl_report_uploaded,
         calendar.is_liabilities_report_uploaded,
         calendar.is_g2n_report_uploaded,
         pe.is_soft_gp_enabled,
@@ -264,6 +276,8 @@ final as (
             on pe.payroll_event_id = scheduled_publish.payroll_event_id
         left join client_report_contracts as crc
             on pe.payroll_event_id = crc.payroll_event_id
+        left join gl_log as gll
+            on pe.global_ledger_log_id = gll.global_ledger_log_id
 )
 
 select *

@@ -16,6 +16,8 @@ with final as (
         -- Strings
         a.recipient_handle as conversation_recipient,
         a.recipient_role as conversation_recipient_role,
+        a.status as conversation_status,
+        a.subject as conversation_subject,
 
         -- Numerics
 

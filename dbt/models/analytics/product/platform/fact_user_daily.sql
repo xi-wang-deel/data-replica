@@ -1,11 +1,11 @@
--- historical_users_2fa.sql
+-- fact_user_daily.sql
 
 {{ config(
     schema = 'product',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    unique_key = "historical_user_2fa_id",
-    tags = ['daily', 'product'],
+    unique_key = 'unique_id',
+    tags = ['daily', 'product']
 ) }}
 
 
@@ -135,12 +135,12 @@ final_logic_for_trusted_devices as (
         is_personal_email,
         coalesce(sum(is_trusted_user_device) = 1, false) as is_trusted_user_device -- getting only one value per spine_date
     from add_logic_for_trusted_devices_historically
-    group by 1, 2, 3, 4, 5
+        {{ dbt_utils.group_by(5) }} --noqa
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['trusted_devices.user_id', 'trusted_devices.spine_date']) }} as historical_user_2fa_id,
+        {{ dbt_utils.generate_surrogate_key(['trusted_devices.user_id', 'trusted_devices.spine_date']) }} as unique_id,
         trusted_devices.spine_date,
         trusted_devices.user_id,
         trusted_devices.is_2fa_enabled,

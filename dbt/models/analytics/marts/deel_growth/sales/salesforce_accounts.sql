@@ -77,6 +77,7 @@ final as (
         accounts.bda_account_status,
         partnership_managers.ref_code_partner_priority,
         accounts.account_company_size,
+        accounts.partner_channel,
         accounts.account_company_size_segment,
         accounts.account_industry,
         accounts.owned_entities,

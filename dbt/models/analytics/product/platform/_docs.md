@@ -83,59 +83,59 @@
 {% enddocs %}
 
 
-# manual_vs_product_background_checks
+# fact_combined_background_checks
 
-{% docs  manual_vs_product_background_checks__background_check_id %}
+{% docs fact_combined_background_checks__background_check_id %}
 Unique identifier for background check
 {% enddocs %}
 
-{% docs  manual_vs_product_background_checks__status %}
+{% docs fact_combined_background_checks__status %}
 status of the background check
 {% enddocs %}
 
-{% docs  manual_vs_product_background_checks__created_at %}
+{% docs fact_combined_background_checks__created_at %}
 date in which the background check was created
 {% enddocs %}
 
-{% docs  manual_vs_product_background_checks__type %}
+{% docs fact_combined_background_checks__type %}
 flag which indiciates whether the background check was part done manually or automatically through Deel/Certn
 {% enddocs %}
 
-## historical_users_2fa
+## fact_user_daily
 
-{% docs  historical_users_2fa__historical_user_2fa_id%}
+{% docs fact_user_daily__unique_id %}
 unique surrogate key
 {% enddocs %}
 
-{% docs historical_users_2fa__user_id %}
+{% docs fact_user_daily__user_id %}
 the user_id that corresponds to the user signing in
 {% enddocs %}
 
-{% docs historical_users_2fa__is_2fa_enabled %}
+{% docs fact_user_daily__is_2fa_enabled %}
 a flag that indiciates whether the user has 2fa enabled or not
 {% enddocs %}
 
-{% docs historical_users_2fa__is_90_day_active_user %}
+{% docs fact_user_daily__is_90_day_active_user %}
 a flag that indicates whether the user signed in within the last 90 days relative to the spine date
 {% enddocs %}
 
-{% docs historical_users_2fa__is_7_day_trusted_user_device %}
+{% docs fact_user_daily__is_7_day_trusted_user_device %}
 a flag that indicates whether the user had a trusted device within the last 7 days relative to the spine date
 {% enddocs %}
 
-{% docs historical_users_2fa__is_personal_email %}
+{% docs fact_user_daily__is_personal_email %}
 a flag that indicates whether the email ends in a common email domain, it is flagged as a personal email
 {% enddocs %}
 
-{% docs historical_users_2fa__spine_date %}
+{% docs fact_user_daily__spine_date %}
 a continuous series of dates used to ensure every date in the last 30 days 
 {% enddocs %}
 
-{% docs historical_users_2fa__is_backup_email_verified %}
+{% docs fact_user_daily__is_backup_email_verified %}
 boolean value that checks if the backup email was verified on that day, or any subsequent days until it was unverified
 {% enddocs %}
 
-{% docs historical_users_2fa__backup_updated_date %}
+{% docs fact_user_daily__backup_updated_date %}
 a date at which a backup email was either verified, or unverified
 {% enddocs %}
 
@@ -255,3 +255,58 @@ timestamp for record deletion
 timestamp for record last update
 {% enddocs %}
 
+# dim_organization_role_classification
+
+{% docs dim_organization_role_classification__organization_id %}
+The id which identifies the organization
+{% enddocs %}
+
+{% docs dim_organization_role_classification__has_new_role %}
+Indicates whether the organization has any new roles (not one of the 'CONTROLLER', 'SUPPORT', 'ADMIN', 'NORMAL', 'SALES') assigned to team profiles or organization profiles
+{% enddocs %}
+
+{% docs dim_organization_role_classification__has_old_role %}
+Signifies whether the organization has any old roles ('CONTROLLER', 'SUPPORT', 'ADMIN', 'NORMAL', 'SALES') assigned to team profiles or organization profiles
+{% enddocs %}
+
+{% docs dim_organization_role_classification__is_deel_organization %}
+Boolean which inidicates if the organization is related to Deel
+{% enddocs %}
+
+# fact_role_tier_summary
+
+{% docs fact_role_tier_summary__cs_customer_tier %}
+"Tier value captured in the sfdc.CS_Customer_Tier__c field, representing the customer tier classification"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__orgs_with_role %}
+"The total number of organizations that have been assigned a specific role"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__percent_orgs_with_roles %}
+"The percentage of organizations within a specific customer tier that have been assigned roles"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__profiles_with_role %}
+"The total number of profiles (individuals) within organizations that have been assigned a specific role"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__role %}
+"The specific role assigned within organizations, including both team roles and organization roles"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__role_type %}
+"Classification of the role as either a 'team_role' or an 'org_role' to distinguish between roles assigned at the team level versus the organization level"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__total_orgs %}
+"The total number of organizations within a specific customer tier"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__total_profiles_with_org_role_per_tier %}
+"The total number of profiles within organizations that have been assigned an organization role, segmented by customer tier"
+{% enddocs %}
+
+{% docs fact_role_tier_summary__total_profiles_with_team_role_per_tier %}
+"The total number of profiles within organizations that have been assigned a team role, segmented by customer tier"
+{% enddocs %}

@@ -520,11 +520,22 @@ models:
     description:  |
         Data Owner: Joao Ducatti, Payroll
         Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+        Dev Owner: GP experience
         
         Dim model with information from general ledger templates created by entities
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_gp_general_ledger__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: gp_gl_report_id
+        description: |
+          {{ doc("dim_gp_general_ledger__gp_gl_report_id") }}
+
       - name: gp_gl_template_id
         description: |
           {{ doc("dim_gp_general_ledger__gp_gl_template_id") }}

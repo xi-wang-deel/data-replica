@@ -1,0 +1,29 @@
+connection: "snowflake_analytics"
+
+# Standard includes
+
+# Specific includes, order alphabetically
+
+include: "../views/dbt_front/*/*.view.lkml"
+
+################
+#---EXPLORES---#
+################
+
+explore: front_deel__messages {
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_front/explore_messages.md"
+  label: "Messages"
+  view_label: "» Front Messages"
+  join: front_deel__conversations {
+    view_label: "Front Conversations"
+    type: left_outer
+    sql_on: ${front_deel__messages.conversation_id} = ${front_deel__conversations.conversation_id} ;;
+    relationship: many_to_one
+  }
+  join: front_deel__teammates {
+    view_label: "Front Team Members"
+    type: left_outer
+    sql_on: ${front_deel__teammates.teammate_id} = ${front_deel__messages.author_id} ;;
+    relationship: many_to_one
+  }
+}

@@ -17,15 +17,15 @@ models:
 
       - name: conversation_id
         description: |
-          {{ doc("front_deel_conversation__conversation_id") }}
+          {{ doc("stg_front_deel_conversation__conversation_id") }}
         tests:
           - not_null
 
       - name: inbox_id
         description: |
-          {{ doc("front_deel_conversation_inbox__inbox_id") }}
+          {{ doc("stg_front_deel_conversation_inbox__inbox_id") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_conversation_inbox__fivetran_synced") }}
+          {{ doc("stg_front_deel_conversation_inbox__fivetran_synced") }}
 

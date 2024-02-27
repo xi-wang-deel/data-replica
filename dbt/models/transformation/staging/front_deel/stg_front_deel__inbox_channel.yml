@@ -17,19 +17,19 @@ models:
 
       - name: inbox_id
         description: |
-          {{ doc("front_deel_inbox__inbox_id") }}
+          {{ doc("stg_front_deel_inbox__inbox_id") }}
         tests:
           - not_null
 
       - name: channel_id
         description: |
-          {{ doc("front_deel_channel__channel_id") }}
+          {{ doc("stg_front_deel_channel__channel_id") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_inbox__fivetran_synced") }}
+          {{ doc("stg_front_deel_inbox__fivetran_synced") }}
 
       - name: fivetran_deleted
         description: |
-          {{ doc("front_deel_inbox__fivetran_deleted") }}
+          {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
 

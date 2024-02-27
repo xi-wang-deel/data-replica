@@ -1133,6 +1133,12 @@ explore: equities {
     relationship: many_to_one
     sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
   }
+  join: organizations {
+    from:  dim_organization
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equities.organization_id} = ${organizations.organization_id} ;;
+  }
 }
 
 explore: scope_of_work {

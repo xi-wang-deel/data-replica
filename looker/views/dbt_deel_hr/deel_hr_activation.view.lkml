@@ -44,7 +44,7 @@ view: deel_hr_activation {
     type: time
     group_label: "4) Moments"
     timeframes: [date, week, month]
-    sql: ${TABLE}."FIRST_TIME_OFF_APPROVAL_DATE" ;;
+    sql: ${TABLE}."AHA_DATE" ;;
   }
 
   dimension_group: first_time_off_policy {
@@ -241,7 +241,7 @@ view: deel_hr_activation {
     group_label: "Counts"
     description: "Number of organizations that reached the AHA moment (org created it's first time off request)"
     type: count_distinct
-    sql: case when ${first_time_off_request_date} is not null then ${organization_id} else null end ;;
+    sql: case when ${aha_date_date} is not null then ${organization_id} else null end ;;
   }
 
   measure: average_days_signup_to_setup {

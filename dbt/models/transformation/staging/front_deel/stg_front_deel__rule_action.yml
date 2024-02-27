@@ -17,23 +17,23 @@ models:
 
       - name: rule_id
         description: |
-          {{ doc("front_deel_rule__rule_id") }}
+          {{ doc("stg_front_deel_rule__rule_id") }}
         tests:
           - not_null
 
       - name: rule_action
         description: |
-          {{ doc("front_deel_rule_action__rule_action") }}
+          {{ doc("stg_front_deel_rule_action__rule_action") }}
 
       - name: rule_index
         description: |
-          {{ doc("front_deel_rule_action__rule_index") }}
+          {{ doc("stg_front_deel_rule_action__rule_index") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_inbox__fivetran_synced") }}
+          {{ doc("stg_front_deel_inbox__fivetran_synced") }}
 
       - name: fivetran_deleted
         description: |
-          {{ doc("front_deel_inbox__fivetran_deleted") }}
+          {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
 

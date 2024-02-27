@@ -23,6 +23,11 @@ with final as (
         quantity_first_pay_cycle_c as line_item_quantity_first_pay_cycle,
         unit_price as line_item_unit_price,
         list_price as line_item_list_price,
+        case
+            when dealhub_quantity_c > 0 and year_c = 'Year 1' then total_price / nullif(dealhub_duration_c, 0)
+            when dealhub_quantity_c > 0 and (year_c != 'Year 1' or year_c is null) then 0
+            else quantity * unit_price
+        end as dealhub_expected_mrr,
 
         -- Dates
         first_invoice_date_c as first_invoice_date,

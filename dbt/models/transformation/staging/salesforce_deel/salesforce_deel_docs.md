@@ -516,6 +516,11 @@ The price per unit paid by the customer in question, after discounts
 The list price per unit before discounts, may change for individual customers 
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunity_line_items__dealhub_expected_mrr %}
+Replica of the formula field expected_mrr in Salesforce, which has some custom logic written for Dealhub opportunities, 
+defined by Revops
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunity_line_items__line_item_country_name %}
 The country that the line item applies to
 {% enddocs %}

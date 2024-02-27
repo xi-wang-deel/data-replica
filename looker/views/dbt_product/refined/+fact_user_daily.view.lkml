@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_product/base/historical_users_2fa.view.lkml"
-view: +historical_users_2fa {
+include: "/looker/views/dbt_product/base/fact_user_daily.view.lkml"
+view: +fact_user_daily {
 
 ##################
 #---VIEW ADMIN---#

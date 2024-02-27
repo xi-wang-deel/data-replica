@@ -1,5 +1,5 @@
-view: historical_users_2fa {
-  sql_table_name: dbt_product.historical_users_2fa ;;
+view: fact_user_daily {
+  sql_table_name: dbt_product.fact_user_daily ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -33,9 +33,9 @@ view: historical_users_2fa {
 
 #{
 
-  dimension: historical_user_2fa_id {
+  dimension: unique_id {
     type: string
-    sql: ${TABLE}.historical_user_2fa_id ;;
+    sql: ${TABLE}.unique_id ;;
     description: "unique surrogate key"
   }
 

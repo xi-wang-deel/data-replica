@@ -432,6 +432,7 @@ with revenue_union as (
     where pension_fee_usd > 0
 
     union all
+
     select
         report_id,
         transaction_id,
@@ -455,6 +456,32 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_hourly_reports') }}
     where health_fee_usd > 0
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        10 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'health_fee' as type,
+        invoice_currency as currency,
+        life_insurance_fee_usd,
+        life_insurance_fee as amount_in_local_currency,
+        fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_benefit_hourly_reports') }}
+    where life_insurance_fee_usd > 0
 
     union all
 
@@ -743,6 +770,32 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ ref('rev_eor_benefit_service_reports') }}
     where health_fee_usd > 0
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        10 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'life_insurance' as type,
+        invoice_currency as currency,
+        life_insurance_fee_usd,
+        life_insurance_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_benefit_service_reports') }}
+    where life_insurance_fee_usd > 0
 
     union all
 
