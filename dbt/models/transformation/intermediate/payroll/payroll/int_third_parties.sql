@@ -47,7 +47,7 @@ final as (
             else tps.created_at
         end as created_at,
 
-         case
+        case
             when tps.legal_entity_id is null then tp.updated_at
             else tps.updated_at
         end as updated_at
