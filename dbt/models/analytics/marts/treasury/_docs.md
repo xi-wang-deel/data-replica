@@ -455,6 +455,10 @@ Unique identifier to link to an Netsuite Migration ID
 Timestamp for financial account creation
 {% enddocs %}
 
+{% docs treasury_fact_treasury_reconciliations__reconciled_at %}
+Timestamp for is_reconciled = true
+{% enddocs %}
+
 ## fact_treasury_transactions
 
 {% docs treasury_fact_treasury_transactions__financial_transaction_id %}

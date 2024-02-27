@@ -31,7 +31,8 @@ select
     -- Dates
 
     -- Timestamps
-    r.created_at
+    r.created_at,
+    r.reconciled_at
     -- Semi-structured data
 
 from {{ ref('stg_deel_treasury__reconciliations') }} as r

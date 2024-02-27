@@ -39,13 +39,14 @@ tms_reconciliations_invoices as (
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
-        rec_inv.provider,
+        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc)[0]::string as provider,
         sum(rec_inv.transaction_amount) as total_cashin,
         sum(rec_inv.transaction_usd_amount) as total_cashin_usd,
         sum(rec_inv.transactions_fees) as total_fees,
         sum(rec_inv.invoice_payment_amount) as invoice_payment_amount,
         array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
         count(distinct rec_inv.financial_account_id) as count_financial_accounts,
+        sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
         count(distinct treasury_account.currency_code) as count_currency
 
     from {{ ref('int_reconciliation_invoices') }} as rec_inv
@@ -75,6 +76,7 @@ tms_reconciliations_invoices as (
         ) as invoice_payment_amount,
         array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
         count(distinct rec_inv.financial_account_id) as count_financial_accounts,
+        sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
         count(distinct treasury_account.currency_code) as count_currency
 
     from {{ ref('int_reconciliation_invoices') }} as rec_inv
@@ -96,7 +98,8 @@ reconciliation_invoices_agg as (
         array_agg(distinct netsuite_journal_entry_id) as array_netsuite_journal_entry_id,
         array_netsuite_journal_entry_id[0] as netsuite_journal_entry_id,
         array_agg(distinct financial_transaction_id) as array_financial_transaction_id,
-        array_financial_transaction_id[0] as financial_transaction_id
+        array_financial_transaction_id[0] as financial_transaction_id,
+        max(reconciled_at) as reconciled_at
 
     from {{ ref('int_reconciliation_invoices') }}
     where invoice_id is not null
@@ -112,6 +115,7 @@ tms_base_table as (
         tmt.count_currency,
         tmt.provider,
         tmt.count_financial_accounts,
+        tmt.has_outgoing_tms_transaction,
         sum(tmt.invoice_payment_amount) over (partition by tmt.deel_platform_id, tmt.deel_platform_type) as total_invoice_payment_amount,
         iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.invoice_payment_amount / total_invoice_payment_amount, 1) as transaction_ratio,
         /*
@@ -125,7 +129,8 @@ tms_base_table as (
         ria.reconciliation_id,
         ria.netsuite_journal_entry_id,
         ria.financial_transaction_id,
-        ria.has_invoice_more_than_1_reconciliation
+        ria.has_invoice_more_than_1_reconciliation,
+        ria.reconciled_at
 
     from tms_reconciliations_invoices as tmt
         left join reconciliation_invoices_agg as ria
@@ -234,15 +239,19 @@ final as (
         sr.fintech_fx_shield_revenue_usd,
         r.service_fees_revenue,
         r.service_fees_revenue_usd,
-        round((i.payment_amount - i.amount - i.deel_fee - (r.fintech_revenue - r.late_payment_fee_revenue)), 2) as fintech_revenue_reconciliation,
-        round((i.payment_amount_usd - i.amount_usd - deel_fee_usd - (r.fintech_revenue_usd - r.late_payment_fee_revenue_usd)), 2)
+        round((i.payment_amount - i.amount - i.deel_fee - (coalesce(r.fintech_revenue, 0) - coalesce(r.late_payment_fee_revenue, 0))), 2)
+            as fintech_revenue_reconciliation,
+        round(
+            (i.payment_amount_usd - i.amount_usd - deel_fee_usd - (coalesce(r.fintech_revenue_usd, 0) - coalesce(r.late_payment_fee_revenue_usd, 0))),
+            2
+        )
             as fintech_revenue_reconciliation_usd,
         t.total_fees,
-        t.total_fees * (t.total_cashin_usd / t.total_cashin) as total_fees_usd,
+        t.total_fees * div0(t.total_cashin_usd, t.total_cashin) as total_fees_usd,
         t.total_cashin,
         t.total_cashin_usd,
         (coalesce(r.fintech_revenue, 0) - coalesce(t.total_fees, 0)) as fintech_margin,
-        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.total_fees, 0) * (coalesce(t.total_cashin_usd / t.total_cashin, 0)))) as fintech_margin_usd,
+        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.total_fees, 0) * div0(t.total_cashin_usd, t.total_cashin))) as fintech_margin_usd,
         case
             when
                 client_payment_invoice_type = 'one invoice many transactions - multiple currencies'
@@ -250,10 +259,11 @@ final as (
                 then round(i.payment_amount_usd - t.total_cashin_usd - total_fees_usd, 2)
             else round(i.payment_amount - t.total_cashin - t.total_fees, 2)
         end as fintech_cost_reconciliation,
-        round(fintech_cost_reconciliation * (t.total_cashin_usd / t.total_cashin), 2) as fintech_cost_reconciliation_usd,
+        round(fintech_cost_reconciliation * div0(t.total_cashin_usd, t.total_cashin), 2) as fintech_cost_reconciliation_usd,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
+        t.has_outgoing_tms_transaction,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         iff(i.is_parent_invoice = true, coalesce(abs(ci.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
@@ -261,6 +271,7 @@ final as (
         -- Timestamps
         i.issued_at,
         i.paid_at,
+        t.reconciled_at,
         i.money_received_at
 
     from
@@ -361,11 +372,13 @@ select
     -- Booleans
     is_parent_invoice,
     has_invoice_more_than_1_reconciliation,
+    has_outgoing_tms_transaction,
     is_paired_tms_transaction,
     is_currency_consistent,
     is_parent_child_amount_consistent,
     -- Timestamps
     issued_at,
     paid_at,
+    reconciled_at,
     money_received_at
 from final

@@ -63,6 +63,7 @@ tms_base_table as (
         reconc.is_reconciled,
         reconc.attachment_counter_party_currency,
         reconc.attachment_counter_party_amount,
+        reconc.reconciled_at,
         reconc.deel_platform_id
 
 
@@ -272,7 +273,8 @@ final as (
         w.created_at as withdrawal_created_at,
         w.paid_at as withdrawal_paid_at,
         cards.created_at as cards_transaction_created_at,
-        t.created_at as tms_transaction_date
+        t.created_at as tms_transaction_date,
+        t.reconciled_at
 
         -- Semi-structured data
     from
