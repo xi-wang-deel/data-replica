@@ -255,6 +255,12 @@ view: salesforce_accounts {
     sql: ${TABLE}."PARTNER_TYPE" ;;
   }
 
+  dimension: partner_channel {
+    description: "Field dedicated to the channel source of this partnership and can be Services, Venture or Product"
+    type: string
+    sql: ${TABLE}."PARTNER_CHANNEL" ;;
+  }
+
   dimension: record_type_id {
     group_label: "IDs"
     type: string
