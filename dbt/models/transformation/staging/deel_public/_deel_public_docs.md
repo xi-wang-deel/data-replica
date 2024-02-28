@@ -4441,7 +4441,7 @@ Time when EOR Early Invoices were enabled for the organization
 {% enddocs %}
 
 {% docs deel_public_organization__insights_enabled_at %}
-Time when organization has enabled insights
+Time when organization has enabled insights // this is null if insights were enabled before 2024 Feb 28
 {% enddocs %}
 
 {% docs deel_public_organization__createdat %}
