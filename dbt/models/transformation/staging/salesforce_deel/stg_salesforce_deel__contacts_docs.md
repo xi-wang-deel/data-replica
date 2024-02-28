@@ -105,6 +105,10 @@ Hubspot identifier of a contact in Salesforce
 The owner of a contact in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__contact_sdr_owner_id %}
+The SDR owner of a contact in Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__lead_source %}
 Used for identifying inbound vs outbound leads, with some detail
 {% enddocs %}

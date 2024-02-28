@@ -67,6 +67,11 @@ opportunities_created as (
         opportunity_created_at::date as activity_date,
         opportunity_owner_id_opportunity_creation as owner_id,
         count(*) as num_opportunities_created,
+        count(case when opportunity_lead_source_category = 'Inbound-Marketing' then 1 end) as num_opportunities_inbound_marketing_created,
+        count(case when opportunity_lead_source_category = 'Outbound-SDR' then 1 end) as num_opportunities_sdr_created,
+        count(case when opportunity_lead_source_category = 'Inbound-Product' then 1 end) as num_opportunities_inbound_product_created,
+        count(case when opportunity_lead_source_category = 'Outbound-AE' then 1 end) as num_opportunities_ae_created,
+        count(case when opportunity_lead_source_category = 'Inbound-Partner' then 1 end) as num_opportunities_inbound_partner_created,
         count(case when sales_qualified_date is not null then 1 end) as num_opportunities_sales_qualified,
         sum(pipeline_arr_generated) as arr_pipeline_generated,
         count(case when stage_name = 'Closed Won' then 1 end) as num_opportunities_closed_won_by_creation_date,
@@ -147,16 +152,14 @@ line_items_aggregated as (
                     opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                     and opportunities.stage_name not in ('Closed Won', 'Closed Lost')
                     then
-                        opportunity_line_items.line_item_unit_price
-                        * opportunity_line_items.line_item_quantity
+                        opportunity_line_items.dealhub_expected_mrr
             end) as {{ product.1 }}_mrr_pipeline_not_closed,
 
             sum(
                 case
                     when opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                         then
-                            opportunity_line_items.line_item_unit_price
-                            * opportunity_line_items.line_item_quantity
+                            opportunity_line_items.dealhub_expected_mrr
                             * opportunities.win_probability
                 end
             ) as {{ product.1 }}_mrr_pipeline_expected_to_close,
@@ -166,9 +169,16 @@ line_items_aggregated as (
                     opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                     and opportunities.stage_name = 'Closed Won'
                     then
-                        opportunity_line_items.line_item_unit_price
-                        * opportunity_line_items.line_item_quantity
+                        opportunity_line_items.dealhub_expected_mrr
             end) as {{ product.1 }}_mrr_closed_won,
+
+            sum(case
+                when
+                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    and opportunities.stage_name = 'Closed Lost'
+                    then
+                        opportunity_line_items.dealhub_expected_mrr
+            end) as {{ product.1 }}_mrr_closed_lost,
 
             sum(case
                 when
@@ -183,7 +193,7 @@ line_items_aggregated as (
                     opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                     and opportunities.stage_name = 'Closed Won'
                     then
-                        accounts.account_id
+                        opportunities.account_id
             end) as {{ product.1 }}_logos_closed_won
 
             {% if not loop.last %}
@@ -194,8 +204,6 @@ line_items_aggregated as (
         opportunity_line_items
         inner join opportunities
             on opportunity_line_items.opportunity_id = opportunities.opportunity_id
-        left join accounts
-            on opportunities.account_id = accounts.account_id
     group by 1, 2
 ),
 
@@ -269,6 +277,11 @@ final as (
 
         -- Opportunity Actions
         coalesce(opportunities_created.num_opportunities_created, 0) as num_opportunities_created,
+        coalesce(opportunities_created.num_opportunities_inbound_marketing_created, 0) as num_opportunities_inbound_marketing_created,
+        coalesce(opportunities_created.num_opportunities_sdr_created, 0) as num_opportunities_sdr_created,
+        coalesce(opportunities_created.num_opportunities_inbound_product_created, 0) as num_opportunities_inbound_product_created,
+        coalesce(opportunities_created.num_opportunities_ae_created, 0) as num_opportunities_ae_created,
+        coalesce(opportunities_created.num_opportunities_inbound_partner_created, 0) as num_opportunities_inbound_partner_created,
         coalesce(opportunities_created.num_opportunities_sales_qualified, 0) as num_opportunities_sales_qualified,
         coalesce(opportunities_created.arr_pipeline_generated, 0) as arr_pipeline_generated,
         coalesce(opportunities_closed.num_opportunities_closed_won, 0) as num_opportunities_closed_won,
@@ -319,6 +332,7 @@ final as (
             coalesce(line_items_aggregated.{{ product.1 }}_mrr_pipeline_expected_to_close, 0)
                 as {{ product.1 }}_mrr_pipeline_expected_to_close,
             coalesce(line_items_aggregated.{{ product.1 }}_mrr_closed_won, 0) as {{ product.1 }}_mrr_closed_won,
+            coalesce(line_items_aggregated.{{ product.1 }}_mrr_closed_lost, 0) as {{ product.1 }}_mrr_closed_lost,
             coalesce(line_items_aggregated.{{ product.1 }}_quantity_closed_won, 0) as {{ product.1 }}_quantity_closed_won,
             coalesce(line_items_aggregated.{{ product.1 }}_logos_closed_won, 0) as {{ product.1 }}_logos_closed_won
             {% if not loop.last %}
