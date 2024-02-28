@@ -6,6 +6,7 @@
 {% set warehouse_table = "raw.security_monitoring.t_warehouse_archive" | default("placeholder") %}
 {% set query_history_table = "raw.security_monitoring.t_query_history_archive" | default("placeholder") %}
 {% set access_history_table = "raw.security_monitoring.t_access_history_archive" | default("placeholder") %}
+{% set account_usage_query_history_table = "raw.security_monitoring.t_account_usage_query_history_archive" | default("placeholder") %}
 {% set roles_view = "raw.security_monitoring.roles_archive" | default("placeholder") %}
 {% set roles_active_view = "raw.security_monitoring.roles_active" | default("placeholder") %}
 {% set users_view = "raw.security_monitoring.users_archive" | default("placeholder") %}
@@ -15,3 +16,4 @@
 {% set warehouse_active_view = "raw.security_monitoring.warehouse_active" | default("placeholder") %}
 {% set query_history_view = "raw.security_monitoring.query_history_archive" | default("placeholder") %}
 {% set access_history_view = "raw.security_monitoring.access_history_archive" | default("placeholder") %}
+{% set account_usage_query_history_view = "raw.security_monitoring.account_usage_query_history_archive" | default("placeholder") %}
