@@ -284,6 +284,31 @@ view: fact_payslips {
     sql: ${TABLE}."IS_API_INTEGRATION" ;;
   }
 
+  dimension: publisher_email {
+    label: "Publisher Email"
+    group_label: "Payslip Emails"
+    type: string
+    description: "Email of the payslip publisher identified in the field published by"
+    sql: ${TABLE}."PUBLISHER_EMAIL" ;;
+  }
+
+  dimension: uploader_user_email {
+    label: "Uploader Email"
+    group_label: "Payslip Emails"
+    type: string
+    description: "Email of the payslip uploader identified in the field uploader_user_id"
+    sql: ${TABLE}."UPLOADER_USER_EMAIL" ;;
+  }
+
+  dimension: rejector_email {
+    label: "Rejector Email"
+    group_label: "Payslip Emails"
+    type: string
+    description: "Email of the payslip rejector for cases of rejected payslips"
+    sql: ${TABLE}."REJECTOR_EMAIL" ;;
+  }
+
+
   #####################
   #       MEASURES    #
   #####################
