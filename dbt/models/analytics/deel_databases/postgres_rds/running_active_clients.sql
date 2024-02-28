@@ -13,7 +13,8 @@ with daily_clients as (
     select distinct
         a.date as day,
         a.client_profile_id as client_id,
-        b.has_insights_enabled
+        b.has_insights_enabled,
+        b.insights_enabled_at
     from {{ ref( 'int_all_contracts_activity' ) }} as a
         left join {{ ref('dim_organization') }} as b
             on a.organization_id = b.organization_id
@@ -33,7 +34,7 @@ c30d as (
         dateadd('day', -29, dd.date) as window_start_date_30d,
         dd.date as window_end_date,
         count(distinct dc30.client_id) as running_30d_active_clients,
-        count(distinct case when dc30.has_insights_enabled then dc30.client_id end) as running_30d_insights_enabled_active_clients
+        count(distinct case when dc30.has_insights_enabled and dd.date >= COALESCE(dc30.insights_enabled_at,'1999-01-01') then dc30.client_id end) as running_30d_insights_enabled_active_clients
     from
         dim_date as dd
         inner join daily_clients as dc30
@@ -47,7 +48,7 @@ c14d as (
         dateadd('day', -13, dd.date) as window_start_date_14d,
         dd.date as window_end_date,
         count(distinct dc14.client_id) as running_14d_active_clients,
-        count(distinct case when dc14.has_insights_enabled then dc14.client_id end) as running_14d_insights_enabled_active_clients
+        count(distinct case when dc14.has_insights_enabled and dd.date >= COALESCE(dc14.insights_enabled_at,'1999-01-01') then dc14.client_id end) as running_14d_insights_enabled_active_clients
     from
         dim_date as dd
         inner join daily_clients as dc14
@@ -61,7 +62,7 @@ c7d as (
         dateadd('day', -6, dd.date) as window_start_date_7d,
         dd.date as window_end_date,
         count(distinct dc7.client_id) as running_7d_active_clients,
-        count(distinct case when dc7.has_insights_enabled then dc7.client_id end) as running_7d_insights_enabled_active_clients
+        count(distinct case when dc7.has_insights_enabled and dd.date >= COALESCE(dc7.insights_enabled_at,'1999-01-01') then dc7.client_id end) as running_7d_insights_enabled_active_clients
     from
         dim_date as dd
         inner join daily_clients as dc7
