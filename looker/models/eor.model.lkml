@@ -637,6 +637,11 @@ explore: eor_incorrect_quote_validation_reports {
   label: "EOR Quote feedback from clients"
 }
 
+explore: eor_overlapping_contracts {
+  from: eor_overlapping_contracts
+  label: "EOR Overlapping contracts"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
