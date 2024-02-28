@@ -60,8 +60,8 @@ explore: revenues {
     type: left_outer
     fields: [gp_order_forms.created_date,gp_order_forms.created_month, gp_order_forms.process_type]
     relationship: many_to_one
-    sql_on: ${revenues.organization_id} = ${gp_order_forms.organization_id}
-    sql_where: ${gp_order_forms.process_type} = "msa" ;;
+    sql_on: ${revenues.organization_id} = ${gp_order_forms.organization_id} ;;
+    sql_where: ${gp_order_forms.process_type} = 'msa' ;;
   }
 
   join: partner_pricebook {
