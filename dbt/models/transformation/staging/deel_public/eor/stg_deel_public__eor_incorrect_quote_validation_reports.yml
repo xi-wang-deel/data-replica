@@ -1,0 +1,46 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__eor_incorrect_quote_validation_reports
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Logs of feedback given by clients during the process of EOR contract creation, specifically filling job title and scope.
+
+
+    columns:
+      - name: quote_validation_report_id
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__quote_validation_report_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reporter_user_id
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__reporter_user_id") }}
+
+      - name: additional_info
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__additional_info") }}
+
+      - name: incorrect_job_scope_result
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__incorrect_job_scope_result") }}
+
+      - name: incorrect_job_title_result
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__incorrect_job_title_result") }}
+
+      - name: job_scope
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__job_scope") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__job_title") }}

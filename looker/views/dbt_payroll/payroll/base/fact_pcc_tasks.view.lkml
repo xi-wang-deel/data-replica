@@ -55,6 +55,34 @@ view: fact_pcc_tasks {
     description: "Payroll event id"
   }
 
+  dimension_group: cycle_start {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cycle_start ;;
+    description: "Payroll cycle start date"
+  }
+
+  dimension_group: cycle_end {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cycle_end ;;
+    description: "Payroll cycle end date"
+  }
+
   dimension: phase_done {
     type: yesno
     sql: ${TABLE}.phase_done ;;

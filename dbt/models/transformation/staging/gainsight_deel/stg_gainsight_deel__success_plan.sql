@@ -16,13 +16,14 @@ with final as (
         owner_id as gs_owner_id,
         success_plan_type_id,
         company_id as gs_company_id,
+        relationship_id,
         status_id,
-        vitaly_entity_id_gc as entity_id,
+        nullif(vitaly_entity_id_gc, '') as entity_id,
 
         -- Strings
         name as success_plan_name,
         country_gc as success_plan_country,
-        entity_name_gc as entity_name,
+        nullif(entity_name_gc, '') as entity_name,
         'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
         prmpim_email_gc as prmpim_email,
         prm_1_email_gc as prm_1_email,

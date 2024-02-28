@@ -28,6 +28,7 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     num_active_employee_contracts: num_active_employee_contracts,
     num_active_direct_employee_contracts: num_active_direct_employee_contracts,
     num_active_hris_direct_employee_contracts: num_active_hris_direct_employee_contracts,
+    num_active_peo_employee_contracts: num_active_peo_employee_contracts,
     num_active_client_contracts: num_active_client_contracts,
     created_at: created_at,
     organization_id: organization_id,

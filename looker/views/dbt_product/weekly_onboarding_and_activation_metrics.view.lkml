@@ -14,7 +14,7 @@ view: weekly_onboarding_and_activation_metrics {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."SPLINE_WEEK" ;;
+    sql: ${TABLE}."SPINE_WEEK" ;;
   }
 
   dimension: profile_type {
