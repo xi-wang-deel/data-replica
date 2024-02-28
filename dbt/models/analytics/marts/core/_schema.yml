@@ -234,6 +234,53 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__deel_hr_last_enabled_at") }}
 
+      - name: are_direct_employees_logged_in_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__are_direct_employees_logged_in_on_date") }}
+
+      - name: are_direct_employees_onboarded_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__are_direct_employees_onboarded_on_date") }}
+
+      - name: is_custom_data_reports_used_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_custom_data_reports_used_on_date") }}
+
+      - name: is_custom_fields_used_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_custom_fields_used_on_date") }}
+
+      - name: is_dashboards_used_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_dashboards_used_on_date") }}
+
+      - name: is_deel_hr_feature_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_deel_hr_feature_active_on_date") }}
+
+      - name: is_mass_edits_used_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_mass_edits_used_on_date") }}
+
+      - name: is_org_chart_used_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_org_chart_used_on_date") }}
+
+      - name: is_time_offs_used_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_time_offs_used_on_date") }}
+
+      - name: is_workflow_used_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_workflow_used_on_date") }}
+
+      - name: is_hr_habit_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_hr_habit_active_on_date") }}
+
+      - name: is_hr_setup_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_hr_setup_active_on_date") }}
 
 
   - name: fact_organization_monthly

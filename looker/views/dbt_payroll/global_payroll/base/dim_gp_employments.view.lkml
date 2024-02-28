@@ -339,6 +339,12 @@ view: dim_gp_employments {
     sql: ${TABLE}."COMPLETION_DATE" ;;
   }
 
+  dimension: is_employee_entity_transfer {
+    type: yesno
+    description: "Employees who have moved within entities in the same org"
+    sql: ${TABLE}.is_employee_entity_transfer ;;
+  }
+
 
 #########################
 #---CUSTOM DIMENSIONS---#

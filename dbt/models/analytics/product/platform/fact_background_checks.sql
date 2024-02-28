@@ -34,5 +34,4 @@ with final as (
             on bc.contract_oid = fc.contract_oid
 )
 
-select *
-from final
+select * from final

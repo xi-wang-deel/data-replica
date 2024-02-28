@@ -231,6 +231,14 @@ models:
         description: |
           {{ doc("int_contracts__contract_po_number") }}
 
+      - name: hiring_objective
+        description: |
+          {{ doc("int_contracts__hiring_objective") }}
+
+      - name: hiring_objective_details
+        description: |
+          {{ doc("int_contracts__hiring_objective_details") }}
+
       - name: seniority_level
         description: |
           {{ doc("int_contracts__seniority_level") }}

@@ -268,6 +268,14 @@ Client period contribution + employee period contribution
 PO number attached to the contract from contract custom fields.
 {% enddocs %}
 
+{% docs int_contracts__hiring_objective %}
+Reason for hiring the given IC contract
+{% enddocs %}
+
+{% docs int_contracts__hiring_objective_details %}
+Extended details on the reason for hiring the given IC contract (nullable field)
+{% enddocs %}
+
 {% docs int_contracts__seniority_name %}
 Job seniority name
 {% enddocs %}

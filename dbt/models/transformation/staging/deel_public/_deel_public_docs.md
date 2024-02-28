@@ -1814,6 +1814,24 @@ Reason for hiring the given EOR contract
 Extended details on the reason for hiring the given EOR contract (nullable field)
 {% enddocs %}
 
+# stg_deel_public__ic_contract_hiring_objectives
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__contract_hiring_objective_id %}
+ID of the hiring objective related to the IC contract
+{% enddocs %}
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__ic_contract_id %}
+ID related to the IC contract.
+{% enddocs %}
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__hiring_objective %}
+Reason for hiring the given IC contract
+{% enddocs %}
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__hiring_objective_details %}
+Extended details on the reason for hiring the given IC contract (nullable field)
+{% enddocs %}
+
 
 # stg_deel_public__eor_country_data
 
@@ -4438,6 +4456,10 @@ Earliest due_date across current overdue invoices for EOR contacts
 
 {% docs deel_public_organization__eor_early_invoice_enabled_at %}
 Time when EOR Early Invoices were enabled for the organization
+{% enddocs %}
+
+{% docs deel_public_organization__insights_enabled_at %}
+Time when organization has enabled insights // this is null if insights were enabled before 2024 Feb 28
 {% enddocs %}
 
 {% docs deel_public_organization__createdat %}

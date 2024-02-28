@@ -396,6 +396,10 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
 
+        - name: dealhub_expected_mrr
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__dealhub_expected_mrr") }}
+
         - name: line_item_country_name
           description: |
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_country_name") }}

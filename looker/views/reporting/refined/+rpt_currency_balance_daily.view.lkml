@@ -58,7 +58,7 @@ view: +rpt_currency_balance_daily {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
-    sql:  ${projected_interest_revenue_usd} ;;
+    sql:  ${eod_balance_usd} ;;
     description: "Sum of closing EOD balances in USD"
     drill_fields: [detail*]
   }
@@ -67,7 +67,7 @@ view: +rpt_currency_balance_daily {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
-    sql:  ${projected_interest_revenue_usd} ;;
+    sql:  ${eod_net_position_usd} ;;
     description: "Sum of тet amount of incoming and outgoing transactions in USD"
     drill_fields: [detail*]
   }

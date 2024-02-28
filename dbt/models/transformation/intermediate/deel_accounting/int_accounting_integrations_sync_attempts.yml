@@ -15,6 +15,9 @@ models:
         description: '{{ doc("stg_deel_integrations__resources__resource_uuid") }}'
 
       - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
+
+      - name: old_integration_id
         description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
 
       - name: organization_id

@@ -591,6 +591,13 @@ explore: fact_admin_tags {
     relationship: many_to_one
     sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id} ;;
   }
+
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
 }
 
 
@@ -755,10 +762,10 @@ explore: fact_background_checks {
     relationship: many_to_one
   }
 
-  join: manual_vs_product_background_checks {
-    from: manual_vs_product_background_checks
+  join: fact_combined_background_checks {
+    from: fact_combined_background_checks
     type: full_outer
-    sql_on:  ${fact_background_checks.background_check_id} = ${manual_vs_product_background_checks.background_check_id};;
+    sql_on:  ${fact_background_checks.background_check_id} = ${fact_combined_background_checks.background_check_id};;
     relationship: one_to_one
   }
 }
@@ -880,7 +887,7 @@ explore: contractor_document_compliance {
   }
 }
 
-explore: new_roles_per_organization{
+explore: fact_role_tier_summary{
   description: "This explore shows if an organization is using a new role from the new feature that Platform Team created. Its a custom data mart for an OKR for Q2.2023"
 }
 
@@ -1230,16 +1237,16 @@ explore: contract {
       relationship: one_to_one
     }
 
-    join: manual_vs_product_background_checks {
+    join: fact_combined_background_checks {
       view_label: "VER BGC Manual vs Product"
       type: full_outer
-      sql_on: ${fact_background_checks.background_check_id} = ${manual_vs_product_background_checks.background_check_id} ;;
+      sql_on: ${fact_background_checks.background_check_id} = ${fact_combined_background_checks.background_check_id} ;;
       relationship: one_to_one
     }
 }
 
 explore: users_activity {
-  from: historical_users_2fa
+  from: fact_user_daily
   view_label: "Users historical activity"
 }
 

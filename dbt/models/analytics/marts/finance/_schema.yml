@@ -213,6 +213,10 @@ models:
         description: |
           {{ doc("fintech_margin_payin__payment_method") }}
 
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}          
+
       - name: status
         description: |
           {{ doc("fintech_margin_payin__status") }}
@@ -409,9 +413,13 @@ models:
         description: |
           {{ doc("fintech_margin_payin__issued_at") }}
 
+      - name: reconciled_at
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}          
+
       - name: paid_at
         description: |
-          {{ doc("fintech_margin_payin__paid_at") }}
+          {{ doc("fintech_margin_payin__paid_at") }}                    
 
   - name: contractor_withdrawals_fintech_margin
     description: |
@@ -648,6 +656,10 @@ models:
       - name: tms_transaction_date
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__tms_transaction_date") }}
+
+      - name: reconciled_at
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}          
 
   - name: eor_deposits
     description: |

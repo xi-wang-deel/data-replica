@@ -26,6 +26,7 @@ with invoice_data as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         sum(iff(sr.type = 'health_benefit', sr.amount, 0)) as health_benefit_usd,
         sum(iff(sr.type = 'health_allowance', sr.amount, 0)) as health_allowance_usd,
+        sum(iff(sr.type = 'life_insurance_fee', sr.amount, 0)) as life_insurance_fee_usd,
         sum(
             case
                 when sr.type in ('pension') and sr.amount in (0, 14, 15) then sr.amount
@@ -34,7 +35,8 @@ with invoice_data as (
             end
         ) as pension_fee_usd,
         --sum(iff(sr.type in ('pension', 'pension_fee'), iff(sr.amount = 0, 0, 15), 0)) as pension_fee_usd,
-        sum(iff(sr.type not in ('health_benefit', 'pension', 'pension_fee', 'health_allowance'), sr.amount, 0)) as health_fee_usd
+        sum(iff(sr.type not in ('health_benefit', 'pension', 'pension_fee', 'health_allowance', 'life_insurance_fee'), sr.amount, 0))
+            as health_fee_usd
     from
         {{ ref('stg_deel_public__invoice') }} as inv
         inner join {{ ref('stg_deel_public__service_reports') }} as sr
@@ -43,7 +45,7 @@ with invoice_data as (
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and (
-            sr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
+            sr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance', 'life_insurance_fee')
             or (sr.type = 'other' and lower(sr.description) in ('insurance fee', 'health insurance fee'))
         )
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
@@ -116,6 +118,7 @@ final as (
         end as health_fee_usd,
         inv.health_allowance_usd,
         inv.pension_fee_usd,
+        inv.life_insurance_fee_usd,
         iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
         insurance_premium_paid as insurance_premium_paid_usd,
         hiar.date_month,

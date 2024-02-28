@@ -76,7 +76,7 @@ Last time when the record with integration was updated
 # stg_deel_integrations__integrations
 
 {% docs stg_deel_integrations__integrations__integration_id %}
-Number ID of the integration.
+Old number ID of the integration.
 {% enddocs %}
 
 {% docs stg_deel_integrations__integrations__integration_uuid %}

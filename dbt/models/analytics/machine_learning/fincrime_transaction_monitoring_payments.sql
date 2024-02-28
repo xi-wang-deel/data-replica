@@ -10,10 +10,10 @@
 with client_for_contractor_pay_ins as (
     select
         tr.transaction_id,
-        map.profile_id as client_id,
-        tr.profile_id as contractor_id,
-        tr.contract_id,
-        map.organization_id,
+        cont.client_profile_id as client_id,
+        cont.contractor_profile_id as contractor_id,
+        cont.contract_oid,
+        cont.organization_id,
         tr.invoice_id,
         tr.amount_usd,
         tr.created_at,
@@ -21,15 +21,14 @@ with client_for_contractor_pay_ins as (
         dorg.cs_customer_tier
     from
         {{ ref('fact_transactions') }} as tr
-        left join {{ ref('base_profile_organization_contract_mapping') }} as map
-            on tr.contract_id = map.contract_id
+        left join {{ ref('int_contracts') }} as cont
+            on tr.contract_id = cont.contract_id
         left join {{ ref('dim_profile') }} as prof
             on tr.profile_id = prof.profile_id
         left join {{ ref('dim_organization') }} as dorg
-            on map.organization_id = dorg.organization_id
+            on cont.organization_id = dorg.organization_id
     where
         tr.transaction_type = 'pay_in'
-        and map.profile_type = 'client'
         and prof.profile_type = 'contractor'
         and prof.domain not in ('deel', 'letsdeel')
 ),
@@ -192,7 +191,7 @@ select
     mai.transaction_id,
     mai.client_id,
     mai.contractor_id,
-    mai.contract_id,
+    mai.contract_oid,
     mai.organization_id,
     mai.invoice_id,
     mai.amount_usd,

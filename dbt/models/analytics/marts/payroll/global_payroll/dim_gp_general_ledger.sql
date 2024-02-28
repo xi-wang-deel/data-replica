@@ -2,18 +2,18 @@
 
 {{ config(
     materialized = 'table',
-    unique_key = 'gp_gl_template_id',
+    unique_key = 'unique_key',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
     tags = ['hourly']
 ) }}
 
-with template as (
+with gl_template as (
     select *
     from {{ ref('stg_deel_employment__global_ledger_report_templates') }}
 ),
 
-report as (
+gl_report as (
     select *
     from {{ ref('stg_deel_employment__global_ledger_reports') }}
 ),
@@ -21,32 +21,34 @@ report as (
 final as (
     select
         -- IDs
-        template.gp_gl_template_id,
-        template.payroll_legal_entity_id,
-        report.payroll_package_external_id,
+        {{ dbt_utils.generate_surrogate_key(['glt.gp_gl_template_id', 'glr.gp_gl_report_id']) }} as unique_key,
+        glt.gp_gl_template_id,
+        glr.gp_gl_report_id,
+        glt.payroll_legal_entity_id,
+        glr.payroll_package_external_id,
 
         -- strings
-        template.consolidation_type,
-        template.posting_date_type,
-        template.file_generation_format,
-        template.category,
-        template.gp_gl_template_name,
+        glt.consolidation_type,
+        glt.posting_date_type,
+        glt.file_generation_format,
+        glt.category,
+        glt.gp_gl_template_name,
 
         -- numerics
         -- booleans
         -- dates
         -- timestamps
-        template.created_at as template_created_at,
-        report.created_at as report_created_at,
-        report.updated_at as report_updated_at,
-        template.updated_at as template_updated_at,
-        template.deleted_at as template_deleted_at
+        glt.created_at as template_created_at,
+        glr.created_at as report_created_at,
+        glr.updated_at as report_updated_at,
+        glt.updated_at as template_updated_at,
+        glt.deleted_at as template_deleted_at
 
         -- Semi-structured data
 
-    from template
-        left join report
-            on template.gp_gl_template_id = report.gp_gl_template_id
+    from gl_template as glt
+        left join gl_report as glr
+            on glt.gp_gl_template_id = glr.gp_gl_template_id
 )
 
 select *

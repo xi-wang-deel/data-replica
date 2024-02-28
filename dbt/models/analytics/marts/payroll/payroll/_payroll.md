@@ -323,6 +323,31 @@ number of contracts with discrepancy comparing with payroll client report
 number of contracts in client payroll report
 {% enddocs %}
 
+{% docs fact_payroll_cycles__has_gl_generation_error %}
+TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__gl_log_type %}
+GL log type
+{% enddocs %}
+
+{% docs fact_payroll_cycles__global_ledger_report_id %}
+Global Ledger report ID
+{% enddocs %}
+
+{% docs fact_payroll_cycles__global_ledger_log_id %}
+Global Ledger Log ID
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_gpgl_report_uploaded %}
+Boolean flag to identify whether the payroll cycle has a general ledger generated through the platform 
+{% enddocs %}
+
+
 # payroll_packages
 
 {% docs payroll_packages__gp_gl_template_id %}
@@ -885,4 +910,54 @@ expected pay date from the calendar
 
 {% docs gross_to_net_payroll_reports__g2n_updated_at %}
 last time when the g2n report record was updated
+{% enddocs %}
+
+# dim_third_parties
+
+{% docs dim_third_parties__external_method_id %}
+Payment method reference to payment service
+{% enddocs %}
+
+{% docs dim_third_parties__legal_entity_id %}
+Entity ID with third party exception
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_id %}
+Third Party ID
+{% enddocs %}
+
+{% docs dim_third_parties__default_payer %}
+""
+{% enddocs %}
+
+{% docs dim_third_parties__remittance_cadence %}
+""
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_country %}
+Country of third party
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_label %}
+The client facing name of the third party
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_name %}
+Name of third party
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_type %}
+""
+{% enddocs %}
+
+{% docs dim_third_parties__unique_key %}
+Table PK. It is the concat of third party id and entity id
+{% enddocs %}
+
+{% docs dim_third_parties__created_at %}
+Creation date of the third party record
+{% enddocs %}
+
+{% docs dim_third_parties__updated_at %}
+Last updated time for the third party record
 {% enddocs %}

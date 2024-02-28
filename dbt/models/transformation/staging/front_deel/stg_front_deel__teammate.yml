@@ -17,39 +17,39 @@ models:
 
       - name: teammate_id
         description: |
-          {{ doc("front_deel_teammate__teammate_id") }}
+          {{ doc("stg_front_deel_teammate__teammate_id") }}
         tests:
           - not_null
 
       - name: teammate_email
         description: |
-          {{ doc("front_deel_teammate__teammate_email") }}
+          {{ doc("stg_front_deel_teammate__teammate_email") }}
 
       - name: teammate_username
         description: |
-          {{ doc("front_deel_teammate__teammate_username") }}
+          {{ doc("stg_front_deel_teammate__teammate_username") }}
 
       - name: teammate_first_name
         description: |
-          {{ doc("front_deel_teammate__teammate_first_name") }}
+          {{ doc("stg_front_deel_teammate__teammate_first_name") }}
 
       - name: teammate_last_name
         description: |
-          {{ doc("front_deel_teammate__teammate_last_name") }}
+          {{ doc("stg_front_deel_teammate__teammate_last_name") }}
 
       - name: is_teammate_admin
         description: |
-          {{ doc("front_deel_teammate__is_teammate_admin") }}
+          {{ doc("stg_front_deel_teammate__is_teammate_admin") }}
 
       - name: is_teammate_available
         description: |
-          {{ doc("front_deel_teammate__is_teammate_available") }}
+          {{ doc("stg_front_deel_teammate__is_teammate_available") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_inbox__fivetran_synced") }}
+          {{ doc("stg_front_deel_inbox__fivetran_synced") }}
 
       - name: fivetran_deleted
         description: |
-          {{ doc("front_deel_inbox__fivetran_deleted") }}
+          {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
 

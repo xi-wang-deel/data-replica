@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__third_parties
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: NA
+        
+        Staging model storing third party definitions based country 
+
+    columns:
+      - name: third_party_id
+        description: |
+          {{ doc("stg_deel_employment__third_parties__third_party_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: external_method_id
+        description: |
+          {{ doc("stg_deel_employment__third_parties__external_method_id") }}
+
+      - name: third_party_country
+        description: |
+          {{ doc("stg_deel_employment__third_parties__third_party_country") }}
+
+      - name: third_party_label
+        description: |
+          {{ doc("stg_deel_employment__third_parties__third_party_label") }}
+
+      - name: third_party_name
+        description: |
+          {{ doc("stg_deel_employment__third_parties__third_party_name") }}
+
+      - name: third_party_type
+        description: |
+          {{ doc("stg_deel_employment__third_parties__third_party_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__third_parties__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__third_parties__updated_at") }}
