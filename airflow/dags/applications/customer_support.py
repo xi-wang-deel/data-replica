@@ -24,6 +24,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
 )
 from configs.customer_support import TABLES
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
@@ -87,14 +88,24 @@ zd_audits = ZendeskApiOperator(
     dag=dag,
 )
 
-stage_audits = SnowflakeOperator(
+# stage_audits = SnowflakeOperator(
+#     task_id="stage_audits_api",
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
+#     execution_timeout=timedelta(minutes=60),
+#     task_group=zd_audit_group,
+#     dag=dag,
+# )
+
+stage_audits = CustomSnowflakeOperator(
     task_id="stage_audits_api",
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
-    execution_timeout=timedelta(minutes=60),
+    script_type="xcom",
+    sql="zd_audits.fetch_audit_history",
     task_group=zd_audit_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
+
 
 zd_jira_links = ZendeskApiOperator(
     task_id="fetch_jira_links",
@@ -104,12 +115,21 @@ zd_jira_links = ZendeskApiOperator(
     dag=dag,
 )
 
-stage_links = SnowflakeOperator(
+# stage_links = SnowflakeOperator(
+#     task_id="stage_links_api",
+#     execution_timeout=timedelta(minutes=60),
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
+#     task_group=zd_link_group,
+#     dag=dag,
+# )
+
+stage_links = CustomSnowflakeOperator(
     task_id="stage_links_api",
-    execution_timeout=timedelta(minutes=60),
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
+    script_type="xcom",
+    sql="zd_links.fetch_jira_links",
     task_group=zd_link_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
 
@@ -122,13 +142,22 @@ zd_metric_events = ZendeskApiOperator(
     dag=dag,
 )
 
-stage_metric_events = SnowflakeOperator(
+# stage_metric_events = SnowflakeOperator(
+#     task_id="stage_metric_events",
+#     execution_timeout=timedelta(minutes=60),
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
+#     "}}",
+#     task_group=zd_metric_events_group,
+#     dag=dag,
+# )
+
+stage_metric_events = CustomSnowflakeOperator(
     task_id="stage_metric_events",
-    execution_timeout=timedelta(minutes=60),
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
-    "}}",
+    script_type="xcom",
+    sql="zd_metric_events.fetch_metric_events",
     task_group=zd_metric_events_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
 
@@ -145,6 +174,15 @@ stage_playvox = SnowflakeOperator(
     snowflake_conn_id="snowflake_load_conn",
     sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
     task_group=playvox_group,
+    dag=dag,
+)
+
+stage_playvox = CustomSnowflakeOperator(
+    task_id="stage_playvox_data",
+    script_type="xcom",
+    sql="playvox.fetch_playvox_data",
+    task_group=playvox_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
 

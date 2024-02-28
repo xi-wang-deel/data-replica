@@ -151,12 +151,12 @@ dag = DAG(
     catchup=False,
 )
 
-create_schema = SnowflakeOperator(
-    task_id="create_schema",
-    dag=dag,
-    sql="ddl/create_schema.sql",
-    snowflake_conn_id="snowflake_load_conn",
-)
+# create_schema = SnowflakeOperator(
+#     task_id="create_schema",
+#     dag=dag,
+#     sql="ddl/create_schema.sql",
+#     snowflake_conn_id="snowflake_load_conn",
+# )
 
 transform = BashOperator(
     dag=dag,
