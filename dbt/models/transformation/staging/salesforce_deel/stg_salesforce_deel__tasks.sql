@@ -21,6 +21,7 @@ with final as (
         inbound_product_interest_c as inbound_product_interest,
         response_status_cp_c as response_status,
         subject,
+        call_disposition,
 
         -- Numerics
         call_duration_in_seconds as call_duration_seconds,

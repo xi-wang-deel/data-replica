@@ -14,6 +14,7 @@ with final as (
         converted_opportunity_id as opportunity_id,
         hubspot_id_c as hubspot_id,
         owner_id,
+        sdr_owner_user_c as lead_sdr_owner_id,
         heap_id_c as heap_id,
         case
             when amp_sessions_id_c = 'deleted' then null
