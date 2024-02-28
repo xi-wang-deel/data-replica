@@ -73,6 +73,7 @@ sources:
       - name: hris_relationship_types
       - name: hris_employment_sow
       - name: hris_change_request_fields
+      - name: ic_contract_hiring_objectives
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions

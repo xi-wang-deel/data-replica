@@ -55,6 +55,8 @@ final as (
         contracts.i9_sections_1_status,
         contracts.i9_sections_2_status,
         contracts.invited_employee_or_contractor_email,
+        contracts.hiring_objective,
+        contracts.hiring_objective_details,
         -- Numbers
         contracts.contract_po_number,
         contracts.created_date_category,

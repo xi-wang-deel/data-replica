@@ -93,7 +93,13 @@ tags as (
     group by 1
 ),
 
-
+hiring_objectives as (
+    select distinct
+        ic_contract_id as contract_id,
+        hiring_objective,
+        hiring_objective_details
+    from {{ ref('stg_deel_public__ic_contract_hiring_objectives') }}
+),
 
 payg_work_submitted as (
     select distinct contract_id
@@ -403,6 +409,8 @@ final as (
             else to_char(contracts.created_at, 'yyyy-mm-dd')
         end as created_date_category,
         po_number.contract_po_number,
+        ho.hiring_objective,
+        ho.hiring_objective_details,
 
         -- Numbers
         contracts.time_to_countersign,
@@ -720,6 +728,8 @@ final as (
             on contracts.contract_id = pe.contract_id
         left join time_tracking as tt
             on contracts.contract_id = tt.contract_id
+        left join hiring_objectives as ho
+            on contracts.contract_id = ho.contract_id
 )
 
 select *
