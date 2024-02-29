@@ -110,6 +110,7 @@ def execute_sql_snowflake(query):
         cursor = conn.cursor()
         cursor.execute("USE SCHEMA RAW.API;")
         cursor.execute("USE ROLE LOADER;")
+        cursor.execute("USE WAREHOUSE LOADING;")
         cursor.execute(query_list[0])
         res = cursor.execute(query_list[1])
         print(res.fetchall())
