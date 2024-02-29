@@ -9,23 +9,43 @@
   )
 }}
 
-with daily_clients as (
+with insights_org_min_timestamp as (
+
+    select
+        organization_id,
+        min(created_at) as initial_chat_timestamp
+
+    from {{ ref( 'fact_deel_ai_conversations' ) }}
+
+    group by 1
+),
+
+
+daily_clients as (
     select distinct
         a.date as day,
         a.client_profile_id as client_id,
         b.has_insights_enabled,
-        '2023-03-01'::timestamp as insights_initial_timestamp,
+        '2023-02-28'::timestamp as insights_initial_timestamp,
         case
             when
                 b.has_insights_enabled
                 and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
-                and b.created_date >= insights_initial_timestamp      --default to org creation date if its after insights initial timestamp
+                and i.inital_chat_timestamp is not null              --we believe the first deel ai chat date would be a good estimate of the insight enable timestamp
+                then i.inital_chat_timestamp
+
+            when
+                b.has_insights_enabled
+                and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and i.inital_chat_timestamp is null                  --if no first initial chat
+                and b.created_date >= insights_initial_timestamp     --default to org creation date if its after insights initial timestamp
                 then b.created_date
 
             when
                 b.has_insights_enabled
                 and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
-                and b.created_date < insights_initial_timestamp      --default to insights initial timestamp if its after insights initial timestamp
+                and i.inital_chat_timestamp is null                  --if no first initial chat
+                and b.created_date < insights_initial_timestamp     --default to insights initial timestamp if its before insights initial timestamp
                 then insights_initial_timestamp
 
             else
@@ -36,6 +56,8 @@ with daily_clients as (
     from {{ ref( 'int_all_contracts_activity' ) }} as a
         left join {{ ref('dim_organization') }} as b
             on a.organization_id = b.organization_id
+        left join insights_org_min_timestamp as i
+            on b.organization_id = i.organization_id
     where a.client_profile_id is not null
 ),
 
