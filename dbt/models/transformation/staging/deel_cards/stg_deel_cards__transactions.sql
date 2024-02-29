@@ -16,6 +16,7 @@ with final as (
         userid as card_user_id,
         merchantid as merchant_id,
         terminalid as terminal_id,
+        card_issuer_id,
 
         -- Strings
         transactioncurrency as transaction_currency,

@@ -207,6 +207,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__adjustment") }}
 
+      - name: fee_credit_applied
+        description: |
+          {{ doc("stg_deel_public__invoice__fee_credit_applied") }}          
+
       - name: is_parent_invoice
         description: |
           {{ doc("stg_deel_public__invoice__is_parent_invoice") }}

@@ -40,9 +40,9 @@ tms_reconciliations_invoices as (
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
         array_agg(rec_inv.provider) within group (order by rec_inv.direction asc)[0]::string as provider,
-        sum(rec_inv.transaction_amount) as total_cashin,
-        sum(rec_inv.transaction_usd_amount) as total_cashin_usd,
-        sum(rec_inv.transactions_fees) as total_fees,
+        sum(rec_inv.transaction_amount) as tms_cashin,
+        sum(rec_inv.transaction_usd_amount) as tms_cashin_usd,
+        sum(rec_inv.transactions_fees) as tms_fees,
         sum(rec_inv.invoice_payment_amount) as invoice_payment_amount,
         array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
         count(distinct rec_inv.financial_account_id) as count_financial_accounts,
@@ -65,12 +65,12 @@ tms_reconciliations_invoices as (
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
-        rec_inv.provider,
-        sum(rec_inv.transaction_usd_amount) as total_cashin,
-        sum(rec_inv.transaction_usd_amount) as total_cashin_usd,
+        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc)[0]::string as provider,
+        sum(rec_inv.transaction_usd_amount) as tms_cashin,
+        sum(rec_inv.transaction_usd_amount) as tms_cashin_usd,
         sum(
             (rec_inv.transaction_usd_amount / rec_inv.transaction_amount) * rec_inv.transactions_fees
-        ) as total_fees,
+        ) as tms_fees,
         sum(
             (rec_inv.transaction_usd_amount / rec_inv.transaction_amount) * rec_inv.invoice_payment_amount
         ) as invoice_payment_amount,
@@ -122,9 +122,9 @@ tms_base_table as (
         for reconciliations deel_platform_type = 'InvoicePaymentTransaction' it's possible for a transaction to have more than 1 invoice.
         for these cases, it's necesssary to apply a normalization to calculate the proportion that was paid for each invoice
         */
-        tmt.total_fees * transaction_ratio as total_fees,
-        tmt.total_cashin * transaction_ratio as total_cashin,
-        tmt.total_cashin_usd * transaction_ratio as total_cashin_usd,
+        tmt.tms_fees * transaction_ratio as tms_fees,
+        tmt.tms_cashin * transaction_ratio as tms_cashin,
+        tmt.tms_cashin_usd * transaction_ratio as tms_cashin_usd,
         ria.total_reconciliations,
         ria.reconciliation_id,
         ria.netsuite_journal_entry_id,
@@ -141,7 +141,7 @@ tms_base_table as (
 
 fact_invoices as (
     select *
-    from {{ ref('fact_invoices') }}
+    from {{ ref('base_invoices') }}
     where
         (is_parent_invoice = true or (is_parent_invoice = false and parent_invoice_id is null))
         and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
@@ -170,11 +170,24 @@ child_invoice_total_amount as (
         sum(amount) as sum_child_invoice_amount,
         sum(amount_usd) as sum_child_invoice_amount_usd
     from
-        {{ ref('fact_invoices') }}
+        {{ ref('base_invoices') }}
     where
         is_parent_invoice = false
         and status in ('paid', 'refunded', 'cancelled', 'skipped', 'processing')
     group by 1
+),
+
+base_client_balance_transactions as (
+    select
+        item_id as invoice_id,
+        sum(iff(type = 'PAYMENT', amount_usd, 0)) as payment_from_client_balance_usd_,
+        sum(iff(type = 'OVERPAYMENT', amount_usd, 0)) as overpayment_from_client_balance_usd_,
+        sum(iff(type = 'PAYMENT', amount, 0)) as payment_from_client_balance_,
+        sum(iff(type = 'OVERPAYMENT', amount, 0)) as overpayment_from_client_balance_
+
+    from {{ ref('client_balance_transactions') }}
+    where type in ('OVERPAYMENT', 'PAYMENT')
+    group by all
 ),
 
 final as (
@@ -246,20 +259,28 @@ final as (
             2
         )
             as fintech_revenue_reconciliation_usd,
-        t.total_fees,
-        t.total_fees * div0(t.total_cashin_usd, t.total_cashin) as total_fees_usd,
-        t.total_cashin,
-        t.total_cashin_usd,
-        (coalesce(r.fintech_revenue, 0) - coalesce(t.total_fees, 0)) as fintech_margin,
-        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.total_fees, 0) * div0(t.total_cashin_usd, t.total_cashin))) as fintech_margin_usd,
+        t.tms_fees,
+        t.tms_fees * div0(t.tms_cashin_usd, t.tms_cashin) as tms_fees_usd,
+        t.tms_cashin,
+        t.tms_cashin_usd,
+        coalesce(bc.payment_from_client_balance_usd_, 0) as payment_from_client_balance_usd,
+        coalesce(bc.payment_from_client_balance_, 0) as payment_from_client_balance,
+        coalesce(bc.overpayment_from_client_balance_usd_, 0) as overpayment_from_client_balance_usd,
+        coalesce(bc.overpayment_from_client_balance_, 0) as overpayment_from_client_balance,
+        i.fee_credit_applied as fee_credit_applied,
+        i.fee_credit_applied * (i.payment_amount_usd / i.payment_amount) as fee_credit_applied_usd,
+        i.payment_amount + payment_from_client_balance + payment_from_client_balance - fee_credit_applied as net_payment_amount,
+        i.payment_amount_usd + payment_from_client_balance_usd + payment_from_client_balance_usd - fee_credit_applied_usd as net_payment_amount_usd,
+        (coalesce(r.fintech_revenue, 0) - coalesce(t.tms_fees, 0)) as fintech_margin,
+        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.tms_fees, 0) * div0(t.tms_cashin_usd, t.tms_cashin))) as fintech_margin_usd,
         case
             when
                 client_payment_invoice_type = 'one invoice many transactions - multiple currencies'
                 or iff(a.currency_code = i.payment_currency, true, false) = false
-                then round(i.payment_amount_usd - t.total_cashin_usd - total_fees_usd, 2)
-            else round(i.payment_amount - t.total_cashin - t.total_fees, 2)
+                then round(net_payment_amount_usd - t.tms_cashin_usd - tms_fees_usd, 2)
+            else round(net_payment_amount - t.tms_cashin - t.tms_fees, 2)
         end as fintech_cost_reconciliation,
-        round(fintech_cost_reconciliation * div0(t.total_cashin_usd, t.total_cashin), 2) as fintech_cost_reconciliation_usd,
+        round(fintech_cost_reconciliation * div0(t.tms_cashin_usd, t.tms_cashin), 2) as fintech_cost_reconciliation_usd,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
@@ -286,6 +307,8 @@ final as (
             on i.invoice_id = ci.invoice_id
         left join fx_shield_revenue_usd as sr
             on i.invoice_id = sr.internal_msa_parent_invoice_id
+        left join base_client_balance_transactions as bc
+            on bc.invoice_id = i.invoice_id
     where
         i.payment_method not in ('internal', 'client_balance')
 )
@@ -361,10 +384,18 @@ select
     service_fees_revenue_usd,
     fintech_revenue_reconciliation,
     fintech_revenue_reconciliation_usd,
-    total_fees,
-    total_fees_usd,
-    total_cashin,
-    total_cashin_usd,
+    tms_fees,
+    tms_fees_usd,
+    tms_cashin,
+    tms_cashin_usd,
+    payment_from_client_balance,
+    payment_from_client_balance_usd,
+    overpayment_from_client_balance,
+    overpayment_from_client_balance_usd,
+    fee_credit_applied,
+    fee_credit_applied_usd,
+    net_payment_amount,
+    net_payment_amount_usd,
     fintech_margin,
     fintech_margin_usd,
     fintech_cost_reconciliation,
