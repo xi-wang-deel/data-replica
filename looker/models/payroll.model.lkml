@@ -876,6 +876,38 @@ explore: dim_legal_entity {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_legal_entity.country_code} = ${dim_third_parties.third_party_country} ;;
-    fields: [dim_third_parties.count_third_party_profiles]
+    fields: [
+      dim_third_parties.count_third_party_profiles,
+      dim_third_parties.count_external_third_party_profiles,
+      dim_third_parties.count_internal_third_party_profiles,
+      dim_third_parties.third_party_type,
+      dim_third_parties.third_party_name,
+      dim_third_parties.third_party_id,
+      dim_third_parties.third_party_label,
+      dim_third_parties.third_party_type,
+      dim_third_parties.third_party_country,
+      dim_third_parties.created_at_time,
+      dim_third_parties.updated_at_date
+    ]
+  }
+}
+
+explore: fact_employee_payroll_taxes {
+  label: "Employee Payroll Taxes"
+  view_label: "» Employee Payroll Taxes"
+  description: "This exploration provides an overview of payroll taxes by employee along with their associated tax information."
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_taxes.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_taxes.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }

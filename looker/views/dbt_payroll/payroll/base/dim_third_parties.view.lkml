@@ -145,6 +145,22 @@ view: dim_third_parties {
     description: "Count distinct third party profiles"
   }
 
+  measure: count_external_third_party_profiles {
+    type: count_distinct
+    sql: ${TABLE}.third_party_id ;;
+    filters: [third_party_type: "EXTERNAL"]
+    drill_fields: [detail*]
+    description: "Count distinct external third party profiles"
+  }
+
+  measure: count_internal_third_party_profiles {
+    type: count_distinct
+    sql: ${TABLE}.third_party_id ;;
+    filters: [third_party_type: "INTERNAL"]
+    drill_fields: [detail*]
+    description: "Count distinct internal third party profiles"
+  }
+
   measure: count_legal_entities {
     type: count_distinct
     sql: ${TABLE}.legal_entity_id ;;
