@@ -17,16 +17,16 @@ with daily_clients as (
         '2023-03-01'::timestamp as insights_initial_timestamp,
         case
             when
-                has_insights_enabled
+                b.has_insights_enabled
                 and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
-                and b.created_date > insights_initial_timestamp      --default to org creation date if its after insights initial timestamp
-                then created_date
+                and b.created_date >= insights_initial_timestamp      --default to org creation date if its after insights initial timestamp
+                then b.created_date
 
             when
-                has_insights_enabled
+                b.has_insights_enabled
                 and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
                 and b.created_date < insights_initial_timestamp      --default to insights initial timestamp if its after insights initial timestamp
-                then insights_inital_timestamp
+                then insights_initial_timestamp
 
             else
                 b.insights_enabled_at
@@ -52,7 +52,7 @@ c30d as (
         dateadd('day', -29, dd.date) as window_start_date_30d,
         dd.date as window_end_date,
         count(distinct dc30.client_id) as running_30d_active_clients,
-        count(distinct case when dc30.has_insights_enabled and dd.date >= default_insights_enabled_at then dc30.client_id end)
+        count(distinct case when dc30.has_insights_enabled and dd.date >= dc30.default_insights_enabled_at then dc30.client_id end)
         --if has_insights_enabled is true and insights_enabled_at is null then the insights_enabled_at happened before 2024 Feb
             as running_30d_insights_enabled_active_clients
     from
@@ -68,7 +68,7 @@ c14d as (
         dateadd('day', -13, dd.date) as window_start_date_14d,
         dd.date as window_end_date,
         count(distinct dc14.client_id) as running_14d_active_clients,
-        count(distinct case when dc14.has_insights_enabled and dd.date >= default_insights_enabled_at then dc14.client_id end)
+        count(distinct case when dc14.has_insights_enabled and dd.date >= dc14.default_insights_enabled_at then dc14.client_id end)
         --if has_insights_enabled is true and insights_enabled_at is null then the insights_enabled_at happened before 2024 Feb
             as running_14d_insights_enabled_active_clients
     from
@@ -84,7 +84,7 @@ c7d as (
         dateadd('day', -6, dd.date) as window_start_date_7d,
         dd.date as window_end_date,
         count(distinct dc7.client_id) as running_7d_active_clients,
-        count(distinct case when dc7.has_insights_enabled and dd.date >= default_insights_enabled_at then dc7.client_id end)
+        count(distinct case when dc7.has_insights_enabled and dd.date >= dc7.default_insights_enabled_at then dc7.client_id end)
         --if has_insights_enabled is true and insights_enabled_at is null then the insights_enabled_at happened before 2024 Feb
             as running_7d_insights_enabled_active_clients
     from
