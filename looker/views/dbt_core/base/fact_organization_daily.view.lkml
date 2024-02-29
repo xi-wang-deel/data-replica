@@ -383,16 +383,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.is_hr_setup_active_on_date ;;
   }
 
-  dimension: is_hr_aha_active_on_date {
-    group_label: "Deel HR Dimensions"
-    description: "If this organization had reached the AHA moment for this date.
-    We consider AHA moment for Deel HR when the org has approved their first time off request on Deel HR.
-    AHA moment is the 3rd step of the Deel HR funnel"
-    type: yesno
-    hidden: no
-    sql: ${TABLE}.is_hr_aha_active_on_date ;;
-  }
-
   dimension: is_hr_habit_active_on_date {
     group_label: "Deel HR Dimensions"
     description: "If this organization had reached the Habit moment for this date.
