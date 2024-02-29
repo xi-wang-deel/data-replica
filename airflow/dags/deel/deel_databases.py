@@ -9,7 +9,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
 from deel_custom_packages.utils.airflow_utils import exe_cmd
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, upload_dbt_log_to_s3
 from deel_custom_packages.utils.snowflake_utils import (
     check_snapshot_duplicates,
 )
@@ -52,6 +52,8 @@ def build_dbt_models(**context):
     msg = ":large_blue_circle: Found duplicated snapshots.\n"
     msg += "These are being deleetd and dbt will get built on the next run."
     send_slack(msg, context)
+    dbt_log_path = os.environ["DBT_LOG_PATH"]
+    upload_dbt_log_to_s3(dbt_log_path)
     Variable.set("delete_dups_query", delete_query)
     log_output(output, "warning")
     return "delete_dups"
