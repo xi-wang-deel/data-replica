@@ -90,6 +90,38 @@ view: sales_activities_daily {
     description: "The number of opportunities created, by Opportunity Created At::Date"
   }
 
+  measure: num_opportunities_inbound_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - Inbound Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_inbound_qualified ;;
+    description: "The number of opportunities qualified by Inbound, by Opportunity Created At::Date"
+  }
+
+  measure: num_opportunities_sdr_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - SDR Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_sdr_qualified ;;
+    description: "The number of opportunities qualified by SDR, by Opportunity Created At::Date"
+  }
+
+  measure: num_opportunities_partner_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - Partner Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_partner_qualified ;;
+    description: "The number of opportunities qualified by Partners, by Opportunity Created At::Date"
+  }
+
+  measure: num_opportunities_ae_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - AE Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_ae_qualified ;;
+    description: "The number of opportunities qualified by AE, by Opportunity Created At::Date"
+  }
+
   measure: num_accounts_created {
     group_label: "Accounts"
     label: "# Accounts Created"
@@ -116,10 +148,10 @@ view: sales_activities_daily {
 
   measure: num_opportunities_sales_qualified {
     group_label: "Opportunity Creation"
-    label: "# Opportunities Sales Qualified"
+    label: "# SQOs - Total"
     type: sum
     sql: ${TABLE}.num_opportunities_sales_qualified ;;
-    description: "The number of opportunities that were qualified by our sales team, by Sales Qualified Date"
+    description: "The number of opportunities that were qualified by our sales team, by Opportunity Creation Date"
   }
 
   measure: num_opportunities_closed_won {
@@ -537,6 +569,15 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: eor_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - EOR"
+    type: sum
+    sql: ${TABLE}.eor_mrr_closed_lost ;;
+    description: "The sum of MRR for the product in question, for Closed Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: eor_quantity_closed_won {
     group_label: "Opportunity Closure"
     label: "# Quantity Closed Won - EOR"
@@ -577,6 +618,15 @@ view: sales_activities_daily {
     type: sum
     sql: ${TABLE}.ic_mrr_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: ic_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - IC"
+    type: sum
+    sql: ${TABLE}.ic_mrr_closed_lost ;;
+    description: "The sum of MRR for the product in question, for Closed Lost opportunities"
     value_format_name: usd_0
   }
 
@@ -623,6 +673,15 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: gp_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - GP"
+    type: sum
+    sql: ${TABLE}.gp_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: gp_quantity_closed_won {
     group_label: "Opportunity Closure"
     label: "# Quantity Closed Won - GP"
@@ -663,6 +722,15 @@ view: sales_activities_daily {
     type: sum
     sql: ${TABLE}.shield_mrr_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: shield_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - Shield"
+    type: sum
+    sql: ${TABLE}.shield_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
     value_format_name: usd_0
   }
 
@@ -709,6 +777,15 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: us_payroll_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - US Payroll"
+    type: sum
+    sql: ${TABLE}.us_payroll_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: us_payroll_quantity_closed_won {
     group_label: "Opportunity Closure"
     label: "# Quantity Closed Won - US Payroll"
@@ -749,6 +826,15 @@ view: sales_activities_daily {
     type: sum
     sql: ${TABLE}.peo_mrr_closed_won ;;
     description: "The sum of unit price for the product in question, for all opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: peo_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - PEO"
+    type: sum
+    sql: ${TABLE}.peo_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
     value_format_name: usd_0
   }
 
