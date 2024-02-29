@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 import os
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.operators.stripe import StripeOperator

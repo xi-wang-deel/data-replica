@@ -6,7 +6,7 @@ from datetime import datetime
 from airflow.models import Variable
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
@@ -102,12 +102,12 @@ dag = DAG(
 
 extract = PythonOperator(task_id="read_logs", dag=dag, python_callable=main)
 
-load = SnowflakeOperator(
-    task_id="stage_data",
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
-    dag=dag,
-)
+# load = SnowflakeOperator(
+#     task_id="stage_data",
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
+#     dag=dag,
+# )
 
 load = CustomSnowflakeOperator(
     task_id="stage_data",

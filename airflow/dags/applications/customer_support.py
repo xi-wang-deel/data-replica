@@ -5,7 +5,7 @@ import logging
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider_async.operators import FivetranOperator
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
@@ -168,14 +168,14 @@ call_playvox = PlayvoxOperator(
     dag=dag,
 )
 
-stage_playvox = SnowflakeOperator(
-    task_id="stage_playvox_data",
-    execution_timeout=timedelta(minutes=60),
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
-    task_group=playvox_group,
-    dag=dag,
-)
+# stage_playvox = SnowflakeOperator(
+#     task_id="stage_playvox_data",
+#     execution_timeout=timedelta(minutes=60),
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
+#     task_group=playvox_group,
+#     dag=dag,
+# )
 
 stage_playvox = CustomSnowflakeOperator(
     task_id="stage_playvox_data",

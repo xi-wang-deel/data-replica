@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.operators.front import FrontApiOperator

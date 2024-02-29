@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.operators.simplesat import SimplesatApiOperator
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
