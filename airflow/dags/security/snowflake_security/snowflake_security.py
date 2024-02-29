@@ -31,7 +31,6 @@ default_args = {
 with DAG(
     DAG_ID,
     default_args=default_args,
-    params=default_args["params"],
     max_active_runs=1,
     catchup=False,
     schedule_interval="@daily",

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+
+  - name: stg_google_sheets_deel__horseman_subregion_sqo_targets
+    description: |
+      Data Owner: Ramazan Basaran and Petter Premberg, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+
+      Ingestion of this sheet, owned by mario.benitez@deel.com : 
+      https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit#gid=0
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+          - target_month
+          - region
+          - subregion
+          - horseman
+
+    columns:
+
+      - name: target_month
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__target_month") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__region") }}
+
+      - name: subregion
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
+
+      - name: horseman
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__horseman") }}
+
+      - name: sqo_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}

@@ -52,6 +52,7 @@ mass_edit as ( -- calculating the number of mass edit requests for each organiza
     select
         organization_id as organization_id,
         created_at::date as created_date,
+        sum(number_of_workers) as count_number_of_workers_mass_edited,
         count(mass_edit_request_id) as count_mass_edits
     from {{ ref('stg_deel_hr__mass_edit_requests') }}
     group by organization_id, created_at::date
@@ -92,7 +93,7 @@ custom_data_reports as ( -- calculating the number of custom data reports create
     group by organization_id, created_date
 ),
 
-hris_direct_employees as ( -- calculating the number of hris direct employees active per organization by date
+hris_direct_employees as ( -- calculating the number of hris direct employees active per organization by date (total)
     select
         contracts_activity.organization_id as organization_id,
         contracts_activity.date as date,
@@ -100,6 +101,34 @@ hris_direct_employees as ( -- calculating the number of hris direct employees ac
     from {{ ref('int_all_contracts_activity') }} as contracts_activity
     where contracts_activity.contract_type_group = 'hris'
     group by contracts_activity.organization_id, contracts_activity.date
+),
+
+hris_direct_employees_offboarding as ( -- calculating the number of hris direct employees active per organization by date (offboarding)
+    select
+        c.organization_id as organization_id,
+        ad.deactivated_at::date as deactivated_date,
+        count(ad.contract_id) as count_direct_employees
+    from {{ ref('int_all_contracts_activation_dates') }} as ad
+        left join {{ ref('int_contracts') }} as c
+            on ad.contract_oid = c.contract_oid
+    where
+        ad.contract_type_group = 'hris'
+        and ad.deactivated_at is not null
+    group by c.organization_id, ad.deactivated_at::date
+),
+
+hris_direct_employees_onboarding as ( -- calculating the number of hris direct employees active per organization by date (onboarding)
+    select
+        c.organization_id as organization_id,
+        ad.activated_at::date as activated_date,
+        count(ad.contract_id) as count_direct_employees
+    from {{ ref('int_all_contracts_activation_dates') }} as ad
+        left join {{ ref('int_contracts') }} as c
+            on ad.contract_oid = c.contract_oid
+    where
+        ad.contract_type_group = 'hris'
+        and (ad.activated_at is not null and ad.deactivated_at is null)
+    group by c.organization_id, ad.activated_at::date
 ),
 
 dashboards_views as ( -- using FE metrics to calculate the number of dashboard views per organization by date
@@ -128,20 +157,6 @@ first_time_offs as ( -- calculating the first time off event for each organizati
     group by time_off_policies.organization_id
 ),
 
-onboarding_direct_employees as ( -- calculating the number of direct employees onboarded per organization by date
-    select
-        mapping.organization_id as organization_id,
-        onboarding.onboarding_completed::date as onboarding_completed_date,
-        count(onboarding.profile_id) as count_onboarding
-    from {{ ref('int_signup_and_onboarding_pivoted') }} as onboarding
-        inner join {{ ref('base_profile_organization_mapping') }} as mapping
-            on onboarding.profile_id = mapping.profile_id
-    where
-        onboarding.onboarding_completed is not null
-        and onboarding.profile_type = 'hris_direct_employee'
-    group by mapping.organization_id, onboarding.onboarding_completed::date
-),
-
 org_chart as ( -- calculating the number of org chart relationships created per organization by date
     select
         organization_id as organization_id,
@@ -149,6 +164,13 @@ org_chart as ( -- calculating the number of org chart relationships created per 
         count(hris_relationship_id) as count_relationships
     from {{ ref('int_deel_hr__hris_relationships') }}
     group by organization_id, created_at::date
+),
+
+tfour_release as ( -- import tfour release data
+    select
+        organization_id,
+        is_tfour_release as is_deel_hr_auto_enabled
+    from {{ ref('base_organization') }}
 ),
 
 logins as ( -- calculating the number of logins per organization by date
@@ -167,17 +189,34 @@ logins as ( -- calculating the number of logins per organization by date
     group by mapping.organization_id, events.created_at::date
 ),
 
-deel_hr_activation as (
+hr_records as ( -- import hr records
+    select
+        organization_id,
+        snapshot_date
+    from {{ ref('stg_deel_hr__usage') }}
+),
+
+deel_hr_activation as ( -- import deel_hr activation data
     select
         organization_id,
         setup_date,
-        habit_date
+        habit_date,
+        aha_date
     from {{ ref('deel_hr_activation') }}
 ),
 
-hr_records as ( -- import hr records - used to calculate employee counts
-    select *
-    from {{ ref('stg_deel_hr__usage') }}
+organization_events as ( -- import organization events to get the last activation date of deel_hr
+    select
+        organization_id,
+        created_at::date as created_date,
+        payload:activated::string as is_deel_hr_activated
+    from {{ ref('stg_deel_public__organization_events') }}
+    where
+        lower(event_type) = 'product_activation'
+        and lower(payload:product::string) = 'deel_hr'
+    -- addressing situations where the same organization has multiple payload events related to activation in one day, we only want the last one
+    qualify row_number() over (partition by organization_id order by created_at::date desc) = 1
+
 ),
 
 hr_org_ranges as ( -- import hr records - get start and end date per org - used in date spine
@@ -207,53 +246,87 @@ joined as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.organization_id', 'cross_join.date']) }} as unique_key,
         cross_join.date,
-        cross_join.organization_id::text as organization_id,
-        prod_activations.is_deel_hr_enabled,
-        prod_activations.deel_hr_last_enabled_at,
+        cross_join.organization_id::varchar as organization_id,
         'hris' as business_unit,
-        coalesce(not prod_activations.is_deel_hr_enabled is not null, false) as is_deel_hr_churned,
-        hr_records.onboarding_count as employee_onboarding_count,
-        hr_records.active_count as employee_active_count,
-        hr_records.offboarding_count as employee_offboarding_count,
+
+        -- auto enabled
+        tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,
+
+        -- hris direct employees
         coalesce(hris_direct_employees.count_direct_employees, 0) as count_direct_employees,
-        coalesce(custom_fields.count_custom_fields, 0) as custom_fields_used_on_date_times,
+
+        -- hris direct employees offboarding
+        coalesce(hris_direct_employees_offboarding.count_direct_employees, 0) as count_direct_employees_offboarded,
+        coalesce(hris_direct_employees_offboarding.count_direct_employees is not null, false) as are_direct_employees_offboarded_on_date,
+
+        -- hris direct employees onboarding
+        coalesce(hris_direct_employees_onboarding.count_direct_employees, 0) as count_direct_employees_onboarded,
+        coalesce(hris_direct_employees_onboarding.count_direct_employees is not null, false) as are_direct_employees_onboarded_on_date,
+
+        -- custom fields
+        coalesce(custom_fields.count_custom_fields, 0) as count_custom_fields,
         coalesce(custom_fields.count_custom_fields is not null, false) as is_custom_fields_used_on_date,
-        coalesce(workflows.count_workflows, 0) as workflow_used_on_date_times,
+
+        -- workflows
+        coalesce(workflows.count_workflows, 0) as count_workflows,
         coalesce(workflows.count_workflows is not null, false) as is_workflow_used_on_date,
-        coalesce(time_offs.count_time_offs, 0) as time_offs_used_on_date_times,
+
+        -- time offs
+        coalesce(time_offs.count_time_offs, 0) as count_time_offs,
         coalesce(time_offs.count_time_offs is not null, false) as is_time_offs_used_on_date,
-        coalesce(mass_edit.count_mass_edits, 0) as mass_edits_used_on_date_times,
+
+        -- mass edits
+        coalesce(mass_edit.count_mass_edits, 0) as count_mass_edits,
         coalesce(mass_edit.count_mass_edits is not null, false) as is_mass_edits_used_on_date,
-        coalesce(custom_data_reports.count_custom_data, 0) as custom_data_reports_used_on_date_times,
+        coalesce(mass_edit.count_number_of_workers_mass_edited, 0) as count_number_of_workers_mass_edited,
+
+        -- custom data reports
+        coalesce(custom_data_reports.count_custom_data, 0) as count_custom_data_reports,
         coalesce(custom_data_reports.count_custom_data is not null, false) as is_custom_data_reports_used_on_date,
-        coalesce(dashboards_views.count_dashboards, 0) as dashboards_used_on_date_times,
+
+        -- dashboards
+        coalesce(dashboards_views.count_dashboards, 0) as count_dashboards,
         coalesce(dashboards_views.count_dashboards is not null, false) as is_dashboards_used_on_date,
-        coalesce(first_time_offs.organization_id is not null, false) as is_org_deel_hr_activated,
-        coalesce(onboarding_direct_employees.count_onboarding, 0) as direct_employees_onboarded_times,
-        coalesce(onboarding_direct_employees.count_onboarding is not null, false) as are_direct_employees_onboarded_on_date,
-        coalesce(org_chart.count_relationships, 0) as org_chart_used_on_date_times,
-        coalesce(org_chart.count_relationships is not null, false) as is_org_chart_used_on_date,
-        coalesce(logins.count_logins, 0) as direct_employees_logged_in_on_date_count,
+
+        -- logins
+        coalesce(logins.count_logins, 0) as count_direct_employees_logged_in,
         coalesce(logins.count_logins is not null, false) as are_direct_employees_logged_in_on_date,
-        -- calculating the earliest date on which the HR habit and setup became active for each organization
-        min(case when coalesce(deel_hr_activation_habit.habit_date is not null, false) then cross_join.date end) over (
+
+        -- org chart
+        coalesce(org_chart.count_relationships, 0) as count_org_chart,
+        coalesce(org_chart.count_relationships is not null, false) as is_org_chart_used_on_date,
+
+        -- returning non-null values of the payload:activated field for each organization
+        -- then propagating the value to the next non-null value (continuous lag)
+        -- coalescing so that the first lag value isn't null
+        coalesce(lag(organization_events.is_deel_hr_activated) ignore nulls
+            over (partition by cross_join.organization_id order by cross_join.date),
+        organization_events.is_deel_hr_activated) as is_deel_hr_enabled,
+
+        -- calculating the earliest date on which the HR habit, aha and setup became active for each organization
+        min(case when coalesce(deel_hr_activation.habit_date is not null, false) then cross_join.date end) over (
             partition by cross_join.organization_id
             order by cross_join.date
         ) as habit_activation_date,
-        min(case when coalesce(deel_hr_activation_setup.setup_date is not null, false) then cross_join.date end) over (
+        min(case when coalesce(deel_hr_activation.aha_date is not null, false) then cross_join.date end) over (
+            partition by cross_join.organization_id
+            order by cross_join.date
+        ) as aha_activation_date,
+        min(case when coalesce(deel_hr_activation.setup_date is not null, false) then cross_join.date end) over (
             partition by cross_join.organization_id
             order by cross_join.date
         ) as setup_activation_date,
-        -- calculate if any of the features are active on the date
+
+        -- checking if at least one of the features are active on the date to get a pulse of the HR feature usage
         iff(
             is_custom_fields_used_on_date
+            or are_direct_employees_onboarded_on_date
+            or are_direct_employees_offboarded_on_date
             or is_workflow_used_on_date
             or is_custom_data_reports_used_on_date
             or is_dashboards_used_on_date
             or are_direct_employees_logged_in_on_date
-            or are_direct_employees_onboarded_on_date
             or is_time_offs_used_on_date
-            or is_org_deel_hr_activated
             or is_org_chart_used_on_date
             or is_mass_edits_used_on_date,
             true, false
@@ -263,8 +336,6 @@ joined as (
             on
                 cross_join.organization_id = hr_records.organization_id
                 and cross_join.date = hr_records.snapshot_date
-        left join {{ ref('int_product_activations') }} as prod_activations
-            on cross_join.organization_id = prod_activations.organization_id
         left join custom_fields
             on
                 cross_join.organization_id = custom_fields.organization_id
@@ -293,10 +364,6 @@ joined as (
             on
                 cross_join.organization_id = dashboards_views.organization_id
                 and cross_join.date = dashboards_views.event_date
-        left join onboarding_direct_employees
-            on
-                cross_join.organization_id = onboarding_direct_employees.organization_id
-                and cross_join.date = onboarding_direct_employees.onboarding_completed_date
         left join org_chart
             on
                 cross_join.organization_id = org_chart.organization_id
@@ -309,21 +376,35 @@ joined as (
             on
                 cross_join.organization_id = logins.organization_id
                 and cross_join.date = logins.created_date
-        left join deel_hr_activation as deel_hr_activation_habit
+        left join deel_hr_activation
             on
-                cross_join.organization_id = deel_hr_activation_habit.organization_id
-                and cross_join.date = deel_hr_activation_habit.habit_date
-        left join deel_hr_activation as deel_hr_activation_setup
+                cross_join.organization_id = deel_hr_activation.organization_id
+                and cross_join.date = deel_hr_activation.habit_date
+        left join organization_events
             on
-                cross_join.organization_id = deel_hr_activation_setup.organization_id
-                and cross_join.date = deel_hr_activation_setup.setup_date
+                cross_join.organization_id = organization_events.organization_id
+                and cross_join.date = organization_events.created_date
+        left join tfour_release
+            on
+                cross_join.organization_id = tfour_release.organization_id
+        left join hris_direct_employees_offboarding
+            on
+                cross_join.organization_id = hris_direct_employees_offboarding.organization_id
+                and cross_join.date = hris_direct_employees_offboarding.deactivated_date
+        left join hris_direct_employees_onboarding
+            on
+                cross_join.organization_id = hris_direct_employees_onboarding.organization_id
+                and cross_join.date = hris_direct_employees_onboarding.activated_date
 ),
 
 final as (
     select
         *,
+        -- returning true if the date is greater than or equal to the activation date
+        -- since these features are always active from the activation date
         coalesce(date >= habit_activation_date, false) as is_hr_habit_active_on_date,
-        coalesce(date >= setup_activation_date, false) as is_hr_setup_active_on_date
+        coalesce(date >= setup_activation_date, false) as is_hr_setup_active_on_date,
+        coalesce(date >= aha_activation_date, false) as is_hr_aha_active_on_date
     from joined
 )
 

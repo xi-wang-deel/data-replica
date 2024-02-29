@@ -26,6 +26,12 @@ view: tmp_salesforce_activities {
     description: "The account an activity relates to"
   }
 
+  dimension: call_disposition {
+    type: string
+    sql: ${TABLE}.call_disposition ;;
+    description: "The outcome of a call"
+  }
+
   dimension: who_id {
     type: string
     sql: ${TABLE}.who_id ;;

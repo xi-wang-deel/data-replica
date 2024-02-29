@@ -15,7 +15,6 @@ with final as (
         external_id::varchar(100) as external_id,
         method_chain_id::varchar(100) as method_chain_id,
         method_uuid,
-        assignee as assignee_user_id,
 
         -- Strings
         manual_psp::varchar(100) as manual_psp,

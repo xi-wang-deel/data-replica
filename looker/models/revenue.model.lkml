@@ -12,6 +12,7 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revenue/base/*.view.lkml"
 include: "../views/dbt_revenue/refined/*.view.lkml"
 include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
+include: "../views/dbt_product/dim_public_files.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_client_payments/refined/+fact_payment_statement_fx_fees_comparisons.view.lkml"
 
@@ -52,6 +53,15 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_id} = ${organization.account_id} ;;
+  }
+
+  join: gp_order_forms {
+    from: dim_public_files
+    type: left_outer
+    fields: [gp_order_forms.created_date,gp_order_forms.created_month, gp_order_forms.process_type]
+    relationship: many_to_one
+    sql_on: ${revenues.organization_id} = ${gp_order_forms.organization_id} ;;
+    sql_where: ${gp_order_forms.process_type} = 'msa' ;;
   }
 
   join: partner_pricebook {

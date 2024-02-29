@@ -1,10 +1,11 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.operators.front import FrontApiOperator
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
@@ -150,12 +151,12 @@ dag = DAG(
     catchup=False,
 )
 
-create_schema = SnowflakeOperator(
-    task_id="create_schema",
-    dag=dag,
-    sql="ddl/create_schema.sql",
-    snowflake_conn_id="snowflake_load_conn",
-)
+# create_schema = SnowflakeOperator(
+#     task_id="create_schema",
+#     dag=dag,
+#     sql="ddl/create_schema.sql",
+#     snowflake_conn_id="snowflake_load_conn",
+# )
 
 transform = BashOperator(
     dag=dag,
@@ -178,12 +179,20 @@ for endpoint in ["messages", "events"]:
             max_api_retry=default_args["params"]["max_api_retry"],
         )
 
-        load = SnowflakeOperator(
+        # load = SnowflakeOperator(
+        #     task_id="stage",
+        #     snowflake_conn_id="snowflake_load_conn",
+        #     sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+        #     dag=dag,
+        # )
+
+        load = CustomSnowflakeOperator(
             task_id="stage",
-            snowflake_conn_id="snowflake_load_conn",
-            sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+            script_type="xcom",
+            sql=f"{endpoint}.fetch",
             dag=dag,
         )
 
-        create_schema >> extract >> load >> transform
+        # create_schema >>
+        extract >> load >> transform
         groups.append(tg)

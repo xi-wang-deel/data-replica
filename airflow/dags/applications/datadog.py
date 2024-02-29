@@ -6,12 +6,13 @@ from datetime import datetime
 from airflow.models import Variable
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
 from deel_custom_packages.utils.snowflake_utils import get_table_column_names, add_column
 from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 
 def main():
@@ -101,10 +102,17 @@ dag = DAG(
 
 extract = PythonOperator(task_id="read_logs", dag=dag, python_callable=main)
 
-load = SnowflakeOperator(
+# load = SnowflakeOperator(
+#     task_id="stage_data",
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
+#     dag=dag,
+# )
+
+load = CustomSnowflakeOperator(
     task_id="stage_data",
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
+    script_type="xcom",
+    sql="read_logs",
     dag=dag,
 )
 

@@ -269,3 +269,9 @@ object has its own field (also called activity_date) which is used here, and can
 {% docs salesforce_users__manager_name %}
 Name of the user's manager, based on manager_id in Salesforce
 {% enddocs %}
+
+# horseman_subregion_sqo_targets
+
+{% docs horseman_subregion_sqo_targets__horseman_subregion_month_id %}
+Primary key
+{% enddocs %}

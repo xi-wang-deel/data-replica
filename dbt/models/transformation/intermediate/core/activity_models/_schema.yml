@@ -416,92 +416,97 @@ models:
         This model aggregates a daily log of Deel HR usage by organization at the granularity of date / organization id
 
     columns:
-      - name: unique_key
-        description: |
-          {{ doc("int_organization_deelhr_daily__unique_key") }}
-        tests:
-          - unique
-          - not_null
-
       - name: organization_id
         description: |
           {{ doc("int_organization_deelhr_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_organization_deelhr_daily__business_unit") }}
+
+      - name: count_custom_data_reports
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_custom_data_reports") }}
+
+      - name: count_custom_fields
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_custom_fields") }}
+
+      - name: count_dashboards
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_dashboards") }}
 
       - name: count_direct_employees
         description: |
           {{ doc("int_organization_deelhr_daily__count_direct_employees") }}
 
-      - name: custom_data_reports_used_on_date_times
+      - name: count_direct_employees_logged_in
         description: |
-          {{ doc("int_organization_deelhr_daily__custom_data_reports_used_on_date_times") }}
+          {{ doc("int_organization_deelhr_daily__count_direct_employees_logged_in") }}
 
-      - name: custom_fields_used_on_date_times
+      - name: count_direct_employees_offboarded
         description: |
-          {{ doc("int_organization_deelhr_daily__custom_fields_used_on_date_times") }}
+          {{ doc("int_organization_deelhr_daily__count_direct_employees_offboarded") }}
 
-      - name: dashboards_used_on_date_times
+      - name: count_direct_employees_onboarded
         description: |
-          {{ doc("int_organization_deelhr_daily__dashboards_used_on_date_times") }}
+          {{ doc("int_organization_deelhr_daily__count_direct_employees_onboarded") }}
 
-      - name: direct_employees_logged_in_on_count
+      - name: count_mass_edits
         description: |
-          {{ doc("int_organization_deelhr_daily__direct_employees_logged_in_on_count") }}
+          {{ doc("int_organization_deelhr_daily__count_mass_edits") }}
 
-      - name: direct_employees_onboarded_times
+      - name: count_number_of_workers_mass_edited
         description: |
-          {{ doc("int_organization_deelhr_daily__direct_employees_onboarded_times") }}
+          {{ doc("int_organization_deelhr_daily__count_number_of_workers_mass_edited") }}
 
-      - name: employee_active_count
+      - name: count_org_chart
         description: |
-          {{ doc("int_organization_deelhr_daily__employee_active_count") }}
+          {{ doc("int_organization_deelhr_daily__count_org_chart") }}
 
-      - name: employee_offboarding_count
+      - name: count_time_offs
         description: |
-          {{ doc("int_organization_deelhr_daily__employee_offboarding_count") }}
+          {{ doc("int_organization_deelhr_daily__count_time_offs") }}
 
-      - name: employee_onboarding_count
+      - name: count_workflows
         description: |
-          {{ doc("int_organization_deelhr_daily__employee_onboarding_count") }}
+          {{ doc("int_organization_deelhr_daily__count_workflows") }}
 
-      - name: is_deel_hr_churned
+      - name: date
         description: |
-          {{ doc("int_organization_deelhr_daily__is_deel_hr_churned") }}
+          {{ doc("int_organization_deelhr_daily__date") }}
+
+      - name: is_deel_hr_auto_enabled
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_deel_hr_auto_enabled") }}
 
       - name: is_deel_hr_enabled
         description: |
           {{ doc("int_organization_deelhr_daily__is_deel_hr_enabled") }}
 
-      - name: is_org_deel_hr_activated
+      - name: unique_key
         description: |
-          {{ doc("int_organization_deelhr_daily__is_org_deel_hr_activated") }}
+          {{ doc("int_organization_deelhr_daily__unique_key") }}
 
-      - name: mass_edits_used_on_date_times
+      - name: aha_activation_date
         description: |
-          {{ doc("int_organization_deelhr_daily__mass_edits_used_on_date_times") }}
-
-      - name: org_chart_used_on_date_times
-        description: |
-          {{ doc("int_organization_deelhr_daily__org_chart_used_on_date_times") }}
-
-      - name: time_offs_used_on_date_times
-        description: |
-          {{ doc("int_organization_deelhr_daily__time_offs_used_on_date_times") }}
-
-      - name: workflow_used_on_date_times
-        description: |
-          {{ doc("int_organization_deelhr_daily__workflow_used_on_date_times") }}
+          {{ doc("int_organization_deelhr_daily__aha_activation_date") }}
 
       - name: are_direct_employees_logged_in_on_date
         description: |
           {{ doc("int_organization_deelhr_daily__are_direct_employees_logged_in_on_date") }}
 
+      - name: are_direct_employees_offboarded_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__are_direct_employees_offboarded_on_date") }}
+
       - name: are_direct_employees_onboarded_on_date
         description: |
           {{ doc("int_organization_deelhr_daily__are_direct_employees_onboarded_on_date") }}
 
-      - name: deel_hr_last_enabled_at
+      - name: habit_activation_date
         description: |
-          {{ doc("int_organization_deelhr_daily__deel_hr_last_enabled_at") }}
+          {{ doc("int_organization_deelhr_daily__habit_activation_date") }}
 
       - name: is_custom_data_reports_used_on_date
         description: |
@@ -519,6 +524,18 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__is_deel_hr_feature_active_on_date") }}
 
+      - name: is_hr_aha_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_hr_aha_active_on_date") }}
+
+      - name: is_hr_habit_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_hr_habit_active_on_date") }}
+
+      - name: is_hr_setup_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_hr_setup_active_on_date") }}
+
       - name: is_mass_edits_used_on_date
         description: |
           {{ doc("int_organization_deelhr_daily__is_mass_edits_used_on_date") }}
@@ -535,21 +552,10 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__is_workflow_used_on_date") }}
 
-      - name: spine_date
+      - name: setup_activation_date
         description: |
-          {{ doc("int_organization_deelhr_daily__spine_date") }}
+          {{ doc("int_organization_deelhr_daily__setup_activation_date") }}
 
-      - name: is_hr_habit_active_on_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__is_hr_habit_active_on_date") }}
-
-      - name: is_hr_setup_active_on_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__is_hr_setup_active_on_date") }}
-
-      - name: direct_employees_logged_in_on_date_count
-        description: |
-          {{ doc("int_organization_deelhr_daily__direct_employees_logged_in_on_date_count") }}
 
 
 

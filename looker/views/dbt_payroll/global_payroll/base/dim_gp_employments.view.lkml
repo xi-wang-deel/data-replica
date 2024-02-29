@@ -279,7 +279,7 @@ view: dim_gp_employments {
 
   dimension: is_onboarded {
     type: yesno
-    sql: coalesce(${contract_status} in ('in_progress', 'completed', 'scheduled'), false) ;;
+    sql: coalesce(${contract_status} in ('in_progress', 'completed', 'scheduled', 'onboarded'), false) ;;
   }
 
   dimension: is_late_onboarding {
