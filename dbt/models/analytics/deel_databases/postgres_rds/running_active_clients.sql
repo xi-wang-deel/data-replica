@@ -31,20 +31,20 @@ daily_clients as (
             when
                 b.has_insights_enabled
                 and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
-                and i.inital_chat_timestamp is not null              --we believe the first deel ai chat date would be a good estimate of the insight enable timestamp
-                then i.inital_chat_timestamp
+                and i.initial_chat_timestamp is not null              --we believe the first deel ai chat date would be a good estimate of the insight enable timestamp
+                then i.initial_chat_timestamp
 
             when
                 b.has_insights_enabled
                 and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
-                and i.inital_chat_timestamp is null                  --if no first initial chat
+                and i.initial_chat_timestamp is null                  --if no first initial chat
                 and b.created_date >= insights_initial_timestamp     --default to org creation date if its after insights initial timestamp
                 then b.created_date
 
             when
                 b.has_insights_enabled
                 and b.insights_enabled_at is null                    --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
-                and i.inital_chat_timestamp is null                  --if no first initial chat
+                and i.initial_chat_timestamp is null                  --if no first initial chat
                 and b.created_date < insights_initial_timestamp      --default to insights initial timestamp if its before insights initial timestamp
                 then insights_initial_timestamp
 
