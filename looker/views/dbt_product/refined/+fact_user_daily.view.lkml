@@ -128,14 +128,14 @@ view: +fact_user_daily {
     label: "Total Users with enabled Trusted Device"
     description: "The total distinct count of the users which have a trusted device enabled as of the specified date. A trusted device is active 7 days after the user marks this device as trusted"
     type: count_distinct
-    sql: case when ${is_7_day_trusted_user_device} = true then ${user_id} end;;
+    sql: case when ${is_trusted_user_device} = true then ${user_id} end;;
   }
 
   measure: count_active_users_with_trusted_device {
     label: "Total Active Users with enabled Trusted Device"
     description: "The total distinct count of the users which have a trusted device enabled as of the specified date. A trusted device is active 7 days after the user marks this device as trusted"
     type: count_distinct
-    sql: case when ${is_7_day_trusted_user_device} = true and ${is_90_day_active_user} = true then ${user_id} end;;
+    sql: case when ${is_trusted_user_device} = true and ${is_90_day_active_user} = true then ${user_id} end;;
   }
 
   measure: active_users_over_total_users_ratio {
