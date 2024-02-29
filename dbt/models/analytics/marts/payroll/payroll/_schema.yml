@@ -1435,6 +1435,77 @@ models:
         description: |
           {{ doc("dim_master_country_teams__start_date") }}
 
+  - name: fact_employee_payroll_taxes
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This fact table stores tax paid and tax adjustments by contract by payroll cycle.  
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_employee_payroll_taxes__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: adjusted_payroll_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__adjusted_payroll_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_employee_payroll_taxes__contract_oid") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__payroll_legal_entity_id") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("fact_employee_payroll_taxes__employee_name") }}
+
+      - name: gross_wages
+        description: |
+          {{ doc("fact_employee_payroll_taxes__gross_wages") }}
+
+      - name: subject_wages_without_limit
+        description: |
+          {{ doc("fact_employee_payroll_taxes__subject_wages_without_limit") }}
+
+      - name: tax_amount
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_amount") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_code") }}
+
+      - name: tax_name
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_name") }}
+
+      - name: tax_type
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_type") }}
+
+      - name: taxable_wages
+        description: |
+          {{ doc("fact_employee_payroll_taxes__taxable_wages") }}
+
+      - name: tax_created_at
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_created_at") }}
+
+      - name: tax_updated_at
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_updated_at") }}
+
   - name: dim_third_parties
     description:  |
         Data Owner: Joao Ducatti, Payroll
@@ -1442,7 +1513,7 @@ models:
         Dev Owner: None
         
         Dim model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
-
+    
     columns:
       - name: unique_key
         description: |
