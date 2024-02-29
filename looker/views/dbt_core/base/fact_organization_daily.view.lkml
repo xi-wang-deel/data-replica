@@ -365,14 +365,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.deel_hr_last_enabled_at ;;
   }
 
-  dimension: is_deel_hr_churned {
-    group_label: "Deel HR Dimensions"
-    description: "Did the organization churn from Deel HR product"
-    type: yesno
-    hidden: no
-    sql: ${TABLE}.is_deel_hr_churned ;;
-  }
-
   dimension: is_deel_hr_feature_active_on_date {
     group_label: "Deel HR Dimensions"
     description: "Is any of the Deel HR features have been used on the specific date"
