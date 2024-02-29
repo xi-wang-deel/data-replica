@@ -13,9 +13,9 @@ view: fincrime_transaction_monitoring_payments {
     type: string
     sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
   }
-  dimension: contract_id {
-    type: number
-    sql: ${TABLE}."CONTRACT_ID" ;;
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}."CONTRACT_OID" ;;
   }
   dimension: contractor_id {
     type: number
