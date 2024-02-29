@@ -4,7 +4,8 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 from deel_custom_packages.operators.sql_test import SQLTestOperator
 from deel_custom_packages.utils.dbt_utils import get_manifest
@@ -237,10 +238,17 @@ for db in DBS.split(","):
     else:
         sql = dev_stage + grant_sql
 
-    drop_obsolete_tables >> SnowflakeOperator(
+    # drop_obsolete_tables >> SnowflakeOperator(
+    #     task_id="refresh_dev_" + db,
+    #     dag=dag,
+    #     snowflake_conn_id="snowflake_conn",
+    #     sql=sql.format(db=db),
+    # )
+
+    drop_obsolete_tables >> CustomSnowflakeOperator(
         task_id="refresh_dev_" + db,
         dag=dag,
-        snowflake_conn_id="snowflake_conn",
+        script_type="query",
         sql=sql.format(db=db),
     )
 
