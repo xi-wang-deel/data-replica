@@ -1,7 +1,8 @@
 import os
 from airflow import DAG
 from datetime import datetime, timedelta
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
@@ -115,11 +116,20 @@ with DAG(
         python_callable=prepare_scripts,
     )
 
-    run_queries = SnowflakeOperator.partial(
+    # Old way leaving it here while testing
+    # run_queries = SnowflakeOperator.partial(
+    #     task_id="run_queries",
+    #     snowflake_conn_id="snowflake_load_conn",
+    #     database="RAW",
+    #     schema="API",
+    #     sla=None,
+    # ).expand(sql=unload_scripts.output)
+
+    run_queries = SQLExecuteQueryOperator.partial(
         task_id="run_queries",
-        snowflake_conn_id="snowflake_load_conn",
-        database="RAW",
-        schema="API",
+        conn_id="snowflake_load_conn",
+        # database="RAW",
+        # hook_params={"schema": "API"},
         sla=None,
     ).expand(sql=unload_scripts.output)
     last_dates >> unload_scripts >> run_queries
