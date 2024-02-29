@@ -7,207 +7,293 @@ view: +fact_organization_daily {
 ##################
 
 #{
-    measure: count_unique_organizations_active {
-      group_label: "Organization Measures"
-      description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
-      type: count_distinct
-      filters: [is_organization_active: "yes"]
-      sql: ${organization_id} ;;
-    }
+  measure: count_unique_organizations_active {
+    group_label: "Organization Measures"
+    description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
+    type: count_distinct
+    filters: [is_organization_active: "yes"]
+    sql: ${organization_id} ;;
+  }
 
-    measure: count_contracts_active {
-      group_label: "Contract Measures"
-      description: "Count of contracts active for an organization"
-      type: sum
-      sql: ${TABLE}.contracts_active ;;
-      drill_fields: [detail*, count_contracts_active]
-    }
+  measure: count_contracts_active {
+    group_label: "Contract Measures"
+    description: "Count of contracts active for an organization"
+    type: sum
+    sql: ${TABLE}.contracts_active ;;
+    drill_fields: [detail*, count_contracts_active]
+  }
 
-    measure: count_engage_plugins_active {
-      group_label: "Product Usage Measures"
-      description: "Count of Deel Engage Plugins active"
-      type: sum
-      sql: ${TABLE}.engage_plugins_active ;;
-    }
+  measure: count_engage_plugins_active {
+    group_label: "Product Usage Measures"
+    description: "Count of Deel Engage Plugins active"
+    type: sum
+    sql: ${TABLE}.engage_plugins_active ;;
+  }
 
-    measure: count_equities_created {
-      group_label: "Product Usage Measures"
-      description: "Count of Equity records created in the specified period"
-      type: sum
-      sql: ${TABLE}.equities_created ;;
-    }
+  measure: count_equities_created {
+    group_label: "Product Usage Measures"
+    description: "Count of Equity records created in the specified period"
+    type: sum
+    sql: ${TABLE}.equities_created ;;
+  }
 
-    measure: count_api_calls_requested {
-      group_label: "Product Usage Measures"
-      description: "Count of API calls made by an organization"
-      type: sum
-      sql: ${TABLE}.api_calls_requested ;;
-    }
+  measure: count_api_calls_requested {
+    group_label: "Product Usage Measures"
+    description: "Count of API calls made by an organization"
+    type: sum
+    sql: ${TABLE}.api_calls_requested ;;
+  }
 
-    measure: count_addons_active {
-      group_label: "Contract Measures"
-      description: "Count of contracts with an active Add-on for an organization"
-      type: sum
-      sql: ${TABLE}.addons_active ;;
-    }
+  measure: count_addons_active {
+    group_label: "Contract Measures"
+    description: "Count of contracts with an active Add-on for an organization"
+    type: sum
+    sql: ${TABLE}.addons_active ;;
+  }
 
-    measure: count_reviews_submitted {
-      group_label: "Engagement Measures"
-      description: "Count of CSAT reviews recorded for an organization"
-      type: sum
-      sql: ${TABLE}.reviews_submitted ;;
-      drill_fields: [detail*, count_reviews_submitted, count_good_reviews_submitted, count_bad_reviews_submitted, count_neutral_reviews_submitted]
-    }
+  measure: count_reviews_submitted {
+    group_label: "Engagement Measures"
+    description: "Count of CSAT reviews recorded for an organization"
+    type: sum
+    sql: ${TABLE}.reviews_submitted ;;
+    drill_fields: [detail*, count_reviews_submitted, count_good_reviews_submitted, count_bad_reviews_submitted, count_neutral_reviews_submitted]
+  }
 
-    measure: count_good_reviews_submitted {
-      group_label: "Engagement Measures"
-      description: "Count of Good CSAT reviews recorded for an organization"
-      type: sum
-      sql: ${TABLE}.good_reviews_submitted ;;
-    }
+  measure: count_good_reviews_submitted {
+    group_label: "Engagement Measures"
+    description: "Count of Good CSAT reviews recorded for an organization"
+    type: sum
+    sql: ${TABLE}.good_reviews_submitted ;;
+  }
 
-    measure: count_bad_reviews_submitted {
-      group_label: "Engagement Measures"
-      description: "Count of Bad CSAT reviews recorded for an organization"
-      type: sum
-      sql: ${TABLE}.bad_reviews_submitted ;;
-    }
+  measure: count_bad_reviews_submitted {
+    group_label: "Engagement Measures"
+    description: "Count of Bad CSAT reviews recorded for an organization"
+    type: sum
+    sql: ${TABLE}.bad_reviews_submitted ;;
+  }
 
-    measure: count_neutral_reviews_submitted {
-      group_label: "Engagement Measures"
-      description: "Count of Nuetral CSAT reviews recorded for an organization"
-      type: sum
-      sql: ${TABLE}.neutral_reviews_submitted ;;
-    }
+  measure: count_neutral_reviews_submitted {
+    group_label: "Engagement Measures"
+    description: "Count of Nuetral CSAT reviews recorded for an organization"
+    type: sum
+    sql: ${TABLE}.neutral_reviews_submitted ;;
+  }
 
-    measure: count_terminations_executed {
-      group_label: "Contract Measures"
-      description: "Count of contract terminations (completed) for an organization. This included both IC and EOR terminations."
-      type: sum
-      sql: ${TABLE}.terminations_executed ;;
-    }
+  measure: count_terminations_executed {
+    group_label: "Contract Measures"
+    description: "Count of contract terminations (completed) for an organization. This included both IC and EOR terminations."
+    type: sum
+    sql: ${TABLE}.terminations_executed ;;
+  }
 
-    measure: count_terminations_addressable_executed {
-      group_label: "Contract Measures"
-      description: "Count of terminations completed, and having a value of TRUE for is_addressable"
-      type: sum
-      sql: ${TABLE}.terminations_addressable_executed ;;
-    }
+  measure: count_terminations_addressable_executed {
+    group_label: "Contract Measures"
+    description: "Count of terminations completed, and having a value of TRUE for is_addressable"
+    type: sum
+    sql: ${TABLE}.terminations_addressable_executed ;;
+  }
 
-    measure: count_eor_contracts_gp_migrated {
-      group_label: "Contract Measures"
-      description: "Count of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-      type: sum
-      sql: ${TABLE}.eor_contracts_gp_migrated ;;
-    }
+  measure: count_eor_contracts_gp_migrated {
+    group_label: "Contract Measures"
+    description: "Count of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
+    type: sum
+    sql: ${TABLE}.eor_contracts_gp_migrated ;;
+  }
 
-    measure: count_deel_cards_active {
-      group_label: "Product Usage Measures"
-      description: ""
-      type: sum
-      sql: ${TABLE}.deel_cards_active ;;
-    }
+  measure: count_deel_cards_active {
+    group_label: "Product Usage Measures"
+    description: ""
+    type: sum
+    sql: ${TABLE}.deel_cards_active ;;
+  }
 
-    measure: count_deel_advances_used {
-      group_label: "Product Usage Measures"
-      description: ""
-      type: sum
-      sql: ${TABLE}.deel_advances_used ;;
-    }
+  measure: count_deel_advances_used {
+    group_label: "Product Usage Measures"
+    description: ""
+    type: sum
+    sql: ${TABLE}.deel_advances_used ;;
+  }
 
-    measure: count_zd_tickets_created {
-      group_label: "Engagement Measures"
-      description: "Count of Zendesk tickets created for an organization"
-      type: sum
-      sql: ${TABLE}.zd_tickets_created ;;
-      drill_fields: [detail*, count_zd_tickets_created]
-    }
+  measure: count_zd_tickets_created {
+    group_label: "Engagement Measures"
+    description: "Count of Zendesk tickets created for an organization"
+    type: sum
+    sql: ${TABLE}.zd_tickets_created ;;
+    drill_fields: [detail*, count_zd_tickets_created]
+  }
 
-    measure: count_invoices_paid {
-      group_label: "Payment Measures"
-      description: "Count of invoices paid for an organization"
-      type: sum
-      sql: ${TABLE}.invoices_paid ;;
-      drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
-    }
+  measure: count_invoices_paid {
+    group_label: "Payment Measures"
+    description: "Count of invoices paid for an organization"
+    type: sum
+    sql: ${TABLE}.invoices_paid ;;
+    drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
+  }
 
-    measure: sum_amount_usd_paid {
-      group_label: "Payment Measures"
-      description: "Sum of the invoice amount paid for an organization (in usd)"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.amount_usd_paid ;;
-      drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
-    }
+  measure: sum_amount_usd_paid {
+    group_label: "Payment Measures"
+    description: "Sum of the invoice amount paid for an organization (in usd)"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.amount_usd_paid ;;
+    drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
+  }
 
-    measure: sum_gmv_amount_usd {
-      group_label: "GMV Measures"
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.gmv_amount_usd ;;
-    }
+  measure: sum_gmv_amount_usd {
+    group_label: "GMV Measures"
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.gmv_amount_usd ;;
+  }
 
-    measure: sum_gmv_paid_amount_usd {
-      group_label: "GMV Measures"
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.gmv_paid_amount_usd ;;
-    }
+  measure: sum_gmv_paid_amount_usd {
+    group_label: "GMV Measures"
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.gmv_paid_amount_usd ;;
+  }
 
-    measure: sum_gmv_processing_amount_usd {
-      group_label: "GMV Measures"
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.gmv_processing_amount_usd ;;
-    }
+  measure: sum_gmv_processing_amount_usd {
+    group_label: "GMV Measures"
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.gmv_processing_amount_usd ;;
+  }
 
-    measure: sum_gmv_pending_amount_usd {
-      group_label: "GMV Measures"
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.gmv_pending_amount_usd ;;
-    }
+  measure: sum_gmv_pending_amount_usd {
+    group_label: "GMV Measures"
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.gmv_pending_amount_usd ;;
+  }
 
-    measure: sum_gmv_open_amount_usd {
-      group_label: "GMV Measures"
-      description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.gmv_open_amount_usd ;;
-    }
+  measure: sum_gmv_open_amount_usd {
+    group_label: "GMV Measures"
+    description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.gmv_open_amount_usd ;;
+  }
 
-    measure: sum_revenue_usd {
-      group_label: "Revenue Measures"
-      description: "Sum of total revenue recognized for an organization"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.revenue_usd ;;
-      drill_fields: [detail*, sum_revenue_usd]
-    }
+  measure: sum_revenue_usd {
+    group_label: "Revenue Measures"
+    description: "Sum of total revenue recognized for an organization"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.revenue_usd ;;
+    drill_fields: [detail*, sum_revenue_usd]
+  }
 
-    measure: sum_mrr_usd {
-      group_label: "Revenue Measures"
-      description: "Sum of total MRR recognized for an organization, revenue where is_mrr = true"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.mrr_usd ;;
-    }
+  measure: sum_mrr_usd {
+    group_label: "Revenue Measures"
+    description: "Sum of total MRR recognized for an organization, revenue where is_mrr = true"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.mrr_usd ;;
+  }
 
-    measure: sum_arr_usd {
-      group_label: "Revenue Measures"
-      description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.arr_usd ;;
-    }
+  measure: sum_arr_usd {
+    group_label: "Revenue Measures"
+    description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.arr_usd ;;
+  }
 
 #}
 
+##########################
+#----Deel HR MEASURES----#
+##########################
 
+  measure: count_direct_employees_onboarded {
+    group_label: "Deel HR Measures"
+    description: "The sum of the onboarded workers per date"
+    type: sum
+    sql: ${TABLE}.count_direct_employees_onboarded ;;
+  }
+
+  measure: count_direct_employees {
+    group_label: "Deel HR Measures"
+    description: "The sum of the active workers per date"
+    type: sum
+    sql: ${TABLE}.count_direct_employees ;;
+  }
+
+  measure: count_direct_employees_offboarded {
+    group_label: "Deel HR Measures"
+    description: "The sum of the offboarding workers per date"
+    type: sum
+    sql: ${TABLE}.count_direct_employees_offboarded ;;
+  }
+
+  measure: count_direct_employees_logged_in {
+    group_label: "Deel HR Measures"
+    description: "Direct employees logged per date"
+    type: sum
+    sql: ${TABLE}.count_direct_employees_logged_in ;;
+  }
+
+  measure: count_org_chart {
+    group_label: "Deel HR Measures"
+    description: "Count of Org chart feature used per date"
+    type: sum
+    sql: ${TABLE}.count_org_chart ;;
+  }
+
+  measure: count_direct_employees_onboarded {
+    group_label: "Deel HR Measures"
+    description: "Count of Direct employees onboarded per date"
+    type: sum
+    sql: ${TABLE}.count_direct_employees_onboarded ;;
+  }
+
+  measure: count_dashboards {
+    group_label: "Deel HR Measures"
+    description: "Count of Dashboards feature used per date"
+    type: sum
+    sql: ${TABLE}.count_dashboards ;;
+  }
+
+  measure: count_custom_data_reports {
+    group_label: "Deel HR Measures"
+    description: "Count of Reports feature used per date"
+    type: sum
+    sql: ${TABLE}.count_custom_data_reports ;;
+  }
+
+  measure: count_mass_edits {
+    group_label: "Deel HR Measures"
+    description: "Count of Mass edits feature used per date"
+    type: sum
+    sql: ${TABLE}.count_mass_edits ;;
+  }
+
+  measure: count_time_offs {
+    group_label: "Deel HR Measures"
+    description: "Count of Time off feature used per date"
+    type: sum
+    sql: ${TABLE}.count_time_offs ;;
+  }
+
+  measure: count_workflows {
+    group_label: "Deel HR Measures"
+    description: "Count of Workflows feature used per date"
+    type: sum
+    sql: ${TABLE}.count_workflows ;;
+  }
+
+  measure: count_custom_fields {
+    group_label: "Deel HR Measures"
+    description: "Count of Custom fields feature used per date"
+    type: sum
+    sql: ${TABLE}.count_custom_fields ;;
+  }
 
 
 ##################
