@@ -14,7 +14,7 @@ with daily_clients as (
         a.date as day,
         a.client_profile_id as client_id,
         b.has_insights_enabled,
-        b.insights_enabled_at
+        b.insights_enabled_at       --insights_enabled_at is always null before 2024 Feb
     from {{ ref( 'int_all_contracts_activity' ) }} as a
         left join {{ ref('dim_organization') }} as b
             on a.organization_id = b.organization_id
@@ -35,6 +35,7 @@ c30d as (
         dd.date as window_end_date,
         count(distinct dc30.client_id) as running_30d_active_clients,
         count(distinct case when dc30.has_insights_enabled and dd.date >= coalesce(dc30.insights_enabled_at, '1999-01-01') then dc30.client_id end)
+        --if has_insights_enabled is true and insights_enabled_at is null then the insights_enabled_at happened before 2024 Feb
             as running_30d_insights_enabled_active_clients
     from
         dim_date as dd
@@ -50,6 +51,7 @@ c14d as (
         dd.date as window_end_date,
         count(distinct dc14.client_id) as running_14d_active_clients,
         count(distinct case when dc14.has_insights_enabled and dd.date >= coalesce(dc14.insights_enabled_at, '1999-01-01') then dc14.client_id end)
+        --if has_insights_enabled is true and insights_enabled_at is null then the insights_enabled_at happened before 2024 Feb
             as running_14d_insights_enabled_active_clients
     from
         dim_date as dd
@@ -65,6 +67,7 @@ c7d as (
         dd.date as window_end_date,
         count(distinct dc7.client_id) as running_7d_active_clients,
         count(distinct case when dc7.has_insights_enabled and dd.date >= coalesce(dc7.insights_enabled_at, '1999-01-01') then dc7.client_id end)
+        --if has_insights_enabled is true and insights_enabled_at is null then the insights_enabled_at happened before 2024 Feb
             as running_7d_insights_enabled_active_clients
     from
         dim_date as dd
