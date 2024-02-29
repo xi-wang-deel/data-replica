@@ -1,0 +1,157 @@
+view: dim_third_parties {
+  label: "dim_third_parties"
+  sql_table_name: dbt_payroll.dim_third_parties ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Lam Dinh ;;
+## Created date:02/28/2024;;
+## Updated date:02/28/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      third_party_name,
+      third_party_id,
+      third_party_label,
+      third_party_type,
+      third_party_country,
+      created_at_time,
+      updated_at_date
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.unique_key ;;
+    description: "Table PK. It is the concat of third party id and entity id"
+  }
+
+  dimension: third_party_id {
+    type: string
+    sql: ${TABLE}.third_party_id ;;
+    description: "Third Party ID"
+  }
+
+  dimension: external_method_id {
+    type: number
+    sql: ${TABLE}.external_method_id ;;
+    description: "Payment method reference to payment service"
+  }
+
+  dimension: legal_entity_id {
+    type: number
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "Entity ID with third party exception"
+  }
+
+  dimension: third_party_name {
+    type: string
+    sql: ${TABLE}.third_party_name ;;
+    description: "Name of third party"
+  }
+
+  dimension: third_party_label {
+    type: string
+    sql: ${TABLE}.third_party_label ;;
+    description: "The client facing name of the third party"
+  }
+
+  dimension: third_party_country {
+    type: string
+    sql: ${TABLE}.third_party_country ;;
+    description: "Country of third party"
+  }
+
+  dimension: third_party_type {
+    type: string
+    sql: ${TABLE}.third_party_type ;;
+    description: ""
+  }
+
+  dimension: default_payer {
+    type: string
+    sql: ${TABLE}.default_payer ;;
+    description: ""
+  }
+
+  dimension: remittance_cadence {
+    type: string
+    sql: ${TABLE}.remittance_cadence ;;
+    description: ""
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Creation date of the third party record"
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Last updated time for the third party record"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count_third_party_profiles {
+    type: count_distinct
+    sql: ${TABLE}.third_party_id ;;
+    drill_fields: [detail*]
+    description: "Count distinct third party profiles"
+  }
+
+  measure: count_legal_entities {
+    type: count_distinct
+    sql: ${TABLE}.legal_entity_id ;;
+    drill_fields: [detail*]
+    description: "Count distinct legal entities"
+  }
+
+#}
+
+}
