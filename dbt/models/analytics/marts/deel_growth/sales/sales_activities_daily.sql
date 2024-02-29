@@ -67,11 +67,19 @@ opportunities_created as (
         opportunity_created_at::date as activity_date,
         opportunity_owner_id_opportunity_creation as owner_id,
         count(*) as num_opportunities_created,
-        count(case when opportunity_lead_source_category = 'Inbound-Marketing' then 1 end) as num_opportunities_inbound_marketing_created,
-        count(case when opportunity_lead_source_category = 'Outbound-SDR' then 1 end) as num_opportunities_sdr_created,
-        count(case when opportunity_lead_source_category = 'Inbound-Product' then 1 end) as num_opportunities_inbound_product_created,
-        count(case when opportunity_lead_source_category = 'Outbound-AE' then 1 end) as num_opportunities_ae_created,
-        count(case when opportunity_lead_source_category = 'Inbound-Partner' then 1 end) as num_opportunities_inbound_partner_created,
+        count(case
+            when qualifying_source_type in ('Inbound', 'Other', 'Existing Business')
+                then 1
+        end) as num_opportunities_inbound_qualified,
+        count(case
+            when qualifying_source_type = 'Outbound' and qualifying_source_category like '%SDR%'
+                then 1
+        end) as num_opportunities_sdr_qualified,
+        count(case
+            when qualifying_source_type = 'Outbound' and qualifying_source_category like '%AE%'
+                then 1
+        end) as num_opportunities_ae_qualified,
+        count(case when qualifying_source_type = 'Partner' then 1 end) as num_opportunities_partner_qualified,
         count(case when sales_qualified_date is not null then 1 end) as num_opportunities_sales_qualified,
         sum(pipeline_arr_generated) as arr_pipeline_generated,
         count(case when stage_name = 'Closed Won' then 1 end) as num_opportunities_closed_won_by_creation_date,
@@ -277,11 +285,10 @@ final as (
 
         -- Opportunity Actions
         coalesce(opportunities_created.num_opportunities_created, 0) as num_opportunities_created,
-        coalesce(opportunities_created.num_opportunities_inbound_marketing_created, 0) as num_opportunities_inbound_marketing_created,
-        coalesce(opportunities_created.num_opportunities_sdr_created, 0) as num_opportunities_sdr_created,
-        coalesce(opportunities_created.num_opportunities_inbound_product_created, 0) as num_opportunities_inbound_product_created,
-        coalesce(opportunities_created.num_opportunities_ae_created, 0) as num_opportunities_ae_created,
-        coalesce(opportunities_created.num_opportunities_inbound_partner_created, 0) as num_opportunities_inbound_partner_created,
+        coalesce(opportunities_created.num_opportunities_inbound_qualified, 0) as num_opportunities_inbound_qualified,
+        coalesce(opportunities_created.num_opportunities_sdr_qualified, 0) as num_opportunities_sdr_qualified,
+        coalesce(opportunities_created.num_opportunities_ae_qualified, 0) as num_opportunities_ae_qualified,
+        coalesce(opportunities_created.num_opportunities_partner_qualified, 0) as num_opportunities_partner_qualified,
         coalesce(opportunities_created.num_opportunities_sales_qualified, 0) as num_opportunities_sales_qualified,
         coalesce(opportunities_created.arr_pipeline_generated, 0) as arr_pipeline_generated,
         coalesce(opportunities_closed.num_opportunities_closed_won, 0) as num_opportunities_closed_won,
