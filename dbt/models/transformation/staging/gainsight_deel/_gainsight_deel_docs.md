@@ -673,6 +673,10 @@ Number of USPs onboarded
 Percentage of project completion
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__days_onboarding_delay %}
+Number of days between the planned and actual go-live date for a CS Success Plan Onboarding
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
 Returns TRUE if the Success Plan was past its due date on the current day
 {% enddocs %}
@@ -683,6 +687,10 @@ Returns TRUE if the Success Plan was due on the current day
 
 {% docs stg_gainsight_deel__success_plan__is_closed %}
 Returns TRUE if the Success Plan was closed on the current day or prior
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__is_onboarding_delayed %}
+Returns TRUE when actual_go_live_date is after planned_go_live_date
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_open %}

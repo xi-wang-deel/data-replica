@@ -76,8 +76,16 @@ The payslip publishing status, comparing the first payroll`s payslip published d
 
 # dim_gp_general_ledger
 
+{% docs dim_gp_general_ledger__unique_key %}
+Table PK. Concatenation of gl template id and gl report id
+{% enddocs %}
+
 {% docs dim_gp_general_ledger__gp_gl_template_id %}
 "The template ID used in the GP General Ledger report"
+{% enddocs %}
+
+{% docs dim_gp_general_ledger__gp_gl_report_id %}
+General Ledger report ID
 {% enddocs %}
 
 {% docs dim_gp_general_ledger__payroll_legal_entity_id %}
@@ -390,4 +398,54 @@ Date when the legal entity created the payroll document
 
 {% docs dim_gp_pricing__created_at %}
 "Time when the pricing breakpoint record was created"
+{% enddocs %}
+
+# fact_gp_employments_activity
+
+{% docs fact_gp_employments_activity__contract_oid %}
+"Hashed ID for the contract, used on Deel Platform"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__contractor_profile_id %}
+"Contractor profile ID"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__employment_id %}
+"Employment ID"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__gp_contract_id %}
+"External ID of employment contract, in case employment refers to GP employee"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__organization_id %}
+"Related id to organization table"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__payroll_event_id %}
+"Payroll event identification"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__payroll_legal_entity_id %}
+"Entity identification. FK for entity models"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__is_parallel_payroll %}
+"Boolean flag to identify if the payroll event is PARALLEL"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__payroll_event_type %}
+"Type of Payroll event. It could be REGULAR, PARALLEL or OFFCYCLE"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__unique_key %}
+"Table PK. Concatenation of activity date and contract oid"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__activity_date %}
+"Calendar date with active contracts"
+{% enddocs %}
+
+{% docs fact_gp_employments_activity__start_effective_date %}
+"Start date of the contract. A contract may have a payroll days after its effective date and therefore not be considered active by this model on these days"
 {% enddocs %}

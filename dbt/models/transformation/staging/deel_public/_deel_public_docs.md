@@ -1814,6 +1814,24 @@ Reason for hiring the given EOR contract
 Extended details on the reason for hiring the given EOR contract (nullable field)
 {% enddocs %}
 
+# stg_deel_public__ic_contract_hiring_objectives
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__contract_hiring_objective_id %}
+ID of the hiring objective related to the IC contract
+{% enddocs %}
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__ic_contract_id %}
+ID related to the IC contract.
+{% enddocs %}
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__hiring_objective %}
+Reason for hiring the given IC contract
+{% enddocs %}
+
+{% docs stg_deel_public__ic_contract_hiring_objectives__hiring_objective_details %}
+Extended details on the reason for hiring the given IC contract (nullable field)
+{% enddocs %}
+
 
 # stg_deel_public__eor_country_data
 
@@ -4084,6 +4102,18 @@ Whether or not the record has been deleted via Fivetran
 Timestamp when the record was synced via Fivetran
 {% enddocs %}
 
+{% docs stg_deel_public__advances__exchange_currency %}
+Target currency for amount exchange from USD
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_amount %}
+Amount after exchange from USD into target currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_rate %}
+Exchange rate from USD to target currency
+{% enddocs %}
+
 
 # stg_deel_public__gp_one_off_invoices
 
@@ -4422,6 +4452,14 @@ Most recent due_date across current overdue invoices for EOR contacts
 
 {% docs deel_public_organization__min_eor_overdue_invoice_due_at %}
 Earliest due_date across current overdue invoices for EOR contacts
+{% enddocs %}
+
+{% docs deel_public_organization__eor_early_invoice_enabled_at %}
+Time when EOR Early Invoices were enabled for the organization
+{% enddocs %}
+
+{% docs deel_public_organization__insights_enabled_at %}
+Time when organization has enabled insights // this is null if insights were enabled before 2024 Feb 28
 {% enddocs %}
 
 {% docs deel_public_organization__createdat %}
@@ -6091,6 +6129,10 @@ fees to pay to deel (in USD)
 
 {% docs stg_deel_public__invoice__adjustment %}
 extra amount adjustment
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__fee_credit_applied %}
+Invoice credit applied to the amount (lc)
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__is_parent_invoice %}
@@ -7888,3 +7930,44 @@ timestamp for record deletion
 timestamp for record last update
 {% enddocs %}
 
+# stg_deel_public__g2n_report_validations
+
+{% docs stg_deel_public__g2n_report_validations__contract_id %}
+Reference to Contract
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__contract_oid %}
+oid of the concerned employee
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__g2n_report_id %}
+Reference to G2NReport parent
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__g2n_report_validation_id %}
+G2NReportValidation primary key
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__category %}
+type of validation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__column_name %}
+name for the column used for the validation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__data_type %}
+data type for the column used for the validation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__employee_name %}
+name of the concerned employee
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__created_at %}
+Creation date of the g2n validation record
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__updated_at %}
+Last time when the g2n validation record was updated
+{% enddocs %}

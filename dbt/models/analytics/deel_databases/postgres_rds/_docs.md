@@ -221,6 +221,10 @@ Boolean retuns true if org is an equity enabled org. This is only required for e
 Timestamp when the org became equity enabled. This is only required for eor employees
 {% enddocs %}
 
+{% docs dim_organization__onboarding_check_list_completed_at %}
+Date the organization has completed all onboarding steps on the platform
+{% enddocs %}
+
 
 # fact_poa_verifications
 
@@ -423,13 +427,13 @@ The last date of the timeframe window used for counting active clients within th
 {% enddocs %}
 
 {% docs running_active_clients__running_30d_insights_enabled_active_clients %}
-The number of unique insight enabled active clients in the last 30 days
+The number of unique insight enabled active clients in the last 30 days. Note that we assumed all orgs which enabled insights before 2024 Feb at their created timestamp or insights initial timestamp, whichever is later.
 {% enddocs %}
 
 {% docs running_active_clients__running_14d_insights_enabled_active_clients %}
-The number of unique insight enabled active clients in the last 14 days
+The number of unique insight enabled active clients in the last 14 days. Note that we assumed all orgs which enabled insights before 2024 Feb at their created timestamp or insights initial timestamp, whichever is later.
 {% enddocs %}
 
 {% docs running_active_clients__running_7d_insights_enabled_active_clients %}
-The number of unique insight enabled active clients in the last 7 days
+The number of unique insight enabled active clients in the last 7 days. Note that we assumed all orgs which enabled insights before 2024 Feb at their created timestamp or insights initial timestamp, whichever is later.
 {% enddocs %}

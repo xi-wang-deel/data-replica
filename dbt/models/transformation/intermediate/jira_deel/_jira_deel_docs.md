@@ -118,6 +118,10 @@ This field is one out of three responsible to define the Successful GTM complian
 This field defines if the GTM epic was compliant or not. It is defined based on the following fields : gtm_product_governance_compliance, gtm_product_governance_epic_delays and gtm_stakeholder_governance_closed_tickets.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gtm_ticket_type %}
+This filed is used to identify the type of GTM ticket.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gtm_stakeholder_ticket_type %}
 This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project.
 {% enddocs %}
@@ -633,12 +637,195 @@ Source: JIRA  -customfield_14058 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__pf_product_roadmap_candidate_for %}
+Product Feedback Project: Product roadmap candidate for -
+label: Product roadmap candidate for - 
+Source: JIRA  -customfield_14481 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_product_category %}
 Product Feedback Project: Product Category -
 label: Product Category - 
 Source: JIRA  -customfield_12729 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
+
+{% docs int_jira_deel_issues__pf_product_category_per_pm %}
+Product Feedback Project: Category per PM -
+label: Category per PM - 
+Source: JIRA  -customfield_14008 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pf_product_subcategory_per_pm %}
+Product Feedback Project: Sub-category per PM -
+label: Sub-category per PM - 
+Source: JIRA  -customfield_14009 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_interview_type %}
+Product Customer Interview Project: Interview Type -
+label: Interview Type - 
+Source: JIRA  -customfield_13737 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_product_vertical %}
+Product Customer Interview Project: Product Vertical -
+label: Product Vertical - 
+Source: JIRA  -customfield_14427 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_product_team_list %}
+Product Customer Interview Project: Product Team List -
+label: Product Team List - 
+Source: JIRA  -customfield_14428 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_interview_insights %}
+Product Customer Interview Project: Interview Insights -
+label: Interview Insights - 
+Source: JIRA  -customfield_13467 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_interview_date %}
+Product Customer Interview Project: Interview Date -
+label: Interview Date - 
+Source: JIRA  -customfield_13470 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_interview_recording_link %}
+Product Customer Interview Project: Interview Recording Link -
+label: Interview Recording Link - 
+Source: JIRA  -customfield_13471 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_interview_outcome %}
+Product Customer Interview Project: Interview Outcome -
+label: Interview Outcome - 
+Source: JIRA  -customfield_14415 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_client_name %}
+Product Customer Interview Project: Client Name -
+label: Client Name - 
+Source: JIRA  -customfield_13448 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_worker_id %}
+Product Customer Interview Project: Worker ID -
+label: Worker ID - 
+Source: JIRA  -customfield_13739 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_worker_name %}
+Product Customer Interview Project: Worker Name -
+label: Worker Name - 
+Source: JIRA  -customfield_13740 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_comment1 %}
+Product Customer Interview Project: Comment 1 -
+label: Comment 1 - 
+Source: JIRA  -customfield_14417 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_comment2 %}
+Product Customer Interview Project: Comment 2 -
+label: Comment 2 - 
+Source: JIRA  -customfield_14426 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_comment3 %}
+Product Customer Interview Project: Comment 3 -
+label: Comment 3 - 
+Source: JIRA  -customfield_14425 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_comment4 %}
+Product Customer Interview Project: Comment 4 -
+label: Comment 4 - 
+Source: JIRA  -customfield_14424 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_comment5 %}
+Product Customer Interview Project: Comment 5 -
+label: Comment 5 - 
+Source: JIRA  -customfield_14423 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_url1 %}
+Product Customer Interview Project: URL 1 -
+label: URL 1 - 
+Source: JIRA  -customfield_14422 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_url2 %}
+Product Customer Interview Project: URL 2 -
+label: URL 2 - 
+Source: JIRA  -customfield_14421 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_url3 %}
+Product Customer Interview Project: URL 3 -
+label: URL 3 - 
+Source: JIRA  -customfield_14420 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_url4 %}
+Product Customer Interview Project: URL 4 -
+label: URL 4 - 
+Source: JIRA  -customfield_14419 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_url5 %}
+Product Customer Interview Project: URL 5 -
+label: URL 5 - 
+Source: JIRA  -customfield_14418 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+
+
+      - name: pci_url1
+        description: |
+          {{ doc("") }}
+
+      - name: pci_url2
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url2") }}
+
+      - name: pci_url3
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url3") }}
+
+      - name: pci_url4
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url4") }}
+
+      - name: pci_url5
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url5") }}
 
 {% docs int_jira_deel_issues__opsf_business_unit %}
 POST OPS Feedback Project: Business Unit/Functional Team -
@@ -1851,6 +2038,13 @@ Source: JIRA  -customfield_14193-
 Business Owner: louis.tissot@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__all_countries_multiselect %}
+Service Desk: OSHD: All Countries Multiselect - 
+label: All Countries Multiselect
+Source: JIRA  - 'customfield_10919', 'customfield_10920' - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
@@ -2235,6 +2429,12 @@ Business Owner: .
 Service Desk:  Custom Categorization for EA redlining contract_oid -
 Source: JIRA  - Many - 
 Business Owner: .
+{% enddocs %}
+
+{% docs int_jira_deel_issues__manual_long_process_category %}
+Service Desk:  Manual Selection for the long Long Processes Category -
+Source: JIRA  - customfield_14438 - 
+Business Owner: mateus.meneghini@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__long_process_category %}

@@ -192,6 +192,10 @@ models:
         - name: team_name
           description: "The assigned team name based on the product."
 
+        - name: product_vertical
+          description: |
+            {{ doc("fact_admin_csat_ratings__product_vertical") }}
+
         - name: open_replay_session_id
           description: "The session id for Open Replay"
 

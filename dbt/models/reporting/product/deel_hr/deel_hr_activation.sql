@@ -88,6 +88,15 @@ current_workers as (
     qualify row_number() over (partition by organization_id order by snapshot_date desc) = 1
 ),
 
+habit_moment as (
+    select
+        organization_id,
+        min(snapshot_date) as habit_date
+    from {{ ref('deel_hr_usage') }}
+    where active_count >= 3
+    group by 1
+),
+
 org_chart_transform as (
     select
         date_trunc(day, hr.created_at) as date,
@@ -166,6 +175,8 @@ final as (
         end as is_all_workforce_in_deel,
         to_date(org.deel_hr_access_status_changed_at) as dhr_enabled_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then to_date(sd.snapshot_date) end as setup_date,
+        case when setup_date is not null then to_date(torad.request_approved_date) end as aha_date,
+        case when aha_date is not null then hm.habit_date end as habit_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then sd.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then datediff(day, dhr_enabled_date, setup_date) end
@@ -218,6 +229,8 @@ final as (
             on org.organization_id = mud.organization_id
         left join new_existing_client_flag as flag
             on org.organization_id = flag.organization_id
+        left join habit_moment as hm
+            on org.organization_id = hm.organization_id
     where org.deel_hr_enabled
 )
 

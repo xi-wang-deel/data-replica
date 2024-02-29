@@ -51,7 +51,8 @@ norah_spam_tagged_or_csm as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_created',
+                        'escalated_to_techops',
+                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -84,33 +85,35 @@ norah_spam_tagged_or_csm as (
         sum(
             case
                 when
-                    tg.tag in (
-                        'escalated_to_payroll',
+                    (tg.tag in (
+                        'escalate_to_kyc',
+                        'escalate_to_emp_exp',
+                        'sent_to_exp',
                         'escalated_to_employee_exp',
-                        'jira_escalated', 'jira_created',
+                        'escalate_to_employee_experience_l1',
+                        'escalate_to_sales',
+                        'escalate_to_csm',
+                        'sent_to_csm',
+                        'escalated_to_payroll',
+                        'escalated_to_techops',
+                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
+                        'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
                         'l2_slack_consult',
                         'l2_escalated_to_payroll',
                         'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx',
-                        'escalate_to_kyc',
-                        'escalate_to_emp_exp',
-                        'sent_to_exp',
-                        'escalate_to_employee_experience_l1',
-                        'escalate_to_sales',
-                        'escalate_to_csm',
-                        'sent_to_csm',
-                        'pop_request_dlocal'
-                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
+                        'l2_escalated_to_hrx'
+                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
                     then 1
                 else 0
             end
-        ) as tag_cx_escalated_to_l3,
+        ) as tag_cx_escalated_to_external_teams,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag in ('escalated_to_payroll', 'l2_escalated_to_payroll') or tg.tag like '%escalated_to_l3_payroll' then 1 else 0 end)
             as tag_cx_escalated_to_payroll,
+        sum(case when tg.tag = 'escalated_to_techops' then 1 else 0 end) as tag_cx_escalated_to_techops,
         sum(case when tg.tag like 'jira_%' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
         sum(case when tg.tag in ('escalated_to_mobility', 'l2_escalated_to_mobility') or tg.tag like '%escalated_to_l3_mobility' then 1 else 0 end)
@@ -226,6 +229,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
         sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
         sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
+        sum(case when tg.tag = 'scheduled_call' then 1 else 0 end) as tags_scheduled_call,
         sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
         sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201,
         sum(case when tg.tag = 'fintech_rfi' then 1 else 0 end) as tags_fintech_rfi,
@@ -239,7 +243,9 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'pay-in_notifications' then 1 else 0 end) as tags_pay_in_notifications,
         sum(case when tg.tag = 'pay_in_overdue_invoices' then 1 else 0 end) as tags_pay_in_overdue_invoices,
         sum(case when tg.tag = 'document_dropoff' then 1 else 0 end) as tags_document_dropoff,
-        sum(case when tg.tag = 'multi_country_l1_ticket' then 1 else 0 end) as tags_multi_country_l1_ticket
+        sum(case when tg.tag = 'multi_country_l1_ticket' then 1 else 0 end) as tags_multi_country_l1_ticket,
+        sum(case when tg.tag = 'ai-sentiment' then 1 else 0 end) as tags_ai_sentiment,
+        sum(case when tg.tag = 'negative_sentiment' then 1 else 0 end) as tags_negative_sentiment
 
     from
         zd_tickets_tag as tg
@@ -296,7 +302,8 @@ tags_inserted_at as (
                         'escalate_to_csm',
                         'sent_to_csm',
                         'escalated_to_payroll',
-                        'jira_escalated', 'jira_created',
+                        'escalated_to_techops',
+                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
                         'pop_request_dlocal',
                         'escalated_to_mobility',
                         'escalated_to_fintech',
@@ -328,9 +335,9 @@ tags_inserted_at as (
     from
         zd_tickets_tag_history as tg
     where
-        tg.tag in (
+        (tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
-            'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult',
+            'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult', 'escalated_to_techops',
             'jira_escalated', 'jira_created',
             'escalated_to_mobility', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx',
             'support_internal_sla_breach',
@@ -357,7 +364,7 @@ tags_inserted_at as (
             'escalated_to_fintech',
             'agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5'
 
-        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
         and tg.is_tagged = true
         and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -370,7 +377,7 @@ first_escalated_at as (
     from
         zd_tickets_tag_history as tg
     where
-        tg.tag in (
+        (tg.tag in (
             'escalate_to_kyc',
             'escalate_to_emp_exp',
             'sent_to_exp',
@@ -380,7 +387,8 @@ first_escalated_at as (
             'escalate_to_csm',
             'sent_to_csm',
             'escalated_to_payroll',
-            'jira_escalated', 'jira_created',
+            'escalated_to_techops',
+            'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
             'pop_request_dlocal',
             'escalated_to_mobility',
             'escalated_to_fintech',
@@ -388,7 +396,7 @@ first_escalated_at as (
             'l2_escalated_to_payroll',
             'l2_escalated_to_mobility',
             'l2_escalated_to_hrx'
-        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
         and tg.is_tagged = true
     group by 1
 ),
@@ -661,6 +669,7 @@ select
     t.custom_destination_country,
     t.incident_type,
     t.has_manager_reviewed,
+    t.is_this_a_long_process,
     t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
     t.reason_for_incident_and_action,
     t.incident_comment,
@@ -669,6 +678,7 @@ select
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
     t.ai_sentiment_comment_count,
+    t.manual_long_process_category,
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
@@ -721,10 +731,11 @@ select
     tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
     tg.tag_cx_escalated_to_fintech as is_cx_escalated_to_fintech,
     tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
-    tg.tag_cx_escalated_to_l3 as is_cx_escalated_to_l3,
+    tg.tag_cx_escalated_to_external_teams as is_cx_escalated_to_external_teams,
     tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
+    tg.tag_cx_escalated_to_techops as is_cx_escalated_to_techops,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
     tg.tag_cx_escalated_to_dlocal as is_cx_escalated_to_dlocal,
     tg.tag_cx_escalated_to_mobility as is_cx_escalated_to_mobility,
@@ -894,8 +905,32 @@ select
         when long_process_category = 'Multi Country tickets' then 'Support L1'
         when long_process_category = 'Support Escalations' then 'Support L1'
     end as long_process_team,
-    iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
-    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated > 1, false, true) as has_tag_l2_slack_consult,
+    iff(
+        t.created_at <= '2024-01-15', -- check if the date is before january 15th
+        case
+            when is_norah >= 1 and is_client_pod = 0 then 'norah'
+            when is_client_pod >= 1 then 'client'
+            when is_layla >= 1 and is_client_pod = 0 then 'country'
+            when is_country_pod >= 1 then 'country'
+            when is_isaac >= 1 then 'core'
+            when is_core_pod >= 1 then 'core'
+            when is_reviews_pod >= 1 then 'r&c'
+            else 'core'
+        end,
+        case
+            when is_norah >= 1 then 'norah'
+            when is_client_pod >= 1 then 'client'
+            when is_country_pod >= 1 then 'country'
+            when is_core_pod >= 1 then 'core'
+            when is_reviews_pod >= 1 then 'r&c'
+            else 'core'
+        end
+    ) as tagged_pod,
+    iff(tg.tags_auto_closed >= 1, true, false) as has_autoclosed_tag,
+    iff(tg.tags_ai_sentiment >= 1, true, false) as has_ai_sentiment_tag,
+    iff(tg.tags_negative_sentiment >= 1, true, false) as has_negative_sentiment_tag,
+    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated_to_slack_consult is null or tg.tag_cx_escalated >= 1, false, true)
+        as has_tag_l2_slack_consult,
     case
         when
             tg.tags_auto_closed = 0
@@ -913,11 +948,12 @@ select
             then 'L2'
     end as ticket_absorbed_by,
     leg.last_group_category_ever,
-    iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,
-    iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
-    iff(tg.tags_smb = 0, false, true) as has_smb_tag,
-    iff(tg.tags_l1_voice_mail = 0, false, true) as has_l1_voice_mail_tag,
-    iff(tg.tags_cx_transfer_to_another_pod = 0, false, true) as has_cx_transfer_to_another_pod_tag,
+    iff(tg.tags_smb_pooled_scale >= 1, true, false) as has_smb_pooled_scale_tag,
+    iff(tg.tags_pooled_escale_tx_to_support >= 1, true, false) as has_pooled_scale_tx_to_support_tag,
+    iff(tg.tags_smb >= 1, true, false) as has_smb_tag,
+    iff(tg.tags_l1_voice_mail >= 1, true, false) as has_l1_voice_mail_tag,
+    iff(tg.tags_scheduled_call >= 1, true, false) as has_scheduled_call_tag,
+    iff(tg.tags_cx_transfer_to_another_pod >= 1, true, false) as has_cx_transfer_to_another_pod_tag,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
     tia.tag_jira_escalated_at as jira_escalated_at,
@@ -968,7 +1004,7 @@ select
     ewh.hrx_form_sla_breached_explain_what_happened,
     wwb.hrx_form_why_was_sla_breached,
 
-    fet.first_escalated_at,
+    iff(tg.tag_cx_escalated_to_external_teams > 0, fet.first_escalated_at, null) as first_escalated_at,
 
     pt.zd_profile_type,
     atg.admin_tag,

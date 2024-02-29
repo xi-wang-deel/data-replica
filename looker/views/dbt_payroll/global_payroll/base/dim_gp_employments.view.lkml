@@ -152,21 +152,6 @@ view: dim_gp_employments {
     sql: ${TABLE}."WAS_CREATED_VIA_MASS_UPLOAD" ;;
   }
 
-  dimension_group: first_cycle_generated_start {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."FIRST_CYCLE_GENERATED_START_DATE" ;;
-  }
-
   dimension: gp_contract_id {
     type: number
     sql: ${TABLE}."GP_CONTRACT_ID" ;;
@@ -257,22 +242,6 @@ view: dim_gp_employments {
     sql: ${TABLE}."BANK_DETAILS_COMPLETED_AT" ;;
   }
 
-
-  dimension_group: last_cycle_generated_start {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."LAST_CYCLE_GENERATED_START_DATE" ;;
-  }
-
   dimension_group: leaver_cycle_start {
     type: time
     timeframes: [
@@ -310,7 +279,7 @@ view: dim_gp_employments {
 
   dimension: is_onboarded {
     type: yesno
-    sql: coalesce(${contract_status} in ('in_progress', 'completed', 'scheduled'), false) ;;
+    sql: coalesce(${contract_status} in ('in_progress', 'completed', 'scheduled', 'onboarded'), false) ;;
   }
 
   dimension: is_late_onboarding {
@@ -368,6 +337,12 @@ view: dim_gp_employments {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."COMPLETION_DATE" ;;
+  }
+
+  dimension: is_employee_entity_transfer {
+    type: yesno
+    description: "Employees who have moved within entities in the same org"
+    sql: ${TABLE}.is_employee_entity_transfer ;;
   }
 
 

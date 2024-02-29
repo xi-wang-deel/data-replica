@@ -27,6 +27,9 @@ schedule_interval - This is the schedule interval to run the dag in cron syntax.
 channel - This is the channel ID where you want to send the alert. If you are still testing, use your slack ID. To get your slack ID, click on your profile in slack and copy Member ID as shown below. Be sure it is an eleven charecter long string starting with U. 
 ![Screenshot 2024-01-30 at 20 10 41](https://github.com/letsdeel/data/assets/151854478/5f8503fa-da29-406a-b847-7f5904e1a26d)
 
+Ensure that the channel you are sending to has Airflow app integrated. To check, click on channel name, click on integrations tab as shown below. Add Airflow if it is not already added. 
+![Screenshot 2024-02-21 at 17 40 31](https://github.com/letsdeel/data/assets/151854478/2ef3ddb1-96a5-49d8-a812-b491e97ccf86)
+
 
 message - The message to be sent to the channel. If you have a long or multiline message, you can write it as
 ```  
@@ -36,10 +39,14 @@ message - The message to be sent to the channel. If you have a long or multiline
     Everybody stay calm!
 
 ```
+If you need to mention a user in you message, write is as `<@UserID>` where UserID is the user's slack ID (Refer above to see how to get it)
 
 query_path - the query path of the query to be executed which we expect to be in the alert_queries folder. 
 
-## optional fields
+### optional fields
 We currently have one optional field in the config
 
 dbt_command - a dbt command to be run before the alert is executed.
+
+
+Once you merge your diff, go to [airflow UI](https://ff1f63a2-184a-4492-af7d-628733b5b544-vpce.c17.eu-west-1.airflow.amazonaws.com/home) and turn on the dag (You must turn on VPN and log in to AWS to access this). If you do not have access to airflow UI, ask for an account to be created for you in #ask-it channel, but in the meantime, ask reach out to Data Platform team to turn it on for you.

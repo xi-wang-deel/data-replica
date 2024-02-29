@@ -131,6 +131,22 @@ payroll event id
 ""
 {% enddocs %}
 
+{% docs int_payroll_events__payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs int_payroll_events__global_ledger_report_id %}
+Global Ledger report ID
+{% enddocs %}
+
+{% docs int_payroll_events__global_ledger_log_id %}
+Global Ledger Log ID
+{% enddocs %}
+
+{% docs int_payroll_events__has_gl_generation_error %}
+TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null
+{% enddocs %}
+
 # int_deel_master_country_teams
 
 {% docs int_deel_master_country_teams__deel_profile_id %}
@@ -184,3 +200,136 @@ Deel employee end date
 {% docs int_deel_master_country_teams__start_date %}
 Deel employee start date
 {% enddocs %}
+
+# int_g2n_reports
+
+{% docs int_g2n_reports__client_legal_entity_id %}
+Legal Entity ID
+{% enddocs %}
+
+{% docs int_g2n_reports__g2n_report_id %}
+Reference to G2NReport parent
+{% enddocs %}
+
+{% docs int_g2n_reports__icp_country_id %}
+ICP Country ID
+{% enddocs %}
+
+{% docs int_g2n_reports__payroll_event_external_id %}
+ID of payroll cycle
+{% enddocs %}
+
+{% docs int_g2n_reports__updater_id %}
+G2N updater ID
+{% enddocs %}
+
+{% docs int_g2n_reports__g2n_contracts_discrepancies %}
+number of contracts with discrepancy comparing with payroll client report
+{% enddocs %}
+
+{% docs int_g2n_reports__has_blocking_errors %}
+whether it encountered blocking errors during the G2N report generation
+{% enddocs %}
+
+{% docs int_g2n_reports__liabilities %}
+g2n liability value
+{% enddocs %}
+
+{% docs int_g2n_reports__net_salaries %}
+g2n net salary value
+{% enddocs %}
+
+{% docs int_g2n_reports__number_of_errors %}
+count the number of errors that occurred during the G2N report generation
+{% enddocs %}
+
+{% docs int_g2n_reports__number_of_validations %}
+count the number of validation items that occurred during the G2N report generation
+{% enddocs %}
+
+{% docs int_g2n_reports__employer_cost %}
+g2n total cost
+{% enddocs %}
+
+{% docs int_g2n_reports__g2n_total_employees %}
+number of contracts in g2n report 
+{% enddocs %}
+
+{% docs int_g2n_reports__total_paid_through_deel %}
+total value paid through deel
+{% enddocs %}
+
+{% docs int_g2n_reports__work_cycle_end %}
+payroll cycle end date
+{% enddocs %}
+
+{% docs int_g2n_reports__work_cycle_start %}
+payroll cycle start date
+{% enddocs %}
+
+{% docs int_g2n_reports__g2n_created_at %}
+creation date of the g2n validation record
+{% enddocs %}
+
+{% docs int_g2n_reports__g2n_deleted_at %}
+deleted timestamp for g2n report record
+{% enddocs %}
+
+{% docs int_g2n_reports__pay_date %}
+expected pay date from the calendar
+{% enddocs %}
+
+{% docs int_g2n_reports__g2n_updated_at %}
+last time when the g2n report record was updated
+{% enddocs %}
+
+# int_third_parties
+
+{% docs int_third_parties__external_method_id %}
+Payment method reference to payment service
+{% enddocs %}
+
+{% docs int_third_parties__legal_entity_id %}
+Entity ID with third party exception
+{% enddocs %}
+
+{% docs int_third_parties__third_party_id %}
+Third Party ID
+{% enddocs %}
+
+{% docs int_third_parties__default_payer %}
+""
+{% enddocs %}
+
+{% docs int_third_parties__remittance_cadence %}
+""
+{% enddocs %}
+
+{% docs int_third_parties__third_party_country %}
+Country of third party
+{% enddocs %}
+
+{% docs int_third_parties__third_party_label %}
+The client facing name of the third party
+{% enddocs %}
+
+{% docs int_third_parties__third_party_name %}
+Name of third party
+{% enddocs %}
+
+{% docs int_third_parties__third_party_type %}
+""
+{% enddocs %}
+
+{% docs int_third_parties__unique_key %}
+Table PK. It is the concat of third party id and entity id
+{% enddocs %}
+
+{% docs int_third_parties__created_at %}
+Creation date of the third party record
+{% enddocs %}
+
+{% docs int_third_parties__updated_at %}
+Last updated time for the third party record
+{% enddocs %}
+

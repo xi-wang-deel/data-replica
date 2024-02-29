@@ -55,6 +55,8 @@ final as (
         contracts.i9_sections_1_status,
         contracts.i9_sections_2_status,
         contracts.invited_employee_or_contractor_email,
+        contracts.hiring_objective,
+        contracts.hiring_objective_details,
         -- Numbers
         contracts.contract_po_number,
         contracts.created_date_category,
@@ -78,6 +80,7 @@ final as (
         contracts.has_misclassification_signal,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.is_paid_outside_of_deel,
+        contracts.is_hourly,
         -- Dates
         contracts.signed_completion_date,
         contracts.initial_effective_date,

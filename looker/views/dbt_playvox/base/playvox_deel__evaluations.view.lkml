@@ -63,6 +63,14 @@ view: playvox_deel__evaluations {
     description: "The user's name"
   }
 
+  dimension: user_status {
+    group_label: "Evaluations"
+    label: "Agent Status"
+    type: string
+    sql: ${TABLE}.user_status ;;
+    description: "The user's status in Playvox (Active or Inactive)"
+  }
+
   dimension: support_team_lead {
     group_label: "Evaluations"
     type: string
@@ -221,7 +229,7 @@ view: playvox_deel__evaluations {
     hidden: yes
     type: yesno
     sql: ${TABLE}.agent_cohort_flag ;;
-    description: "Agents official starting day after 3 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding          "
+    description: "Agents official starting day after 4 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding          "
   }
 
   dimension_group: agent_cohort_starting_flag {
@@ -237,7 +245,7 @@ view: playvox_deel__evaluations {
       year
     ]
     sql: ${TABLE}.agent_cohort_starting_flag ;;
-    description: "Agents official starting day after 3 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding"
+    description: "Agents official starting day after 4 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding"
   }
 
   dimension: evaluation_time {

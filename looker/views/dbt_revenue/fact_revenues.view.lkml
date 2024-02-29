@@ -249,12 +249,12 @@ view: revenues {
     sql: ${TABLE}."NEW_REVENUE_TYPE" ;;
   }
 
-  dimension: company_size_segment {
-    label: "Company Size"
+  dimension: account_csm_segment {
+    label: "Account CSM Segment"
     group_label: "Core Dimensions"
     type: string
-    sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
-    description: "Company Size segment based on the Organization."
+    sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
+    description: "Account CSM Segment based on the Organization."
   }
 
   dimension: deel_region {
@@ -303,8 +303,8 @@ view: revenues {
     }
 
     allowed_value: {
-      label: "Company Size"
-      value: "company_size"
+      label: "Account CSM Segment"
+      value: "account_csm_segment"
     }
 
     allowed_value: {
@@ -437,12 +437,29 @@ view: revenues {
       ${business_unit}
     {% elsif core_dimensions_parameter._parameter_value == 'revenue_type' %}
       ${new_revenue_type}
-    {% elsif core_dimensions_parameter._parameter_value == 'company_size' %}
-      ${company_size_segment}
+    {% elsif core_dimensions_parameter._parameter_value == 'account_csm_segment' %}
+      ${account_csm_segment}
     {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
       ${deel_region}
     {% else %}
       NULL
+    {% endif %}
+    ;;
+  }
+
+  dimension: filter_main_dimensions_only {
+    group_label: "Core Dimensions"
+    type:  yesno
+    description: "Used as a filter to only show specific values after the core_dimensions_parameter has been selected."
+    sql:
+    {% if core_dimensions_parameter._parameter_value == 'business_unit' %}
+      ${business_unit} in ('Contractor', 'EOR', 'Financial Services', 'Payroll', 'Mobility')
+    {% elsif core_dimensions_parameter._parameter_value == 'revenue_type' %}
+      ${new_revenue_type} in ('SaaS Subscription', 'FX', 'Payment Processing', 'Services', 'Client funds Interests')
+    {% elsif core_dimensions_parameter._parameter_value == 'account_csm_segment' %}
+      ${account_csm_segment} in ('SMB L2', 'SMB - Scale', 'MM L1', 'MM L2', 'SMB L1')
+    {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
+      true
     {% endif %}
     ;;
   }

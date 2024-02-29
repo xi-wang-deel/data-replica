@@ -35,6 +35,16 @@ gs_company as (
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
+onboarding_cancellation_milestone as ( -- CS uses milestones to captures success plan status changes as an activity
+    select
+        gs_company_id,
+        context_id as relationship_id,
+        activity_date as onboarding_cancelled_activity_date
+    from {{ ref('stg_gainsight_deel__activity_timeline') }}
+    where milestone_type_name = 'Onboarding Cancelled'
+    qualify row_number() over (partition by gs_company_id, context_id order by activity_date desc nulls last) = 1 -- utilize a qualify as this change of status can happen multiple times per success plan
+),
+
 call_to_action_latest as ( -- for each success plan get the latest non completed call to action i.e. objective
     select distinct
         success_plan_id,
@@ -55,10 +65,11 @@ final as (
         gs_user.user_email as owner_email,
         success_plan.success_plan_type_id,
         success_plan.gs_company_id,
-        gs_company.sf_account_id,
         gs_company.organization_id,
-        success_plan.status_id,
+        gs_company.sf_account_id,
         success_plan.entity_id,
+        success_plan.relationship_id,
+        success_plan.status_id,
 
         -- Strings
         success_plan.success_plan_name,
@@ -89,18 +100,23 @@ final as (
         success_plan.employees_onboarded_shield,
         success_plan.employees_onboarded_peo,
         success_plan.employees_onboarded_usp,
+        success_plan.days_onboarding_delay,
+
 
         -- Booleans
         success_plan.is_created,
         success_plan.is_open,
         success_plan.is_due,
         success_plan.is_overdue,
+        success_plan_status = 'Cancelled' as is_cancelled,
         success_plan.is_closed,
+        success_plan.is_onboarding_delayed,
 
         -- Timestamps
         success_plan.start_date,
         success_plan.due_date,
         success_plan.created_date,
+        iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date, -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
         success_plan.closed_date,
         success_plan.actual_go_live_date,
         success_plan.planned_go_live_date,
@@ -122,6 +138,8 @@ final as (
             on success_plan.gs_owner_id = gs_user.gs_user_id
         left join gs_company as gs_company
             on success_plan.gs_company_id = gs_company.gs_company_id
+        left join onboarding_cancellation_milestone as ocm
+            on success_plan.relationship_id = ocm.relationship_id
 )
 
 select *

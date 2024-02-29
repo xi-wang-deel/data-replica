@@ -24,6 +24,7 @@ select
     pending_status_duration_hours,
     new_status_duration_hours,
     partial_inbetween_solved_status_duration_hours,
+    open_status_duration_hours_before_first_escalation,
     -- metrics only for EX team
     ex_closed_status_duration_hours,
     ex_solved_status_duration_hours,

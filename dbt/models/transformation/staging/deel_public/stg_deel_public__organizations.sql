@@ -52,6 +52,8 @@ with final as (
         -- Timestamps
         max_eor_overdue_invoice_due_at,
         min_eor_overdue_invoice_due_at,
+        eor_early_invoice_enabled_at,
+        is_insights_enabled_updated_at as insights_enabled_at,
         createdat as created_at,
         updatedat as updated_at
     from {{ source('deel_public', 'organizations') }}

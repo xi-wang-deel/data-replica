@@ -9,7 +9,10 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
+include: "../views/dbt_revenue/base/*.view.lkml"
+include: "../views/dbt_revenue/refined/*.view.lkml"
 include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
+include: "../views/dbt_product/dim_public_files.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_client_payments/refined/+fact_payment_statement_fx_fees_comparisons.view.lkml"
 
@@ -50,6 +53,15 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_id} = ${organization.account_id} ;;
+  }
+
+  join: gp_order_forms {
+    from: dim_public_files
+    type: left_outer
+    fields: [gp_order_forms.created_date,gp_order_forms.created_month, gp_order_forms.process_type]
+    relationship: many_to_one
+    sql_on: ${revenues.organization_id} = ${gp_order_forms.organization_id} ;;
+    sql_where: ${gp_order_forms.process_type} = 'msa' ;;
   }
 
   join: partner_pricebook {
@@ -117,7 +129,7 @@ explore: revenues {
     from:  dim_country
     type: full_outer
     relationship: many_to_one
-    sql_on: ${revenue_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+    sql_on: ${dim_eor_contracts.eor_country_code} = ${employment_country.alpha_2} ;;
   }
 
   join: master_country_teams {
@@ -149,7 +161,7 @@ explore: revenues {
   }
 
   join: revenue_monthly_targets {
-    from:  revenue_summary
+    from:  revenue_summary_deprecated
     type: full_outer
     relationship: many_to_many
     sql_on: ${revenue_stream.revenue_stream} = ${revenue_monthly_targets.revenue_stream}  ;;
@@ -199,25 +211,9 @@ explore: revenues {
     fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name]
   }
 
-  join: revenue_eor_contracts {
-    from: fact_eor_contracts
-    fields: []
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${revenue_contracts.contract_id} = ${revenue_eor_contracts.contract_id} ;;
-  }
-
-  join: revenue_eors {
-    from: dim_eors
-    fields: [revenue_eors.eor_type]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${revenue_eor_contracts.eor_id} = ${revenue_eors.eor_id} ;;
-  }
-
   join: contracts {
     from: fact_contracts
-    fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
+    fields: [contracts.status, contracts.is_shielded, contracts.is_premium, contracts.contract_type, contracts.admin_dash_link]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
@@ -396,6 +392,21 @@ explore: eor_driver_tree {
     type: left_outer
     relationship: many_to_one
     sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
+  }
+}
+
+explore: revenue_summary {
+  view_label: "» Revenue Summary"
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_revenue/explore_revenue_summary.md"
+  fields: [ALL_FIELDS*,
+    -dim_revenue_stream.count
+    ]
+
+  join: dim_revenue_stream {
+    view_label: "Revenue Stream"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_summary.revenue_stream} = ${dim_revenue_stream.revenue_stream} ;;
   }
 }
 

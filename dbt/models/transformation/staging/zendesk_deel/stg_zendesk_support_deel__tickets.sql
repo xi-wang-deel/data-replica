@@ -37,10 +37,14 @@ with tickets as (
 tickets_tags as (
     select
         ticket_id,
-        iff(tag in ('phone_support_ticket'), 'phone_support_ticket', false) as tag
+        case
+            when tag in ('phone_support_ticket') then 'phone_support_ticket'
+            when tag in ('scheduled_call') then 'scheduled_call'
+            when tag in ('client_node_slack_ticket') then 'client_node_slack_ticket'
+        end as tag
 
     from {{ source('zendesk_support', 'ticket_tag') }}
-    where tag = 'phone_support_ticket'
+    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket')
 ),
 
 channel_mappings as (
@@ -198,6 +202,7 @@ final as (
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
         tic.custom_ai_sentiment as ai_sentiment,
         tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
+        iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,
@@ -209,6 +214,7 @@ final as (
         tic.custom_jira_active_ as is_custom_jira_active_,
         tic.custom_manager_involved as was_manager_involved,
         tic.custom_manager_reviewed as has_manager_reviewed,
+        tic.custom_is_this_a_long_process_ as is_this_a_long_process,
         case
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'potential_payroll_qa_error' then 'Yes'
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'no_potential_payroll_qa_error' then 'No'

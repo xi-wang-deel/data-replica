@@ -19,7 +19,8 @@ select
     payout_package_id,
     method_uuid,
     method_chain_id,
-    assignee_user_id,
+    treasury_id,
+    assignee_per_country_user_id,
 
     -- Strings
     manual_psp,
@@ -55,6 +56,7 @@ select
     is_payment_retried,
     is_payment_executed_via_api,
     is_package_executed_via_api,
+    is_debit_confirmed,
 
     -- Dates
     payroll_cycle_start,
@@ -73,6 +75,7 @@ select
     request_first_retried_at,
     request_last_retried_at,
     execution_date,
+    debit_confirmed_at,
 
     -- JSON
     psp_request_payload,

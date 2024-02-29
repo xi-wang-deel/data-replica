@@ -20,12 +20,15 @@ final as (
         cols.unique_key,
         cols.query_id,
         cols.user_name,
+        cols.user_name_raw,
+        cols.user_email,
         cols.query_start_time,
         cols.reference,
         cols.db,
         cols.table_schema,
         cols.table_name,
         cols.column_name,
+        cols.is_looker_query,
         cols.is_sensitive
     from {{ ref('int_snowflake_column_usage') }} as cols
         inner join table_spine as ts

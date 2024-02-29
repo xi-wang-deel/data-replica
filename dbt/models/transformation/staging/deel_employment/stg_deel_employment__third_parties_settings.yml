@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__third_parties_settings
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Staging model storing entity ids with exception of third parties
+
+    columns:
+      - name: third_party_setting_id
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__third_party_setting_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__legal_entity_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__third_party_id") }}
+
+      - name: default_payer
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__default_payer") }}
+
+      - name: remittance_cadence
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__remittance_cadence") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__updated_at") }}

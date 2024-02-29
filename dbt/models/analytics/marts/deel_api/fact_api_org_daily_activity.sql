@@ -14,7 +14,6 @@ with ingest as (
         *,
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
-        regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
         count(distinct case when resource = 'gp' then worker_id end)
             over (partition by activity_month, organization_id)
             as count_monthly_distinct_gp_worker_id,
@@ -35,6 +34,12 @@ final as (
         activity_month,
         organization_id,
         resource,
+        api_version,
+
+        --count worker id
+        count_monthly_distinct_worker_id,
+        count_monthly_distinct_gp_worker_id,
+
         count(iff(method = 'post', request_id, null)) as count_post,
         count(iff(method = 'patch', request_id, null)) as count_patch,
         count(iff(method = 'delete', request_id, null)) as count_delete,
@@ -46,9 +51,6 @@ final as (
         sum(count_get) over (partition by activity_month, organization_id) as org_monthly_get_counts,
         iff(org_monthly_write_counts >= 1 or org_monthly_get_counts >= 4, true, false) as is_org_monthly_active,
 
-        --count worker id
-        count_monthly_distinct_worker_id,
-        count_monthly_distinct_gp_worker_id,
 
         --GP api specific
         sum(case when resource = 'gp' then count_post + count_patch + count_delete + count_put end)
@@ -67,13 +69,14 @@ final as (
 
     from ingest
 
-    group by 1, 2, 3, 4, 13, 14
+    {{ dbt_utils.group_by(7) }}
 )
 
 select
     activity_date,
     organization_id,
     resource,
+    api_version,
     count_post,
     count_patch,
     count_delete,

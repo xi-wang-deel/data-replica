@@ -400,18 +400,6 @@ models:
           description: timestamp for group creation
         - name: url
           description: detail
-    - name: zendesk_support_deel__groups_members
-      description: "Group member table from zendesk support"
-      columns:
-        - name: group_member_id
-          description: PK
-          tests:
-            - unique
-            - not_null
-        - name: group_id
-          description: link to groups table
-        - name: user_id
-          description: link to users table
     - name: zendesk_support_deel__satisfaction_rating
       description: |
         Tickets ratings table from zendesk support
@@ -464,20 +452,7 @@ models:
         - name: ex_new_status_duration_hours
           description: Calculates how many hours the ticket was in "new" status for EX team
 
-    - name: zendesk_support_deel__organizations_members
-      description: "Table to map every user with their organization"
-      columns:
-        - name: organization_member_id
-          description: PK
-          tests:
-            - unique
-            - not_null
 
-        - name: user_id
-          description: Link to users table
-
-        - name: organization_id
-          description: Link to organizations table
     - name: zendesk_support_deel__jira_links
       description:  |
         Table to join ZD tickets with escalated JIRA issues

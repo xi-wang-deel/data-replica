@@ -14,14 +14,16 @@ with payment_request_parts as (
         external_id,
         method_uuid,
         method_chain_id,
-        assignee_user_id,
         automation_status,
         automation_result_message,
         automation_result_name,
         automation_result_reason,
         automation_result,
         execution_date,
-        initiated_at
+        initiated_at,
+        is_debit_confirmed,
+        debit_confirmation_data['treasuryId'] as treasury_id,
+        debit_confirmation_data['debitConfirmedAt'] as debit_confirmed_at
     from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
     -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by payment_request_id order by updated_at desc) = 1
@@ -70,6 +72,14 @@ deel_employment_payout_package as (
         payout_package_id,
         payroll_event_id
     from {{ ref('stg_deel_employment__payout_packages') }}
+),
+
+most_recent_assignee_per_country_from_assignment_rules as (
+    select
+        country,
+        max_by(assignee_user_id, created_at) as assignee_per_country_user_id
+    from {{ ref('stg_deel_payments_admin__assignment_rules') }}
+    group by all
 )
 
 select
@@ -84,8 +94,9 @@ select
     prs.payout_package_id,
     prp.method_uuid,
     prp.method_chain_id,
-    prp.assignee_user_id,
     epp.payroll_event_id,
+    prp.treasury_id,
+    apc.assignee_per_country_user_id,
 
     -- Strings
     prs.manual_psp,
@@ -121,6 +132,7 @@ select
     (prr.payment_request_id is not null) as is_payment_retried,
     (coalesce(prs.external_id, prp.external_id) is not null) as is_payment_executed_via_api,
     (prp.external_id is not null) as is_package_executed_via_api,
+    prp.is_debit_confirmed,
 
     -- Dates
     prs.payroll_cycle_start,
@@ -139,6 +151,7 @@ select
     prr.request_first_retried_at,
     prr.request_last_retried_at,
     prp.execution_date,
+    prp.debit_confirmed_at,
 
     -- JSON
     prs.psp_request_payload,
@@ -159,3 +172,5 @@ from {{ ref('base_deel_payments_admin__payment_requests') }} as prs
         on prs.request_id = prr.payment_request_id
     left join deel_employment_payout_package as epp
         on pp.reference = epp.payout_package_id
+    left join most_recent_assignee_per_country_from_assignment_rules as apc
+        on prs.employment_country = apc.country

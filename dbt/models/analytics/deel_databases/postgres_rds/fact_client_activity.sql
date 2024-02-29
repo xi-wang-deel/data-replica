@@ -1,3 +1,5 @@
+--fact_client_activity.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -17,7 +19,13 @@ with contract_flags as (
 active_client_contracts as (
     select
         aca.date,
-        aca.client_profile_id as client_id,
+        --gp contracts don't have the client_id filled where the invoices has, so we are adding a 1 here just to make the joins work
+        --and we'll be able to bring the info regarding gp contract counts
+        case
+            when aca.contract_type_main = 'gp'
+                then 1
+            else aca.client_profile_id
+        end as client_id,
         aca.organization_id,
         -- General contracts count
         count(aca.contract_id) as count_total_contracts_active,
@@ -90,7 +98,12 @@ active_client_contracts as (
 
         -- Direct employee contracts
         count(case when aca.contract_type_main = 'hris' then aca.contract_oid end) as count_direct_employee_contracts_active,
-        count(case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active
+        count(case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active,
+        count(
+            case
+                when aca.contract_type_main = 'gp' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
+            end
+        ) as count_gp_contracts_active_new
 
     from
         {{ ref('int_all_contracts_activity') }} as aca
@@ -123,7 +136,13 @@ active_shield_msas as (
 client_invoices_issued_at as (
     select
         date_trunc('day', issued_at) as date,
-        client_profile_id as client_id,
+        --gp contracts don't have the client_id filled where the invoices has, so we are adding a 1 here to all gp invoices
+        --so we'll be able to bring the info regarding gp contract counts
+        case
+            when type in ('GLOBAL_PAYROLL_FEES', 'GP_FUNDING_STATEMENT', 'GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+                then 1
+            else client_profile_id
+        end as client_id,
         organization_id,
         count(*) as count_total_invoices_issued_at,
         sum(case when status in ('processing', 'paid') then 1 else 0 end) as count_total_invoices_issued_at_paid_processing,
@@ -137,7 +156,13 @@ client_invoices_issued_at as (
 client_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
-        client_profile_id as client_id,
+        --gp contracts don't have the client_id filled where the invoices has, so we are adding a 1 here to all gp invoices
+        --so we'll be able to bring the info regarding gp contract counts
+        case
+            when type in ('GLOBAL_PAYROLL_FEES', 'GP_FUNDING_STATEMENT', 'GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+                then 1
+            else client_profile_id
+        end as client_id,
         organization_id,
         count(*) as count_total_invoices_paid_at,
         sum(case
@@ -255,7 +280,8 @@ first_full_outer as (
         coalesce(acc.count_eor_contracts_active_new, 0) as count_eor_contracts_active_new,
         coalesce(acc.count_contractor_contracts_active_new, 0) as count_contractor_contracts_active_new,
         coalesce(acc.count_active_shielded_contracts_new, 0) as count_active_shielded_contracts_new,
-        coalesce(acc.count_active_premium_contracts_new, 0) as count_active_premium_contracts_new
+        coalesce(acc.count_active_premium_contracts_new, 0) as count_active_premium_contracts_new,
+        coalesce(acc.count_gp_contracts_active_new, 0) as count_gp_contracts_active_new
 
     from
         active_client_contracts as acc
@@ -313,6 +339,7 @@ select
     ffo.count_contractor_contracts_active_new,
     ffo.count_active_shielded_contracts_new,
     ffo.count_active_premium_contracts_new,
+    ffo.count_gp_contracts_active_new,
     -- Invoices
     coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,

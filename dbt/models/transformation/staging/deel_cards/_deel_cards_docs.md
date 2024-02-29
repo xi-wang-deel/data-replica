@@ -201,6 +201,10 @@ External merchant id reference provided by the card provider
 Terminal id (from NIUM transaction)
 {% enddocs %}
 
+{% docs stg_deel_cards__transactions__card_issuer_id %}
+For card transactions, identify if issuer is NIUM (1) or airwallex (2)
+{% enddocs %}
+
 {% docs stg_deel_cards__transactions__transaction_currency %}
 Currency which the transaction was made
 {% enddocs %}

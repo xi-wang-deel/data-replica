@@ -14,8 +14,11 @@ with final as (
         profile_document_submissions_id,
         profile_id,
         file_id,
-        created_at,
-        profile_type
+        file_created_at,
+        profile_created_at,
+        profile_type,
+        requested_at,
+        file_type
     from {{ ref('int_profile_document_submissions') }}
 )
 

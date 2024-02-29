@@ -64,14 +64,6 @@ models:
         description:
           Start date of employee's first payroll cycle with leaver label
 
-      - name: first_cycle_generated_start_date
-        description:
-          Start date of employee's first payroll cycle at deel
-
-      - name: last_cycle_generated_start_date
-        description:
-          Start date of employee's last generated payroll cycle at deel, including one-off payments after termination
-
       - name: completion_date
         description:
           End date of GP employee's contract
@@ -236,37 +228,55 @@ models:
       
       Table storing active global payroll contracts in day granularity.
     columns:
-      - name: _surrogate_key
+      - name: unique_key
         description: Surrogate key generated with the fields "activity_date" and "contract_oid"
         tests:
           - not_null
           - unique
 
-      - name: activity_date
-        description: Date of active GP contracts in the format 'YYYY-MM-DD'
-
-      - name: employment_id
-        description: Employment ID of the contract
-
       - name: contract_oid
-        description: Contract OID
-
-      - name: payroll_legal_entity_id
-        description: Entity ID of the contract
-        tests:
-          - not_null
+        description: |
+          {{ doc("fact_gp_employments_activity__contract_oid") }}
 
       - name: contractor_profile_id
-        description: FK ID for profile models. It is the ID of the GP contractor in profile models
+        description: |
+          {{ doc("fact_gp_employments_activity__contractor_profile_id") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("fact_gp_employments_activity__employment_id") }}
 
       - name: gp_contract_id
-        description: GP contract ID
+        description: |
+          {{ doc("fact_gp_employments_activity__gp_contract_id") }}
 
       - name: organization_id
-        description: Client ID
+        description: |
+          {{ doc("fact_gp_employments_activity__organization_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_gp_employments_activity__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_gp_employments_activity__payroll_legal_entity_id") }}
+
+      - name: is_parallel_payroll
+        description: |
+          {{ doc("fact_gp_employments_activity__is_parallel_payroll") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_gp_employments_activity__payroll_event_type") }}
+
+      - name: activity_date
+        description: |
+          {{ doc("fact_gp_employments_activity__activity_date") }}
 
       - name: start_effective_date
-        description: GP Employees` start date
+        description: |
+          {{ doc("fact_gp_employments_activity__start_effective_date") }}
 
   - name: fact_gp_offcycle_payroll_requests
     description: |
@@ -418,6 +428,10 @@ models:
         description: |
           Time when legal entity enabled GP customer deliverables
 
+      - name: count_active_gp_contracts
+        description: |
+          Number of active GP contracts
+
   - name: dim_gp_smoke_test_logs
     description: |
       Data Owner: Elijah Evans, Payroll Analytics
@@ -506,11 +520,22 @@ models:
     description:  |
         Data Owner: Joao Ducatti, Payroll
         Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+        Dev Owner: GP experience
         
         Dim model with information from general ledger templates created by entities
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_gp_general_ledger__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: gp_gl_report_id
+        description: |
+          {{ doc("dim_gp_general_ledger__gp_gl_report_id") }}
+
       - name: gp_gl_template_id
         description: |
           {{ doc("dim_gp_general_ledger__gp_gl_template_id") }}

@@ -21,7 +21,13 @@ view: fact_accounting_integrations_daily_activity {
 #{
 
   set: detail {
-    fields: [
+    fields: [activity_date,
+      integration_id,
+      organization_id,
+      integration_name,
+      integration_category,
+      is_auto_sync_enabled,
+      is_synced_within_first_week_since_created
     ]
   }
 
@@ -165,6 +171,7 @@ view: fact_accounting_integrations_daily_activity {
     type: count_distinct
     sql: ${organization_id} ;;
     description: "count distinct organizations"
+    drill_fields: [detail*]
   }
 
 
@@ -173,6 +180,7 @@ view: fact_accounting_integrations_daily_activity {
     filters: [is_auto_sync_enabled: "yes"]
     sql: ${organization_id} ;;
     description: "count distinct organizations with auto sync enabled"
+    drill_fields: [detail*]
   }
 
   measure: count_synced_within_first_week_organization {
@@ -180,6 +188,7 @@ view: fact_accounting_integrations_daily_activity {
     filters: [is_synced_within_first_week_since_created: "yes"]
     sql: ${organization_id} ;;
     description: "count of organizations that was synced an invoice within first week since it was created"
+    drill_fields: [detail*]
   }
 
   measure: pct_organization_synced_within_first_week_organization {
@@ -187,6 +196,7 @@ view: fact_accounting_integrations_daily_activity {
     sql: div0(${count_synced_within_first_week_organization},${count_organization}) ;;
     description: "Percentage of organization synced within first week of connection"
     value_format_name: "percent_1"
+    drill_fields: [detail*]
   }
 
   measure: count_enabled_auto_sync_and_synced_within_first_week_organization {
@@ -194,6 +204,7 @@ view: fact_accounting_integrations_daily_activity {
     filters: [is_synced_within_first_week_since_created: "yes", is_auto_sync_enabled: "yes"]
     sql: ${organization_id} ;;
     description: "count of organizations that was synced an invoice within first week since it was created and enabled auto sync"
+    drill_fields: [detail*]
   }
 
 #}

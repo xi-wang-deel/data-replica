@@ -62,6 +62,12 @@ view: fact_profile_events {
     sql: ${TABLE}."TYPE" ;;
   }
 
+  dimension: deletion_type {
+    type: string
+    description: "the way the contractor account was deleted, by the user or by admin"
+    sql: ${TABLE}."DELETION_TYPE" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [

@@ -15,6 +15,9 @@ models:
         description: '{{ doc("stg_deel_integrations__resources__resource_uuid") }}'
 
       - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
+
+      - name: old_integration_id
         description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
 
       - name: organization_id
@@ -31,6 +34,9 @@ models:
 
       - name: sync_resource_type
         description: '{{ doc("stg_deel_accounting__bills__sync_resource_type") }}'
+
+      - name: error_message
+        description: '{{ doc("stg_deel_hr__resources__error_message") }}'
 
       - name: is_synced
         description: '{{ doc("stg_deel_accounting__resources__is_synced") }}'

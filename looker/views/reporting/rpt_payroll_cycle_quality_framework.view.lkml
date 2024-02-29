@@ -23,6 +23,31 @@ view: rpt_payroll_cycle_quality_framework {
 
   set: detail {
     fields: [
+      payroll_event_id,
+      payroll_legal_entity_id,
+      cycle_start_date,
+      cycle_end_date,
+      cycle_quality,
+      key_driver,
+      payroll_submitted_status,
+      prm_uploaded_status,
+      payroll_published_status,
+      payroll_approval_status,
+      was_cycle_ontime,
+      g2n_status,
+      rejection_status,
+      payment_status,
+      accuracy_status,
+      customer_contact_topic,
+      was_rejected,
+      is_single_g2n_upload,
+      was_payment_ontime,
+      was_cycle_accurate,
+      has_customer_contact,
+      count_payslips,
+      count_payslips_published_on_time,
+      count_g2n,
+      total_employees
     ]
   }
 
@@ -78,6 +103,23 @@ view: rpt_payroll_cycle_quality_framework {
     description: "End date of payroll cycle"
   }
 
+
+  dimension_group: payment_timestamp {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    sql: ${TABLE}.payment_date_1 ;;
+    description: "The date employees in the payroll cycle got paid"
+  }
+
   dimension: was_cycle_accurate {
     type: yesno
     sql: ${TABLE}."WAS_CYCLE_ACCURATE" ;;
@@ -106,9 +148,8 @@ view: rpt_payroll_cycle_quality_framework {
 
   dimension: was_cycle_ontime {
     type: yesno
-    sql: ${TABLE}."WAS_CYCLE_ONTIME" ;;
+    sql: ${TABLE}.was_cycle_ontime ;;
     description: "Boolean field indicates whether the payroll cycle only was ontime"
-
   }
 
   dimension: is_single_g2n_upload {
@@ -122,6 +163,60 @@ view: rpt_payroll_cycle_quality_framework {
     type: string
     sql: ${TABLE}.key_driver ;;
     description: "Concatenation of reasons why the payroll cycle was imperfect"
+  }
+
+  dimension: cycle_quality {
+    type: string
+    sql: ${TABLE}.cycle_quality ;;
+    description: "Categorize each cycles into their quality segment"
+  }
+
+  dimension: payment_status {
+    type: string
+    sql: ${TABLE}.payment_status ;;
+    description: "Status of the cycle's payment"
+  }
+
+  dimension: was_cycle_perfect {
+    type: string
+    sql: ${TABLE}.was_cycle_perfect ;;
+    description: "Boolean field indicates whether the payroll cycle was perfect with logic from dbt model"
+  }
+
+  dimension: has_payment_calendar {
+    type: yesno
+    sql: ${TABLE}.has_payment_calendar ;;
+    description: "Boolean field indicates whether the payroll cycle has payment calendar configured"
+  }
+
+  dimension: was_payment_ontime {
+    type: yesno
+    sql: ${TABLE}.was_payment_ontime ;;
+    description: "Boolean field indicates whether the payroll cycle paid employees ontime"
+  }
+
+  dimension: payroll_submitted_status {
+    type: string
+    sql: ${TABLE}.payroll_submitted_status ;;
+    description: "The status of client submitting their payroll, this is the first step in payroll processing flow"
+  }
+
+  dimension: prm_uploaded_status {
+    type: string
+    sql: ${TABLE}.prm_uploaded_status ;;
+    description: "The status of prm uploading payroll, this is the second step in payroll processing flow"
+  }
+
+  dimension: payroll_published_status {
+    type: string
+    sql: ${TABLE}.payroll_published_status ;;
+    description: "The status of payroll publishing, this is the third step in payroll processing flow"
+  }
+
+  dimension: payroll_approval_status {
+    type: string
+    sql: ${TABLE}.payroll_approval_status ;;
+    description: "The status of payroll approval, this is the fourth step in payroll processing flow"
   }
 
   dimension: ontime_status {
@@ -142,22 +237,16 @@ view: rpt_payroll_cycle_quality_framework {
     description: "The rejection status of a payroll cycle"
   }
 
-  dimension: rejection_status {
-    type: string
-    sql: ${TABLE}.REJECTION_STATUS ;;
-    description: "The rejection status of a payroll cycle"
-  }
-
   dimension: customer_contact_topic {
     type: string
     sql: ${TABLE}.customer_contact_topic ;;
-    description: ""
+    description: "Custom domain of the Zendesk ticket"
   }
 
   dimension: contacted_root_cause {
     type: string
     sql: ${TABLE}.contacted_root_cause ;;
-    description: ""
+    description: "Last chatload root cause of the cycle's Zendesk tickets"
   }
 
   dimension: was_perfect_cycle {
@@ -168,7 +257,14 @@ view: rpt_payroll_cycle_quality_framework {
         and ${was_cycle_ontime} = true
         and ${was_rejected} = false
         and ${is_single_g2n_upload} = true
+        and ${was_payment_ontime} = true
         and ${has_customer_contact} = false, true, false);;
+  }
+
+  dimension: rejection_status {
+    type: string
+    sql: ${TABLE}.rejection_status ;;
+    description: "The rejection status of a payroll cycle"
   }
 
   dimension: qa_type {
@@ -183,6 +279,13 @@ view: rpt_payroll_cycle_quality_framework {
     description: "Flag/alerts of the QA"
   }
 
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}.experience_type ;;
+    description: "Experience type of the payroll cycle, e.g. GP, PEO, EOR."
+  }
+
+
 
 #}
 
@@ -192,9 +295,10 @@ view: rpt_payroll_cycle_quality_framework {
 
 #{
 
-  measure: count {
+  measure: count_payroll_cycles {
     hidden: no
-    type: count
+    type: count_distinct
+    sql:  ${TABLE}.payroll_event_id;;
     drill_fields: [detail*]
   }
 
@@ -224,6 +328,13 @@ view: rpt_payroll_cycle_quality_framework {
     sql: ${TABLE}.total_payroll_packages ;;
     group_label: "Payroll Quality Metrics"
     description: ""
+  }
+
+  measure: total_employees {
+    type: sum
+    sql: ${TABLE}.g2n_total_employees ;;
+    group_label: "Payroll Quality Metrics"
+    description: "Active employees in each payroll cycle"
   }
 
   measure: count_corrected_payroll_packages {

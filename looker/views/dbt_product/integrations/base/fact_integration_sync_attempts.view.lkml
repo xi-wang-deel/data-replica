@@ -21,7 +21,14 @@ view: fact_integration_sync_attempts {
 #{
 
   set: detail {
-    fields: [
+    fields: [sync_attempt_id,
+      integration_id,
+      organization_id,
+      integration_name,
+      integration_category,
+      sync_resource_type,
+      is_synced,
+      is_error
     ]
   }
 
@@ -77,6 +84,12 @@ view: fact_integration_sync_attempts {
     description: "The type of resource associated with sync attempt e.g. `bill`"
   }
 
+  dimension: error_message {
+    type: string
+    sql: ${TABLE}.error_message ;;
+    description: "The error message for the sync attempt failed."
+  }
+
   dimension: is_synced {
     type: yesno
     sql: ${TABLE}.is_synced ;;
@@ -130,12 +143,14 @@ view: fact_integration_sync_attempts {
   measure: count_sync_attempts {
     type: count
     description: "Count number of sync attempts"
+    drill_fields: [detail*]
   }
 
   measure: count_sync_errors {
     type: count
     description: "Count number of sync errors"
     filters: [is_error: "yes"]
+    drill_fields: [detail*]
   }
 
   measure: number_of_integrations_with_sync_attempts {
@@ -143,6 +158,7 @@ view: fact_integration_sync_attempts {
     description: "count unique integrations sync attempts"
     type: count_distinct
     sql: ${integration_id};;
+    drill_fields: [detail*]
   }
 
   measure: number_of_integrations_synced {
@@ -151,6 +167,7 @@ view: fact_integration_sync_attempts {
     description: "count unique integrations with succesful syncs"
     filters: [is_error: "no"]
     sql: ${integration_id};;
+    drill_fields: [detail*]
   }
 
   measure: number_of_integrations_with_sync_errors {
@@ -159,6 +176,7 @@ view: fact_integration_sync_attempts {
     description: "count unique integrations with sync errors"
     filters: [is_error: "yes"]
     sql: ${integration_id};;
+    drill_fields: [detail*]
   }
 
   measure: count_orgs_with_sync_attempts {
@@ -166,6 +184,7 @@ view: fact_integration_sync_attempts {
     type: count_distinct
     description: "count unique organizations with sync attempts"
     sql: ${organization_id};;
+    drill_fields: [detail*]
   }
 
   measure: count_orgs_with_succesful_sync {
@@ -174,6 +193,7 @@ view: fact_integration_sync_attempts {
     description: "count unique organizations with successful syncs"
     filters: [is_error: "no"]
     sql: ${organization_id};;
+    drill_fields: [detail*]
   }
 
   measure: count_orgs_with_sync_errors {
@@ -182,6 +202,7 @@ view: fact_integration_sync_attempts {
     description: "count unique organizations with sync errors"
     filters: [is_error: "yes"]
     sql: ${organization_id};;
+    drill_fields: [detail*]
   }
 
   measure: avg_error_per_integration {
@@ -190,6 +211,7 @@ view: fact_integration_sync_attempts {
     description: "Number of sync errors per integrations with sync attempts"
     value_format_name: "decimal_2"
     sql: ${count_sync_errors}/${number_of_integrations_with_sync_attempts};;
+    drill_fields: [detail*]
   }
 
   measure: avg_error_per_successful_integration {
@@ -198,6 +220,7 @@ view: fact_integration_sync_attempts {
     description: "Number of sync errors per successful integrations"
     value_format_name: "decimal_2"
     sql: ${count_sync_errors}/${number_of_integrations_synced};;
+    drill_fields: [detail*]
   }
 
 

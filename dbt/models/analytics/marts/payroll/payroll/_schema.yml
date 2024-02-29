@@ -325,6 +325,62 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__payroll_event_created_at") }}
 
+      - name: g2n_created_at
+        description: |
+          {{ doc("fact_payroll_cycles__g2n_created_at") }}
+
+      - name: g2n_updated_at
+        description: |
+          {{ doc("fact_payroll_cycles__g2n_updated_at") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("fact_payroll_cycles__employer_cost") }}
+
+      - name: liabilities
+        description: |
+          {{ doc("fact_payroll_cycles__liabilities") }}
+
+      - name: net_salaries
+        description: |
+          {{ doc("fact_payroll_cycles__net_salaries") }}
+
+      - name: g2n_total_employees
+        description: |
+          {{ doc("fact_payroll_cycles__g2n_total_employees") }}
+
+      - name: g2n_contracts_discrepancies
+        description: |  
+          {{ doc("fact_payroll_cycles__g2n_contracts_discrepancies") }}
+
+      - name: count_client_report_contracts
+        description: |  
+          {{ doc("fact_payroll_cycles__count_client_report_contracts") }}
+
+      - name: has_gl_generation_error
+        description: |  
+          {{ doc("fact_payroll_cycles__has_gl_generation_error") }}
+
+      - name: payroll_current_version
+        description: |  
+          {{ doc("fact_payroll_cycles__payroll_current_version") }}
+
+      - name: gl_log_type
+        description: |  
+          {{ doc("fact_payroll_cycles__gl_log_type") }}
+
+      - name: global_ledger_report_id
+        description: |  
+          {{ doc("fact_payroll_cycles__global_ledger_report_id") }}          
+
+      - name: global_ledger_log_id
+        description: |  
+          {{ doc("fact_payroll_cycles__global_ledger_log_id") }}
+
+      - name: is_gpgl_report_uploaded
+        description: |  
+          {{ doc("fact_payroll_cycles__is_gpgl_report_uploaded") }}
+
   - name: payroll_packages
     description:  |
         Data Owner: Joao Ducatti, Payroll
@@ -465,9 +521,7 @@ models:
   - name: gross_to_net_payroll_report_items
     description: |
       Data Owner: Joao Ducatti, Payroll Data
-      
       Slack Channel ID: C05BGTUMZ9Q
-
       DEV Owner: Core Payroll
 
       This model is for surfacing the Gross to Net Payroll Report Items in the Analytics database.
@@ -481,20 +535,95 @@ models:
 
   - name: gross_to_net_payroll_reports
     description: |
-      Data Owner: Joao Ducatti, Payroll Data
-      
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: Core Payroll
-
-      This model is for surfacing the Gross to Net Payroll Report data in the Analytics database.
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Analytics model with g2n report data
 
     columns:
-      - name: g2n_report_id
-        description: 'Unique key for each row'
-        tests:
-          - unique
-          - not_null
+        - name: g2n_report_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_report_id") }}
+          tests:
+            - not_null
+            - unique
+
+        - name: client_legal_entity_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__client_legal_entity_id") }}
+
+        - name: icp_country_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__icp_country_id") }}
+
+        - name: payroll_event_external_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__payroll_event_external_id") }}
+
+        - name: updater_id
+          description: |
+            {{ doc("gross_to_net_payroll_reports__updater_id") }}
+
+        - name: g2n_contracts_discrepancies
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_contracts_discrepancies") }}
+
+        - name: has_blocking_errors
+          description: |
+            {{ doc("gross_to_net_payroll_reports__has_blocking_errors") }}
+
+        - name: liabilities
+          description: |
+            {{ doc("gross_to_net_payroll_reports__liabilities") }}
+
+        - name: net_salaries
+          description: |
+            {{ doc("gross_to_net_payroll_reports__net_salaries") }}
+
+        - name: number_of_errors
+          description: |
+            {{ doc("gross_to_net_payroll_reports__number_of_errors") }}
+
+        - name: number_of_validations
+          description: |
+            {{ doc("gross_to_net_payroll_reports__number_of_validations") }}
+
+        - name: employer_cost
+          description: |
+            {{ doc("gross_to_net_payroll_reports__employer_cost") }}
+
+        - name: g2n_total_employees
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_total_employees") }}
+
+        - name: total_paid_through_deel
+          description: |
+            {{ doc("gross_to_net_payroll_reports__total_paid_through_deel") }}
+
+        - name: work_cycle_end
+          description: |
+            {{ doc("gross_to_net_payroll_reports__work_cycle_end") }}
+
+        - name: work_cycle_start
+          description: |
+            {{ doc("gross_to_net_payroll_reports__work_cycle_start") }}
+
+        - name: g2n_created_at
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_created_at") }}
+
+        - name: g2n_deleted_at
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_deleted_at") }}
+
+        - name: pay_date
+          description: |
+            {{ doc("gross_to_net_payroll_reports__pay_date") }}
+
+        - name: g2n_updated_at
+          description: |
+            {{ doc("gross_to_net_payroll_reports__g2n_updated_at") }}
 
   - name: fact_payslips
     description: |
@@ -1168,6 +1297,10 @@ models:
       - name: completed_by_name
         description: |
           {{ doc("fact_pcc_tasks__completed_by_name") }}
+      
+      - name: completed_by_email
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_email") }}
 
       - name: completed_by_title
         description: |
@@ -1220,6 +1353,10 @@ models:
       - name: task_completed_at
         description: |
           {{ doc("fact_pcc_tasks__task_completed_at") }}
+
+      - name: action_source
+        description: |
+          {{ doc("fact_pcc_tasks__action_source") }}
 
       - name: task_created_at
         description: |
@@ -1297,3 +1434,134 @@ models:
       - name: start_date
         description: |
           {{ doc("dim_master_country_teams__start_date") }}
+
+  - name: fact_employee_payroll_taxes
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This fact table stores tax paid and tax adjustments by contract by payroll cycle.  
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_employee_payroll_taxes__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: adjusted_payroll_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__adjusted_payroll_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_employee_payroll_taxes__contract_oid") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__payroll_legal_entity_id") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("fact_employee_payroll_taxes__employee_name") }}
+
+      - name: gross_wages
+        description: |
+          {{ doc("fact_employee_payroll_taxes__gross_wages") }}
+
+      - name: subject_wages_without_limit
+        description: |
+          {{ doc("fact_employee_payroll_taxes__subject_wages_without_limit") }}
+
+      - name: tax_amount
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_amount") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_code") }}
+
+      - name: tax_name
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_name") }}
+
+      - name: tax_type
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_type") }}
+
+      - name: taxable_wages
+        description: |
+          {{ doc("fact_employee_payroll_taxes__taxable_wages") }}
+
+      - name: tax_created_at
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_created_at") }}
+
+      - name: tax_updated_at
+        description: |
+          {{ doc("fact_employee_payroll_taxes__tax_updated_at") }}
+
+  - name: dim_third_parties
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Dim model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
+    
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_third_parties__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: external_method_id
+        description: |
+          {{ doc("dim_third_parties__external_method_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("dim_third_parties__legal_entity_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("dim_third_parties__third_party_id") }}
+
+      - name: default_payer
+        description: |
+          {{ doc("dim_third_parties__default_payer") }}
+
+      - name: remittance_cadence
+        description: |
+          {{ doc("dim_third_parties__remittance_cadence") }}
+
+      - name: third_party_country
+        description: |
+          {{ doc("dim_third_parties__third_party_country") }}
+
+      - name: third_party_label
+        description: |
+          {{ doc("dim_third_parties__third_party_label") }}
+
+      - name: third_party_name
+        description: |
+          {{ doc("dim_third_parties__third_party_name") }}
+
+      - name: third_party_type
+        description: |
+          {{ doc("dim_third_parties__third_party_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_third_parties__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_third_parties__updated_at") }}

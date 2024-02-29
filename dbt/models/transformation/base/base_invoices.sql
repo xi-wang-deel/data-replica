@@ -127,13 +127,36 @@ most_recent_active_organization_payment_terms as (
     qualify row_number() over (partition by organization_payment_terms_id order by dbt_valid_from desc) = 1
 ),
 
+service_reports as (
+    select
+        invoice_id,
+        period_id,
+        type
+    from {{ ref('stg_deel_public__service_reports') }}
+),
+
 saas_fee_service_report as (
     select
         invoice_id,
         period_id
-    from {{ ref('stg_deel_public__service_reports') }}
+    from service_reports
     where type = 'saas_per_contract'
     qualify row_number() over (partition by invoice_id order by period_id desc) = 1
+),
+
+-- for invoices created using the one off tool, service periods for each line item *should* be the same
+-- here we take the maximum service period per invoice
+one_off_tool_invoices_service_period as (
+    select
+        i.invoice_id,
+        max(to_date(sr.period_id, 'YYYY-MM')) as one_off_tool_invoice_service_period_date
+    from invoices as i
+        left join service_reports as sr
+            on i.invoice_id = sr.invoice_id
+    where
+        -- contract id for invoices created using the one off tool
+        i.contract_id = -233
+    group by 1
 ),
 
 -- Parent invoices
@@ -456,6 +479,7 @@ final as (
         i.adjustment,
         i.filename,
         i.ref,
+        i.fee_credit_applied,
         i.charge_back,
         i.terminate_contract_after_payment,
         i.description,
@@ -467,6 +491,7 @@ final as (
         i.fx_fees_params,
         i.created_at,
         i.updated_at,
+        ootisp.one_off_tool_invoice_service_period_date,
 
         -- Flags for Line Items on Invoice
         lic.is_severance_accrual,
@@ -746,6 +771,10 @@ final as (
         left join {{ ref('stg_deel_public__invoice_data_dumps') }} as invoice_po_number
             on i.invoice_id = invoice_po_number.invoice_id
 
+        -- one off tool invoice service periods
+        left join one_off_tool_invoices_service_period as ootisp
+            on i.invoice_id = ootisp.invoice_id
+
 )
 
 select
@@ -824,6 +853,7 @@ select
     exchange_fee,
     fee,
     deel_fee,
+    fee_credit_applied,
     adjustment,
     fx_rate,
     fx_rate_payment,
@@ -887,6 +917,7 @@ select
     period_end,
     period_start,
     saas_fee_service_report_period,
+    one_off_tool_invoice_service_period_date,
 
     -- Timestamps
     due_date,

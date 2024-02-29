@@ -32,36 +32,36 @@ cases as (
     from
         {{ ref("int_salesforce_legalpad_cases") }} as c
         left join {{ ref("int_salesforce_legalpad_products_pricebook") }} as p
-            on p.product_id = c.primary_product_type
-    where c.case_stage not in ('Payment Validation', 'Intakes', 'Case Strategy')
+            on c.primary_product_type = p.product_id
+    where
+        c.case_stage not in ('Payment Validation', 'Intakes', 'Case Strategy')
         and c.case_type not in ('Prem Upgrade')
 ),
 
 substage_field_history as (
     select
-        fh.case_history_record_id,
-        fh.sf_case_id,
-        date_trunc('day', min(fh.created_date)) as field_change_date
+        case_history_record_id,
+        sf_case_id,
+        date_trunc('day', min(created_date)) as field_change_date
     from
-        {{ ref("stg_salesforce_legalpad__casehistory") }} as fh
+        {{ ref("stg_salesforce_legalpad__casehistory") }}
     where
         field = 'Substage__c'
-        and (old_value in ('Forms/Support Letter Drafted & Sent')
-        or new_value in ('Forms/Support Letter Drafted & Sent'))
-    group by 1,2
+        and new_value in ('Forms/Support Letter Drafted & Sent')
+    group by 1, 2
 ),
 
 final_decision_field_history as (
     select
-        fh.case_history_record_id,
-        fh.sf_case_id,
-        date_trunc('day', min(fh.created_date)) as field_change_date
+        case_history_record_id,
+        sf_case_id,
+        date_trunc('day', min(created_date)) as field_change_date
     from
-        {{ ref("stg_salesforce_legalpad__casehistory") }} as fh
+        {{ ref("stg_salesforce_legalpad__casehistory") }}
     where
         field = 'stage'
         and new_value in ('Approval Received', 'Denial Received')
-    group by 1,2
+    group by 1, 2
 ),
 
 join_ctes as (
@@ -97,9 +97,9 @@ join_ctes as (
     from
         cases as c
         left join substage_field_history as s
-            on s.sf_case_id = c.sf_case_id
+            on c.sf_case_id = s.sf_case_id
         left join final_decision_field_history as fd
-            on fd.sf_case_id = c.sf_case_id
+            on c.sf_case_id = fd.sf_case_id
 ),
 
 pivot_union as (
@@ -120,7 +120,7 @@ pivot_union as (
     from
         join_ctes
     where
-        join_ctes.rn = 1
+        rn = 1
 
     union
 

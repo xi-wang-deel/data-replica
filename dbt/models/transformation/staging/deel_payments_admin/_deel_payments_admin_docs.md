@@ -24,11 +24,6 @@ Related payment method in `payments.Method.method_chain_id` table
 Related payment method version in `payments.Method.method_uuid` table
 {% enddocs %}
 
-{% docs stg_deel_payments_admin__payment_request_parts__assignee_user_id %}
-id of the user to whom the payment request part is assigned.
-References `public.Users.id` `public.profile.user_id`. 
-{% enddocs %}
-
 {% docs stg_deel_payments_admin__payment_request_parts__manual_psp %}
 Payment provider identifier that was used to send the money for this payment request part manually in the psp portal
 {% enddocs %}
@@ -118,6 +113,13 @@ JSON with automation result
 <b>SENSITIVE</b> JSON with the payment provider response after the payment request was initiated
 {% enddocs %}
 
+{% docs stg_deel_payments_admin__payment_request_parts__is_debit_confirmed %}
+Indicates if the money has reached the beneficiary's account
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_request_parts__debit_confirmation_data %}
+<b>SENSITIVE</b> JSON with the metadata related the debit confirmation, it can contain treasuryId and information from banks
+{% enddocs %}
 
 # stg_deel_payments_admin__payment_requests
 
@@ -291,4 +293,23 @@ When payout package is created
 
 {% docs stg_deel_payments_admin_payout_packages__updated_at %}
 When payout package is updated lastly
+{% enddocs %}
+
+
+# stg_deel_payments_admin__assignment_rules
+
+{% docs stg_deel_payments_admin__assignment_rules__assignment_rule_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__assignment_rules__assignee_user_id %}
+id of the user to whom the payment request part is assigned on rule match, reference to public.Users.id
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__assignment_rules__country %}
+auto-assign payment request part if this matches PaymentRequests.employment_country
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__assignment_rules__created_at %}
+Timestamp when the assignment rule record was created
 {% enddocs %}

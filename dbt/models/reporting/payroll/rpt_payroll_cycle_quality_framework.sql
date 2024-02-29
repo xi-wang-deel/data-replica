@@ -13,7 +13,7 @@ with payslips_on_time as (
         count_if(published_at::date <= expected_payslips_published_date::date) as count_payslips_published_on_time
     from {{ ref('fact_payslips') }}
     where published_at is not null
-    group by 1
+    group by payroll_event_external_id
 ),
 
 payroll_cycles as (
@@ -23,8 +23,10 @@ payroll_cycles as (
         le.country_code,
         pc.cycle_start_date,
         pc.cycle_end_date,
+        pc.g2n_total_employees,
         pc.last_payroll_submitted_at,
         pc.last_payroll_approved_at,
+        pc.expected_pay_date,
         count(distinct payslips.payslip_id) as count_payslips,
         sum(
             iff(payslips.deleted_at is not null and payslips.published_at is not null, 1, 0)
@@ -38,7 +40,7 @@ payroll_cycles as (
             on pc.payroll_event_id = payslips.payroll_event_external_id
         left join payslips_on_time as pot
             on pc.payroll_event_id = pot.payroll_event_external_id
-    where pc.total_employees > 0 and pc.net_salaries > 0
+    where pc.g2n_total_employees > 0 and pc.net_salaries > 0
     group by all
 ),
 
@@ -60,7 +62,7 @@ zendesk_payroll_tickets as (
     where
         t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
         and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
-    group by 1, 2
+    group by date_trunc(month, t.created_at), d.alpha_2
 ),
 
 -- count of payslips by cycle start month and country code
@@ -74,7 +76,7 @@ payslips_by_cycle_month as (
         left join {{ ref('int_contracts') }} as c
             on fp.contract_oid = c.contract_oid
     where fp.published_at is not null
-    group by 1, 2
+    group by date_trunc(month, fp.cycle_start), c.country
 ),
 
 g2n_by_cycle as (
@@ -82,9 +84,9 @@ g2n_by_cycle as (
         payroll_event_external_id as payroll_event_id,
         count(distinct g2n_report_id) as count_g2n,
         count(case when has_blocking_errors = true then g2n_report_id end) as count_block_errors_g2n,
-        count(case when deleted_at is not null then g2n_report_id end) as count_deleted_g2n
-    from {{ ref('stg_deel_public__g2n_report') }}
-    group by 1
+        count(case when g2n_deleted_at is not null then g2n_report_id end) as count_deleted_g2n
+    from {{ ref('int_g2n_reports') }}
+    group by payroll_event_external_id
 ),
 
 tickets_per_payslip_by_month_country as (
@@ -122,7 +124,7 @@ pcc_messages as (
     where
         psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
         and psm.affected_employee_contract_id is not null
-    group by 1
+    group by psm.payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 1
@@ -133,7 +135,7 @@ count_items_changed as ( -- count of payroll items that were changed
         count(distinct payroll_report_item_id) as count_updated_items
     from {{ ref('stg_deel_employment__payroll_report_items') }}
     where last_change_by is not null
-    group by 1
+    group by employment_payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 2
@@ -154,7 +156,7 @@ items_by_payroll_event as ( -- getting number of updated items per contract id a
         left join count_items_changed
             on epe.employment_payroll_event_id = count_items_changed.employment_payroll_event_id
     where prc.system_name = 'CONTRACT_OID'
-    group by 1, 2
+    group by pri.value, pe.payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 3
@@ -175,7 +177,7 @@ adjustments_per_payslip as (
     where
         i.last_updated_at is not null
         and coalesce(dateadd(day, 7, i.last_updated_at) > fp.expected_payslips_published_date, false) = true
-    group by 1
+    group by i.payroll_event_id
 ),
 
 -- Corrected Payroll Packages
@@ -189,7 +191,7 @@ corrected_payslip_packages as (
     from
         {{ ref('stg_deel_public__payroll_packages') }}
     where payroll_event_external_id is not null
-    group by 1
+    group by payroll_event_external_id
 ),
 
 -- Payroll Rejection Metrics 
@@ -221,25 +223,32 @@ rejection_metrics as (
         listagg(distinct name, ', ') as rejected_by_name,
         listagg(distinct job_title, ', ') as rejected_by_job_title
     from payroll_rejected_events
-    group by 1
+    group by payroll_event_id
+),
+
+-- Interim Payment Metrics
+payout_packages as (
+    select
+        pr.payroll_event_id,
+        max(pr.max_arrival_time) as payment_due_date,
+        min(pr.request_created_at) as min_request_created_at,
+        max(pr.request_created_at) as max_request_created_at,
+        min(pr.request_completed_at) as min_request_completed_at,
+        max(pr.request_completed_at) as max_request_completed_at
+    from {{ ref('fact_payment_requests') }} as pr
+    group by pr.payroll_event_id
 ),
 
 
--- Employees Payment Metrics
-employees_payment as (
+liabilities as (
     select
-        r.payroll_event_id,
-        coalesce(p.expected_pay_date is not null, false) as has_payment_calendar,
-        count(distinct r.beneficiary_id) as count_contracts,
-        count(distinct case when r.request_completed_at is not null then r.beneficiary_id end) as count_paid_contracts,
-        count(distinct case when date_part(day, r.request_completed_at) <= date_part(day, p.expected_pay_date) then r.beneficiary_id end)
-            as count_contracts_paid_ontime,
-        count(distinct case when date_part(day, r.request_completed_at) > date_part(day, p.expected_pay_date) then r.beneficiary_id end)
-            as count_contracts_paid_late
-    from {{ ref('int_payment_requests') }} as r
-        left join {{ ref('int_payroll_calendar_steps_mapped') }} as p
-            on r.payroll_event_id = p.payroll_event_id
-    group by 1, 2
+        pp.payroll_event_external_id as payroll_event_id,
+        pp.upload_status as liability_upload_status,
+        pp.created_at as liability_created_at,
+        pp.uploaded_at as liability_uploaded_at,
+        row_number() over (partition by pp.payroll_event_external_id order by pp.created_at desc nulls last) as rn
+    from analytics.dbt_payroll.payroll_packages as pp
+    where pp.package_type in ('liabilities', 'liabilityPayments')
 ),
 
 -- Payroll Quality Metrics
@@ -252,6 +261,7 @@ quality as (
         pc.cycle_end_date,
         pc.last_payroll_submitted_at,
         pc.last_payroll_approved_at,
+        pc.g2n_total_employees,
 
         -- Payslip Metrics
         pc.count_payslips,
@@ -278,11 +288,20 @@ quality as (
         rm.rejected_by_name,
         rm.rejected_by_job_title,
 
-        -- Employees Payment Metrics
-        round(ep.count_contracts_paid_ontime / ep.count_contracts, 2) as ontime_payment_rate,
-        round(ep.count_paid_contracts / ep.count_contracts, 2) as payment_rate,
-        ep.count_contracts,
-        ep.has_payment_calendar,
+        -- Interim Employees Payment Metrics
+        coalesce(pp.min_request_created_at, l.liability_created_at) as payment_date_1,
+        coalesce(pp.min_request_completed_at, l.liability_uploaded_at) as payment_date_2,
+        pc.expected_pay_date,
+        coalesce(pc.expected_pay_date is not null, false) as has_payment_calendar,
+        case
+            when pc.expected_pay_date is null then 'missing_calendar'
+            when coalesce(pp.min_request_created_at, l.liability_created_at) is null then 'missing_payment_timestamp'
+            when
+                date_trunc(day, coalesce(pp.min_request_created_at, l.liability_created_at)) <= date_trunc(day, pc.expected_pay_date)
+                then 'paid_on_time'
+            else 'paid_late'
+        end
+            as payment_status,
 
         -- PCC Metrics
         coalesce(pcc.count_pcc_messages_per_cycle, 0) as count_pcc_messages_per_cycle,
@@ -317,8 +336,13 @@ quality as (
             on pc.payroll_event_id = g2n.payroll_event_id
         left join rejection_metrics as rm
             on pc.payroll_event_id = rm.payroll_event_id
-        left join employees_payment as ep
-            on pc.payroll_event_id = ep.payroll_event_id
+        left join payout_packages as pp
+            on pc.payroll_event_id = pp.payroll_event_id
+        left join liabilities as l
+            on
+                pc.payroll_event_id = l.payroll_event_id
+                and l.rn = 1
+
 ),
 
 -- Payroll Cycle Processing Status
@@ -393,12 +417,12 @@ payroll_process_status as (
 payroll_process_concat as (
     select
         payroll_event_id,
-        max(case when rank_status = 1 then (concat(stage, ':', status)) end) as status_1st,
-        max(case when rank_status = 2 then (concat(stage, ':', status)) end) as status_2nd,
-        max(case when rank_status = 3 then (concat(stage, ':', status)) end) as status_3rd,
-        max(case when rank_status = 4 then (concat(stage, ':', status)) end) as status_4th
+        max(case when stage = '1.submitted' then (concat(stage, ':', status)) end) as status_1st,
+        max(case when stage = '2.prm uploaded' then (concat(stage, ':', status)) end) as status_2nd,
+        max(case when stage = '3.published' then (concat(stage, ':', status)) end) as status_3rd,
+        max(case when stage = '4.approved' then (concat(stage, ':', status)) end) as status_4th
     from payroll_process_status
-    group by 1
+    group by payroll_event_id
 ),
 
 -- Payroll Accuracy Status
@@ -481,7 +505,7 @@ qa_flags as (
         listagg(distinct flag_type, ', ') within group (order by flag_type) as flag_type,
         count(distinct flag_id) as count_qa_flag
     from {{ ref('payroll_qa_flags') }}
-    group by 1
+    group by payroll_event_id
 ),
 
 final as (
@@ -494,16 +518,37 @@ final as (
         rpt.cycle_end_date,
         pc.experience_type,
         -- Payroll cycle quality metrics
-        case  --noqa
-            when  --noqa
-                rpt.was_cycle_ontime = true  --noqa
-                and rpt.was_cycle_accurate = true  --noqa
-                and rpt.is_single_g2n_upload = true  --noqa
-                and rpt.has_customer_contact = false  --noqa
-                and rpt.was_rejected = false  --noqa
-                then true  --noqa
-            else false  --noqa
+       case  --noqa
+           when  --noqa
+               rpt.was_cycle_ontime = true  --noqa
+               and rpt.was_cycle_accurate = true  --noqa
+               and rpt.is_single_g2n_upload = true  --noqa
+               and rpt.has_customer_contact = false  --noqa
+               and rpt.was_rejected = false  --noqa
+                and rpt.payment_status = 'paid_on_time'
+               then true  --noqa
+           else false  --noqa
         end as was_cycle_perfect, --noqa
+        case
+            when rpt.payment_status = 'paid_late' then 'bad'
+            when rpt.payment_status = 'missing_calendar' then 'missing_calendar'
+            when rpt.payment_status = 'missing_payment_timestamp' then 'missing_payment_timestamp'
+            when
+                rpt.was_cycle_ontime = true
+                and rpt.was_cycle_accurate = true
+                and rpt.is_single_g2n_upload = true
+                and rpt.has_customer_contact = false
+                and rpt.was_rejected = false
+                and rpt.payment_status = 'paid_on_time'
+                then 'perfect'
+            else 'good'
+        end as cycle_quality,
+        -- Interim Payment Metrics
+        coalesce(date_trunc(day, rpt.payment_date_1) <= date_trunc(day, rpt.expected_pay_date), false) as was_payment_ontime,
+        rpt.payment_status,
+        rpt.payment_date_1,
+        rpt.expected_pay_date,
+        rpt.has_payment_calendar,
         rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
         rpt.is_single_g2n_upload,
@@ -520,10 +565,7 @@ final as (
         rpt.count_rejection,
         rpt.rejected_by_name,
         rpt.rejected_by_job_title,
-        rpt.ontime_payment_rate,
-        rpt.payment_rate,
-        rpt.has_payment_calendar,
-        rpt.count_contracts,
+        rpt.g2n_total_employees,
         qa.count_qa_flag,
         datediff(day, e.created_at, rpt.cycle_start_date) as entity_tenure_days,
         datediff(day, pc.first_payroll_submitted_at, pc.first_payslip_published_at) as days_to_process_payroll,
@@ -532,6 +574,7 @@ final as (
             when rpt.was_cycle_ontime = false then coalesce(concat(p.stage, ':', p.status), '5.late_payslips')
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
             when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
+            when rpt.payment_status != 'paid_on_time' then rpt.payment_status
             when rpt.was_cycle_accurate = false then a.accuracy_status
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
             else 'perfect_cycle'
@@ -539,17 +582,21 @@ final as (
         case
             when
                 rpt.was_cycle_ontime = false
-                then coalesce(array_to_string(array_construct_compact(cc.status_1st, cc.status_2nd, cc.status_3rd, cc.status_4th), ','),'5.late_payslips') --noqa
+                then coalesce(nullif(array_to_string(array_construct_compact(cc.status_1st, cc.status_2nd, cc.status_3rd, cc.status_4th), ','),''),'5.late_payslips') --noqa
         end as ontime_status,
-        case
-            when rpt.was_cycle_accurate = false then a.accuracy_status
-        end as accuracy_status,
+        cc.status_1st as payroll_submitted_status,
+        cc.status_2nd as prm_uploaded_status,
+        cc.status_3rd as payroll_published_status,
+        cc.status_4th as payroll_approval_status,
         case
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
         end as g2n_status,
         case
             when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
         end as rejection_status,
+        case
+            when rpt.was_cycle_accurate = false then a.accuracy_status
+        end as accuracy_status,
         case
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
         end as customer_contact_topic,

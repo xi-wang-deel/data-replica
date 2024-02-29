@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_data_observability__looker_query_history
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Mikael Alafriz, EOR Data Team
+  
+      Slack Channel ID: 
+  
+      DEV Owner: 
+  
+      This table stores Looker query history extracted from the Looker API
+
+    columns:
+      - name: looker_history_id
+        description: |
+
+        tests:
+          - not_null
+          - unique

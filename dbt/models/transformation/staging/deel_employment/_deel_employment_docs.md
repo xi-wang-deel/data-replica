@@ -264,6 +264,18 @@ Name of the chart account
 ""
 {% enddocs %}
 
+{% docs stg_deel_employment__payroll_events___payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_events___global_ledger_report_id %}
+Global Ledger report ID
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_events___global_ledger_log_id %}
+Global Ledger Log ID
+{% enddocs %}
+
 # stg_deel_employment__payout_request_changelogs
 
 {% docs stg_deel_employment__payout_request_changelogs__payout_request_changelogs_id %}
@@ -480,3 +492,218 @@ Timestamp when payroll cycle gets rejected
 {% docs stg_deel_employment__payroll_event_versions__submitted_at %}
 Timestamp when payroll cycle gets submitted
 {% enddocs %}
+
+# stg_deel_employment__payroll_adjustment_items
+
+{% docs stg_deel_employment__payroll_adjustment_items__payroll_adjustment_item_id %}
+Unique key/ID of the payroll adjustment item
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__employment_id %}
+Employment ID of the employee
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__payroll_adjustment_id %}
+Payroll adjustment id
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__tax_id %}
+Tax id, the type of the tax, this id is used to map the tax amount to tax type
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__gross_wages %}
+The gross wage of the employee
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__subject_wages_without_limit %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__tax_amount %}
+Tax amount of the adjustment item
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__tax_rate %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustment_items__taxable_wages %}
+""
+{% enddocs %}
+
+# stg_deel_employment__payroll_taxes
+
+{% docs stg_deel_employment__payroll_taxes__employment_payroll_event_id %}
+employment payroll event id
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__entity_registration_id %}
+entity registration id
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__entity_tax_id %}
+tax id of the entity
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__payroll_tax_id %}
+Unique key, id of the employee tax for that payroll cycle
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__tax_id %}
+tax id, which is used to map to the type of tax
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__gross_wages %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__is_resident %}
+Boolean field indicates whether the employee is a resident or not
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__subject_wages_without_limit %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__tax_amount %}
+Amount of tax being paid
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__tax_qtd_amount %}
+Total amount of tax being paid quarter to date
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__tax_rate %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__tax_ytd_amount %}
+Total amount of tax being paid year to date
+
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__taxable_wages %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__created_at %}
+Payroll tax created at timestamp for that employee
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_taxes__updated_at %}
+Payroll tax updated at timestamp for that employee
+{% enddocs %}
+
+# stg_deel_employment__payroll_adjustments
+
+{% docs stg_deel_employment__payroll_adjustments__payroll_adjustments_id %}
+Primary key, id of the adjusment being made on payroll
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustments__payroll_event_to_be_adjusted_id %}
+The payroll event id of the payroll that need to be adjusted
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustments__payroll_event_to_make_adjustment_in_id %}
+The payroll event id of the payroll that the adjustment happened in.
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustments__is_period_aggregated %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustments__reason %}
+Reason of the adjustment
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustments__created_at %}
+Created at timestamp of the adjustment
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_adjustments__updated_at %}
+Updated at timestamp of the adjustment
+{% enddocs %}
+
+# stg_deel_employment__global_ledger_logs
+
+{% docs stg_deel_employment__global_ledger_logs__global_ledger_log_id %}
+Global Ledger Log table PK
+{% enddocs %}
+
+{% docs stg_deel_employment__global_ledger_logs__payroll_legal_entity_id %}
+Entity ID
+{% enddocs %}
+
+{% docs stg_deel_employment__global_ledger_logs__type %}
+GL log type
+{% enddocs %}
+
+{% docs stg_deel_employment__global_ledger_logs__created_at %}
+GL log creation date
+{% enddocs %}
+
+# stg_deel_employment__third_parties
+
+{% docs stg_deel_employment__third_parties__external_method_id %}
+Payment method reference to payment service
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__third_party_id %}
+Third party ID
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__third_party_country %}
+Country of third party
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__third_party_label %}
+The client facing name of the third party
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__third_party_name %}
+Name of third party
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__third_party_type %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__created_at %}
+Creation date of the third party record
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__updated_at %}
+Last updated time of third party record
+{% enddocs %}
+
+# stg_deel_employment__third_parties_settings
+
+{% docs stg_deel_employment__third_parties_settings__legal_entity_id %}
+Entity ID with third party exception
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties_settings__third_party_id %}
+Third Party ID
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties_settings__third_party_setting_id %}
+Third party setting ID 
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties_settings__default_payer %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties_settings__remittance_cadence %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties_settings__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties_settings__updated_at %}
+""
+{% enddocs %}
+
+

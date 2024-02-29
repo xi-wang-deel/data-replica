@@ -49,6 +49,8 @@ final as (
         datediff(day, last_client_submission_timestamp, last_upload_icp_g2n_timestamp) as days_to_upload_g2n,
         datediff(day, last_client_submission_timestamp, last_prm_published_package_timestamp) as days_to_publish_payroll_packages,
         datediff(day, last_prm_published_package_timestamp, last_client_reviewed_timestamp) as days_to_approve_payroll_packages,
+        datediff(day, last_client_submission_timestamp, last_payment_released_timestamp) as days_to_process_payroll_cycles,
+        datediff(hour, last_client_submission_timestamp, last_payment_released_timestamp) as hours_to_process_payroll_cycles,
         datediff(day, cycle_start, last_payment_released_timestamp) as days_to_complete_cycle
     from payroll_cycles_agg
 )

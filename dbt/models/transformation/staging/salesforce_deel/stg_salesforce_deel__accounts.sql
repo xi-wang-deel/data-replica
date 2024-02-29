@@ -28,6 +28,7 @@ with final as (
         website as account_website,
         cs_customer_tier_c as cs_customer_tier,
         billing_country as account_billing_country_name,
+        company_hq_c as account_company_hq_country_name,
         type as account_type,
         partner_channel_c_c as partner_channel,
         partner_type_c_c as partner_type,
@@ -51,17 +52,31 @@ with final as (
         bda_account_status_c as bda_account_status,
         account_status_c as account_status,
         frontier_score_c as frontier_score,
+        crunchbase_crunchbase_url_c as crunchbase_url,
+        crunchbase_crunchbase_categories_c as crunchbase_categories,
+        crunchbase_acquired_by_c as crunchbase_acquired_by,
+        crunchbase_country_c as crunchbase_country,
+        crunchbase_latest_round_funding_type_series_c as crunchbase_latest_round_funding_type_series,
+        crunchbase_all_investors_c as crunchbase_all_investors,
+        current_accounting_software_c as current_accounting_software,
+        current_hris_c as current_hris,
+        current_contractor_eor_provider_c as current_contractor_eor_provider,
+        current_domestic_payroll_c as current_domestic_payroll_provider,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,
         1.0 * pre_qualification_completion_score_c / 5 as pre_qualification_completion_score,
+        crunchbase_crunchbase_rank_c as crunchbase_rank,
+        crunchbase_latest_round_money_raised_in_usd_c as crunchbase_latest_round_money_raised_in_usd,
+        crunchbase_number_of_acquisitions_c as crunchbase_number_of_acquisitions,
 
         -- Booleans
         is_reseller_c as is_reseller,
 
         -- Timestamps
         created_date as account_created_at,
-        bda_account_status_date_c as bda_account_status_date
+        bda_account_status_date_c as bda_account_status_date,
+        crunchbase_latest_round_date_c as crunchbase_latest_round_date
 
     from {{ source('salesforce', 'account') }}
     where

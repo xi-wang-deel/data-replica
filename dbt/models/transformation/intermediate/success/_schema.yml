@@ -723,29 +723,6 @@ models:
           - not_null
 
 
-
-  - name: int_vitally_churn_reasons
-    description: |
-      Data Owner: CS Analytics Engineering      
-      
-      This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. A row in this model respresents an organization and month in which there was a churn.
-      
-      {{ doc("int_vitally_churn_reasons") }}
-    columns:
-      - name: vitally_churn_reasons_id
-        description: |
-          {{ doc("int_vitally_churn_reasons__vitally_churn_reasons_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: mapping_key
-        description: 'Mapping key used to relabel churn reasons based on a seed file for broken churn reasons'
-        tests:
-          - not_null:
-              config:
-                severity: warn
-
   - name: int_gainsight_churn_reasons
     description: |
       Data Owner: CS Analytics Engineering            
@@ -793,7 +770,7 @@ models:
     description: |
       Data Owner: CS Analytics Engineering
             
-      This model is for tracking churn reasons from the Gainsight and Historical Vitally api data. 
+      This model is for tracking churn reasons from the Gainsight and Historical Vitally api data (captured in a seed file). 
       
       We utilize this model to build a union between both tables. This is to capture all historical Vitally Churn data that captured within the Gainsight System.
     columns:

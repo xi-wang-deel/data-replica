@@ -42,6 +42,7 @@ gp_packages as (
         coalesce(max(package_type = 'liabilityPayment'), false) as is_liability_payment_uploaded,
         coalesce(max(package_type = 'salaryPayments'), false) as is_salary_payment_uploaded,
         coalesce(max(package_type = 'generalLedger'), false) as is_gl_report_uploaded,
+        coalesce(max(package_type = 'gpGeneralLedger'), false) as is_gpgl_report_uploaded,
         coalesce(max(package_type = 'liabilities'), false) as is_liabilities_report_uploaded,
         coalesce(max(package_type = 'G2N'), false) as is_g2n_report_uploaded
     from {{ ref('int_payroll_package_enriched') }}
@@ -73,6 +74,7 @@ final as (
         gp_packages.is_liability_payment_uploaded,
         gp_packages.is_salary_payment_uploaded,
         gp_packages.is_gl_report_uploaded,
+        gp_packages.is_gpgl_report_uploaded,
         gp_packages.is_liabilities_report_uploaded,
         gp_packages.is_g2n_report_uploaded,
         payroll_events.is_soft_gp_enabled,

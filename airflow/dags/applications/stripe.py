@@ -2,12 +2,13 @@ from datetime import datetime, timedelta
 import os
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.operators.stripe import StripeOperator
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 
 default_args = {
@@ -48,10 +49,17 @@ dbt_build = BashOperator(
 
 api_task = StripeOperator(task_id="fetch_endpoints", dag=dag)
 
-stage_task = SnowflakeOperator(
+# stage_task = SnowflakeOperator(
+#     task_id="stage_data",
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
+#     dag=dag,
+# )
+
+stage_task = CustomSnowflakeOperator(
     task_id="stage_data",
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
+    script_type="xcom",
+    sql="fetch_endpoints",
     dag=dag,
 )
 

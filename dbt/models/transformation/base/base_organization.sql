@@ -6,7 +6,75 @@
     tags = ['hourly'],
 ) }}
 
-with org_admins as (
+--------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
+with first_date_for_organization_profiles_input as ( -- noqa: PRS
+    select
+        base_team.organization_id,
+        min(public_profile.created_at) as first_profile_date
+    from
+        {{ ref('base_team') }} as base_team
+        inner join {{ ref('stg_deel_public__team_profiles') }} as team_profiles
+            on base_team.team_id = team_profiles.team_id
+        inner join {{ ref('stg_deel_public__profile') }} as public_profile
+            on team_profiles.profile_id = public_profile.profile_id
+    where
+        public_profile.created_at is not null
+    group by 1
+),
+
+first_date_for_organization_contracts_input as (
+    select
+        coalesce(bt.organization_id, eo.organization_id) as organization_id,
+        min(c.created_at) as first_contract_date
+    from
+        {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('base_team') }} as bt
+            on c.team_id = bt.team_id
+        left join {{ ref('int_eor_contract_org_referential') }} as eo
+            on c.contract_id = eo.employee_contract_id
+    where
+        c.created_at is not null
+    group by 1
+),
+
+first_date_for_organization_invoices_input as (
+    select
+        base_team.organization_id,
+        min(base_invoices.created_at) as first_invoice_date
+    from
+        {{ ref('base_team') }} as base_team
+        inner join {{ ref('base_invoices') }} as base_invoices
+            on base_team.team_id = base_invoices.team_id
+    where
+        base_invoices.created_at is not null
+    group by 1
+),
+
+first_date_for_organization as (
+    select
+        base_team.organization_id,
+        min(
+            least(
+                coalesce(base_team.created_at, '2999-12-31'),
+                coalesce(first_date_for_organization_profiles_input.first_profile_date, '2999-12-31'),
+                coalesce(first_date_for_organization_contracts_input.first_contract_date, '2999-12-31'),
+                coalesce(first_date_for_organization_invoices_input.first_invoice_date, '2999-12-31')
+            )
+        ) as first_org_date
+    from
+        {{ ref('base_team') }} as base_team
+        left join first_date_for_organization_profiles_input as first_date_for_organization_profiles_input
+            on base_team.organization_id = first_date_for_organization_profiles_input.organization_id
+        left join first_date_for_organization_contracts_input as first_date_for_organization_contracts_input
+            on base_team.organization_id = first_date_for_organization_contracts_input.organization_id
+        left join first_date_for_organization_invoices_input as first_date_for_organization_invoices_input
+            on base_team.organization_id = first_date_for_organization_invoices_input.organization_id
+    group by 1
+    having first_org_date is not null
+    order by 1 desc
+),
+
+org_admins as (
     select
         organization_id,
         listagg(distinct email, ', ') as organization_admin_emails
@@ -430,10 +498,13 @@ final as (
         falpipo.first_due_date,
         org.max_eor_overdue_invoice_due_at,
         org.min_eor_overdue_invoice_due_at,
+        org.insights_enabled_at,
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
-        org.created_at,
+        org.eor_early_invoice_enabled_at,
+        coalesce(first_date_for_organization.first_org_date, org.created_at) as created_at,
+
         -- Timestamps - Product Activation
         pa.deel_hr_last_enabled_at,
         pa.global_payroll_last_enabled_at,
@@ -446,6 +517,8 @@ final as (
         {{ ref('stg_deel_public__organizations') }} as org
         left join {{ ref('int_organization_salesforce') }} as salesforce_accounts
             on org.organization_id = salesforce_accounts.organization_id
+        left join first_date_for_organization
+            on org.organization_id = first_date_for_organization.organization_id
         left join first_and_last_paid_invoice_per_org as falpipo
             on org.organization_id = falpipo.organization_id
         left join ea_redlining_enabled_date as ered
@@ -485,7 +558,7 @@ final as (
         left join equity_by_org as equity
             on org.organization_id = equity.organization_id
         left join trading_companies as tc
-            on tc.organization_id = org.organization_id
+            on org.organization_id = tc.organization_id
         left join org_custom_documents
             on org.organization_id = org_custom_documents.organization_id
         left join client_payment_settings as cps

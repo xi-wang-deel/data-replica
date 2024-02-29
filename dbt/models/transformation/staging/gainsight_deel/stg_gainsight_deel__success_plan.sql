@@ -16,13 +16,14 @@ with final as (
         owner_id as gs_owner_id,
         success_plan_type_id,
         company_id as gs_company_id,
+        relationship_id,
         status_id,
-        vitaly_entity_id_gc as entity_id,
+        nullif(vitaly_entity_id_gc, '') as entity_id,
 
         -- Strings
         name as success_plan_name,
         country_gc as success_plan_country,
-        entity_name_gc as entity_name,
+        nullif(entity_name_gc, '') as entity_name,
         'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
         prmpim_email_gc as prmpim_email,
         prm_1_email_gc as prm_1_email,
@@ -44,7 +45,12 @@ with final as (
         of_shield_gc as employees_onboarded_shield,
         of_peo_gc as employees_onboarded_peo,
         of_usp_gc as employees_onboarded_usp,
-        percent_complete as percent_complete,
+        percent_complete / 100.0 as percent_complete,
+        iff(
+            planned_go_live_date_gc::date <= actual_go_live_date_gc::date,
+            datediff(days, planned_go_live_date_gc::date, actual_go_live_date_gc::date),
+            null
+        ) as days_onboarding_delay,
 
         -- Booleans
         created_date::date = current_date() as is_created,
@@ -52,6 +58,7 @@ with final as (
         due_date::date = current_date() as is_due,
         is_overdue,
         closed_date <= current_date() as is_closed,
+        actual_go_live_date_gc::date > planned_go_live_date_gc::date as is_onboarding_delayed,
 
         -- Timestamps
         start_date::date as start_date,

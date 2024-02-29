@@ -2,9 +2,11 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
     schema = 'core',
-    tags = ['daily', 'core']
+    tags = ['daily', 'core'],
+    on_schema_change = 'append_new_columns',
+    unique_key = 'unique_key'
   )
 }}
 
@@ -18,9 +20,9 @@ with orgs_with_placeholder as ( -- import organization object
     union all
 
     select -- add in placeholder field for records with no org id
-        'no_organization_attributed',
+        'no_organization_attributed' as organization_id,
         'n/a' as account_id,
-        '2018-11-14'::date
+        '2018-11-14'::date as created_at
 ),
 
 distinct_business_unit as ( -- import business unit object
@@ -72,11 +74,14 @@ final as (
         left join orgs_enhanced as org
             on d.date between org.created_at and current_date()
         left join distinct_business_unit as dbu
-    where d.date between '2018-11-14' and current_date()
---         and organization_id in ('3742', '4936', '64939', '24695', 'no_organization_attributed')
-    order by date, organization_id, business_unit
-
+    where
+        d.date between '2018-11-14' and current_date()
+        --         and organization_id in ('3742', '4936', '64939', '24695', 'no_organization_attributed')
 )
 
 select *
 from final
+-- inserting only the dates that do not already exist in the target table
+{% if is_incremental() %} --noqa
+    where date > (select max(date) from {{ this }})
+{% endif %}

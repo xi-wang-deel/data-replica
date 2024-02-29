@@ -20,7 +20,7 @@ contracts as (
 
 vitally_churn_reasons as (
     select *
-    from {{ ref('int_vitally_churn_reasons') }}
+    from {{ ref('int_churn_reasons') }}
 ),
 
 contract_terminations as (

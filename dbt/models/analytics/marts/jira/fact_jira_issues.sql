@@ -121,7 +121,7 @@ final as (
         issues.ea_redlining_contract_oid,
         issues.gm_contract_id,
         issues.opsf_simplesat_id,
-
+        issues.pci_worker_id,
 
         -- Strings
         issues.issue_key,
@@ -222,6 +222,7 @@ final as (
         issues.gtm_product_governance_closed_tickets,
         issues.gtm_stakeholder_governance_closed_tickets,
         issues.gtm_successful_compliance,
+        issues.gtm_ticket_type,
         issues.gtm_stakeholder_ticket_type,
         issues.gtm_stakeholder_governance_team_level_compliance,
         issues.gtm_product_team,
@@ -303,9 +304,30 @@ final as (
         issues.pf_jira_zd_link,
         issues.pf_growth_opp,
         issues.pf_product_category,
+        issues.pf_product_category_per_pm,
+        issues.pf_product_subcategory_per_pm,
+        issues.pci_interview_type,
+        issues.pci_product_vertical,
+        issues.pci_product_team_list,
+        issues.pci_interview_insights,
+        issues.pci_interview_recording_link,
+        issues.pci_interview_outcome,
+        issues.pci_client_name,
+        issues.pci_worker_name,
+        issues.pci_comment1,
+        issues.pci_comment2,
+        issues.pci_comment3,
+        issues.pci_comment4,
+        issues.pci_comment5,
+        issues.pci_url5,
+        issues.pci_url4,
+        issues.pci_url3,
+        issues.pci_url2,
+        issues.pci_url1,
         issues.pf_reporter_team,
         issues.pf_product_team,
         issues.pf_closed_lost_deal_link,
+        issues.pf_product_roadmap_candidate_for,
         issues.opsf_business_unit,
         issues.opsf_churn_risk_score,
         issues.opsf_type_of_issue,
@@ -393,6 +415,7 @@ final as (
         issues.ec_product_line_affected,
         issues.data_action_taken,
         issues.data_stakeholder_team,
+        issues.manual_long_process_category,
         issues.long_process_category,
         issues.long_process_team,
         assig_org.department as assignee_department,
@@ -494,6 +517,7 @@ final as (
         end as oshd_duration_min_of_escalated_tickets,
         issues.timespent_on_ticket,
         issues.issue_urgency,
+        issues.all_countries_multiselect,
 
         -- Booleans
         issues.was_escalated,
@@ -526,6 +550,7 @@ final as (
 
         -- Dates
         issues.gsc_peo_prospect_confirmation_date,
+        issues.pci_interview_date,
 
 
         -- Timestamps

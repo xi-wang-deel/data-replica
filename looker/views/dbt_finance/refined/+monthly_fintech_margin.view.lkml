@@ -84,6 +84,12 @@ view: +monthly_fintech_margin {
     description: "Total USD amount (final_withdrawal_amount_usd and receiver_amount_usd) for transactions with FX applied."
     value_format_name: currency_value_format
   }
+
+  measure: count_transactions {
+    type: sum
+    sql: ${TABLE}.count_transactions ;;
+    description: "Number of transactions. It counts transaction_id for contractor withdrawals and Deel Cards, invoice_id for payin and intercompany_transaction_id for intercompany"
+  }
 #}
 
 #########################################

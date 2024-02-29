@@ -161,7 +161,7 @@ explore: salesforce_opportunities {
   }
 
   join: partnership_manager {
-    fields: []
+    fields: [name]
     view_label: "Users"
     from: salesforce_users
     relationship: many_to_one
@@ -184,7 +184,7 @@ explore: salesforce_opportunities {
   }
 
   join: true_partnership_manager {
-    fields: []
+    fields: [name]
     view_label: "Users"
     from:  salesforce_users
     relationship: many_to_one
@@ -221,6 +221,13 @@ explore: salesforce_prospects {
     relationship: many_to_one
     sql_on: ${salesforce_prospects.prospect_owner_id} = ${prospect_owner.user_id}
             and ${salesforce_prospects.prospect_created_date} = ${prospect_owner.partition_date};;
+  }
+
+  join: prospect_sdr_owner {
+    view_label: "Users: Prospect SDR Owner"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_prospects.prospect_sdr_owner_id} = ${prospect_sdr_owner.user_id} ;;
   }
 
   join: prospect_owner_geo {
@@ -264,8 +271,9 @@ explore: sales_activities_daily {
     view_label: "Owner"
     relationship: one_to_one
     sql_on: ${sales_activities_daily.owner_id} = ${salesforce_users_daily.user_id}
-      and ${sales_activities_daily.activity_date} = ${salesforce_users_daily.partition_date} ;;
+      and ${sales_activities_daily.activity_join_date} = ${salesforce_users_daily.partition_date} ;;
   }
+
   join: sales_attainment_quotas {
     relationship: one_to_one
     sql_on: ${sales_activities_daily.owner_id} = ${sales_attainment_quotas.user_id}

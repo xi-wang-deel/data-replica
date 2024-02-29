@@ -23,7 +23,7 @@ ic_activation_deactivation as (
         iff(completed_at is null and client_signed_at is not null and contractor_signed_at is not null, true, false) as is_active_now
     from all_contracts
     where
-        contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks', 'payg_milestones')
+        contract_type_main = 'ic'
         -- the above contracts can be shielded or not-shielded, we are not making that separation at this point
 ),
 
@@ -69,7 +69,7 @@ eor_activation_deactivation as (
         left join {{ ref('stg_deel_public_eor__eors') }} as eors
             on bec.eor_id = eors.eor_id
     where
-        c.contract_type = 'eor'
+        c.contract_type_main = 'eor'
 ),
 
 hris_activation_deactivation as (
@@ -83,7 +83,7 @@ hris_activation_deactivation as (
         iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
     from all_contracts
     where
-        contract_type = 'hris_direct_employee'
+        contract_type_main = 'hris'
 ),
 
 gp_activation_deactivation as (
@@ -99,7 +99,7 @@ gp_activation_deactivation as (
         left join all_contracts as c
             on gp.contract_oid = c.contract_oid
     where
-        c.contract_type = 'global_payroll'
+        c.contract_type_main = 'gp'
 ),
 
 peo_activation_deactivation as (
@@ -110,12 +110,12 @@ peo_activation_deactivation as (
         c.contract_type_main,
         to_timestamp_ntz(peo.activated_at) as activated_at,
         to_timestamp_ntz(peo.deactivated_at) as deactivated_at,
-        iff(current_timestamp() between peo.activated_at and peo.deactivated_at, true, false) as is_active_now
+        iff(peo.deactivated_at is null and peo.activated_at < current_timestamp, true, false) as is_active_now
     from {{ ref('stg_deel_peo__peo_contracts') }} as peo
         left join all_contracts as c
             on peo.deel_contract_oid = c.contract_oid
     where
-        c.contract_type = 'peo'
+        c.contract_type_main = 'peo'
 ),
 
 final as (

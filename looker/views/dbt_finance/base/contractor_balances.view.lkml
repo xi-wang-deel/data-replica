@@ -138,26 +138,44 @@ view: contractor_balances {
 
   dimension: is_contractor_blocked {
     type: yesno
+    group_label: " Booleans"
     description: "Blocked contractors can't access their accounts, sign contracts, add withdrawal methods etc., and they can't withdraw their funds"
     sql: ${TABLE}."IS_CONTRACTOR_BLOCKED" ;;
   }
 
   dimension: is_current_balance {
     type: yesno
+    group_label: " Booleans"
     description: "Boolean flag that is true if it's the latest cumulative sum of the balance of the contractor for a particular local currency"
     sql: ${TABLE}."IS_CURRENT_BALANCE" ;;
   }
 
   dimension: is_deel_internal {
     type: yesno
+    group_label: " Booleans"
     sql: ${TABLE}.is_deel_internal ;;
     description: "Boolean to flag if contractor_profile_id is internal [organization_name = 'Deel HQ']          "
   }
 
   dimension: has_currently_active_contract {
     type: yesno
+    group_label: " Booleans"
     description: "Whether or not the contractor profile currently has an active contract"
     sql: ${TABLE}."HAS_CURRENTLY_ACTIVE_CONTRACT" ;;
+  }
+
+  dimension: is_paired_margin_model {
+    type: yesno
+    group_label: " Booleans"
+    description: "boolean to check if transaction is paired with margin model"
+    sql: ${TABLE}.is_paired_margin_model ;;
+  }
+
+  dimension: is_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    description: "boolean to check if amount is consistent. For payout it compares with initial withdrawal amount from contractor_withdrawals_fintech_margin and for pay_in with invoice amount"
+    sql: ${TABLE}.is_amount_consistent ;;
   }
 
   dimension: negative_local_currency_balance_occurrence_counter {

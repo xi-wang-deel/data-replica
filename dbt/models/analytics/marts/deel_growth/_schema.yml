@@ -296,6 +296,46 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_accounts__pre_qualification_completion_score") }}
 
+        - name: crunchbase_latest_round_date
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_date") }}
+
+        - name: crunchbase_url
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_url") }}
+
+        - name: crunchbase_rank
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_rank") }}
+
+        - name: crunchbase_categories
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_categories") }}
+
+        - name: crunchbase_acquired_by
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_acquired_by") }}
+
+        - name: crunchbase_country
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_country") }}
+
+        - name: crunchbase_latest_round_funding_type_series
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_funding_type_series") }}
+
+        - name: crunchbase_number_of_acquisitions
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_number_of_acquisitions") }}
+
+        - name: crunchbase_all_investors
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_all_investors") }}
+
+        - name: crunchbase_latest_round_money_raised_in_usd
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd") }}
+
         - name: created_at
           description: |
             {{ doc("stg_salesforce_deel_accounts__created_at") }}
@@ -355,6 +395,10 @@ models:
         - name: line_item_list_price
           description: |
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
+
+        - name: dealhub_expected_mrr
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__dealhub_expected_mrr") }}
 
         - name: line_item_country_name
           description: |

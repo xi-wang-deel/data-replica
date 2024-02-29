@@ -132,6 +132,11 @@ view: deel_hr_workflow_triggers {
     drill_fields: [detail*]
   }
 
+  measure: count_of_different_triggers {
+    hidden: no
+    type: count_distinct
+    sql: ${hris_trigger_type_id};;
+    }
 #}
 
 }

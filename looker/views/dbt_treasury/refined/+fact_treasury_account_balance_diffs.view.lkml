@@ -75,6 +75,17 @@ view: +fact_treasury_account_balance_diffs {
     sql: date_trunc(month, ${balance_at_raw}) = date_trunc(month, current_date());;
   }
 
+  dimension: is_active_balance {
+    type: yesno
+    group_label: "Boolean"
+    description: "If account_status = 'Close', will show only balances before closing date"
+    sql: iff(
+          (${treasury_account.account_status} = 'Close' and ${balance_at_date} <= ${treasury_account.closing_date})
+          or (${treasury_account.account_status} != 'Close' or ${treasury_account.account_status} is null),
+          true,
+          false);;
+  }
+
   dimension: is_balance_diff_less_than_1 {
     type: string
     description: "Clusterization for balance_diff:

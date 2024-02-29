@@ -232,7 +232,7 @@
 {% enddocs %}
 
 {% docs fact_payroll_cycles__expected_payroll_funding_date %}
-"Deadline for client to fund Deel          "
+"Deadline for client to fund Deel"
 {% enddocs %}
 
 {% docs fact_payroll_cycles__expected_payroll_publishing_date %}
@@ -288,8 +288,65 @@
 {% enddocs %}
 
 {% docs fact_payroll_cycles__payroll_event_created_at %}
-""
+"Date when the payroll cycle (event) was created"
 {% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_created_at %}
+"Date when the G2N report was created"
+{% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_updated_at %}
+"Last date when the G2N report was updated"
+{% enddocs %}
+
+{% docs fact_payroll_cycles__employer_cost %}
+g2n total cost
+{% enddocs %}
+
+{% docs fact_payroll_cycles__liabilities %}
+g2n liability value
+{% enddocs %}
+
+{% docs fact_payroll_cycles__net_salaries %}
+g2n net salary value
+{% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_total_employees %}
+number of contracts in g2n report 
+{% enddocs %}
+
+{% docs fact_payroll_cycles__g2n_contracts_discrepancies %}
+number of contracts with discrepancy comparing with payroll client report
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_client_report_contracts %}
+number of contracts in client payroll report
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_gl_generation_error %}
+TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payroll_current_version %}
+Current version of the same payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__gl_log_type %}
+GL log type
+{% enddocs %}
+
+{% docs fact_payroll_cycles__global_ledger_report_id %}
+Global Ledger report ID
+{% enddocs %}
+
+{% docs fact_payroll_cycles__global_ledger_log_id %}
+Global Ledger Log ID
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_gpgl_report_uploaded %}
+Boolean flag to identify whether the payroll cycle has a general ledger generated through the platform 
+{% enddocs %}
+
 
 # payroll_packages
 
@@ -710,6 +767,15 @@ Due date of the task
 Timestamp the task was started at
 {% enddocs %}
 
+{% docs fact_pcc_tasks__action_source %}
+Source of the action, should be PCC meaning Payroll Control Center
+{% enddocs %}
+
+{% docs fact_pcc_tasks__completed_by_email %}
+Email of the user who completed the task
+{% enddocs %}
+
+
 # dim_master_country_teams
 
 {% docs dim_master_country_teams__deel_profile_id %}
@@ -762,4 +828,197 @@ Timestamp the task was started at
 
 {% docs dim_master_country_teams__start_date %}
 "Deel employee start date"
+{% enddocs %}
+
+# gross_to_net_payroll_reports
+
+{% docs gross_to_net_payroll_reports__client_legal_entity_id %}
+Legal Entity ID
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__g2n_report_id %}
+Reference to G2NReport parent
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__icp_country_id %}
+ICP Country ID
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__payroll_event_external_id %}
+ID of payroll cycle
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__updater_id %}
+G2N updater ID
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__g2n_contracts_discrepancies %}
+number of contracts with discrepancy comparing with payroll client report
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__has_blocking_errors %}
+whether it encountered blocking errors during the G2N report generation
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__liabilities %}
+g2n liability value
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__net_salaries %}
+g2n net salary value
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__number_of_errors %}
+count the number of errors that occurred during the G2N report generation
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__number_of_validations %}
+count the number of validation items that occurred during the G2N report generation
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__employer_cost %}
+g2n total cost
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__g2n_total_employees %}
+number of contracts in g2n report
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__total_paid_through_deel %}
+total value paid through deel
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__work_cycle_end %}
+payroll cycle end date
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__work_cycle_start %}
+payroll cycle start date
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__g2n_created_at %}
+creation date of the g2n validation record
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__g2n_deleted_at %}
+deleted timestamp for g2n report record
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__pay_date %}
+expected pay date from the calendar
+{% enddocs %}
+
+{% docs gross_to_net_payroll_reports__g2n_updated_at %}
+last time when the g2n report record was updated
+{% enddocs %}
+
+# fact_employee_payroll_taxes
+
+{% docs fact_employee_payroll_taxes__adjusted_payroll_id %}
+Payroll event id of the original payroll cycle that the adjustment was made for, null if the tax paid wasn't an adjustment
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__contract_oid %}
+Contract oid of the employee who associate with the tax
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__payroll_event_id %}
+payroll event id of the cycle that tax was paid in
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__payroll_legal_entity_id %}
+Legal entity id of the employee
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__employee_name %}
+Name of the employee associated with the tax
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__gross_wages %}
+The gross wage of the employee
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__subject_wages_without_limit %}
+""
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__tax_amount %}
+Tax amount of the adjustment item
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__tax_code %}
+Code name of the tax
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__tax_name %}
+Name of the tax
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__tax_type %}
+Type of the tax (e.g, EE vs ER)
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__taxable_wages %}
+""
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__tax_created_at %}
+Tax created at timestamp
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__tax_updated_at %}
+Tax updated at timestamp
+{% enddocs %}
+
+{% docs fact_employee_payroll_taxes__unique_key %}
+Unique key/primary key of the table
+{% enddocs %}
+# dim_third_parties
+
+{% docs dim_third_parties__external_method_id %}
+Payment method reference to payment service
+{% enddocs %}
+
+{% docs dim_third_parties__legal_entity_id %}
+Entity ID with third party exception
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_id %}
+Third Party ID
+{% enddocs %}
+
+{% docs dim_third_parties__default_payer %}
+""
+{% enddocs %}
+
+{% docs dim_third_parties__remittance_cadence %}
+""
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_country %}
+Country of third party
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_label %}
+The client facing name of the third party
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_name %}
+Name of third party
+{% enddocs %}
+
+{% docs dim_third_parties__third_party_type %}
+""
+{% enddocs %}
+
+{% docs dim_third_parties__unique_key %}
+Table PK. It is the concat of third party id and entity id
+{% enddocs %}
+
+{% docs dim_third_parties__created_at %}
+Creation date of the third party record
+{% enddocs %}
+
+{% docs dim_third_parties__updated_at %}
+Last updated time for the third party record
 {% enddocs %}

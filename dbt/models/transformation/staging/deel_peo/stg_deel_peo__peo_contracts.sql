@@ -54,6 +54,7 @@ with final as (
         orig_hire_date::date as orig_hire_date,
         last_hire_date::date as last_hire_date,
         i9_alien_registration_expiration::date as i9_alien_registration_expiration_date,
+        is_active,
 
         -- Timestamps
         created_at,

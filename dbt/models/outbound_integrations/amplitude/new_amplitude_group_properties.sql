@@ -56,7 +56,7 @@ active_direct_employee_contracts as (
     select
         contractor_profile_id as profile_id,
         count(distinct contract_id) as num_active_direct_employee_contracts
-    from {{ ref('int_contracts') }}
+    from contracts
     where
         contract_type = 'global_payroll'
     group by 1
@@ -66,9 +66,19 @@ active_hris_direct_employee_contracts as (
     select
         contractor_profile_id as profile_id,
         count(distinct contract_id) as num_active_hris_direct_employee_contracts
-    from {{ ref('int_contracts') }}
+    from contracts
     where
         contract_type = 'hris_direct_employee'
+    group by 1
+),
+
+active_peo_employee_contracts as (
+    select
+        contractor_profile_id as profile_id,
+        count(distinct contract_id) as num_active_peo_employee_contracts
+    from contracts
+    where
+        contract_type = 'peo'
     group by 1
 ),
 
@@ -80,7 +90,8 @@ active_client_contracts as (
     where
         contract_type in (
             'ongoing_time_based', 'payg_milestones', 'payg_tasks',
-            'pay_as_you_go_time_based', 'eor', 'hris_direct_employer', 'global_payroll'
+            'pay_as_you_go_time_based', 'eor', 'hris_direct_employer', 'global_payroll',
+            'peo'
         )
     group by 1
 ),
@@ -91,7 +102,8 @@ active_client_contracts as (
     "client_profile_id",
     "direct_employee_profile_id",
     "hris_employee_profile_id",
-    "employee_profile_id"
+    "employee_profile_id",
+    "peo_employee_profile_id"
 ] %}
 
 {% for column in profile_columns %}
@@ -125,6 +137,7 @@ final as (
             'num_active_employee_contracts', active_employee_contracts.num_active_employee_contracts,
             'num_active_direct_employee_contracts', active_direct_employee_contracts.num_active_direct_employee_contracts,
             'num_active_hris_direct_employee_contracts', active_hris_direct_employee_contracts.num_active_hris_direct_employee_contracts,
+            'num_active_peo_employee_contracts', active_peo_employee_contracts.num_active_peo_employee_contracts,
             'num_active_client_contracts', active_client_contracts.num_active_client_contracts,
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id,
@@ -153,6 +166,10 @@ final as (
             on
                 profiles.profile_id = active_hris_direct_employee_contracts.profile_id
                 and profiles.profile_type = 'hris_direct_employee'
+        left join active_peo_employee_contracts
+            on
+                profiles.profile_id = active_peo_employee_contracts.profile_id
+                and profiles.profile_type = 'peo_employee'
         left join active_client_contracts
             on
                 profiles.profile_id = active_client_contracts.profile_id
@@ -178,6 +195,10 @@ final as (
                 profiles.profile_uuid = amplitude_events_employee_profile_id.employee_profile_id
                 and profiles.profile_type = 'contractor'
                 and profiles.is_employee = true
+        left join amplitude_events_peo_employee_profile_id
+            on
+                profiles.profile_uuid = amplitude_events_peo_employee_profile_id.peo_employee_profile_id
+                and profiles.profile_type = 'peo_employee'
         left join organizations
             on
                 profiles.last_organization_id = organizations.organization_id
@@ -188,6 +209,7 @@ final as (
         or amplitude_events_direct_employee_profile_id.direct_employee_profile_id is not null
         or amplitude_events_hris_employee_profile_id.hris_employee_profile_id is not null
         or amplitude_events_employee_profile_id.employee_profile_id is not null
+        or amplitude_events_peo_employee_profile_id.peo_employee_profile_id is not null
 )
 
 select * from final

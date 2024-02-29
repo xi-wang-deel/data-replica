@@ -123,8 +123,7 @@ active_payslips as (
         sum(iff(status = 'approved', 1, 0)) as total_active_payslips_approved
     from {{ ref('stg_deel_public__payslips') }}
     where
-        is_fivetran_deleted = false
-        and deleted_at is null
+        deleted_at is null
         and current_date() between from_date::date and to_date::date
     group by 1
 ),

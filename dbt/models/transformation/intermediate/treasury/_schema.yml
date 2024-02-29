@@ -73,7 +73,7 @@ models:
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
         Slack Channel ID: C05BE04PLTF
               
-        Description: Joins TMS reconciliations with invoices     
+        Description: Joins TMS reconciliations with invoices. This model has only pay-in financial transactions, it can be both incoming or outgoing.     
 
       columns:
         - name: reconciliation_invoice_id
@@ -81,3 +81,55 @@ models:
           tests:
             - unique
             - not_null
+
+        - name: deel_platform_id
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__deel_platform_id") }}
+
+        - name: financial_account_id
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
+
+        - name: financial_transaction_id
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+
+        - name: netsuite_journal_entry_id
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}   
+
+        - name: reconciliation_id
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}   
+
+        - name: deel_platform_type
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__deel_platform_type") }}   
+
+        - name: direction
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__direction") }}   
+
+        - name: provider
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__provider") }}     
+
+        - name: transactions_fees
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__fee") }}   
+
+        - name: transaction_amount
+          description: |
+            {{ doc("int_reconciliation_invoices__transaction_amount") }}   
+
+        - name: transaction_usd_amount
+          description: |
+            {{ doc("int_reconciliation_invoices__transaction_usd_amount") }}     
+
+        - name: invoice_payment_amount
+          description: |
+            {{ doc("stg_deel_public__invoice__payment_amount") }}   
+
+        - name: reconciled_at
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}   

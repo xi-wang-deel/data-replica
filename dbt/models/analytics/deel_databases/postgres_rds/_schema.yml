@@ -804,6 +804,10 @@ models:
         description: |
           {{ doc("base_invoices__saas_fee_service_report_period") }}
 
+      - name: one_off_tool_invoice_service_period_date
+        description: |
+          {{ doc("base_invoices__one_off_tool_invoice_service_period_date") }}
+
       - name: due_date
         description: |
           {{ doc("stg_deel_public__invoice__due_date") }}
@@ -967,6 +971,9 @@ models:
       - name: updated_at
         description: ""
 
+      - name: deletion_type
+        description: "this tracks how profiles delete their accounts using one of two ways: admin or self-serve"
+
 
 
 
@@ -1044,6 +1051,22 @@ models:
 
       - name: is_deel_shield
         description: "True/False - if the entity has Deel shield activated"
+
+      - name: is_missing_information
+        description: |
+          Whether or not the entity has "missing info" as indicated in admin.
+          
+          This check consists of: legal entity vat_id, legal entity registration number,
+          or organization industry being null or not.
+          
+          Note, this is not a completely accurate check, since the "missing info" label in admin
+          requires from frontend logic we are not able to reproduce. 
+          
+          Namely, there is a check for valid legal entity registration number in the frontend. Here,
+          we simply just check if the registration number is null or not.
+          
+          For reference, link to frontend logic: https://github.com/letsdeel/admin/blob/eccd94bd4337b59eba95f8c39089c4260a567d2b/src/stores/OrganizationStore.ts,
+          `hasMissingDetailsLabel` function.
 
       - name: country_code
         description: "Code of the country to which the entity belongs"
@@ -1532,6 +1555,10 @@ models:
         description: |
           {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
+
       - name: is_ea_redlining_allowed
         description: ''
 
@@ -1729,6 +1756,10 @@ models:
 
       - name: max_deleted_integration_activated_at
         description: "The most recent activated_at when deleted_at is not null (deleted) for all integrations per organization"
+
+      - name: insights_enabled_at
+        description: |
+          {{ doc("deel_public_organization__insights_enabled_at") }}
 
       - name: is_org_equity_enabled
         description: |

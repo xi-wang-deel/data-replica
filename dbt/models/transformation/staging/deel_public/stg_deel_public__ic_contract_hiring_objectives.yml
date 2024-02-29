@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__ic_contract_hiring_objectives
+    description: |
+      Data Owner: Jonny Drodge, Contractors team
+      
+      Slack Channel ID: C0609TD9C6N
+
+      Staging model for storing the objectives of hiring a given IC contract
+
+    columns:
+      - name: ic_contract_id
+        description: |
+          {{ doc("stg_deel_public__ic_contract_hiring_objectives__ic_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_hiring_objective_id
+        description: |
+          {{ doc("stg_deel_public__ic_contract_hiring_objectives__contract_hiring_objective_id") }}
+
+      - name: hiring_objective
+        description: |
+          {{ doc("stg_deel_public__ic_contract_hiring_objectives__hiring_objective") }}
+        tests:
+          - not_null
+
+      - name: hiring_objective_details
+        description: |
+          {{ doc("stg_deel_public__ic_contract_hiring_objectives__hiring_objective_details") }}

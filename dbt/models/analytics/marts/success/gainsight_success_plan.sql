@@ -51,19 +51,23 @@ final as (
         employees_onboarded_shield,
         employees_onboarded_peo,
         employees_onboarded_usp,
+        days_onboarding_delay,
 
         -- Booleans
         is_created,
         is_open,
         is_due,
         is_overdue,
+        is_cancelled,
         is_closed,
+        is_onboarding_delayed,
 
         -- Timestamps
         start_date,
         due_date,
         created_date,
         closed_date,
+        cancelled_date,
         actual_go_live_date,
         planned_go_live_date,
 

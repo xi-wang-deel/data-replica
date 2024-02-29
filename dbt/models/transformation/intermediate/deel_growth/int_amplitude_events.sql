@@ -4,7 +4,8 @@
     schema = 'marketing',
     materialized = 'incremental',
     unique_key = 'event_uuid',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    on_schema_change='append_new_columns'
 ) }}
 
 with events as (
@@ -26,12 +27,14 @@ final as (
         amplitude_id,
         session_id,
         _session_id,
+        organization_id,
         user_id,
         contractor_profile_id,
         client_profile_id,
         employee_profile_id,
         direct_employee_profile_id,
         hris_employee_profile_id,
+        peo_employee_profile_id,
         zendesk_ticket_id,
         agent_id,
 
@@ -55,6 +58,9 @@ final as (
         event_area,
         event_action,
         event_category,
+        product,
+        event_product,
+        slide_name,
 
         -- Booleans
         is_deel_internal,

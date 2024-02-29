@@ -57,4 +57,4 @@ from escalated_to_ex as e
         on u.user_id = grm.user_id
     left join {{ ref('stg_zendesk_support_deel__groups') }} as g
         on grm.group_id = g.group_id
-where (g.name in ('Employee Experience L1', 'Employee Experience L2', 'Employee Experience', 'HR Experience') or comm.comment_id is null)
+where (g.group_category in ('HR Experience') or comm.comment_id is null)

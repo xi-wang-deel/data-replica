@@ -10,16 +10,35 @@
 
 with payout as (
     select
-        date_trunc('month', payment_created_at) as month,
+        date_trunc('month', withdrawal_paid_at) as month,
         tms_provider_name as provider,
         round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
         round(sum(fintech_revenue_usd), 2) as revenue_usd,
         round(sum(fintech_cost_usd), 2) as cost_usd,
         round(sum(fintech_margin_usd), 2) as margin_usd,
         round(sum(payment_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
-        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct transaction_id) as count_transactions
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
+    where not is_deel_card
+    group by 1, 2
+),
+
+payout_cards as (
+    select
+        date_trunc('month', cards_transaction_created_at) as month,
+        tms_provider_name as provider,
+        round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
+        round(sum(fintech_revenue_usd), 2) as revenue_usd,
+        round(sum(fintech_cost_usd), 2) as cost_usd,
+        round(sum(fintech_margin_usd), 2) as margin_usd,
+        round(sum(payment_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct transaction_id) as count_transactions
+
+    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    where is_deel_card
     group by 1, 2
 ),
 
@@ -28,11 +47,12 @@ payin as (
         date_trunc('month', paid_at) as month,
         provider as provider,
         round(sum(payment_amount_usd), 2) as total_volumes_usd,
-        round(sum(fintech_revenue_usd), 2) as revenue_usd,
-        round(sum(total_fees_usd), 2) as cost_usd,
-        round(sum(fintech_margin_usd), 2) as margin_usd,
+        round(sum(fintech_revenue_usd + coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as revenue_usd,
+        round(sum(tms_fees_usd), 2) as cost_usd,
+        round(sum(fintech_margin_usd + coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as margin_usd,
         round(sum(payin_provider_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
-        round(sum(iff(currency = payment_currency, 0, payment_amount_usd)), 2) as fx_final_usd_amount
+        round(sum(iff(currency = payment_currency, 0, payment_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct invoice_id) as count_transactions
     from {{ ref('fintech__margin_payin') }}
     group by 1, 2
 ),
@@ -46,7 +66,8 @@ intercompany as (
         round(sum(total_costs_usd), 2) as cost_usd,
         -round(sum(total_costs_usd), 2) as margin_usd,
         0 as payment_exchange_fixed_revenue_usd,
-        round(sum(iff(bool_is_currency_buyer_receiver_the_same = 1, 0, receiver_amount_usd)), 2) as fx_final_usd_amount
+        round(sum(iff(bool_is_currency_buyer_receiver_the_same = 1, 0, receiver_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct intercompany_transaction_id) as count_transactions
 
     from {{ ref('fintech_intercompany_transactions') }}
     where is_wise = 'Yes'
@@ -56,7 +77,7 @@ intercompany as (
 unioned as (
     select
         'payout_margin' as type,
-        'per_transaction_margin' as sub_type,
+        'contractor_withdrawals_margin' as sub_type,
         month,
         provider,
         total_volumes_usd,
@@ -64,8 +85,26 @@ unioned as (
         cost_usd,
         margin_usd,
         payment_exchange_fixed_revenue_usd,
-        fx_final_usd_amount
+        fx_final_usd_amount,
+        count_transactions
     from payout
+    where month is not null
+
+    union all
+
+    select
+        'payout_margin' as type,
+        'cards_margin' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions
+    from payout_cards
     where month is not null
 
     union all
@@ -80,7 +119,8 @@ unioned as (
         cost_usd,
         margin_usd,
         payment_exchange_fixed_revenue_usd,
-        fx_final_usd_amount
+        fx_final_usd_amount,
+        count_transactions
     from intercompany
     where month is not null
 
@@ -88,7 +128,7 @@ unioned as (
 
     select
         'payin_margin' as type,
-        'per_transaction_margin' as sub_type,
+        'payin_margin' as sub_type,
         month,
         provider,
         total_volumes_usd,
@@ -96,7 +136,8 @@ unioned as (
         cost_usd,
         margin_usd,
         payment_exchange_fixed_revenue_usd,
-        fx_final_usd_amount
+        fx_final_usd_amount,
+        count_transactions
     from payin
     where month is not null
 
@@ -105,7 +146,7 @@ unioned as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['type','total_volumes_usd','month']) }}
+        {{ dbt_utils.generate_surrogate_key(['type','total_volumes_usd','count_transactions','month']) }}
             as monthly_fintech_margin_id,
         -- Strings
         sub_type,
@@ -118,6 +159,7 @@ final as (
         margin_usd,
         payment_exchange_fixed_revenue_usd,
         fx_final_usd_amount,
+        count_transactions,
         -- Booleans
 
         -- Dates

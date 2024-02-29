@@ -17,6 +17,15 @@ view: dim_gp_entities {
     default_value: "Date"
   }
 
+  set: details {
+    fields: [
+      payroll_legal_entity_id,
+      legal_entity_name,
+      organization_id,
+      country_code
+    ]
+  }
+
 
 ##################
 #---DIMENSIONS---#
@@ -164,8 +173,16 @@ view: dim_gp_entities {
     sql: ${TABLE}."HAS_CUSTOMER_DELIVERABLE_DOCUMENT" ;;
   }
 
+  dimension: has_funding_request_g2n_enabled {
+    group_label: "GP Features"
+    description: "Yes if entity has enabled new way of calculation liabilities"
+    type: yesno
+    sql: ${TABLE}."HAS_FUNDING_REQUEST_G2N_ENABLED" ;;
+  }
+
   dimension: number_chart_account {
-    hidden: yes
+    hidden: no
+    label: "Chart of Account"
     group_label: "Entity Information"
     description: "Number of chart accounts"
     type: number
@@ -290,6 +307,22 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."GP_CUSTOMER_DELIVERABLES_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: funding_request_g2n_feature_enabled_at {
+    group_label: "Feature Date Fields"
+    description: "Time when legal entity enabled new way of calculation liabilities"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FUNDING_REQUEST_G2N_FEATURE_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 
   dimension_group: first_parallel_payroll_cycle_generated {
     group_label: "Date Fields"
@@ -381,6 +414,6 @@ view: dim_gp_entities {
     group_label: "Count metrics"
     description: "Count of total entities"
     type: count
-    drill_fields: [legal_entity_name]
+    drill_fields: [details*]
   }
 }

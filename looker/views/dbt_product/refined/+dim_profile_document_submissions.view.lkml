@@ -23,8 +23,14 @@ view: +dim_profile_document_submissions {
 
   dimension: days_since_profile_creation {
     type: number
-    sql: datediff('days', ${dim_profile.created_date}, ${created_at_raw});;
+    sql: datediff('days', ${profile_created_at_raw}, ${created_at_raw});;
     description: "Number of days to upload since the profile creation date"
+  }
+
+  dimension: days_since_request {
+    type: number
+    sql: datediff('days', ${requested_at_raw}, ${created_at_raw});;
+    description: "Number of days to upload since the file requested date"
   }
 
 #}
@@ -49,7 +55,7 @@ view: +dim_profile_document_submissions {
 
   measure: avg_days_to_upload {
     type: average
-    sql: ${days_since_profile_creation} ;;
+    sql: ${days_since_request} ;;
     drill_fields: [detail*]
     description: "Average number of days since profile creation to file submission"
     value_format_name: decimal_1

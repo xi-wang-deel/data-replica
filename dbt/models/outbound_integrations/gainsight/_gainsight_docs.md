@@ -165,10 +165,6 @@ Note, historical data started collection on Nov 21st 2022.
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for fixed, milestone, and payg contracts.
 {% enddocs %}
 
-{% docs export_gainsight_organizations__onboarding_check_list_completed_at %}
-Date the organization has completed all onboarding steps on the platform
-{% enddocs %}
-
 {% docs export_gainsight_organizations__org_age_in_months %}
 The age of the organization in months based on current_date and first_payment_date_including_deposits
 {% enddocs %}

@@ -50,6 +50,9 @@ with base_contracts as (
         peo_contracts.orig_hire_date,
         peo_contracts.last_hire_date,
         peo_contracts.i9_alien_registration_expiration_date,
+        peo_contracts.activated_at,
+        peo_contracts.deactivated_at,
+        peo_contracts.is_active,
         contract.country,
         contract.state,
         contract.contractor_profile_id as peo_employee_profile_id,
@@ -62,7 +65,12 @@ with base_contracts as (
         emp_profile.created_at as employee_profile_created_at,
         contract.contractor_profile_id is not null as is_employee_profile_created,
         peo_contracts.prism_employee_id is not null as is_prism_employee_profile_created,
-        peo_contracts.prism_client_id is not null as is_prism_client_profile_created
+        peo_contracts.prism_client_id is not null as is_prism_client_profile_created,
+
+        peo_clients.client_name,
+        peo_clients.activated_at as client_activated_at,
+        peo_clients.deactivated_at as client_deactivated_at,
+        peo_clients.is_active as is_client_active
 
     from
         {{ ref('stg_deel_peo__peo_contracts') }} as peo_contracts
@@ -72,6 +80,8 @@ with base_contracts as (
             on contract.contractor_profile_id = emp_profile.profile_id
         left join {{ ref('base_team') }} as b_team
             on contract.team_id = b_team.team_id
+        left join {{ ref('stg_deel_peo__peo_clients') }} as peo_clients
+            on peo_clients.deel_entity_id = contract.client_legal_entity_id
 ),
 
 peo_employees as (
@@ -152,6 +162,7 @@ compliance_documents as (
             on
                 contract_requirements.contract_requirement_id = submissions.contract_requirement_id
                 and base_contracts.deel_contract_id = submissions.deel_contract_id
+    where contract_requirements.title not in ('I-9')
 ),
 
 compliance_documents_agg as (
@@ -298,6 +309,7 @@ final as (
         base_contracts.job_title,
         base_contracts.employee_email,
         base_contracts.invited_email,
+        base_contracts.client_name,
 
         peo_employees.employee_emergency_contact_phone,
         peo_employees.employee_emergency_contact_name,
@@ -338,6 +350,8 @@ final as (
         base_contracts.is_employee_profile_created,
         base_contracts.is_prism_employee_profile_created,
         base_contracts.is_prism_client_profile_created,
+        base_contracts.is_active,
+        base_contracts.is_client_active,
         peo_employees.has_accepted_electronic_consent_fill,
         peo_employees.is_waiting_for_ssn,
 
@@ -350,7 +364,7 @@ final as (
         compliance_documents_agg.has_all_mandatory_compliance_documents_required_before_start,
         compliance_documents_agg.has_w4_submitted,
 
-        iff(i9sec1.i9_section1_status = 'submitted', true, false) as has_i9_section1_submitted,
+        iff(i9sec1.i9_section1_status in ('submitted', 'approved'), true, false) as has_i9_section1_submitted,
         iff(i9ri.representative_invitation_id is not null, true, false) as has_i9_section2_representative_elected,
         iff(i9sec2.i9_section2_status in ('submitted', 'approved'), true, false) as has_i9_section2_submitted_by_representative,
 
@@ -369,6 +383,10 @@ final as (
         base_contracts.created_at,
         base_contracts.updated_at,
         base_contracts.employee_profile_created_at,
+        base_contracts.activated_at,
+        base_contracts.deactivated_at,
+        base_contracts.client_activated_at,
+        base_contracts.client_deactivated_at,
         i9sec1.i9_section_1_approved_at,
         i9sec1.i9_section_1_rejected_at,
 

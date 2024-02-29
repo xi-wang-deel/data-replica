@@ -10,7 +10,7 @@ view: fact_payroll_cycles {
 
 ## Owner:Joao Ducatti ;;
 ## Created date: 07-dec-23;;
-## Updated date: 28-dec-23;;
+## Updated date: 21-feb-24;;
 ## Description: 'SOT fact table with payroll cycles data for GP, EOR and PEO payroll;;
 
 #}
@@ -82,6 +82,34 @@ view: fact_payroll_cycles {
     description: "FK for calendar database. Identify the payroll calendar configuration"
   }
 
+  dimension: global_ledger_report_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.global_ledger_report_id ;;
+    description: "Global Ledger report ID"
+  }
+
+  dimension: global_ledger_log_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.global_ledger_log_id ;;
+    description: "Global Ledger log ID"
+  }
+
+  dimension: gl_log_type {
+    type: string
+    group_label: "GL information"
+    sql: ${TABLE}.gl_log_type ;;
+    description: "Type of General Ledger log. It could be: AUDIT, CONSOLIDATED or EMPLOYEE"
+  }
+
+  dimension: payroll_current_version {
+    type: string
+    group_label: "Payroll Information"
+    sql: ${TABLE}.payroll_current_version ;;
+    description: "The current version of the same payroll cycle"
+  }
+
   dimension: payroll_cycle_reference {
     type: string
     group_label: "Payroll Information"
@@ -119,6 +147,7 @@ view: fact_payroll_cycles {
 
   dimension: employments_w_recurring_items {
     type: number
+    group_label: "Recurring Items"
     sql: ${TABLE}.employments_w_recurring_items ;;
     description: "Number of employments in that cycle with recurring items"
   }
@@ -135,14 +164,23 @@ view: fact_payroll_cycles {
     description: "Boolean for if cycle was published using auto publish setting."
   }
 
+  dimension: is_gpgl_report_uploaded {
+    label: "Is GP GL report uploaded"
+    type: yesno
+    sql: ${TABLE}.is_gpgl_report_uploaded ;;
+    description: "Boolean to identify if the payroll cycle has General Ledger report generated"
+  }
+
   dimension: total_recurring_items {
     type: number
+    group_label: "Recurring Items"
     sql: ${TABLE}.total_recurring_items ;;
     description: "Number of recurring items related to that payroll cycle"
   }
 
   dimension: recurring_items_amount {
     type: number
+    group_label: "Recurring Items"
     sql: ${TABLE}.recurring_items_amount ;;
     description: "Sum of value of recurring items related to that payroll cycle"
   }
@@ -322,6 +360,22 @@ view: fact_payroll_cycles {
     description: "YES if the entity has Deel Payroll Connect enabled"
   }
 
+  dimension: has_g2n_contract_discrepancy {
+    label: "Has G2N contract discrepancy"
+    type: yesno
+    group_label: "Payroll Flags"
+    sql: ${TABLE}.g2n_contracts_discrepancies > 0 ;;
+    description: "YES if the payroll cycle has contract discrepancy between client payroll report and G2N report"
+  }
+
+  dimension: has_gl_generation_error {
+    label: "Has GL generation error"
+    type: yesno
+    group_label: "GL information"
+    sql: ${TABLE}.has_gl_generation_error ;;
+    description: "TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null. Flag with accurate information from 16th Feb 2024, the date when the database in the backend was created"
+  }
+
   dimension: has_embedded_payroll_enabled {
     type: yesno
     group_label: "Payroll Flags"
@@ -355,10 +409,26 @@ view: fact_payroll_cycles {
 
   dimension: total_employees {
     type: number
-    group_label: "Payroll Information"
+    group_label: "Payroll Contracts"
     hidden: yes
-    sql: ${TABLE}.total_employees ;;
+    sql: ${TABLE}.g2n_total_employees ;;
     description: "G2N total employee per G2N report"
+  }
+
+  dimension: g2n_contracts_discrepancies {
+    type: number
+    group_label: "Payroll Contracts"
+    hidden: yes
+    sql: ${TABLE}.g2n_contracts_discrepancies ;;
+    description: "Number of contracts with discrepancy comparing with payroll client report"
+  }
+
+  dimension: client_report_contracts {
+    type: number
+    group_label: "Payroll Contracts"
+    hidden: yes
+    sql: ${TABLE}.count_client_report_contracts ;;
+    description: "number of contracts in client payroll report"
   }
 
   dimension_group: cycle_start {
@@ -764,6 +834,36 @@ view: fact_payroll_cycles {
     sql: ${TABLE}.auto_publish_created_at ;;
     description: "Timestamp for when the auto publish action was created for the payslip on entity + cycle level"
     group_label: "Auto-Publish Timestamps"
+  }
+
+  dimension_group: g2n_created {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.g2n_created_at ;;
+    description: "Date when the G2N report was created"
+    group_label: "G2N Timestamps"
+  }
+
+  dimension_group: g2n_updated_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.g2n_updated_at ;;
+    description: "Last date when the G2N report was updated"
+    group_label: "G2N Timestamps"
   }
 
 #}

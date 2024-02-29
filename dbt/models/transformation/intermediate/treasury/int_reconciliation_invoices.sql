@@ -64,13 +64,16 @@ final as (
         transactions.financial_transaction_id,
         reconciliations.reconciliation_id,
         reconciliations.netsuite_journal_entry_id,
+        transactions.direction,
+        iff(transactions.direction = 'OUTGOING', -1, 1) as direction_multiplier,
         iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id) as invoice_id,
         reconciliations.deel_platform_type,
         transactions.fee as transactions_fees,
-        transactions.amount as transaction_amount,
-        transactions.usd_amount as transaction_usd_amount,
+        transactions.amount * direction_multiplier as transaction_amount,
+        transactions.usd_amount * direction_multiplier as transaction_usd_amount,
         base_invoices.payment_amount as invoice_payment_amount,
-        transactions.provider
+        transactions.provider,
+        reconciliations.reconciled_at
 
     from {{ ref('stg_deel_treasury__reconciliations') }} as reconciliations
         left join {{ ref('stg_deel_treasury__financial_transactions') }} as transactions
@@ -84,13 +87,13 @@ final as (
                 iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id)
                 = base_invoices.invoice_id
     where
-        transactions.direction = 'INCOMING'
+        transactions.direction in ('INCOMING', 'OUTGOING')
         and reconciliations.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
 )
 
 select
     -- IDs
-    {{ dbt_utils.generate_surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }}
+    {{ dbt_utils.generate_surrogate_key(['financial_transaction_id', 'deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }}
         as reconciliation_invoice_id,
     deel_platform_id,
     financial_account_id,
@@ -100,14 +103,16 @@ select
     reconciliation_id,
     -- Strings
     deel_platform_type,
+    direction,
     provider,
     -- Numerics
     transactions_fees,
     transaction_amount,
     transaction_usd_amount,
-    invoice_payment_amount
+    invoice_payment_amount,
     -- Booleans
     -- Dates
+    reconciled_at
     -- Timestamps
     -- Semi-structured data
 

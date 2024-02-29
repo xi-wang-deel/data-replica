@@ -1,3 +1,4 @@
+-- dim_background_check_retention.sql
 
 {{ config(
     materialized = "table",
@@ -7,12 +8,18 @@
     unique_key = 'background_checks_retention_id'
 ) }}
 
-with first_month as (
+with fact_background_checks as (
+    select *
+    from
+        {{ ref('fact_background_checks') }}
+),
+
+first_month as (
     select
         organization_id,
         min(date_trunc('month', contract_created_at::date)) as first_month
     from
-        {{ ref('fact_background_checks') }}
+        fact_background_checks
     group by
         organization_id
 ),
@@ -29,34 +36,31 @@ number_orgs as (
 
 org_months as (
     select distinct
-        bc.organization_id,
-        fm.first_month,
-        datediff('month', fm.first_month, date_trunc('month', bc.contract_created_at::date)) as months
+        fact_background_checks.organization_id,
+        first_month.first_month,
+        datediff('month', first_month.first_month, date_trunc('month', fact_background_checks.contract_created_at::date)) as months
     from
-        {{ ref('fact_background_checks') }} as bc
-        left join first_month as fm
-            on bc.organization_id = fm.organization_id
+        fact_background_checks
+        left join first_month
+            on fact_background_checks.organization_id = first_month.organization_id
 ),
 
-retention_matrix_background_checks as (
+final as (
     select
-        om.first_month,
-        nor.number_orgs,
-        om.months,
-        count(distinct om.organization_id) as month_number_orgs,
-        count(distinct om.organization_id) / nor.number_orgs as percentage_orgs
+        {{ dbt_utils.generate_surrogate_key(['org_months.first_month', 'org_months.months']) }} as background_checks_retention_id,
+        org_months.first_month,
+        number_orgs.number_orgs,
+        org_months.months,
+        count(distinct org_months.organization_id) as month_number_orgs,
+        count(distinct org_months.organization_id) / number_orgs.number_orgs as percentage_orgs
     from
-        org_months as om
-        join number_orgs as nor
-            on om.first_month = nor.first_month
+        org_months
+        inner join number_orgs
+            on org_months.first_month = number_orgs.first_month
     group by
-        om.first_month,
-        nor.number_orgs,
-        om.months
+        org_months.first_month,
+        number_orgs.number_orgs,
+        org_months.months
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['first_month', 'months']) }} as background_checks_retention_id,
-    *
-from
-    retention_matrix_background_checks
+select * from final

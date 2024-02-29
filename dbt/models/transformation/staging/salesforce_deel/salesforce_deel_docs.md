@@ -149,6 +149,46 @@ BDA Status defining if the account is qualified or disqualified
 List of countries where the client is active
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__crunchbase_latest_round_date %}
+Latest funding round date according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_url %}
+URL according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_rank %}
+Rank according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_categories %}
+Crunchbase Category
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_acquired_by %}
+Who the client was acquired by according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_country %}
+Country according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_latest_round_funding_type_series %}
+Latest funding series type according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_number_of_acquisitions %}
+Number of acquisitions according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_all_investors %}
+All investors according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd %}
+Money raised in last round according to Crunchbase
+{% enddocs %}
+
 
 # stg_salesforce_deel_opportunities
 
@@ -474,6 +514,11 @@ The price per unit paid by the customer in question, after discounts
 
 {% docs stg_salesforce_deel_opportunity_line_items__line_item_list_price %}
 The list price per unit before discounts, may change for individual customers 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__dealhub_expected_mrr %}
+Replica of the formula field expected_mrr in Salesforce, which has some custom logic written for Dealhub opportunities, 
+defined by Revops
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunity_line_items__line_item_country_name %}

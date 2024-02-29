@@ -1,4 +1,4 @@
--- fact_revenues.sq
+-- fact_revenues.sql
 
 {{ config(
     materialized = "table",
@@ -41,7 +41,7 @@ is_coming_from_partnership as (
 first_deposit_or_payment_per_org as (
     select
         organization_id,
-        company_size_segment,
+        account_csm_segment,
         legal_entity_country_code,
         first_payment_date_including_deposits
     from {{ ref('base_organization') }}
@@ -125,7 +125,7 @@ final as (
         b.is_revenue_switched,
         b.status,
         b.modification_category,
-        fdoppo.company_size_segment,
+        fdoppo.account_csm_segment,
         c.deel_region,
         b.business_unit,
         b.new_revenue_type

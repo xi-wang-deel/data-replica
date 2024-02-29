@@ -30,6 +30,37 @@ escalated_to_ex as (
         {{ ref('stg_zendesk_support_deel__tickets_tag_history') }}
     where tag in ('escalate_to_emp_exp')
     group by ticket_id
+),
+
+first_escalated_at as (
+    select
+        tg.ticket_id,
+        min(tg.updated) as first_escalated_at
+    from
+        {{ ref('stg_zendesk_support_deel__tickets_tag_history') }} as tg
+    where
+        (tg.tag in (
+            'escalate_to_kyc',
+            'escalate_to_emp_exp',
+            'sent_to_exp',
+            'escalated_to_employee_exp',
+            'escalate_to_employee_experience_l1',
+            'escalate_to_sales',
+            'escalate_to_csm',
+            'sent_to_csm',
+            'escalated_to_payroll',
+            'escalated_to_techops',
+            'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
+            'pop_request_dlocal',
+            'escalated_to_mobility',
+            'escalated_to_fintech',
+            'l2_slack_consult',
+            'l2_escalated_to_payroll',
+            'l2_escalated_to_mobility',
+            'l2_escalated_to_hrx'
+        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
+        and tg.is_tagged = true
+    group by tg.ticket_id
 )
 
 select
@@ -50,6 +81,11 @@ select
     sum(case when status_history.status = 'new' then status_history.status_duration_hours end) as new_status_duration_hours,
     sum(case when status_history.status = 'solved' and status_history.rank != 1 then status_history.status_duration_hours end)
         as partial_inbetween_solved_status_duration_hours,
+    sum(case
+        when status_history.status = 'open' and status_history.status_update < fe.first_escalated_at
+            then status_history.status_duration_hours
+    end)
+        as open_status_duration_hours_before_first_escalation,
     -- metrics only for EX team
     sum(
         case
@@ -116,6 +152,8 @@ from
     status_history as status_history
     left join escalated_to_ex as esc_ex
         on status_history.ticket_id = esc_ex.ticket_id
+    left join first_escalated_at as fe
+        on status_history.ticket_id = fe.ticket_id
     left join {{ ref('stg_zendesk_support_deel__tickets') }} as tickets
         on status_history.ticket_id = tickets.ticket_id
 group by status_history.ticket_id

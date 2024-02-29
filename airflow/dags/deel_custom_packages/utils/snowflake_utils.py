@@ -121,7 +121,7 @@ def get_last_updated_at(
             )
             last_updated_at = default
 
-    return last_updated_at
+    return last_updated_at or default
 
 
 def get_table_column_names(
@@ -459,29 +459,126 @@ def write_dbt_build_log_parser_snowflake(data, context):
         )
 
 
+def execute_query(query, returns_results: bool = False, log: str = "Query successfully executed"):
+    """
+    Executes the given query/queries. If query is a str, the query will be executed and can return results.
+    If the query is a list of strings, all the queries will be executed in one session and cannot return results.
+    Returns a list of dictionaries if returns_results = True
+    """
+    try:
+        with snowflake_connection() as con:
+            if isinstance(query, str):
+                cursor = con.cursor()
+                results = cursor.execute(query)
+                if returns_results:
+                    rows = results.fetchall()
+                    # Get column names from the cursor description
+                    column_names = [desc[0] for desc in results.description]
+                    # Create a list of dictionaries
+                    result_list = [dict(zip(column_names, row)) for row in rows]
+
+                    return result_list
+
+            elif isinstance(query, list):
+                cursor = con.cursor()
+                for idx, qry in enumerate(query):
+                    cursor.execute(qry)
+                    logging.info(f"executed query {idx+1}/{len(query)} successfully")
+            else:
+                raise ValueError("query is neither a string or a list of strings")
+
+            logging.info(log)
+
+    except snowflake.connector.errors.ProgrammingError as e:
+        error = f"An error occurred while executing the query: {e}"
+        raise Exception(error)
+
+
 def drop_table(db: str, schema: str, table_name: str):
     """
     Drops the given table
     """
     drop_qry = f"DROP TABLE IF EXISTS {db}.{schema}.{table_name}"
-    with snowflake_connection() as con:
-        con.cursor().execute(drop_qry)
-
-    logging.info(f"{db}.{schema}.{table_name} dropped successfully")
+    execute_query(query=drop_qry, log=f"{db}.{schema}.{table_name} dropped successfully")
 
 
-def create_table(db: str, schema: str, table_name: str, cols_dict: dict, drop_first: bool = False):
+def create_table(
+        db: str,
+        schema: str,
+        table_name: str,
+        cols_dict: dict = None,
+        csv_file_location: str = None,
+        drop_first: bool = False,
+        ):
     """
-    Creates a table with the given table structure
+    Creates a table db.schema.table_name with the following steps
+        - Drops the table first if drop_first = True
+        - If cols_dict has been provided, creates the table with columns defined in cols dict
+        - If csv_file_location has been provided, creates the table with columns as defined on the csv in S3
     """
-    qry = f"""
-        CREATE TABLE IF NOT EXISTS {db}.{schema}.{table_name}
-        ({", ".join(f"{colname} {data_type}" for colname, data_type in cols_dict.items())});
-    """
-    with snowflake_connection() as con:
-        if drop_first:
-            drop_table(db=db, schema=schema, table_name=table_name)
+    if not cols_dict and not csv_file_location:
+        raise ValueError("Provide cols_dict or csv_file_location to get table columns")
+    elif cols_dict and csv_file_location:
+        raise ValueError("Provide either cols_dict or csv_file_location")
+    elif cols_dict:
+        qry = f"""
+            CREATE TABLE IF NOT EXISTS {db}.{schema}.{table_name}
+            ({", ".join(f"{colname} {data_type}" for colname, data_type in cols_dict.items())});
+        """
+    else:
+        qry = [
+            f"use database {db}",
+            f"""
+            create table {db}.{schema}.{table_name}
+            using template (
+            select  array_agg(object_construct(*))
+                from table(
+                    infer_schema(
+                        location=>'{csv_file_location}',
+                        file_format=>'csv_format_parse_header',
+                        IGNORE_CASE => TRUE
+                    )
+                )
+            )
+            """,
+        ]
+    if drop_first:
+        drop_table(db=db, schema=schema, table_name=table_name)
+    logging.info(f"Running the query: {qry}")
+    execute_query(query=qry, log=f"{db}.{schema}.{table_name} created/already exists")
 
-        logging.info(f"Running the query: {qry}")
-        con.cursor().execute(qry)
-        logging.info(f"{db}.{schema}.{table_name} created/already exists")
+
+def load_delta_table(task_id: str, ti, key: str = "return_value"):
+    """
+    Loads a delta table from S3 using the queries pulled from Xcom using the task_id and key provided
+    Assumes that the target table already exists and has the same name as the S3 file.
+
+    """
+    copy_query = ti.xcom_pull(task_ids=task_id, key=key)
+    logging.info(f"Preparing to run query: {copy_query}")
+    query_list = copy_query.split(";")
+    # for idx, query in enumerate(query_list):
+    execute_query(query=query_list, log="Successfully executed all queries")
+
+
+def insert_delta_data(db: str, table_name: str, unique_key: str):
+    """
+    Inserts data from delta table to the main table.
+    Assumes that;
+        - unique_key is unique and only records missing in main table will be inserted
+        - the delta table has the same name as the main table but has the prefix _delta
+        - the two tables have the same structure, but main table has two extra columns _audit_created_date
+            and _audit_created_by
+    """
+    query = f"""
+        insert into {db}.API.{table_name}
+        select delta.*,
+            current_timestamp() as _audit_created_date,
+            'AIRFLOW' as _audit_created_by
+        from {db}.API.{table_name}_delta as delta
+        left join {db}.API.{table_name} as main
+            on delta.{unique_key} = main.{unique_key}
+        where main.{unique_key} is null;
+    """
+    logging.info(f"Preparing merge, runing query: {query}")
+    execute_query(query=query, log="Load finished, rows successfully inserted.")

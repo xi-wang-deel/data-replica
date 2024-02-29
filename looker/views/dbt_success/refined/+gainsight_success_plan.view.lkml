@@ -2,6 +2,19 @@ include: "/looker/views/dbt_success/base/gainsight_success_plan.view.lkml"
 
 view: +gainsight_success_plan {
 
+# #####################
+# MEASURES
+# #####################
+
+#{
+
+  measure: sum_days_onboarding_delay {
+    group_label: "SP Onboarding Measures"
+    type: sum
+    sql: ${TABLE}.days_onboarding_delay ;;
+    description: "Sum of the number of days between the planned and actual go-live date for a CS Success Plan Onboarding"
+  }
+
   measure: sum_objective_closed_won {
     group_label: "Objective Measures"
     type: sum
@@ -99,4 +112,7 @@ view: +gainsight_success_plan {
     sql: ${TABLE}.employees_onboarded_peo ;;
     description: "Number of PEOs onboarded"
   }
+
+#}
+
 }

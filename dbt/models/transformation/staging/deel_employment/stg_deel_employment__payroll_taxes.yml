@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_taxes
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Sebastian Blasetti
+        
+        This table displays tax information for each employee across different payroll cycles.
+
+    columns:
+      - name: payroll_tax_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__payroll_tax_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__employment_payroll_event_id") }}
+
+      - name: entity_registration_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__entity_registration_id") }}
+
+      - name: entity_tax_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__entity_tax_id") }}
+
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__tax_id") }}
+
+      - name: gross_wages
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__gross_wages") }}
+
+      - name: is_resident
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__is_resident") }}
+
+      - name: subject_wages_without_limit
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__subject_wages_without_limit") }}
+
+      - name: tax_amount
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__tax_amount") }}
+
+      - name: tax_qtd_amount
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__tax_qtd_amount") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__tax_rate") }}
+
+      - name: tax_ytd_amount
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__tax_ytd_amount") }}
+
+      - name: taxable_wages
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__taxable_wages") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_taxes__updated_at") }}

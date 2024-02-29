@@ -18,26 +18,28 @@ select
     name,
     currency,
     case
-        when row_number() over (
-            partition by
-                financial_account_key,
-                date_trunc('month', balance_date)
-            order by balance_date asc
-        ) = 1
+        when
+            row_number() over (
+                partition by
+                    financial_account_key,
+                    date_trunc('month', balance_date)
+                order by balance_date asc
+            ) = 1
             then 'First'
-        when row_number() over (
-            partition by
-                financial_account_key,
-                date_trunc('month', balance_date)
-            order by balance_date desc
-        ) = 1
+        when
+            row_number() over (
+                partition by
+                    financial_account_key,
+                    date_trunc('month', balance_date)
+                order by balance_date desc
+            ) = 1
             then 'Last'
     end as balance_monthly_phase,
 
     -- Numerics
     balance,
     usd_balance,
-    iff(usd_balance = 0, null, balance / usd_balance)::number(38,2) as fx_rate,
+    iff(usd_balance = 0, null, balance / usd_balance)::number(38, 2) as fx_rate,
 
     -- Booleans
 
@@ -49,4 +51,4 @@ select
 
 
 from
-     {{ ref('stg_deel_treasury__date_balances') }}
+    {{ ref('stg_deel_treasury__date_balances') }}

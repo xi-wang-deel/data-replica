@@ -17,35 +17,39 @@ models:
 
       - name: message_id
         description: |
-          {{ doc("front_deel_message__message_id") }}
+          {{ doc("stg_front_deel_message__message_id") }}
         tests:
           - not_null
 
       - name: conversation_id
         description: |
-          {{ doc("front_deel_message__conversation_id") }}
+          {{ doc("stg_front_deel_message__conversation_id") }}
 
       - name: author_id
         description: |
-          {{ doc("front_deel_message__author_id") }}
+          {{ doc("stg_front_deel_message__author_id") }}
 
       - name: message_type
         description: |
-          {{ doc("front_deel_message__message_type") }}
+          {{ doc("stg_front_deel_message__message_type") }}
 
       - name: message_blurb
         description: |
-          {{ doc("front_deel_message__message_blurb") }}
+          {{ doc("stg_front_deel_message__message_blurb") }}
+
+      - name: message_body
+        description: |
+          {{ doc("stg_front_deel_message__message_body") }}
 
       - name: is_message_inbound
         description: |
-          {{ doc("front_deel_message__is_message_inbound") }}
+          {{ doc("stg_front_deel_message__is_message_inbound") }}
 
       - name: message_created_at
         description: |
-          {{ doc("front_deel_message__message_created_at") }}
+          {{ doc("stg_front_deel_message__message_created_at") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_inbox__fivetran_synced") }}
+          {{ doc("stg_front_deel_inbox__fivetran_synced") }}
 

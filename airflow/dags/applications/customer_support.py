@@ -5,7 +5,7 @@ import logging
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider_async.operators import FivetranOperator
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
@@ -21,9 +21,10 @@ from deel_custom_packages.utils.snowflake_utils import (
     remove_table_duplicates,
     snowflake_connection,
     create_table,
-    drop_table
+    drop_table,
 )
 from configs.customer_support import TABLES
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
@@ -53,7 +54,7 @@ default_args = {
 
 dag = DAG(
     dag_id="customer_support",
-    schedule_interval="*/10 * * * *",
+    schedule_interval="*/30 * * * *",
     tags=["zendesk", "playvox", "fivetran", "api", "dbt"],
     default_args=default_args,
     description="Fetch zendesk and playvox data and create data models",
@@ -72,6 +73,7 @@ stage_zendesk = FivetranOperator(
     fivetran_conn_id="fivetran_conn",
     connector_id="peach_dispatched",
     execution_timeout=timedelta(minutes=60),
+    poll_frequency=60,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
     deferrable=False,
@@ -86,14 +88,24 @@ zd_audits = ZendeskApiOperator(
     dag=dag,
 )
 
-stage_audits = SnowflakeOperator(
+# stage_audits = SnowflakeOperator(
+#     task_id="stage_audits_api",
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
+#     execution_timeout=timedelta(minutes=60),
+#     task_group=zd_audit_group,
+#     dag=dag,
+# )
+
+stage_audits = CustomSnowflakeOperator(
     task_id="stage_audits_api",
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
-    execution_timeout=timedelta(minutes=60),
+    script_type="xcom",
+    sql="zd_audits.fetch_audit_history",
     task_group=zd_audit_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
+
 
 zd_jira_links = ZendeskApiOperator(
     task_id="fetch_jira_links",
@@ -103,12 +115,21 @@ zd_jira_links = ZendeskApiOperator(
     dag=dag,
 )
 
-stage_links = SnowflakeOperator(
+# stage_links = SnowflakeOperator(
+#     task_id="stage_links_api",
+#     execution_timeout=timedelta(minutes=60),
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
+#     task_group=zd_link_group,
+#     dag=dag,
+# )
+
+stage_links = CustomSnowflakeOperator(
     task_id="stage_links_api",
-    execution_timeout=timedelta(minutes=60),
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
+    script_type="xcom",
+    sql="zd_links.fetch_jira_links",
     task_group=zd_link_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
 
@@ -121,13 +142,22 @@ zd_metric_events = ZendeskApiOperator(
     dag=dag,
 )
 
-stage_metric_events = SnowflakeOperator(
+# stage_metric_events = SnowflakeOperator(
+#     task_id="stage_metric_events",
+#     execution_timeout=timedelta(minutes=60),
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
+#     "}}",
+#     task_group=zd_metric_events_group,
+#     dag=dag,
+# )
+
+stage_metric_events = CustomSnowflakeOperator(
     task_id="stage_metric_events",
-    execution_timeout=timedelta(minutes=60),
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
-    "}}",
+    script_type="xcom",
+    sql="zd_metric_events.fetch_metric_events",
     task_group=zd_metric_events_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
 
@@ -138,12 +168,21 @@ call_playvox = PlayvoxOperator(
     dag=dag,
 )
 
-stage_playvox = SnowflakeOperator(
+# stage_playvox = SnowflakeOperator(
+#     task_id="stage_playvox_data",
+#     execution_timeout=timedelta(minutes=60),
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
+#     task_group=playvox_group,
+#     dag=dag,
+# )
+
+stage_playvox = CustomSnowflakeOperator(
     task_id="stage_playvox_data",
-    execution_timeout=timedelta(minutes=60),
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
+    script_type="xcom",
+    sql="playvox.fetch_playvox_data",
     task_group=playvox_group,
+    execution_timeout=timedelta(minutes=60),
     dag=dag,
 )
 
@@ -189,7 +228,7 @@ audit_logs_delta_cols = {
 audit_cols = {
     "_audit_created_date": "TIMESTAMP_TZ",
     "_audit_created_by": "VARCHAR",
-    }
+}
 audit_logs_cols = {**audit_logs_delta_cols, **audit_cols}
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 
@@ -234,7 +273,12 @@ zd_logs_create_table = PythonOperator(
     task_id="zd_logs_create_table",
     provide_context=True,
     python_callable=create_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": "zd_ticket_audit_logs", "cols_dict": audit_logs_cols}
+    op_kwargs={
+        "db": raw_db,
+        "schema": "api",
+        "table_name": "zd_ticket_audit_logs",
+        "cols_dict": audit_logs_cols,
+    },
 )
 zd_logs_create_delta = PythonOperator(
     dag=dag,
@@ -245,8 +289,8 @@ zd_logs_create_delta = PythonOperator(
         "db": raw_db,
         "schema": "api",
         "table_name": "zd_ticket_audit_logs_delta",
-        "cols_dict": audit_logs_delta_cols
-    }
+        "cols_dict": audit_logs_delta_cols,
+    },
 )
 zd_logs_load_delta = PythonOperator(
     dag=dag,
@@ -263,12 +307,21 @@ zd_logs_drop_delta = PythonOperator(
     task_id="zd_logs_drop_delta",
     provide_context=True,
     python_callable=drop_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": "zd_ticket_audit_logs_delta"}
+    op_kwargs={
+        "db": raw_db,
+        "schema": "api",
+        "table_name": "zd_ticket_audit_logs_delta",
+    },
 )
 stage_zendesk >> dbt_build
 zd_audits >> stage_audits >> remove_duplicates >> dbt_build
 zd_jira_links >> stage_links >> remove_duplicates >> dbt_build
 zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
 call_playvox >> stage_playvox >> remove_duplicates >> dbt_build
-[zd_logs_get_data, zd_logs_create_delta] >> zd_logs_load_delta >> zd_logs_merge_data >> zd_logs_drop_delta
+(
+    [zd_logs_get_data, zd_logs_create_delta]
+    >> zd_logs_load_delta
+    >> zd_logs_merge_data
+    >> zd_logs_drop_delta
+)
 zd_logs_create_table >> zd_logs_merge_data >> zd_logs_drop_delta

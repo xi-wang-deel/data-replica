@@ -6,6 +6,7 @@ view: +dim_gp_entities {
     group_label: "Count metrics"
     type: count_distinct
     sql: ${organization_id} ;;
+    drill_fields: [details*]
   }
 
   measure: avg_entity_onboarding_time {
@@ -38,6 +39,7 @@ view: +dim_gp_entities {
     value_format_name: decimal_0
     sql: ${number_chart_account} ;;
     description: "Number of chart accounts"
+    drill_fields: [details*]
   }
 
 
@@ -48,6 +50,7 @@ view: +dim_gp_entities {
     type: sum
     value_format_name: decimal_0
     sql: ${TABLE}."COUNT_CUSTOMER_DELIVERABLES" ;;
+    drill_fields: [details*]
   }
 
   measure: count_entity_gp_app_feature {
@@ -56,6 +59,7 @@ view: +dim_gp_entities {
     description: "Number of entities that allowed GP employee app access feature"
     type: count
     filters: [has_allowed_gp_employee_app_access: "Yes"]
+    drill_fields: [details*]
   }
 
   measure: count_entity_gp_deliverables_feature {
@@ -64,6 +68,17 @@ view: +dim_gp_entities {
     description: "Number of entities that enabled GP customer deliverables feature"
     type: count
     filters: [is_gp_customer_deliverables_enabled: "Yes"]
+    drill_fields: [details*]
+  }
+
+  measure: count_active_gp_contracts {
+    group_label: "Contract metrics"
+    label: "Count Active GP contracts"
+    description: "Number of active gp contracts"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_active_gp_contracts ;;
+    drill_fields: [details*]
   }
 
 

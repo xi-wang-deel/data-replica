@@ -35,6 +35,27 @@ view: sales_activities_daily {
     sql: ${TABLE}.activity_date ;;
     description: "The date when the activity happened. Note: for Events, this is the date of the created_at timestamp, but the Task
     object has its own field (also called activity_date) which is used here, and can deviate from created_at"
+      html:
+      {% if is_current_period._value == "Yes" %}
+         <p style="background-color: lightgrey">{{ rendered_value }}</p>
+       {% else %}
+        {{ rendered_value }}
+       {% endif %};;
+  }
+
+  dimension_group: activity_join {
+    hidden: yes
+    description: "Date field to get user info for the correct time period from the salesforce users daily table (partition_date for past dates, current info for future periods)"
+    type: time
+    timeframes: [date]
+    sql: case when ${sales_activities_daily.activity_date} < current_date then ${sales_activities_daily.activity_date} else current_date - 1 end ;;
+  }
+
+
+  dimension: is_current_period {
+    type: yesno
+    hidden: yes
+    sql: date_trunc(${date_granularity}, ${TABLE}.activity_date) = date_trunc(${date_granularity}, current_date) ;;
   }
 
   dimension: date_granularity {
@@ -69,6 +90,38 @@ view: sales_activities_daily {
     description: "The number of opportunities created, by Opportunity Created At::Date"
   }
 
+  measure: num_opportunities_inbound_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - Inbound Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_inbound_qualified ;;
+    description: "The number of opportunities qualified by Inbound, by Opportunity Created At::Date"
+  }
+
+  measure: num_opportunities_sdr_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - SDR Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_sdr_qualified ;;
+    description: "The number of opportunities qualified by SDR, by Opportunity Created At::Date"
+  }
+
+  measure: num_opportunities_partner_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - Partner Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_partner_qualified ;;
+    description: "The number of opportunities qualified by Partners, by Opportunity Created At::Date"
+  }
+
+  measure: num_opportunities_ae_qualified {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities - AE Qualified"
+    type: sum
+    sql: ${TABLE}.num_opportunities_ae_qualified ;;
+    description: "The number of opportunities qualified by AE, by Opportunity Created At::Date"
+  }
+
   measure: num_accounts_created {
     group_label: "Accounts"
     label: "# Accounts Created"
@@ -95,10 +148,10 @@ view: sales_activities_daily {
 
   measure: num_opportunities_sales_qualified {
     group_label: "Opportunity Creation"
-    label: "# Opportunities Sales Qualified"
+    label: "# SQOs - Total"
     type: sum
     sql: ${TABLE}.num_opportunities_sales_qualified ;;
-    description: "The number of opportunities that were qualified by our sales team, by Sales Qualified Date"
+    description: "The number of opportunities that were qualified by our sales team, by Opportunity Creation Date"
   }
 
   measure: num_opportunities_closed_won {
@@ -179,53 +232,102 @@ view: sales_activities_daily {
       or ${date_granularity} is null and ${activity_date} = current_date - 1 ;;
   }
 
-  measure: num_opportunities_in_interest_by_close_date{
+  measure: num_opportunities_in_interest_by_close_date {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Interest by Close Date "
     type: sum
     sql: ${TABLE}.num_opportunities_in_interest_by_close_date ;;
   }
 
-  measure: num_opportunities_in_pre_qualification_by_close_date{
+  measure: num_opportunities_in_pre_qualification_by_close_date {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Pre-Qualification by Close Date "
     type: sum
     sql: ${TABLE}.num_opportunities_in_pre_qualification_by_close_date ;;
   }
 
-  measure: num_opportunities_in_sales_qualified_by_close_date{
+  measure: num_opportunities_in_sales_qualified_by_close_date {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Sales Qualified by Close Date "
     type: sum
     sql: ${TABLE}.num_opportunities_in_sales_qualified_by_close_date ;;
   }
 
-  measure: num_opportunities_in_evaluation_by_close_date{
+  measure: num_opportunities_in_evaluation_by_close_date {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Evaluation by Close Date "
     type: sum
     sql: ${TABLE}.num_opportunities_in_evaluation_by_close_date ;;
   }
 
-  measure: num_opportunities_in_proposal_negotiation_by_close_date{
+  measure: num_opportunities_in_proposal_negotiation_by_close_date {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Proposal / Negotiation by Close Date "
     type: sum
     sql: ${TABLE}.num_opportunities_in_proposal_negotiation_by_close_date ;;
   }
 
-  measure: num_opportunities_in_mutual_agreement_by_close_date{
+  measure: num_opportunities_in_mutual_agreement_by_close_date {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Mutual Agreement by Close Date "
     type: sum
     sql: ${TABLE}.num_opportunities_in_mutual_agreement_by_close_date ;;
   }
 
-  measure: num_opportunities_in_onboarding_by_close_date{
+  measure: num_opportunities_in_onboarding_by_close_date {
     group_label: "Opportunity Closure"
     label: "# Opportunities in Onboarding by Close Date "
     type: sum
     sql: ${TABLE}.num_opportunities_in_onboarding_by_close_date ;;
+  }
+
+  measure: num_opportunities_in_interest_by_creation_date {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities in Interest by Creation Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_interest_by_creation_date ;;
+  }
+
+  measure: num_opportunities_in_pre_qualification_by_creation_date {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities in Pre-Qualification by Creation Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_pre_qualification_by_creation_date ;;
+  }
+
+  measure: num_opportunities_in_sales_qualified_by_creation_date {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities in Sales Qualified by Creation Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_sales_qualified_by_creation_date ;;
+  }
+
+  measure: num_opportunities_in_evaluation_by_creation_date {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities in Evaluation by Creation Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_evaluation_by_creation_date ;;
+  }
+
+  measure: num_opportunities_in_proposal_negotiation_by_creation_date {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities in Proposal / Negotiation by Creation Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_proposal_negotiation_by_creation_date ;;
+  }
+
+  measure: num_opportunities_in_mutual_agreement_by_creation_date {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities in Mutual Agreement by Creation Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_mutual_agreement_by_creation_date ;;
+  }
+
+  measure: num_opportunities_in_onboarding_by_creation_date {
+    group_label: "Opportunity Creation"
+    label: "# Opportunities in Onboarding by Creation Date "
+    type: sum
+    sql: ${TABLE}.num_opportunities_in_onboarding_by_creation_date ;;
   }
 
   measure: num_interest_opportunities {
@@ -412,7 +514,7 @@ view: sales_activities_daily {
 
   measure: num_calls_voicemail_gong {
     group_label: "Activities"
-    label: "# Voicemails - Outreach"
+    label: "# Voicemails - Gong"
     type: sum
     sql: ${TABLE}.num_calls_voicemail_gong ;;
     description: "Total number of voicemails left from Gong, according to the Salesforce Task object"
@@ -420,7 +522,7 @@ view: sales_activities_daily {
 
   measure: num_calls_gong {
     group_label: "Activities"
-    label: "# Calls - Outreach"
+    label: "# Calls - Gong"
     type: sum
     sql: ${TABLE}.num_calls_gong ;;
     description: "Total number of calls registered on Outreach, according to the Salesforce Task object"
@@ -467,12 +569,29 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: eor_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - EOR"
+    type: sum
+    sql: ${TABLE}.eor_mrr_closed_lost ;;
+    description: "The sum of MRR for the product in question, for Closed Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: eor_quantity_closed_won {
     group_label: "Opportunity Closure"
-    label: "# Quanity Closed Won - EOR"
+    label: "# Quantity Closed Won - EOR"
     type: sum
     sql: ${TABLE}.eor_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: eor_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - EOR"
+    type: sum
+    sql: ${TABLE}.eor_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
   }
 
   measure: eor_mrr_pipeline_not_closed {
@@ -502,12 +621,29 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: ic_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - IC"
+    type: sum
+    sql: ${TABLE}.ic_mrr_closed_lost ;;
+    description: "The sum of MRR for the product in question, for Closed Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: ic_quantity_closed_won {
     group_label: "Opportunity Closure"
-    label: "# Quanity Closed Won - IC"
+    label: "# Quantity Closed Won - IC"
     type: sum
     sql: ${TABLE}.ic_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: ic_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - IC"
+    type: sum
+    sql: ${TABLE}.ic_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
   }
 
   measure: ic_mrr_pipeline_not_closed {
@@ -537,12 +673,29 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: gp_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - GP"
+    type: sum
+    sql: ${TABLE}.gp_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: gp_quantity_closed_won {
     group_label: "Opportunity Closure"
-    label: "# Quanity Closed Won - GP"
+    label: "# Quantity Closed Won - GP"
     type: sum
     sql: ${TABLE}.gp_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: gp_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - GP"
+    type: sum
+    sql: ${TABLE}.gp_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
   }
 
   measure: gp_mrr_pipeline_not_closed {
@@ -572,12 +725,29 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: shield_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - Shield"
+    type: sum
+    sql: ${TABLE}.shield_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: shield_quantity_closed_won {
     group_label: "Opportunity Closure"
-    label: "# Quanity Closed Won - Shield"
+    label: "# Quantity Closed Won - Shield"
     type: sum
     sql: ${TABLE}.shield_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: shield_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - Shield"
+    type: sum
+    sql: ${TABLE}.shield_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
   }
 
   measure: shield_mrr_pipeline_not_closed {
@@ -607,12 +777,29 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: us_payroll_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - US Payroll"
+    type: sum
+    sql: ${TABLE}.us_payroll_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: us_payroll_quantity_closed_won {
     group_label: "Opportunity Closure"
-    label: "# Quanity Closed Won - US Payroll"
+    label: "# Quantity Closed Won - US Payroll"
     type: sum
     sql: ${TABLE}.us_payroll_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: us_payroll_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - US Payroll"
+    type: sum
+    sql: ${TABLE}.us_payroll_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
   }
 
   measure: us_payroll_mrr_pipeline_not_closed {
@@ -642,12 +829,29 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: peo_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - PEO"
+    type: sum
+    sql: ${TABLE}.peo_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
   measure: peo_quantity_closed_won {
     group_label: "Opportunity Closure"
-    label: "# Quanity Closed Won - PEO"
+    label: "# Quantity Closed Won - PEO"
     type: sum
     sql: ${TABLE}.peo_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: peo_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - PEO"
+    type: sum
+    sql: ${TABLE}.peo_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
   }
 
   measure: peo_mrr_pipeline_not_closed {

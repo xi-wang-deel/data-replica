@@ -338,17 +338,11 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${deposits.contract_id} ;;
   }
   join: fact_eor_contracts {
-    from: fact_eor_contracts
+    from: dim_eor_contracts
     type: left_outer
     sql_on: ${fact_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
     relationship: one_to_one
     fields: [fact_eor_contracts.eor_id, fact_eor_contracts.contract_id]
-  }
-  join: dim_eors {
-    from: dim_eors
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
 
 #join: simplesat_hrx_nps_contractor_surveys {
@@ -592,13 +586,6 @@ explore: parent_invoices {
     type: left_outer
     relationship: one_to_one
     sql_on:  ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id};;
-  }
-
-  join: eor {
-    from: dim_eors
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${dim_eor_contracts.eor_id} = ${eor.eor_id} ;;
   }
 
   join: organization {
@@ -1146,6 +1133,12 @@ explore: equities {
     relationship: many_to_one
     sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
   }
+  join: organizations {
+    from:  dim_organization
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equities.organization_id} = ${organizations.organization_id} ;;
+  }
 }
 
 explore: scope_of_work {
@@ -1504,6 +1497,30 @@ explore: organization {
     type: left_outer
     relationship: many_to_many
     sql_on:  ${dim_deel_org_chart_relationships.child_profile_work_email} = ${organization.account_owner_email} ;;
+  }
+
+  join: dim_profile {
+    type: full_outer
+    sql_on: ${organization.organization_id} = ${dim_profile.last_organization_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_products_of_interests {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_products_of_interests.organization_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_notifications {
+    type: full_outer
+    sql_on: ${dim_profile.profile_id} = ${dim_notifications.profile_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_email_notification_settings {
+    type: left_outer
+    sql_on: ${dim_profile.profile_id} = ${dim_email_notification_settings.profile_id};;
+    relationship: one_to_many
   }
 
 }

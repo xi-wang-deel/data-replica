@@ -6,6 +6,7 @@ include: "../views/dbt_slack/base/slack_deel__gtm_fast_lane_requests.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__onboarding_fast_lane_requests.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__financial_doc_requests.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__support_zd_issue_reporting.view.lkml"
+include: "../views/dbt_slack/base/slack_deel__support_fast_lane_requests.view.lkml"
 
 
 ################
@@ -33,4 +34,10 @@ explore: slack_deel__support_zd_issue_reporting {
   label: "Support Zendesk Issue Reporting"
   view_label: "» Support Zendesk Issue Reporting"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_support_zd_issue_reporting.md"
+}
+
+explore: slack_deel__support_fast_lane_requests {
+  label: "Support Fast Lane Requests"
+  view_label: "» Support Fast Lane Requests"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/slack_deel__support_fast_lane_requests.md"
 }

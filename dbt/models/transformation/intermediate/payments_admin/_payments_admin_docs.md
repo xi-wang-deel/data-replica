@@ -31,3 +31,15 @@ Timestamp when the request was last retried
 {% docs int_payment_requests__payroll_event_id %}
 ID of payroll event (cycle). FK for payroll models in deel_employment schema
 {% enddocs %}
+
+{% docs int_payment_requests__treasury_id %}
+ID of treasury transaction from debit_confirmation_data JSON
+{% enddocs %}
+
+{% docs int_payment_requests__assignee_per_country_user_id %}
+Most recent assignee user id for a given employment_country derived from assignment_rules
+{% enddocs %}
+
+{% docs int_payment_requests__debit_confirmed_at %}
+Timestamp when the debit was confirmed from debit_confirmation_data JSON
+{% enddocs %}

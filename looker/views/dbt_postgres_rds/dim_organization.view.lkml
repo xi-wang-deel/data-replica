@@ -1046,6 +1046,48 @@ view: dim_organization {
     sql: ${TABLE}."IS_HRIS_ETHNICITY_FIELD_ENABLED" ;;
   }
 
+  dimension: has_product_interest {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org showed interest in any product on the product of interest signup step."
+    sql: ${TABLE}."HAS_PRODUCT_INTEREST" ;;
+  }
+
+  dimension: has_eor_interest {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org showed interest in eor on the product of interest signup step."
+    sql: ${TABLE}."HAS_EOR_INTEREST" ;;
+  }
+
+  dimension: has_ic_interest {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org showed interest in ic on the product of interest signup step."
+    sql: ${TABLE}."HAS_IC_INTEREST" ;;
+  }
+
+  dimension: has_gp_interest {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org showed interest in gp on the product of interest signup step."
+    sql: ${TABLE}."HAS_GP_INTEREST" ;;
+  }
+
+  dimension: has_deel_hr_interest {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org showed interest in deel hr on the product of interest signup step."
+    sql: ${TABLE}."HAS_DEEL_HR_INTEREST" ;;
+  }
+
+  dimension: has_engage_interest {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org showed interest in engage on the product of interest signup step."
+    sql: ${TABLE}."HAS_ENGAGE_INTEREST" ;;
+  }
+
 #}
 
 ##################
@@ -1804,9 +1846,107 @@ view: dim_organization {
     sql:  ${last_month_revenue_peo} ;;
   }
 
-
-
 #}
+
+##################
+#----Product Interest----#
+##################
+#{
+  measure: organizations_with_product_interest {
+    description: "Distinct number of organizations that showed interest during the product of interest signup step"
+    type: count_distinct
+    group_label: "Product Interest Measures"
+    sql: ${organization_id} ;;
+    filters: [has_product_interest: "true"]
+  }
+
+  measure: organizations_with_eor_interest {
+    description: "Distinct number of organizations that showed interest in EOR during the product of interest signup step"
+    type: count_distinct
+    group_label: "Product Interest Measures"
+    sql: ${organization_id} ;;
+    filters: [has_eor_interest: "true"]
+  }
+
+  measure: organizations_with_ic_interest {
+    description: "Distinct number of organizations that showed interest in IC during the product of interest signup step"
+    type: count_distinct
+    group_label: "Product Interest Measures"
+    sql: ${organization_id} ;;
+    filters: [has_ic_interest: "true"]
+  }
+
+  measure: organizations_with_gp_interest {
+    description: "Distinct number of organizations that showed interest in GP during the product of interest signup step"
+    type: count_distinct
+    group_label: "Product Interest Measures"
+    sql: ${organization_id} ;;
+    filters: [has_gp_interest: "true"]
+  }
+
+  measure: organizations_with_deel_hr_interest {
+    description: "Distinct number of organizations that showed interest in Deel HR during the product of interest signup step"
+    type: count_distinct
+    group_label: "Product Interest Measures"
+    sql: ${organization_id} ;;
+    filters: [has_deel_hr_interest: "true"]
+  }
+
+  measure: organizations_with_engage_interest {
+    description: "Distinct number of organizations that showed interest in engage during the product of interest signup step"
+    type: count_distinct
+    group_label: "Product Interest Measures"
+    sql: ${organization_id} ;;
+    filters: [has_engage_interest: "true"]
+  }
+
+  measure: pctg_organizations_with_product_interest {
+    description: "Pctg number of organizations that showed interest in a product during the product of interest signup step"
+    type: number
+    group_label: "Product Interest Measures"
+    sql: div0(${organizations_with_product_interest} , ${count}) ;;
+    value_format_name: percent_1
+  }
+
+  measure: pctg_organizations_with_eor_interest {
+    description: "Pctg number of organizations that showed interest in eor during the product of interest signup step"
+    type: number
+    group_label: "Product Interest Measures"
+    sql: div0(${organizations_with_eor_interest}, ${organizations_with_product_interest});;
+    value_format_name: percent_1
+  }
+
+  measure: pctg_organizations_with_ic_interest {
+    description: "Pctg number of organizations that showed interest in ic during the product of interest signup step"
+    type: number
+    group_label: "Product Interest Measures"
+    sql: div0(${organizations_with_ic_interest}, ${organizations_with_product_interest});;
+    value_format_name: percent_1
+  }
+
+  measure: pctg_organizations_with_gp_interest {
+    description: "Pctg number of organizations that showed interest in gp during the product of interest signup step"
+    type: number
+    group_label: "Product Interest Measures"
+    sql: div0(${organizations_with_gp_interest}, ${organizations_with_product_interest});;
+    value_format_name: percent_1
+  }
+
+  measure: pctg_organizations_with_deel_hr_interest {
+    description: "Pctg number of organizations that showed interest in deel hr during the product of interest signup step"
+    type: number
+    group_label: "Product Interest Measures"
+    sql: div0(${organizations_with_deel_hr_interest}, ${organizations_with_product_interest});;
+    value_format_name: percent_1
+  }
+
+  measure: pctg_organizations_with_engage_interest {
+    description: "Pctg number of organizations that showed interest in engage during the product of interest signup step"
+    type: number
+    group_label: "Product Interest Measures"
+    sql: div0(${organizations_with_engage_interest}, ${organizations_with_product_interest});;
+    value_format_name: percent_1
+  }
 
 
 #}

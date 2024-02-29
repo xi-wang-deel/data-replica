@@ -40,7 +40,6 @@ organization_monthly_agg as (
         date_trunc(month, odc.date) as date,
         odc.organization_id,
         odc.business_unit,
-        odc.organization_custom_new_status,
 
         -- contracts
         sum(iff(odc.is_month_last_day_or_now = true, odc.contracts_active, null)) as contracts_active,
@@ -92,7 +91,7 @@ organization_monthly_agg as (
         boolor_agg(odc.is_organization_active) as is_organization_active
 
     from organization_daily_stats as odc
-    group by 1, 2, 3, 4
+    group by 1, 2, 3
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
@@ -102,7 +101,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.date,
         acods.organization_id,
         acods.business_unit,
-        oacd.organization_custom_new_status,
+        acods.organization_custom_new_status,
 
         -- contracts
         oacd.contracts_active,
@@ -201,7 +200,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         left join org_rev_monthly as rc
             on
                 acods.date = rc.date
-                and rc.organization_id = acods.organization_id
+                and acods.organization_id = rc.organization_id
                 and acods.business_unit = rc.business_unit
         left join org_contracts_payable_monthly as ocpm
             on

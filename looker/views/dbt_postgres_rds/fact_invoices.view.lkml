@@ -681,6 +681,15 @@ view: fact_invoices {
     sql: ${TABLE}."SAAS_FEE_SERVICE_REPORT_PERIOD" ;;
   }
 
+  dimension_group: one_off_tool_invoice_service_period_date {
+    description: "Reporting period for service report associated with invoices created using the one off tool"
+    type: time
+    timeframes: [
+      month
+    ]
+    sql: ${TABLE}."ONE_OFF_TOOL_INVOICE_SERVICE_PERIOD_DATE" ;;
+  }
+
   dimension: refunded_invoice_type {
     type: string
     description: "Type of Invoice that was Refunded (shows up on Credit Note invoices)"
@@ -1290,6 +1299,14 @@ view: fact_invoices {
     description: "The difference between processed_at and due_date in days (i.e., negative integer means invoice was processed before due date)."
   }
 
+  dimension: is_perfectly_paid_parent_invoice {
+    type: yesno
+    sql: case when (${automation_rule_id} > 0 or ${automation_rule_id} = -202) -- Automated
+            and ${money_received_time} < coalesce(${last_due_time}, ${first_due_time}) -- On-time
+            and ${actual_amount_paid} is null -- with correct amount
+            then true else false end ;;
+    description: "Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)"
+  }
 
   ############
   #---SETS---#
@@ -1709,6 +1726,14 @@ view: fact_invoices {
     type: average
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql:  ${payment_amount_usd} ;;
+  }
+
+  measure: pct_perfectly_paid_invoices{
+    type: number
+    sql: DIV0(sum(iff(${is_perfectly_paid_parent_invoice} = true, 1, 0)), ${count});;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
   }
 
 ###############################################

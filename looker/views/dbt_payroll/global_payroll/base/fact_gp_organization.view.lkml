@@ -29,6 +29,49 @@ view: fact_gp_organization {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."FIRST_STARTED_ONBOARDING_AT" AS TIMESTAMP_NTZ) ;;
   }
+
+  dimension_group: gp_closed_won_at {
+    group_label: "GP Payroll Dimensions"
+    description: "Date GP opportunity was closed won"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."CLOSED_WON_AT" AS TIMESTAMP_NTZ);;
+  }
+
+  dimension_group: first_entity_created_at {
+    group_label: "GP Payroll Dimensions"
+    description: "Date first GP entity was created"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."FIRST_ENTITY_CREATED_AT" AS TIMESTAMP_NTZ);;
+  }
+
+  dimension_group: first_contract_created_at {
+    group_label: "GP Payroll Dimensions"
+    description: "Date first GP contract was created"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."FIRST_CONTRACT_CREATED_AT" AS TIMESTAMP_NTZ);;
+  }
+
+  dimension_group: first_parallel_payroll_cycle_generated_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_PARALLEL_PAYROLL_CYCLE_GENERATED_AT" ;;
+  }
+
+  dimension_group: first_regular_payroll_cycle_generated_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_GENERATED_AT" ;;
+  }
+
   dimension: organization_id {
     type: number
     primary_key: yes
@@ -39,6 +82,9 @@ view: fact_gp_organization {
     group_label: "GP Payroll Dimensions"
     sql: ${TABLE}."TIME_TO_ONBOARD_CLIENT_DAYS" ;;
   }
+
+
+
   measure: count {
     type: count
   }

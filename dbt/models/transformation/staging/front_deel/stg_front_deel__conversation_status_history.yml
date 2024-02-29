@@ -17,35 +17,35 @@ models:
 
       - name: conversation_id
         description: |
-          {{ doc("front_deel_conversation__conversation_id") }}
+          {{ doc("stg_front_deel_conversation__conversation_id") }}
         tests:
           - not_null
 
       - name: target_teammate_id
         description: |
-          {{ doc("front_deel_conversation_status_history__target_teammate_id") }}
+          {{ doc("stg_front_deel_conversation_status_history__target_teammate_id") }}
 
       - name: source_teammate_id
         description: |
-          {{ doc("front_deel_conversation_status_history__source_teammate_id") }}
+          {{ doc("stg_front_deel_conversation_status_history__source_teammate_id") }}
 
       - name: source_rule_id
         description: |
-          {{ doc("front_deel_conversation_status_history__source_rule_id") }}
+          {{ doc("stg_front_deel_conversation_status_history__source_rule_id") }}
 
       - name: conversation_status
         description: |
-          {{ doc("front_deel_conversation_status_history__conversation_status") }}
+          {{ doc("stg_front_deel_conversation_status_history__conversation_status") }}
 
       - name: conversation_source_type
         description: |
-          {{ doc("front_deel_conversation_status_history__conversation_source_type") }}
+          {{ doc("stg_front_deel_conversation_status_history__conversation_source_type") }}
 
       - name: conversation_updated_at
         description: |
-          {{ doc("front_deel_conversation_status_history__conversation_updated_at") }}
+          {{ doc("stg_front_deel_conversation_status_history__conversation_updated_at") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("front_deel_conversation_status_history__fivetran_synced") }}
+          {{ doc("stg_front_deel_conversation_status_history__fivetran_synced") }}
 

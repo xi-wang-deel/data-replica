@@ -187,6 +187,21 @@ timestamp for submission creation
 "Type of profile associated with the document submission"
 {% enddocs %}
 
-{% docs dim_profile_document_submissions__created_at %}
+{% docs dim_profile_document_submissions__file_created_at %}
 "Timestamp indicating when this entry in the document submissions table was created"
 {% enddocs %}
+
+{% docs dim_profile_document_submissions__profile_created_at %}
+"date when the profile associated with the file was created"
+{% enddocs %}
+
+{% docs dim_profile_document_submissions__requested_at %}
+"field which indicates when the file was requested"
+{% enddocs %}
+
+{% docs dim_profile_document_submissions__file_type %}
+"The type of file - either custom or compliance"
+{% enddocs %}
+
+
+

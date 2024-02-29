@@ -209,6 +209,11 @@ def dagrun_maxdate() -> dict:
             schedule_interval = dag.schedule_interval if dag.schedule_interval else None
             max_date = days_ago(DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS * (frequency_in_days(schedule_interval) or 0 + 1))
             oldest_dagrun_date[dag_id] = max_date
+            catchup = dag.catchup if dag.catchup else False
+            start_date = dag.start_date if dag.start_date else max_date
+            if catchup:
+                logging.info(f"{dag_id} with start date {start_date} has catchup = True and dagruns won't be deleted")
+                oldest_dagrun_date[dag_id] = start_date
 
         return oldest_dagrun_date
     else:
