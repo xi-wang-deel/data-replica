@@ -18,6 +18,7 @@ with final as (
 
         -- Strings
         name as organization_name,
+        stage as gs_onboarding_stage,
 
         -- Dates
         created_date::date as created_date,
