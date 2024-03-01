@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_payments/*/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
@@ -854,5 +855,59 @@ explore: dim_master_country_teams {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
+  }
+}
+
+explore: dim_legal_entity {
+  label: "Third Party Liabilities Usage"
+  view_label: "» Legal Entities"
+  description: "This explore presents legal entities and their usage of third party liabilities"
+
+  join: fact_payment_requests {
+    view_label: "Third Party Payout Packages"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_payment_requests.legal_entity_id} ;;
+    fields: [fact_payment_requests.count_third_party_packages]
+  }
+
+  join: dim_third_parties {
+    view_label: "Third Party Profiles"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.country_code} = ${dim_third_parties.third_party_country} ;;
+    fields: [
+      dim_third_parties.count_third_party_profiles,
+      dim_third_parties.count_external_third_party_profiles,
+      dim_third_parties.count_internal_third_party_profiles,
+      dim_third_parties.third_party_type,
+      dim_third_parties.third_party_name,
+      dim_third_parties.third_party_id,
+      dim_third_parties.third_party_label,
+      dim_third_parties.third_party_type,
+      dim_third_parties.third_party_country,
+      dim_third_parties.created_at_time,
+      dim_third_parties.updated_at_date
+    ]
+  }
+}
+
+explore: fact_employee_payroll_taxes {
+  label: "Employee Payroll Taxes"
+  view_label: "» Employee Payroll Taxes"
+  description: "This exploration provides an overview of payroll taxes by employee along with their associated tax information."
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_taxes.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_taxes.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }

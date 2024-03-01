@@ -14,6 +14,10 @@ Revenue that was actually paid from Contractor fees category
 
 # rpt_unrealized_vs_realized_revenue_monthly
 
+{% docs rpt_unrealized_vs_realized_revenue_monthly__unique_key %}
+Unique key
+{% enddocs %}
+
 {% docs rpt_unrealized_vs_realized_revenue_monthly__month %}
 Month of revenue
 {% enddocs %}

@@ -49,7 +49,7 @@ view: +contractor_withdrawals_fintech_margin {
     group_label: "Calculated Fields"
     label: "Diff: Created Date - Current Date"
     description: "difference between the created date and the current date"
-    sql: datediff(day, ${payment_created_date}, current_date()) ;;
+    sql: datediff(day, ${withdrawal_created_at_date}, current_date()) ;;
   }
   dimension: dynamic_timeframe_payment_created {
     group_label: " Dynamic timeframes"

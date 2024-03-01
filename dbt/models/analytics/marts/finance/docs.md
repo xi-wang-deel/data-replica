@@ -182,20 +182,52 @@ check if the amount of the invoice can be bridged with its payment amount
 fintech revenue reconciliation, in USD
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_fees %}
-Total Fintech cost charged by Provider for processing the payment
+{% docs fintech_margin_payin__tms_fees %}
+Total Fintech (TMS) cost charged by Provider for processing the payment
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_fees_usd %}
-Total Fintech cost charged by Provider for processing the payment, in USD
+{% docs fintech_margin_payin__tms_fees_usd %}
+Total Fintech cost (TMS) charged by Provider for processing the payment, in USD
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_cashin %}
+{% docs fintech_margin_payin__tms_cashin %}
 sum of money received in Deel bank accounts following client payment of the invoice in question
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_cashin_usd %}
+{% docs fintech_margin_payin__tms_cashin_usd %}
 sum of money received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_payin__payment_from_client_balance %}
+Invoice payment amount from client balance type in ('PAYMENT')
+{% enddocs %}
+
+{% docs fintech_margin_payin__payment_from_client_balance_usd %}
+payment_from_client_balance_usd in usd
+{% enddocs %}
+
+{% docs fintech_margin_payin__overpayment_from_client_balance %}
+Invoice payment amount from client balance type in ('OVERPAYMENT') 
+{% enddocs %}
+
+{% docs fintech_margin_payin__overpayment_from_client_balance_usd %}
+overpayment_from_client_balance in usd
+{% enddocs %}
+
+{% docs fintech_margin_payin__fee_credit_applied %}
+Credit amount applied to the invoice
+{% enddocs %}
+
+{% docs fintech_margin_payin__fee_credit_applied_usd %}
+fee_credit_applied in usd
+{% enddocs %}
+
+{% docs fintech_margin_payin__net_payment_amount %}
+Net amount the client paid: payment_amount + payment_from_client_balance + overpayment_from_client_balance_usd - fee_credit_applied_usd  
+{% enddocs %}
+
+{% docs fintech_margin_payin__net_payment_amount_usd %}
+net_payment_amount_usd in usd 
 {% enddocs %}
 
 {% docs fintech_margin_payin__fintech_margin %}

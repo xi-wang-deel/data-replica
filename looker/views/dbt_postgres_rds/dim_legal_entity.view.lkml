@@ -176,6 +176,7 @@ view: dim_legal_entity {
   measure: count_distinct_organizations {
     type: count_distinct
     sql: ${organization_id} ;;
+    drill_fields: [organization_id,legal_entity_name,legal_entity_id,organization_id]
   }
 
   measure: entities_per_organization {

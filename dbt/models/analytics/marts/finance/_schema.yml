@@ -361,21 +361,53 @@ models:
         description: |
           {{ doc("fintech_margin_payin__fintech_revenue_reconciliation_usd") }}
 
-      - name: total_fees
+      - name: tms_fees
         description: |
-          {{ doc("fintech_margin_payin__total_fees") }}
+          {{ doc("fintech_margin_payin__tms_fees") }}
 
-      - name: total_fees_usd
+      - name: tms_fees_usd
         description: |
-          {{ doc("fintech_margin_payin__total_fees_usd") }}
+          {{ doc("fintech_margin_payin__tms_fees_usd") }}
 
-      - name: total_cashin
+      - name: tms_cashin
         description: |
-          {{ doc("fintech_margin_payin__total_cashin") }}
+          {{ doc("fintech_margin_payin__tms_cashin") }}
 
-      - name: total_cashin_usd
+      - name: tms_cashin_usd
         description: |
-          {{ doc("fintech_margin_payin__total_cashin_usd") }}
+          {{ doc("fintech_margin_payin__tms_cashin_usd") }}
+
+      - name: tms_fees
+        description: |
+          {{ doc("fintech_margin_payin__tms_fees") }}  
+
+      - name: tms_fees_usd
+        description: |
+          {{ doc("fintech_margin_payin__tms_fees_usd") }}  
+
+      - name: tms_cashin
+        description: |
+          {{ doc("fintech_margin_payin__tms_cashin") }}  
+
+      - name: tms_cashin_usd
+        description: |
+          {{ doc("fintech_margin_payin__tms_cashin_usd") }}
+
+      - name: payment_from_client_balance_usd
+        description: |
+          {{ doc("fintech_margin_payin__payment_from_client_balance_usd") }}
+
+      - name: payment_from_client_balance
+        description: |
+          {{ doc("fintech_margin_payin__payment_from_client_balance") }}
+
+      - name: overpayment_from_client_balance_usd
+        description: |
+          {{ doc("fintech_margin_payin__overpayment_from_client_balance_usd") }}
+
+      - name: overpayment_from_client_balance
+        description: |
+          {{ doc("fintech_margin_payin__overpayment_from_client_balance") }}
 
       - name: fintech_margin
         description: |

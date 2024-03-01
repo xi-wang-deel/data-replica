@@ -637,6 +637,71 @@ explore: eor_incorrect_quote_validation_reports {
   label: "EOR Quote feedback from clients"
 }
 
+explore: eor_overlapping_contracts {
+  from: eor_overlapping_contracts
+  label: "EOR Overlapping contracts"
+
+  join: eor_contracts_first {
+    view_label: "EOR First Contracts"
+    from: dim_eor_contracts
+    fields: [
+      organization_name,
+      organization_id,
+      employee_contract_admin_dash_link,
+      employment_country_name,
+      employment_country,
+      employee_legal_name,
+      employee_email
+    ]
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_overlapping_contracts.first_contract_id} = ${eor_contracts_first.contract_id} ;;
+  }
+
+  join: eor_contracts_second {
+    view_label: "EOR Second Contracts"
+    from: dim_eor_contracts
+    fields: [
+      organization_name,
+      organization_id,
+      employee_contract_admin_dash_link,
+      employment_country_name,
+      employment_country,
+      employee_legal_name,
+      employee_email
+    ]
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_overlapping_contracts.second_contract_id} = ${eor_contracts_second.contract_id} ;;
+  }
+
+  join: organization_first {
+    view_label: "EOR First Contracts"
+    from: dim_organization
+    type: left_outer
+    fields: [
+      billing_country_code,
+      legal_entity_country_code,
+      industry
+    ]
+    relationship: many_to_one
+    sql_on: ${organization_first.id} = ${eor_contracts_first.organization_id} ;;
+  }
+
+  join: organization_second {
+    view_label: "EOR Second Contracts"
+    from: dim_organization
+    type: left_outer
+    fields: [
+      billing_country_code,
+      legal_entity_country_code,
+      industry
+    ]
+    relationship: many_to_one
+    sql_on: ${organization_second.id} = ${eor_contracts_second.organization_id} ;;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

@@ -6131,6 +6131,10 @@ fees to pay to deel (in USD)
 extra amount adjustment
 {% enddocs %}
 
+{% docs stg_deel_public__invoice__fee_credit_applied %}
+Invoice credit applied to the amount (lc)
+{% enddocs %}
+
 {% docs stg_deel_public__invoice__is_parent_invoice %}
 Whether or not the invoice is considered a parent invoice. 
 A parent invoice is an invoice whose contract ID is -223 or -200 (Engineering's definition) or -218 (refund statement, we add this contract id for analytics purposes).

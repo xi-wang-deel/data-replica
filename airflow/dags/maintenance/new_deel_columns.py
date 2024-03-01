@@ -2,7 +2,8 @@ import logging
 from datetime import datetime
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack_alert, send_slack
@@ -89,10 +90,16 @@ check_new_cols = PythonOperator(
     provide_context=True,
 )
 
-insert_new_cols = SnowflakeOperator(
+# insert_new_cols = SnowflakeOperator(
+#     task_id="insert_new_columns",
+#     dag=dag,
+#     snowflake_conn_id="snowflake_load_conn",
+#     sql=insert_sql + select_sql,
+# )
+insert_new_cols = CustomSnowflakeOperator(
     task_id="insert_new_columns",
     dag=dag,
-    snowflake_conn_id="snowflake_load_conn",
+    script_type="query",
     sql=insert_sql + select_sql,
 )
 

@@ -1,4 +1,5 @@
 import json
+import logging
 from collections import namedtuple
 from collections.abc import Iterable
 from typing import Optional, List, Tuple, Union
@@ -11,6 +12,7 @@ from airflow.operators.bash import BashOperator
 from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
+from deel_custom_packages.utils.aws_utils import S3Interface
 
 
 DBT_HOME = Variable.get("dbt_home")
@@ -199,3 +201,18 @@ def parse_dbt_run_log(dbt_target):
     parser = DBTLogParser(manifest_file_path, run_results_file_path)
     data = parser.dbt_log_parser()
     return data
+
+
+def upload_dbt_log_to_s3(dbt_log_path: str):
+    """
+    This function takes the dbt log file path in Airflow and writes the dbt.log file to S3 on run-end
+    """
+    try:
+        s3 = S3Interface()
+        s3.write(file_path=dbt_log_path + "/dbt.log", key_folder="staging/dbt_logs")
+
+        return logging.info("dbt.log file successfully written to S3")
+
+    except Exception as e:
+        logging.error(f"Error writing dbt.log to S3: {str(e)}")
+        return False

@@ -1,7 +1,7 @@
 import os
 from airflow import DAG
 from datetime import datetime, timedelta
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
@@ -94,8 +94,26 @@ def prepare_scripts(**context):
             SELECT current_timestamp(), '{table["table"]}', '{start_date}', '{end_date}', '{ti.run_id}',"rows_unloaded"
             FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()));
         """
-        script_list.append(sql_script)
+        # TODO: once airflow package issue is sorted remove the replace append([sql_script]) with append(sql_script).
+        script_list.append([sql_script])
     return script_list
+
+
+# TODO: REMOVE THE BELOW METHOD ONCE PACKAGE ISSUE ON AIRFLOW IS FIXED.
+def execute_sql_snowflake(query):
+    """
+    Temp function to execute queries on Snowflake. Replaced SnowflakeOperator due to Airflow package issue.
+    The function is hard coded on purpose
+    """
+    query_list = query.split(";")[0:-1]
+    with snowflake_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("USE SCHEMA RAW.API;")
+        cursor.execute("USE ROLE LOADER;")
+        cursor.execute("USE WAREHOUSE LOADING;")
+        cursor.execute(query_list[0])
+        res = cursor.execute(query_list[1])
+        print(res.fetchall())
 
 
 with DAG(
@@ -115,11 +133,18 @@ with DAG(
         python_callable=prepare_scripts,
     )
 
-    run_queries = SnowflakeOperator.partial(
+    run_queries = PythonOperator.partial(
         task_id="run_queries",
-        snowflake_conn_id="snowflake_load_conn",
-        database="RAW",
-        schema="API",
+        python_callable=execute_sql_snowflake,
         sla=None,
-    ).expand(sql=unload_scripts.output)
+    ).expand(op_args=unload_scripts.output)
+
+    # run_queries = SnowflakeOperator.partial(
+    #     task_id="run_queries",
+    #     snowflake_conn_id="snowflake_load_conn",
+    #     database="RAW",
+    #     schema="API",
+    #     sla=None,
+    # ).expand(sql=unload_scripts.output)
+
     last_dates >> unload_scripts >> run_queries

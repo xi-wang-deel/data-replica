@@ -106,6 +106,7 @@ monthly_contractor_paid_revenue as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['try_to_date(concat(p.mth, ''-01''))', 'p.organization_id', 'r.revenue_category', 'p.category']) }} as unique_key,
         try_to_date(concat(p.mth, '-01')) as month,
         p.organization_id,
         r.revenue_category,

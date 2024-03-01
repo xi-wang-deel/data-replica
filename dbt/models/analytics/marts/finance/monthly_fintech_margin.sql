@@ -48,7 +48,7 @@ payin as (
         provider as provider,
         round(sum(payment_amount_usd), 2) as total_volumes_usd,
         round(sum(fintech_revenue_usd + coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as revenue_usd,
-        round(sum(total_fees_usd), 2) as cost_usd,
+        round(sum(tms_fees_usd), 2) as cost_usd,
         round(sum(fintech_margin_usd + coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as margin_usd,
         round(sum(payin_provider_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
         round(sum(iff(currency = payment_currency, 0, payment_amount_usd)), 2) as fx_final_usd_amount,

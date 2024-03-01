@@ -63,11 +63,16 @@ models:
       Description: Shows the realized and unrealized revenue for the last full month in org and revenue stream granularity.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: month
         description: |
           {{ doc("rpt_unrealized_vs_realized_revenue_monthly__month") }}
-        tests:
-          - not_null
 
       - name: organization_id
         description: |
@@ -99,11 +104,16 @@ models:
       Shows the realized and unrealized revenue in org and revenue stream granularity.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: month
         description: |
           {{ doc("rpt_unrealized_vs_realized_revenue_monthly__month") }}
-        tests:
-          - not_null
 
       - name: organization_id
         description: |

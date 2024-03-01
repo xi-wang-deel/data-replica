@@ -58,6 +58,21 @@ view: contractor_withdrawals_fintech_margin {
     sql: CAST(${TABLE}."PAYMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: withdrawal_created_at {
+    type: time
+    description: "Date of withdrawal, as per platfrom"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."WITHDRAWAL_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: withdrawal_paid {
     type: time
     description: "Date of withdrawal being paid out, as per platfrom. It is null for Deel Card"

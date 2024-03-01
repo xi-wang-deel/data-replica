@@ -563,6 +563,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__charge_back") }}
 
+      - name: fee_credit_applied
+        description: |
+          {{ doc("stg_deel_public__invoice__fee_credit_applied") }}
+
       - name: cancelled_at
         description: |
           {{ doc("stg_deel_public__invoice__cancelled_at") }}

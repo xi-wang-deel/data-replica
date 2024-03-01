@@ -239,6 +239,12 @@ explore: rpt_false_positive_reconciliations {
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/rpt_false_positive_reconciliations.md"
 }
 
+
+explore: rpt_reconciliation_metric {
+  label: "» Treasury | North Star Metric"
+  description: "This reporting model captures four metrics which assesses our ability to reconcile financial transactions correctly over time"
+}
+
 #
 
 #######################

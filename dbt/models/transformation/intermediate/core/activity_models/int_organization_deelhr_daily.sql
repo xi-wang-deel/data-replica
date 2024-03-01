@@ -215,7 +215,7 @@ organization_events as ( -- import organization events to get the last activatio
         lower(event_type) = 'product_activation'
         and lower(payload:product::string) = 'deel_hr'
     -- addressing situations where the same organization has multiple payload events related to activation in one day, we only want the last one
-    qualify row_number() over (partition by organization_id order by created_at::date desc) = 1
+    qualify row_number() over (partition by organization_id, created_at::date order by created_at::date desc) = 1
 
 ),
 
