@@ -21,7 +21,7 @@ salesforce_users_today as ( -- selects salesforce user partition from today
     where
         partition_date = max_partition_date
         and is_currently_active = true
-        and user_id != '005Vw000000kPcvIAE'
+        and user_id not in ('005Vw000000kPcvIAE', '0054P00000CmFDtQAN', '0056Q000008Spd3QAC')
 ),
 
 last_deel_profile as ( -- selects 1 deel profile record per email
