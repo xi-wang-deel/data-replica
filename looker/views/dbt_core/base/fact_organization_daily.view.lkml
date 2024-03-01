@@ -349,22 +349,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.is_deel_hr_enabled ;;
   }
 
-  dimension_group: deel_hr_last_enabled_at {
-    type: time
-    group_label: "Deel HR Dimensions"
-    description: "The latest Deel HR enablement date"
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.deel_hr_last_enabled_at ;;
-  }
-
   dimension: is_deel_hr_feature_active_on_date {
     group_label: "Deel HR Dimensions"
     description: "Is any of the Deel HR features have been used on the specific date"
@@ -449,7 +433,7 @@ view: fact_organization_daily {
     sql: ${TABLE}.is_time_offs_used_on_date ;;
   }
 
-  dimension: is_org_deel_hr_activated {
+  dimension: is_hr_aha_active_on_date {
     group_label: "Deel HR Dimensions"
     description: "Did the organization reach Aha (activated) moment.The Aha moment is the 3d step of the Deel HR funnel.
     Aha moment is defined as:
@@ -457,7 +441,7 @@ view: fact_organization_daily {
     2. The organization has reached Setup moment."
     type: yesno
     hidden: no
-    sql: ${TABLE}.is_org_deel_hr_activated ;;
+    sql: ${TABLE}.is_hr_aha_active_on_date ;;
   }
 
   dimension: is_org_chart_used_on_date {
