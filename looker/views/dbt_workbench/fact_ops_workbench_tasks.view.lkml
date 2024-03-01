@@ -32,6 +32,12 @@ view: fact_ops_workbench_tasks {
     description: "Primary key"
   }
 
+  dimension: task_configuration_id {
+    type: string
+    sql: ${TABLE}."TASK_CONFIGURATION_ID" ;;
+    description: "Task configuration attached to this task. Reference to ops_workbench.task_configurations.id"
+  }
+
   dimension: admin_link {
     sql: ${TABLE}."ADMIN_LINK" ;;
     link: {
@@ -47,10 +53,17 @@ view: fact_ops_workbench_tasks {
     sql: CAST(${TABLE}."ASSIGNED_AT" AS TIMESTAMP_NTZ) ;;
     description: "First time task was assigned to agent"
   }
+
   dimension: assignee_id {
     type: number
     sql: ${TABLE}."ASSIGNEE_USER_ID" ;;
     description: "The user that is assigned to the onboarding case, null if not assigned"
+  }
+
+  dimension: created_by_id {
+    type: number
+    sql: ${TABLE}."CREATED_BY_USER_ID" ;;
+    description: "The Ops User that created the task. Only applies to EOR_EXPENSES"
   }
 
   dimension: is_task_assigned {
@@ -80,6 +93,13 @@ view: fact_ops_workbench_tasks {
     description: "Task deadline"
   }
 
+  dimension_group: updated {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "When the task was updated"
+  }
+
   dimension: description {
     type: string
     sql: ${TABLE}."DESCRIPTION" ;;
@@ -90,6 +110,18 @@ view: fact_ops_workbench_tasks {
     type: string
     sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
     description: "Assignee email from dim_user view"
+  }
+
+  dimension: country {
+    type: string
+    sql: ${TABLE}."COUNTRY" ;;
+    description: "Country code"
+  }
+
+  dimension: redirect_to_url {
+    type: string
+    sql: ${TABLE}."REDIRECT_TO_URL" ;;
+    description: "Redirect URL to redirect the user to"
   }
 
   dimension_group: escalated {
@@ -159,7 +191,19 @@ view: fact_ops_workbench_tasks {
   dimension: sla_time_seconds {
     type: number
     sql: ${TABLE}."SLA_TIME_SECONDS" ;;
-    description: "SLA time in seconds"
+    description: "Current SLA time in seconds"
+  }
+
+  dimension: sla_time_seconds_historic {
+    type: number
+    sql: ${TABLE}."SLA_TIME_SECONDS_HISTORIC" ;;
+    description: "SLA time in seconds at the moment of creating the task"
+  }
+
+  dimension: high_priority {
+    type: number
+    sql: ${TABLE}."HIGH_PRIORITY" ;;
+    description: "Task high priority. It is only informed when a task is marked as high priority, so that tasks appear at the top of the list to be completed faster. When the priority is removed, the value goes back to 0"
   }
 
   dimension: time_on_hold_minutes {
