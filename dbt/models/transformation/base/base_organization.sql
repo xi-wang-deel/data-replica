@@ -357,6 +357,14 @@ products_of_interest as (
         1
 ),
 
+insights_org_min_timestamp as (
+    select
+        organization_id,
+        min(created_at) as initial_chat_timestamp
+    from {{ ref( 'stg_deel_wiki__conversations' ) }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -499,6 +507,10 @@ final as (
         org.max_eor_overdue_invoice_due_at,
         org.min_eor_overdue_invoice_due_at,
         org.insights_enabled_at,
+        {{ get_default_insights_enabled_at('base_organization.has_insights_enabled',
+        'base_organization.insights_enabled_at',
+        'iomt.initial_chat_timestamp',
+        'base_organization.created_at') }} as default_insights_enabled_at,
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
@@ -565,6 +577,8 @@ final as (
             on org.organization_uuid = cps.organization_uuid
         left join products_of_interest as point
             on org.organization_id = point.organization_id
+        left join insights_org_min_timestamp as iomt
+            on org.organization_id = iomt.organization_id
 )
 
 select *

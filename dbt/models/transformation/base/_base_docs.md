@@ -611,3 +611,11 @@ Most recent timestamp of SaaS revenue recorded in the revenue tables.
 {% docs base_organization__pts_target_first_payment_date %}
 "Date input pulled from the vitally.custom.targetFirstPaymentDate field in Vitally"
 {% enddocs %}
+
+{% docs base_organization__insights_enabled_at %}
+the timestamp at when insights are enabled; null before 2024 Feb
+{% enddocs %}
+
+{% docs base_organization__default_insights_enabled_at %}
+the estimated insights enabled at when insights_enabled_at is not available before 2024 Feb; for detail logic, please refer to macro get_default_insights_enabled_at
+{% enddocs %}
