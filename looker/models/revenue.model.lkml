@@ -198,7 +198,7 @@ explore: revenues {
 
   join: revenue_contracts {
     from: fact_contracts
-    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group, revenue_contracts.client_legal_entity_id]
+    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group, revenue_contracts.client_legal_entity_id, revenue_contracts.is_hourly]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
