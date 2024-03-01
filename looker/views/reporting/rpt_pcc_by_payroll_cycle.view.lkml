@@ -40,16 +40,32 @@ view: rpt_pcc_by_payroll_cycle {
     description: "Payroll event id"
   }
 
-  dimension: cycle_start {
-    type: date
+  dimension_group: cycle_start {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.cycle_start ;;
-    description: "Cycle start date"
+    description: "Payroll cycle start date"
   }
 
-  dimension: cycle_end {
-    type: date
+  dimension_group: cycle_end {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.cycle_end ;;
-    description: "Cycle end date"
+    description: "Payroll cycle end date"
   }
 
   dimension: cycle_completed {

@@ -1,5 +1,5 @@
 view: fact_pcc_tasks {
-  label: "payroll"
+  label: "fact_pcc_tasks"
   sql_table_name: dbt_payroll.fact_pcc_tasks ;;
 
 ##################
@@ -31,7 +31,9 @@ view: fact_pcc_tasks {
       task_due_at,
       task_completed_at,
       completed_by_name,
-      action_source]
+      action_source,
+      days_till_task_completion,
+      task_overdue]
     }
 
 #}
@@ -271,6 +273,20 @@ view: fact_pcc_tasks {
     description: "Source of the task completion action. e.g, PCC"
   }
 
+  dimension: days_till_task_completion {
+    type: number
+    sql: datediff(day,coalesce(${task_completed_at_raw},current_date()),${task_due_at}) ;;
+    description: "Days from task completed at to task due at"
+  }
+
+  dimension: task_overdue {
+    type: yesno
+    sql: days_till_task_completion < 0;;
+    description: "Boolean field indicates whether task is overdue"
+  }
+
+
+
 #}
 
 ##################
@@ -372,6 +388,80 @@ view: fact_pcc_tasks {
     description: "Last timestamp the task was completed at"
   }
 
+  measure: count_overdue_publish_payroll_package {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key};;
+    description: "Count of overdue publish payroll packages"
+    drill_fields: [detail*]
+    filters: [task_template_id: "19", days_till_task_completion: "<0"]
+  }
+
+  measure: count_publish_payroll_package {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count of total publish payroll packages"
+    filters: [task_template_id: "19"]
+    drill_fields: [detail*]
+  }
+
+  measure: overdue_publish_payroll_package_rate{
+    type: number
+    value_format_name: percent_2
+    sql: ${count_overdue_publish_payroll_package}/ NULLIF(${count_publish_payroll_package},0) ;;
+    description: "% of Publish payroll packages for client review (Task id 19) not completed on time (overdue)"
+  }
+
+  measure: count_overdue_upload_payslip {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key};;
+    description: "Count of overdue upload payslips"
+    drill_fields: [detail*]
+    filters: [task_template_id: "12", days_till_task_completion: "<0"]
+  }
+
+  measure: count_upload_payslip {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count total upload payslips"
+    filters: [task_template_id: "12"]
+    drill_fields: [detail*]
+  }
+
+  measure: overdue_upload_payslip_rate{
+    type: number
+    value_format_name: percent_2
+    sql: ${count_overdue_upload_payslip}/ NULLIF(${count_upload_payslip},0) ;;
+    description: "% of upload payslips (Task id 12) not completed on time (overdue)"
+  }
+
+  measure: count_overdue_payout_package_approval {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key};;
+    description: "Count of overdue payout package approval"
+    drill_fields: [detail*]
+    filters: [task_template_id: "31", days_till_task_completion: "<0"]
+  }
+
+  measure: count_payout_package_approval {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count total payout package approval"
+    filters: [task_template_id: "31"]
+    drill_fields: [detail*]
+  }
+
+  measure: overdue_payout_package_approval_rate{
+    type: number
+    value_format_name: percent_2
+    sql: ${count_overdue_payout_package_approval}/ NULLIF(${count_payout_package_approval},0) ;;
+    description: "% of payout package approval (Task id 31) not completed on time (overdue)"
+  }
 
 #}
 
