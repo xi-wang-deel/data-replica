@@ -225,6 +225,10 @@ Timestamp when the org became equity enabled. This is only required for eor empl
 Date the organization has completed all onboarding steps on the platform
 {% enddocs %}
 
+{% docs dim_organization__default_insights_enabled_at %}
+the estimated insights enabled at when insights_enabled_at is not available before 2024 Feb; for detail logic, please refer to macro get_default_insights_enabled_at 
+{% enddocs %}
+
 
 # fact_poa_verifications
 

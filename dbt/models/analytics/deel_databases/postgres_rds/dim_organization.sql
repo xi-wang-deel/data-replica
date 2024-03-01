@@ -217,6 +217,14 @@ org_ent_nam as (
         country_code in ('US', 'CA')
 ),
 
+insights_org_min_timestamp as (
+    select
+        organization_id,
+        min(created_at) as initial_chat_timestamp
+    from {{ ref( 'stg_deel_wiki__conversations' ) }}
+    group by 1
+),
+
 final as (
     select distinct
 
@@ -432,6 +440,7 @@ final as (
         base_organization.first_equity_at,
         eeo.created_at as org_equity_enabled_at, -- enabling is only necessary for eor employees
         base_organization.insights_enabled_at, --null if insights were enabled before 2024 Feb 28
+        {{  get_default_insights_enabled_at('base_organization.has_insights_enabled','base_organization.insights_enabled_at','iomt.initial_chat_timestamp', 'base_organization.created_at') }} as default_insights_enabled_at,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,
@@ -470,6 +479,8 @@ final as (
             on base_organization.organization_id = eeo.organization_id
         left join organization_onboarding as oo
             on base_organization.organization_id = oo.organization_id
+        left join insights_org_min_timestamp as iomt
+            on base_organization.organization_id = iomt.organization_id
 )
 
 select *
