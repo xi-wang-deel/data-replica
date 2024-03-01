@@ -219,6 +219,11 @@ Boolean indiciating whether a column holds sensitive information.
 Boolean indiciating whether a table holds sensitive information. Returns true if at least one column in the table is sensitive.
 {% enddocs %}
 
+{% docs snowflake_column_usage__is_explicit_select %}
+Boolean indiciating whether the column was explicitly selected. If FALSE, column was selected as part of a "select *".
+Note: May incorrectly appear as TRUE if a column of the same name from a different table was selected as part of the query.
+{% enddocs %}
+
 # Snowflake Column Lineage Edgelist
 
 {% docs snowflake_column_lineage_edgelist__source %}

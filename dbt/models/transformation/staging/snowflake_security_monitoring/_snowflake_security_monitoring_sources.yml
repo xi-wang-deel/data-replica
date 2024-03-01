@@ -6,4 +6,5 @@ sources:
     tables:
       - name: query_history_archive
       - name: access_history_archive
+      - name: t_account_usage_query_history_archive
       - name: t_users_archive

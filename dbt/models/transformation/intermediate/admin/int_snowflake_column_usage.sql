@@ -11,9 +11,13 @@ with access_history_filtered as (
 
     select acc.*
     from {{ ref('stg_snowflake_security_monitoring__access_history_archive') }} as acc
-    {% if is_incremental() %}
-        where acc.query_start_time > (select max(query_start_time) from {{ this }}) --noqa
-    {% endif %}
+
+    -- Minimum date possible for Looker data. Earlier Access History (without Looker data) available upon request
+    where
+        acc.query_start_time >= '2023-11-22'
+        {% if is_incremental() %}
+        and acc.query_start_time > (select max(query_start_time) from {{ this }}) --noqa
+        {% endif %}
 
 ),
 
@@ -70,7 +74,8 @@ final as (
         cols.table_name,
         cols.column_name,
         cols.user_name = 'LOOKER_USER' as is_looker_query,
-        coalesce(lin.is_sensitive, false) as is_sensitive
+        coalesce(lin.is_sensitive, false) as is_sensitive,
+        contains(upper(lqh.query_text), upper(cols.column_name)) as is_explicit_select
     from columns_flattened as cols
         left join {{ ref('int_snowflake_column_lineage_paths') }} as lin
             on

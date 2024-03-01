@@ -8,7 +8,6 @@
   )
 }}
 
--- this cte just selects 'select' statements from three databases.
 with import as (
     select
         query_id,
@@ -17,7 +16,7 @@ with import as (
         query_text,
         database_name,
         query_type
-    from {{ source('security_monitoring', 'query_history_archive') }}
+    from {{ source('security_monitoring', 't_account_usage_query_history_archive') }}
     where
         -- Include DEV_ANALYTICS because a lot of Looker analytics occurs in that DB
         database_name in ('RAW', 'TRANSFORMATION', 'ANALYTICS', 'DEV_ANALYTICS')
