@@ -1,0 +1,72 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__eor_quote_validation_logs
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Contains logs of AI checks for Job Title and Job Scope during EOR contract creation
+
+    columns:
+
+      - name: eor_quote_validation_log_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__eor_quote_validation_log_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: client_organization_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_organization_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_profile_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__eor_contract_id") }}
+
+      - name: is_expired
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__is_expired") }}
+
+      - name: is_validation_passed
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__is_validation_passed") }}
+
+      - name: job_scope
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__job_scope") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__job_title") }}
+
+      - name: client_legal_entity_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_legal_entity_name") }}
+
+      - name: client_organization_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_organization_name") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__employee_name") }}
+
+      - name: eor_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__eor_name") }}
+
+      - name: logs
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__logs") }}
+
+      - name: expires_at
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__expires_at") }}

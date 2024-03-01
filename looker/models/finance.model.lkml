@@ -64,12 +64,6 @@ explore: contractor_withdrawals_fintech_margin {
 explore: contractor_balances_daily {
   view_label: "» Contractor Balances Daily"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/contractor_balances_daily.md"
-  join: contractor_profile {
-    from: dim_profile
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${contractor_balances_daily.profile_id} = ${contractor_profile.profile_id} ;;
-  }
 }
 
 explore: eor_deposits {
