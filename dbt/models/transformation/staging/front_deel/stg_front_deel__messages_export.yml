@@ -1,0 +1,167 @@
+version: 2
+
+models:
+
+  - name: stg_front_deel__messages_export
+    description: |
+      Data Owner: Hannah Webb
+      
+      Slack Channel ID: 
+      
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      Analytics export of messages sent on Front on a message per inbox granularity (so message ids are not unique). This is triggered and uploaded daily
+      Front documentation link: https://dev.frontapp.com/reference/create-analytics-export
+
+    columns:
+
+      - name: message_inbox_unique_id
+        description: |
+          {{ doc("stg_front_deel_messages_export__message_inbox_unique_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: message_id
+        description: |
+          {{ doc("stg_front_deel_message__message_id") }}
+
+      - name: inbox_id
+        description: |
+          {{ doc("stg_front_deel_inbox__inbox_id") }}
+
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_id") }}
+
+      - name: tag_ids
+        description: |
+          {{ doc("stg_front_deel_events_export__tag_ids") }}
+
+      - name: portal_message_id
+        description: |
+          {{ doc("stg_front_deel_events_export__portal_message_id") }}
+
+      - name: portal_conversation_id
+        description: |
+          {{ doc("stg_front_deel_events_export__portal_conversation_id") }}
+
+      - name: message_direction
+        description: |
+          {{ doc("stg_front_deel_events_export__message_direction") }}
+
+      - name: conversation_status
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_status") }}
+
+      - name: inbox_name
+        description: |
+          {{ doc("stg_front_deel_inbox__inbox_name") }}
+
+      - name: attributed_to_username
+        description: |
+          {{ doc("stg_front_deel_events_export__attributed_to_username") }}
+
+      - name: assignee_username
+        description: |
+          {{ doc("stg_front_deel_events_export__assignee_username") }}
+
+      - name: author_username
+        description: |
+          {{ doc("stg_front_deel_events_export__author_username") }}
+
+      - name: contact_names
+        description: |
+          {{ doc("stg_front_deel_events_export__contact_names") }}
+
+      - name: contact_emails
+        description: |
+          {{ doc("stg_front_deel_events_export__contact_emails") }}
+
+      - name: account_names
+        description: |
+          {{ doc("stg_front_deel_events_export__account_names") }}
+
+      - name: message_recipient_emails
+        description: |
+          {{ doc("stg_front_deel_events_export__message_recipient_emails") }}
+
+      - name: message_cc_emails
+        description: |
+          {{ doc("stg_front_deel_events_export__message_cc_emails") }}
+
+      - name: message_bcc_emails
+        description: |
+          {{ doc("stg_front_deel_events_export__message_bcc_emails") }}
+
+      - name: message_extract
+        description: |
+          {{ doc("stg_front_deel_message__message_blurb") }}
+
+      - name: conversation_tag_names
+        description: |
+          {{ doc("stg_front_deel_events_export__conversation_tag_names") }}
+
+      - name: conversation_subject
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_subject") }}
+
+      - name: conversation_segment
+        description: |
+          {{ doc("stg_front_deel_events_export__conversation_segment") }}
+
+      - name: reaction_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__reaction_time_secs") }}
+
+      - name: total_reply_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__total_reply_time_secs") }}
+
+      - name: handle_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__handle_time_secs") }}
+
+      - name: response_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__response_time_secs") }}
+
+      - name: is_autoreply
+        description: |
+          {{ doc("stg_front_deel_events_export__is_autoreply") }}
+
+      - name: is_new_conversation
+        description: |
+          {{ doc("stg_front_deel_events_export__is_new_conversation") }}
+
+      - name: is_first_response
+        description: |
+          {{ doc("stg_front_deel_events_export__is_first_response") }}
+
+      - name: is_in_business_hours
+        description: |
+          {{ doc("stg_front_deel_events_export__is_in_business_hours") }}
+
+      - name: is_segment_closed
+        description: |
+          {{ doc("stg_front_deel_events_export__is_segment_closed") }}
+
+      - name: message_created_at
+        description: |
+          {{ doc("stg_front_deel_message__message_created_at") }}
+
+      - name: segment_start_at
+        description: |
+          {{ doc("stg_front_deel_events_export__segment_start_at") }}
+
+      - name: segment_end_at
+        description: |
+          {{ doc("stg_front_deel_events_export__segment_end_at") }}
+
+      - name: last_segment_event_at
+        description: |
+          {{ doc("stg_front_deel_events_export__last_segment_event_at") }}
+
+      - name: snowflake_ingestion_timestamp
+        description: |
+          {{ doc("stg_front_deel_events_export__snowflake_ingestion_timestamp") }}
