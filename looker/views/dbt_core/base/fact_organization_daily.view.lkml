@@ -349,22 +349,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.is_deel_hr_enabled ;;
   }
 
-  dimension_group: deel_hr_last_enabled_at {
-    type: time
-    group_label: "Deel HR Dimensions"
-    description: "The latest Deel HR enablement date"
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.deel_hr_last_enabled_at ;;
-  }
-
   dimension: is_deel_hr_feature_active_on_date {
     group_label: "Deel HR Dimensions"
     description: "Is any of the Deel HR features have been used on the specific date"
