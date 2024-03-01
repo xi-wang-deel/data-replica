@@ -440,7 +440,7 @@ final as (
         base_organization.first_equity_at,
         eeo.created_at as org_equity_enabled_at, -- enabling is only necessary for eor employees
         base_organization.insights_enabled_at, --null if insights were enabled before 2024 Feb 28
-        {{  get_default_insights_enabled_at('base_organization.has_insights_enabled','base_organization.insights_enabled_at','iomt.initial_chat_timestamp', 'base_organization.created_at') }} as default_insights_enabled_at,
+        {{ get_default_insights_enabled_at('base_organization.has_insights_enabled','base_organization.insights_enabled_at','iomt.initial_chat_timestamp', 'base_organization.created_at') }}            {{  get_default_insights_enabled_at('base_organization.has_insights_enabled','base_organization.insights_enabled_at','iomt.initial_chat_timestamp', 'base_organization.created_at') }} as default_insights_enabled_at,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,
