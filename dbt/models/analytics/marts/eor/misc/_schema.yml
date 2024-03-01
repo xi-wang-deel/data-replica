@@ -55,6 +55,26 @@ models:
         description: |
           {{ doc("eor_overlapping_contracts__second_contract_oid") }}
 
+      - name: first_contract_country
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_country") }}
+
+      - name: second_contract_country
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_country") }}
+
+      - name: first_contract_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_hrx_owners") }}
+
+      - name: second_contract_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_hrx_owners") }}
+
+      - name: all_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__all_hrx_owners") }}
+
       - name: days_to_resolution
         description: |
           {{ doc("eor_overlapping_contracts__days_to_resolution") }}

@@ -12,6 +12,7 @@ with snap_sample as (
         contract_id,
         contract_oid,
         status,
+        country,
         effective_date,
         dbt_updated_at
     from {{ ref('contract_snapshot') }}
@@ -58,6 +59,7 @@ windows as (
         lead(snap.contract_id) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_contract_id,
         lead(snap.contract_oid) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_contract_oid,
         lead(snap.status) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_status,
+        lead(snap.country) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_country,
         lead(snap.effective_date) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_effective_date,
         lead(snap.dbt_updated_at) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_dbt_updated_at,
         lead(fip.min_in_progress) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_min_in_progress
@@ -76,8 +78,14 @@ final as (
         w.employee_profile_id,
         w.contract_id as first_contract_id,
         w.contract_oid as first_contract_oid,
+        w.country as first_contract_country,
+        teams.hrx_country_owners as first_contract_hrx_owners,
         w.second_contract_id,
         w.second_contract_oid,
+        w.second_country as second_contract_country,
+        second_teams.hrx_country_owners as second_contract_hrx_owners,
+        array_to_string(array_distinct(array_cat(split(first_contract_hrx_owners, ', '), split(second_contract_hrx_owners, ', '))), ', ')
+            as all_hrx_owners,
         w.effective_date as first_contract_start_at,
         w.second_effective_date as second_contract_start_at,
         w.min_in_progress as first_contract_in_progress_at,
@@ -115,6 +123,10 @@ final as (
             on w.contract_oid = fop.contract_oid
         left join first_out_of_progress as second_fop
             on w.second_contract_oid = second_fop.contract_oid
+        left join {{ ref('stg_google_sheets_deel__master_country_teams') }} as teams
+            on w.country = teams.country_code
+        left join {{ ref('stg_google_sheets_deel__master_country_teams') }} as second_teams
+            on w.second_country = second_teams.country_code
     where
         w.status = 'in_progress'
         and w.second_status = 'in_progress'
@@ -131,6 +143,11 @@ select
     second_contract_oid,
 
     -- Strings
+    first_contract_country,
+    second_contract_country,
+    first_contract_hrx_owners,
+    second_contract_hrx_owners,
+    all_hrx_owners,
     first_contract_resolution_status,
     second_contract_resolution_status,
 

@@ -63,6 +63,36 @@ view: eor_overlapping_contracts {
     description: "Contract OID of the first occurring contract"
   }
 
+  dimension: first_contract_country {
+    type: string
+    sql: ${TABLE}.first_contract_country ;;
+    description: "Contract country of the first overlapping contract"
+  }
+
+  dimension: second_contract_country {
+    type: string
+    sql: ${TABLE}.second_contract_country ;;
+    description: "Contract country of the second overlapping contract"
+  }
+
+  dimension: first_contract_hrx_owners {
+    type: string
+    sql: ${TABLE}.first_contract_hrx_owners ;;
+    description: "HRX Country owners of the first contract country"
+  }
+
+  dimension: second_contract_hrx_owners {
+    type: string
+    sql: ${TABLE}.second_contract_hrx_owners ;;
+    description: "HRX Country owners of the second contract country"
+  }
+
+  dimension: all_hrx_owners {
+    type: string
+    sql: ${TABLE}.second_contract_hrx_owners ;;
+    description: "All HRX Country owners of both contracts consolidated"
+  }
+
   dimension: first_contract_resolution_status {
     type: string
     sql: ${TABLE}.first_contract_resolution_status ;;

@@ -19,6 +19,9 @@ models:
       - name: country_code
         description: |
           {{ doc("google_sheets_deel_master_country_teams__country_code") }}
+        tests:
+          - unique
+          - not_null
 
       - name: country_name
         description: |

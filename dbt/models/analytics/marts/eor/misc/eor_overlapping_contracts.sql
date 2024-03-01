@@ -17,6 +17,11 @@ with final as (
         second_contract_oid,
 
         -- Strings
+        first_contract_country,
+        second_contract_country,
+        first_contract_hrx_owners,
+        second_contract_hrx_owners,
+        all_hrx_owners,
         first_contract_resolution_status,
         second_contract_resolution_status,
 

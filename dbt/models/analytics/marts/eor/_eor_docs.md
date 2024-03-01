@@ -2248,7 +2248,27 @@ Earliest end date between the contracts
 {% enddocs %}
 
 {% docs eor_overlapping_contracts__soonest_termination_requested_at %}
-Earliest ermination request date between the contracts
+Earliest termination request date between the contracts
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_country %}
+Contract country of the first overlapping contract
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_country %}
+Contract country of the second overlapping contract
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_hrx_owners %}
+HRX Country owners of the first contract country
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_hrx_owners %}
+HRX Country owners of the second contract country
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__all_hrx_owners %}
+All HRX Country owners of both contracts consolidated
 {% enddocs %}
 
 
