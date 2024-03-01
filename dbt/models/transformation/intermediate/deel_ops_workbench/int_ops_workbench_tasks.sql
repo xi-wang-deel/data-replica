@@ -64,8 +64,10 @@ final as (
         -- IDs
         tasks.task_id,
         tasks.source_id,
+        tasks.task_configuration_id,
         ops_users.user_id as assignee_user_id,
         regexp_substr(tasks.description, 'User ID: (\\d+)', 1, 1, 'e') as requester_profile_id,
+        tasks.created_by_user_id,
 
         -- Strings
         'https://admin.deel.network/ops-workbench/' || tasks.task_id as admin_link,
@@ -74,17 +76,22 @@ final as (
         task_configs.source_type,
         tasks.status,
         user.email as assignee_email,
+        tasks.country,
+        tasks.redirect_to_url,
 
         -- Numerics
         status_time.time_in_escalated_minutes,
         status_time.time_on_hold_minutes,
         task_configs.sla_time_seconds,
+        tasks.sla_time_seconds_historic,
+        tasks.high_priority,
 
         -- Dates
 
         -- Timestamps
         tasks.created_at,
         tasks.due_at,
+        tasks.updated_at,
         milestones.completed_at,
         milestones.moved_in_progress_at,
         milestones.moved_to_do_at,
