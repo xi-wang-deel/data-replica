@@ -234,7 +234,7 @@ view: time_tracking_shifts {
     sql: ${TABLE}.work_hours_per_week;;
   }
 
-  dimension_group: created_at {
+  dimension_group: contract_created {
     description:"When the contract was created"
     type: time
     timeframes: [
@@ -246,7 +246,7 @@ view: time_tracking_shifts {
       quarter,
       year
     ]
-    sql: ${TABLE}.created_at ;;
+    sql: ${TABLE}.contract_created_at ;;
   }
 
 
