@@ -100,7 +100,12 @@ def audit_logs():
     # SnowflakeOperator(
     #     task_id="load_data", snowflake_conn_id="snowflake_load_conn", sql=copy_sql
     # )
-    CustomSnowflakeOperator(task_id="load_data", script_type="query", sql=copy_sql)
+    CustomSnowflakeOperator(
+        task_id="load_data",
+        script_type="xcom",
+        sql="get_audit_data_to_s3",
+        kwargs={"calling_to_trigger_execution": copy_sql}
+    )
 
 
 dag = audit_logs()
