@@ -142,6 +142,13 @@ view: rpt_pcc_by_payroll_cycle {
     description: "Days from PRM published payroll packages to client reviewed payroll packages"
   }
 
+  measure: days_to_process_payroll_cycles {
+    type: average
+    sql: ${TABLE}.days_to_process_payroll_cycles ;;
+    value_format: "#.00;(#.00)"
+    description: "Days from client submission to payment released"
+  }
+
 
 #}
 
