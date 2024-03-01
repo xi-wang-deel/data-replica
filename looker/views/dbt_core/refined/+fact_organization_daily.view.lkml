@@ -299,77 +299,88 @@ view: +fact_organization_daily {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that used Custom Data Reports on date"
     type: count_distinct
-    sql: case when ${is_custom_data_reports_used_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_custom_data_reports_used_on_date: "Yes"]
   }
 
   measure: count_organizations_used_custom_fields {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that used Custom Fields on date"
     type: count_distinct
-    sql: case when ${is_custom_fields_used_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_custom_fields_used_on_date: "Yes"]
   }
 
   measure: count_organizations_used_dashboards {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that used Analytics Dashboards on date"
     type: count_distinct
-    sql: case when ${is_dashboards_used_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_dashboards_used_on_date: "Yes"]
   }
 
   measure: count_organizations_used_mass_edit {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that used Mass Edit on date"
     type: count_distinct
-    sql: case when ${is_mass_edits_used_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_mass_edits_used_on_date: "Yes"]
   }
 
   measure: count_organizations_used_org_chart {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that used Org Chart on date"
     type: count_distinct
-    sql: case when ${is_org_chart_used_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_org_chart_used_on_date: "Yes"]
   }
 
   measure: count_organizations_used_time_off {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that used Time Off on date"
     type: count_distinct
-    sql: case when ${is_time_offs_used_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_time_offs_used_on_date: "Yes"]
   }
 
   measure: count_organizations_used_workflow {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that used Workflow Automation on date"
     type: count_distinct
-    sql: case when ${is_workflow_used_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_workflow_used_on_date: "Yes"]
   }
 
   measure: count_organizations_direct_employee_logged_in {
     group_label: "Deel HR Measures"
     description: "Count of Organizations where a Direct Employee logged in on date"
     type: count_distinct
-    sql: case when ${are_direct_employees_logged_in_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [are_direct_employees_logged_in_on_date: "Yes"]
   }
 
   measure: count_organizations_setup_active_on_date {
     group_label: "Deel HR Measures"
     description: "Count of Organizations where that had already reached Setup Moment on a given date"
     type: count_distinct
-    sql: case when ${is_hr_setup_active_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_hr_setup_active_on_date: "Yes"]
   }
 
   measure: count_organizations_aha_active_on_date {
     group_label: "Deel HR Measures"
     description: "Count of Organizations where that had already reached AHA Moment on a given date"
     type: count_distinct
-    sql: case when ${is_hr_aha_active_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_hr_aha_active_on_date: "Yes"]
   }
 
   measure: count_organizations_habit_active_on_date {
     group_label: "Deel HR Measures"
     description: "Count of Organizations where that had already reached AHA Moment on a given date"
     type: count_distinct
-    sql: case when ${is_hr_habit_active_on_date} = true then ${organization_id} end ;;
+    sql: ${organization_id} ;;
+    filters: [is_hr_habit_active_on_date: "Yes"]
   }
 
 
