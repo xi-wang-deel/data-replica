@@ -1,0 +1,11 @@
+country_code,benefit_provider_name,benefit_type,premium_start_date,premium_end_date,premium_percent
+GLOBAL,Allianz,HEALTHCARE,2022-01-01,,0.10
+GB,Freedom - Ben,HEALTHCARE,2022-01-01,,0.03
+PT,AdvanceCare,HEALTHCARE,2022-01-01,,0.015
+MX,Interesse,HEALTHCARE,2022-01-01,,0.10
+PL,LuxMed,HEALTHCARE,2022-01-01,,0.05
+CA,ManuLife,HEALTHCARE,2022-01-01,,0.10
+PH,PhilCare,HEALTHCARE,2022-01-01,,0.05
+GLOBAL,Unisure,HEALTHCARE,2022-01-01,2023-09-30,0.05
+GLOBAL,Unisure,HEALTHCARE,2023-10-01,,0.15
+GLOBAL,Allianz,LIFE_INSURANCE,2022-01-01,,0.15

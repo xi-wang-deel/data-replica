@@ -1,0 +1,267 @@
+-- int_ba_benefit_enrollment_history.sql
+
+{{ config(
+    materialized = "table",
+    schema = "deel_public",
+    tags = ['daily', 'eor']
+) }}
+
+
+with fx_conversion as (
+    select
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+    where
+        conversion_date::date = current_date - interval '1 day'
+        and from_currency = 'USD'
+),
+
+months as (
+
+    select distinct date_trunc(month, date) as month
+    from {{ ref('dim_date') }}
+    where date between '2023-08-01' and current_date
+
+),
+
+benefits_snapshots as (
+
+    select
+        id as ba_contract_benefit_id,
+        selected_benefit_provider_id,
+        date_trunc(month, dbt_updated_at) as month,
+        contract_id,
+        contract_type,
+        employee_period_contribution, -- Column ideally not needed, but kept for cross-checking purposes
+        employee_total_contribution as total_period_contribution, -- Actual column used for contribution calculations
+        dbt_updated_at,
+        coalesce(dbt_valid_to, date_trunc(month, current_date)) as dbt_valid_to,
+        case -- For status, follow the custom logic enforced in stg_deel_public__ba_contract_benefits. Modify for snapshot purposes
+            when
+                status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
+                and (
+                    ended_at < dbt_updated_at
+                    or deleted_at < dbt_updated_at
+                ) then 'NOT_ENROLLED'
+            else status
+        end as status,
+        ended_at,
+        deleted_at
+    from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+    where not _fivetran_deleted
+
+),
+
+unique_benefits as (
+
+    select distinct ba_contract_benefit_id
+    from benefits_snapshots
+
+),
+
+month_benefit_combos as (
+
+    select distinct
+        months.month,
+        unique_benefits.ba_contract_benefit_id
+    from months, unique_benefits
+
+),
+
+-- Estimate each enrollment date as the first snapshot wherein the benefit appeared as ENROLLED
+enrolled_at_estimates as (
+
+    select
+        ba_contract_benefit_id,
+        min(case when status = 'ENROLLED' then dbt_updated_at end) as estimated_enrolled_at,
+        min(least(coalesce(deleted_at, '2100-01-01'), coalesce(ended_at, '2100-01-01'))) as ended_at
+    from benefits_snapshots
+    group by 1
+
+),
+
+-- Consider benefits enrolled on a particular month if:
+-- status = 'ENROLLLED' for at least one snapshot in that month, and
+-- The benefit was not deleted/ended within 1 month of having been enrolled
+-- Note: Doesn't handle the following edge-case:
+-- Contract was enrolled on month 1, then unenrolled at the tail-end of month 2
+-- Should contract still count as enrolled for month 2?
+enrolled_months as (
+
+    select distinct
+        date_trunc(month, snap.dbt_updated_at) as month,
+        snap.ba_contract_benefit_id,
+        e.estimated_enrolled_at,
+        e.ended_at
+    from benefits_snapshots as snap
+        left join enrolled_at_estimates as e
+            on snap.ba_contract_benefit_id = e.ba_contract_benefit_id
+    where
+        snap.status = 'ENROLLED'
+        and datediff(month, e.estimated_enrolled_at, e.ended_at) >= 1
+
+),
+
+monthly_snapshots as (
+
+    select
+        ba_contract_benefit_id,
+        selected_benefit_provider_id,
+        month,
+        contract_id,
+        contract_type,
+        employee_period_contribution,
+        total_period_contribution,
+        dbt_updated_at,
+        ended_at,
+        deleted_at,
+        dbt_valid_to,
+        status
+    from benefits_snapshots
+    where dbt_updated_at < date_trunc(month, current_date)
+    qualify
+        row_number()
+            over (partition by ba_contract_benefit_id, date_trunc(month, dbt_updated_at) order by dbt_updated_at desc)
+        = 1
+
+    union all
+
+    select
+        ba_contract_benefit_id,
+        employee_selected_provider_id as selected_benefit_provider_id,
+        date_trunc(month, current_date) as month,
+        contract_id,
+        contract_type,
+        employee_period_contribution,
+        employee_total_contribution as total_period_contribution,
+        current_timestamp as dbt_updated_at,
+        ended_at,
+        deleted_at,
+        '2100-01-01' as dbt_valid_to,
+        status
+    from {{ ref('int_ba_benefits') }}
+
+),
+
+-- Use this to fill the last non-null value per benefit
+last_value_keys as (
+
+    select
+        m.month,
+        m.ba_contract_benefit_id,
+        last_value(s.month ignore nulls)
+            over (partition by m.ba_contract_benefit_id order by m.month rows between unbounded preceding and current row)
+            as month_join_key,
+        last_value(s.ba_contract_benefit_id ignore nulls)
+            over (partition by m.ba_contract_benefit_id order by m.month rows between unbounded preceding and current row)
+            as id_join_key
+    from month_benefit_combos as m
+        left join monthly_snapshots as s
+            on
+                m.month = s.month
+                and m.ba_contract_benefit_id = s.ba_contract_benefit_id
+
+),
+
+ba_benefit_providers as (
+
+    select
+        p.ba_benefit_provider_id,
+        p.benefit_id,
+        p.benefit_type,
+        replace(upper(b.name), ' ', '_') as benefit_name,
+        p.benefit_provider_name
+    from {{ ref('stg_deel_public__ba_benefit_providers') }} as p
+        left join {{ ref('stg_deel_public__benefits') }} as b
+            on p.benefit_id = b.benefit_id
+
+),
+
+final as (
+
+    select distinct
+        k.month,
+        k.ba_contract_benefit_id,
+        m.selected_benefit_provider_id,
+        m.contract_id,
+        c.contract_oid,
+        c.completed_at as contract_end_at,
+        e.estimated_enrolled_at,
+        m.contract_type,
+        case -- Specific modifications to Status
+            when c.completed_at < k.month then 'NOT_ENROLLED' -- If contract is terminated, NOT_ENROLLED
+            when e.ba_contract_benefit_id is not null then 'ENROLLED' -- If contract has at least an enrolled snapshot that month
+            else m.status
+        end as status_final,
+        c.country,
+        c.currency,
+        b.benefit_type,
+        b.ba_benefit_provider_id,
+        b.benefit_provider_name,
+        m.employee_period_contribution,
+        m.total_period_contribution,
+        m.total_period_contribution / fx.fx_rate as total_period_contribution_usd,
+        p.premium_percent,
+        iff(status_final = 'ENROLLED', m.total_period_contribution * p.premium_percent, null) as revenue_share_amount,
+        revenue_share_amount / fx.fx_rate as revenue_share_amount_usd
+    from last_value_keys as k
+        left join monthly_snapshots as m
+            on
+                k.month_join_key = m.month
+                and k.id_join_key = m.ba_contract_benefit_id
+        left join ba_benefit_providers as b
+            on m.selected_benefit_provider_id = b.ba_benefit_provider_id
+        left join enrolled_months as e
+            on
+                k.month = e.month
+                and k.ba_contract_benefit_id = e.ba_contract_benefit_id
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on m.contract_id = c.contract_id
+        left join {{ ref('benefits_premiums') }} as p
+            on
+                b.benefit_provider_name = p.benefit_provider_name
+                and b.benefit_type = p.benefit_type
+                and (p.country_code = 'GLOBAL' or c.country = p.country_code)
+        left join fx_conversion as fx
+            on c.currency = fx.to_currency
+    where k.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
+
+)
+
+select
+
+    -- Primary Key
+    {{ dbt_utils.generate_surrogate_key(['month', 'ba_contract_benefit_id']) }} as unique_key,
+
+    -- IDs
+    ba_contract_benefit_id,
+    ba_benefit_provider_id,
+    contract_id,
+    contract_oid,
+
+    -- Strings
+    contract_type,
+    status_final as status,
+    country,
+    currency,
+    benefit_type,
+    benefit_provider_name,
+
+    -- Numerics
+    employee_period_contribution,
+    total_period_contribution,
+    total_period_contribution_usd,
+    premium_percent,
+    revenue_share_amount,
+    revenue_share_amount_usd,
+
+    -- Dates
+    month,
+
+    -- Timestamps
+    estimated_enrolled_at,
+    contract_end_at
+
+from final
