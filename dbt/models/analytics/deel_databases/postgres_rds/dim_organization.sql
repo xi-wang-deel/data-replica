@@ -217,7 +217,6 @@ org_ent_nam as (
         country_code in ('US', 'CA')
 ),
 
-
 final as (
     select distinct
 
@@ -472,7 +471,6 @@ final as (
             on base_organization.organization_id = eeo.organization_id
         left join organization_onboarding as oo
             on base_organization.organization_id = oo.organization_id
-
 )
 
 select *
