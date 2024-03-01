@@ -409,6 +409,22 @@ models:
         description: |
           {{ doc("fintech_margin_payin__overpayment_from_client_balance") }}
 
+      - name: fee_credit_applied
+        description: |
+          {{ doc("fintech_margin_payin__fee_credit_applied") }}
+
+      - name: fee_credit_applied_usd
+        description: |
+          {{ doc("fintech_margin_payin__fee_credit_applied_usd") }}  
+
+      - name: net_payment_amount
+        description: |
+          {{ doc("fintech_margin_payin__net_payment_amount") }}
+
+      - name: net_payment_amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__net_payment_amount_usd") }}          
+
       - name: fintech_margin
         description: |
           {{ doc("fintech_margin_payin__fintech_margin") }}
@@ -652,6 +668,13 @@ models:
       - name: fintech_margin_usd
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__fintech_margin_usd") }}
+
+      - name: fintech_revenue_reconciliation_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__fintech_revenue_reconciliation_usd") }}
+      - name: fintech_cost_reconciliation_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__fintech_cost_reconciliation_usd") }}
 
       - name: final_cash_gap_reconciliation_usd
         description: |

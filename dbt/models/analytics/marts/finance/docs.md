@@ -68,6 +68,7 @@ Gives more granularity to the invoice_status, it uses the fintech_cost_reconcili
 
 {% docs fintech_margin_payin__fintech_invoice_payment_sub_status %}
 Breakdown for the fintech_invoice_payment_status, it categorizes patterns in the fintech_cost_reconciliation
+It's divided in levels (3.1, 3.1.1) to enable a better clusterization of the fintech_invoice_payment_status  
 {% enddocs %}
 
 {% docs fintech_margin_payin__payment_currency %}
@@ -473,6 +474,14 @@ Total Fintech cost charged by Provider for processing the withdrawal, in USD
 
 {% docs contractor_withdrawals_fintech_margin__fintech_margin_usd %}
 Total Fintech margin realized by Deel from the withdrawal (revenue - costs), in USD
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__fintech_revenue_reconciliation_usd %}
+Revenue reconciliation calculation, initial_withdrawal_amount_usd - final_withdrawal_amount_usd - fintech_revenue_usd. 
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__fintech_cost_reconciliation_usd %}
+Cost reconciliation calculation, total_cashout_usd - final_withdrawal_amount_usd - fintech_cost_usd.
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__final_cash_gap_reconciliation_usd %}

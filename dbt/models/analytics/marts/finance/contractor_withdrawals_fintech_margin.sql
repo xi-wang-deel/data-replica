@@ -275,7 +275,11 @@ final as (
             + impact_diff_rate_platform_vs_tms
         ) as fintech_cost_usd,
         (coalesce(fintech_revenue_usd, 0) - coalesce(fintech_cost_usd, 0)) as fintech_margin_usd,
-        round((w.initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd), 2) as final_cash_gap_reconciliation_usd,
+        round(coalesce(w.initial_withdrawal_amount_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_revenue_usd, 0), 2)
+            as fintech_revenue_reconciliation_usd,
+        round(coalesce(total_cashout_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_cost_usd, 0), 2)
+            as fintech_cost_reconciliation_usd,
+        round((fintech_revenue_reconciliation_usd + fintech_cost_reconciliation_usd), 2) as final_cash_gap_reconciliation_usd,
 
         -- Booleans
         t.is_reconciled as tms_is_reconciled,

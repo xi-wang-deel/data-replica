@@ -227,12 +227,18 @@ final as (
                 then 'not paired tms transaction'
         end as client_payment_invoice_type,
         -- Numerics
+        -- support rates
+        i.payment_amount_usd / i.payment_amount as invoice_fx_rate,
+        coalesce(
+            t.tms_cashin_usd / nullif(t.tms_cashin, 0),
+            i.payment_amount_usd / i.payment_amount
+        ) as tms_fx_rate,
         i.amount,
         i.amount_usd,
         i.payment_amount,
         i.payment_amount_usd,
         i.deel_fee,
-        i.deel_fee * (i.payment_amount_usd / i.payment_amount) as deel_fee_usd,
+        i.deel_fee * invoice_fx_rate as deel_fee_usd,
         ci.sum_child_invoice_amount,
         ci.sum_child_invoice_amount_usd,
         r.fx_payin_spread,
@@ -259,28 +265,30 @@ final as (
             2
         )
             as fintech_revenue_reconciliation_usd,
+        abs(coalesce(bc.payment_from_client_balance_usd_, 0)) as payment_from_client_balance_usd,
+        abs(coalesce(bc.payment_from_client_balance_, 0)) as payment_from_client_balance,
+        abs(coalesce(bc.overpayment_from_client_balance_usd_, 0)) * -1 as overpayment_from_client_balance_usd,
+        abs(coalesce(bc.overpayment_from_client_balance_, 0)) * -1 as overpayment_from_client_balance,
+        i.fee_credit_applied as fee_credit_applied,
+        i.fee_credit_applied * invoice_fx_rate as fee_credit_applied_usd,
+        i.payment_amount - (fee_credit_applied + payment_from_client_balance + overpayment_from_client_balance) as net_payment_amount,
+        i.payment_amount_usd
+        - (fee_credit_applied_usd + payment_from_client_balance_usd + overpayment_from_client_balance_usd) as net_payment_amount_usd,
         t.tms_fees,
-        t.tms_fees * div0(t.tms_cashin_usd, t.tms_cashin) as tms_fees_usd,
+        t.tms_fees * tms_fx_rate as tms_fees_usd,
         t.tms_cashin,
         t.tms_cashin_usd,
-        coalesce(bc.payment_from_client_balance_usd_, 0) as payment_from_client_balance_usd,
-        coalesce(bc.payment_from_client_balance_, 0) as payment_from_client_balance,
-        coalesce(bc.overpayment_from_client_balance_usd_, 0) as overpayment_from_client_balance_usd,
-        coalesce(bc.overpayment_from_client_balance_, 0) as overpayment_from_client_balance,
-        i.fee_credit_applied as fee_credit_applied,
-        i.fee_credit_applied * (i.payment_amount_usd / i.payment_amount) as fee_credit_applied_usd,
-        i.payment_amount + payment_from_client_balance + payment_from_client_balance - fee_credit_applied as net_payment_amount,
-        i.payment_amount_usd + payment_from_client_balance_usd + payment_from_client_balance_usd - fee_credit_applied_usd as net_payment_amount_usd,
+
         (coalesce(r.fintech_revenue, 0) - coalesce(t.tms_fees, 0)) as fintech_margin,
-        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.tms_fees, 0) * div0(t.tms_cashin_usd, t.tms_cashin))) as fintech_margin_usd,
+        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.tms_fees, 0) * tms_fx_rate)) as fintech_margin_usd,
         case
             when
                 client_payment_invoice_type = 'one invoice many transactions - multiple currencies'
                 or iff(a.currency_code = i.payment_currency, true, false) = false
-                then round(net_payment_amount_usd - t.tms_cashin_usd - tms_fees_usd, 2)
-            else round(net_payment_amount - t.tms_cashin - t.tms_fees, 2)
+                then round(coalesce(net_payment_amount_usd, 0) - coalesce(t.tms_cashin_usd, 0) - coalesce(tms_fees_usd, 0), 2)
+            else round(coalesce(net_payment_amount, 0) - coalesce(t.tms_cashin, 0) - coalesce(t.tms_fees, 0), 2)
         end as fintech_cost_reconciliation,
-        round(fintech_cost_reconciliation * div0(t.tms_cashin_usd, t.tms_cashin), 2) as fintech_cost_reconciliation_usd,
+        round(fintech_cost_reconciliation * tms_fx_rate, 2) as fintech_cost_reconciliation_usd,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
@@ -308,7 +316,7 @@ final as (
         left join fx_shield_revenue_usd as sr
             on i.invoice_id = sr.internal_msa_parent_invoice_id
         left join base_client_balance_transactions as bc
-            on bc.invoice_id = i.invoice_id
+            on i.invoice_id = bc.invoice_id
     where
         i.payment_method not in ('internal', 'client_balance')
 )
@@ -335,25 +343,24 @@ select
     account_currency,
     client_payment_invoice_type,
     case
-        when is_paired_tms_transaction = false or fintech_cost_reconciliation is null then 'unpaid'
+        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 then 'unpaid'
         when abs(fintech_cost_reconciliation) <= 2 then 'fully paid'
         when fintech_cost_reconciliation > 10 then 'major underpaid'
         when fintech_cost_reconciliation > 2 then 'underpaid'
         when fintech_cost_reconciliation < -2 then 'overpaid'
     end as fintech_invoice_payment_status,
     case
-        when is_paired_tms_transaction = false or fintech_cost_reconciliation is null then 'unpaid'
-        when abs(fintech_cost_reconciliation) <= 2 then 'fully paid'
-        when
-            fintech_cost_reconciliation > 2
-            and fintech_cost_reconciliation >= 4.9 and fintech_cost_reconciliation <= 5.1 then 'underpaid_5_usd'
-        when
-            fintech_cost_reconciliation > 2
-            and fintech_cost_reconciliation >= 9.9 and fintech_cost_reconciliation <= 10.1 then 'underpaid_10_usd'
-        when
-            fintech_cost_reconciliation > 2
-            and fintech_cost_reconciliation >= 20.9 and fintech_cost_reconciliation <= 20.1 then 'underpaid_20_usd'
-        when fintech_cost_reconciliation > 2 then 'underpaid'
+        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 then 'unpaid'
+        when abs(fintech_cost_reconciliation) <= 2 then '2. fully paid'
+        when fintech_cost_reconciliation >= 4.9 and fintech_cost_reconciliation <= 5.1 then '3.1.1 underpaid_5_usd'
+        when fintech_cost_reconciliation >= 9.9 and fintech_cost_reconciliation <= 10.1 then '3.1.2 underpaid_10_usd'
+        when fintech_cost_reconciliation >= 20.9 and fintech_cost_reconciliation <= 20.1 then '3.1.3 underpaid_20_usd'
+        when fintech_cost_reconciliation >= 24.9 and fintech_cost_reconciliation <= 25.1 then '3.1.4 underpaid_25_usd'
+        when fintech_cost_reconciliation >= 29.9 and fintech_cost_reconciliation <= 30.1 then '3.1.5 underpaid_30_usd'
+        when fintech_cost_reconciliation >= 1000 then '3.4 underpaid_1000_above'
+        when fintech_cost_reconciliation >= 100 then '3.3 underpaid_100_1000'
+        when fintech_cost_reconciliation >= 50 then '3.2 underpaid_50_100'
+        when fintech_cost_reconciliation >= 2 then '3.1 underpaid_2_50'
         when fintech_cost_reconciliation < -2 then 'overpaid'
     end as fintech_invoice_payment_sub_status,
     -- Numerics
@@ -384,10 +391,6 @@ select
     service_fees_revenue_usd,
     fintech_revenue_reconciliation,
     fintech_revenue_reconciliation_usd,
-    tms_fees,
-    tms_fees_usd,
-    tms_cashin,
-    tms_cashin_usd,
     payment_from_client_balance,
     payment_from_client_balance_usd,
     overpayment_from_client_balance,
@@ -396,6 +399,10 @@ select
     fee_credit_applied_usd,
     net_payment_amount,
     net_payment_amount_usd,
+    tms_fees,
+    tms_fees_usd,
+    tms_cashin,
+    tms_cashin_usd,
     fintech_margin,
     fintech_margin_usd,
     fintech_cost_reconciliation,
