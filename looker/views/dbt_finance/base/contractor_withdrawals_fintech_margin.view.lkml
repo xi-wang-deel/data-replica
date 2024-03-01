@@ -149,6 +149,20 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."FINAL_CASH_GAP_RECONCILIATION_USD" ;;
   }
 
+  dimension: fintech_revenue_reconciliation_usd {
+    group_label: " USD"
+    type: number
+    description: "Revenue reconciliation calculation, initial_withdrawal_amount_usd - final_withdrawal_amount_usd - fintech_revenue_usd."
+    sql: ${TABLE}.fintech_revenue_reconciliation_usd ;;
+  }
+
+  dimension: fintech_revenue_cost_usd {
+    group_label: " USD"
+    type: number
+    description: "Cost reconciliation calculation, total_cashout_usd - final_withdrawal_amount_usd - fintech_cost_usd."
+    sql: ${TABLE}.fintech_cost_reconciliation_usd ;;
+  }
+
   dimension: final_withdrawal_amount {
     type: number
     group_label: " Local Currency"

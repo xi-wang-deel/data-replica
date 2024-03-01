@@ -49,6 +49,7 @@ explore: contractor_withdrawals_fintech_margin {
   join: contractor_profile {
     from: dim_profile
     type: left_outer
+    view_label: "Contractor Profile"
     relationship: many_to_one
     sql_on: ${contractor_withdrawals_fintech_margin.contractor_profile_id} = ${contractor_profile.profile_id} ;;
   }
@@ -57,6 +58,13 @@ explore: contractor_withdrawals_fintech_margin {
     type: left_outer
     view_label: "Withdrawal Country"
     sql_on: ${contractor_withdrawals_fintech_margin.withdrawal_country} = ${country.alpha_2} ;;
+    relationship: many_to_one
+  }
+  join: contractor_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Contractor Country"
+    sql_on: ${contractor_profile.country} = ${contractor_country.alpha_2} ;;
     relationship: many_to_one
   }
 }
