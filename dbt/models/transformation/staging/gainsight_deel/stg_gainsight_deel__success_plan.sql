@@ -55,8 +55,8 @@ with final as (
         -- Booleans
         created_date::date = current_date() as is_created,
         closed_date >= current_date() or closed_date is null as is_open,
-        due_date::date = current_date() as is_due,
-        is_overdue,
+        due_date::date = current_date() and closed_date is null as is_due,
+        due_date::date < current_date() and closed_date is null as is_overdue,
         closed_date <= current_date() as is_closed,
         actual_go_live_date_gc::date > planned_go_live_date_gc::date as is_onboarding_delayed,
 

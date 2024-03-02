@@ -43,7 +43,6 @@ final as (
         act.gs_company_id,
         act.sf_account_id,
         gs_company.organization_id,
-        act.sf_user_id,
 
         -- Strings
         act.user_email,

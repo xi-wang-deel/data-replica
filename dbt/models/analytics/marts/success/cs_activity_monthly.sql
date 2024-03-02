@@ -1,0 +1,401 @@
+-- cs_activity_monthly.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'success',
+    tags = ['daily']
+  )
+}}
+
+with date_base as ( -- import date values for date spine
+    select distinct date_trunc(month, date) as date
+    from {{ ref('dim_date') }}
+),
+
+-- Importing CTEs for different activity models
+cs_assignments_monthly as (
+    select *
+    from {{ ref('int_cs_assignments_monthly') }}
+),
+
+call_to_action_daily as (
+    select *
+    from {{ ref('int_call_to_action_daily') }}
+),
+
+activity_timeline_daily as (
+    select *
+    from {{ ref('int_activity_timeline_daily') }}
+),
+
+success_plan_daily as (
+    select *
+    from {{ ref('int_success_plan_daily') }}
+),
+
+csat_typeform_daily as (
+    select *
+    from {{ ref('int_csat_typeform_daily') }}
+    where endpoint in ('dMKUxHlw', 'fiTacGjM')
+),
+
+jira_escalations_daily as (
+    select *
+    from {{ ref('int_jira_escalations_daily') }}
+),
+
+contract_termination_daily as (
+    select
+        ct.*,
+        cam.account_csm_id as sf_owner_id
+    from {{ ref('int_contract_termination_daily') }} as ct
+        left join cs_assignments_monthly as cam -- Todo: should this be moved upstream?
+            on
+                date_trunc(month, ct.date) = cam.date
+                and ct.organization_id = cam.organization_id
+),
+
+churn_and_retention as (
+    select
+        cr.*,
+        cam.account_csm_id as sf_owner_id
+    from {{ ref('int_churn_and_retention') }} as cr
+        left join cs_assignments_monthly as cam -- Todo: should this be moved upstream?
+            on
+                cr.analysed_month = cam.date
+                and cr.organization_id = cam.organization_id
+),
+
+active_org_ranges as ( -- Union all datasets with start and end date per object
+    select
+        organization_id,
+        sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from call_to_action_daily
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from activity_timeline_daily
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from success_plan_daily
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_manager_id as sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from csat_typeform_daily
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        account_csm_id as sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from cs_assignments_monthly
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        account_onboarding_manager_id as sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from cs_assignments_monthly
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_reporter_id as sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from jira_escalations_daily
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from contract_termination_daily
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(analysed_month)::date as start_date,
+        max(analysed_month)::date as end_date
+    from churn_and_retention
+    group by 1, 2
+),
+
+combined_org_ranges as ( -- get start and end date per org per - used in date spine (truncate by month as this is a monthly model)
+    select
+        organization_id,
+        sf_owner_id,
+        date_trunc(month, min(start_date))::date as start_date,
+        date_trunc(month, max(end_date))::date as end_date
+    from active_org_ranges
+    group by 1, 2
+),
+
+active_org_date_spine as ( -- create spine using start and end dates for each org
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'cor.organization_id', 'cor.sf_owner_id']) }} as unique_key,
+        d.date,
+        cor.organization_id,
+        cor.sf_owner_id
+    from
+        date_base as d
+        inner join combined_org_ranges as cor
+            on d.date between cor.start_date and cor.end_date
+            -- use start and end date so that we have a record for each day in between
+),
+
+activity_timeline_daily_agg as ( -- aggregate and define KPIs for organization activity timelines in gainsight
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        sf_owner_id,
+        count(distinct iff(is_act_client_business_reviews = true, activity_timeline_id, null)) as act_client_business_reviews,
+        count(distinct iff(is_act_meetings = true, activity_timeline_id, null)) as act_meetings
+    from activity_timeline_daily
+    group by 1, 2, 3
+),
+
+success_plan_daily_agg as ( -- aggregate and define KPIs for organization success plans in gainsight
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        sf_owner_id,
+        count(distinct iff(is_created = true, success_plan_id, null)) as sp_created,
+        count(distinct iff(is_open = true and is_month_last_day_or_now = true, success_plan_id, null)) as sp_open,
+        count(distinct iff(is_open = true and is_created = false and date_part(day, date) = 1, success_plan_id, null)) as sp_open_at_start,
+        coalesce(sp_created, 0) + coalesce(sp_open_at_start, 0) as sp_expected,
+        count(distinct iff(is_due = true and is_month_last_day_or_now = true, success_plan_id, null)) as sp_due,
+        count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, success_plan_id, null)) as sp_overdue,
+        count(distinct iff(is_closed = true, success_plan_id, null)) as sp_closed
+    from success_plan_daily
+    group by 1, 2, 3
+),
+
+call_to_action_daily_agg as ( -- aggregate and define KPIs for organization calls to actions in gainsight
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        sf_owner_id,
+        count(distinct iff(is_created = true, cta_id, null)) as cta_created,
+        count(distinct iff(is_open = true and is_month_last_day_or_now = true, cta_id, null)) as cta_open,
+        count(distinct iff(is_open = true and is_created = false and date_part(day, date) = 1, cta_id, null)) as cta_open_at_start,
+        coalesce(cta_created, 0) + coalesce(cta_open_at_start, 0) as cta_expected,
+        count(distinct iff(is_due = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due,
+        count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_overdue,
+        count(distinct iff(is_closed = true, cta_id, null)) as cta_closed
+    from call_to_action_daily
+    group by 1, 2, 3
+),
+
+csm_company_daily_agg as ( -- aggregate and define KPIs for organization csm assignments
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        account_csm_id as sf_csm_id,
+        count(distinct iff(is_csm_assigned = true, organization_id, null)) as orgs_assigned_csm
+    from cs_assignments_monthly
+    group by 1, 2, 3
+),
+
+obm_company_daily_agg as ( -- aggregate and define KPIs for organization obm assignments
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        account_onboarding_manager_id as sf_obm_id,
+        count(distinct iff(is_obm_assigned = true, organization_id, null)) as orgs_assigned_obm
+    from cs_assignments_monthly
+    group by 1, 2, 3
+),
+
+csat_typeform_daily_agg as ( -- aggregate and define KPIs for organization csat submissions
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        sf_manager_id as sf_owner_id,
+        count(distinct survey_id) as csat_submitted_total,
+        count(distinct iff(endpoint = 'dMKUxHlw', survey_id, null)) as csat_submitted_csm,
+        count(distinct iff(endpoint = 'fiTacGjM', survey_id, null)) as csat_submitted_obm,
+        sum(csat_rate_csm) as csat_rate_csm,
+        sum(csat_rate_obm) as csat_rate_obm,
+        sum(csat_rate_onboarding) as csat_rate_onboarding
+    from csat_typeform_daily
+    group by 1, 2, 3
+),
+
+jira_escalations_daily_agg as ( -- aggregate and define KPIs for organization JIRA escalations
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        sf_reporter_id as sf_owner_id,
+        sum(jira_cs_esc_total) as jira_cs_esc_total,
+        sum(jira_cs_esc_high) as jira_cs_esc_high,
+        sum(jira_cs_esc_med) as jira_cs_esc_med,
+        sum(jira_cs_esc_low) as jira_cs_esc_low
+    from jira_escalations_daily
+    group by 1, 2, 3
+),
+
+contract_termination_daily_agg as ( -- aggregate and define KPIs for organization IC and EOR terminations
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        sf_owner_id,
+        count(distinct termination_id) as terminations_executed,
+        count(distinct iff(is_addressable = true, termination_id, null)) as terminations_addressable_executed
+    from contract_termination_daily
+    group by 1, 2, 3
+),
+
+churn_and_retention_agg as ( -- aggregate and define KPIs for organization Churn metrics
+    select
+        analysed_month as date,
+        organization_id,
+        sf_owner_id,
+        round(sum(mrr_expected), 2) as mrr_expected,
+        round(sum(mrr_upsell), 2) as mrr_growth,
+        round(sum(mrr_no_payment), 2) as mrr_contraction
+    from churn_and_retention
+    group by 1, 2, 3
+),
+
+final as ( -- join all aggregations together and use date spine to represent all months for organization
+    select
+        acods.unique_key,
+        acods.date,
+        acods.organization_id::int::text as organization_id,
+        acods.sf_owner_id,
+
+        -- organizations
+        csmo.orgs_assigned_csm,
+        obmo.orgs_assigned_obm,
+
+        -- success plans
+        sp.sp_expected,
+        sp.sp_created,
+        sp.sp_open,
+        sp.sp_due,
+        sp.sp_overdue,
+        sp.sp_closed,
+
+        -- ctas
+        cta.cta_expected,
+        cta.cta_created,
+        cta.cta_open,
+        cta.cta_due,
+        cta.cta_overdue,
+        cta.cta_closed,
+
+        -- activity timeline
+        atd.act_client_business_reviews,
+        atd.act_meetings,
+
+        -- csat
+        csat.csat_submitted_total,
+        csat.csat_submitted_obm,
+        csat.csat_submitted_csm,
+        csat.csat_rate_csm,
+        csat.csat_rate_obm,
+        csat.csat_rate_onboarding,
+
+        -- jira
+        je.jira_cs_esc_total,
+        je.jira_cs_esc_high,
+        je.jira_cs_esc_med,
+        je.jira_cs_esc_low,
+
+        -- contract terminations
+        ctd.terminations_executed,
+        ctd.terminations_addressable_executed,
+
+        cr.mrr_expected,
+        cr.mrr_growth,
+        cr.mrr_contraction
+
+    from
+        active_org_date_spine as acods
+        left join success_plan_daily_agg as sp
+            on
+                acods.date::date = sp.date::date
+                and acods.organization_id = sp.organization_id
+                and acods.sf_owner_id = sp.sf_owner_id
+        left join call_to_action_daily_agg as cta
+            on
+                acods.date::date = cta.date::date
+                and acods.organization_id = cta.organization_id
+                and acods.sf_owner_id = cta.sf_owner_id
+        left join activity_timeline_daily_agg as atd
+            on
+                acods.date::date = atd.date::date
+                and acods.organization_id = atd.organization_id
+                and acods.sf_owner_id = atd.sf_owner_id
+        left join csat_typeform_daily_agg as csat
+            on
+                acods.date::date = csat.date::date
+                and acods.organization_id = csat.organization_id
+                and acods.sf_owner_id = csat.sf_owner_id
+        left join csm_company_daily_agg as csmo
+            on
+                acods.date::date = csmo.date::date
+                and acods.organization_id = csmo.organization_id
+                and acods.sf_owner_id = csmo.sf_csm_id
+        left join obm_company_daily_agg as obmo
+            on
+                acods.date::date = obmo.date::date
+                and acods.organization_id = obmo.organization_id
+                and acods.sf_owner_id = obmo.sf_obm_id
+        left join jira_escalations_daily_agg as je
+            on
+                acods.date::date = je.date::date
+                and acods.organization_id = je.organization_id
+                and acods.sf_owner_id = je.sf_owner_id
+        left join contract_termination_daily_agg as ctd
+            on
+                acods.date::date = ctd.date::date
+                and acods.organization_id = ctd.organization_id
+                and acods.sf_owner_id = ctd.sf_owner_id
+        left join churn_and_retention_agg as cr
+            on
+                acods.date::date = cr.date::date
+                and acods.organization_id = cr.organization_id
+                and acods.sf_owner_id = cr.sf_owner_id
+)
+
+select *
+from final

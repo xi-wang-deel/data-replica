@@ -823,7 +823,69 @@ models:
       This table is for enriching our call_to_action data with gainsight objects. On rows in this table will represent a CTA.
     columns:
       - name: cta_id
-        description: ''
+        description: 'Primary Key'
+        tests:
+          - unique
+          - not_null
+
+  - name: int_success_plan_daily
+    description: |
+      Data Owner: CS Analytics Engineering
+      
+      This model is utilized to track gainsight success plan activity by day. For each succes plan in Gainsight, we will present a record for each day between the creation and close date.
+    columns:
+      - name: unique_key
+        description: 'Primary Key'
+        tests:
+          - unique
+          - not_null
+
+  - name: int_cs_assignments_monthly
+    description: |
+      Data Owner: CS Analytics Engineering
+      
+      This model will take Salesforce assigment history by day and aggregate to create a monthly assignments table for both OBM and CSMs.
+      
+      For the monthly aggregation, we take the most frequently assigned CSM / OBM comination and utilize this for the month. In months where we see multiple assignments, we flag this for later deletion in reporting.
+    columns:
+      - name: unique_key
+        description: 'Primary Key'
+        tests:
+          - unique
+          - not_null
+
+  - name: int_call_to_action_daily
+    description: |
+      Data Owner: CS Analytics Engineering
+      
+      This model is utilized to track gainsight calls to action activity by day. For each CTA in Gainsight, we will present a record for each day between the creation and close date.
+    columns:
+      - name: unique_key
+        description: 'Primary Key'
+        tests:
+          - unique
+          - not_null
+
+  - name: int_activity_timeline_daily
+    description: |
+      Data Owner: CS Analytics Engineering
+      
+      This model is utilized to track gainsight activity timelines by day. For each Activity Timeline in Gainsight, we will present a record for the day that the activity took place.
+    columns:
+      - name: unique_key
+        description: 'Primary Key'
+        tests:
+          - unique
+          - not_null
+
+  - name: int_csat_typeform_daily
+    description: |
+      Data Owner: CS Analytics Engineering
+      
+      This model is utilized to track CS CSAT submissions (Typeform) by day. For each submission, we track when the survey was recieved and the value for key questions of interest.
+    columns:
+      - name: unique_key
+        description: 'Primary Key'
         tests:
           - unique
           - not_null
