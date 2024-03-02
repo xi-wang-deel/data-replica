@@ -1,0 +1,312 @@
+view: cs_activity_monthly {
+  sql_table_name: dbt_success.cs_activity_monthly ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'TREVOR_PAHIGIAN' ;;
+## Created date:02/26/24;;
+## Updated date:02/26/24;;
+## Description:
+      # This model is intended to present a record per month | organization | owner (differs across data objects).
+
+      # The goal of this table is to define KPIs for CS monthly tracking, and aggregate different objects together on a single granularity. This include objects like Gainsight, Revenue, Terminations, JIRA, and more. In order to this, we import various activity models and aggregate to the monthly level per organization and given owner.
+
+      # Note:
+      # * This model is currently IN DEVELOPMENT
+      # * This table will have iterations/addition in the forseeable future, more documentation to come as we progress through development;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      organization_id,
+      sf_owner_id,
+      date_month
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    primary_key: yes
+    hidden: yes
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Unique identifier for a row. Surrogate key from month, organization, and owner combination"
+  }
+
+  dimension_group: date {
+    group_label: "CS Activity Dates"
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.date ;;
+    description: "Month that the activity occurred in. This field is standardized across a number of data objects, meaning different fields are utilized to observed metrics over time. Refer to the metric documentation page for exact mapping. "
+  }
+
+  dimension: organization_id {
+    group_label: "CS Activity FK"
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "Organization ID from the Deel platform"
+  }
+
+  dimension: sf_owner_id {
+    group_label: "CS Activity FK"
+    type: string
+    sql: ${TABLE}.sf_owner_id ;;
+    description: "SF User ID for the owner of the given activity. This can differ across metrics, please refer to metrics definitions for specific mapping."
+  }
+
+  dimension: orgs_assigned_csm {
+    group_label: "CS Assignment Dimensions"
+    type: number
+    sql: ${TABLE}.orgs_assigned_csm ;;
+    description: "The number of organizations assigned to a CSM in a given month"
+  }
+
+  dimension: orgs_assigned_obm {
+    group_label: "CS Assignment Dimensions"
+    type: number
+    sql: ${TABLE}.orgs_assigned_obm ;;
+    description: ""
+  }
+
+  dimension: sp_created {
+    group_label: "GS SP Dimensions"
+    type: number
+    sql: ${TABLE}.sp_created ;;
+    description: ""
+  }
+
+  dimension: sp_open {
+    group_label: "GS SP Dimensions"
+    type: number
+    sql: ${TABLE}.sp_open ;;
+    description: ""
+  }
+
+  dimension: sp_due {
+    group_label: "GS SP Dimensions"
+    type: number
+    sql: ${TABLE}.sp_due ;;
+    description: ""
+  }
+
+  dimension: sp_overdue {
+    group_label: "GS SP Dimensions"
+    type: number
+    sql: ${TABLE}.sp_overdue ;;
+    description: ""
+  }
+
+  dimension: sp_closed {
+    group_label: "GS SP Dimensions"
+    type: number
+    sql: ${TABLE}.sp_closed ;;
+    description: ""
+  }
+
+  dimension: act_client_business_reviews {
+    group_label: "GS Activity Timeline Dimensions"
+    type: number
+    sql: ${TABLE}.act_client_business_reviews ;;
+    description: "The number of Client Business Reviews held by a CS team member in given month. See hover for link to detailed view."
+    link: {
+      label: "View Activity Timeline Details"
+      url: "https://deel.cloud.looker.com/looks/6241?&f[gainsight_activity_timeline.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[gainsight_activity_timeline.type_name]=Client Business Review&f[gainsight_activity_timeline.reporting_category]=Business Review&f[gainsight_activity_timeline.activity_date]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+  dimension: act_meetings {
+    group_label: "GS Activity Timeline Dimensions"
+    type: number
+    sql: ${TABLE}.act_meetings ;;
+    description: "The number of Meetings held by a CS team member in given month. See hover for link to detailed view."
+    link: {
+      label: "View Activity Timeline Details"
+      url: "https://deel.cloud.looker.com/looks/6241?&f[gainsight_activity_timeline.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[gainsight_activity_timeline.type_name]=Meeting&f[gainsight_activity_timeline.activity_date]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+  dimension: cta_expected {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_expected ;;
+    description: ""
+  }
+
+  dimension: cta_created {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_created ;;
+    description: ""
+  }
+
+  dimension: cta_open {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_open ;;
+    description: ""
+  }
+
+  dimension: cta_due {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due ;;
+    description: ""
+  }
+
+  dimension: cta_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_overdue ;;
+    description: ""
+  }
+
+  dimension: cta_closed {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_closed ;;
+    description: ""
+  }
+
+  dimension: csat_submitted_total {
+    group_label: "CSAT Dimensions"
+    type: number
+    sql: ${TABLE}.csat_submitted_total ;;
+    description: ""
+  }
+
+  dimension: csat_submitted_obm {
+    group_label: "CSAT Dimensions"
+    type: number
+    sql: ${TABLE}.csat_submitted_obm ;;
+    description: ""
+  }
+
+  dimension: csat_submitted_csm {
+    group_label: "CSAT Dimensions"
+    type: number
+    sql: ${TABLE}.csat_submitted_csm ;;
+    description: "The total number of CSM CSAT survey submissions in a given month. See hover for link to detailed view."
+    link: {
+      label: "View CSM CSAT Details"
+      url: "https://deel.cloud.looker.com/looks/6252?&f[csat_typeform.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[csat_typeform.endpoint]=dMKUxHlw&f[csat_typeform.submitted_at_month]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+  dimension: csat_rate_csm {
+    group_label: "CSAT Dimensions"
+    type: number
+    sql: ${TABLE}.csat_rate_csm ;;
+    description: "The sum of all ratings for CSM CSAT survey submissions in a given month. See hover for link to detailed view."
+    link: {
+      label: "View CSM CSAT Details"
+      url: "https://deel.cloud.looker.com/looks/6252?&f[csat_typeform.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[csat_typeform.endpoint]=dMKUxHlw&f[csat_typeform.question_id]=f3VMW8jTgp2X&f[csat_typeform.submitted_at_month]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+  dimension: terminations_addressable_executed {
+    group_label: "Terminations Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_addressable_executed ;;
+    description: ""
+  }
+
+  dimension: terminations_executed {
+    group_label: "Terminations Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_executed ;;
+    description: "The total number of terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment. See hover for detailed view."
+    link: {
+      label: "View Termination Details"
+      url: "https://deel.cloud.looker.com/looks/6240?&f[fact_contracts.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[fact_contracts.is_contract_terminated]=Yes&f[fact_contracts.completed_at_month]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+  dimension: jira_cs_esc_total {
+    group_label: "JIRA Dimensions"
+    type: number
+    sql: ${TABLE}.jira_cs_esc_total ;;
+    description: ""
+  }
+
+  dimension: jira_cs_esc_high {
+    group_label: "JIRA Dimensions"
+    type: number
+    sql: ${TABLE}.jira_cs_esc_high ;;
+    description: ""
+  }
+
+  dimension: jira_cs_esc_med {
+    group_label: "JIRA Dimensions"
+    type: number
+    sql: ${TABLE}.jira_cs_esc_med ;;
+    description: ""
+  }
+
+  dimension: jira_cs_esc_low {
+    group_label: "JIRA Dimensions"
+    type: number
+    sql: ${TABLE}.jira_cs_esc_low ;;
+    description: ""
+  }
+
+  dimension: mrr_expected {
+    group_label: "Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_expected ;;
+    description: ""
+    link: {
+      label: "View Retention Details"
+      url: "https://deel.cloud.looker.com/looks/6244?&f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}&&f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+  dimension: mrr_growth {
+    group_label: "Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_growth ;;
+    description: "The sum of MRR Upsell (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR Upsell represents all SaaS revenue that contracts generate due to an organization bringing on new contract-revenue AFTER their first month of revenue. This is only reported for CSM assignments. See hover for detailed view."    link: {
+      label: "View Retention Details"
+      url: "https://deel.cloud.looker.com/looks/6244?&f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}&&f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+  dimension: mrr_contraction {
+    group_label: "Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_contraction ;;
+    description: "The sum of MRR No Payment (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR No Payment represents all SaaS revenue that contracts loss due to 2-months of not generating revenue. This is only reported for CSM assignments. See hover for detailed view."
+    link: {
+      label: "View Retention Details"
+      url: "https://deel.cloud.looker.com/looks/6244?&f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}"
+    }
+  }
+
+#}
+
+}

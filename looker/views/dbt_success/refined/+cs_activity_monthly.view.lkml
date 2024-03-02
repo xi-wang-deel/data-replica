@@ -1,0 +1,295 @@
+include: "/looker/views/dbt_success/base/cs_activity_monthly.view.lkml"
+
+view: +cs_activity_monthly {
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: sum_orgs_assigned_csm {
+    group_label: "CS Assignment Measures"
+    type: sum
+    filters: [orgs_assigned_csm: ">0"]
+    sql: ${orgs_assigned_csm} ;;
+    description: "Sum of the number of organizations assigned to a CSM during a month."
+    drill_fields: [detail*, orgs_assigned_csm]
+  }
+
+  measure: sum_orgs_assigned_obm {
+    group_label: "CS Assignment Measures"
+    type: sum
+    sql: ${TABLE}.orgs_assigned_obm ;;
+    description: ""
+  }
+
+  measure: sum_sp_created {
+    group_label: "GS SP Measures"
+    type: sum
+    sql: ${TABLE}.sp_created ;;
+    description: ""
+  }
+
+  measure: sum_sp_expected {
+    group_label: "GS SP Measures"
+    type: sum
+    sql: ${TABLE}.sp_expected ;;
+    description: ""
+  }
+
+  measure: sum_sp_open {
+    group_label: "GS SP Measures"
+    type: sum
+    sql: ${TABLE}.sp_open ;;
+    description: ""
+  }
+
+  measure: sum_sp_due {
+    group_label: "GS SP Measures"
+    type: sum
+    sql: ${TABLE}.sp_due ;;
+    description: ""
+  }
+
+  measure: sum_sp_overdue {
+    group_label: "GS SP Measures"
+    type: sum
+    sql: ${TABLE}.sp_overdue ;;
+    description: ""
+  }
+
+  measure: sum_sp_closed {
+    group_label: "GS SP Measures"
+    type: sum
+    sql: ${TABLE}.sp_closed ;;
+    description: ""
+  }
+
+  measure: sum_act_client_business_reviews {
+    group_label: "GS Activity Timeline Measures"
+    type: sum
+    filters: [act_client_business_reviews: ">0"]
+    sql: ${TABLE}.act_client_business_reviews ;;
+    description: "The number of Client Business Reviews held by a CS team member"
+    drill_fields: [detail*, act_client_business_reviews]
+  }
+
+  measure: sum_act_meetings {
+    group_label: "GS Activity Timeline Measures"
+    type: sum
+    filters: [act_meetings: ">0"]
+    sql: ${act_meetings} ;;
+    description: "The number of Meeting activites held by a CS team member"
+    drill_fields: [detail*, act_meetings]
+  }
+
+  measure: sum_cta_created {
+    group_label: "GS CTA Measures"
+    type: sum
+    filters: [cta_created: ">0"]
+    sql: ${TABLE}.cta_created ;;
+    description: "The number of CTAs that are created"
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: sum_cta_expected {
+    group_label: "GS CTA Measures"
+    type: sum
+    filters: [cta_expected: ">0"]
+    sql: ${TABLE}.cta_expected ;;
+    description: "The number of CTAs that are created in a given month, plus the number of CTAs that were open and carried over from the previous month. This acts as a total for a monthly funnel of CTA activity."
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: sum_cta_open {
+    group_label: "GS CTA Measures"
+    type: sum
+    filters: [cta_open: ">0"]
+    sql: ${TABLE}.cta_open ;;
+    description: "The number of CTAs that were open at the end of the month or in the current day of the current month"
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: sum_cta_due {
+    group_label: "GS CTA Measures"
+    type: sum
+    filters: [cta_due: ">0"]
+    sql: ${TABLE}.cta_due ;;
+    description: "The number of CTAs that were due at the end of the month or in the current day of the current month"
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: sum_cta_overdue {
+    group_label: "GS CTA Measures"
+    type: sum
+    filters: [cta_open: ">0"]
+    sql: ${TABLE}.cta_overdue ;;
+    description: "The number of CTAs that were overdue at the end of the month or in the current day of the current month"
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: pct_cta_overdue {
+    group_label: "GS CTA Measures"
+    type: number
+    value_format_name: percent_0
+    sql: ${sum_cta_overdue} / nullif(${sum_cta_open},0) ;;
+    description: ""
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: sum_cta_closed {
+    group_label: "GS CTA Measures"
+    type: sum
+    filters: [cta_closed: ">0"]
+    sql: ${TABLE}.cta_closed ;;
+    description: "The number of CTAs that are closed"
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: sum_csat_submitted_total {
+    group_label: "CSAT Measures"
+    type: sum
+    filters: [csat_submitted_total: ">0"]
+    sql: ${TABLE}.csat_submitted_total ;;
+    description: "The total number of CSAT survey submission"
+    drill_fields: [detail*, csat_submitted_csm, csat_submitted_obm, csat_submitted_total]
+  }
+
+  measure: sum_csat_submitted_obm {
+    group_label: "CSAT Measures"
+    type: sum
+    sql: ${TABLE}.csat_submitted_obm ;;
+    description: "The total number of OBM CSAT survey submissions"
+  }
+
+  measure: sum_csat_submitted_csm {
+    group_label: "CSAT Measures"
+    type: sum
+    filters: [csat_submitted_csm: ">0"]
+    sql: ${TABLE}.csat_submitted_csm ;;
+    description: "The total number of CSM CSAT survey submissions"
+    drill_fields: [detail*, csat_submitted_csm, csat_rate_csm, avg_csat_rate_csm]
+  }
+
+  measure: sum_csat_rate_csm {
+    group_label: "CSAT Measures"
+    type: sum
+    filters: [csat_submitted_csm: ">0"]
+    sql: ${TABLE}.csat_rate_csm ;;
+    description: "The sum of all CSM ratings on CSM CSAT submissions"
+    drill_fields: [detail*, csat_submitted_csm, csat_rate_csm, avg_csat_rate_csm]
+  }
+
+  measure: sum_csat_rate_obm {
+    group_label: "CSAT Measures"
+    type: sum
+    sql: ${TABLE}.csat_rate_obm ;;
+    description: "The sum of all OBM ratings on OBM CSAT submissions"
+  }
+
+  measure: avg_csat_rate_csm {
+    group_label: "CSAT Measures"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_csat_rate_csm} / nullif(${sum_csat_submitted_csm},0) ;;
+    description: "The average rating for CSM across CSM CSAT surveys submitted. We utilize the CSM assigned to the survey submission."
+    drill_fields: [detail*, csat_submitted_csm, csat_rate_csm, avg_csat_rate_csm]
+  }
+
+  measure: avg_csat_rate_obm {
+    group_label: "CSAT Measures"
+    type: number
+    value_format: "0.00"
+    sql: ${sum_csat_rate_obm} / nullif(${sum_csat_submitted_obm},0) ;;
+    description: "The average rating for OBM across CSM OBM surveys submitted. We utilize the OBM assigned to the survey submission."
+  }
+
+  measure: sum_jira_cs_esc_total {
+    group_label: "JIRA Measures"
+    type: sum
+    filters: [jira_cs_esc_total: ">0"]
+    sql: ${TABLE}.jira_cs_esc_total ;;
+    description: "The total number of JIRA escalations created in a given month"
+    drill_fields: [detail*, jira_cs_esc_total]
+  }
+
+  measure: sum_jira_cs_esc_high {
+    group_label: "JIRA Measures"
+    type: sum
+    sql: ${TABLE}.jira_cs_esc_high ;;
+    description: "The number of High Churn Risk JIRA escalations created in a given month"
+  }
+
+  measure: sum_jira_cs_esc_med {
+    group_label: "JIRA Measures"
+    type: sum
+    sql: ${TABLE}.jira_cs_esc_med ;;
+    description: "The number of Medium Churn Risk JIRA escalations created"
+  }
+
+  measure: sum_jira_cs_esc_low {
+    group_label: "JIRA Measures"
+    type: sum
+    sql: ${TABLE}.jira_cs_esc_low ;;
+    description: "The number of Low Churn Risk JIRA escalations created"
+  }
+
+  measure: sum_terminations_executed {
+    group_label: "Termination Measures"
+    type: sum
+    filters: [terminations_executed: ">0"]
+    sql: ${TABLE}.terminations_executed ;;
+    description: "The total number of terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment."
+    drill_fields: [detail*, terminations_executed]
+  }
+
+  measure: sum_terminations_addressable_executed {
+    group_label: "Termination Measures"
+    type: sum
+    filters: [terminations_addressable_executed: ">0"]
+    sql: ${TABLE}.terminations_addressable_executed ;;
+    description: "The number of addressable terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment."
+    drill_fields: [detail*, terminations_addressable_executed]
+  }
+
+  measure: pct_terminations_addressable_executed {
+    group_label: "Termination Measures"
+    type: number
+    value_format_name: percent_0
+    sql: ${sum_terminations_addressable_executed} / nullif(${sum_terminations_executed},0) ;;
+    description: ""
+    drill_fields: [detail*, terminations_executed, terminations_addressable_executed, pct_terminations_addressable_executed]
+  }
+
+  measure: sum_mrr_expected {
+    group_label: "Retention Measures"
+    type: sum
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_expected ;;
+    description: "The sum of expected SaaS revenue for an organization in a given month"
+  }
+
+  measure: sum_mrr_growth {
+    group_label: "Retention Measures"
+    type: sum
+    value_format_name: currency_value_format_2dec
+    filters: [mrr_growth: ">0"]
+    sql: ${TABLE}.mrr_growth ;;
+    description: "The sum of MRR Upsell (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR Upsell represents all SaaS revenue that contracts generate due to an organization bringing on new contract-revenue AFTER their first month of revenue. This is only reported for CSM assignments."
+    drill_fields: [detail*, mrr_growth, mrr_contraction]
+  }
+
+  measure: sum_mrr_contraction {
+    group_label: "Retention Measures"
+    type: sum
+    value_format_name: currency_value_format_2dec
+    filters: [mrr_contraction: ">0"]
+    sql: ${TABLE}.mrr_contraction ;;
+    description: "The sum of MRR No Payment (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR No Payment represents all SaaS revenue that contracts loss due to 2-months of not generating revenue. This is only reported for CSM assignments."
+    drill_fields: [detail*, mrr_growth, mrr_contraction]
+  }
+
+#}
+
+}
