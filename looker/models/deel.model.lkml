@@ -39,6 +39,7 @@ include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_contracts/refined/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_payments/refined/*.view.lkml"
+include: "../views/dbt_deel_hr/base/deel_hr_hris_profiles.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -1138,6 +1139,13 @@ explore: equities {
     type:  left_outer
     relationship: many_to_one
     sql_on: ${equities.organization_id} = ${organizations.organization_id} ;;
+  }
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equities.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
 }
 
