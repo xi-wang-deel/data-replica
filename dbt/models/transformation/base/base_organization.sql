@@ -506,11 +506,7 @@ final as (
         falpipo.first_due_date,
         org.max_eor_overdue_invoice_due_at,
         org.min_eor_overdue_invoice_due_at,
-        org.insights_enabled_at,
-        {{ get_default_insights_enabled_at('org.has_insights_enabled',
-        'org.insights_enabled_at',
-        'iomt.initial_chat_timestamp',
-        'org.created_at') }} as default_insights_enabled_at,
+        org.insights_enabled_at,        
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
@@ -523,7 +519,32 @@ final as (
         pa.deel_engage_last_enabled_at,
         pa.deel_peo_last_enabled_at,
         pa.deel_shield_last_enabled_at,
-        equity.first_equity_at
+        equity.first_equity_at,
+        case
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is not null              --we believe the first deel ai chat date would be a good estimate of the insight enable timestamp
+                then iomt.initial_chat_timestamp
+
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is null                  --if no first initial chat
+                and created_at >= '2023-02-28'::timestamp     --default to org creation date if its after insights initial timestamp
+                then created_at
+
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is null                  --if no first initial chat
+                and created_at < '2023-02-28'::timestamp      --default to insights initial timestamp if its before insights initial timestamp
+                then '2023-02-28'::timestamp
+
+            else
+                org.insights_enabled_at
+
+            end as default_insights_enabled_at
 
     from
         {{ ref('stg_deel_public__organizations') }} as org
