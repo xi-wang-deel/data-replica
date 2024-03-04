@@ -55,3 +55,78 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__created_at") }}
+
+  - name: fact_integration_syncs
+    description: '{{ doc("fact_integration_syncs") }}'
+
+    columns:
+      - name: sync_id
+        description: |
+          {{ doc("fact_integration_syncs__sync_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_integrations__events__resource_id") }}
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: external_employee_id
+        description: |
+          {{ doc("stg_deel_integrations__events__employee_reference_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_integrations__events__legal_entity_id") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: integration_category
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_category") }}
+
+      - name: sync_status
+        description: |
+          {{ doc("fact_integration_syncs__sync_status") }}
+
+      - name: sync_item
+        description: |
+          {{ doc("fact_integration_syncs__sync_item") }}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_integrations__events__error_message") }} 
+
+      - name: is_synced
+        description: |
+          {{ doc("stg_deel_integrations__events__is_synced") }}
+
+      - name: is_error
+        description: |
+          {{ doc("stg_deel_integrations__events__is_error") }}
+
+      - name: is_gp_resource
+        description: |
+          {{ doc("stg_deel_integrations__events__is_gp_resource") }}
+
+      - name: is_invoice
+        description: |
+          {{ doc("stg_deel_integrations__events__is_invoice") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("common_fields__is_fivetran_deleted") }}
+
+      - name: sync_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

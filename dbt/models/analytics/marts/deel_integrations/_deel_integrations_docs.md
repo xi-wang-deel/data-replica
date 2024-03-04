@@ -40,13 +40,25 @@ Flag whether the month is the first active month for the integration.
 {% enddocs %}
 
 
-# fact_integration_sync_attempts
+# fact_integration_syncs
 
-{% docs fact_integration_sync_attempts %}
+{% docs fact_integration_syncs %}
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID**: C05BE04PLTF  
 **Dev Owner**: Integrations  
-**Model description**: This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt.
+**Model description**: This table returns sync events of Accounting and HRIS integrations. One row per sync event.
+{% enddocs %}
+
+{% docs fact_integration_syncs__sync_id %}
+ID of the sync event.
+{% enddocs %}
+
+{% docs fact_integration_syncs__sync_status %}
+Status of the sync. Can be `sync_completed` or `sync_failed`.
+{% enddocs %}
+
+{% docs fact_integration_syncs__sync_item %}
+Item of the sync. e.g. `bill`, `payslip`, `time_off` etc.
 {% enddocs %}
 
 # fact_gp_integrations_sync_attempts
