@@ -304,15 +304,15 @@ joined as (
         organization_events.is_deel_hr_activated) as is_deel_hr_enabled,
 
         -- calculating the earliest date on which the HR habit, aha and setup became active for each organization
-        min(case when coalesce(deel_hr_activation.habit_date is not null, false) then cross_join.date end) over (
+        min(case when coalesce(deel_hr_activation_habit.habit_date is not null, false) then cross_join.date end) over (
             partition by cross_join.organization_id
             order by cross_join.date
         ) as habit_activation_date,
-        min(case when coalesce(deel_hr_activation.aha_date is not null, false) then cross_join.date end) over (
+        min(case when coalesce(deel_hr_activation_aha.aha_date is not null, false) then cross_join.date end) over (
             partition by cross_join.organization_id
             order by cross_join.date
         ) as aha_activation_date,
-        min(case when coalesce(deel_hr_activation.setup_date is not null, false) then cross_join.date end) over (
+        min(case when coalesce(deel_hr_activation_setup.setup_date is not null, false) then cross_join.date end) over (
             partition by cross_join.organization_id
             order by cross_join.date
         ) as setup_activation_date,
@@ -376,10 +376,20 @@ joined as (
             on
                 cross_join.organization_id = logins.organization_id
                 and cross_join.date = logins.created_date
-        left join deel_hr_activation
+        left join deel_hr_activation as deel_hr_activation_habit
             on
-                cross_join.organization_id = deel_hr_activation.organization_id
-                and cross_join.date = deel_hr_activation.habit_date
+                cross_join.organization_id = deel_hr_activation_habit.organization_id
+                and cross_join.date = deel_hr_activation_habit.habit_date
+        left join deel_hr_activation as deel_hr_activation_setup
+            on
+                cross_join.organization_id = deel_hr_activation_setup.organization_id
+                and cross_join.date = deel_hr_activation_setup.setup_date
+
+        left join deel_hr_activation as deel_hr_activation_aha
+            on
+                cross_join.organization_id = deel_hr_activation_aha.organization_id
+                and cross_join.date = deel_hr_activation_aha.aha_date
+
         left join organization_events
             on
                 cross_join.organization_id = organization_events.organization_id
