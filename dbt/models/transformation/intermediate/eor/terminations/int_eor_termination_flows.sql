@@ -152,6 +152,8 @@ base_termination_flows as (
         termination_flows.offboarding_payments_step__is_severance_confirmed,
         termination_flows.has_client_provided_consent_to_get_hired,
         termination_flows.is_employee_staying_with_deel,
+        termination_flows.client_documents_sent_offline,
+        termination_flows.employee_documents_sent_offline,
 
         --dates
         termination_flows.desired_end_date,
@@ -812,6 +814,8 @@ final as (
         and employee_experience_processing_time_business_hours > 72 as is_termination_ex_duration_excluding_weekends_sla_breached,
         base_termination_flows.type = 'RESIGNATION'
         and employee_experience_processing_time_business_hours > 48 as is_resignation_ex_duration_excluding_weekends_sla_breached,
+        base_termination_flows.client_documents_sent_offline,
+        base_termination_flows.employee_documents_sent_offline,
 
         --dates
         base_termination_flows.desired_end_date,

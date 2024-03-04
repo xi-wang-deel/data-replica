@@ -79,8 +79,8 @@ with final as (
         --booleans
         is_sensitive,
 
-            -- For is_employee_staying_with_deel, NULL means the employee did not check any option upon offboarding.
-            -- In this case, we assume the worst-case scenario that the employee is leaving Deel.
+        -- For is_employee_staying_with_deel, NULL means the employee did not check any option upon offboarding.
+        -- In this case, we assume the worst-case scenario that the employee is leaving Deel.
         coalesce(request_data[
             'isEmployeeStayingWithDeel'
         ]::boolean, false) as is_employee_staying_with_deel,
@@ -124,6 +124,8 @@ with final as (
         coalesce(
             request_data['hasClientProvidedConsentToGetHired']::boolean, false
         ) as has_client_provided_consent_to_get_hired,
+        strip_null_value(client_sign_off_data['documentsSentOffline'])::boolean as client_documents_sent_offline,
+        strip_null_value(employee_sign_off_data['documentsSentOffline'])::boolean as employee_documents_sent_offline,
 
         --dates
         desired_end_date,

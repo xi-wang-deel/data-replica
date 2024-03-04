@@ -54,7 +54,6 @@ with final as (
         fees_and_adjustments_status,
         off_cycle_status,
 
-
         --numerics
         severance_amount,
         pto_amount,
@@ -103,6 +102,8 @@ with final as (
         is_resignation_ex_duration_sla_breached,
         is_termination_ex_duration_excluding_weekends_sla_breached,
         is_resignation_ex_duration_excluding_weekends_sla_breached,
+        client_documents_sent_offline,
+        employee_documents_sent_offline,
 
         --dates
         desired_end_date,
