@@ -60,6 +60,10 @@ Timestamp when the task is due
 Timestamp when the task was updated
 {% enddocs %}
 
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__completed_at %}
+Timestamp when the task was marked as completed
+{% enddocs %}
+
 {% docs stg_deel_ops_workbench__ops_workbench_tasks___fivetran_synced %}
 When the record was synced via Fivetran
 {% enddocs %}

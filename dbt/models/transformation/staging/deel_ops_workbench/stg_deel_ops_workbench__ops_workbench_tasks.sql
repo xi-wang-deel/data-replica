@@ -34,6 +34,7 @@ with final as (
         created_at,
         due_at,
         updated_at,
+        completed_at,
         _fivetran_synced
 
         -- Semi-structured data

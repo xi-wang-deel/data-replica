@@ -20,7 +20,6 @@ with ops_workbench_task_logs as (
 task_milestones as (
     select
         task_id,
-        max(iff(log_type = 'STATUS_CHANGED' and current_value = 'COMPLETED', created_at, null)) as completed_at,
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'IN_PROGRESS', created_at, null)) as moved_in_progress_at,
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'TO_DO', created_at, null)) as moved_to_do_at,
         min(iff(log_type = 'ASSIGNEE_CHANGED', created_at, null)) as assigned_at,
@@ -92,7 +91,7 @@ final as (
         tasks.created_at,
         tasks.due_at,
         tasks.updated_at,
-        milestones.completed_at,
+        tasks.completed_at,
         milestones.moved_in_progress_at,
         milestones.moved_to_do_at,
         milestones.assigned_at,
@@ -100,7 +99,7 @@ final as (
         milestones.first_status_change_at,
 
         -- Booleans
-        coalesce(milestones.completed_at, current_timestamp) > tasks.due_at as is_breached_sla
+        coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla
 
         -- Semi-structured data
 
