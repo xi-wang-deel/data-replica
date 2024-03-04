@@ -575,7 +575,7 @@ explore: eor_contracts {
     view_label: "Salesforce Opportunities"
     type: left_outer
     fields: [opportunity_lead_source]
-    relationship: one_to_many
+    relationship: many_to_one
     sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
 
