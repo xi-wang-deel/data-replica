@@ -178,6 +178,20 @@ view: fact_integration_syncs {
     drill_fields: [detail*]
   }
 
+  measure: count_unique_employee {
+    type: count_distinct
+    description: "Count unique employees"
+    sql: ${external_employee_id} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_legal_entity_id {
+    type: count_distinct
+    description: "Count unique legal entities"
+    sql: ${legal_entity_id} ;;
+    drill_fields: [detail*]
+  }
+
   measure: number_of_integrations_with_sync_attempts {
     group_label: "Count integrations"
     description: "count unique integrations sync attempts"
