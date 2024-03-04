@@ -372,7 +372,7 @@ explore: integrations_hris_time_offs {
 }
 
 explore: fact_integration_sync_attempts {
-  view_label: "Integration sync attempts"
+  view_label: "Integration sync attempts (to deprecate - do not use)"
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
 
   from: fact_integration_sync_attempts
@@ -385,7 +385,7 @@ explore: fact_integration_sync_attempts {
 }
 
 explore: fact_gp_integrations_sync_attempts {
-  view_label: "Integration (Global Payroll) sync attempts"
+  view_label: "Integration (Global Payroll) sync attempts  (to deprecate - do not use)"
   description: "This table returns sync attempts of integrations for global payroll (GP). One row per sync attempt."
 
   from: fact_gp_integrations_sync_attempts
@@ -394,6 +394,19 @@ explore: fact_gp_integrations_sync_attempts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_gp_integrations_sync_attempts.organization_id};;
+  }
+}
+
+explore: fact_integration_syncs {
+  view_label: "Integration sync attempts"
+  description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
+
+  from: fact_integration_sync_attempts
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_integration_syncs.organization_id};;
   }
 }
 
