@@ -187,11 +187,17 @@ final as (
         m.selected_benefit_provider_id,
         m.contract_id,
         c.contract_oid,
-        c.completed_at as contract_end_at,
+        convert_timezone(c.timezone, c.completed_at) as contract_end_at,
         e.estimated_enrolled_at,
         m.contract_type,
         case -- Specific modifications to Status
-            when c.completed_at < k.month then 'NOT_ENROLLED' -- If contract is terminated, NOT_ENROLLED
+            when contract_end_at < k.month then 'NOT_ENROLLED' -- If contract is terminated, NOT_ENROLLED
+            when
+                m.status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
+                and (
+                    convert_timezone(c.timezone, m.ended_at) < k.month
+                    or convert_timezone(c.timezone, m.deleted_at) < k.month
+                ) then 'NOT_ENROLLED'
             when e.ba_contract_benefit_id is not null then 'ENROLLED' -- If contract has at least an enrolled snapshot that month
             else m.status
         end as status_final,
