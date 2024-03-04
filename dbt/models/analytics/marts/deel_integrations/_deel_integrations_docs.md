@@ -85,3 +85,29 @@ Day difference between integration connected and activated dates.
 {% docs fact_gp_integrations_sync_attempts__rn %}
 Row number to filter by.
 {% enddocs %}
+
+# tmp_fact_integrations
+
+{% docs tmp_fact_integrations %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Integrations  
+**Model description**: This table returns integrations including both Deel-built and partner-built. One row per integration.  
+_tmp in the naming indicates temporary. Once the old model is deprecated, and downstream models will be updated by this model, the model will be renamed.
+{% enddocs %}
+
+{% docs tmp_fact_integrations__number_of_gp_legal_entity_ids %}
+The number of legal entity IDs associated with the GP synced integrations.
+{% enddocs %}
+
+{% docs tmp_fact_integrations__is_gp_synced %}
+Flag whether the integration is synced any GP item. Note that only hris integrations can sync GP items.
+{% enddocs %}
+
+{% docs tmp_fact_integrations__is_invoice_synced_within_first_week_since_created %}
+Flag whether integration was synced an invoice within first week since it was created.
+{% enddocs %}
+
+{% docs tmp_fact_integrations__integration_details %}
+Details of the integration in json, storing data for audit purposes.
+{% enddocs %}

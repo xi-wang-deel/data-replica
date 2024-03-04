@@ -130,3 +130,64 @@ models:
       - name: sync_created_at
         description: |
           {{ doc("common_fields__created_at") }}
+
+  - name: tmp_fact_integrations
+    description: '{{ doc("tmp_fact_integrations") }}'
+
+    columns:
+      - name: pk
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_base_id") }}'
+        tests:
+          - unique
+          - not_null
+
+      - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
+
+      - name: organization_uuid
+        description: '{{ doc("deel_public_organization__organization_uuid") }}'
+
+      - name: organization_id
+        description: '{{ doc("deel_public_organization__id") }}'
+
+      - name: gp_legal_entity_ids
+        description: '{{ doc("stg_deel_hr__integrations__legal_entity_ids") }}'
+
+      - name: integration_name
+        description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+
+      - name: integration_category
+        description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
+
+      - name: integration_built_by
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
+
+      - name: number_of_gp_legal_entities
+        description: '{{ doc("tmp_fact_integrations__number_of_gp_legal_entity_ids") }}'
+
+      - name: is_activated
+        description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
+
+      - name: is_gp_synced
+        description: '{{ doc("tmp_fact_integrations__is_gp_synced") }}'
+
+      - name: is_invoice_synced_within_first_week_since_created
+        description: '{{ doc("tmp_fact_integrations__is_invoice_synced_within_first_week_since_created") }}'
+
+      - name: integration_created_at
+        description: '{{ doc("common_fields__created_at") }}'
+
+      - name: integration_connected_at
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_connected_at") }}'
+
+      - name: integration_activated_at
+        description: '{{ doc("stg_deel_integrations__integrations__activated_at") }}'
+
+      - name: integration_deleted_at
+        description: '{{ doc("common_fields__deleted_at") }}'
+
+      - name: fivetran_synced_at
+        description: '{{ doc("common_fields__fivetran_synced_at") }}'
+
+      - name: integration_details
+        description: '{{ doc("tmp_fact_integrations__integration_details") }}'
