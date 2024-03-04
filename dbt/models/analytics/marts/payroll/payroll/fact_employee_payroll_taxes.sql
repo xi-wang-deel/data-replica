@@ -71,8 +71,16 @@ taxes_adj as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['contract_oid','tax_created_at','tax_code','adjusted_payroll_id']) }} as unique_key,
-        *
-    from taxes_adj
+        a.*,
+        e.legal_entity_name,
+        o.organization_id,
+        o.legal_company_name_clean as organization_name
+
+    from taxes_adj as a
+        left join {{ ref('dim_legal_entity') }} as e
+            on a.payroll_legal_entity_id = e.legal_entity_id
+        left join {{ ref('dim_organization') }} as o
+            on e.organization_id = o.organization_id
 )
 
 select * from final
