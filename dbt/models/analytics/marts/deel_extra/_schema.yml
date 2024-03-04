@@ -905,6 +905,10 @@ models:
         description: |
           {{ doc("stg_deel_public__equities__hris_profile_id") }}
 
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
+
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__equities__organization_id") }}
@@ -925,8 +929,34 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__contract_type_group") }}
 
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
       - name: is_contract_active
         description: |
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 
+      - name: is_shielded
+        description: |
+          {{ doc("int_contracts__is_shielded") }}
 
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
+
+      - name: contractor_invited_at
+        description: |
+          {{ doc("int_contracts__contractor_invited_at") }}
+
+      - name: client_invited_at
+        description: |
+          {{ doc("int_contracts__client_invited_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}

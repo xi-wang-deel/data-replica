@@ -12,6 +12,7 @@ with final as (
         -- IDs
         equity_id,
         hris_profile_id,
+        client_profile_id,
         organization_id,
         contract_id,
         contract_oid,
@@ -19,10 +20,20 @@ with final as (
         -- Strings
         contract_type_group,
         contract_type_main,
+        status,
+        eor_employment_country,
+
 
         -- Booleans
         is_contract_active,
-        is_shielded
+        is_shielded,
+
+        -- Timestamps
+        effective_date,
+        contractor_invited_at,
+        client_invited_at,
+        activated_at,
+        deactivated_at
 
     from {{ ref('int_equities_with_contracts') }}
 )
