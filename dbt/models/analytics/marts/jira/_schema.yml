@@ -2545,6 +2545,14 @@ models:
           description: |
             {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
 
+        - name: status_beginning_sprint
+          description: |
+            {{ doc("fact_jira_sprints_history__status_beginning_sprint") }}
+
+        - name: status_end_sprint
+          description: |
+            {{ doc("fact_jira_sprints_history__status_end_sprint") }}
+
     - name: jira_roadmap
       description:  |
         Data Owner: Elijah Evans, Platform Team
