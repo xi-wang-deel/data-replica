@@ -150,6 +150,50 @@ common_e2e_cycle as (
     qualify row_number() over (partition by cycle_month, pe.country_code order by entity_count desc) = 1
 ),
 
+prms_list as (
+    select
+        '2024-01-01' as prms_month,
+        country_code,
+        deel_work_email
+    from {{ ref('dim_master_country_teams') }}
+    where
+        manager_type in ('prm')
+        and deel_work_email != ''
+    group by all
+),
+
+prm_tickets as (
+    select distinct
+        date_trunc('month', tickets.created_at::date) as ticket_month,
+        assignee.email,
+        tickets.ticket_id,
+        datediff(day, tickets.created_at, history.solved) as day_to_solve
+    from {{ ref('zendesk_support_deel__tickets') }} as tickets
+        left join {{ ref('zendesk_support_deel__users') }} as assignee
+            on tickets.assignee_id = assignee.user_id
+        left join {{ ref('zendesk_support_deel__groups') }} as groups
+            on tickets.group_id = groups.group_id
+        left join {{ ref('zendesk_support_deel__tickets_history_fact') }} as history
+            on tickets.ticket_id = history.ticket_id
+    where
+        tickets.tags_escalated_from_support = 1 --has_tags_escalated_from_support is Yes
+        and groups.group_category = 'Payroll'
+),
+
+prm_tickets_country as (
+    select
+        prm_tickets.ticket_month,
+        prms_list.country_code,
+        count(distinct prm_tickets.ticket_id) as ticket_count,
+        sum(prm_tickets.day_to_solve) as sum_days_to_solve
+    from prm_tickets
+        inner join prms_list
+            on
+                prm_tickets.email = prms_list.deel_work_email
+                and prm_tickets.ticket_month = prms_list.prms_month
+    group by all
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['ac.activity_month','ac.country_code']) }} as unique_key,
@@ -164,7 +208,9 @@ final as (
         cm.is_payroll_software_in_house,
         cm.is_gp_active,
         cec.common_cycle_type,
-        cec.count_cycles_per_month
+        cec.count_cycles_per_month,
+        ptc.ticket_count,
+        ptc.sum_days_to_solve
     from active_contracts as ac
         left join prms
             on
@@ -180,6 +226,10 @@ final as (
             on
                 ac.activity_month = cec.cycle_month
                 and ac.country_code = cec.country_code
+        left join prm_tickets_country as ptc
+            on
+                ac.activity_month = ptc.ticket_month
+                and ac.country_code = ptc.country_code
     where
         ac.activity_month >= '2023-01-01'
         and ac.activity_month <= current_date()
