@@ -31,8 +31,12 @@ organizations as (
         min(first_payroll_cycle_generated_at) as first_payroll_cycle_generated_at,
         min(first_payroll_cycle_completed_at) as first_payroll_cycle_completed_at,
         min(created_at) as first_entity_created_at,
+        min(gp_enabled_at) as first_entity_gp_enabled_at,
         min(first_parallel_payroll_cycle_generated_at) as first_parallel_payroll_cycle_generated_at,
-        min(first_regular_payroll_cycle_generated_at) as first_regular_payroll_cycle_generated_at
+        min(first_parallel_payroll_cycle_completed_at) as first_parallel_payroll_cycle_completed_at,
+        min(first_regular_payroll_cycle_generated_at) as first_regular_payroll_cycle_generated_at,
+        min(first_regular_payroll_cycle_completed_at) as first_regular_payroll_cycle_completed_at,
+        min(first_payroll_submitted_at) as first_payroll_submitted_at
     from {{ ref('dim_gp_entities') }}
     where organization_id is not null
     group by 1
@@ -49,11 +53,12 @@ organization_msa_upload_timestamp as ( -- note: msa is signed at organization / 
     group by 1
 ),
 
-organization_employees as (
+organization_contracts as (
     select
         organization_id,
-        min(contract_created_at) as first_contract_created_at
-    from {{ ref('dim_gp_employments') }}
+        min(case when contract_type_main = 'eor' then created_at end) as first_eor_gp_contract_created_at,
+        min(case when contract_type_main = 'gp' then created_at end) as first_gp_contract_created_at
+    from {{ ref('int_contracts') }}
     group by 1
 ),
 
@@ -65,20 +70,43 @@ final as (
         msa.gp_msa_uploaded_at,
         sf.first_started_onboarding_at,
         org.first_entity_created_at,
-        emp.first_contract_created_at,
+        org.first_entity_gp_enabled_at,
+        con.first_gp_contract_created_at,
+        con.first_eor_gp_contract_created_at,
         org.first_payroll_cycle_generated_at,
         org.first_payroll_cycle_completed_at,
         org.first_parallel_payroll_cycle_generated_at,
+        org.first_parallel_payroll_cycle_completed_at,
         org.first_regular_payroll_cycle_generated_at,
+        org.first_regular_payroll_cycle_completed_at,
+        org.first_payroll_submitted_at,
 
-
-        -- this is the new GP entity onboarding metric. Previously we used MSA upload to payroll cycle completed
+        /*
+        -- this is the new GP client onboarding metric:
+            -- 1st entity created to 1st payroll cycle submitted (if missing, use 1st regular cycle end date )
+            -- excluding clients where 1st entity was created before July 2023
+        -- Previously we used salesforce onboarding start timestamp to payroll cycle completed
+        */
         case
-            when sf.first_started_onboarding_at is not null and org.first_payroll_cycle_completed_at is not null
-                then timestampdiff(day, sf.first_started_onboarding_at, org.first_payroll_cycle_completed_at)
-            when sf.first_started_onboarding_at is not null and org.first_payroll_cycle_completed_at is null
-                then timestampdiff(day, sf.first_started_onboarding_at, current_timestamp())
-        end as time_to_onboard_client_days
+            when org.first_entity_created_at::date < '2023-07-01' then null
+            when org.first_entity_created_at is not null and org.first_payroll_submitted_at is not null
+                then timestampdiff(day, org.first_entity_created_at, org.first_payroll_submitted_at)
+            when
+                org.first_entity_created_at is not null
+                --when first_payroll_submitted_at is null and first_regular_payroll_cycle_completed_at is available
+                and (org.first_payroll_submitted_at is null and org.first_regular_payroll_cycle_completed_at is not null)
+                then timestampdiff(day, org.first_entity_created_at, org.first_regular_payroll_cycle_completed_at)
+        end as time_to_onboard_client_days,
+
+        --onboarding milestones
+        case
+            when sf.first_started_onboarding_at is not null and org.first_entity_created_at is not null
+                then timestampdiff(day, sf.first_started_onboarding_at, org.first_entity_created_at)
+        end as days_sf_onboarding_to_first_entity_created,
+        case
+            when org.first_entity_created_at is not null and org.first_entity_gp_enabled_at is not null
+                then timestampdiff(day, org.first_entity_created_at, org.first_entity_gp_enabled_at)
+        end as days_first_entity_created_to_first_entity_gp_enabled
 
     from
         organizations as org
@@ -86,8 +114,8 @@ final as (
             on org.organization_id = msa.organization_id
         left join sf_first_onboarding_timestamp as sf
             on org.organization_id = sf.organization_id
-        left join organization_employees as emp
-            on org.organization_id = emp.organization_id
+        left join organization_contracts as con
+            on org.organization_id = con.organization_id
 )
 
 select *
