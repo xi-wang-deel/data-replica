@@ -34,6 +34,7 @@ view: dim_eor_contracts {
 #{
 
   dimension: eor_contract_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}.eor_contract_id ;;
     description: "Primary key for eor contract"
