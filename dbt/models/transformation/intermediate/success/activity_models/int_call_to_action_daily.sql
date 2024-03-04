@@ -13,6 +13,7 @@ with date_base as ( -- import date values for date spine
         date,
         is_month_last_day_or_now
     from {{ ref('dim_date') }}
+    where date <= current_date
 ),
 
 gainsight_call_to_action as ( -- import call to action data with start and end dates to build activity model over time
@@ -24,7 +25,8 @@ gainsight_call_to_action as ( -- import call to action data with start and end d
         created_date,
         original_due_date,
         due_date,
-        closed_date
+        closed_date,
+        coalesce(closed_date, dateadd(day, 1, current_date)) as closed_date_offset
     from {{ ref('int_gainsight_call_to_action') }}
 ),
 
@@ -38,9 +40,9 @@ final as ( -- use spine to build table with a day for every day between when a C
         cta.sf_owner_id,
         cta.owner_email,
         d.date = cta.created_date as is_created,
-        d.date < cta.closed_date or cta.closed_date is null as is_open,
-        d.date = cta.due_date and cta.closed_date is null as is_due,
-        d.date > cta.due_date and cta.closed_date is null as is_overdue,
+        d.date < cta.closed_date_offset as is_open,
+        d.date = cta.due_date and d.date != cta.closed_date_offset as is_due,
+        d.date > cta.due_date and d.date != cta.closed_date_offset as is_overdue,
         d.date = cta.closed_date as is_closed,
         cta.created_date,
         cta.original_due_date,

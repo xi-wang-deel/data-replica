@@ -12,6 +12,7 @@
 with date_base as ( -- import date values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('dim_date') }}
+    where date <= current_date
 ),
 
 -- Importing CTEs for different activity models
@@ -199,7 +200,13 @@ success_plan_daily_agg as ( -- aggregate and define KPIs for organization succes
         sf_owner_id,
         count(distinct iff(is_created = true, success_plan_id, null)) as sp_created,
         count(distinct iff(is_open = true and is_month_last_day_or_now = true, success_plan_id, null)) as sp_open,
-        count(distinct iff(is_open = true and is_created = false and date_part(day, date) = 1, success_plan_id, null)) as sp_open_at_start,
+        count(
+            distinct iff(
+                (is_open = true or is_closed = true)
+                and is_created = false
+                and date_part(day, date) = 1, success_plan_id, null
+            )
+        ) as sp_open_at_start,
         coalesce(sp_created, 0) + coalesce(sp_open_at_start, 0) as sp_expected,
         count(distinct iff(is_due = true and is_month_last_day_or_now = true, success_plan_id, null)) as sp_due,
         count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, success_plan_id, null)) as sp_overdue,
@@ -215,7 +222,13 @@ call_to_action_daily_agg as ( -- aggregate and define KPIs for organization call
         sf_owner_id,
         count(distinct iff(is_created = true, cta_id, null)) as cta_created,
         count(distinct iff(is_open = true and is_month_last_day_or_now = true, cta_id, null)) as cta_open,
-        count(distinct iff(is_open = true and is_created = false and date_part(day, date) = 1, cta_id, null)) as cta_open_at_start,
+        count(
+            distinct iff(
+                (is_open = true or is_closed = true)
+                and is_created = false
+                and date_part(day, date) = 1, cta_id, null
+            )
+        ) as cta_open_at_start,
         coalesce(cta_created, 0) + coalesce(cta_open_at_start, 0) as cta_expected,
         count(distinct iff(is_due = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due,
         count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_overdue,
