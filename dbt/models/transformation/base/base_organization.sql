@@ -357,6 +357,14 @@ products_of_interest as (
         1
 ),
 
+insights_org_min_timestamp as (
+    select
+        organization_id,
+        min(created_at) as initial_chat_timestamp
+    from {{ ref( 'stg_deel_wiki__conversations' ) }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -511,7 +519,32 @@ final as (
         pa.deel_engage_last_enabled_at,
         pa.deel_peo_last_enabled_at,
         pa.deel_shield_last_enabled_at,
-        equity.first_equity_at
+        equity.first_equity_at,
+        case
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is not null              --we believe the first deel ai chat date would be a good estimate of the insight enable timestamp
+                then iomt.initial_chat_timestamp
+
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is null                  --if no first initial chat
+                and created_at >= '2023-02-28'::timestamp     --default to org creation date if its after insights initial timestamp
+                then created_at
+
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is null                  --if no first initial chat
+                and created_at < '2023-02-28'::timestamp      --default to insights initial timestamp if its before insights initial timestamp
+                then '2023-02-28'::timestamp
+
+            else
+                org.insights_enabled_at
+
+        end as default_insights_enabled_at
 
     from
         {{ ref('stg_deel_public__organizations') }} as org
@@ -565,6 +598,8 @@ final as (
             on org.organization_uuid = cps.organization_uuid
         left join products_of_interest as point
             on org.organization_id = point.organization_id
+        left join insights_org_min_timestamp as iomt
+            on org.organization_id = iomt.organization_id
 )
 
 select *

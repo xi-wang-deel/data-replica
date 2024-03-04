@@ -1759,7 +1759,11 @@ models:
 
       - name: insights_enabled_at
         description: |
-          {{ doc("deel_public_organization__insights_enabled_at") }}
+          {{ doc("base_organization__insights_enabled_at") }}
+
+      - name: default_insights_enabled_at
+        description: |
+          {{ doc("base_organization__default_insights_enabled_at") }}
 
       - name: is_org_equity_enabled
         description: |
