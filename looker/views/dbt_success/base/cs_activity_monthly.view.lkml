@@ -63,6 +63,38 @@ view: cs_activity_monthly {
     description: "Month that the activity occurred in. This field is standardized across a number of data objects, meaning different fields are utilized to observed metrics over time. Refer to the metric documentation page for exact mapping. "
   }
 
+  ##################
+  #---HELPER DATE DIMENSIONS---#
+  ##################
+
+  #{
+
+  dimension: next_month {
+    hidden: yes
+    group_label: "CS Activity Dates"
+    type: date
+    sql: ${TABLE}.date + interval '1 month';;
+    description: "This field is used to get the following month of the current record. This value can be passed to external Looks for filter values."
+  }
+
+  dimension: current_date {
+    hidden: yes
+    group_label: "CS Activity Dates"
+    type: date
+    sql: current_date()::date;;
+    description: "This field is used to get the value for the current date (today). This value can be passed to external Looks for filter values."
+  }
+
+  dimension: last_date_of_month {
+    hidden: yes
+    group_label: "CS Activity Dates"
+    type: date
+    sql: last_day(${TABLE}.date, month);;
+    description: "This field is used to get the last day of the month of the current record's month. This value can be passed to external Looks for filter values."
+  }
+
+  #}
+
   dimension: organization_id {
     group_label: "CS Activity FK"
     type: string
@@ -133,7 +165,12 @@ view: cs_activity_monthly {
     description: "The number of Client Business Reviews held by a CS team member in given month. See hover for link to detailed view."
     link: {
       label: "View Activity Timeline Details"
-      url: "https://deel.cloud.looker.com/looks/6241?&f[gainsight_activity_timeline.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[gainsight_activity_timeline.type_name]=Client Business Review&f[gainsight_activity_timeline.reporting_category]=Business Review&f[gainsight_activity_timeline.activity_date]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6241?
+        &f[gainsight_activity_timeline.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_activity_timeline.type_name]=Client Business Review
+        &f[gainsight_activity_timeline.reporting_category]=Business Review
+        &f[gainsight_activity_timeline.activity_date]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
@@ -144,7 +181,11 @@ view: cs_activity_monthly {
     description: "The number of Meetings held by a CS team member in given month. See hover for link to detailed view."
     link: {
       label: "View Activity Timeline Details"
-      url: "https://deel.cloud.looker.com/looks/6241?&f[gainsight_activity_timeline.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[gainsight_activity_timeline.type_name]=Meeting&f[gainsight_activity_timeline.activity_date]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6241?
+        &f[gainsight_activity_timeline.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_activity_timeline.type_name]=Meeting
+        &f[gainsight_activity_timeline.activity_date]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
@@ -153,6 +194,16 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.cta_expected ;;
     description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+        &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
+        &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+        &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
+        "
+    }
   }
 
   dimension: cta_created {
@@ -160,6 +211,14 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.cta_created ;;
     description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+        &f[gainsight_call_to_action.created_date]={{ cs_activity_monthly.date_month._value }}
+        "
+    }
   }
 
   dimension: cta_open {
@@ -167,6 +226,15 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.cta_open ;;
     description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+        &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+        &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
+        "
+    }
   }
 
   dimension: cta_due {
@@ -174,6 +242,16 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.cta_due ;;
     description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+        &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+        &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.last_date_of_month._value }}, {{ cs_activity_monthly.current_date._value }}
+        &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
+        "
+    }
   }
 
   dimension: cta_overdue {
@@ -181,6 +259,17 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.cta_overdue ;;
     description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+        &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+        &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+        &f[gainsight_call_to_action.due_date]= before {{ cs_activity_monthly.last_date_of_month._value }}
+        &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
+        "
+    }
   }
 
   dimension: cta_closed {
@@ -188,6 +277,14 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.cta_closed ;;
     description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+        &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
+        "
+    }
   }
 
   dimension: csat_submitted_total {
@@ -211,7 +308,11 @@ view: cs_activity_monthly {
     description: "The total number of CSM CSAT survey submissions in a given month. See hover for link to detailed view."
     link: {
       label: "View CSM CSAT Details"
-      url: "https://deel.cloud.looker.com/looks/6252?&f[csat_typeform.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[csat_typeform.endpoint]=dMKUxHlw&f[csat_typeform.submitted_at_month]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6252?
+        &f[csat_typeform.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[csat_typeform.endpoint]=dMKUxHlw
+        &f[csat_typeform.submitted_at_month]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
@@ -222,7 +323,11 @@ view: cs_activity_monthly {
     description: "The sum of all ratings for CSM CSAT survey submissions in a given month. See hover for link to detailed view."
     link: {
       label: "View CSM CSAT Details"
-      url: "https://deel.cloud.looker.com/looks/6252?&f[csat_typeform.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[csat_typeform.endpoint]=dMKUxHlw&f[csat_typeform.question_id]=f3VMW8jTgp2X&f[csat_typeform.submitted_at_month]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6252?
+        &f[csat_typeform.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[csat_typeform.endpoint]=dMKUxHlw
+        &f[csat_typeform.submitted_at_month]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
@@ -240,7 +345,11 @@ view: cs_activity_monthly {
     description: "The total number of terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment. See hover for detailed view."
     link: {
       label: "View Termination Details"
-      url: "https://deel.cloud.looker.com/looks/6240?&f[fact_contracts.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[fact_contracts.is_contract_terminated]=Yes&f[fact_contracts.completed_at_month]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6240?
+        &f[fact_contracts.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[fact_contracts.is_contract_terminated]=Yes
+        &f[fact_contracts.completed_at_month]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
@@ -249,6 +358,15 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.jira_cs_esc_total ;;
     description: ""
+    link: {
+      label: "View JIRA Details"
+      url: "https://deel.cloud.looker.com/looks/6265?
+        &f[fact_jira_issues.opsf_org_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[fact_jira_issues.issue_project_key]=POST
+        &f[fact_jira_issues.issue_type]=Client Escalation, Scale Client Escalations
+        &f[fact_jira_issues.created_at_month]={{ cs_activity_monthly.date_month._value }}
+        "
+    }
   }
 
   dimension: jira_cs_esc_high {
@@ -256,6 +374,16 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.jira_cs_esc_high ;;
     description: ""
+    link: {
+      label: "View JIRA Details"
+      url: "https://deel.cloud.looker.com/looks/6265?
+        &f[fact_jira_issues.opsf_org_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[fact_jira_issues.issue_project_key]=POST
+        &f[fact_jira_issues.opsf_churn_risk_score]=High
+        &f[fact_jira_issues.issue_type]=Client Escalation, Scale Client Escalations
+        &f[fact_jira_issues.created_at_month]={{ cs_activity_monthly.date_month._value }}
+        "
+    }
   }
 
   dimension: jira_cs_esc_med {
@@ -263,6 +391,16 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.jira_cs_esc_med ;;
     description: ""
+    link: {
+      label: "View JIRA Details"
+      url: "https://deel.cloud.looker.com/looks/6265?
+        &f[fact_jira_issues.opsf_org_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[fact_jira_issues.issue_project_key]=POST
+        &f[fact_jira_issues.opsf_churn_risk_score]=Medium
+        &f[fact_jira_issues.issue_type]=Client Escalation, Scale Client Escalations
+        &f[fact_jira_issues.created_at_month]={{ cs_activity_monthly.date_month._value }}
+        "
+    }
   }
 
   dimension: jira_cs_esc_low {
@@ -270,6 +408,16 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.jira_cs_esc_low ;;
     description: ""
+    link: {
+      label: "View JIRA Details"
+      url: "https://deel.cloud.looker.com/looks/6265?
+        &f[fact_jira_issues.opsf_org_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[fact_jira_issues.issue_project_key]=POST
+        &f[fact_jira_issues.opsf_churn_risk_score]=Low
+        &f[fact_jira_issues.issue_type]=Client Escalation, Scale Client Escalations
+        &f[fact_jira_issues.created_at_month]={{ cs_activity_monthly.date_month._value }}
+        "
+    }
   }
 
   dimension: mrr_expected {
@@ -280,7 +428,10 @@ view: cs_activity_monthly {
     description: ""
     link: {
       label: "View Retention Details"
-      url: "https://deel.cloud.looker.com/looks/6244?&f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}&&f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6244?
+        &f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
@@ -291,7 +442,10 @@ view: cs_activity_monthly {
     sql: ${TABLE}.mrr_growth ;;
     description: "The sum of MRR Upsell (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR Upsell represents all SaaS revenue that contracts generate due to an organization bringing on new contract-revenue AFTER their first month of revenue. This is only reported for CSM assignments. See hover for detailed view."    link: {
       label: "View Retention Details"
-      url: "https://deel.cloud.looker.com/looks/6244?&f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}&&f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6244?
+        &f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
@@ -303,7 +457,10 @@ view: cs_activity_monthly {
     description: "The sum of MRR No Payment (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR No Payment represents all SaaS revenue that contracts loss due to 2-months of not generating revenue. This is only reported for CSM assignments. See hover for detailed view."
     link: {
       label: "View Retention Details"
-      url: "https://deel.cloud.looker.com/looks/6244?&f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}&f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}"
+      url: "https://deel.cloud.looker.com/looks/6244?
+        &f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}
+        &f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}
+        "
     }
   }
 
