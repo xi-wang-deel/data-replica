@@ -59,7 +59,9 @@ class GainsightApiOperator(BaseOperator):
         data = self._fetch_records(table_name=table_name)
 
         csv_files = write_dict_csv(f"{table_name}.csv", data)
-        query = prep_copy_file(S3Interface(), csv_files, "gainsight", do_truncate=False)
+        query = prep_copy_file(
+            S3Interface(), [csv_files], "gainsight", do_truncate=False
+        )
         return query
 
     def _get_export(self):
@@ -77,15 +79,18 @@ class GainsightApiOperator(BaseOperator):
         return main_list
 
     def _update_column_names(self, data, col_list):
+        new_data = []
         for r in data:
+            temp_dict = {}
             for col in col_list:
                 new_col = col.replace(".", "_")
-                r[new_col] = r.get(col)
-                if r.get(col):
-                    del r[col]
-
+                temp_dict[new_col] = r.get(col, "")
+                # if new_col == col:
+                #     r[new_col] = r.get(col, "")
+                #     del r[col]
+            new_data.append(temp_dict)
         new_col = [x.replace(".", "_") for x in col_list]
-        return new_col, data
+        return new_col, new_data
 
     def _fetch_records(self, table_name):
         token = aws_secret("GAINSIGHT_API_KEY")
@@ -98,13 +103,12 @@ class GainsightApiOperator(BaseOperator):
         while not last_page:
             print(self.payload)
             r = self._get_export().json()
+            print(r)
             last_page = False if "nextPageNum" in r else True
             self.payload["pageNumber"] = r.get("nextPageNum")
-            result_json = result_json + r.get("data")
-            column_list = self._make_headers(column_list, r.get("data"))
+            if r.get("data"):
+                result_json = result_json + r.get("data")
+                column_list = self._make_headers(column_list, r.get("data"))
             print(r.get("nextPageNum"))
-        print(column_list)
         column_list, result_json = self._update_column_names(result_json, column_list)
-        print(column_list)
-        print(result_json)
         return {"headers": column_list, "rows": result_json}
