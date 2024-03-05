@@ -120,6 +120,20 @@ view: rpt_payroll_efficiency_detail {
     description: "The number of EOR Payslips"
   }
 
+  measure: count_prm_tickets{
+    type: sum
+    label: "Count PRM Tickets"
+    sql: ${TABLE}.ticket_count;;
+    description: "The number of Tickets Escalated to PRMs"
+  }
+
+  measure: sum_days_to_solve{
+    type: sum
+    label: "Sum Days to Solve"
+    sql: ${TABLE}.sum_days_to_solve;;
+    description: "The total number of days to solve Tickets Escalated to PRMs"
+  }
+
 
 #}
 
