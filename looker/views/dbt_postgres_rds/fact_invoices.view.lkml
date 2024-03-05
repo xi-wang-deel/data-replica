@@ -632,6 +632,12 @@ view: fact_invoices {
     sql: ${TABLE}."TERMINATE_CONTRACT_AFTER_PAYMENT" ;;
   }
 
+  dimension: is_payable_off_platform {
+    description: "Flag to indicate if invoice is paid outside the platform (Yes)"
+    type: yesno
+    sql: ${TABLE}."IS_PAYABLE_OFF_PLATFORM" ;;
+  }
+
   dimension: transaction_id {
     description: "Reference to transaction table (incoming transaction for client balance), public.transaction.id"
     type: number
