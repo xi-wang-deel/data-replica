@@ -211,28 +211,34 @@ view: +cs_activity_monthly {
     filters: [jira_cs_esc_total: ">0"]
     sql: ${TABLE}.jira_cs_esc_total ;;
     description: "The total number of JIRA escalations created in a given month"
-    drill_fields: [detail*, jira_cs_esc_total]
+    drill_fields: [detail*, jira_cs_esc_total, jira_cs_esc_high, jira_cs_esc_med, jira_cs_esc_low]
   }
 
   measure: sum_jira_cs_esc_high {
     group_label: "JIRA Measures"
     type: sum
+    filters: [jira_cs_esc_high: ">0"]
     sql: ${TABLE}.jira_cs_esc_high ;;
     description: "The number of High Churn Risk JIRA escalations created in a given month"
+    drill_fields: [detail*, jira_cs_esc_high]
   }
 
   measure: sum_jira_cs_esc_med {
     group_label: "JIRA Measures"
     type: sum
+    filters: [jira_cs_esc_med: ">0"]
     sql: ${TABLE}.jira_cs_esc_med ;;
     description: "The number of Medium Churn Risk JIRA escalations created"
+    drill_fields: [detail*, jira_cs_esc_med]
   }
 
   measure: sum_jira_cs_esc_low {
     group_label: "JIRA Measures"
     type: sum
+    filters: [jira_cs_esc_low: ">0"]
     sql: ${TABLE}.jira_cs_esc_low ;;
     description: "The number of Low Churn Risk JIRA escalations created"
+    drill_fields: [detail*, jira_cs_esc_low]
   }
 
   measure: sum_terminations_executed {
@@ -266,6 +272,7 @@ view: +cs_activity_monthly {
     group_label: "Retention Measures"
     type: sum
     value_format_name: currency_value_format_2dec
+    filters: [mrr_expected: ">0"]
     sql: ${TABLE}.mrr_expected ;;
     description: "The sum of expected SaaS revenue for an organization in a given month"
   }

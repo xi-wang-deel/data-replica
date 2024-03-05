@@ -14,7 +14,8 @@ with status_changelogs as (
         {{ ref('fact_jira_issues_sprint_changelog') }}
     where
         field_name = 'Status'
-        and status_update is not null
+        and
+        status_update is not null
 ),
 
 sprints as (

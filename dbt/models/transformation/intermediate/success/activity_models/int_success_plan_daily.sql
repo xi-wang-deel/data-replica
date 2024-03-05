@@ -13,6 +13,7 @@ with date_base as ( -- import date values for date spine
         date,
         is_month_last_day_or_now
     from {{ ref('dim_date') }}
+    where date <= current_date
 ),
 
 gainsight_success_plan as ( -- import success plan data with start and end dates to build activity model over time
@@ -26,7 +27,8 @@ gainsight_success_plan as ( -- import success plan data with start and end dates
         created_date,
         cancelled_date,
         due_date,
-        closed_date
+        closed_date,
+        coalesce(closed_date, dateadd(day, 1, current_date)) as closed_date_offset
     from {{ ref('int_gainsight_success_plan') }}
 ),
 
@@ -42,9 +44,9 @@ final as ( -- use spine to build table with a day for every day between when a S
         sp.owner_email,
         sp.success_plan_type,
         d.date = sp.created_date as is_created,
-        true as is_open,
-        d.date = sp.due_date and sp.closed_date is null as is_due,
-        d.date > sp.due_date and sp.closed_date is null as is_overdue,
+        d.date < sp.closed_date_offset as is_open,
+        d.date = sp.due_date and d.date != sp.closed_date_offset as is_due,
+        d.date > sp.due_date and d.date != sp.closed_date_offset as is_overdue,
         d.date = sp.cancelled_date as is_cancelled,
         d.date = sp.closed_date as is_closed,
         sp.created_date,
