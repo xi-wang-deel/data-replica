@@ -66,6 +66,26 @@ models:
       - name: onboarding_onboarding_id
         description: |
           {{ doc("dim_eor_contracts__onboarding_onboarding_id") }}
+          
+      - name: has_qes
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_qes") }}
+
+      - name: has_ea_client_review
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_ea_client_review") }}
+          
+      - name: has_amendment_pre_ea
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_amendment_pre_ea") }}
+
+      - name: has_no_obstacles
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_no_obstacles") }}
+
+      - name: onboarding_duration_percentile_group
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__onboarding_duration_percentile_group") }}
 
       - name: organization_id
         description: |
@@ -350,6 +370,10 @@ models:
       - name: is_active_payroll
         description: |
           {{ doc("dim_eor_contracts__is_active_payroll") }}
+
+      - name: is_hourly
+        description: |
+          {{ doc("dim_eor_contracts__is_hourly") }}
 
       - name: is_auto_quote_validation_passed
         description: |
@@ -4595,6 +4619,7 @@ models:
       - name: eor_contract_id
         description: "EOR contract ID that allows to join to fact_eor_contracts table."
         tests:
+          - unique
           - not_null
 
       - name: current_step
@@ -5911,6 +5936,79 @@ models:
       - name: estimated_enrolled_at
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__estimated_enrolled_at") }}
+
+  - name: eor_onboarding_obstacle_flags
+    description:  |
+      
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Shows flags per EOR Contract ID that correspond to "obstacles", or parts of the process that may have long SLA's, during their respective onboarding flows.
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__eor_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: onboarding_flow_id
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__onboarding_flow_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: has_amendment_pre_ea
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_amendment_pre_ea") }}
+
+      - name: has_ea_client_review
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_ea_client_review") }}
+
+      - name: has_mobility_visa
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_mobility_visa") }}
+
+      - name: has_no_obstacles
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_no_obstacles") }}
+
+      - name: has_qes
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_qes") }}
+
+      - name: has_redline
+        description: |
+          {{ doc("dim_eor_contracts__has_redline_request") }}
+
+      - name: is_ea_wet_ink_signature_required
+        description: |
+          {{ doc("dim_eor_contracts__is_ea_wet_ink_signature_required") }}
+
+      - name: is_hourly
+        description: |
+          {{ doc("dim_eor_contracts__is_hourly") }}
+
+      - name: onboarding_duration_days
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_duration_days") }}
+
+      - name: onboarding_duration_percentile_group
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__onboarding_duration_percentile_group") }}
+
+      - name: qes_count
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__qes_count") }}
+
+      - name: first_redline_requested_at
+        description: |
+          {{ doc("dim_eor_contracts__first_redline_requested_at") }}
+
 
 
 

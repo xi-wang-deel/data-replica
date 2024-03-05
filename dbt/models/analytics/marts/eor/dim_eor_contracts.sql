@@ -141,6 +141,10 @@ final as (
         onb.current_step = 'Cancelled' as onboarding_is_cancelled,
         {{ dbt_utils.star(from=ref('base_eor_employee_onboarding_flows'), except=['eor_contract_id'],
                           relation_alias = 'onb', prefix = 'ONBOARDING_') }},
+        -- Query Onboarding Obstacle Flags, but remove redundant fields
+        {{ dbt_utils.star(from=ref('int_eor_onboarding_obstacle_flags'), except=['eor_contract_id', 'onboarding_flow_id', 'onboarding_duration_days',
+                                                                                 'onboarding_duration_percentile_group', 'is_ea_wet_ink_signature_required', 'has_redline', 'is_hourly'],
+                          relation_alias = 'onb_flags', prefix = 'ONBOARDING_') }},
 
         -- Termination fields
         t.eor_contract_id is not null as has_termination_details,
@@ -162,6 +166,8 @@ final as (
         {{ ref('int_eor_contracts') }} as ec
         left join {{ ref('base_eor_employee_onboarding_flows') }} as onb
             on ec.eor_contract_id = onb.eor_contract_id
+        left join {{ ref('int_eor_onboarding_obstacle_flags') }} as onb_flags
+            on ec.eor_contract_id = onb_flags.eor_contract_id
         left join {{ ref('int_contracts') }} as c
             on ec.contract_id = c.contract_id
         left join {{ ref('int_contracts') }} as empc
