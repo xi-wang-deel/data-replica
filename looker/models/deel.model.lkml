@@ -682,6 +682,20 @@ explore: clients {
     relationship: one_to_many
     sql_on: ${clients.profile_id} = ${client_methods.profile_id} ;;
   }
+
+  join: dim_organization_profiles {
+    from: dim_organization_profiles
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${clients.profile_id} = ${dim_organization_profiles.profile_id} ;;
+  }
+
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization_profiles.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: teams {
