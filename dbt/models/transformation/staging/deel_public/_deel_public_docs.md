@@ -6192,6 +6192,10 @@ Flag to indicate if an invoice has been written off
 indicates whether to terminate contarct after payment or not
 {% enddocs %}
 
+{% docs stg_deel_public__invoice__is_payable_off_platform %}
+Flag to indicate if invoice is paid outside the platform
+{% enddocs %}
+
 {% docs stg_deel_public__invoice___fivetran_deleted %}
 Whether or not the record is deleted via Fivetran
 {% enddocs %}
