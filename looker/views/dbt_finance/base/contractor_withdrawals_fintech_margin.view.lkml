@@ -38,7 +38,8 @@ view: contractor_withdrawals_fintech_margin {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: CAST(${TABLE}."TMS_TRANSACTION_DATE" AS TIMESTAMP_NTZ) ;;
   }
@@ -53,7 +54,8 @@ view: contractor_withdrawals_fintech_margin {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: CAST(${TABLE}."PAYMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
@@ -68,7 +70,8 @@ view: contractor_withdrawals_fintech_margin {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: CAST(${TABLE}."WITHDRAWAL_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
@@ -83,7 +86,8 @@ view: contractor_withdrawals_fintech_margin {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: CAST(${TABLE}."WITHDRAWAL_PAID_AT" AS TIMESTAMP_NTZ) ;;
   }
@@ -98,7 +102,8 @@ view: contractor_withdrawals_fintech_margin {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: CAST(${TABLE}."CARDS_TRANSACTION_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }

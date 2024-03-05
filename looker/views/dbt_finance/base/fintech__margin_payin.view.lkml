@@ -411,6 +411,20 @@ view: fintech__margin_payin {
     description: "fee_credit_applied in usd"
   }
 
+  dimension: outstanding_balance_payment {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.outstanding_balance_payment ;;
+    description: "Outstanding amount to be paid in the next invoice"
+  }
+
+  dimension: outstanding_balance_payment_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.outstanding_balance_payment_usd ;;
+    description: "Outstanding amount in usd"
+  }
+
   dimension: net_payment_amount {
     type: number
     group_label: " Local Currency"
@@ -486,6 +500,13 @@ view: fintech__margin_payin {
     group_label: " Booleans"
     sql: ${TABLE}.is_parent_child_amount_consistent ;;
     description: "Boolean to check if parent invoice amount = sum of child invoice amount. True if invoice is child invoice"
+  }
+
+  dimension: is_deel_internal {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_deel_internal ;;
+    description: "boolean to check if invoice organization_id is from deel (organization_id in (5230, 72564, 3536))"
   }
 
   dimension_group: issued {

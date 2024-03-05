@@ -25,6 +25,17 @@ view: +contractor_withdrawals_fintech_margin {
     allowed_value: { value: "Quarter" }
     default_value: "Date"
   }
+  parameter: mtd_parameter {
+    label: "MTD parameter"
+    description: "Use it with mtd_filter to select which date to month to date"
+    type: string
+    allowed_value: { value: "Cards Transaction Created Date" }
+    allowed_value: { value: "Payment Created Date" }
+    allowed_value: { value: "Tms Transaction Date" }
+    allowed_value: { value: "Withdrawal Created Date" }
+    allowed_value: { value: "Withdrawal Paid Date" }
+    default_value: "Withdrawal Paid Date"
+  }
 #}
 
 ############
@@ -58,6 +69,21 @@ view: +contractor_withdrawals_fintech_margin {
     description: "iff(${fintech_revenue_usd} is null or ${fintech_revenue_usd} = 0, false, true)"
     sql: iff(${fintech_revenue_usd} is null or ${fintech_revenue_usd} = 0, false, true) ;;
   }
+
+  dimension: mtd_filter{
+    type: yesno
+    group_label: "Booleans"
+    description: "Filter measures to be month to date. Use it with the `mtd parameter` to select which date you'd like to filter MTD"
+    sql:
+      case
+        when {% parameter mtd_parameter %} = 'Cards Transaction Created Date' then ${cards_transaction_created_day_of_month} <= extract(day from current_date())
+        when {% parameter mtd_parameter %} = 'Payment Created Date' then ${payment_created_day_of_month} <= extract(day from current_date())
+        when {% parameter mtd_parameter %} = 'Tms Transaction Date' then ${tms_transaction_day_of_month} <= extract(day from current_date())
+        when {% parameter mtd_parameter %} = 'Withdrawal Created Date' then ${withdrawal_created_at_day_of_month} <= extract(day from current_date())
+        when {% parameter mtd_parameter %} = 'Withdrawal Paid Date' then ${withdrawal_paid_day_of_month} <= extract(day from current_date())
+      end;;
+  }
+
   dimension: dynamic_timeframe_payment_created {
     group_label: " Dynamic timeframes"
     type: string
@@ -136,6 +162,23 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: currency_value_format
     sql: ${initial_withdrawal_amount_usd} ;;
   }
+  measure: total_provider_fixed_revenue_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of provider_fixed_revenue_usd"
+    label: "Total Provider Fixed Revenue USD"
+    value_format_name: currency_value_format
+    sql: ${provider_fixed_revenue_usd} ;;
+  }
+  measure: total_provider_variable_revenue_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Sum of provider_variable_revenue_usd"
+    label: "Total Provider Variable Revenue USD"
+    value_format_name: currency_value_format
+    sql: ${provider_variable_revenue_usd} ;;
+  }
+
   measure: total_payment_exchange_variable_revenue_usd {
     type: sum
     group_label: "Sum USD"
