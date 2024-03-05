@@ -1154,6 +1154,12 @@ explore: equities {
     relationship: many_to_one
     sql_on: ${equities.organization_id} = ${organizations.organization_id} ;;
   }
+  join: organization_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organizations.billing_country_code} = ${organization_country.alpha_2} ;;
+  }
   join: hris_profiles {
     view_label: "Deel HR HRIS Profiles"
     from:  deel_hr_hris_profiles
@@ -1161,7 +1167,25 @@ explore: equities {
     relationship: many_to_one
     sql_on: ${equities.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
+  join: contractor_country {
+    from: dim_country
+    relationship: many_to_one
+    sql_on: ${equities_with_contracts.eor_employment_country} = ${contractor_country.alpha_2} ;;
+  }
+  join: client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${equities_with_contracts.client_profile_id} = ${client.profile_id} ;;
+  }
+  join: client_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
+    relationship: many_to_one
+  }
 }
+
 
 explore: scope_of_work {
   view_label: "» Scope of work"
