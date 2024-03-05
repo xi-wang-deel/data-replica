@@ -3192,7 +3192,6 @@ view: dim_eor_contracts {
 
   dimension: termination_triggered_by {
     group_label: "Termination details"
-    hidden: yes
     type: string
     sql: ${TABLE}.termination_triggered_by ;;
     description: ""
@@ -4417,6 +4416,11 @@ view: dim_eor_contracts {
     ]
     group_label: "EOR"
     sql: ${TABLE}."EOR_EARLY_INVOICE_ENABLED_AT" ;;
+  }
+  dimension: is_onboarding_cancelled {
+    type: yesno
+    group_label: "EOR"
+    sql: case when ${onboarding_cancelled_timestamp_date} is not null then true else false end ;;
   }
 
 #}
