@@ -20,8 +20,7 @@ with filtered as (
     select *
     from {{ source('deel_integrations', 'integration_transactions') }}
     where
-        changed_at::date >= '2023-08-01'  -- having data from Aug 2023 until Feb 2024
-        and changed_at::date < '2024-02-01'
+        changed_at::date >= '2023-08-01'  -- having data from Aug 2023
     qualify  -- we currently have multiple rows by this partition and are expecting to see one row per day going forward
         row_number() over (partition by resource_id, changed_at::date order by changed_at desc) = 1
 
