@@ -1,11 +1,13 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
+
 # from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 # from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.operators.gainsight import GainsightApiOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
+
 # from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
@@ -18,7 +20,7 @@ default_args = {
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
     "params": {
-        "date_from": pendulum.today(tz="UTC").subtract(days=2).strftime("%Y-%m-%d"),
+        "date_from": pendulum.today(tz="UTC").subtract(days=30).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
     },
     "max_active_tasks": 1,
@@ -39,7 +41,7 @@ columns_dict = {
 }
 with DAG(
     dag_id="read_gainsight_api",
-    schedule_interval='@daily',
+    schedule_interval="@daily",
     tags=["gainsight", "api", "dbt"],
     default_args=default_args,
     max_active_runs=1,
@@ -81,7 +83,7 @@ with DAG(
             load = CustomSnowflakeOperator(
                 task_id="stage",
                 script_type="xcom",
-                sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+                sql=f"{endpoint}.fetch",
             )
 
             extract >> load
