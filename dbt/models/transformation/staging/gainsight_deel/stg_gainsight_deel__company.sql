@@ -13,11 +13,12 @@ with final as (
         -- IDs
         gsid as gs_company_id,
         sfdc_account_id as sf_account_id,
-        organization_id_2_gc as organization_id,
+        organization_id_2_gc::int::text as organization_id,
         organization_total_workforce_gc as total_workforce,
 
         -- Strings
         name as organization_name,
+        stage as gs_onboarding_stage,
 
         -- Dates
         created_date::date as created_date,

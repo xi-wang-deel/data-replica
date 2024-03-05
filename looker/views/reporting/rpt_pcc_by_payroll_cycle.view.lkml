@@ -40,16 +40,32 @@ view: rpt_pcc_by_payroll_cycle {
     description: "Payroll event id"
   }
 
-  dimension: cycle_start {
-    type: date
+  dimension_group: cycle_start {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.cycle_start ;;
-    description: "Cycle start date"
+    description: "Payroll cycle start date"
   }
 
-  dimension: cycle_end {
-    type: date
+  dimension_group: cycle_end {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.cycle_end ;;
-    description: "Cycle end date"
+    description: "Payroll cycle end date"
   }
 
   dimension: cycle_completed {
@@ -68,6 +84,12 @@ view: rpt_pcc_by_payroll_cycle {
     type: yesno
     sql: ${TABLE}.payment_released_ontime ;;
     description: "Boolean field indicates whether the payment released was before or on due date"
+  }
+
+  dimension: days_to_process_payroll_cycles {
+    type: number
+    sql: ${TABLE}.days_to_process_payroll_cycles ;;
+    description: "The number of days from client submission task complete to payment released task complete"
   }
 
 

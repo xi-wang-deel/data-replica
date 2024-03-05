@@ -33,9 +33,9 @@ with final as (
 
         -- Booleans
         created_date::date = current_date() as is_created,
-        closed_date >= current_date() or closed_date is null as is_open,
-        due_date::date = current_date() as is_due,
-        is_overdue,
+        is_closed = false as is_open,
+        due_date::date = current_date() and is_closed = false as is_due,
+        due_date::date < current_date() and is_closed = false as is_overdue,
         is_closed,
 
         -- Dates

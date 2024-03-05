@@ -15,13 +15,18 @@ with final as (
         task_configuration_id,
         assignee_id,
         source_id,
+        created_by as created_by_user_id,
 
         -- Strings
         name,
         description,
         status,
+        country,
+        redirect_to_url,
 
         -- Numerics
+        sla_time as sla_time_seconds_historic,
+        high_priority,
         -- Booleans
         -- Dates
 
@@ -29,6 +34,7 @@ with final as (
         created_at,
         due_at,
         updated_at,
+        completed_at,
         _fivetran_synced
 
         -- Semi-structured data

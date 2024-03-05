@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__events
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Integrations
+
+      This table returns one row for each integration event per day.
+      Events can be related to syncs or plugins, currently only includes syncs.
+      
+    columns:
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_integrations__events__event_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_integrations__events__resource_id") }}
+        tests:          
+          - not_null
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__events__integration_id") }}
+
+      - name: employee_reference_id
+        description: |
+          {{ doc("stg_deel_integrations__events__employee_reference_id") }}
+
+      - name: external_employee_id
+        description: |
+          {{ doc("stg_deel_integrations__events__external_employee_id") }}
+     
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_integrations__events__legal_entity_id") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: event_type
+        description: |
+          {{ doc("stg_deel_integrations__events__event_type") }}
+      
+      - name: event_status
+        description: |
+          {{ doc("stg_deel_integrations__events__event_status") }}
+
+      - name: event_category
+        description: |
+          {{ doc("stg_deel_integrations__events__event_category") }}
+
+      - name: accounting_plugin
+        description: |
+          {{ doc("stg_deel_integrations__events__accounting_plugin") }}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_integrations__events__error_message") }}
+
+      - name: is_synced
+        description: |
+          {{ doc("stg_deel_integrations__events__is_synced") }}
+
+      - name: is_error
+        description: |
+          {{ doc("stg_deel_integrations__events__is_error") }}
+
+      - name: is_invoice
+        description: |
+          {{ doc("stg_deel_integrations__events__is_invoice") }}
+
+      - name: is_gp_resource
+        description: |
+          {{ doc("stg_deel_integrations__events__is_gp_resource") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("common_fields__is_fivetran_deleted") }}
+
+      - name: event_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
+
+

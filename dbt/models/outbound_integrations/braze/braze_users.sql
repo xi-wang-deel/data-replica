@@ -18,7 +18,8 @@
     'first_shield_contractor_start_date', 'is_main_poc', 'has_active_ic', 'has_paid_invoice', 'is_scale_control_group',
     'has_multiple_entities', 'account_company_hq_country_name', 'survey_submission_list', 'product_of_interest_list',
     'has_embedded_payroll_enabled', 'has_active_gp', 'has_active_shield', 'has_active_peo', 'current_accounting_software',
-    'current_hris', 'current_contractor_eor_provider', 'current_domestic_payroll_provider'] %}
+    'current_hris', 'current_contractor_eor_provider', 'current_domestic_payroll_provider', 'is_in_onboarding',
+    'eor_hiring_objectives_list'] %}
 
 -- Get all rows for the last updated_at timestamp; those are the updated user+org combos we should send to Braze
 with users_organizations as (

@@ -114,7 +114,23 @@ fact_withdrawals as (
         status = 'paid'
         and purpose not in ('client_refund')
         and withdrawal_id not in (24503, 116, 136, 2212, 6996, 6078, 6995) -- issue from 2019 & 2020. 7 withdrawal with $0 amounts. Not possible to withdraw 0 dollars
+),
 
+nium_airwallex_payment_provider as (
+    select
+        w.withdrawal_id,
+        case
+            when c.card_issuer_id = 1 then 'nium'
+            when c.card_issuer_id = 2 then 'airwallex'
+            else 'other_deel_card'
+        end as payment_provider_name_deel_card
+
+    from {{ ref('withdrawals') }} as w
+        left join {{ ref('fact_transactions') }} as t
+            on w.transaction_id = t.transaction_id
+        left join {{ ref('int_deel_card_transactions') }} as c
+            on t.card_transaction_id = c.card_transaction_id
+    where c.card_issuer_id is not null
 ),
 
 final as (
@@ -135,7 +151,7 @@ final as (
         iff(w.is_deel_card, trx.transaction_country, w.country) as withdrawal_country,
         iff(w.is_deel_card, cards.status, p.status) as status,
         t.provider as tms_provider_name,
-        iff(w.is_deel_card, t.provider, p.provider) as payment_provider_name,
+        iff(w.is_deel_card, na.payment_provider_name_deel_card, p.provider) as payment_provider_name,
         w.transaction_currency as initial_withdrawal_currency,
         t.type as tms_reconciliation_type,
         iff(w.is_deel_card, t.currency, p.currency) as final_withdrawal_currency,
@@ -259,7 +275,11 @@ final as (
             + impact_diff_rate_platform_vs_tms
         ) as fintech_cost_usd,
         (coalesce(fintech_revenue_usd, 0) - coalesce(fintech_cost_usd, 0)) as fintech_margin_usd,
-        round((w.initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd), 2) as final_cash_gap_reconciliation_usd,
+        round(coalesce(w.initial_withdrawal_amount_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_revenue_usd, 0), 2)
+            as fintech_revenue_reconciliation_usd,
+        round(coalesce(total_cashout_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_cost_usd, 0), 2)
+            as fintech_cost_reconciliation_usd,
+        round((fintech_revenue_reconciliation_usd + fintech_cost_reconciliation_usd), 2) as final_cash_gap_reconciliation_usd,
 
         -- Booleans
         t.is_reconciled as tms_is_reconciled,
@@ -293,6 +313,8 @@ final as (
             on trx.card_transaction_id = rcard.card_transaction_id
         left join {{ ref('fact_cards') }} as cards
             on trx.card_transaction_id = cards.card_transaction_id
+        left join nium_airwallex_payment_provider as na
+            on w.withdrawal_id = na.withdrawal_id
 )
 
 select *

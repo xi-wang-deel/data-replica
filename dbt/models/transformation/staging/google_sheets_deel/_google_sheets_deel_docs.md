@@ -539,3 +539,25 @@ Logic used in the manual mapping to capture the root causes names that belong to
 {% docs stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__sql_key %}
 SQL Logic used in the manual mapping for each row.
 {% enddocs %}
+
+# stg_google_sheets_deel__horseman_subregion_sqo_targets
+
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__target_month %}
+Calendar month of target
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__region %}
+Region of target - that are defined by RevOps team - NAM, EMEA, LATAM or APAC
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion %}
+Subregion of target - that are defined by RevOps team - UKI, BENELUX, DACH, LATAM NON-BRAZIL etc.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__horseman %}
+Horseman of target - GROWTH-DIRECT, SDR-GROWTH-INFLUENCED, OUTBOUND-AE, OUTBOUND-SDR, PTNR-DIRECT, SDR-PTNR-INFLUENCED, INBOUND-PRODUCT
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target %}
+Sales Qualified Opportunity(SQO) target value
+{% enddocs %}

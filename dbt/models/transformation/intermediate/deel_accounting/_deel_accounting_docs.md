@@ -26,13 +26,11 @@ Timestamp when the first invoice was synced by the integration.
 **Model description**: This table returns invoice sync attempts for Xero integration. Note that resources of other integrations have been migrated to `resources` table, except for Xero.
 {% enddocs %}
 
-# int_accounting_integrations_sync_attempts
+# int_accounting_integration_syncs
 
-{% docs int_accounting_integrations_sync_attempts %}
+{% docs int_accounting_integration_syncs %}
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID**: C05BE04PLTF  
 **Dev Owner**: Integrations  
-**Model description**: This table returns all sync attempts for accounting integrations.  
-Note that `sync_attempt_id` is not unique, due to joining two upstream sources having ID as increment number.
-Consider counting on `pk` field when distinct count is needed.
+**Model description**: This table returns syncs against accounting integrations. One row per sync event.
 {% enddocs %}

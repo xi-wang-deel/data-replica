@@ -83,6 +83,8 @@ models:
       Slack Channel ID: C0514AZSN9Z
       
       Mart table containing Snowflake query history at granularity of table, user, and day.
+      Data available from 2023-11-22 onwards as this is when Looker query history is available. 
+      Further history without Looker data available upon request.
       Do not configure a unique_key, in order to keep incremental strategy to append only. The key is dbt tested instead.
 
     columns:
@@ -147,6 +149,8 @@ models:
       Slack Channel ID: C0514AZSN9Z
       
       Mart table containing Snowflake query history at granularity of column, table, user, and day.
+      Data available from 2023-11-22 onwards as this is when Looker query history is available. 
+      Further history without Looker data available upon request.
       Do not configure a unique_key, in order to keep incremental strategy to append only. The key is dbt tested instead.
 
     columns:
@@ -204,6 +208,10 @@ models:
       - name: is_sensitive
         description: | 
           {{ doc("snowflake_column_usage__is_sensitive") }}
+
+      - name: is_explicit_select
+        description: | 
+          {{ doc("snowflake_column_usage__is_explicit_select") }}
 
 
   - name: snowflake_sensitive_table_usage

@@ -45,10 +45,6 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__method_uuid") }}
 
-      - name: assignee_user_id
-        description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__assignee_user_id") }}
-
       - name: manual_psp
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__manual_psp") }}

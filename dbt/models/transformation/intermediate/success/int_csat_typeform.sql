@@ -24,12 +24,25 @@ dim_typeform_questions as (
     from {{ ref('dim_typeform_questions') }}
 ),
 
+salesforce_user as (
+    select
+        user_id as sf_user_id,
+        email
+    from {{ ref('int_salesforce_users_daily') }}
+    where
+        email is not null
+        and partition_date = max_partition_date
+    qualify row_number() over (partition by email order by user_created_at asc) = 1 -- add qualify as some CS emails are duplicated in salesforce like success@deel.com
+),
+
+
 final as (
     select
         -- IDs
         tad.unique_record_id,
         tad.survey_id,
         tad.organization_id,
+        su.sf_user_id as sf_manager_id,
         case
             when tad.country_name is not null
                 then {{ dbt_utils.generate_surrogate_key(['tad.organization_id', 'tad.country_name']) }}
@@ -37,7 +50,7 @@ final as (
         tad.profile_id,
         dtq.question_id,
         tad.answer_id,
-        dtq.endpoint,
+        tad.endpoint,
 
         -- Strings
         tad.country_name,
@@ -72,6 +85,8 @@ final as (
     from typeform_api_data as tad
         left join dim_typeform_questions as dtq
             on tad.question_id = dtq.question_id
+        left join salesforce_user as su
+            on tad.manager_email = su.email
 )
 
 select *

@@ -49,7 +49,14 @@ view: +contractor_withdrawals_fintech_margin {
     group_label: "Calculated Fields"
     label: "Diff: Created Date - Current Date"
     description: "difference between the created date and the current date"
-    sql: datediff(day, ${payment_created_date}, current_date()) ;;
+    sql: datediff(day, ${withdrawal_created_at_date}, current_date()) ;;
+  }
+
+  dimension: has_fintech_revenue{
+    type: yesno
+    group_label: "Booleans"
+    description: "iff(${fintech_revenue_usd} is null or ${fintech_revenue_usd} = 0, false, true)"
+    sql: iff(${fintech_revenue_usd} is null or ${fintech_revenue_usd} = 0, false, true) ;;
   }
   dimension: dynamic_timeframe_payment_created {
     group_label: " Dynamic timeframes"
@@ -79,7 +86,6 @@ view: +contractor_withdrawals_fintech_margin {
     description: "${initial_withdrawal_currency} = ${final_withdrawal_currency}"
     sql: ${initial_withdrawal_currency} = ${final_withdrawal_currency} ;;
   }
-
 #}
 
 #################
@@ -198,12 +204,21 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: currency_value_format
     sql: iff(${is_provider_running_fx_conversion}='Yes', 0,${final_withdrawal_amount_usd}) ;;
   }
-  measure: total_deel_fx_final_withdrawal_amount_usd {
+  measure: total_fx_withdrawal_amount_usd {
     type: sum
     group_label: "Sum USD"
-    description: "iff(${is_initial_and_final_currency_the_same}='Yes', 0,${final_withdrawal_amount_usd})"
+    label: "Total FX Withdrawal Amount USD"
+    description: "iff(${has_fx_initial_final_withdrawal_currency}='Yes', 0,${final_withdrawal_amount_usd})"
     value_format_name: currency_value_format
     sql: iff(${is_initial_and_final_currency_the_same}='Yes', 0,${final_withdrawal_amount_usd}) ;;
+  }
+  measure: total_non_fx_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD"
+    label:: "Total non-FX Withdrawal Amount USD"
+    description: "iff(${has_fx_initial_final_withdrawal_currency}='No', 0,${final_withdrawal_amount_usd})"
+    value_format_name: currency_value_format
+    sql: iff(${is_initial_and_final_currency_the_same}='No', 0,${final_withdrawal_amount_usd}) ;;
   }
   measure: total_provider_cross_border_revenue_usd {
     type: sum
@@ -211,6 +226,56 @@ view: +contractor_withdrawals_fintech_margin {
     description: "Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
     value_format_name: currency_value_format
     sql: ${provider_cross_border_revenue_usd} ;;
+  }
+  measure: total_final_cash_gap_reconciliation_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Cash reconciliation of Fintech Margin vs. change in Deel balances (Contractor's balance and Deel bank account balance)"
+    value_format_name: currency_value_format
+    sql: ${final_cash_gap_reconciliation_usd} ;;
+  }
+  measure: total_fintech_revenue_reconciliation_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Revenue reconciliation calculation, initial_withdrawal_amount_usd - final_withdrawal_amount_usd - fintech_revenue_usd."
+    value_format_name: currency_value_format
+    sql: ${fintech_revenue_reconciliation_usd} ;;
+  }
+  measure: total_fintech_revenue_cost_usd {
+    type: sum
+    group_label: "Sum USD"
+    description: "Cost reconciliation calculation, total_cashout_usd - final_withdrawal_amount_usd - fintech_cost_usd."
+    value_format_name: currency_value_format
+    sql: ${fintech_revenue_cost_usd} ;;
+  }
+  #}
+
+  ########################
+  #--- Revenue to GMV ---#
+  ########################
+
+  #{
+  measure: total_gmv_without_revenue_usd {
+    type: sum
+    group_label: "Revenue to GMV USD"
+    label:: "Total GMV without Revenue USD"
+    value_format_name: currency_value_format
+    sql: iff(${has_fintech_revenue} = 'No', ${final_withdrawal_amount_usd}, 0);;
+  }
+  measure: pct_gmv_without_revenue_usd {
+    type: number
+    group_label: "Revenue to GMV USD"
+    label:: "Pct GMV without Revenue USD"
+    value_format_name: percent_2
+    sql: ${total_gmv_without_revenue_usd} / ${total_final_withdrawal_amount_usd};;
+  }
+  measure: total_revenue_to_gmv_in_usd {
+    type: number
+    group_label: "Revenue to GMV USD"
+    label:: "Total Revenue to GMV in USD"
+    description: "Amount of revenue in USD per GMV (final_withdrawal_amount)"
+    value_format: "$0.00000"
+    sql: ${total_fintech_revenue_usd} / ${total_final_withdrawal_amount_usd};;
   }
   #}
 
@@ -262,7 +327,14 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: percent_2
     sql: ${total_fintech_margin_usd}/NULLIF(${total_fintech_revenue_usd},0) ;;
   }
-
+  measure: pct_revenue_to_gmv {
+    type: number
+    group_label: "Percentage - USD"
+    label:: "Pct Revenue to GMV"
+    description: "Fintech_revenue_usd / final_withdrawal_amount"
+    value_format_name: percent_2
+    sql: ${total_revenue_to_gmv_in_usd};;
+  }
   #}
 
 

@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__source_id") }}
 
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_by_user_id") }}
+
       - name: name
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__name") }}
@@ -43,6 +47,22 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__status") }}
 
+      - name: country
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__country") }}
+
+      - name: redirect_to_url
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__redirect_to_url") }}
+
+      - name: sla_time_seconds_historic
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__sla_time_seconds_historic") }}
+
+      - name: high_priority
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__high_priority") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_at") }}
@@ -54,6 +74,10 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__updated_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__completed_at") }}
 
       - name: _fivetran_synced
         description: |

@@ -1,5 +1,5 @@
 view: total_org_and_team_roles {
-  sql_table_name: "DBT_PRODUCT"."TOTAL_ORG_AND_TEAM_ROLES"
+  sql_table_name: "DBT_PRODUCT"."FACT_ROLE_TIER_SUMMARY"
     ;;
 
   dimension: role {

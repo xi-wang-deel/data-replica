@@ -279,6 +279,13 @@ view: rpt_payroll_cycle_quality_framework {
     description: "Flag/alerts of the QA"
   }
 
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}.experience_type ;;
+    description: "Experience type of the payroll cycle, e.g. GP, PEO, EOR."
+  }
+
+
 
 #}
 

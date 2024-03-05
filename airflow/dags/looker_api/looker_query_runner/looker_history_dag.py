@@ -1,7 +1,8 @@
 import logging as log
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
 from looker_api.looker_query_runner.utils.looker_history import (
     LookerRunInlineQuery,
@@ -84,11 +85,17 @@ def looker_history_dag():
             looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)
             return looker_qry_runner.load()
 
-    load_delta = SnowflakeOperator(
+    # load_delta = SnowflakeOperator(
+    #     task_id="load_delta_table",
+    #     execution_timeout=timedelta(minutes=60),
+    #     snowflake_conn_id="snowflake_load_conn",
+    #     sql="{{ task_instance.xcom_pull(task_ids='get_data_and_load_to_s3') }}",
+    # )
+    load_delta = CustomSnowflakeOperator(
         task_id="load_delta_table",
+        script_type="xcom",
+        sql="get_data_and_load_to_s3",
         execution_timeout=timedelta(minutes=60),
-        snowflake_conn_id="snowflake_load_conn",
-        sql="{{ task_instance.xcom_pull(task_ids='get_data_and_load_to_s3') }}",
     )
 
     @task

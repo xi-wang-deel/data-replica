@@ -95,6 +95,10 @@ Hubspot identifier of a lead in Salesforce
 The owner of a lead in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__lead_sdr_owner_id %}
+The SDR owner of a lead in Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__amplitude_session_id %}
 Actually not a unique identifier for a user session; it's just the timestamp when the session started as an int, 
 strangely. Can be combined with device ID as a proxy for a website session

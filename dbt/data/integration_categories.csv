@@ -21,5 +21,6 @@ hris,workday
 hris,ukg
 sso,googleworkspace
 sso,jira
+sso,jumpcloud
 sso,open_id
 sso,saml2

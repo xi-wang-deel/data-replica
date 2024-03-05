@@ -1300,12 +1300,34 @@ view: fact_invoices {
   }
 
   dimension: is_perfectly_paid_parent_invoice {
+    group_label: "»Parent invoice dimensions"
     type: yesno
     sql: case when (${automation_rule_id} > 0 or ${automation_rule_id} = -202) -- Automated
-            and ${money_received_time} < coalesce(${last_due_time}, ${first_due_time}) -- On-time
-            and ${actual_amount_paid} is null -- with correct amount
+            and ${days_paid_before_due} >= 0 -- On-time
+            and ${actual_amount_paid} is null -- With correct amount
             then true else false end ;;
     description: "Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)"
+  }
+
+  dimension: is_paid_on_time {
+    group_label: "»Parent invoice dimensions"
+    type: yesno
+    sql: case when ${days_paid_before_due} >= 0 then true else false end ;;
+    description: "Payment initiated before < first_due_date (min due_date of child invoices)"
+  }
+
+  dimension: is_automated {
+    group_label: "»Parent invoice dimensions"
+    type: yesno
+    sql: case when (${automation_rule_id} > 0 or ${automation_rule_id} = -202) then true else false end ;;
+    description: "Automation_rule_id > 0 or -202"
+  }
+
+  dimension: is_paid_with_correct_amount {
+    group_label: "»Parent invoice dimensions"
+    type: yesno
+    sql: case when ${actual_amount_paid} is null then true else false end ;;
+    description: "Invoice paid with correct amount (actual_amount_paid is null)"
   }
 
   ############
@@ -1316,7 +1338,9 @@ view: fact_invoices {
     fields: [
       invoice_id,
       issued_date,
-      first_due_time,
+      admin_dash_link,
+      due_date_date,
+      money_received_date,
       paid_date,
       type,
       status,
@@ -1402,11 +1426,9 @@ view: fact_invoices {
 
   measure: count_automated {
     description: "Count of invoices where automation_rule_id > 0 or automation_rule_id = -202"
-    type: sum
-    sql: case
-          when ${automation_rule_id} > 0 or ${automation_rule_id} = -202 then 1
-          else 0
-        end;;
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [is_automated: "yes"]
     drill_fields: [detail*]
   }
 
@@ -1422,21 +1444,17 @@ view: fact_invoices {
 
   measure: count_exact_paid {
     description: "Count of invoices where actual_amount_paid is null"
-    type: sum
-    sql: case
-          when ${actual_amount_paid} is null then 1
-          else 0
-        end;;
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [is_paid_with_correct_amount: "yes"]
     drill_fields: [detail*]
   }
 
   measure: count_not_late_paid {
     description: "Count of invoices where days_paid_before_due >= 0"
-    type: sum
-    sql: case
-          when ${days_paid_before_due} >= 0 then 1
-          else 0
-        end;;
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [is_paid_on_time: "yes"]
     drill_fields: [detail*]
   }
 
@@ -1728,12 +1746,48 @@ view: fact_invoices {
     sql:  ${payment_amount_usd} ;;
   }
 
-  measure: pct_perfectly_paid_invoices{
+  measure: count_perfectly_paid_invoices {
+    description: "Count of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [is_perfectly_paid_parent_invoice: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: pct_perfectly_paid_invoices {
+    group_label: "»Parent invoice measures"
     type: number
-    sql: DIV0(sum(iff(${is_perfectly_paid_parent_invoice} = true, 1, 0)), ${count});;
+    sql: DIV0(${count_perfectly_paid_invoices}, ${count});;
     drill_fields: [detail*]
     value_format_name: percent_1
     description: "% of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
+  }
+
+  measure: pct_automated_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: DIV0(${count_automated}, ${count});;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% of paid parent invoices that automated"
+  }
+
+  measure: pct_with_correct_amount_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: DIV0(${count_exact_paid}, ${count});;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% of paid parent invoices that paid on-time"
+  }
+
+  measure: pct_on_time_paid_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: DIV0(${count_not_late_paid}, ${count});;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% of paid parent invoices that paid with actual amount = payment amount"
   }
 
 ###############################################

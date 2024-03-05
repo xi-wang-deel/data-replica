@@ -1396,6 +1396,34 @@ view: dim_organization {
     sql: CAST(${TABLE}.org_equity_enabled_at AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: insights_enabled_at {
+    description: "Timestamp when the org became insights enabled. This is only available after 2024 Feb"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.insights_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: default_insights_enabled_at {
+    description: "Estimated Timestamp when the org became equity enabled. For orgs that enabled insights before 2024 Feb, we are estimating this time with first chat timestamp, org creation timestamp, etc."
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.default_insights_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
 #}
 
 

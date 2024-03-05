@@ -1,9 +1,9 @@
 """
 Archive History of Users, Roles, Grants,Warehouses and Queries by Warehouse
 """
+
 from datetime import timedelta
 
-import pendulum
 from airflow import DAG
 from airflow.models.baseoperator import chain
 from airflow.utils.dates import days_ago
@@ -24,18 +24,13 @@ default_args = {
     "catchup": False,
     "execution_timeout": timedelta(minutes=120),
     "on_failure_callback": slack_alert,
-    "params": {
-        "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
-        "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
-    },
-    # "doc_md": "README.md",
+    "doc_md": "README.md",
 }
 
 
 with DAG(
     DAG_ID,
     default_args=default_args,
-    params=default_args["params"],
     max_active_runs=1,
     catchup=False,
     schedule_interval="@daily",
@@ -48,7 +43,13 @@ with DAG(
     )
 
     group_list = []
-    for grant_type in ["users", "roles", "warehouses", "access_history"]:
+    for grant_type in [
+        "users",
+        "roles",
+        "warehouses",
+        "access_history",
+        "account_usage_query_history",
+    ]:
         with TaskGroup(group_id=grant_type) as tg:
             read_data = SnowflakeOperator(
                 task_id=f"ingest_{grant_type}",
@@ -58,7 +59,7 @@ with DAG(
                 snowflake_conn_id="snowflake_load_conn",
             )
             archive_type = "query_history" if grant_type == "warehouses" else "grants"
-            if grant_type not in ("access_history"):
+            if grant_type not in ["access_history", "account_usage_query_history"]:
                 load_data = SnowflakeOperator(
                     task_id=f"ingest_{archive_type}_{grant_type}",
                     dag=dag,

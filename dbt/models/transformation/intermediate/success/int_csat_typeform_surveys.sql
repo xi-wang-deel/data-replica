@@ -14,7 +14,9 @@ with int_cs_csat_typeform as ( -- create manual labeling of order - TEMP solutio
         'q' || question_order as question_ordered, -- create questions to PIVOT by (order with alpha letter)
         'a' || question_order as answer_ordered -- create answers to PIVOT by (order with alpha letter)
     from {{ ref('int_csat_typeform') }}
-    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu') -- filter to only include intended surveys
+    where
+        endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu') -- filter to only include intended surveys
+        and answer_type_category not in ('choices')
 ),
 
 transformed_base as ( -- remove the custom order column - ONLY keep question and answer orders

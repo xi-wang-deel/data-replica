@@ -53,11 +53,11 @@ base_revenues as (
         date_trunc('month', r.revenue_date) as date,
         r.organization_id,
         coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
-        case
+        max(case
             when r.is_new_company_1mth = true then 'New_Company'
             when r.is_new_company_1mth = false then 'Existing_Company'
             else 'No_Rev_this_Period'
-        end as new_or_existing_company,
+        end) as new_or_existing_company,
         sum(r.revenue_in_usd) as total_revenue,
         sum(case when date_part('day', current_date) >= date_part('day', r.revenue_date) then r.revenue_in_usd end) as total_revenue_mtd,
         sum(case when rs.revenue_category ilike '%fintech%' then r.revenue_in_usd end) as fintech_revenue,
@@ -144,7 +144,7 @@ base_revenues as (
                 and date_trunc('month', r.revenue_date) = a.month
         left join first_account_owners as fao
             on r.organization_id = fao.organization_id
-    group by 1, 2, 3, 4
+    group by 1, 2, 3
     order by 1, 2
 ),
 
@@ -732,7 +732,7 @@ active_contracts_input as (
     select
         fca.organization_id,
         date_trunc('month', fca.day) as date,
-        coalesce(a.owner_id::string, 'no_owner_found') as account_owner_id,
+        coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
         sum(fca.count_total_contracts_active) as total_contracts_active,
         sum(fca.count_contractor_contracts_active) as contractor_contracts_active,
         sum(fca.count_eor_contracts_active) as total_eor_contracts_active,
@@ -752,6 +752,8 @@ active_contracts_input as (
             on
                 fca.organization_id = a.organization_id
                 and date_trunc('month', fca.day) = a.month
+        left join first_account_owners as fao
+            on fca.organization_id = fao.organization_id
     where fca.is_month_last_day_or_now = 1
     group by 1, 2, 3
     order by 1, 2
@@ -764,9 +766,13 @@ final as (
         coalesce(ffo.date, bipa.date, aci.date) as date,
         coalesce(ffo.organization_id, bipa.organization_id, aci.organization_id) as organization_id,
         coalesce(ffo.account_owner_id, bipa.account_owner_id, aci.account_owner_id) as account_owner_id,
-        iff(sum(ffo.total_eor_contracts_payable) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false)
+        iff(sum(ffo.total_eor_contracts_payable) over (
+            partition by coalesce(ffo.organization_id, bipa.organization_id, aci.organization_id)
+        ) > 0, true, false)
             as ever_had_eor_contracts_payable,
-        iff(sum(ffo.contractor_contracts_payable) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false)
+        iff(sum(ffo.contractor_contracts_payable) over (
+            partition by coalesce(ffo.organization_id, bipa.organization_id, aci.organization_id)
+        ) > 0, true, false)
             as ever_had_contractor_contracts_payable,
         ffo.new_or_existing_company,
         ffo.total_invoices_paid,
@@ -862,9 +868,9 @@ final as (
                 and ffo.account_owner_id = bipa.account_owner_id
         full outer join active_contracts_input as aci
             on
-                ffo.date = aci.date
-                and ffo.organization_id = aci.organization_id
-                and ffo.account_owner_id = aci.account_owner_id
+                coalesce(ffo.date, bipa.date) = aci.date
+                and coalesce(ffo.organization_id, bipa.organization_id) = aci.organization_id
+                and coalesce(ffo.account_owner_id, bipa.account_owner_id) = aci.account_owner_id
 )
 
 select *

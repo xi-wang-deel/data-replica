@@ -2102,6 +2102,14 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_offboarding_payments_step__is_severance_confirmed") }}
 
+      - name: client_documents_sent_offline
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows__client_documents_sent_offline") }}
+
+      - name: employee_documents_sent_offline
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows__employee_documents_sent_offline") }}
+
       - name: request_step__confirmed_at
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__confirmed_at") }}
@@ -5805,4 +5813,104 @@ models:
       - name: unique_key
         description: |
           {{ doc("eor_amendment_flow_items__unique_key") }}
+
+  - name: fact_ba_benefit_enrollment_history
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Contains monthly history of enrolled benefits and their respective contributions and revenue shares. 
+        This history is estimated based on existing snapshots of benefit enrollments. Some discrepancies/inaccuracies are expected.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: ba_contract_benefit_id
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__ba_contract_benefit_id") }}
+        tests:
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__month") }}
+        tests:
+          - not_null
+
+      - name: ba_benefit_provider_id
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__ba_benefit_provider_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__contract_oid") }}
+
+      - name: benefit_provider_name
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__benefit_provider_name") }}
+
+      - name: benefit_type
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__benefit_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__contract_type") }}
+
+      - name: country
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__country") }}
+
+      - name: currency
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__currency") }}
+
+      - name: employee_period_contribution
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__employee_period_contribution") }}
+
+      - name: premium_percent
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__premium_percent") }}
+
+      - name: revenue_share_amount
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__revenue_share_amount") }}
+
+      - name: revenue_share_amount_usd
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__revenue_share_amount_usd") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__status") }}
+
+      - name: total_period_contribution
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__total_period_contribution") }}
+
+      - name: total_period_contribution_usd
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__total_period_contribution_usd") }}
+
+      - name: contract_end_at
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__contract_end_at") }}
+
+      - name: estimated_enrolled_at
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__estimated_enrolled_at") }}
+
+
 

@@ -20,7 +20,6 @@ with ops_workbench_task_logs as (
 task_milestones as (
     select
         task_id,
-        max(iff(log_type = 'STATUS_CHANGED' and current_value = 'COMPLETED', created_at, null)) as completed_at,
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'IN_PROGRESS', created_at, null)) as moved_in_progress_at,
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'TO_DO', created_at, null)) as moved_to_do_at,
         min(iff(log_type = 'ASSIGNEE_CHANGED', created_at, null)) as assigned_at,
@@ -64,8 +63,10 @@ final as (
         -- IDs
         tasks.task_id,
         tasks.source_id,
+        tasks.task_configuration_id,
         ops_users.user_id as assignee_user_id,
         regexp_substr(tasks.description, 'User ID: (\\d+)', 1, 1, 'e') as requester_profile_id,
+        tasks.created_by_user_id,
 
         -- Strings
         'https://admin.deel.network/ops-workbench/' || tasks.task_id as admin_link,
@@ -74,18 +75,23 @@ final as (
         task_configs.source_type,
         tasks.status,
         user.email as assignee_email,
+        tasks.country,
+        tasks.redirect_to_url,
 
         -- Numerics
         status_time.time_in_escalated_minutes,
         status_time.time_on_hold_minutes,
         task_configs.sla_time_seconds,
+        tasks.sla_time_seconds_historic,
+        tasks.high_priority,
 
         -- Dates
 
         -- Timestamps
         tasks.created_at,
         tasks.due_at,
-        milestones.completed_at,
+        tasks.updated_at,
+        tasks.completed_at,
         milestones.moved_in_progress_at,
         milestones.moved_to_do_at,
         milestones.assigned_at,
@@ -93,7 +99,7 @@ final as (
         milestones.first_status_change_at,
 
         -- Booleans
-        coalesce(milestones.completed_at, current_timestamp) > tasks.due_at as is_breached_sla
+        coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla
 
         -- Semi-structured data
 

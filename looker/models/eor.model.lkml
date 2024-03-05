@@ -20,6 +20,8 @@ include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -555,6 +557,21 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${wav_agent_profile.profile_id} = ${work_authorization_verifications.agent_profile_id} ;;
   }
+  join: salesforce_accounts {
+    from: salesforce_accounts
+    type: left_outer
+    fields: []
+    relationship: one_to_one
+    sql_on: ${salesforce_accounts.organization_id} = ${eor_contracts_base.organization_id} ;;
+  }
+  join: salesforce_opportunities {
+    from: salesforce_opportunities
+    view_label: "Salesforce Opportunities"
+    type: left_outer
+    fields: [opportunity_lead_source]
+    relationship: one_to_many
+    sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
+  }
 
 }
 
@@ -625,6 +642,76 @@ explore: eor_active_contracts_aggregated {
 
 explore: eor_contracts_expected_to_start_aggregated {
   from: agg_eor_contracts_expected_to_start}
+
+explore: eor_incorrect_quote_validation_reports {
+  from: eor_incorrect_quote_validation_reports
+  label: "EOR Quote feedback from clients"
+}
+
+explore: eor_overlapping_contracts {
+  from: eor_overlapping_contracts
+  label: "EOR Overlapping contracts"
+
+  join: eor_contracts_first {
+    view_label: "EOR First Contracts"
+    from: dim_eor_contracts
+    fields: [
+      organization_name,
+      organization_id,
+      employee_contract_admin_dash_link,
+      employment_country_name,
+      employment_country,
+      employee_legal_name,
+      employee_email
+    ]
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_overlapping_contracts.first_contract_id} = ${eor_contracts_first.contract_id} ;;
+  }
+
+  join: eor_contracts_second {
+    view_label: "EOR Second Contracts"
+    from: dim_eor_contracts
+    fields: [
+      organization_name,
+      organization_id,
+      employee_contract_admin_dash_link,
+      employment_country_name,
+      employment_country,
+      employee_legal_name,
+      employee_email
+    ]
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_overlapping_contracts.second_contract_id} = ${eor_contracts_second.contract_id} ;;
+  }
+
+  join: organization_first {
+    view_label: "EOR First Contracts"
+    from: dim_organization
+    type: left_outer
+    fields: [
+      billing_country_code,
+      legal_entity_country_code,
+      industry
+    ]
+    relationship: many_to_one
+    sql_on: ${organization_first.id} = ${eor_contracts_first.organization_id} ;;
+  }
+
+  join: organization_second {
+    view_label: "EOR Second Contracts"
+    from: dim_organization
+    type: left_outer
+    fields: [
+      billing_country_code,
+      legal_entity_country_code,
+      industry
+    ]
+    relationship: many_to_one
+    sql_on: ${organization_second.id} = ${eor_contracts_second.organization_id} ;;
+  }
+}
 
 # VALUE FORMATS
 

@@ -12,3 +12,4 @@ sources:
       - name: resources
       - name: integrations_base
         identifier: analytics
+      - name: integration_transactions

@@ -18,7 +18,8 @@
     'first_shield_contractor_start_date', 'num_active_contracts', 'is_main_poc', 'has_paid_invoice', 'is_scale_control_group',
     'has_multiple_entities', 'account_company_hq_country_name', 'survey_submission_list', 'product_of_interest_list',
     'has_embedded_payroll_enabled', 'has_active_gp', 'has_active_shield', 'has_active_peo', 'current_accounting_software',
-    'current_hris', 'current_contractor_eor_provider', 'current_domestic_payroll_provider'] %}
+    'current_hris', 'current_contractor_eor_provider', 'current_domestic_payroll_provider', 'is_in_onboarding',
+    'eor_hiring_objectives_list'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -61,6 +62,11 @@ gainsight_users as (
     from {{ ref('stg_gainsight_deel__user') }}
 ),
 
+gainsight_company as (
+    select *
+    from {{ ref('stg_gainsight_deel__company') }}
+),
+
 invoices as (
     select distinct organization_id
     from {{ ref('fact_invoices') }}
@@ -79,6 +85,10 @@ products_of_interest as (
 
 application_survey_submissions as (
     select * from {{ ref('application_survey_submissions') }}
+),
+
+eor_contracts as (
+    select * from {{ ref('dim_eor_contracts') }}
 ),
 
 contractor_contracts as (
@@ -181,6 +191,13 @@ csm as (
 
 ),
 
+gainsight_stages as (
+    select
+        organization_id,
+        gs_onboarding_stage = 'Onboarding' as is_in_onboarding
+    from gainsight_company
+),
+
 survey_submissions_by_organization as (
     select
         organization_id,
@@ -194,6 +211,14 @@ products_of_interest_by_organization as (
         organization_id,
         listagg(distinct product_name, ', ') within group (order by product_name) as product_of_interest_list
     from products_of_interest
+    group by 1
+),
+
+eor_hiring_objectives as (
+    select
+        organization_id,
+        listagg(distinct hiring_objective, ', ') within group (order by hiring_objective) as eor_hiring_objectives_list
+    from eor_contracts
     group by 1
 ),
 
@@ -220,6 +245,7 @@ organization_properties as (
         csm.calendar_link as csm_calendar_link,
         survey_submissions_by_organization.survey_submission_list,
         products_of_interest_by_organization.product_of_interest_list,
+        eor_hiring_objectives.eor_hiring_objectives_list,
         organization_contracts.num_eors_last_30_days,
         eors_by_country.max_num_eors_by_country,
         time_off_requests.organization_id is not null as has_had_timeoff_request,
@@ -233,6 +259,7 @@ organization_properties as (
         organization_contracts.has_active_gp = 1 as has_active_gp,
         organization_contracts.has_active_shield = 1 as has_active_shield,
         organization_contracts.has_active_peo = 1 as has_active_peo,
+        gainsight_stages.is_in_onboarding,
         organization_contracts.first_contract_start_date,
         organization_contracts.first_shield_contractor_start_date
 
@@ -257,6 +284,10 @@ organization_properties as (
             on organizations.organization_id = survey_submissions_by_organization.organization_id
         left join products_of_interest_by_organization
             on organizations.organization_id = products_of_interest_by_organization.organization_id
+        left join gainsight_stages
+            on organizations.organization_id = gainsight_stages.organization_id
+        left join eor_hiring_objectives
+            on organizations.organization_id = eor_hiring_objectives.organization_id
 ),
 
 roles as (
@@ -314,6 +345,7 @@ users_all_orgs as (
         coalesce(organization_properties.csm_calendar_link, '') as csm_calendar_link,
         coalesce(organization_properties.survey_submission_list, '') as survey_submission_list,
         coalesce(organization_properties.product_of_interest_list, '') as product_of_interest_list,
+        coalesce(organization_properties.eor_hiring_objectives_list, '') as eor_hiring_objectives_list,
         coalesce(organization_properties.num_eors_last_30_days, 0) as num_eors_last_30_days,
         coalesce(organization_properties.max_num_eors_by_country, 0) as max_num_eors_by_country,
         coalesce(contractor_contracts.num_active_contracts, 0) as num_active_contracts,
@@ -325,6 +357,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_active_ic, false) as has_active_gp,
         coalesce(organization_properties.has_active_ic, false) as has_active_shield,
         coalesce(organization_properties.has_active_ic, false) as has_active_peo,
+        coalesce(organization_properties.is_in_onboarding, false) as is_in_onboarding,
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
         coalesce(organization_properties.has_embedded_payroll_enabled, false) as has_embedded_payroll_enabled,
         coalesce(organization_properties.is_scale_control_group, false) as is_scale_control_group,

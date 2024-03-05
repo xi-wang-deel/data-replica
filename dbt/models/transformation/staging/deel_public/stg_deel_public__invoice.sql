@@ -64,6 +64,7 @@ with final as (
         fee,
         deel_fee,
         adjustment,
+        fee_credit_applied,
 
         -- Booleans
         coalesce(contract_id in (-200, -223, -218), false) as is_parent_invoice,

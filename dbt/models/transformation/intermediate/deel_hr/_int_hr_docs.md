@@ -34,11 +34,11 @@ Shows whether the source of the equity is Carta
 {% enddocs %}
 
 
-# int_hr_integrations_sync_attempts
+# int_hr_integration_syncs
 
-{% docs int_hr_integrations_sync_attempts %}
+{% docs int_hr_integration_syncs %}
 **Data Owner:** Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID:** C05BE04PLTF  
 **DEV Owner:** Integrations  
-**Model description:** This table returns sync attempts against HRIS integrations. One row per sync attempt.
+**Model description:** This table returns syncs against HRIS integrations. One row per sync event.
 {% enddocs %}

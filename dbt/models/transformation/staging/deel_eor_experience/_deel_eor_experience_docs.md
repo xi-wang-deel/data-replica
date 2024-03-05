@@ -377,6 +377,14 @@ we assume that this is FALSE.
 Is severance confirmed on offboarding payment step? (T/F)
 {% enddocs %}
 
+{% docs stg_deel_eor_experience__termination_flows__client_documents_sent_offline %}
+Whether client sent documents offline during the client sign-off step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows__employee_documents_sent_offline %}
+Whether employee sent documents offline during the employee sign-off step
+{% enddocs %}
+
 {% docs stg_deel_eor_experience__termination_flows_request_step__confirmed_at %}
 Timestamp when step Request was confirmed (finished)
 {% enddocs %}

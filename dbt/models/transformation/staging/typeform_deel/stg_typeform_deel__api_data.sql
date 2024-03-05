@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'typeform_deel',
-    tags = ['daily'],
+    tags = ['daily']
 ) }}
 
 with final as (

@@ -68,6 +68,7 @@ Gives more granularity to the invoice_status, it uses the fintech_cost_reconcili
 
 {% docs fintech_margin_payin__fintech_invoice_payment_sub_status %}
 Breakdown for the fintech_invoice_payment_status, it categorizes patterns in the fintech_cost_reconciliation
+It's divided in levels (3.1, 3.1.1) to enable a better clusterization of the fintech_invoice_payment_status  
 {% enddocs %}
 
 {% docs fintech_margin_payin__payment_currency %}
@@ -182,20 +183,52 @@ check if the amount of the invoice can be bridged with its payment amount
 fintech revenue reconciliation, in USD
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_fees %}
-Total Fintech cost charged by Provider for processing the payment
+{% docs fintech_margin_payin__tms_fees %}
+Total Fintech (TMS) cost charged by Provider for processing the payment
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_fees_usd %}
-Total Fintech cost charged by Provider for processing the payment, in USD
+{% docs fintech_margin_payin__tms_fees_usd %}
+Total Fintech cost (TMS) charged by Provider for processing the payment, in USD
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_cashin %}
+{% docs fintech_margin_payin__tms_cashin %}
 sum of money received in Deel bank accounts following client payment of the invoice in question
 {% enddocs %}
 
-{% docs fintech_margin_payin__total_cashin_usd %}
+{% docs fintech_margin_payin__tms_cashin_usd %}
 sum of money received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_payin__payment_from_client_balance %}
+Invoice payment amount from client balance type in ('PAYMENT')
+{% enddocs %}
+
+{% docs fintech_margin_payin__payment_from_client_balance_usd %}
+payment_from_client_balance_usd in usd
+{% enddocs %}
+
+{% docs fintech_margin_payin__overpayment_from_client_balance %}
+Invoice payment amount from client balance type in ('OVERPAYMENT') 
+{% enddocs %}
+
+{% docs fintech_margin_payin__overpayment_from_client_balance_usd %}
+overpayment_from_client_balance in usd
+{% enddocs %}
+
+{% docs fintech_margin_payin__fee_credit_applied %}
+Credit amount applied to the invoice
+{% enddocs %}
+
+{% docs fintech_margin_payin__fee_credit_applied_usd %}
+fee_credit_applied in usd
+{% enddocs %}
+
+{% docs fintech_margin_payin__net_payment_amount %}
+Net amount the client paid: payment_amount + payment_from_client_balance + overpayment_from_client_balance_usd - fee_credit_applied_usd  
+{% enddocs %}
+
+{% docs fintech_margin_payin__net_payment_amount_usd %}
+net_payment_amount_usd in usd 
 {% enddocs %}
 
 {% docs fintech_margin_payin__fintech_margin %}
@@ -441,6 +474,14 @@ Total Fintech cost charged by Provider for processing the withdrawal, in USD
 
 {% docs contractor_withdrawals_fintech_margin__fintech_margin_usd %}
 Total Fintech margin realized by Deel from the withdrawal (revenue - costs), in USD
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__fintech_revenue_reconciliation_usd %}
+Revenue reconciliation calculation, initial_withdrawal_amount_usd - final_withdrawal_amount_usd - fintech_revenue_usd. 
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__fintech_cost_reconciliation_usd %}
+Cost reconciliation calculation, total_cashout_usd - final_withdrawal_amount_usd - fintech_cost_usd.
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__final_cash_gap_reconciliation_usd %}

@@ -17,11 +17,13 @@ if Variable.get("is_prod", "false") != "true":  # dev env
     os.environ["DBT_PROJECT_DIR"] = DBT_HOME
     os.environ["DBT_PROFILES_DIR"] = "/usr/local/deel_user_files"
     os.environ["DBT_TARGET_PATH"] = "/tmp/dbt_target"
+    os.environ["DBT_LOG_PATH"] = "/tmp/dbt_log"
 else:
     DBT_HOME = Variable.get("dbt_home")
     os.environ["DBT_PROJECT_DIR"] = DBT_HOME
     os.environ["DBT_PROFILES_DIR"] = DBT_HOME
     os.environ["DBT_TARGET_PATH"] = "/tmp/dbt_target"
+    os.environ["DBT_LOG_PATH"] = "/tmp/dbt_log"
 
 
 class EnvVarPlugin(AirflowPlugin):

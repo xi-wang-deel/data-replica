@@ -432,6 +432,7 @@ final as (
         base_organization.first_equity_at,
         eeo.created_at as org_equity_enabled_at, -- enabling is only necessary for eor employees
         base_organization.insights_enabled_at, --null if insights were enabled before 2024 Feb 28
+        base_organization.default_insights_enabled_at,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,

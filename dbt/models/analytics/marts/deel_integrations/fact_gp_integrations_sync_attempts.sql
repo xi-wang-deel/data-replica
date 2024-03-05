@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_integrations',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 with gp as (

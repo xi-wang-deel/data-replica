@@ -215,6 +215,14 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_offboarding_payments_step__is_severance_confirmed") }}
 
+      - name: client_documents_sent_offline
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows__client_documents_sent_offline") }}
+
+      - name: employee_documents_sent_offline
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows__employee_documents_sent_offline") }}
+
       - name: request_step__confirmed_at
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__confirmed_at") }}

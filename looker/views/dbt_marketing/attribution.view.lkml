@@ -23,21 +23,21 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_medium} in ('article','free-company-profile','contributed-content','display','email-sequence','email','event-sponsored-ad','intent-data','native-ads','ooh','social','mm-content-synd','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','print-ad','sponsored-newsletter','sponsored-post','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
-  }
-
-  dimension: is_acceptable_source {
-    group_label: "UTM Parameters"
-    description: "Filter to check if source is one of mediums that are defined in campaign name generator"
-    type: yesno
-    sql: ${utm_source} in ('quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','sales_gmail','braze','zigzaghr','mtsprout','hrpraktijk','chronl','paperjam','thenextweb','clearbit','outbrain','taboola','yahoo-ads','ooh','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','infuse-media','sourceforge','madison-logic','demand-works','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','selecthub','techno-advice','prospectpath','bing','blind-ads','gated_assets','external_invoice','raconteur','20vc','thestartuppodcast','hemispheres','accountingtoday','build-raise-scale','caliberhr','caotrends','cashnut','ceotrends','cfotrends','cfobrew','cooupdate','dch','digitalworkplacetrends','eemagazine','employeeexperiencepro','entbusinessnews','enterprisewebpro','ere','failory','franchisemagazine','future-of-work-essentials','hitechedge','houcks','hrci','hrdive','hr-morning','hr-nz','hr-brew','hr-grapevine','hrm','hrpronews','hrreview','human-times','inside.com','insideoffice','internalcommspro','owler','paved','personnel-today','pitch-club','pitchwall','remoteworkingtrends','sifted','slidebean','smartbriefcfos','talentinsights','techround','trendsvc','entrepreneur','fintechnext','founderspass','hrcom','nedonboard','planetcompliance','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','partnership','hosted-deel-event','partner','in-app','self-signup','slack') ;;
+    sql: ${utm_medium} in ('free-company-profile','free-newsletter','contributed-content','email-sequence','email','intent-data','ooh','social','pdf','course','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community','article','ctv','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post','int-content-synd','int-display','int-email','int-event','int-lead-buy','int-partner','int-social','int-sponsored-newsletter','int-webinar','int-website') ;;
   }
 
   dimension: is_paid_medium {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
     type: yesno
-    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') ;;
+    sql: ${utm_medium} in ('article','ctv','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') ;;
+  }
+
+  dimension: is_intl_mkt_medium {
+    group_label: "UTM Parameters"
+    description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
+    type: yesno
+    sql: left(${utm_medium}, 4) = 'int-';;
   }
 
   dimension: is_content_cost_reported_paid_medium_source {
@@ -321,6 +321,13 @@ view: attribution {
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
     sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
+  }
+
+  dimension: is_mkt_generated_new_opp {
+    group_label: "Opportunity Details"
+    description: "True if Opp Type is New Business and Qualifying Source is either Marketing Direct or Influenced."
+    type: yesno
+    sql: ${opportunity_type} in ('New Business', 'PAYGO - New Business') and ${qualifying_source_category} in ('Inbound Marketing Direct', 'Inbound Marketing Influenced') ;;
   }
 
 #salesforce_campaigns{

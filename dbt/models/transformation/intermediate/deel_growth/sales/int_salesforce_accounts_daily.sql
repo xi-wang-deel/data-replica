@@ -1,3 +1,5 @@
+-- int_salesforce_accounts_daily.sql
+
 {{ config(
     schema = 'marketing',
     tags = ['salesforce'],
@@ -24,6 +26,7 @@ final as (
         a.id as account_id,
         a.owner_id as account_owner_id,
         a.onboarding_manager_account_owner_c as account_onboarding_manager_id,
+        a.user_c as account_csm_id,
         dpm.organization_id,
         a.stage_c as stage,
         a.partner_lead_source_c as partner_ref_code,

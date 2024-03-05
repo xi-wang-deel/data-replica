@@ -18,6 +18,7 @@ with final as (
         cu.contractor_id,
         ct.merchant_id,
         ct.terminal_id,
+        ct.card_issuer_id,
 
         -- Strings
         ct.transaction_currency,

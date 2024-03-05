@@ -1,7 +1,8 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 from deel_custom_packages.utils.airflow_utils import exe_cmd
 from deel_custom_packages.utils.slack_utils import slack_alert, slack_dbt_error
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -52,7 +53,9 @@ def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
         csv_file_name = f"{table_name}"
 
     # max file size = 100 MB
+    raw_db = "RAW" if Variable.get("is_prod") == "true" else "DEV_RAW"
     unload_sql = f"""
+        USE SCHEMA {raw_db}.API;
         COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
         from {outbound_integrations_db}.dbt_s3_unload.{table_name}
         FILE_FORMAT = (FORMAT_NAME ='csv_pipe_separated' )
@@ -94,12 +97,19 @@ with DAG(
             on_failure_callback=slack_dbt_error,
         )
 
-        unload_to_s3 = SnowflakeOperator(
+        # unload_to_s3 = SnowflakeOperator(
+        #     task_id=f"unload_{table}_to_s3",
+        #     sql=f"{{{{ti.xcom_pull('{extract_task_id}')}}}}",
+        #     snowflake_conn_id="snowflake_load_conn",
+        #     database="RAW" if Variable.get("is_prod") == "true" else "DEV_RAW",
+        #     schema="API",
+        #     execution_timeout=timedelta(minutes=60),
+        # )
+
+        unload_to_s3 = CustomSnowflakeOperator(
             task_id=f"unload_{table}_to_s3",
-            sql=f"{{{{ti.xcom_pull('{extract_task_id}')}}}}",
-            snowflake_conn_id="snowflake_load_conn",
-            database="RAW" if Variable.get("is_prod") == "true" else "DEV_RAW",
-            schema="API",
+            script_type="xcom",
+            sql=extract_task_id,
             execution_timeout=timedelta(minutes=60),
         )
 

@@ -281,6 +281,11 @@ Salesforce Account ID associated with the GS company
 Total number of employees associated with the GS company
 {% enddocs %}
 
+{% docs stg_gainsight_deel__company__gs_onboarding_stage %}
+Stage field from gainsight to denote whether an organization is in onboarding, or onboarding is complete. Note: differs 
+from stage_c in Salesforce
+{% enddocs %}
+
 {% docs stg_gainsight_deel__company__organization_name %}
 Name of the organization in GS
 {% enddocs %}

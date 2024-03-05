@@ -1216,9 +1216,13 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__method_chain_id") }}
 
-      - name: assignee_user_id
+      - name: treasury_id
         description: |
-          {{ doc("stg_deel_payments_admin__payment_request_parts__assignee_user_id") }}
+          {{ doc("int_payment_requests__treasury_id") }}
+
+      - name: assignee_per_country_user_id
+        description: |
+          {{ doc("int_payment_requests__assignee_per_country_user_id") }}
 
       - name: manual_psp
         description: |
@@ -1411,10 +1415,6 @@ models:
       - name: debtor_details
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__debtor_details") }}
-
-      - name: treasury_id
-        description: |
-          {{ doc("int_payment_requests__treasury_id") }}
 
       - name: debit_confirmed_at
         description: |

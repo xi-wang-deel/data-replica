@@ -181,17 +181,41 @@ view: +fintech__margin_payin {
     value_format_name: million_thousand_value_format
     sql: ${shield_revenue};;
   }
-  measure: sum_total_cashin {
+  measure: sum_tms_cashin {
     type:  sum
     group_label: "Local Currency Sum"
     value_format_name: million_thousand_value_format
-    sql: ${total_cashin};;
+    sql: ${tms_cashin};;
   }
-  measure: sum_total_fees {
+  measure: sum_tms_fees {
     type:  sum
     group_label: "Local Currency Sum"
     value_format_name: million_thousand_value_format
-    sql: ${total_fees};;
+    sql: ${tms_fees};;
+  }
+  measure: sum_payment_from_client_balance {
+    type: sum
+    group_label: "Local Currency Sum"
+    value_format_name: currency_value_format
+    sql: ${payment_from_client_balance_usd};;
+  }
+  measure: sum_overpayment_from_client_balance {
+    type:  sum
+    group_label: "Local Currency Sum"
+    value_format_name: currency_value_format
+    sql: ${overpayment_from_client_balance};;
+  }
+  measure: sum_fee_credit_applied {
+    type:  sum
+    group_label: "Local Currency Sum"
+    value_format_name: currency_value_format
+    sql: ${fee_credit_applied};;
+  }
+  measure: sum_net_payment_amount {
+    type:  sum
+    group_label: "Local Currency Sum"
+    value_format_name: currency_value_format
+    sql: ${net_payment_amount};;
   }
   measure: pct_fintech_margin {
     type:  number
@@ -270,24 +294,47 @@ view: +fintech__margin_payin {
     value_format_name: currency_value_format
     sql: ${fintech_fx_shield_revenue_usd};;
   }
-
   measure: sum_shield_revenue_usd {
     type:  sum
     group_label: "USD Sum"
     value_format_name: currency_value_format
     sql: ${shield_revenue_usd};;
   }
-  measure: sum_total_cashin_usd {
+  measure: sum_tms_cashin_usd {
     type:  sum
         group_label: "USD Sum"
     value_format_name: currency_value_format
-    sql: ${total_cashin_usd};;
+    sql: ${tms_cashin_usd};;
   }
-  measure: sum_total_fees_usd {
+  measure: sum_tms_fees_usd {
     type:  sum
     group_label: "USD Sum"
     value_format_name: currency_value_format
-    sql: ${total_fees_usd};;
+    sql: ${tms_fees_usd};;
+  }
+  measure: sum_payment_from_client_balance_usd {
+    type: sum
+    group_label: "USD Sum"
+    value_format_name: currency_value_format
+    sql: ${payment_from_client_balance_usd};;
+  }
+  measure: sum_overpayment_from_client_balance_usd {
+    type:  sum
+    group_label: "USD Sum"
+    value_format_name: currency_value_format
+    sql: ${overpayment_from_client_balance_usd};;
+  }
+  measure: sum_fee_credit_applied_usd {
+    type:  sum
+    group_label: "USD Sum"
+    value_format_name: currency_value_format
+    sql: ${fee_credit_applied_usd};;
+  }
+  measure: sum_net_payment_amount_usd {
+    type:  sum
+    group_label: "USD Sum"
+    value_format_name: currency_value_format
+    sql: ${net_payment_amount_usd};;
   }
   measure: pct_fintech_margin_usd {
     type:  number

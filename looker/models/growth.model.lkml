@@ -227,7 +227,7 @@ explore: salesforce_prospects {
     view_label: "Users: Prospect SDR Owner"
     from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.prospect_sdr_owner} = ${prospect_sdr_owner.user_id} ;;
+    sql_on: ${salesforce_prospects.prospect_sdr_owner_id} = ${prospect_sdr_owner.user_id} ;;
   }
 
   join: prospect_owner_geo {

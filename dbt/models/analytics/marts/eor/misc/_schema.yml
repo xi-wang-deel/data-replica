@@ -55,6 +55,26 @@ models:
         description: |
           {{ doc("eor_overlapping_contracts__second_contract_oid") }}
 
+      - name: first_contract_country
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_country") }}
+
+      - name: second_contract_country
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_country") }}
+
+      - name: first_contract_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_hrx_owners") }}
+
+      - name: second_contract_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_hrx_owners") }}
+
+      - name: all_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__all_hrx_owners") }}
+
       - name: days_to_resolution
         description: |
           {{ doc("eor_overlapping_contracts__days_to_resolution") }}
@@ -199,6 +219,113 @@ models:
       - name: contract_first_created_after_report_at
         description: |
           {{ doc("eor_incorrect_quote_validation_reports__contract_first_created_after_report_at") }}
+
+  - name: eor_quote_validation_logs
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Contains logs of AI checks for Job Title and Job Scope during EOR contract creation
+
+    columns:
+
+      - name: eor_quote_validation_log_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__eor_quote_validation_log_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: client_organization_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_organization_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_profile_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__eor_contract_id") }}
+
+      - name: client_legal_entity_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_legal_entity_name") }}
+
+      - name: client_organization_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__client_organization_name") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__employee_name") }}
+
+      - name: eor_name
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__eor_name") }}
+
+      - name: is_ai_validation_task_1_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_1_passed") }}
+
+      - name: is_ai_validation_task_2_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_2_passed") }}
+
+      - name: is_ai_validation_task_38_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_38_passed") }}
+
+      - name: is_ai_validation_task_3_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_3_passed") }}
+
+      - name: is_ai_validation_task_4_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_4_passed") }}
+
+      - name: is_ai_validation_task_5_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_5_passed") }}
+
+      - name: is_expired
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__is_expired") }}
+
+      - name: is_static_validation_task_scope_contains_names_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_static_validation_task_scope_contains_names_passed") }}
+
+      - name: is_static_validation_task_scope_too_short_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_static_validation_task_scope_too_short_passed") }}
+
+      - name: is_static_validation_task_title_contains_employee_name_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_static_validation_task_title_contains_employee_name_passed") }}
+
+      - name: is_validation_passed
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__is_validation_passed") }}
+
+      - name: job_scope
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__job_scope") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__job_title") }}
+
+      - name: logs
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__logs") }}
+
+      - name: expires_at
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__expires_at") }}
+
+
 
 
 

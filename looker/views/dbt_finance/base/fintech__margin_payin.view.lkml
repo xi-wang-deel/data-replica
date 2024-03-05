@@ -341,32 +341,88 @@ view: fintech__margin_payin {
     description: "fintech revenue reconciliation, in USD"
   }
 
-  dimension: total_fees {
+  dimension: tms_fees {
     type: number
     group_label: " Local Currency"
-    sql: ${TABLE}.total_fees ;;
+    sql: ${TABLE}.tms_fees ;;
     description: "Total Fintech cost charged by Provider for processing the payment"
   }
 
-  dimension: total_fees_usd {
+  dimension: tms_fees_usd {
     type: number
     group_label: " USD"
-    sql: ${TABLE}.total_fees_usd ;;
+    sql: ${TABLE}.tms_fees_usd ;;
     description: "Total Fintech cost charged by Provider for processing the payment, in USD"
   }
 
-  dimension: total_cashin {
+  dimension: tms_cashin {
     type: number
     group_label: " Local Currency"
-    sql: ${TABLE}.total_cashin ;;
+    sql: ${TABLE}.tms_cashin ;;
     description: "sum of money received in Deel bank accounts following client payment of the invoice in question"
   }
 
-  dimension: total_cashin_usd {
+  dimension: tms_cashin_usd {
     type: number
     group_label: " USD"
-    sql: ${TABLE}.total_cashin_usd ;;
+    sql: ${TABLE}.tms_cashin_usd ;;
     description: "sum of money received in Deel bank accounts following client payment of the invoice in question, in USD"
+  }
+
+  dimension: payment_from_client_balance {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.payment_from_client_balance ;;
+    description: "Invoice payment amount from client balance type in ('PAYMENT')"
+  }
+
+  dimension: payment_from_client_balance_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.payment_from_client_balance_usd ;;
+    description: "payment_from_client_balance_usd in usd"
+  }
+
+  dimension: overpayment_from_client_balance {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.overpayment_from_client_balance ;;
+    description: "Invoice payment amount from client balance type in ('OVERPAYMENT')"
+  }
+
+  dimension: overpayment_from_client_balance_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.overpayment_from_client_balance_usd ;;
+    description: "overpayment_from_client_balance in usd"
+  }
+
+  dimension: fee_credit_applied {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.overpayment_from_client_balance ;;
+    description: "Credit amount applied to the invoice"
+  }
+
+  dimension: fee_credit_applied_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.overpayment_from_client_balance_usd ;;
+    description: "fee_credit_applied in usd"
+  }
+
+  dimension: net_payment_amount {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.net_payment_amount ;;
+    description: "Net amount the client paid: payment_amount + payment_from_client_balance + overpayment_from_client_balance_usd - fee_credit_applied_usd  "
+  }
+
+  dimension: net_payment_amount_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.net_payment_amount_usd ;;
+    description: "net_payment_amount_usd in usd "
   }
 
   dimension: fintech_margin {

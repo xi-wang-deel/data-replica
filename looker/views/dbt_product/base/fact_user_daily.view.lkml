@@ -70,9 +70,9 @@ view: fact_user_daily {
     description: "a flag that indicates whether the user signed in within the last 90 days relative to the spine date"
   }
 
-  dimension: is_7_day_trusted_user_device {
+  dimension: is_trusted_user_device {
     type: yesno
-    sql: ${TABLE}.is_7_day_trusted_user_device ;;
+    sql: ${TABLE}.is_trusted_user_device ;;
     description: "a flag that indicates whether the user had a trusted device within the last 7 days relative to the spine date"
   }
 

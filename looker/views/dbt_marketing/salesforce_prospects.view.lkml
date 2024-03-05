@@ -21,10 +21,10 @@ view: salesforce_prospects {
     sql: ${TABLE}."PROSPECT_FRONTIER_SCORE" ;;
   }
 
-  dimension: prospect_sdr_owner {
+  dimension: prospect_sdr_owner_id {
     group_label: "Company Details"
     type: string
-    sql: ${TABLE}."PROSPECT_SDR_OWNER" ;;
+    sql: ${TABLE}."PROSPECT_SDR_OWNER_ID" ;;
   }
 
   dimension: prospect_company_size_segment {

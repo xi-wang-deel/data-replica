@@ -14,7 +14,6 @@ with payment_request_parts as (
         external_id,
         method_uuid,
         method_chain_id,
-        assignee_user_id,
         automation_status,
         automation_result_message,
         automation_result_name,
@@ -73,6 +72,14 @@ deel_employment_payout_package as (
         payout_package_id,
         payroll_event_id
     from {{ ref('stg_deel_employment__payout_packages') }}
+),
+
+most_recent_assignee_per_country_from_assignment_rules as (
+    select
+        country,
+        max_by(assignee_user_id, created_at) as assignee_per_country_user_id
+    from {{ ref('stg_deel_payments_admin__assignment_rules') }}
+    group by all
 )
 
 select
@@ -87,9 +94,9 @@ select
     prs.payout_package_id,
     prp.method_uuid,
     prp.method_chain_id,
-    prp.assignee_user_id,
     epp.payroll_event_id,
     prp.treasury_id,
+    apc.assignee_per_country_user_id,
 
     -- Strings
     prs.manual_psp,
@@ -165,3 +172,5 @@ from {{ ref('base_deel_payments_admin__payment_requests') }} as prs
         on prs.request_id = prr.payment_request_id
     left join deel_employment_payout_package as epp
         on pp.reference = epp.payout_package_id
+    left join most_recent_assignee_per_country_from_assignment_rules as apc
+        on prs.employment_country = apc.country

@@ -16,6 +16,10 @@ The user that is assigned to the case, null if not assigned. Reference to ops_wo
 The source entity for which this task was created
 {% enddocs %}
 
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__created_by_user_id %}
+Reference to the Ops User that created the task. Only applies to EOR_EXPENSES
+{% enddocs %}
+
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__name %}
 Task name
 {% enddocs %}
@@ -28,6 +32,22 @@ Task description, kind of the same as Jira ticket description
 Task status
 {% enddocs %}
 
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__country %}
+Country code
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__redirect_to_url %}
+Redirect URL to redirect the user to
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__sla_time_seconds_historic %}
+SLA time in seconds at the moment of creating the task
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__high_priority %}
+It is only informed when a task is marked as high priority, so that tasks appear at the top of the list to be completed faster. When the priority is removed, the value goes back to 0. It gives the order in which they appear in the list (higher value first)
+{% enddocs %}
+
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__created_at %}
 Timestamp when the task was created
 {% enddocs %}
@@ -38,6 +58,10 @@ Timestamp when the task is due
 
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__updated_at %}
 Timestamp when the task was updated
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__completed_at %}
+Timestamp when the task was marked as completed
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__ops_workbench_tasks___fivetran_synced %}

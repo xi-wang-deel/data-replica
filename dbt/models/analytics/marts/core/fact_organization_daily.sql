@@ -162,40 +162,39 @@ final as ( -- join all activity tables to the data spine
         -- boolean check
         rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active,
 
+
         -- deel hr
+        deel_hr.count_custom_data_reports,
+        deel_hr.count_custom_fields,
+        deel_hr.count_dashboards,
+        deel_hr.count_direct_employees,
+        deel_hr.count_direct_employees_logged_in,
+        deel_hr.count_direct_employees_offboarded,
+        deel_hr.count_direct_employees_onboarded,
+        deel_hr.count_mass_edits,
+        deel_hr.count_number_of_workers_mass_edited,
+        deel_hr.count_org_chart,
+        deel_hr.count_time_offs,
+        deel_hr.count_workflows,
+
+        deel_hr.is_custom_data_reports_used_on_date,
+        deel_hr.is_custom_fields_used_on_date,
+        deel_hr.is_dashboards_used_on_date,
+        deel_hr.is_deel_hr_auto_enabled,
         deel_hr.is_deel_hr_enabled,
-        deel_hr.deel_hr_last_enabled_at,
-        deel_hr.is_deel_hr_churned,
-
-        deel_hr.employee_onboarding_count,
-        deel_hr.employee_active_count,
-        deel_hr.employee_offboarding_count,
-        deel_hr.direct_employees_logged_in_on_date_count,
-        deel_hr.org_chart_used_on_date_times,
-        deel_hr.direct_employees_onboarded_times,
-        deel_hr.dashboards_used_on_date_times,
-        deel_hr.custom_data_reports_used_on_date_times,
-        deel_hr.mass_edits_used_on_date_times,
-        deel_hr.time_offs_used_on_date_times,
-        deel_hr.workflow_used_on_date_times,
-        deel_hr.custom_fields_used_on_date_times,
-
+        deel_hr.is_deel_hr_feature_active_on_date,
+        deel_hr.is_hr_aha_active_on_date,
         deel_hr.is_hr_habit_active_on_date,
         deel_hr.is_hr_setup_active_on_date,
-        deel_hr.is_custom_fields_used_on_date,
-        deel_hr.is_workflow_used_on_date,
-        deel_hr.is_custom_data_reports_used_on_date,
-        deel_hr.is_dashboards_used_on_date,
-        deel_hr.are_direct_employees_logged_in_on_date,
-        deel_hr.are_direct_employees_onboarded_on_date,
-        deel_hr.is_time_offs_used_on_date,
-        deel_hr.is_org_deel_hr_activated,
-        deel_hr.is_org_chart_used_on_date,
         deel_hr.is_mass_edits_used_on_date,
+        deel_hr.is_org_chart_used_on_date,
+        deel_hr.is_time_offs_used_on_date,
+        deel_hr.is_workflow_used_on_date,
+        deel_hr.are_direct_employees_logged_in_on_date,
+        deel_hr.are_direct_employees_offboarded_on_date,
+        deel_hr.are_direct_employees_onboarded_on_date
 
-        deel_hr.is_deel_hr_feature_active_on_date
-    from
-        organization_spine_daily as dos
+    from organization_spine_daily as dos
         left join account_owner_by_org_by_day as aood
             on
                 dos.date::date = aood.partition_date::date

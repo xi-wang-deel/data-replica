@@ -58,6 +58,21 @@ view: contractor_withdrawals_fintech_margin {
     sql: CAST(${TABLE}."PAYMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: withdrawal_created_at {
+    type: time
+    description: "Date of withdrawal, as per platfrom"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."WITHDRAWAL_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: withdrawal_paid {
     type: time
     description: "Date of withdrawal being paid out, as per platfrom. It is null for Deel Card"
@@ -132,6 +147,20 @@ view: contractor_withdrawals_fintech_margin {
     type: number
     description: "Cash reconciliation of Fintech Margin vs. change in Deel balances (Contractor's balance and Deel bank account balance)"
     sql: ${TABLE}."FINAL_CASH_GAP_RECONCILIATION_USD" ;;
+  }
+
+  dimension: fintech_revenue_reconciliation_usd {
+    group_label: " USD"
+    type: number
+    description: "Revenue reconciliation calculation, initial_withdrawal_amount_usd - final_withdrawal_amount_usd - fintech_revenue_usd."
+    sql: ${TABLE}.fintech_revenue_reconciliation_usd ;;
+  }
+
+  dimension: fintech_revenue_cost_usd {
+    group_label: " USD"
+    type: number
+    description: "Cost reconciliation calculation, total_cashout_usd - final_withdrawal_amount_usd - fintech_cost_usd."
+    sql: ${TABLE}.fintech_cost_reconciliation_usd ;;
   }
 
   dimension: final_withdrawal_amount {

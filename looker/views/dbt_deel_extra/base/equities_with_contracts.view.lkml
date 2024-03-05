@@ -9,7 +9,7 @@ view: equities_with_contracts {
 
 ## Owner:'ISIN_PESCH' ;;
 ## Created date:11/17/23;;
-## Updated date:11/17/23;;
+## Updated date:04/03/24;;
 ## Description:'View for tracking equity metrics in contract granularity';;
 
 #}
@@ -68,6 +68,13 @@ view: equities_with_contracts {
     description: "Hashed ID for the contract, used on Deel Platform."
   }
 
+  dimension: client_profile_id {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.client_profile_id ;;
+    description: "Profile id of the users that are of type = 'client'"
+  }
+
   dimension: contract_type_group {
     type: string
     group_label: "Contract details"
@@ -96,6 +103,40 @@ view: equities_with_contracts {
     5. PEO"
   }
 
+
+  dimension: status {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.status ;;
+    description: "Current contract status. One of the following values:
+
+| status                            | definition                                       |
+|-----------------------------------|--------------------------------------------------|
+| new                               |                                                  |
+| under_review                      |                                                  |
+| waiting_for_employee_contract     |                                                  |
+| waiting_for_client_sign           |                                                  |
+| waiting_for_contractor_sign       |                                                  |
+| waiting_for_eor_sign              |                                                  |
+| waiting_for_employee_sign         |                                                  |
+| processing_payment                |                                                  |
+| awaiting_deposit_paymen           |                                                  |
+| in_progress                       |                                                  |
+| rejected                          |                                                  |
+| waiting_for_client_payment        |                                                  |
+| user_cancelled                    |                                                  |
+| cancelled                         |                                                  |
+| completed                         |                                                  |
+"
+  }
+
+  dimension: eor_employment_country {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.status ;;
+    description: "Country of employment"
+  }
+
   dimension: is_contract_active {
     type: yesno
     group_label: "Contract details"
@@ -107,7 +148,70 @@ view: equities_with_contracts {
     type: yesno
     group_label: "Contract details"
     sql: ${TABLE}.is_shielded ;;
-    description: ""
+    description: "Boolean showing whether this is a shielded ic contract"
+  }
+
+  dimension: effective_date {
+    type: date
+    group_label: "Contract details"
+    sql: ${TABLE}.effective_date ;;
+    description: "Date when contract becomes effective (start date)"
+  }
+
+  dimension_group: contractor_invited_at {
+    group_label: "Contract details"
+    sql: ${TABLE}.contractor_invited_at ;;
+    description: "Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+  }
+
+  dimension_group: client_invited_at {
+    group_label: "Contract details"
+    sql: ${TABLE}.client_invited_at ;;
+    description: "Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+  }
+
+  dimension_group: activated_at {
+    group_label: "Contract details"
+    sql: ${TABLE}.activated_at ;;
+    description: "Timestamp where the contract becomes active (activation logic is different for each contract type)"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+  }
+
+  dimension_group: deactivated_at {
+    group_label: "Contract details"
+    sql: ${TABLE}.deactivated_at ;;
+    description: "Timestamp where the contract becomes deactive (deactivation logic is different for each contract type)"
+    type: time
+    timeframes: [time, date, week, month, year, raw]
   }
 
 #}

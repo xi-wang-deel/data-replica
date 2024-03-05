@@ -16,3 +16,9 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+        tests:
+          - unique

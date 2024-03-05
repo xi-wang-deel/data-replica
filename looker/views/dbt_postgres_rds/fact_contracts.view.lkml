@@ -465,6 +465,20 @@ view: fact_contracts {
       description: "Withholding tax rate for the contract"
     }
 
+    dimension: hiring_objective {
+      group_label: "Contract Info"
+      type: string
+      sql: ${TABLE}."HIRING_OBJECTIVE" ;;
+      description: "Reason for hiring the given IC contract"
+    }
+
+    dimension: hiring_objective_details {
+      group_label: "Contract Info"
+      type: string
+      sql: ${TABLE}."HIRING_OBJECTIVE_DETAILS" ;;
+      description: "Extended details on the reason for hiring the given IC contract (nullable field)"
+    }
+
     dimension: invited_client_email {
       group_label: "Client"
       type: string
@@ -2023,30 +2037,6 @@ view: fact_contracts {
           {% endif %} ;;
     }
 
-    measure: count_i9_section_2_approved {
-      type: count
-      group_label: "I9 measures - US only"
-      filters: [is_i9_section_2_approved: "Yes"]
-    }
-
-    measure: count_i9_section_2_not_approved {
-      type: count
-      group_label: "I9 measures - US only"
-      filters: [is_i9_section_2_approved: "No", contract_type: "employee, global_payroll"]
-    }
-
-    measure: count_i9_section_2_not_approved_deadline_missed {
-      type: count
-      group_label: "I9 measures - US only"
-      filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "Yes"]
-    }
-
-    measure: count_i9_section_2_not_approved_deadline_in_3_days {
-      type: count
-      group_label: "I9 measures - US only"
-      filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
-    }
-
     ###############
     # MEASURES
     ###############
@@ -2243,5 +2233,29 @@ view: fact_contracts {
       drill_fields: [detail*]
       filters: [is_eligible_for_advance: "yes"]
       description: "The number of contractors eligible for deel advance"
+    }
+
+    measure: count_i9_section_2_approved {
+      type: count
+      group_label: "I9 measures - US only"
+      filters: [is_i9_section_2_approved: "Yes"]
+    }
+
+    measure: count_i9_section_2_not_approved {
+      type: count
+      group_label: "I9 measures - US only"
+      filters: [is_i9_section_2_approved: "No", contract_type: "employee, global_payroll"]
+    }
+
+    measure: count_i9_section_2_not_approved_deadline_missed {
+      type: count
+      group_label: "I9 measures - US only"
+      filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "Yes"]
+    }
+
+    measure: count_i9_section_2_not_approved_deadline_in_3_days {
+      type: count
+      group_label: "I9 measures - US only"
+      filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
     }
   }

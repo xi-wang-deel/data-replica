@@ -12,8 +12,10 @@ with final as (
         -- IDs
         task_id,
         source_id,
+        task_configuration_id,
         assignee_user_id,
         requester_profile_id,
+        created_by_user_id,
 
         -- Strings
         admin_link,
@@ -22,17 +24,22 @@ with final as (
         source_type,
         status,
         assignee_email,
+        country,
+        redirect_to_url,
 
         -- Numerics
         time_in_escalated_minutes,
         time_on_hold_minutes,
         sla_time_seconds,
+        sla_time_seconds_historic,
+        high_priority,
 
         -- Dates
 
         -- Timestamps
         created_at,
         due_at,
+        updated_at,
         completed_at,
         moved_in_progress_at,
         moved_to_do_at,

@@ -2145,6 +2145,93 @@ Previous value before amendment
 Name of current statuse as seen on the Admin Platform
 {% enddocs %}
 
+# Benefit Enrollment History
+
+{% docs fact_ba_benefit_enrollment_history__ba_benefit_provider_id %}
+Benefit Provider ID
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__ba_contract_benefit_id %}
+ID of the specific benefit
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__contract_id %}
+Contract ID
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__contract_oid %}
+Contract OID
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__benefit_provider_name %}
+Benefit Provider Name
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__benefit_type %}
+Type of benefit
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__contract_type %}
+Type of contract
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__country %}
+Country of contract
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__currency %}
+Currency of contract
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__employee_period_contribution %}
+Total contribution by employee + client for the period. 
+Note: The column name is a misnomer, as this includes both employee and client contributions. 
+Column name is kept as "employee" to remain consistent with existing Benefits data on Prod.
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__month %}
+Month of the data snapshot
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__premium_percent %}
+Percentage of premium that Deel keeps as revenue
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__revenue_share_amount %}
+Deel's revenue share, calculated as total_period_contribution * premium_percent
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__revenue_share_amount_usd %}
+Deel's revenue share converted to USD, calculated as calculated as total_period_contribution_usd * premium_percent
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__status %}
+Benefit enrollment status. Logic is slightly modified from other benefits data in order to account for snapshot behavior
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__total_period_contribution %}
+Total contribution by employee + client for the period. This is the actual amount expected to be paid by the 
+employee + client in the currency of the contract
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__total_period_contribution_usd %}
+total_period_contribution converted to USD
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__unique_key %}
+Unique key for the specific Benefit on the specific Month
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__contract_end_at %}
+End date of the contract
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__estimated_enrolled_at %}
+Estimated enrollment date of the benefit. 
+Obtained by getting the datetime of the first snapshot in which the benefit was enrolled.
+{% enddocs %}
+
+=======
 # EOR Overlapping Contracts 
 
 {% docs eor_overlapping_contracts__employee_profile_id %}
@@ -2248,7 +2335,27 @@ Earliest end date between the contracts
 {% enddocs %}
 
 {% docs eor_overlapping_contracts__soonest_termination_requested_at %}
-Earliest ermination request date between the contracts
+Earliest termination request date between the contracts
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_country %}
+Contract country of the first overlapping contract
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_country %}
+Contract country of the second overlapping contract
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_hrx_owners %}
+HRX Country owners of the first contract country
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_hrx_owners %}
+HRX Country owners of the second contract country
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__all_hrx_owners %}
+All HRX Country owners of both contracts consolidated
 {% enddocs %}
 
 
@@ -2278,4 +2385,57 @@ that was being created.
 
 {% docs eor_incorrect_quote_validation_reports__contract_first_created_after_report_at %}
 Contract creation timestamp of the first contract created by client after submitting the incorrect quote validation report.
+{% enddocs %}
+
+# EOR Quote Validation Logs
+
+
+{% docs eor_quote_validation_logs__is_ai_validation_task_1_passed %}
+Indicates if AI Validation Task with ID 1 passed. 
+This tests if any possible name of company, investors, or partners is mentioned in the Job Scope.
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_ai_validation_task_2_passed %}
+Indicates if AI Validation Task with ID 2 passed. 
+This tests if the Job Scope is a correct and relevant job description for the Job Title.
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_ai_validation_task_38_passed %}
+Indicates if AI Validation Task with ID 38 passed.
+This tests if the Job Scope contains the company acronym.
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_ai_validation_task_3_passed %}
+Indicates if AI Validation Task with ID 3 passed.
+This tests if the Job Scope contains the following: 
+- Seperate lists of requirements and responsibilities
+- Motivation points
+- Employee's education/qualifications/abilities
+- How to treat others or the style in which to communicate with them
+- Numerical KPIs
+- Words: you, they, we
+- Company general information such as company description or goals of the company
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_ai_validation_task_4_passed %}
+Indicates if AI Validation Task with ID 4 passed.
+This tests if the Job Scope is too general/generic.
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_ai_validation_task_5_passed %}
+Indicates if AI Validation Task with ID 5 passed.
+This tests if the Job Scope contains any specific information on the following: 
+Salary, work schedule, specific travel dates, information on budgeting, or information on holidays
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_static_validation_task_scope_contains_names_passed %}
+Indicates if Static Validation Task checking if the job scope contains names passed
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_static_validation_task_scope_too_short_passed %}
+Indicates if Static Validation Task checking if the job scope is too short passed
+{% enddocs %}
+
+{% docs eor_quote_validation_logs__is_static_validation_task_title_contains_employee_name_passed %}
+Indicates if Static Validation Task checking if the job title contains the employee's name passed
 {% enddocs %}

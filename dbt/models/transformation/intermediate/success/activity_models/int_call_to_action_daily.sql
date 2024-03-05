@@ -1,0 +1,58 @@
+-- int_call_to_action_daily.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'success',
+    tags = ['daily']
+  )
+}}
+
+with date_base as ( -- import date values for date spine
+    select
+        date,
+        is_month_last_day_or_now
+    from {{ ref('dim_date') }}
+    where date <= current_date
+),
+
+gainsight_call_to_action as ( -- import call to action data with start and end dates to build activity model over time
+    select
+        cta_id,
+        organization_id,
+        sf_owner_id,
+        owner_email,
+        created_date,
+        original_due_date,
+        due_date,
+        closed_date,
+        coalesce(closed_date, dateadd(day, 1, current_date)) as closed_date_offset
+    from {{ ref('int_gainsight_call_to_action') }}
+),
+
+final as ( -- use spine to build table with a day for every day between when a CTA was created and closed - this can be used to see a CTA funnel over time
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'cta.cta_id']) }} as unique_key,
+        d.date,
+        d.is_month_last_day_or_now,
+        cta.cta_id,
+        cta.organization_id,
+        cta.sf_owner_id,
+        cta.owner_email,
+        d.date = cta.created_date as is_created,
+        d.date < cta.closed_date_offset as is_open,
+        d.date = cta.due_date and d.date != cta.closed_date_offset as is_due,
+        d.date > cta.due_date and d.date != cta.closed_date_offset as is_overdue,
+        d.date = cta.closed_date as is_closed,
+        cta.created_date,
+        cta.original_due_date,
+        cta.due_date,
+        cta.closed_date
+    from
+        date_base as d
+        inner join gainsight_call_to_action as cta
+            on d.date between cta.created_date and coalesce(cta.closed_date, current_date) -- for CTAs incomplete, we need to coalesce
+)
+
+select *
+from final

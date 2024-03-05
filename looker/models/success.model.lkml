@@ -236,6 +236,23 @@ explore: gainsight_activity_timeline {
   }
 }
 
+explore: cs_activity_monthly {
+  label: "[IN DEVELOPMENT] CS Activity Monthly"
+  view_label: "CS Activity Monthly"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${cs_activity_monthly.organization_id} = ${dim_organization.organization_id}::text ;;
+  }
+  join: dim_salesforce_user {
+    view_label: "Salesforce Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_activity_monthly.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
+  }
+}
+
 explore: rpt_net_revenue_retention_agg {
   label: "Net Revenue Retention (TESTING)"
   view_label: "Net Revenue Retention"
