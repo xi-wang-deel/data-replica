@@ -20,7 +20,7 @@ default_args = {
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
     "params": {
-        "date_from": pendulum.today(tz="UTC").subtract(days=30).strftime("%Y-%m-%d"),
+        "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
     },
     "max_active_tasks": 1,

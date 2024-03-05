@@ -101,14 +101,14 @@ class GainsightApiOperator(BaseOperator):
         result_json = []
         column_list = set()
         while not last_page:
-            print(self.payload)
+            # print(self.payload)
             r = self._get_export().json()
-            print(r)
+            # print(r)
             last_page = False if "nextPageNum" in r else True
             self.payload["pageNumber"] = r.get("nextPageNum")
             if r.get("data"):
                 result_json = result_json + r.get("data")
                 column_list = self._make_headers(column_list, r.get("data"))
-            print(r.get("nextPageNum"))
+            # print(r.get("nextPageNum"))
         column_list, result_json = self._update_column_names(result_json, column_list)
         return {"headers": column_list, "rows": result_json}
