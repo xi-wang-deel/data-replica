@@ -79,6 +79,13 @@ view: golden_deel {
     description: "CSM name"
   }
 
+  dimension: is_organization_churned {
+    type: yesno
+    group_label: "Organization details"
+    sql: ${TABLE}.is_organization_churned ;;
+    description: "Flag (T/F) is organization churned"
+  }
+
   dimension: workflows_usage_level {
     type: string
     group_label: "Feature: Workflows"
