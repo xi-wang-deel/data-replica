@@ -1,0 +1,88 @@
+from datetime import datetime, timedelta
+from airflow import DAG
+import pendulum
+# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+# from airflow.operators.bash import BashOperator
+
+from deel_custom_packages.operators.gainsight import GainsightApiOperator
+from deel_custom_packages.utils.slack_utils import slack_alert
+# from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from airflow.utils.task_group import TaskGroup
+from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
+
+
+default_args = {
+    "depends_on_past": False,
+    "start_date": datetime(2024, 3, 5),
+    "on_failure_callback": slack_alert,
+    "retries": 1,
+    "retry_delay": timedelta(minutes=1),
+    "params": {
+        "date_from": pendulum.today(tz="UTC").subtract(days=2).strftime("%Y-%m-%d"),
+        "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
+    },
+    "max_active_tasks": 1,
+}
+
+columns_dict = {
+    "task": [
+        "Gsid",
+        "ModifiedDate",
+    ],
+    "cta": [
+        "name",
+        "Comments",
+        "CompanyId",
+        "ModifiedDate",
+        "ModifiedById",
+    ],
+}
+with DAG(
+    dag_id="read_gainsight_api",
+    schedule_interval='@daily',
+    tags=["gainsight", "api", "dbt"],
+    default_args=default_args,
+    max_active_runs=1,
+    max_active_tasks=1,
+    description="Fetch gainsight data and create data models",
+    catchup=False,
+) as dag:
+
+    # create_schema = SnowflakeOperator(
+    #     task_id="create_schema",
+    #     dag=dag,
+    #     sql="ddl/create_schema.sql",
+    #     snowflake_conn_id="snowflake_load_conn",
+    # )
+
+    # transform = BashOperator(
+    #     dag=dag,
+    #     task_id="dbt_build",
+    #     bash_command=f"dbt --use-experimental-parser build -s tag:api_gainsight {DBT_CONFIG}",
+    #     on_failure_callback=send_dbt_failure_alert,
+    # )
+    groups = []
+    for endpoint in ["task", "cta"]:
+        with TaskGroup(group_id=endpoint, dag=dag) as tg:
+            extract = GainsightApiOperator(
+                task_id="fetch",
+                endpoint_type=endpoint,
+                columns_list=columns_dict[endpoint],
+                date_from="{{ params.date_from }}",
+                # date_to=default_args["params"]["date_to"],
+                date_to="{{ params.date_to }}",
+            )
+
+            # load = SnowflakeOperator(
+            #     task_id="stage",
+            #     snowflake_conn_id="snowflake_load_conn",
+            #     sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+            # )
+            load = CustomSnowflakeOperator(
+                task_id="stage",
+                script_type="xcom",
+                sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+            )
+
+            extract >> load
+            groups.append(tg)
