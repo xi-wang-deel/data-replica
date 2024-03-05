@@ -133,7 +133,7 @@ view: equities_with_contracts {
   dimension: eor_employment_country {
     type: string
     group_label: "Contract details"
-    sql: ${TABLE}.status ;;
+    sql: ${TABLE}.eor_employment_country ;;
     description: "Country of employment"
   }
 
