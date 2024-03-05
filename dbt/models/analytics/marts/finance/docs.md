@@ -67,7 +67,7 @@ Gives more granularity to the invoice_status, it uses the fintech_cost_reconcili
 {% enddocs %}
 
 {% docs fintech_margin_payin__fintech_invoice_payment_sub_status %}
-Breakdown for the fintech_invoice_payment_status, it categorizes patterns in the fintech_cost_reconciliation
+Breakdown for the fintech_invoice_payment_status, it categorizes patterns in the fintech_cost_reconciliation_usd
 It's divided in levels (3.1, 3.1.1) to enable a better clusterization of the fintech_invoice_payment_status  
 {% enddocs %}
 
@@ -197,6 +197,14 @@ sum of money received in Deel bank accounts following client payment of the invo
 
 {% docs fintech_margin_payin__tms_cashin_usd %}
 sum of money received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_payin__outstanding_balance_payment %}
+Outstanding amount to be paid in the next invoice 
+{% enddocs %}
+
+{% docs fintech_margin_payin__outstanding_balance_payment_usd %}
+Outstanding amount in usd
 {% enddocs %}
 
 {% docs fintech_margin_payin__payment_from_client_balance %}
@@ -604,6 +612,10 @@ boolean to check if transaction is paired with margin model
 
 {% docs contractor_balances__is_amount_consistent %}
 boolean to check if amount is consistent. For payout it compares with initial withdrawal amount from contractor_withdrawals_fintech_margin and for pay_in with invoice amount
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__is_deel_internal %}
+boolean to check if invoice organization_id is from deel (organization_id in (5230, 72564, 3536))
 {% enddocs %}
 
 {% docs contractor_balances__created_at %}

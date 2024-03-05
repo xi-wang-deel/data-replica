@@ -116,7 +116,11 @@ models:
 
         - name: transactions_fees
           description: |
-            {{ doc("treasury_fact_treasury_transactions__fee") }}   
+            {{ doc("treasury_fact_treasury_transactions__fee") }}
+
+        - name: transactions_fees_usd
+          description: |
+            {{ doc("int_reconciliation_invoices__transactions_fees_usd") }}            
 
         - name: transaction_amount
           description: |
@@ -129,6 +133,10 @@ models:
         - name: invoice_payment_amount
           description: |
             {{ doc("stg_deel_public__invoice__payment_amount") }}   
+
+        - name: invoice_payment_amount_usd
+          description: |
+            {{ doc("base_invoices__payment_amount_usd") }}               
 
         - name: reconciled_at
           description: |
