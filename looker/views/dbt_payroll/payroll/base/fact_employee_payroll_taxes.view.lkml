@@ -117,6 +117,24 @@ view: fact_employee_payroll_taxes {
     description: ""
   }
 
+  dimension: legal_entity_name {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "Legal entity name"
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "Organization id"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "Organization name"
+  }
+
   dimension_group: tax_created_at {
     type: time
     timeframes: [
@@ -173,6 +191,14 @@ view: fact_employee_payroll_taxes {
     value_format: "$#,##0.00"
     drill_fields: [detail*]
   }
+
+  measure: total_tax_amount_by_client {
+    type: sum
+    sql: ${tax_amount} ;;
+    value_format: "$#,##0.00"
+    drill_fields: [organization_id, organization_name, total_tax_amount_by_client]
+  }
+
 
 
 #}
