@@ -31,6 +31,41 @@ view: +fact_jira_sprints_history {
 
 #{
 
+  dimension: gm_status_beginning_sprint {
+    type: string
+    sql: case
+          when ${status_beginning_sprint} in ('Open', 'Not Started', 'Reopened') then 'To Do'
+          when ${status_beginning_sprint} in ('Blocked', 'QA Blocked') then 'Blocked'
+          when ${status_beginning_sprint} in ('In Progress', 'In  Progress', 'In discovery', 'In Design') then 'In Progress'
+          when ${status_beginning_sprint} = 'Resolved on Branch' then 'In Testing'
+          when ${status_beginning_sprint} in ('Resolved', 'In Review') then 'In Review'
+          when ${status_beginning_sprint} in ('Done', 'Closed') then 'Released'
+          else ${status_beginning_sprint}
+         end
+    ;;
+    group_label: "Mobility Metrics"
+    description: "What status was the issue at the beginning of the first day of the sprint for the mobility team"
+  }
+
+  dimension: gm_status_end_sprint {
+    type: string
+    sql: case
+          when ${status_end_sprint} in ('Open', 'Not Started', 'Reopened') then 'To Do'
+          when ${status_end_sprint} in ('Blocked', 'QA Blocked') then 'Blocked'
+          when ${status_end_sprint} in ('In Progress', 'In  Progress', 'In discovery', 'In Design') then 'In Progress'
+          when ${status_end_sprint} = 'Resolved on Branch' then 'In Testing'
+          when ${status_end_sprint} in ('Resolved', 'In Review') then 'In Review'
+          when ${status_end_sprint} in ('Done', 'Closed') then 'Released'
+          else ${status_end_sprint}
+         end
+    ;;
+    group_label: "Mobility Metrics"
+    description: "What status was the issue at the end of the last day of the sprint for the mobility team"
+  }
+
+
+
+
 #}
 
 ##################
@@ -173,6 +208,60 @@ view: +fact_jira_sprints_history {
       drill_fields: [sprint_detail*]
       description: " Closed vs Open Issues Rate"
     }
+
+
+##### Mobility Engineering Measures #####
+
+
+  measure: gm_number_of_issues_taken {
+    type: count_distinct
+    sql: case when ${gm_status_beginning_sprint} in ('To Do', 'Blocked', 'In Progress') then ${issue_id} end ;;
+    drill_fields: [sprint_detail*]
+    description: "Counts Jira Issues taken into the Sprint"
+    group_label: "Mobility Metrics"
+  }
+
+  measure: gm_number_of_issues_closed {
+    type: count_distinct
+    sql: case when ${gm_status_beginning_sprint} not in ('In Testing', 'In Review', 'Ready to Deploy', 'Released') and ${gm_status_end_sprint} in ('In Testing', 'In Review', 'Ready to Deploy', 'Released') then ${issue_id} end ;;
+    drill_fields: [sprint_detail*]
+    description: "Counts Jira Issues closed during the Sprint"
+    group_label: "Mobility Metrics"
+  }
+
+  measure: gm_number_of_points_taken {
+    type: sum
+    sql: case when ${gm_status_beginning_sprint} in ('To Do', 'Blocked', 'In Progress') then ${fact_jira_issues.story_points} end ;;
+    drill_fields: [sprint_detail*]
+    description: "Sum of pints taken into the Sprint"
+    group_label: "Mobility Metrics"
+  }
+
+  measure: gm_number_of_points_closed {
+    type: sum
+    sql: case when ${gm_status_beginning_sprint} not in ('In Testing', 'In Review', 'Ready to Deploy', 'Released') and ${gm_status_end_sprint} in ('In Testing', 'In Review', 'Ready to Deploy', 'Released') then ${fact_jira_issues.story_points} end ;;
+    drill_fields: [sprint_detail*]
+    description: "Sum of Points closed during the Sprint"
+    group_label: "Mobility Metrics"
+  }
+
+  measure: gm_closed_vs_open_ticket_rate {
+    type: number
+    value_format: "0.0%"
+    sql: div0(${gm_number_of_issues_closed}, ${gm_number_of_issues_taken}) ;;
+    drill_fields: [sprint_detail*]
+    description: "Closed vs Open Issues Rate"
+    group_label: "Mobility Metrics"
+  }
+
+  measure: gm_closed_vs_open_points_rate {
+    type: number
+    value_format: "0.0%"
+    sql: div0(${gm_number_of_points_closed}, ${gm_number_of_points_taken}) ;;
+    drill_fields: [sprint_detail*]
+    description: "Closed vs Open Points Rate"
+    group_label: "Mobility Metrics"
+  }
 
 #}
 }

@@ -109,18 +109,6 @@ view: fact_jira_sprint_issue_status_history {
     description: "Timestamp for sprint end"
   }
 
-  dimension: status_beginning_of_sprint {
-    type: string
-    sql: case when ${date_date} = ${fact_jira_sprints_history.sprint_start_date_date} then ${status_beginning_day} end;;
-    description: "Issue status at the beginning of the Sprint"
-  }
-
-  dimension: status_end_of_sprint {
-    type: string
-    sql: case when ${date_date} = ${fact_jira_sprints_history.sprint_end_date_date} then ${status_end_day} end;;
-    description: "Issue status at the end of the Sprint"
-  }
-
 #}
 
 ##################
