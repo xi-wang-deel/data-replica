@@ -75,9 +75,9 @@ eor_invoices as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
-        boolor_agg(hr.type = 'management_fee' or (hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'))) as has_management_line_item, -- boolean field to flag if invoice has line items related to mgmt fee. this is to avoid importing $0 records when there is no mgmt related line item.
+        boolor_agg(hr.type in ('management_fee', 'eor_one_off_management_fee') or (hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'))) as has_management_line_item, -- boolean field to flag if invoice has line items related to mgmt fee. this is to avoid importing $0 records when there is no mgmt related line item.
         boolor_agg(hr.type = 'local_collection_fee' and lower(hr.description) in ('local payment service')) as has_local_collection_line_item,
-        sum(iff(hr.type = 'management_fee', hr.total, 0))
+        sum(iff(hr.type in ('management_fee', 'eor_one_off_management_fee'), hr.total, 0))
         + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.total, 0)) as original_management_fee, -- DR-2140, DR-4426 off cycle revenues generating data in a dedicated revenue column
         sum(coalesce(hr.deel_commission, 0)) as adjustments,
         sum(
