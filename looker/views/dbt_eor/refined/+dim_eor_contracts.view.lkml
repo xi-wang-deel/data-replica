@@ -129,7 +129,7 @@ view: +dim_eor_contracts {
       contractor.email,
       contractor.phone_number,
       employee_profile_id,
-      eor.eor_type,
+      eor_type,
       organization.csm,
       organization.csm_email,
       organization.legal_company_name_clean,
@@ -674,7 +674,7 @@ view: +dim_eor_contracts {
   measure: count_deel {
     type: sum
     sql: CASE
-            WHEN ${eor.eor_type} ='deel' THEN 1
+            WHEN ${eor_type} ='deel' THEN 1
             ELSE 0
          END;;
     drill_fields: [detail*]
@@ -683,7 +683,7 @@ view: +dim_eor_contracts {
   measure: count_non_deel {
     type: sum
     sql: CASE
-            WHEN ${eor.eor_type} <> 'deel' THEN 1
+            WHEN ${eor_type} <> 'deel' THEN 1
             ELSE 0
          END;;
     drill_fields: [detail*]
@@ -1145,7 +1145,7 @@ view: +dim_eor_contracts {
     description: "Median time (parameter selection) from the time an employee signs up to when the EA is countersigned"
     label: "Median p50"
     group_label: "Time from employee signup to EA signed by both parties"
-    sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${employee_contract.client_signed_time})   ;;
+    sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${ea_client_reviewed_at_time})   ;;
     drill_fields: [detail*]
   }
 
@@ -1154,7 +1154,7 @@ view: +dim_eor_contracts {
     description: "Average time (parameter selection) from the time an employee signs up to when the EA is countersigned"
     label: "Average"
     group_label: "Time from employee signup to EA signed by both parties"
-    sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${employee_contract.client_signed_time})   ;;
+    sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${ea_client_reviewed_at_time})   ;;
     drill_fields: [detail*]
   }
 
@@ -1518,7 +1518,7 @@ view: +dim_eor_contracts {
   measure: count_additional_info_reviewed_mtd {
     type: sum
     sql: CASE WHEN
-          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_contract.additional_information_reviewed_at_raw})
+          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${additional_information_reviewed_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1527,7 +1527,7 @@ view: +dim_eor_contracts {
   measure: count_signed_by_employee_mtd {
     type: sum
     sql: CASE WHEN
-          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_contract.contractor_signed_raw})
+          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_sign_ea_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1536,7 +1536,7 @@ view: +dim_eor_contracts {
   measure: count_signed_by_deel_mtd {
     type: sum
     sql: CASE WHEN
-          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_contract.client_signed_raw})
+          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${client_sign_sow_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1545,8 +1545,8 @@ view: +dim_eor_contracts {
   measure: count_contract_started_mtd {
     type: sum
     sql: CASE WHEN
-          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
-          AND ${eor_contracts_base.actual_start_date} <= CURRENT_DATE
+          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${actual_start_raw}) AND ${is_fully_countersigned} = true
+          AND ${actual_start_date} <= CURRENT_DATE
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1555,8 +1555,8 @@ view: +dim_eor_contracts {
   measure: count_contract_start_in_future_mtd {
     type: sum
     sql: CASE WHEN
-          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
-          AND ${eor_contracts_base.actual_start_date} > CURRENT_DATE
+          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${actual_start_raw}) AND ${is_fully_countersigned} = true
+          AND ${actual_start_date} > CURRENT_DATE
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1566,7 +1566,7 @@ view: +dim_eor_contracts {
     type: sum
     sql: CASE WHEN
         iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', to_date(${contract_anticipated_or_realized_end_date_date}))
-        AND ${eor_contracts_base.is_fully_countersigned} = true
+        AND ${is_fully_countersigned} = true
         AND ${contract_anticipated_or_realized_end_date_date} <= CURRENT_DATE
     THEN 1 END ;;
     drill_fields: [detail_funnel*]
@@ -1577,7 +1577,7 @@ view: +dim_eor_contracts {
     type: sum
     sql: CASE WHEN
         iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', to_date(${contract_anticipated_or_realized_end_date_date}))
-        AND ${eor_contracts_base.is_fully_countersigned} = true
+        AND ${is_fully_countersigned} = true
         AND ${contract_anticipated_or_realized_end_date_date} > CURRENT_DATE
   THEN 1 END ;;
     drill_fields: [detail_funnel*]
@@ -1611,7 +1611,7 @@ view: +dim_eor_contracts {
 
   measure: count_additional_info_reviewed {
     type: sum
-    sql: case when ${employee_contract.additional_information_reviewed_at_raw} is not null then 1 end;;
+    sql: case when ${additional_information_reviewed_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "4) Count additional info reviewed"
     group_label: "EX - Funnel measures"
@@ -1619,7 +1619,7 @@ view: +dim_eor_contracts {
 
   measure: count_signed_by_employee {
     type: sum
-    sql: case when ${employee_contract.contractor_signed_raw} is not null then 1 end;;
+    sql: case when ${employee_sign_ea_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "5) Count signed by employee"
     group_label: "EX - Funnel measures"
@@ -1627,7 +1627,7 @@ view: +dim_eor_contracts {
 
   measure: count_signed_by_deel {
     type: sum
-    sql: case when ${employee_contract.client_signed_raw} is not null then 1 end;;
+    sql: case when ${deel_countersign_ea_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "6) Count signed by Deel"
     group_label: "EX - Funnel measures"

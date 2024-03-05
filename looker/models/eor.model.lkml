@@ -20,6 +20,8 @@ include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -560,6 +562,21 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${wav_agent_profile.profile_id} = ${work_authorization_verifications.agent_profile_id} ;;
+  }
+  join: salesforce_accounts {
+    from: salesforce_accounts
+    type: left_outer
+    fields: []
+    relationship: one_to_one
+    sql_on: ${salesforce_accounts.organization_id} = ${eor_contracts_base.organization_id} ;;
+  }
+  join: salesforce_opportunities {
+    from: salesforce_opportunities
+    view_label: "Salesforce Opportunities"
+    type: left_outer
+    fields: [opportunity_lead_source]
+    relationship: one_to_many
+    sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
 
 }
