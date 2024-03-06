@@ -762,6 +762,10 @@ models:
         description: |
           {{ doc("fact_payslips__days_till_expected_payslip_publishing") }}
 
+      - name: count_approver
+        description: |
+          {{ doc("fact_payslips__count_approver") }}
+
   - name: data_changes_management_logs
     description: |
       Data Owner: Joao Ducatti, Payroll Data

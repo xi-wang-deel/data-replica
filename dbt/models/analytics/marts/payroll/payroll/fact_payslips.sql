@@ -54,6 +54,7 @@ last_published as (
 payslip_approval as (
     select
         payslip_id,
+        count(distinct approver_user_id) as count_approver,
         min(iff(approver_user_id < 0, created_at, null)) as first_bot_approval_at,
         min(iff(approver_user_id > 0, created_at, null)) as first_manual_approval_at,
         max(iff(approver_user_id < 0, created_at, null)) as second_bot_approval_at,
@@ -147,6 +148,7 @@ final as (
         -- Numerics
         calendar_comparison.payslip_publishing_datediff,
         calendar_comparison.days_till_expected_payslip_publishing,
+        pa.count_approver,
 
         -- Booleans
         iff(row_number() over (partition by eps.eor_contract_id order by eps.created_at desc) = 1, true, false) as is_most_recent,
