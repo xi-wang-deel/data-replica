@@ -162,9 +162,6 @@ models:
       - name: integration_built_by
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
 
-      - name: number_of_gp_legal_entities
-        description: '{{ doc("tmp_fact_integrations__number_of_gp_legal_entity_ids") }}'
-
       - name: is_activated
         description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
 
