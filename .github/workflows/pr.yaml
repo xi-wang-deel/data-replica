@@ -69,18 +69,16 @@ jobs:
         env:
           CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
         run: |
-          CHANGED_MODELS=()
           EMPTY_ARRAY=()
           echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
-          for file in "${CHANGED_FILES[@]}"; do
+          changed_models=()
+          for file in ${CHANGED_FILES[@]}; do
             if [[ $file == "dbt/models/"* ]]; then
-              echo "found dbt models changed"
-              CHANGED_MODELS+=($(echo "$file" | sed 's|^dbt/||'))
-            else
-            echo "No dbt model changes."
+                changed_models+=($(echo "$file" | sed 's|^dbt/||'))
             fi
           done
-          echo CHANGED_MODELS=${CHANGED_MODELS[@]} >> $GITHUB_ENV
+          echo "Found ${#changed_models[@]} dbt models."
+          echo CHANGED_MODELS=${changed_models[@]} >> $GITHUB_ENV
 
       - name: Snowflake config
         id: config-snowflake-key
