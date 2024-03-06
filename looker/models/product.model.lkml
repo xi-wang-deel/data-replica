@@ -415,7 +415,7 @@ explore: fact_integration_syncs {
   view_label: "Integration sync attempts"
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
 
-  from: fact_integration_sync_attempts
+  from: fact_integration_syncs
   join: organization {
     from: dim_organization
     type: left_outer
