@@ -113,6 +113,7 @@ add_logic_for_trusted_devices_historically as (
         upd.is_2fa_enabled,
         upd.is_90_day_active_user,
         upd.is_personal_email,
+        upd.trusted_device_expiry_days,
         -- determining if td.trusted_at_date falls within upd.trusted_device_expiry_days before upd.spine_date
         case
             when
@@ -133,9 +134,10 @@ final_logic_for_trusted_devices as (
         is_2fa_enabled,
         is_90_day_active_user,
         is_personal_email,
+        trusted_device_expiry_days,
         coalesce(sum(is_trusted_user_device) = 1, false) as is_trusted_user_device -- getting only one value per spine_date
     from add_logic_for_trusted_devices_historically
-        {{ dbt_utils.group_by(5) }} --noqa
+        {{ dbt_utils.group_by(6) }} --noqa
 ),
 
 final as (
@@ -147,6 +149,7 @@ final as (
         trusted_devices.is_90_day_active_user,
         trusted_devices.is_trusted_user_device,
         trusted_devices.is_personal_email,
+        trusted_devices.trusted_device_expiry_days,
         -- coalesce so that the first lag value isn't null
         coalesce(
             lag(verified_emails_deduped.is_backup_email_verified) ignore nulls

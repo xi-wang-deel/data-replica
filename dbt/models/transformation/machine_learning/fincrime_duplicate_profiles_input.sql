@@ -1,5 +1,5 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     unique_key = "profile_id",
     schema = "machine_learning",
     tags = ["twice_a_day"]
@@ -41,7 +41,7 @@ screening_last as (
 ),
 
 all_withdraw_methods as (
-    select 
+    select
         profile_id,
         array_unique_agg(payment_method) as withdraw_payment_method,
         array_cat(array_unique_agg(payload:email), array_unique_agg(payload:paypal)) as withdraw_email,
@@ -51,8 +51,8 @@ all_withdraw_methods as (
 ),
 
 contract_info as (
-    select 
-        contractor_profile_id as profile_id, 
+    select
+        contractor_profile_id as profile_id,
         count(case when status = 'in_progress' then 0 end) > 0 as has_active_contract
     from {{ ref('int_contracts') }}
     where contractor_profile_id > 0
@@ -61,7 +61,7 @@ contract_info as (
     union
 
     select
-        client_profile_id as profile_id, 
+        client_profile_id as profile_id,
         count(case when status = 'in_progress' then 0 end) > 0 as has_active_contract
     from {{ ref('int_contracts') }}
     where client_profile_id > 0
@@ -122,25 +122,23 @@ from
         on p.user_id = u.user_id
     -- last screening info
     left join screening_last as sl
-        on sl.entity_id = p.profile_id
+        on p.profile_id = sl.entity_id
     left join profile_screening as ls
-        on ls.entity_id = p.profile_id
-            and ls.screening_at = sl.last_screening_at
+        on
+            p.profile_id = ls.entity_id
+            and sl.last_screening_at = ls.screening_at
     left join all_withdraw_methods as awm
         on p.profile_id = awm.profile_id
     left join contract_info as ci
         on p.profile_id = ci.profile_id
     -- profile filters
-    left join attackers_ids att
-        on att.profile_id = p.profile_id
-    left join {{ ref('stg_test_profiles') }} testp
-        on testp.test_profile_id = p.profile_id
-    left join attackers_ids_20230903 att2
-        on att2.user_id = u.user_id
-where 
+    left join attackers_ids as att
+        on p.profile_id = att.profile_id
+    left join {{ ref('stg_test_profiles') }} as testp
+        on p.profile_id = testp.test_profile_id
+    left join attackers_ids_20230903 as att2
+        on u.user_id = att2.user_id
+where
     att.profile_id is null
     and testp.test_profile_id is null
     and att2.user_id is null
-    {% if is_incremental() %}
-    and p.created_at > (select max(created_at) from {{ this }})
-    {% endif %}

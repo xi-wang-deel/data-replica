@@ -64,14 +64,17 @@ with DAG(
     #     on_failure_callback=send_dbt_failure_alert,
     # )
     groups = []
-    for endpoint in ["task", "cta"]:
+    for endpoint in ["task", "cta", "successPlan"]:
         with TaskGroup(group_id=endpoint, dag=dag) as tg:
             extract = GainsightApiOperator(
                 task_id="fetch",
                 endpoint_type=endpoint,
-                columns_list=columns_dict[endpoint],
+                columns_list=(
+                    columns_dict[endpoint]
+                    if endpoint in columns_dict
+                    else columns_dict["task"]
+                ),
                 date_from="{{ params.date_from }}",
-                # date_to=default_args["params"]["date_to"],
                 date_to="{{ params.date_to }}",
             )
 

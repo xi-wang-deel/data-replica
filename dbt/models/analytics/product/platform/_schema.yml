@@ -179,6 +179,11 @@ models:
       - name: is_backup_email_verified
         description: |
           {{ doc("fact_user_daily__is_backup_email_verified") }}
+  
+      - name: trusted_device_expiry_days
+        description: |
+          {{ doc("fact_user_daily__trusted_device_expiry_days") }}
+
 
   - name: fact_compliance_documents
     description: |

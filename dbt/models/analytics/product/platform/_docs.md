@@ -139,6 +139,11 @@ boolean value that checks if the backup email was verified on that day, or any s
 a date at which a backup email was either verified, or unverified
 {% enddocs %}
 
+{% docs fact_user_daily__trusted_device_expiry_days %}
+the amount of days that a user trusted their device for
+{% enddocs %}
+
+
 # dim_notifications
 
 {% docs dim_notifications__hris_profile_id %}

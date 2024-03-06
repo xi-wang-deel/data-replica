@@ -28,8 +28,7 @@ gp_legal_entities as (
 
     select
         integration_id,
-        array_distinct(array_agg(legal_entity_id)) as gp_legal_entity_ids,
-        array_size(gp_legal_entity_ids) as number_of_gp_legal_entities
+        array_distinct(array_agg(legal_entity_id)) as gp_legal_entity_ids
     from {{ ref('int_hr_integration_syncs') }}
     where
         is_gp_resource
@@ -54,11 +53,10 @@ final as (
         integrations.integration_built_by,
 
         -- Numerics
-        gp_legal_entities.number_of_gp_legal_entities,
 
         -- Booleans
         integrations.is_activated,
-        iff(gp_legal_entities.number_of_gp_legal_entities > 0, true, false) as is_gp_synced,
+        iff(gp_legal_entities.integration_id is not null, true, false) as is_gp_synced,
         iff(first_invoice.first_invoice_synced_at <= integrations.integration_created_at + interval '1 week', true, false)
             as is_invoice_synced_within_first_week_since_created,
 

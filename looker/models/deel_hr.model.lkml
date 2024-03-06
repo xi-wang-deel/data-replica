@@ -182,17 +182,81 @@ explore: deel_hr_hris_change_requests {}
 
 explore: deel_hr_hris_profiles{
   label: "HRIS Profiles"
+
   join: equities {
     view_label: "Hris profiles with equities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${equities.hris_profile_id} = ${deel_hr_hris_profiles.hris_profile_id} ;;
   }
+
+  join: fact_contracts {
+    view_label: "Hris profiles contract details"
+    type: left_outer
+    sql_on: ${deel_hr_hris_profiles.hris_profile_id} = ${fact_contracts.hris_profile_id} ;;
+    relationship: one_to_many
+    fields: [fact_contracts.contract_id,
+      fact_contracts.hris_profile_id,
+      fact_contracts.contract_type_group,
+      fact_contracts.status,
+      fact_contracts.country,
+      fact_contracts.client_profile_id,
+      fact_contracts.admin_dash_link]
+  }
+
   join: equities_count_per_hris_profile{
     view_label: "Average Equity Count per HRIS Profile"
     type:  left_outer
     relationship: many_to_one
     sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
+  }
+
+  join: organizations {
+    from:  dim_organization
+    view_label: "Organizations"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${deel_hr_hris_profiles.organization_id} = ${organizations.organization_id} ;;
+  }
+
+  join: organization_country {
+    from:  dim_country
+    view_label: "Organizations Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organizations.billing_country_code} = ${organization_country.alpha_2} ;;
+  }
+
+  join: equity_organization_agreements {
+    view_label: "Equity Organization Agreements"
+    from:  equity_organization_agreements
+    type:  left_outer
+    relationship: many_to_many
+    sql_on: ${deel_hr_hris_profiles.hris_profile_id} = ${equity_organization_agreements.hris_profile_id} ;;
+  }
+
+  join: contractor_country {
+    from: dim_country
+    view_label: "Contractor Country"
+    relationship: many_to_one
+    sql_on: ${fact_contracts.country} = ${contractor_country.alpha_2} ;;
+  }
+
+  join: client {
+    from: dim_profile
+    view_label: "Client"
+    type: left_outer
+    relationship: many_to_one
+    fields: [client.profile_id , client.country]
+    sql_on: ${fact_contracts.client_profile_id} = ${client.profile_id} ;;
+  }
+
+  join: client_country {
+    from: dim_country
+    view_label: "Client Country"
+    type: left_outer
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
+    relationship: many_to_one
   }
 }
 

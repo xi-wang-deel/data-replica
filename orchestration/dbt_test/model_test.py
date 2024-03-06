@@ -2,7 +2,7 @@ import json
 import logging
 
 from snowflake_utils import snowflake_connection, clone_db_for_pull_request
-from dbt_utils import update_dbt_profile, set_db_env_variables
+from dbt_utils import set_db_env_variables
 from utils import get_pr_files, exe_cmd
 from secrets import PR_NUMBER, PROD_DBS
 
@@ -99,15 +99,15 @@ def pr_dbt_files() -> tuple:
 
 def prep_env() -> None:
     """Prep dbt env"""
-    log.info("Prepping environment")
+    log.info("Prepping dbt environment")
 
-    update_dbt_profile("./dbt/profiles.yml", DB_PREFIX)
+    # update_dbt_profile("./dbt/profiles.yml", DB_PREFIX) # done in github workflow
     set_db_env_variables(DB_PREFIX)
 
     env_cmd = """
     #!/usr/bin/env bash
     set -e
-    cd dbt; dbt clean; dbt deps; dbt compile;
+    cd dbt; dbt compile;
     """
     exe_cmd("env.sh", env_cmd)
 

@@ -29,6 +29,7 @@ with balances as (
         sum(iff(date_trunc('year', bd.balance_at) = '2021-01-01', bd.balance_diff, 0)) as balance_diff_2021,
         sum(iff(date_trunc('year', bd.balance_at) = '2022-01-01', bd.balance_diff, 0)) as balance_diff_2022,
         sum(iff(date_trunc('year', bd.balance_at) = '2023-01-01', bd.balance_diff, 0)) as balance_diff_2023,
+        sum(iff(date_trunc('year', bd.balance_at) = '2024-01-01', bd.balance_diff, 0)) as balance_diff_2024,
         sum(iff(bd.balance_at::date >= '2023-01-01' and bd.balance_at::date < '2023-07-01', bd.balance_diff, 0)) as balance_diff_2023s1,
         sum(iff(bd.balance_at::date < '2023-07-01', bd.balance_diff, 0)) as balance_diff_op_202307,
         sum(iff(bd.balance_at::date < '2023-10-01', bd.balance_diff, 0)) as balance_diff_op_202310,
@@ -139,7 +140,7 @@ balances_before_opening_date as (
 
 first_and_last_balances as (
     select distinct
-        last_balance.financial_account_id,
+        ta.financial_account_id,
         first_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as first_balance,
         last_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as last_balance,
         case
@@ -183,6 +184,7 @@ final as (
         round(b.balance_diff_2021, 2) as balance_diff_2021,
         round(b.balance_diff_2022, 2) as balance_diff_2022,
         round(b.balance_diff_2023, 2) as balance_diff_2023,
+        round(b.balance_diff_2024, 2) as balance_diff_2024,
         round(b.balance_diff_2023s1, 2) as balance_diff_2023s1,
         round(b.balance_diff_op_202307, 2) as balance_diff_op_202307,
         round(b.balance_diff_op_202310, 2) as balance_diff_op_202310,
@@ -268,6 +270,7 @@ select
     balance_diff_2021,
     balance_diff_2022,
     balance_diff_2023,
+    balance_diff_2024,
     balance_diff_2023s1,
     balance_diff_op_202307,
     balance_diff_op_202310,

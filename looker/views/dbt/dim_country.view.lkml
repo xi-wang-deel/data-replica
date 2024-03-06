@@ -90,10 +90,16 @@ view: dim_country {
     sql: ${TABLE}."DEEL_MOBILITY_REGION" ;;
   }
 
-  dimension: region_tier {
-    description: "Region and Tier grouping of countries by Paid Marketing team. Source gsheet: https://docs.google.com/spreadsheets/d/1q0U-Q9XsU-CD1yFB9zvishXDQItGI-uyA_i98_WcSBw"
+  dimension: tier {
+    description: "Tier grouping of countries by Paid Marketing team"
     type: string
-    sql: ${TABLE}."MKT_REGION_TIER" ;;
+    sql: ${TABLE}."REGION_TIER" ;;
+  }
+
+  dimension: region_tier {
+    description: "Region and Tier grouping of countries by Paid Marketing team"
+    type: string
+    sql: ${deel_region} || '-' || ${tier} ;;
   }
 
   dimension: zendesk_employee_country {
@@ -106,33 +112,9 @@ view: dim_country {
     sql: 'mobility_'||${TABLE}."ZENDESK_EMPLOYEE_COUNTRY" ;;
   }
 
-  dimension: sales_region {
-    type: string
-    group_label: "Sales Team's Definitions"
-    sql: ${TABLE}."SALES_REGION" ;;
-  }
-
-  dimension: sales_subregion {
-    type: string
-    group_label: "Sales Team's Definitions"
-    sql: ${TABLE}."SALES_SUBREGION" ;;
-  }
-
-  dimension: sales_tier {
-    type: string
-    group_label: "Sales Team's Definitions"
-    sql: ${TABLE}."SALES_TIER" ;;
-  }
-
-  dimension: sales_team {
-    type: string
-    group_label: "Sales Team's Definitions"
-    sql: ${TABLE}."SALES_TEAM" ;;
-  }
-
   dimension: is_european_union {
     type: yesno
-    sql: case when ${alpha_2} in ('AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK') then true else false end ;;
+    sql: ${TABLE}.is_european_union ;;
   }
 
   measure: count {
