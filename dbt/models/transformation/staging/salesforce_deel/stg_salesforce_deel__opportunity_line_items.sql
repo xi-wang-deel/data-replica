@@ -28,6 +28,7 @@ with final as (
             when dealhub_quantity_c > 0 and (year_c != 'Year 1' or year_c is null) then 0
             else quantity * unit_price
         end as dealhub_expected_mrr,
+        expected_mrr_currency_c as expected_mrr,
 
         -- Dates
         first_invoice_date_c as first_invoice_date,
