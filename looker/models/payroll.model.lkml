@@ -193,7 +193,7 @@ explore: fact_payslips {
 
   join: fact_eor_payslip_approvals {
     view_label: "Payslip Approvals"
-    type: inner
+    type: left_outer
     relationship: one_to_one
     sql_on: ${fact_payslips.payslip_id} = ${fact_eor_payslip_approvals.payslip_id} ;;
   }
@@ -202,7 +202,7 @@ explore: fact_payslips {
     view_label: "Contracts"
     type: inner
     relationship: many_to_one
-    sql_on: coalesce(${fact_payslips.eor_contract_id}, ${fact_payslips.global_payroll_contract_id}, ${fact_payslips.peo_contract_id}, ${fact_payslips.hris_contract_id}) = ${fact_contracts.contract_id} ;;
+    sql_on: ${fact_payslips.contract_oid} = ${fact_contracts.contract_oid} ;;
   }
 
   join: dim_legal_entity {

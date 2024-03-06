@@ -24,8 +24,7 @@ view: fact_gp_customer_deliverables {
   set: detail {
     fields: [
       legal_entity_id,
-      country_code,
-      region_code,
+      dim_legal_entity.country_code,
       document_name,
       document_name_local,
       document_type_label,
@@ -64,7 +63,7 @@ view: fact_gp_customer_deliverables {
   }
 
   dimension: legal_entity_id {
-    type: number
+    type: string
     group_label: "IDs"
     sql: ${TABLE}.legal_entity_id ;;
     description: "foreign key reference to legal entity"

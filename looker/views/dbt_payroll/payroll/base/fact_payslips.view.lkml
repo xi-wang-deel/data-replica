@@ -69,7 +69,7 @@ view: fact_payslips {
   }
 
   dimension: contract_oid {
-    type: number
+    type: string
     description: "Contract OID"
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
@@ -282,6 +282,12 @@ view: fact_payslips {
     type: yesno
     description: "Identifies whether the integration of payslips between payroll platforms was done via API"
     sql: ${TABLE}."IS_API_INTEGRATION" ;;
+  }
+
+  dimension: count_approver {
+    type: number
+    description: "Count of distinct approvers. It can be used to identify if the payslip was approved one or two times"
+    sql: ${TABLE}."COUNT_APPROVER"  ;;
   }
 
   dimension: publisher_email {
