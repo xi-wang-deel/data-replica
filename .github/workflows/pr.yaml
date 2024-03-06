@@ -124,8 +124,6 @@ jobs:
             cd dbt
             dbt clean
             dbt deps
-            dbt compile
-            echo "These are the models changed ${models[@]} the end"
           else
             echo "Found no dbt models changed/added. Exiting..."
           fi
