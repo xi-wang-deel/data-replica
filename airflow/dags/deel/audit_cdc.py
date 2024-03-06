@@ -95,17 +95,17 @@ def audit_logs():
         return copy_sql
 
     last_date = get_last_target_date()
-    copy_sql = get_audit_data_to_s3(last_date)
+    # copy_sql = get_audit_data_to_s3(last_date)
 
     # SnowflakeOperator(
     #     task_id="load_data", snowflake_conn_id="snowflake_load_conn", sql=copy_sql
     # )
-    CustomSnowflakeOperator(
+    load_data = CustomSnowflakeOperator(
         task_id="load_data",
         script_type="xcom",
         sql="get_audit_data_to_s3",
-        kwargs={"calling_to_trigger_execution": copy_sql}
     )
+    get_audit_data_to_s3(last_date) >> load_data
 
 
 dag = audit_logs()
