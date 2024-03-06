@@ -391,7 +391,7 @@ select
         when fintech_cost_reconciliation_usd < -2 then 'overpaid'
     end as fintech_invoice_payment_status,
     case
-        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 then 'unpaid'
+        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 then '1. unpaid'
         when abs(fintech_cost_reconciliation_usd) <= 2 then '2. fully paid'
         when fintech_cost_reconciliation_usd >= 4.9 and fintech_cost_reconciliation_usd <= 5.1 then '3.1.1 underpaid_5_usd'
         when fintech_cost_reconciliation_usd >= 9.9 and fintech_cost_reconciliation_usd <= 10.1 then '3.1.2 underpaid_10_usd'
@@ -402,7 +402,10 @@ select
         when fintech_cost_reconciliation_usd >= 100 then '3.3 underpaid_100_1000'
         when fintech_cost_reconciliation_usd >= 50 then '3.2 underpaid_50_100'
         when fintech_cost_reconciliation_usd >= 2 then '3.1 underpaid_2_50'
-        when fintech_cost_reconciliation_usd < -2 then 'overpaid'
+        when fintech_cost_reconciliation_usd <= -2 and abs(fintech_cost_reconciliation_usd + tms_fees_usd) < 1 then '4.4 overpaid_tms_fee'
+        when fintech_cost_reconciliation_usd <= -1000 then '4.3 overpaid_1000_above'
+        when fintech_cost_reconciliation_usd <= -50 then '4.2 overpaid_50_1000'
+        when fintech_cost_reconciliation_usd <= -2 then '4.1 overpaid_2_50'
     end as fintech_invoice_payment_sub_status,
     -- Numerics
     amount,
