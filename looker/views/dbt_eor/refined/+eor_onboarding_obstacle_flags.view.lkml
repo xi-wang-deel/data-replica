@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_eor/base/eor_onboarding_obstacle_flags.view.lkml"
-view: +eor_onboarding_obstacle_flags {
+include: "/looker/views/dbt_eor/base/dim_eor_contracts.view.lkml"
+view: +dim_eor_contracts {
   drill_fields: [detail*]
 
 
@@ -35,7 +35,7 @@ view: +eor_onboarding_obstacle_flags {
     fields: [
       eor_contract_id,
       contract.admin_dash_link,
-      onboarding_flow_id,
+      onboarding_onboarding_id,
       country.country,
       eor_contracts_base.employee_legal_name,
       eor.eor_name,
@@ -51,12 +51,12 @@ view: +eor_onboarding_obstacle_flags {
       eor_employee_onboarding_flows.deel_countersigned_ea_timestamp_time,
       eor_employee_onboarding_flows.onboarding_duration_days,
       eor_employee_onboarding_flows.current_step,
-      has_no_obstacles,
-      has_amendment_pre_ea,
-      has_ea_client_review,
-      has_mobility_visa,
-      has_qes,
-      has_redline,
+      onboarding_has_no_obstacles,
+      onboarding_has_amendment_pre_ea,
+      onboarding_has_ea_client_review,
+      onboarding_has_mobility_visa,
+      onboarding_has_qes,
+      has_redline_request,
       is_ea_wet_ink_signature_required,
       is_hourly
     ]
@@ -108,7 +108,7 @@ view: +eor_onboarding_obstacle_flags {
     type: count
     label: "Count onboardings with no complexity"
     group_label: "Counts"
-    filters: [has_no_obstacles: "Yes"]
+    filters: [onboarding_has_no_obstacles: "Yes"]
     description: "Count onboardings with no complexity"
   }
 
@@ -124,7 +124,7 @@ view: +eor_onboarding_obstacle_flags {
     type: count
     label: "Count onboardings with redline"
     group_label: "Counts"
-    filters: [has_redline: "Yes"]
+    filters: [has_redline_request: "Yes"]
     description: "Count onboardings with redline"
   }
 
@@ -132,7 +132,7 @@ view: +eor_onboarding_obstacle_flags {
     type: count
     label: "Count onboardings with pre EA amendment"
     group_label: "Counts"
-    filters: [has_amendment_pre_ea: "Yes"]
+    filters: [onboarding_has_amendment_pre_ea: "Yes"]
     description: "Count onboardings with pre EA amendment"
   }
 
@@ -140,7 +140,7 @@ view: +eor_onboarding_obstacle_flags {
     type: count
     label: "Count onboardings with visa"
     group_label: "Counts"
-    filters: [has_mobility_visa: "Yes"]
+    filters: [onboarding_has_mobility_visa: "Yes"]
     description: "Count onboardings with visa"
   }
 
@@ -148,7 +148,7 @@ view: +eor_onboarding_obstacle_flags {
     type: count
     label: "Count onboardings with QES"
     group_label: "Counts"
-    filters: [has_qes: "Yes"]
+    filters: [onboarding_has_qes: "Yes"]
     description: "Count onboardings with QES"
   }
 
@@ -164,7 +164,7 @@ view: +eor_onboarding_obstacle_flags {
     type: count
     label: "Count onboardings with EA client review"
     group_label: "Counts"
-    filters: [has_ea_client_review: "Yes"]
+    filters: [onboarding_has_ea_client_review: "Yes"]
     description: "Count onboardings with EA client review"
   }
 
@@ -247,7 +247,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with no complexity [days]"
     group_label: "Processing times"
-    sql: median(iff(${has_no_obstacles} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${onboarding_has_no_obstacles} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with no complexity [days]."
@@ -257,7 +257,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with wet ink [days]"
     group_label: "Processing times"
-    sql: median(iff(${is_ea_wet_ink_signature_required} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${is_ea_wet_ink_signature_required} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with wet ink [days]."
@@ -267,7 +267,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with redline [days]"
     group_label: "Processing times"
-    sql: median(iff(${has_redline} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${has_redline_request} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with redline [days]."
@@ -277,7 +277,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with pre EA amendment [days]"
     group_label: "Processing times"
-    sql: median(iff(${has_amendment_pre_ea} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${onboarding_has_amendment_pre_ea} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with pre EA amendment [days]."
@@ -287,7 +287,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with visa [days]"
     group_label: "Processing times"
-    sql: median(iff(${has_mobility_visa} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${onboarding_has_mobility_visa} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with visa [days]."
@@ -297,7 +297,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with QES [days]"
     group_label: "Processing times"
-    sql: median(iff(${has_qes} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${onboarding_has_qes} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with QES [days]."
@@ -307,7 +307,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with hourly EOR [days]"
     group_label: "Processing times"
-    sql: median(iff(${is_hourly} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${is_hourly} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with EOR hourly [days]."
@@ -317,7 +317,7 @@ view: +eor_onboarding_obstacle_flags {
     type: number
     label: "Median duration - onboarding with EA client review [days]"
     group_label: "Processing times"
-    sql: median(iff(${has_ea_client_review} = 'Yes', ${onboarding_duration_days}, null)) ;;
+    sql: median(iff(${onboarding_has_ea_client_review} = 'Yes', ${onboarding_onboarding_duration_days}, null)) ;;
     drill_fields: [detail*]
     value_format_name: duration_days
     description: "Median duration of onboarding with EA client review [days]."

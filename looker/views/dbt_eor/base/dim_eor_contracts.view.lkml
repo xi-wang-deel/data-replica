@@ -4422,7 +4422,36 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: case when ${onboarding_cancelled_timestamp_date} is not null then true else false end ;;
   }
-
+  dimension: onboarding_has_qes {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_has_qes" ;;
+  }
+  dimension: onboarding_has_mobility_visa {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_has_mobility_visa" ;;
+  }
+  dimension: onboarding_has_ea_client_review {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_has_ea_client_review" ;;
+  }
+    dimension: onboarding_has_amendment_pre_ea {
+      type: yesno
+      group_label: "EOR"
+      sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
+  }
+  dimension: onboarding_has_no_obstacles {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_has_no_obstacles" ;;
+  }
+  dimension: onboarding_duration_percentile_group {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_onboarding_duration_percentile_group" ;;
+  }
 #}
 
 ##################
