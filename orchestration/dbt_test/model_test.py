@@ -26,7 +26,7 @@ def main():
         clone_db_for_pull_request()
 
     drop_deleted_models(dbt_deleted)
-    prep_env()
+    # prep_env() -- done in workflow
 
     log.info("Getting models and snapshots to test")
     snapshots_str = snapshot_str(dbt_snapshots)

@@ -15,7 +15,6 @@ jobs:
       SNOWFLAKE_ANALYTICS_DB: ANALYTICS
       SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
       SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
-      SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ${{ github.workspace }}/dbt/rsa_dbt_enc_key.p8
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -28,22 +27,15 @@ jobs:
         id: install-aws-cli
         uses: unfor19/install-aws-cli-action@v1
         with:
-          version: 2      
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@v40      
+          version: 2
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v2
         with:
           role-to-assume: arn:aws:iam::221581667315:role/github-action-data
           aws-region: eu-west-1
           mask-aws-account-id: 'false'
-      - name: Get changed sql files 
-        id: changed-sql-files
-        uses: tj-actions/changed-files@v40
-        with: 
-          files: |
-            **.sql
+
       - name: get-secrets
         uses: aws-actions/aws-secretsmanager-get-secrets@v1
         with:
@@ -51,22 +43,100 @@ jobs:
             arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ
           parse-json-secrets: true
 
-      - name: dbt qa config
+      - name: uv hack
+        # Hack uv to use system Python as default venv See: https://github.com/astral-sh/uv/issues/1386#issuecomment-1947801083
         run: |
-          sudo add-apt-repository ppa:rmescandon/yq
-          sudo apt-get install -y yq
-          yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
+          echo "VIRTUAL_ENV=${Python_ROOT_DIR}" >> "$GITHUB_ENV"
+
+      - name: Set up uv
+        id: install-uv
+        run: |
+          pip3 install uv
+
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v40
+
+      - name: Get changed sql files 
+        id: changed-sql-files
+        uses: tj-actions/changed-files@v40
+        with: 
+          files: |
+            **.sql
+
+      - name: Get change dbt models
+        id: changed-dbt-models
         env:
+          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+        run: |
+          CHANGED_MODELS=()
+          EMPTY_ARRAY=()
+          echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
+          for file in "${CHANGED_FILES[@]}"; do
+            if [[ $file == "dbt/models/"* ]]; then
+              echo "found dbt models changed"
+              CHANGED_MODELS+=($(echo "$file" | sed 's|^dbt/||'))
+            else
+            echo "No dbt model changes."
+            fi
+          done
+          echo CHANGED_MODELS=${CHANGED_MODELS[@]} >> $GITHUB_ENV
+
+      - name: Snowflake config
+        id: config-snowflake-key
+        env:
+          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+          EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
+        run: |
+          if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Found changed SQL files, configuring snowflake private key..."
+            touch "${{ env.PRIVATE_KEY_PATH }}"
+            chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
+            echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
+          else
+            echo "Found no SQL files changed/added. Exiting..."
+          fi
+
+      - name: dbt config
+        env:
+          CHANGED_MODELS: ${{ env.CHANGED_MODELS }}
           RAW_DB: RAW
+          DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
+          PYTHONPATH: ${{ github.workspace }}/orchestration
+          DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+        run: |
+          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Found dbt models changed. Setting up dbt environment..."
+            sudo add-apt-repository ppa:rmescandon/yq
+            sudo apt-get install -y yq
+            yq eval '.snowflake.outputs.transformation.threads = 8' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.role = "cloner"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
+            yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
+            uv pip install -r orchestration/dbt_test/requirements.txt
+            cd dbt
+            dbt clean
+            dbt deps
+            dbt compile
+            echo "These are the models changed ${models[@]} the end"
+          else
+            echo "Found no dbt models changed/added. Exiting..."
+          fi
+
       - name: run sql
         shell: bash
         run: |
           export PYTHONPATH=./orchestration
-          touch "${{ env.PRIVATE_KEY_PATH }}"
-          chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
-          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
-          pip3 -q install -r orchestration/adhoc_sql/requirements.txt
+          uv pip install -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
+
       - name: python lint
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
@@ -76,39 +146,18 @@ jobs:
       - name: get commit message
         run: |
           echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
-      - name: dbt config
-        run: |
-          sudo add-apt-repository ppa:rmescandon/yq
-          sudo apt-get install -y yq
-          touch dbt/rsa_dbt_enc_key.p8
-          chmod 777 dbt/rsa_dbt_enc_key.p8
-          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}" >> dbt/rsa_dbt_enc_key.p8
-          yq eval '.snowflake.outputs.transformation.threads = 8' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
-          yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
 
       - name: sql lint
         if: ${{ !contains(env.commit_message, 'no-lint') }}
         env:
-          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+          CHANGED_MODELS: ${{ env.CHANGED_MODELS }}
         run: |
-          changed_models=()
-          for file in ${CHANGED_FILES[@]}; do
-            if [[ $file == "dbt/models/"* ]]; then
-              changed_models+=($(echo "$file" | sed 's|^dbt/||'))
-            fi
-          done
-          echo "Found ${#changed_models[@]} sql files to lint."
-          echo ${changed_models[@]}
-          if [ ${#changed_models[@]} -gt 0 ]
-            then
-              pip3 -q install -r orchestration/sql_lint/requirements.txt
-              cd dbt
-              dbt deps
-              sqlfluff lint ${changed_models[@]}        
+          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Starting SQL lint..."
+            cd dbt
+            sqlfluff lint ${CHANGED_MODELS[@]}
+          else
+            echo "No SQL files to lint. Exiting..."
           fi
 
       - name: validate slack alert config
@@ -119,7 +168,7 @@ jobs:
         run: |
           if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
           then
-            pip3 -q install -r orchestration/alert_yaml_lint/requirements.txt
+            uv pip install -r orchestration/alert_yaml_lint/requirements.txt
             python3 orchestration/alert_yaml_lint/alert_yaml_lint.py
           else
             echo "No changes in slack_alerts_config.yaml. Exiting..."
@@ -129,13 +178,13 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/orchestration
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
-        run: | 
-          yq eval '.snowflake.outputs.transformation.account = "SNOWFLAKE_ACCOUNT"' -i dbt/profiles.yml
-          touch "${{ env.PRIVATE_KEY_PATH }}"
-          chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
-          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
-          pip3 -q install -r orchestration/dbt_test/requirements.txt
-          python3 orchestration/dbt_test/model_test.py
+        run: |
+          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Starting DBT test..."
+            python3 orchestration/dbt_test/model_test.py
+          else
+            echo "No dbt files changed. Exiting..."
+          fi
           
 
       - name: get-targets
