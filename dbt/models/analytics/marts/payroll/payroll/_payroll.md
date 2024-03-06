@@ -504,6 +504,10 @@ Number of days between the expected publishing date and the date it was publishe
 Difference in days between the publishing deadline and the current day
 {% enddocs %}
 
+{% docs fact_payslips__count_approver %}
+Number of payslip approvers
+{% enddocs %}
+
 # data_changes_management_logs
 
 {% docs data_changes_management_logs__data_changed_in_table %}
