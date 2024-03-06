@@ -245,7 +245,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'document_dropoff' then 1 else 0 end) as tags_document_dropoff,
         sum(case when tg.tag = 'multi_country_l1_ticket' then 1 else 0 end) as tags_multi_country_l1_ticket,
         sum(case when tg.tag = 'ai-sentiment' then 1 else 0 end) as tags_ai_sentiment,
-        sum(case when tg.tag = 'negative_sentiment' then 1 else 0 end) as tags_negative_sentiment
+        sum(case when tg.tag = 'negative_sentiment' then 1 else 0 end) as tags_negative_sentiment,
+        sum(case when tg.tag = 'cx_open_deel_material' then 1 else 0 end) as tags_cx_open_deel_material
 
     from
         zd_tickets_tag as tg
@@ -868,6 +869,7 @@ select
         when tg.tags_incorrect_level_raise_info_available >= 1 then 'Info Available'
         when tg.tags_incorrect_level_raise_master_ticket >= 1 then 'Not Linked to Master'
         when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
+        when tg.tags_cx_open_deel_material >= 1 then 'Answer should be in OD'
     end as incorrect_level_raise_reason,
     case
         when t.group_id = '5788425565329' then 'Credit Control Client Chasers'
