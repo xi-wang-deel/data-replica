@@ -227,6 +227,14 @@ view: tmp_fact_integrations {
     drill_fields: [detail*]
   }
 
+  measure: count_activated_accounting_integration {
+    type: count_distinct
+    description: "count unique integrations with activated timestamp"
+    sql: ${integration_id};;
+    filters: [is_activated: "yes",integration_category: "accounting"]
+    drill_fields: [detail*]
+  }
+
   measure: count_deleted_integration {
     type: count_distinct
     description: "count unique deleted integrations"
@@ -244,10 +252,10 @@ view: tmp_fact_integrations {
   }
 
   measure: perc_accounting_integrations_with_invoice_synced_within_first_week {
-    type: count_distinct
+    type: number
     description: "count unique integrations"
-    sql: ${count_invoice_synced_within_first_week_integration}/${count_activated_integration};;
-    filters: [is_invoice_synced_within_first_week_since_created: "yes", integration_category: "accounting"]
+    sql: ${count_invoice_synced_within_first_week_integration}/${count_activated_accounting_integration};;
+    value_format_name: percent_1
     drill_fields: [detail*]
   }
 
