@@ -334,7 +334,7 @@ final as (
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         iff(i.is_parent_invoice = true, coalesce(abs(ci.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
             as is_parent_child_amount_consistent,
-        do.organization_id in (5230, 72564, 3536) as is_deel_internal,
+        coalesce(i.organization_id in (5230, 72564, 3536), false) as is_deel_internal,
         -- Timestamps
         i.issued_at,
         i.paid_at,
@@ -357,10 +357,6 @@ final as (
             on i.invoice_id = bc.invoice_id
         left join outstanding_balance as ob
             on i.invoice_id = ob.outstanding_balance_invoice_id
-        left join {{ ref('dim_team') }} as dt
-            on i.team_id = dt.team_id
-        left join {{ ref('dim_organization') }} as do
-            on dt.organization_id = do.organization_id
 
     where
         i.payment_method not in ('internal', 'client_balance')

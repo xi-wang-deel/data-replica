@@ -34,6 +34,10 @@ models:
         description: |
           {{ doc("rpt_treasury_financial_accounts__balance_diff_2023") }}
 
+      - name: balance_diff_2024
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_2024") }}          
+
       - name: balance_diff_2023s1
         description: |
           {{ doc("rpt_treasury_financial_accounts__balance_diff_2023s1") }}
