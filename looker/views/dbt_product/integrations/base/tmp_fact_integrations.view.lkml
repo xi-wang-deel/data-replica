@@ -255,7 +255,7 @@ view: tmp_fact_integrations {
   measure: perc_accounting_integrations_with_invoice_synced_within_first_week {
     type: number
     description: "count unique integrations"
-    sql: ${count_invoice_synced_within_first_week_integration}/${count_activated_accounting_integration};;
+    sql:  iff(${count_activated_accounting_integration} > 0, ${count_invoice_synced_within_first_week_integration}/${count_activated_accounting_integration}, NULL);;
     value_format_name: percent_1
     drill_fields: [detail*]
   }
