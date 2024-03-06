@@ -29,7 +29,12 @@ view: tmp_fact_integrations {
       integration_built_by,
       is_activated,
       is_gp_synced,
-      is_invoice_synced_within_first_week_since_created
+      is_invoice_synced_within_first_week_since_created,
+      is_deleted,
+      integration_created_at_date,
+      integration_activated_at_date,
+      integration_deleted_at_date,
+      day_diff_from_created_to_activated
     ]
   }
 
