@@ -42,6 +42,8 @@ view: tmp_fact_integrations {
 #{
 
   dimension: pk {
+    primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.pk ;;
     description: "The unique ID of the table."
@@ -50,7 +52,6 @@ view: tmp_fact_integrations {
   dimension: integration_id {
     type: string
     sql: ${TABLE}.integration_id ;;
-    primary_key: yes
     description: "UUID of the integration."
   }
 
@@ -170,8 +171,8 @@ view: tmp_fact_integrations {
   }
 
   dimension: day_diff_from_created_to_activated {
-    type: duration_day
-    sql: DATETIME_DIFF(${integration_created_at_raw},${integration_activated_at_raw},day) ;;
+    type: number
+    sql: TIMEDIFF('day',${integration_created_at_raw}, ${integration_activated_at_raw}) ;;
     description: "Integration time to value metric. The day difference between the integration is created and activated aka time when integration was first used"
   }
 
