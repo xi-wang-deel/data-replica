@@ -430,6 +430,13 @@ explore: dim_gp_employments {
     sql_on: ${gross_to_net_payroll_reports.g2n_report_id} = ${gross_to_net_payroll_report_items.g2n_report_id} ;;
   }
 
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_gp_employments.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
 }
 
 explore: dim_gp_entities {
