@@ -2,10 +2,10 @@ include: "/looker/views/dbt_payroll/global_payroll/base/fact_gp_customer_deliver
 view: +fact_gp_customer_deliverables {
 
   measure: count_deliverables {
-    label: "Count Deliverables"
+    label: "Count Deliverable Types"
     group_label: "Count metrics"
     type: count_distinct
-    description: "Number of customer deliverables (documents)"
+    description: "Number of distinct customer deliverables types (document types) uploaded"
     sql: ${customer_deliverable_id} ;;
     drill_fields: [detail*]
   }
@@ -20,19 +20,19 @@ view: +fact_gp_customer_deliverables {
   }
 
   measure: count_countries {
-    label: "Count Countries"
+    label: "Count Deliverable Countries"
     group_label: "Count metrics"
     type: count_distinct
-    description: "Number of countries"
+    description: "Number of document countries"
     sql: ${country_code} ;;
     drill_fields: [detail*]
   }
 
   measure: count_region {
-    label: "Count Regions"
+    label: "Count Deliverable Regions"
     group_label: "Count metrics"
     type: count_distinct
-    description: "Number of regions"
+    description: "Number of document regions"
     sql: ${region_code} ;;
     drill_fields: [detail*]
   }
@@ -41,9 +41,17 @@ view: +fact_gp_customer_deliverables {
     label: "Count Custom Deliverables"
     group_label: "Count metrics"
     description: "Numer of documents with document_status = CUSTOM"
-    type: count_distinct
-    sql: ${customer_deliverable_id} ;;
-    filters: [document_status: "CUSTOM"]
+    type: count
+    filters: [document_status: "CUSTOM", legal_entity_id: "-NULL"]
+    drill_fields: [detail*]
+  }
+
+  measure: total_deliverables {
+    label: "Count of Deliverables"
+    group_label: "Count metrics"
+    description: "Total number of customer deliverables uploaded by entities"
+    type: count
+    filters: [legal_entity_id: "-NULL"]
     drill_fields: [detail*]
   }
 
