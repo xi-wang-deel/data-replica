@@ -61,6 +61,8 @@ hourly_report as (
             when hr.type = 'gp_payroll_funding_fee' then 'gp_funding_fee'
             --rev stream 79 yearly closing fee
             when hr.type = 'gp_yearly_closing_fee' then 'gp_yearly_closing_fee'
+            --rev stream 80 gp parallel fee
+            when hr.type = 'gp_parallel_run_fee' then 'gp_parallel_run_fee'
         end as gp_fee_type,
         hr.total as gp_fee
 

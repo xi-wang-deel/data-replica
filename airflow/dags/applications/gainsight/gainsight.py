@@ -1,11 +1,13 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
+
 # from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 # from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.operators.gainsight import GainsightApiOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
+
 # from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
@@ -18,7 +20,7 @@ default_args = {
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
     "params": {
-        "date_from": pendulum.today(tz="UTC").subtract(days=2).strftime("%Y-%m-%d"),
+        "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
     },
     "max_active_tasks": 1,
@@ -39,7 +41,7 @@ columns_dict = {
 }
 with DAG(
     dag_id="read_gainsight_api",
-    schedule_interval='@daily',
+    schedule_interval="@daily",
     tags=["gainsight", "api", "dbt"],
     default_args=default_args,
     max_active_runs=1,
@@ -62,14 +64,17 @@ with DAG(
     #     on_failure_callback=send_dbt_failure_alert,
     # )
     groups = []
-    for endpoint in ["task", "cta"]:
+    for endpoint in ["task", "cta", "successPlan"]:
         with TaskGroup(group_id=endpoint, dag=dag) as tg:
             extract = GainsightApiOperator(
                 task_id="fetch",
                 endpoint_type=endpoint,
-                columns_list=columns_dict[endpoint],
+                columns_list=(
+                    columns_dict[endpoint]
+                    if endpoint in columns_dict
+                    else columns_dict["task"]
+                ),
                 date_from="{{ params.date_from }}",
-                # date_to=default_args["params"]["date_to"],
                 date_to="{{ params.date_to }}",
             )
 
@@ -81,7 +86,7 @@ with DAG(
             load = CustomSnowflakeOperator(
                 task_id="stage",
                 script_type="xcom",
-                sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+                sql=f"{endpoint}.fetch",
             )
 
             extract >> load

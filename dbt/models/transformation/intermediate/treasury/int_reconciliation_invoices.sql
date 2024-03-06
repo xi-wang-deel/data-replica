@@ -69,9 +69,11 @@ final as (
         iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id) as invoice_id,
         reconciliations.deel_platform_type,
         transactions.fee as transactions_fees,
+        transactions.fee * transactions.usd_amount / transactions.amount as transactions_fees_usd,
         transactions.amount * direction_multiplier as transaction_amount,
         transactions.usd_amount * direction_multiplier as transaction_usd_amount,
         base_invoices.payment_amount as invoice_payment_amount,
+        base_invoices.payment_amount_usd as invoice_payment_amount_usd,
         transactions.provider,
         reconciliations.reconciled_at
 
@@ -107,9 +109,11 @@ select
     provider,
     -- Numerics
     transactions_fees,
+    transactions_fees_usd,
     transaction_amount,
     transaction_usd_amount,
     invoice_payment_amount,
+    invoice_payment_amount_usd,
     -- Booleans
     -- Dates
     reconciled_at

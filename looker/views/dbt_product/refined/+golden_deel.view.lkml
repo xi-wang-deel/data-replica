@@ -109,6 +109,22 @@ view: +golden_deel {
     description: "Count organizations"
   }
 
+  measure: count_organizations_churned {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_organization_churned: "Yes"]
+    drill_fields: [detail*]
+    description: "Count organizations churned"
+  }
+
+  measure: count_organizations_not_churned {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_organization_churned: "No"]
+    drill_fields: [detail*]
+    description: "Count organizations not churned"
+  }
+
   measure: count_golden_organizations {
     type: count_distinct
     sql: iff(${is_golden_organization} = 'Yes', ${organization_id}, null) ;;

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equity_organization_agreements_hris_profiles
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+      
+      Staging model to link the organization agreements for eor equity service and hris profiles
+
+    columns:
+      - name: equity_organization_agreement_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__equity_organization_agreement_id") }}
+        tests:
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__hris_profile_id") }}

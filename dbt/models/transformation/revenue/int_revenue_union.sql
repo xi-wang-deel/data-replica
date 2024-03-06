@@ -1672,6 +1672,7 @@ with revenue_union as (
             when gp_fee_type = 'gp_new_reports_fee' then 54
             when gp_fee_type = 'gp_add_ons' then 78
             when gp_fee_type = 'gp_yearly_closing_fee' then 79
+            when gp_fee_type = 'gp_parallel_run_fee' then 80
         end as revenue_stream_id,
         null as payment_method,
         profile_id,

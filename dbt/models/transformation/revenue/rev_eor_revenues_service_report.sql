@@ -76,7 +76,7 @@ eor_invoices as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
-        boolor_agg(sr.type = 'eor_management_fee' or (sr.type in ('other', 'additional_fee') and lower(sr.description) in ('extra management fee for local payment', 'management fee'))) as has_management_line_item, -- boolean field to flag if invoice has line items related to mgmt fee. this is to avoid importing $0 records when there is no mgmt related line item.
+        boolor_agg(sr.type in ('eor_management_fee', 'eor_one_off_management_fee') or (sr.type in ('other', 'additional_fee') and lower(sr.description) in ('extra management fee for local payment', 'management fee'))) as has_management_line_item, -- boolean field to flag if invoice has line items related to mgmt fee. this is to avoid importing $0 records when there is no mgmt related line item.
         boolor_agg(
             sr.type = 'local_collection_fee'
             and lower(sr.description) in ('local payment service')
@@ -90,7 +90,11 @@ eor_invoices as (
                 and lower(sr.description) in ('extra management fee for local payment', 'management fee'),
                 sr.amount, 0
             )
-        ) as management_fee, -- DR-2140, DR-4426 off cycle revenues generating data in a dedicated revenue column
+        )
+        + sum(iff(
+            sr.type = 'eor_one_off_management_fee', sr.amount, 0
+        ))
+            as management_fee, -- DR-2140, DR-4426 off cycle revenues generating data in a dedicated revenue column
         0 as adjustments,
         sum(
             iff(
@@ -181,11 +185,13 @@ eor_invoices as (
         left join {{ ref('dim_eors') }} as eor
             on eor.eor_id = eor_c.eor_id
         left join platform_fees as eor_pf
-            on eor_pf.service_report_id = sr.servicereports_id
-            and eor_pf.fee_type = 'EOR_MONTHLY_FEE'
+            on
+                eor_pf.service_report_id = sr.servicereports_id
+                and eor_pf.fee_type = 'EOR_MONTHLY_FEE'
         left join platform_fees as mobility_pf
-            on mobility_pf.service_report_id = sr.servicereports_id
-            and mobility_pf.fee_type = 'MOBILITY_FEE'
+            on
+                mobility_pf.service_report_id = sr.servicereports_id
+                and mobility_pf.fee_type = 'MOBILITY_FEE'
 
         left join {{ ref('stg_deel_public__invoice') }} as i
             on

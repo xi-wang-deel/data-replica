@@ -109,6 +109,7 @@ with final as (
         is_paid_to_contractor,
         is_written_off,
         terminate_contract_after_payment,
+        is_payable_off_platform,
         is_one_off_invoice,
         is_gp_one_off_invoice,
         is_severance_accrual,

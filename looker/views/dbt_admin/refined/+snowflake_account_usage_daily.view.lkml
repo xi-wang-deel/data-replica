@@ -189,6 +189,27 @@ view: +snowflake_account_usage_daily {
     sql: ${TABLE}.adjustment_cloud_services_spend_usd ;;
     description: ""
   }
+
+  measure: end_of_period_account_balance_usd {
+    type: min
+    value_format_name: currency_value_format
+    sql: ${TABLE}.daily_remaining_balance ;;
+    description: "This is the last account balance usd value from the period"
+  }
+
+  measure: avg_daily_spend_usd {
+    type: average
+    value_format_name: currency_value_format
+    sql: ${TABLE}.total_spend_usd ;;
+    description: "This shows average daily spend in USD"
+  }
+
+  measure: avg_daily_credits_usd {
+    type: average
+    value_format_name: decimal_1
+    sql: ${TABLE}.total_credits ;;
+    description: "This shows average daily credits used"
+  }
 #}
 
 

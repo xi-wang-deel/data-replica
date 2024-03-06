@@ -1331,6 +1331,22 @@ with base_stream_union as (
         'Services' as new_revenue_type,
         'Payroll Year End Closing' as new_revenue_stream
 
+    union all
+
+    select
+        80 as revenue_stream_id,
+        'Payroll Parallel Run Fee' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'Global Payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-12-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'Payroll Parallel Run Fee' as new_revenue_stream
 
 )
 

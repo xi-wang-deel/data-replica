@@ -20,6 +20,10 @@ Sum of balance_diff in 2022
 Sum of balance_diff in 2023
 {% enddocs %}
 
+{% docs rpt_treasury_financial_accounts__balance_diff_2024 %}
+Sum of balance_diff in 2024
+{% enddocs %}
+
 {% docs rpt_treasury_financial_accounts__balance_diff_2023s1 %}
 Sum of balance_diff in the first semester of 2023 
 {% enddocs %}

@@ -267,6 +267,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__terminate_contract_after_payment") }}
 
+      - name: is_payable_off_platform
+        description: |
+          {{ doc("stg_deel_public__invoice__is_payable_off_platform") }}
+
       - name: _fivetran_deleted
         description: |
           {{ doc("stg_deel_public__invoice___fivetran_deleted") }}

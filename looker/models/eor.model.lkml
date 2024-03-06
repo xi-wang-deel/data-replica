@@ -643,6 +643,11 @@ explore: eor_active_contracts_aggregated {
 explore: eor_contracts_expected_to_start_aggregated {
   from: agg_eor_contracts_expected_to_start}
 
+explore: eor_quote_validation_logs {
+  from: eor_quote_validation_logs
+  label: "EOR Quote Validation logs"
+}
+
 explore: eor_incorrect_quote_validation_reports {
   from: eor_incorrect_quote_validation_reports
   label: "EOR Quote feedback from clients"

@@ -100,6 +100,18 @@ view: fact_jira_sprints_history {
     description: "Goal Defined by Sprint creator."
   }
 
+  dimension: status_beginning_sprint {
+    type: string
+    sql: ${TABLE}.status_beginning_sprint  ;;
+    description: "What status was the issue at the beginning of the first day of the sprint"
+  }
+
+  dimension: status_end_sprint {
+    type: string
+    sql: ${TABLE}.status_end_sprint  ;;
+    description: "What status was the issue at the end of the last day of the sprint"
+  }
+
   dimension: is_last_sprint {
     type: yesno
     hidden: yes

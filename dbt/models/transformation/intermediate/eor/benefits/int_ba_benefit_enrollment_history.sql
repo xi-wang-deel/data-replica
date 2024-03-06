@@ -187,7 +187,17 @@ final as (
         m.selected_benefit_provider_id,
         m.contract_id,
         c.contract_oid,
-        convert_timezone(c.timezone, c.completed_at) as contract_end_at,
+        convert_timezone('UTC', c.timezone, c.completed_at::timestamp_ntz) as contract_end_at_estimated,
+        case
+            when day(contract_end_at_estimated) != 1 then contract_end_at_estimated
+
+            -- When the Contract End date is on the 1st of the month but the anticipated end date is the last day of the
+            -- previous month, use the latter. This assures no monthly history is present for the current month.
+            when datediff(day, c.completion_date, contract_end_at_estimated) = 1 then c.completion_date
+            when
+                datediff(day, eor.contract_anticipated_or_realized_end_date, contract_end_at_estimated) = 1
+                then eor.contract_anticipated_or_realized_end_date
+        end as contract_end_at,
         e.estimated_enrolled_at,
         m.contract_type,
         case -- Specific modifications to Status
@@ -195,8 +205,8 @@ final as (
             when
                 m.status not in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT', 'EXPIRED')
                 and (
-                    convert_timezone(c.timezone, m.ended_at) < k.month
-                    or convert_timezone(c.timezone, m.deleted_at) < k.month
+                    convert_timezone('UTC', c.timezone, m.ended_at::timestamp_ntz) < k.month
+                    or convert_timezone('UTC', c.timezone, m.deleted_at::timestamp_ntz) < k.month
                 ) then 'NOT_ENROLLED'
             when e.ba_contract_benefit_id is not null then 'ENROLLED' -- If contract has at least an enrolled snapshot that month
             else m.status
@@ -225,6 +235,8 @@ final as (
                 and k.ba_contract_benefit_id = e.ba_contract_benefit_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on m.contract_id = c.contract_id
+        left join {{ ref('int_eor_contracts') }} as eor
+            on m.contract_id = eor.contract_id
         left join {{ ref('benefits_premiums') }} as p
             on
                 b.benefit_provider_name = p.benefit_provider_name

@@ -1082,6 +1082,39 @@ explore: golden_deel {
   }
 }
 
+explore: golden_deel_history {
+  from:  golden_deel_history
+  view_label: "» Golden Deel history"
+
+  join: golden_deel_max_adoption_per_org {
+    from: golden_deel_max_adoption_per_org
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${golden_deel_history.organization_id} = ${golden_deel_max_adoption_per_org.organization_id};;
+  }
+
+  join: golden_deel {
+    from: golden_deel
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${golden_deel_max_adoption_per_org.organization_id} = ${golden_deel.organization_id};;
+  }
+
+  join: organizations {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${golden_deel_history.organization_id} = ${organizations.organization_id};;
+  }
+
+  join: customer_success_manager {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organizations.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+}
+
 
 explore: fact_compliance_documents {
   from: fact_compliance_documents

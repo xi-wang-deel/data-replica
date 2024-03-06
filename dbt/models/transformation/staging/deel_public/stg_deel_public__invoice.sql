@@ -84,6 +84,7 @@ with final as (
         is_paid_to_contractor,
         coalesce(is_written_off, false) as is_written_off,
         terminate_contract_after_payment,
+        is_payable_off_platform,
         _fivetran_deleted,
 
         -- Dates

@@ -265,6 +265,7 @@ child_invoices_deel_fees_aggregated as (
         invoices as pi
         left join invoice_amt_conversion as ci
             on pi.invoice_id = ci.root_invoice_id
+    where pi.is_parent_invoice = true
     group by 1
 ),
 
@@ -482,6 +483,7 @@ final as (
         i.fee_credit_applied,
         i.charge_back,
         i.terminate_contract_after_payment,
+        i.is_payable_off_platform,
         i.description,
         i.cancellation_reason,
         i.cancelled_at,
@@ -632,22 +634,22 @@ final as (
         iff(receivable_status = 'overdue', true, false) as is_overdue,
 
         -- Deel Internal Fees aggregated by type
-        dfa.total_saas_fee_local_currency,
-        dfa.total_custom_domain_fee_local_currency,
-        dfa.total_equipment_fee_local_currency,
-        dfa.total_dpa_fee_local_currency,
-        dfa.total_outstanding_balance_local_currency,
-        dfa.total_deel_premium_fee_local_currency,
-        dfa.total_contractor_services_local_currency,
-        dfa.total_deel_fees_local_currency,
-        dfa.total_saas_fee_usd,
-        dfa.total_custom_domain_fee_usd,
-        dfa.total_equipment_fee_usd,
-        dfa.total_dpa_fee_usd,
-        dfa.total_outstanding_balance_usd,
-        dfa.total_deel_premium_fee_usd,
-        dfa.total_deel_fees_usd,
-        round(dfa.total_contractor_services_usd, 2) as total_contractor_services_usd,
+        coalesce(dfa.total_saas_fee_local_currency, 0) as total_saas_fee_local_currency,
+        coalesce(dfa.total_custom_domain_fee_local_currency, 0) as total_custom_domain_fee_local_currency,
+        coalesce(dfa.total_equipment_fee_local_currency, 0) as total_equipment_fee_local_currency,
+        coalesce(dfa.total_dpa_fee_local_currency, 0) as total_dpa_fee_local_currency,
+        coalesce(dfa.total_outstanding_balance_local_currency, 0) as total_outstanding_balance_local_currency,
+        coalesce(dfa.total_deel_premium_fee_local_currency, 0) as total_deel_premium_fee_local_currency,
+        coalesce(dfa.total_contractor_services_local_currency, 0) as total_contractor_services_local_currency,
+        coalesce(dfa.total_deel_fees_local_currency, 0) as total_deel_fees_local_currency,
+        coalesce(dfa.total_saas_fee_usd, 0) as total_saas_fee_usd,
+        coalesce(dfa.total_custom_domain_fee_usd, 0) as total_custom_domain_fee_usd,
+        coalesce(dfa.total_equipment_fee_usd, 0) as total_equipment_fee_usd,
+        coalesce(dfa.total_dpa_fee_usd, 0) as total_dpa_fee_usd,
+        coalesce(dfa.total_outstanding_balance_usd, 0) as total_outstanding_balance_usd,
+        coalesce(dfa.total_deel_premium_fee_usd, 0) as total_deel_premium_fee_usd,
+        coalesce(dfa.total_deel_fees_usd, 0) as total_deel_fees_usd,
+        round(coalesce(dfa.total_contractor_services_usd, 0), 2) as total_contractor_services_usd,
 
         -- Saas Fees Contract ID + Type
         wrdf.saas_fees_contract_id,
@@ -900,6 +902,7 @@ select
     is_paid_to_contractor,
     is_written_off,
     terminate_contract_after_payment,
+    is_payable_off_platform,
     is_one_off_invoice,
     is_gp_one_off_invoice,
     is_severance_accrual,

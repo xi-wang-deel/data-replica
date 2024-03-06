@@ -6192,6 +6192,10 @@ Flag to indicate if an invoice has been written off
 indicates whether to terminate contarct after payment or not
 {% enddocs %}
 
+{% docs stg_deel_public__invoice__is_payable_off_platform %}
+Flag to indicate if invoice is paid outside the platform
+{% enddocs %}
+
 {% docs stg_deel_public__invoice___fivetran_deleted %}
 Whether or not the record is deleted via Fivetran
 {% enddocs %}
@@ -7970,4 +7974,71 @@ Creation date of the g2n validation record
 
 {% docs stg_deel_public__g2n_report_validations__updated_at %}
 Last time when the g2n validation record was updated
+{% enddocs %}
+
+# stg_deel_public__equity_organization_agreements
+
+{% docs stg_deel_public__equity_organization_agreements__equity_organization_agreement_id %}
+PK of the table
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__file_id %}
+Reference to the file
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__organization_id %}
+Reference to the organization
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__public_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__created_as_type %}
+Indicates whether the agreement was created as already signed or as custom or regular
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__date_of_msa %}
+The Master Service Agreement date of the terms_and_conditions and addendum types
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__exhibit_letter %}
+Exhibit letter value of the exhibit_letter agreement type
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__price_per_eor %}
+Price per EOR of the terms_and_conditions agreement type
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__section_number %}
+Section number of the "addendum" agreement type created as "standard" one.
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__status %}
+Status of the agreement
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__type %}
+Agreement type
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__created_at %}
+Date when the agreement was created
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__signed_at %}
+Agreement effective date
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements__updated_at %}
+Date when the agreement was last updated
+{% enddocs %}
+
+# stg_deel_public__equity_organization_agreements_hris_profiles
+{% docs stg_deel_public__equity_organization_agreements_hris_profiles__equity_organization_agreement_id %}
+Reference to the equity organization agreement
+{% enddocs %}
+
+{% docs stg_deel_public__equity_organization_agreements_hris_profiles__hris_profile_id %}
+Reference to the hris profile
 {% enddocs %}

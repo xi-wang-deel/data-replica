@@ -268,6 +268,8 @@ sources:
       - name: notifications
       - name: notification_types
       - name: g2n_report_validations
+      - name: equity_organization_agreements
+      - name: equity_organization_agreements_hris_profiles
 
 
 

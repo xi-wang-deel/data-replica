@@ -377,6 +377,14 @@ models:
         description: |
           {{ doc("fintech_margin_payin__tms_cashin_usd") }}
 
+      - name: outstanding_balance_payment
+        description: |
+          {{ doc("fintech_margin_payin__outstanding_balance_payment") }}
+
+      - name: outstanding_balance_payment_usd
+        description: |
+          {{ doc("fintech_margin_payin__outstanding_balance_payment_usd") }}          
+
       - name: tms_fees
         description: |
           {{ doc("fintech_margin_payin__tms_fees") }}  
@@ -1270,7 +1278,11 @@ models:
 
       - name: is_amount_consistent
         description: |
-          {{ doc("fintech_margin_refund_payin__is_amount_consistent") }}  
+          {{ doc("fintech_margin_refund_payin__is_amount_consistent") }}
+
+      - name: is_deel_internal
+        description: |
+          {{ doc("fintech_margin_refund_payin__is_deel_internal") }}          
 
       - name: issued_at
         description: |
