@@ -24,7 +24,7 @@ with integrations as (
 
 ),
 
-syncs as (
+all_syncs as (
 
     select
         event_id as sync_id,
@@ -45,29 +45,62 @@ syncs as (
 
 ),
 
+xero_syncs as (
+
+    select
+        sync_id,
+        resource_id,
+        integration_id,
+        sync_status,
+        sync_item,
+        error_message,
+        'invoice_sync' as accounting_plugin,
+        is_synced,
+        is_error,
+        true as is_invoice,
+        false as is_deleted,                -- deleted rows excluded in this table, hence it is false
+        sync_updated_at as sync_created_at  -- data gets updated in this table, hence taking sync_updated_at
+
+    from {{ ref('int_xero_syncs') }}
+
+),
+
+stitched as (
+
+    select *
+    from all_syncs
+    union all
+    select *
+    from xero_syncs
+
+),
+
 final as (
 
     select
-        syncs.sync_id,
-        syncs.resource_id,
+        stitched.sync_id,
+        stitched.resource_id,
         integrations.integration_id,
         integrations.old_integration_id,
         integrations.organization_id,
         integrations.integration_name,
         integrations.integration_category,
-        syncs.sync_status,
-        syncs.sync_item,
-        syncs.error_message,
-        syncs.accounting_plugin,
-        syncs.is_synced,
-        syncs.is_error,
-        syncs.is_invoice,
-        syncs.is_deleted,
-        iff(syncs.is_invoice = true and syncs.is_synced = true, syncs.sync_created_at, null) as invoice_synced_at,
-        syncs.sync_created_at
+        stitched.sync_status,
+        stitched.sync_item,
+        stitched.error_message,
+        stitched.accounting_plugin,
+        stitched.is_synced,
+        stitched.is_error,
+        stitched.is_invoice,
+        stitched.is_deleted,
+        iff(stitched.is_invoice = true and stitched.is_synced = true, stitched.sync_created_at, null) as invoice_synced_at,
+        stitched.sync_created_at
 
     from integrations
-        inner join syncs on integrations.old_integration_id = syncs.integration_id
+        inner join stitched   -- can include old or current id's
+            on
+                integrations.integration_id = stitched.integration_id
+                or integrations.old_integration_id = stitched.integration_id
 
 )
 
