@@ -21,9 +21,11 @@ employer_of_record as (
     select
         organization_id,
         'EMPLOYER_OF_RECORD' as product_activated,
-        min(created_at) as first_time_product_activated
+        min(activated_at) as first_time_product_activated
     from int_contracts
-    where contract_type_main = 'eor'
+    where
+        contract_type_main = 'eor'
+        and activated_at is not null
     group by 1
 ),
 
@@ -31,9 +33,11 @@ global_payroll as (
     select
         organization_id,
         'GLOBAL_PAYROLL' as product_activated,
-        min(created_at) as first_time_product_activated
+        min(activated_at) as first_time_product_activated
     from int_contracts
-    where contract_type_main = 'gp'
+    where
+        contract_type_main = 'gp'
+        and activated_at is not null
     group by 1
 ),
 
@@ -41,9 +45,11 @@ contractor_management as (
     select
         organization_id,
         'CONTRACTOR_MANAGEMENT' as product_activated,
-        min(created_at) as first_time_product_activated
+        min(activated_at) as first_time_product_activated
     from int_contracts
-    where contract_type_main = 'ic'
+    where
+        contract_type_main = 'ic'
+        and activated_at is not null
     group by 1
 ),
 
