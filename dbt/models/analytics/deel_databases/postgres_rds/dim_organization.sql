@@ -377,6 +377,7 @@ final as (
         base_organization.is_trading_company,
         base_organization.is_hris_gender_field_enabled,
         base_organization.is_hris_ethnicity_field_enabled,
+        base_organization.is_daily_digest_active,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,

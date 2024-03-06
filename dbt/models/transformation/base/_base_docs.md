@@ -433,6 +433,10 @@ Is the organization part of the tier 4 release from the growth team
 Flag responsible to define trading companies using Trading Firm TM tag. Trading companies had contracts canceled in September23.
 {% enddocs %}
 
+{% docs base_organization__is_daily_digest_active %}
+Is the email daily digest activated for this organization
+{% enddocs %}
+
 {% docs base_organization__is_using_api %}
 True if organization uses API
 {% enddocs %}

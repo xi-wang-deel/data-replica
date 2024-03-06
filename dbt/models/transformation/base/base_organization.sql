@@ -365,6 +365,16 @@ insights_org_min_timestamp as (
     group by 1
 ),
 
+daily_digest_active as (
+    select
+        organiz.organization_id,
+        coalesce(settings.is_active, iff(right(2, organiz.organization_id) < 50, true, false)) as is_daily_digest_active
+    from
+        {{ ref('stg_deel_public__organizations') }} as organiz
+        left join {{ ref('stg_deel_public__daily_digest_email_settings') }} as settings
+            on organiz.organization_id = settings.organization_id
+),
+
 final as (
     select
         -- IDs
@@ -469,6 +479,7 @@ final as (
         apiu.organization_id is not null as is_using_api,
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
         coalesce(tc.organization_id is not null, false) as is_trading_company,
+        dd_settings.is_daily_digest_active,
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
         pa.is_global_payroll_enabled,
@@ -600,6 +611,8 @@ final as (
             on org.organization_id = point.organization_id
         left join insights_org_min_timestamp as iomt
             on org.organization_id = iomt.organization_id
+        left join daily_digest_active as dd_settings
+            on org.organization_id = dd_settings.organization_id
 )
 
 select *

@@ -911,6 +911,10 @@ models:
         description: |
           {{ doc("base_organization__is_trading_company") }}
 
+      - name: is_daily_digest_active
+        description: |
+          {{ doc("base_organization__is_daily_digest_active") }}
+
       - name: is_using_api
         description: |
           {{ doc("base_organization__is_using_api") }}

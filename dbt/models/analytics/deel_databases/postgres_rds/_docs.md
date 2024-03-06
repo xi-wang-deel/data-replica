@@ -93,6 +93,10 @@ Total number of employees associated with the company
 Flag responsible to define trading companies using Trading Firm TM tag. Trading companies had contracts canceled in September23.
 {% enddocs %}
 
+{% docs dim_organization__is_daily_digest_active %}
+Is the email daily digest activated for this organization
+{% enddocs %}
+
 {% docs dim_organization__total_arr_non_saas %}
 Annual recurring revenue where the revenue stream has is_saas as false
 {% enddocs %}

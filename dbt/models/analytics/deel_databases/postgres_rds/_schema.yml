@@ -1280,6 +1280,10 @@ models:
         description: |
           {{ doc("dim_organization__is_trading_company") }}
 
+      - name: is_daily_digest_active
+        description: |
+          {{ doc("dim_organization__is_daily_digest_active") }}
+
       - name: engage_billing_status
         description: 'billing status for the deel engage app - new, trial, free, activate or inactive'
 

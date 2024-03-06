@@ -1,0 +1,26 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__daily_digest_email_settings
+    description: |
+      Data Owner: Javier Diez, Platform Data
+
+      DEV Owner: Givi - Notifications Team
+
+      Table for daily digest activation
+
+    columns:
+      - name: id
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__daily_digest_email_settings__is_active") }}

@@ -8042,3 +8042,8 @@ Reference to the equity organization agreement
 {% docs stg_deel_public__equity_organization_agreements_hris_profiles__hris_profile_id %}
 Reference to the hris profile
 {% enddocs %}
+
+# stg_deel_public__daily_digest_email_settings
+{% docs stg_deel_public__daily_digest_email_settings__is_active %}
+is the email daily digest activated for this organization
+{% enddocs %}
