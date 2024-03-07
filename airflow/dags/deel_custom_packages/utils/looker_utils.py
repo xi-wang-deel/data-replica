@@ -7,7 +7,7 @@ from deel_custom_packages.utils.aws_utils import aws_secret
 class DeelLooker:
     logging.basicConfig(level=logging.INFO)
 
-    def __init__(self, func: str, func_kwargs: dict):
+    def __init__(self, func: str = None, func_kwargs: dict = None):
         self.func = func
         self.func_kwargs = func_kwargs
 
