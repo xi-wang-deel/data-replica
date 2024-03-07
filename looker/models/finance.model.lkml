@@ -82,6 +82,13 @@ explore: contractor_balances_daily {
       contractor_profile.tax_residence_country,
       contractor_profile.last_organization_id]
   }
+  join: contractor_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Contractor Country"
+    sql_on: ${contractor_profile.country} = ${contractor_country.alpha_2} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: eor_deposits {
