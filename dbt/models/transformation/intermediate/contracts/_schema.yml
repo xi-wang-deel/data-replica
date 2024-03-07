@@ -1166,6 +1166,14 @@ models:
         description: |
           {{ doc("deel_public__work_statements__updatedat") }}
 
+      - name: updatedat
+        description: |
+          {{ doc("deel_public__work_statements__updatedat") }}
+
+      - name: next_or_current_effective_date
+        description: |
+          {{ doc("int_work_statements__next_or_current_effective_date") }}
+
 
   - name: int_variable_compensation_activity
     description: |
