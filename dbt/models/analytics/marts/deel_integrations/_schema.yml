@@ -81,7 +81,11 @@ models:
 
       - name: external_employee_id
         description: |
-          {{ doc("stg_deel_integrations__events__employee_reference_id") }}
+          {{ doc("stg_deel_integrations__events__external_employee_id") }}
+
+      - name: raw_external_employee_id
+        description: |
+          {{ doc("stg_deel_integrations__events__raw_external_employee_id") }}
 
       - name: legal_entity_id
         description: |

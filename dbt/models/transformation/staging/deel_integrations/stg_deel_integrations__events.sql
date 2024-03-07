@@ -33,19 +33,31 @@ final as (
         id as event_id,
         resource_id::varchar as resource_id,
         integration_id::varchar as integration_id,
-        employee_reference::varchar as employee_reference_id,
-        iff(employee_reference_id is not null, {{ dbt_utils.generate_surrogate_key(['employee_reference_id', 'integration_id']) }}, null)
+        employee_reference::varchar as raw_external_employee_id,
+        iff(raw_external_employee_id is not null, {{ dbt_utils.generate_surrogate_key(['raw_external_employee_id', 'integration_id']) }}, null)
             as external_employee_id,
         legal_entity_id::varchar as legal_entity_id,
 
         -- Strings
         lower(integration_name) as integration_name,
         lower(type) as event_type,
-        iff(lower(status) in ('sync_completed', 'sync_failed'), lower(status), null) as event_status,
+
+        -- there are wrong statuses that should be considered as sync_failed
+        iff(lower(status) not in ('sync_completed', 'sync_failed'), 'sync_failed', lower(status)) as event_status_cleaned,
         'sync' as event_category, -- can include plugin in the future
 
         -- to-do: requires more cleaning
-        iff(trim(error_description) not in ('[null]', '}"', 'isOk\"":true'), trim(error_description), null) as error_message,
+        regexp_replace(trim(error_description), '[\\[\\]"]', '') as error_trimmed,
+        iff(
+            error_trimmed not in ('null', 'null, null', 'null, null, null, null', 'Done', 'GP: Done', 'isOk\\:true', ',isOk:true}', '}'),
+            error_trimmed, null
+        ) as error_message,
+
+        -- error_message must exist to map to sync_failed
+        case
+            when event_status_cleaned = 'sync_completed' or error_message is null then 'sync_completed'
+            when error_message is not null then 'sync_failed'
+        end as event_status,
 
         case
             {% for key, value in resource_types_mapping.items() -%}
@@ -68,4 +80,5 @@ final as (
 
 )
 
-select * from final
+select * exclude (error_trimmed, event_status_cleaned)
+from final

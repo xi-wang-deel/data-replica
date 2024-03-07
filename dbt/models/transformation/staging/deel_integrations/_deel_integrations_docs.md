@@ -214,7 +214,7 @@ The ID of the integration.
 The ID of resource that is synced against the integration.
 {% enddocs %}
 
-{% docs stg_deel_integrations__events__employee_reference_id %}
+{% docs stg_deel_integrations__events__raw_external_employee_id %}
 The raw employee reference ID for the sync.
 {% enddocs %}
 
