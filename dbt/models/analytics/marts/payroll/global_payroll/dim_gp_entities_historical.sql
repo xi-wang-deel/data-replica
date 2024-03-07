@@ -67,7 +67,9 @@ first_parallel_cycle_date_by_entity as (
     select
         payroll_legal_entity_id,
         min(cycle_start_date) as first_parallel_payroll_cycle_generated_at,
-        min(cycle_end_date) as first_parallel_payroll_cycle_completed_at
+        min(cycle_end_date) as first_parallel_payroll_cycle_completed_at,
+        min(first_payroll_submitted_at) as first_parallel_payroll_submitted_at,
+        min(first_payroll_approved_at) as first_parallel_payroll_approved_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_parallel_cycle = true
     group by payroll_legal_entity_id
@@ -77,7 +79,9 @@ first_regular_cycle_date_by_entity as (
     select
         payroll_legal_entity_id,
         min(cycle_start_date) as first_regular_payroll_cycle_generated_at,
-        min(cycle_end_date) as first_regular_payroll_cycle_completed_at
+        min(cycle_end_date) as first_regular_payroll_cycle_completed_at,
+        min(first_payroll_submitted_at) as first_regular_payroll_submitted_at,
+        min(first_payroll_approved_at) as first_regular_payroll_approved_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_regular_cycle = true
     group by payroll_legal_entity_id
@@ -167,11 +171,10 @@ final as (
         first_cycle.first_payroll_cycle_generated_at,
         first_cycle.first_payroll_cycle_completed_at,
         first_cycle.first_payroll_submitted_at,
+        -- definition time from entity creation to first regular cycle end date
         case
-            when first_cycle.first_payroll_cycle_completed_at is not null
-                then timestampdiff(hour, settings.created_at, first_cycle.first_payroll_cycle_completed_at)
-            when first_cycle.first_payroll_cycle_completed_at is null
-                then timestampdiff(hour, settings.created_at, current_timestamp())
+            when frce.first_regular_payroll_cycle_completed_at is not null
+                then timestampdiff(hour, entities.created_at, frce.first_regular_payroll_cycle_completed_at)
         end as time_to_onboard_entity_hours_raw,
         round(case
             when time_to_onboard_entity_hours_raw >= 0
@@ -183,8 +186,13 @@ final as (
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
         frce.first_regular_payroll_cycle_completed_at,
+        frce.first_regular_payroll_submitted_at,
+        frce.first_regular_payroll_approved_at,
         fpce.first_parallel_payroll_cycle_generated_at,
         fpce.first_parallel_payroll_cycle_completed_at,
+        fpce.first_parallel_payroll_submitted_at,
+        fpce.first_parallel_payroll_approved_at,
+
         fr.funding_request_g2n_feature_enabled_at,
 
         -- p90 calculation
