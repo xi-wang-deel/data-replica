@@ -9,14 +9,25 @@
   )
 }}
 -- is active filters were removed so that all products are taken into account, that way we can track data in the past when they were active
-with pricebookentry as (
-    select *
-    from {{ ref('stg_salesforce_legalpad__pricebookentry') }}
-),
-
-pricebook as (
+with pricebook as (
     select *
     from {{ ref('stg_salesforce_legalpad__pricebook2') }}
+),
+
+-- only a couple of pricebooks are actually used, they are given priority based on operations, to avoid duplicate values we limit by priority
+pricebookentry as (
+    select
+        *,
+        case
+            when pricebook_2_id = '01s1U00000AZ5WzQAL' then 1
+            when pricebook_2_id = '01s1U00000B1ubpQAB' then 2
+            when pricebook_2_id = '01s7V000000af0iQAA' then 3
+            else 4
+        end as pricebook_priority
+    from
+        {{ ref('stg_salesforce_legalpad__pricebookentry') }}
+    qualify
+        row_number() over (partition by pricebook_entry_id order by pricebook_priority asc) = 1
 ),
 
 products as (
@@ -51,9 +62,9 @@ joins_t as (
         products.last_modified_date as product_last_modified_date
     from
         pricebookentry
-        left join pricebook
+        inner join pricebook
             on pricebookentry.pricebook_2_id = pricebook.pricebook_id
-        left join products
+        inner join products
             on pricebookentry.product_2_id = products.product_id
 )
 
