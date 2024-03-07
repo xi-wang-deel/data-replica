@@ -84,6 +84,7 @@ measure: count_activated_integration {
     type: average
     description: "the average day differences between created time to activated time of integrations"
     sql: ${day_diff_from_created_to_activated};;
+    value_format_name: decimal_1
     drill_fields: [detail*]
   }
 
