@@ -14,6 +14,11 @@ with gp_entity_settings as (
     where experience_type = 'GP'
 ),
 
+icp as (
+    select *
+    from {{ ref('stg_deel_public__icps') }}
+),
+
 count_entities as (
     select count(distinct payroll_legal_entity_id) as total_entities
     from gp_entity_settings
@@ -138,6 +143,7 @@ final as (
         entities.legal_entity_name,
         entities.country_code,
         entities.payment_method,
+        icp.name as icp_name,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -225,6 +231,8 @@ final as (
             on settings.payroll_legal_entity_id = gp_pricing.legal_entity_id
         left join funding_request_g2n_feature as fr
             on settings.payroll_legal_entity_id = fr.legal_entity_id
+        left join icp
+            on settings.icp_id = icp.icp_id
 )
 
 select * exclude row_num
