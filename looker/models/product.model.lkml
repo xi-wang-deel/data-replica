@@ -398,7 +398,7 @@ explore: fact_gp_integrations_sync_attempts {
 }
 
 explore: tmp_fact_integrations {
-  view_label: "fact integrations"
+  view_label: "» fact integrations"
   description: "This table returns integrations including both Deel-built and partner-built. One row per integration.
 _tmp in the naming indicates temporary. Once the old model is deprecated, and downstream models will be updated by this model, the model will be renamed."
 
@@ -412,7 +412,7 @@ _tmp in the naming indicates temporary. Once the old model is deprecated, and do
 }
 
 explore: fact_integration_syncs {
-  view_label: "Integration sync attempts"
+  view_label: "» Integration sync attempts"
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
 
   from: fact_integration_syncs
