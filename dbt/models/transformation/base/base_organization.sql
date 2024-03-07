@@ -368,7 +368,7 @@ insights_org_min_timestamp as (
 daily_digest_active as (
     select
         organiz.organization_id,
-        coalesce(settings.is_active, iff(right(2, organiz.organization_id) < 50, true, false)) as is_daily_digest_active
+        coalesce(settings.is_active, iff(right(organiz.organization_id, 2) < 50, true, false)) as is_daily_digest_active
     from
         {{ ref('stg_deel_public__organizations') }} as organiz
         left join {{ ref('stg_deel_public__daily_digest_email_settings') }} as settings
