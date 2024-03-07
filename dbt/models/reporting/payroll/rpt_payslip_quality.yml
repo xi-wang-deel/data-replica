@@ -1,0 +1,143 @@
+version: 2
+
+models:
+
+  - name: rpt_payslip_quality
+    description:  |
+        Data Owner: First Last, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table provides payslip-level quality metrics, with each row representing a single payslip. 
+
+    columns:
+      - name: payslip_id
+        description: |
+          {{ doc("rpt_payslip_quality__payslip_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("rpt_payslip_quality__contract_oid") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("rpt_payslip_quality__employee_profile_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_payslip_quality__payroll_event_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("rpt_payslip_quality__payroll_package_id") }}
+
+      - name: rejected_by_user_id
+        description: |
+          {{ doc("rpt_payslip_quality__rejected_by_user_id") }}
+
+      - name: uploader_user_id
+        description: |
+          {{ doc("rpt_payslip_quality__uploader_user_id") }}
+
+      - name: adjusted_after_published
+        description: |
+          {{ doc("rpt_payslip_quality__adjusted_after_published") }}
+
+      - name: count_flag
+        description: |
+          {{ doc("rpt_payslip_quality__count_flag") }}
+
+      - name: cycle_quality
+        description: |
+          {{ doc("rpt_payslip_quality__cycle_quality") }}
+
+      - name: datediff_upload_payslip
+        description: |
+          {{ doc("rpt_payslip_quality__datediff_upload_payslip") }}
+
+      - name: flag_description
+        description: |
+          {{ doc("rpt_payslip_quality__flag_description") }}
+
+      - name: has_qa_flag
+        description: |
+          {{ doc("rpt_payslip_quality__has_qa_flag") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("rpt_payslip_quality__is_deleted") }}
+
+      - name: payment_status
+        description: |
+          {{ doc("rpt_payslip_quality__payment_status") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("rpt_payslip_quality__payroll_event_external_type") }}
+
+      - name: payslip_publishing_status
+        description: |
+          {{ doc("rpt_payslip_quality__payslip_publishing_status") }}
+
+      - name: payslip_type
+        description: |
+          {{ doc("rpt_payslip_quality__payslip_type") }}
+
+      - name: published_by
+        description: |
+          {{ doc("rpt_payslip_quality__published_by") }}
+
+      - name: publisher_email
+        description: |
+          {{ doc("rpt_payslip_quality__publisher_email") }}
+
+      - name: rejected_reason
+        description: |
+          {{ doc("rpt_payslip_quality__rejected_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("rpt_payslip_quality__status") }}
+
+      - name: upload_status
+        description: |
+          {{ doc("rpt_payslip_quality__upload_status") }}
+
+      - name: was_payslip_perfect
+        description: |
+          {{ doc("rpt_payslip_quality__was_payslip_perfect") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("rpt_payslip_quality__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("rpt_payslip_quality__cycle_start_date") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("rpt_payslip_quality__deleted_at") }}
+
+      - name: expected_pay_date
+        description: |
+          {{ doc("rpt_payslip_quality__expected_pay_date") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("rpt_payslip_quality__paid_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("rpt_payslip_quality__published_at") }}
+
+      - name: upload_due_at
+        description: |
+          {{ doc("rpt_payslip_quality__upload_due_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("rpt_payslip_quality__uploaded_at") }}
