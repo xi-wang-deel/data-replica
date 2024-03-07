@@ -8,3 +8,5 @@ sources:
       - name: ops_workbench_task_logs
       - name: ops_users
       - name: task_configurations
+      - name: custom_field_values
+      - name: custom_field_configurations

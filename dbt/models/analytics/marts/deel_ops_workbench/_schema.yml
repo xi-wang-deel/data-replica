@@ -130,4 +130,89 @@ models:
       - name: is_breached_sla
         description: |
           {{ doc("int_ops_workbench_tasks__is_breached_sla") }}
-          
+
+  - name: fact_ops_workbench_custom_fields
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+  
+      Slack Channel ID: C05BE04PLTF
+  
+      DEV Owner: Felipe Martinez Piazuelo, Ops-Workbench Team
+  
+      This model is for storing data about the custom field configurations and custom field values created by users related to ops workbench tasks.
+
+    columns:
+      - name: surrogate_primary_key
+        description: "Surrogate primary key."
+        tests:
+          - unique
+          - not_null
+
+      - name: custom_value_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value_id") }}
+
+      - name: custom_field_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_configuration_id") }}
+
+      - name: task_configuration_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__task_configuration_id") }}
+
+      - name: custom_field_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_name") }}
+
+      - name: dropdown_values
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__dropdown_values") }}
+
+      - name: custom_field_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__custom_field_type") }}
+
+      - name: mandatory_level
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__mandatory_level") }}
+
+      - name: reference
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__reference") }}
+
+      - name: redirect_to_url
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__redirect_to_url") }}
+
+      - name: is_editable
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__is_editable") }}
+
+      - name: custom_field_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__created_at") }}
+
+      - name: custom_field_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_configurations__updated_at") }}
+
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__task_id") }}
+
+      - name: custom_value
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value") }}
+
+      - name: replacements
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__replacements") }}
+
+      - name: custom_value_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__created_at") }}
+
+      - name: custom_value_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__custom_field_values__updated_at") }}
+
