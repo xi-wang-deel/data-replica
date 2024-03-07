@@ -2,6 +2,31 @@ include: "/looker/views/dbt_product/integrations/base/tmp_fact_integrations.view
 view: +tmp_fact_integrations {
 
 ##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Marco Mong
+## Created date: 2024-03-07
+## Updated date: 2024-03-07
+## Description:
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{ -- this enables to expand/collapse the code inside
+#}
+
+############
+#---SETS---#
+############
+
+#{
+#}
+
+
+##################
 #---DIMENSIONS---#
 ##################
 
