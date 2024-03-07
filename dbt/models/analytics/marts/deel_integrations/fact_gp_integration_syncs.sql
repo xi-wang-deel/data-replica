@@ -56,7 +56,7 @@ processed_syncs as (
             when sync_status = 'sync_failed' and next_sync_status = 'sync_completed'
                 then
                     -- if sync_completed time is > 1 day after sync_failed time, it is outstanding 
-                    coalesce(next_sync_created_at > sync_created_at + interval '1 day', false)
+                    case when next_sync_created_at > sync_created_at + interval '1 day' then true else false end  -- noqa: ST02
             when sync_status = 'sync_completed' then false
             when sync_status = 'sync_failed' then true
             else false
