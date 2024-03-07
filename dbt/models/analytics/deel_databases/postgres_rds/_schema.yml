@@ -1099,6 +1099,21 @@ models:
       - name: gp_customer_deliverables_enabled_at
         description: "Time when legal entity enabled GP customer deliverables"
 
+      - name: credit_score
+        description: "The current client score"
+
+      - name: credit_limit_currency
+        description: "The credit limit currency"
+
+      - name: credit_limit
+        description: "The limit of credit they can get from Deel"
+
+      - name: insurance_amount
+        description: "Amount covered by insurance"
+
+      - name: insurance_buyer_id
+        description: "This is the number we will use to identify the client for insurance purposes"
+
   - name: dim_organization
     description:  |
       Data Owner: Elijah Evans, Analytics Engineering Team
