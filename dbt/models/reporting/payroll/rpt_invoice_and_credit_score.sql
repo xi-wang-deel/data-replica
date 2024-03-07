@@ -13,7 +13,7 @@ with deposit_held_entity as (
     select
         i.organization_id,
         dl.legal_entity_id,
-        round(sum(dl.invoice_amount_usd_todays_fx_rate),2) as sum_deposit_held_usd_entity
+        round(sum(dl.invoice_amount_usd_todays_fx_rate), 2) as sum_deposit_held_usd_entity
     from {{ ref('deposit_liabilities') }} as dl
         left join {{ ref('fact_invoices') }} as i
             on dl.invoice_id = i.invoice_id
@@ -24,7 +24,7 @@ with deposit_held_entity as (
 deposit_held_org as (
     select
         i.organization_id,
-        round(sum(dl.invoice_amount_usd_todays_fx_rate),2) as sum_deposit_held_usd_org
+        round(sum(dl.invoice_amount_usd_todays_fx_rate), 2) as sum_deposit_held_usd_org
     from {{ ref('deposit_liabilities') }} as dl
         left join {{ ref('fact_invoices') }} as i
             on dl.invoice_id = i.invoice_id
@@ -162,13 +162,15 @@ final as (
         left join organization as o
             on mpe.organization_id = o.organization_id
         left join deposit_held_entity as dhe
-            on mpe.recipient_legal_entity_id = dhe.legal_entity_id
-            and mpe.organization_id = dhe.organization_id
+            on
+                mpe.recipient_legal_entity_id = dhe.legal_entity_id
+                and mpe.organization_id = dhe.organization_id
         left join deposit_held_org as dho
             on mpe.organization_id = dho.organization_id
         left join avg_days_pay_entity as adpe
-            on mpe.recipient_legal_entity_id = adpe.recipient_legal_entity_id
-            and mpe.organization_id = adpe.organization_id
+            on
+                mpe.recipient_legal_entity_id = adpe.recipient_legal_entity_id
+                and mpe.organization_id = adpe.organization_id
         left join avg_days_pay_org as adpo
             on mpe.organization_id = adpo.organization_id
         left join credit_score as cs
