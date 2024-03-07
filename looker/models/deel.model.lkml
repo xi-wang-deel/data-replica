@@ -40,6 +40,8 @@ include: "../views/dbt_contracts/refined/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_payments/refined/*.view.lkml"
 include: "../views/dbt_deel_hr/base/deel_hr_hris_profiles.view.lkml"
+include: "../views/dbt_benefits/base/ba_benefit_enrollment_history.view.lkml"
+include: "../views/dbt_benefits/refined/+ba_benefit_enrollment_history.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -1785,6 +1787,18 @@ explore: contract_movements_monthly {
 }
 
 explore: dim_shareholders {
+}
+
+explore: ba_benefit_enrollment_history {
+  label: "Benefits history"
+  view_label: "» Benefits history"
+  join: fact_contracts {
+    from: fact_contracts
+    view_label: "Contracts"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${ba_benefit_enrollment_history.contract_id} and ${fact_contracts.activated_month} <= ${ba_benefit_enrollment_history.observed_month} and (${fact_contracts.deactivated_month} >= ${ba_benefit_enrollment_history.observed_month} or ${fact_contracts.deactivated_month} is null);;
+    relationship: many_to_one
+  }
 }
 
 # VALUE FORMATS

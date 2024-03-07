@@ -169,6 +169,12 @@ view: fact_eor_benefit_revenues_extend {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
+  measure: life_insurance_fee_usd {
+    type: sum
+    sql: ${TABLE}."LIFE_INSURANCE_FEE_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
   measure: count_eor_contracts {
     type:  count_distinct
     sql: ${contract_id} ;;
