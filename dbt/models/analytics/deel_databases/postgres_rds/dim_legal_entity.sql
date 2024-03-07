@@ -22,6 +22,7 @@ with gp_integrations as (
 credit_score as (
     select
         legal_entity_id,
+        insurance_buyer_id,
         credit_score,
         credit_limit_currency,
         credit_limit,
@@ -35,6 +36,7 @@ final as (
         le.legal_entity_id,
         le.organization_id,
         le.vat_id,
+        cs.insurance_buyer_id,
 
         -- Strings
         le.name as legal_entity_name,

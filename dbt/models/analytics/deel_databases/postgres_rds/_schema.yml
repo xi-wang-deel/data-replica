@@ -1111,6 +1111,9 @@ models:
       - name: insurance_amount
         description: "Amount covered by insurance"
 
+      - name: insurance_buyer_id
+        description: "This is the number we will use to identify the client for insurance purposes"
+
   - name: dim_organization
     description:  |
       Data Owner: Elijah Evans, Analytics Engineering Team
