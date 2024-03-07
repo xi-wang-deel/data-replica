@@ -12,7 +12,7 @@ with gp_syncs as (
 
     select *
     from {{ ref('fact_integration_syncs') }}
-    where is_gp_resource
+    where is_gp_resource = true
     qualify
         row_number() over (partition by external_employee_id, sync_created_at::date order by sync_created_at desc) = 1
 ),
@@ -53,12 +53,16 @@ processed_syncs as (
         *,
         case
             when sync_status = 'sync_failed' and next_sync_status = 'sync_failed' then true
-            when sync_status = 'sync_failed' and next_sync_status = 'sync_completed' then false
+            when sync_status = 'sync_failed' and next_sync_status = 'sync_completed'
+                then
+                    -- if sync_completed time is > 1 day after sync_failed time, it is outstanding 
+                    coalesce(next_sync_created_at > sync_created_at + interval '1 day', false)
             when sync_status = 'sync_completed' then false
             when sync_status = 'sync_failed' then true
             else false
         end as is_outstanding,
         iff(sync_status = 'sync_failed' and next_sync_status = 'sync_completed', true, false) as is_resolved,
+        iff(is_resolved = true and next_sync_created_at <= sync_created_at + interval '1 day', true, false) as is_resolved_next_date,
         iff(last_sync_status = 'sync_failed' and row_num = 1, true, false) as is_now_outstanding,
 
         -- finding the first failed sync within a group of sync failures
@@ -102,6 +106,7 @@ final as (
         is_outstanding,
         is_now_outstanding,
         is_resolved,
+        is_resolved_next_date,
         is_deleted,
 
         -- Timestamps
