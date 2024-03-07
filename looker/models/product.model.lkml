@@ -611,6 +611,12 @@ explore: fact_admin_tags {
     relationship: one_to_many
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id} ;;
   }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.contract_id} = ${fact_admin_tags.contract_id};;
+  }
 }
 
 
