@@ -918,3 +918,9 @@ explore: fact_employee_payroll_taxes {
     sql_on: ${fact_employee_payroll_taxes.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
+
+explore: fact_prm_pcc_activity {
+  label: "PRMs Activities in PCC"
+  view_label: "» PRMs Activities in PCC"
+  description: "This table records PRMs' daily activity of task completions in the PCC."
+  }
