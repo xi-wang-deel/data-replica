@@ -19,6 +19,16 @@ with gp_integrations as (
     qualify row_number() over (partition by legal_entity_id order by hi.created_at desc) = 1
 ),
 
+credit_score as (
+    select
+        legal_entity_id,
+        credit_score,
+        credit_limit_currency,
+        credit_limit,
+        insurance_amount
+    from {{ ref('stg_deel_public__legal_entity_credit_scores') }}
+),
+
 final as (
     select
         -- IDs
@@ -38,9 +48,13 @@ final as (
         le.zip,
         le.phone as phone_number,
         le.payment_method,
+        cs.credit_score,
+        cs.credit_limit_currency,
 
         -- Numerics
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
+        cs.credit_limit,
+        cs.insurance_amount,
 
         -- Booleans
         le.is_deel_shield,
@@ -78,6 +92,8 @@ final as (
                 and gp_doc.value
         left join {{ ref('base_organization') }} as base_org
             on le.organization_id = base_org.organization_id
+        left join credit_score as cs
+            on le.legal_entity_id = cs.legal_entity_id
 )
 
 select *
