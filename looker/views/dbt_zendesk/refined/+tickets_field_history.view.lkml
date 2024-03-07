@@ -272,7 +272,6 @@ view: +tickets_field_history {
   dimension: time_to_assignment_in_seconds_minutes {
     type: number
     hidden: yes
-    value_format: "[hh]:mm:ss"
     sql: case
             when (${TABLE}.waiting_time_seconds <=0) then 0
             else ${time_to_response_in_seconds_minutes} - ${waiting_time_in_seconds_minutes}
@@ -282,17 +281,23 @@ view: +tickets_field_history {
   dimension: time_between_assignment_and_response_in_seconds_minutes {
     type: number
     hidden: yes
-    value_format: "[hh]:mm:ss"
     sql:${time_to_response_in_seconds_minutes} - ${time_to_assignment_in_seconds_minutes}
       ;;
+  }
+
+  dimension: minutes_between_assignment_and_status_change {
+    type: number
+    sql:iff(${TABLE}.time_from_assignment_to_status_change_seconds <=0, 0 , ${TABLE}.time_from_assignment_to_status_change_seconds) / 60.0
+      ;;
+    description: "Time between assignment and status change (minutes)"
   }
 
   dimension: time_between_assignment_and_status_change_in_seconds_minutes {
     type: number
     value_format: "[hh]:mm:ss"
-    sql:iff(${TABLE}.time_from_assignment_to_status_change_seconds <=0, 0 , ${TABLE}.time_from_assignment_to_status_change_seconds)
+    sql:iff(${TABLE}.time_from_assignment_to_status_change_seconds <=0, 0 , ${TABLE}.time_from_assignment_to_status_change_seconds) / 86400.0
       ;;
-    description: "Time between assignment and status change"
+    description: "Time between assignment and status change (hh:mm:ss)"
   }
 
   dimension: waiting_time_in_seconds_minutes {
@@ -303,17 +308,17 @@ view: +tickets_field_history {
           then (${TABLE}.waiting_time_seconds / 86400.0)
           else 0
           end;;
-    description: "Waiting Time: time between assignment and response/status change"
+    description: "Waiting Time: time between assignment and response/status change (hh:mm:ss)"
   }
 
   dimension: waiting_time_in_minutes {
     type: number
-    value_format: "[hh]:mm:ss"
+    value_format_name: decimal_2
     sql: case when (${TABLE}.waiting_time_seconds / 60 >= 0)
           then (${TABLE}.waiting_time_seconds / 60)
           else 0
           end;;
-    description: "Waiting Time: time between assignment and response/status change"
+    description: "Waiting Time: time between assignment and response/status change (minutes)"
   }
 
 
@@ -368,12 +373,11 @@ view: +tickets_field_history {
     hidden: yes
     value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_to_response_seconds / 86400.0 ;;
-    description: "Time to respond"
+    description: "Time to respond (hh:mm:ss)"
   }
 
   dimension: time_to_response_in_minutes {
     type: number
-    value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_to_response_seconds / 60 ;;
     description: "Time to respond in minutes"
   }
@@ -384,7 +388,7 @@ view: +tickets_field_history {
     hidden: yes
     value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_handling / 86400.0 ;;
-    description: "Time between statuses"
+    description: "Time between statuses (hh:mm:ss)"
   }
 
   dimension: time_handling_in_minutes{
@@ -568,35 +572,70 @@ view: +tickets_field_history {
 
   measure: avg_time_between_assignment_and_status_change_in_seconds_minutes {
     type: average
-    label: "Average minutes between assignment & status change"
-    group_label: "Time between assigment & status change"
+    label: "Average time between assignment & status change"
+    group_label: "Time between assignment & status change"
     filters:[is_cx_volume: "Yes"]
-    sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
-    value_format_name: decimal_2
+    sql: ${time_between_assignment_and_status_change_in_seconds_minutes};;
+    value_format: "[hh]:mm:ss"
     drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
-    description: "Average minutes between assignement & status change"
+    description: "Average time between assignment & status change (hh:mm:ss)"
   }
 
   measure: median_time_between_assignment_and_status_change_in_seconds_minutes {
     type: median
-    label: "Median(p50) minutes between assignment & status change"
-    group_label: "Time between assigment & status change"
+    label: "Median(p50) time between assignment & status change"
+    group_label: "Time between assignment & status change"
     filters:[is_cx_volume: "Yes"]
-    sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
-    value_format_name: decimal_2
+    sql: ${time_between_assignment_and_status_change_in_seconds_minutes};;
+    value_format: "[hh]:mm:ss"
     drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
-    description: "Median minutes between assignement & status change"
+    description: "Median time between assignment & status change (hh:mm:ss)"
   }
 
   measure: p95_time_between_assignment_and_status_change_in_seconds_minutes {
     type: percentile
     percentile: 95
-    label: "p95 minutes between assignment & status change"
-    group_label: "Time between assigment & status change"
+    label: "p95 time between assignment & status change"
+    group_label: "Time between assignment & status change"
     filters:[is_cx_volume: "Yes"]
-    sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
+    value_format: "[hh]:mm:ss"
+    sql: ${time_between_assignment_and_status_change_in_seconds_minutes};;
     drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
-    description: "95 percentile Time between assignement & status change"
+    description: "95 percentile time between assignment & status change (hh:mm:ss)"
+  }
+
+  measure: avg_minutes_between_assignment_and_status_change {
+    type: average
+    label: "Average minutes between assignment & status change"
+    group_label: "Time between assignment & status change"
+    filters:[is_cx_volume: "Yes"]
+    sql: ${minutes_between_assignment_and_status_change};;
+    value_format_name: decimal_2
+    drill_fields: [volume_detail*, minutes_between_assignment_and_status_change, time_between_assignment_and_status_change_in_seconds_minutes]
+    description: "Average time between assignment & status change (minutes)"
+  }
+
+  measure: median_minutes_between_assignment_and_status_change {
+    type: median
+    label: "Median(p50) minutes between assignment & status change"
+    group_label: "Time between assignment & status change"
+    filters:[is_cx_volume: "Yes"]
+    sql: ${minutes_between_assignment_and_status_change};;
+    value_format_name: decimal_2
+    drill_fields: [volume_detail*, minutes_between_assignment_and_status_change, time_between_assignment_and_status_change_in_seconds_minutes]
+    description: "Median time between assignment & status change (minutes)"
+  }
+
+  measure: p95_minutes_between_assignment_and_status_change {
+    type: percentile
+    percentile: 95
+    label: "p95 minutes between assignment & status change"
+    group_label: "Time between assignment & status change"
+    filters:[is_cx_volume: "Yes"]
+    value_format_name: decimal_2
+    sql: ${minutes_between_assignment_and_status_change};;
+    drill_fields: [volume_detail*, minutes_between_assignment_and_status_change, time_between_assignment_and_status_change_in_seconds_minutes]
+    description: "95 percentile time between assignment & status change (minutes)"
   }
 
   measure: count_distinct_dates {
@@ -631,7 +670,7 @@ view: +tickets_field_history {
     sql:${time_to_response_in_seconds_minutes};;
     value_format: "[hh]:mm:ss"
     drill_fields: [cx_response_detail*]
-    description: "Median time to respond"
+    description: "Median time to respond (hh:mm:ss)"
   }
 
   measure: avg_minutes_seconds_to_response_time {
@@ -640,7 +679,7 @@ view: +tickets_field_history {
     sql: ${time_to_response_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [cx_response_detail*]
-    description: "Average time to respond"
+    description: "Average time to respond (hh:mm:ss)"
   }
 
   measure: avg_waiting_time {
@@ -667,7 +706,7 @@ view: +tickets_field_history {
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [volume_detail*, median_waiting_time]
-    description: "Median waiting time: time between assignment and response/status change"
+    description: "Median waiting time: time between assignment and response/status change (hh:mm:ss)"
   }
 
   measure: avg_minutes_seconds_waiting_time {
@@ -676,7 +715,7 @@ view: +tickets_field_history {
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [volume_detail*, median_waiting_time]
-    description: "Average waiting time: time between assignment and response/status change"
+    description: "Average waiting time: time between assignment and response/status change (hh:mm:ss)"
   }
 
 
