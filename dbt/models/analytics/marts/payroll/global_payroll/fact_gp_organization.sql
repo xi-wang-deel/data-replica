@@ -39,8 +39,8 @@ organizations as (
         min(first_payroll_submitted_at) as first_payroll_submitted_at,
         min(first_parallel_payroll_submitted_at) as first_parallel_payroll_submitted_at,
         min(first_parallel_payroll_approved_at) as first_parallel_payroll_approved_at,
-        min(first_parallel_payroll_submitted_at) as first_regular_payroll_submitted_at,
-        min(first_parallel_payroll_approved_at) as first_regular_payroll_approved_at
+        min(first_regular_payroll_submitted_at) as first_regular_payroll_submitted_at,
+        min(first_regular_payroll_approved_at) as first_regular_payroll_approved_at
     from {{ ref('dim_gp_entities') }}
     where organization_id is not null
     group by 1
