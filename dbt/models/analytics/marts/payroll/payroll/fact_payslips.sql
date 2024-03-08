@@ -160,8 +160,14 @@ final as (
         -- Booleans
         iff(row_number() over (partition by eps.eor_contract_id order by eps.created_at desc) = 1, true, false) as is_most_recent,
         iff(pp.uploader_id = '-100', true, false) as is_api_integration,
-        iff(coalesce(eps.eor_contract_id, eps.peo_contract_id, eps.hris_contract_id, eps.global_payroll_contract_id) is null, true, false) as is_missing_contract_id,
-        iff(coalesce(eps.eor_contract_id, eps.peo_contract_id, eps.hris_contract_id, eps.global_payroll_contract_id) is not null and c.contract_id is null, true, false) as is_deleted_contract_id,
+        iff(coalesce(eps.eor_contract_id, eps.peo_contract_id, eps.hris_contract_id, eps.global_payroll_contract_id) is null, true, false)
+            as is_missing_contract_id,
+        iff(
+            coalesce(eps.eor_contract_id, eps.peo_contract_id, eps.hris_contract_id, eps.global_payroll_contract_id) is not null
+            and c.contract_id is null,
+            true,
+            false
+        ) as is_deleted_contract_id,
 
         -- Dates
         eps.from_date as cycle_start,
