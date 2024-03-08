@@ -369,13 +369,13 @@ models:
         description: |
           {{ doc("fintech_margin_payin__tms_fees_usd") }}
 
-      - name: tms_cashin
+      - name: net_tms_cashin
         description: |
-          {{ doc("fintech_margin_payin__tms_cashin") }}
+          {{ doc("fintech_margin_payin__net_tms_cashin") }}
 
-      - name: tms_cashin_usd
+      - name: net_tms_cashin_usd
         description: |
-          {{ doc("fintech_margin_payin__tms_cashin_usd") }}
+          {{ doc("fintech_margin_payin__net_tms_cashin_usd") }}
 
       - name: outstanding_balance_payment
         description: |
@@ -392,14 +392,6 @@ models:
       - name: tms_fees_usd
         description: |
           {{ doc("fintech_margin_payin__tms_fees_usd") }}  
-
-      - name: tms_cashin
-        description: |
-          {{ doc("fintech_margin_payin__tms_cashin") }}  
-
-      - name: tms_cashin_usd
-        description: |
-          {{ doc("fintech_margin_payin__tms_cashin_usd") }}
 
       - name: payment_from_client_balance_usd
         description: |

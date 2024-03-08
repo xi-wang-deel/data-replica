@@ -191,12 +191,28 @@ Total Fintech (TMS) cost charged by Provider for processing the payment
 Total Fintech cost (TMS) charged by Provider for processing the payment, in USD
 {% enddocs %}
 
+{% docs fintech_margin_payin__net_tms_cashin %}
+sum of money received (net) in Deel bank accounts following client payment of the invoice in question
+{% enddocs %}
+
+{% docs fintech_margin_payin__net_tms_cashin_usd %}
+sum of money received (net) in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_payin__tms_cashout %}
+sum of incoming money received in Deel bank accounts following client payment of the invoice in question
+{% enddocs %}
+
+{% docs fintech_margin_payin__tms_cashout_usd %}
+sum of incoming money received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
 {% docs fintech_margin_payin__tms_cashin %}
-sum of money received in Deel bank accounts following client payment of the invoice in question
+sum of outgoing money received in Deel bank accounts following client payment of the invoice in question
 {% enddocs %}
 
 {% docs fintech_margin_payin__tms_cashin_usd %}
-sum of money received in Deel bank accounts following client payment of the invoice in question, in USD
+sum of outgoing money received in Deel bank accounts following client payment of the invoice in question, in USD
 {% enddocs %}
 
 {% docs fintech_margin_payin__outstanding_balance_payment %}

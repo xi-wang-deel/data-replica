@@ -12,3 +12,7 @@ Shows the transaction USD amount, multiplied by -1 if the transaction is outgoin
 Financial transaction fee in usd
 {% enddocs %}
 
+{% docs int_reconciliation_invoices__transaction_currency %}
+Financial transaction currency applied to bank transaction.
+{% enddocs %}
+

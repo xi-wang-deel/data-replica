@@ -75,7 +75,8 @@ final as (
         base_invoices.payment_amount as invoice_payment_amount,
         base_invoices.payment_amount_usd as invoice_payment_amount_usd,
         transactions.provider,
-        reconciliations.reconciled_at
+        reconciliations.reconciled_at,
+        transactions.currency as transaction_currency
 
     from {{ ref('stg_deel_treasury__reconciliations') }} as reconciliations
         left join {{ ref('stg_deel_treasury__financial_transactions') }} as transactions
@@ -107,6 +108,7 @@ select
     deel_platform_type,
     direction,
     provider,
+    transaction_currency,
     -- Numerics
     transactions_fees,
     transactions_fees_usd,
