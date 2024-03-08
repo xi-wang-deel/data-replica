@@ -508,6 +508,22 @@ Difference in days between the publishing deadline and the current day
 Number of payslip approvers
 {% enddocs %}
 
+{% docs fact_payslips__contract_oid %}
+Contract OID. FK for multiples tables
+{% enddocs %}
+
+{% docs fact_payslips__contract_id %}
+Contract ID. FK for multiples tables. It is a coalesce of all types of contract id in the payslip model (eor, gp, hris and peo contract id)
+{% enddocs %}
+
+{% docs fact_payslips__is_missing_contract_id %}
+TRUE if the payslip ID in data source does not have a contract id 
+{% enddocs %}
+
+{% docs fact_payslips__is_deleted_contract_id %}
+TRUE if the contract ID of the payslip is an deleted contract in the contract models 
+{% enddocs %}
+
 # data_changes_management_logs
 
 {% docs data_changes_management_logs__data_changed_in_table %}
