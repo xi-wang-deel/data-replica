@@ -23,7 +23,18 @@ with final as (
 
         le.isdeelshield as is_deel_shield,
         replace(le.address['country'], '"', '') as country_code,
-        replace(le.address['province'], '"', '') as province,
+        coalesce(
+            replace(
+                coalesce(le.address['province'], le.address['state']),
+                '"',
+                ''
+            ),
+            replace(
+                coalesce(le.postaladdress['province'], le.postaladdress['state']),
+                '"',
+                ''
+            )
+        ) as province,
         replace(le.address['city'], '"', '') as city,
         replace(le.address['street'], '"', '') as street,
         replace(le.address['zip'], '"', '') as zip,

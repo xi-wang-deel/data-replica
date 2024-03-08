@@ -6,7 +6,7 @@
     full_refresh = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'policy',
-    tags = ['weekly']
+    tags = ['monthly']
 ) }}
 
 
@@ -172,5 +172,5 @@ final as (
 select *
 from final
 {% if is_incremental() %}
-    where date_trunc(day, inserted_at) not in (select distinct date_trunc(day, inserted_at) from {{ this }})
+    where date_trunc(day, inserted_at) > (select distinct date_trunc(day, inserted_at) from {{ this }} where inserted_at is not null)
 {% endif %}
