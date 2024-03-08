@@ -20,6 +20,7 @@ with final as (
         pp.payroll_event_external_reference,
         pp.payroll_event_external_type,
         pp.icp_id,
+        pp.customer_deliverable_id,
 
         -- Strings
         pp.description,

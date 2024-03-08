@@ -439,6 +439,10 @@ models:
         description: |
           {{ doc("stg_deel_public__payroll_packages__work_cycle_start_date") }}
 
+      - name: customer_deliverable_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__customer_deliverable_id") }}
+
   - name: int_deel_master_country_teams
     description:  |
         Data Owner: Joao Ducatti, Payroll
