@@ -509,7 +509,8 @@ view: +tickets_field_history {
       value: "yes"
     }
     drill_fields: [volume_detail*]
-    description: "Count Internal Help Requested Tickets"
+    description: "Count Internal Help Requested Tickets (indicated by 'internal_help' tags added at specfic times"
+    hidden: yes
   }
 
   measure: count_requested_internal_help_assistance_tickets {
