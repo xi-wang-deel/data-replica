@@ -863,6 +863,11 @@ explore: dim_master_country_teams {
     relationship: one_to_many
     sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
   }
+
+  join: dim_country {
+    relationship: many_to_one
+    sql_on: ${dim_master_country_teams.country_code} = ${dim_country.alpha_2} ;;
+  }
 }
 
 explore: dim_legal_entity {

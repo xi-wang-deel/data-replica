@@ -35,12 +35,6 @@ view: dim_country {
     sql: ${TABLE}."CURRENCY_CODE" ;;
   }
 
-  # dimension: currency_number {
-  #   type: number
-  #   hidden: yes
-  #   sql: ${TABLE}."CURRENCY_NUMBER" ;;
-  # }
-
   dimension: deel_region {
     type: string
     sql: ${TABLE}."DEEL_REGION" ;;
@@ -83,11 +77,6 @@ view: dim_country {
   dimension: webflow_name {
     type: string
     sql: ${TABLE}."WEBFLOW_NAME" ;;
-  }
-
-  dimension: deel_mobility_region {
-    type: string
-    sql: ${TABLE}."DEEL_MOBILITY_REGION" ;;
   }
 
   dimension: tier {
