@@ -510,7 +510,7 @@ view: fact_pcc_tasks {
     hidden: no
     type: count_distinct
     sql: ${unique_key} ;;
-    description: "Count completed manual tasks"
+    description: "Count completed manual tasks in PCC"
     filters: [ task_type: "Manual",  task_state: "done, not_applicable", action_source: "PCC"]
     drill_fields: [detail*]
   }
@@ -526,7 +526,7 @@ view: fact_pcc_tasks {
     type: number
     value_format_name: percent_2
     sql: ${count_completed_manual_tasks_in_pcc}/ NULLIF(${count_manual_tasks},0) ;;
-    description: "% of manual tasks completed"
+    description: "% of manual tasks completed in PCC"
   }
 
 
