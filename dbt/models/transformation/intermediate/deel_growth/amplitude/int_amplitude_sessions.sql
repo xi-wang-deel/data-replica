@@ -99,7 +99,7 @@ sessions as (
         min(event_at) as session_started_at,
         max(event_at) as session_completed_at
     from with_first_utms
-    {{ dbt_utils.group_by(n=7) }}
+    {{ dbt_utils.group_by(n=7) }} -- noqa
 ),
 
 final as (

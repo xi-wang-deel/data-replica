@@ -57,6 +57,8 @@
 
 /dbt/models/analytics/marts/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 
+# All dbt model changes to Amplitude intermediate tables require Trevor, Elijah or Petter's approval
+/dbt/models/transformation/intermediate/deel_growth/amplitude/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 
 # All Looker model changes to Core require Trevor, Elijah, or Petter's approval
 /looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
