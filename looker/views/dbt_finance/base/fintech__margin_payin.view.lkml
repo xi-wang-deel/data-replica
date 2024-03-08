@@ -355,18 +355,46 @@ view: fintech__margin_payin {
     description: "Total Fintech cost charged by Provider for processing the payment, in USD"
   }
 
+  dimension: net_tms_cashin {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.net_tms_cashin ;;
+    description: "sum of money received in Deel bank accounts following client payment of the invoice in question"
+  }
+
+  dimension: net_tms_cashin_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.net_tms_cashin_usd ;;
+    description: "sum of money received in Deel bank accounts following client payment of the invoice in question, in USD"
+  }
+
   dimension: tms_cashin {
     type: number
     group_label: " Local Currency"
     sql: ${TABLE}.tms_cashin ;;
-    description: "sum of money received in Deel bank accounts following client payment of the invoice in question"
+    description: "sum of incoming money received in Deel bank accounts following client payment of the invoice in question"
   }
 
   dimension: tms_cashin_usd {
     type: number
     group_label: " USD"
     sql: ${TABLE}.tms_cashin_usd ;;
-    description: "sum of money received in Deel bank accounts following client payment of the invoice in question, in USD"
+    description: "sum of incoming money received in Deel bank accounts following client payment of the invoice in question, in USD"
+  }
+
+  dimension: tms_cashout {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.tms_cashout ;;
+    description: "sum of outgoing money received in Deel bank accounts following client payment of the invoice in question"
+  }
+
+  dimension: tms_cashout_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.tms_cashout_usd ;;
+    description: "sum of outgoing money received in Deel bank accounts following client payment of the invoice in question, in USD"
   }
 
   dimension: payment_from_client_balance {

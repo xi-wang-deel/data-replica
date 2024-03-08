@@ -181,11 +181,11 @@ view: +fintech__margin_payin {
     value_format_name: million_thousand_value_format
     sql: ${shield_revenue};;
   }
-  measure: sum_tms_cashin {
+  measure: sum_net_tms_cashin {
     type:  sum
     group_label: "Local Currency Sum"
     value_format_name: million_thousand_value_format
-    sql: ${tms_cashin};;
+    sql: ${net_tms_cashin};;
   }
   measure: sum_tms_fees {
     type:  sum
@@ -300,11 +300,11 @@ view: +fintech__margin_payin {
     value_format_name: currency_value_format
     sql: ${shield_revenue_usd};;
   }
-  measure: sum_tms_cashin_usd {
+  measure: sum_net_tms_cashin_usd {
     type:  sum
         group_label: "USD Sum"
     value_format_name: currency_value_format
-    sql: ${tms_cashin_usd};;
+    sql: ${net_tms_cashin_usd};;
   }
   measure: sum_tms_fees_usd {
     type:  sum
