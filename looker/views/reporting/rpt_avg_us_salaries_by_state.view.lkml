@@ -33,7 +33,20 @@ view: rpt_avg_us_salaries_by_state {
     type: string
     sql: ${TABLE}."WORKER_STATE" ;;
   }
+  dimension_group: inserted_at {
+    type: time
+    timeframes: [date, week]
+    sql: ${TABLE}."INSERTED_AT" ;;
+  }
   measure: count {
     type: count
+  }
+  measure: active_employees {
+    type: max
+    sql: ${count_employees}  ;;
+  }
+  measure: employees_per_org {
+    type: max
+    sql: ${avg_employees_per_org}  ;;
   }
 }
