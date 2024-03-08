@@ -190,13 +190,6 @@ final as (
             on eps.eor_contract_id = eorc.eor_contract_id
         left join contracts as c
             on coalesce(eorc.contract_id, eps.global_payroll_contract_id, eps.peo_contract_id, eps.hris_contract_id) = c.contract_id
---         left join employment as e_eor
---             on eps.eor_contract_id = e_eor.eor_contract_id
---         left join employment as e_gp
---             on eps.global_payroll_contract_id = e_eor.gp_contract_id
---         left join employment as e_peo
---             on eps.peo_contract_id = e_peo.peo_contract_id
---             on coalesce(eps.eor_contract_id, eps.global_payroll_contract_id) = coalesce(ee.eor_contract_id, ee.gp_contract_id)
         left join payslip_approval as pa
             on eps.payslip_id = pa.payslip_id
         left join calendar_comparison
