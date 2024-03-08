@@ -474,6 +474,14 @@ Boolean flag to identify whether the payroll cycle has a general ledger generate
 "Work cycle end date"
 {% enddocs %}
 
+{% docs payroll_packages__customer_deliverable_id %}
+FK for customer deliverable table.
+{% enddocs %}
+
+{% docs payroll_packages__description %}
+Payroll package description created by PRMs
+{% enddocs %}
+
 # fact_payslips.sql
 
 {% docs fact_payslips__payslip_type %}

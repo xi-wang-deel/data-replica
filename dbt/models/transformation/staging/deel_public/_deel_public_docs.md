@@ -5341,6 +5341,9 @@ Work cycle end date
 Work cycle end date
 {% enddocs %}
 
+{% docs stg_deel_public__payroll_packages__customer_deliverable_id %}
+FK for customer deliverable table
+{% enddocs %}
 
 # stg_deel_public__withdrawal
 

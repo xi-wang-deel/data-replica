@@ -518,6 +518,14 @@ models:
         description: |
           {{ doc("payroll_packages__work_cycle_start_date") }}
 
+      - name: customer_deliverable_id
+        description: |
+          {{ doc("payroll_packages__customer_deliverable_id") }}
+
+      - name: description
+        description: |
+          {{ doc("payroll_packages__description") }}
+
   - name: gross_to_net_payroll_report_items
     description: |
       Data Owner: Joao Ducatti, Payroll Data
