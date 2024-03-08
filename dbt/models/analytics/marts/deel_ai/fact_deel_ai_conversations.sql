@@ -16,6 +16,7 @@ select
     {{ dbt_utils.generate_surrogate_key(['cc.conversation_content_id', 'c.conversation_id']) }} as conversation_pk_id,
     c.organization_id,
     c.user_ref as user_id,
+    c.profile_id,
     -- Strings
     cc.question,
     cc.answer,
@@ -25,6 +26,7 @@ select
     cc.gpt_type,
     cc.ai_type,
     c.user_type,
+    c.profile_type,
     -- Numerics
     cc.feedback_score,
     cc.feedback_last_response_time,
