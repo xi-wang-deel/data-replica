@@ -29,7 +29,7 @@ gp_legal_entities as (
     select
         integration_id,
         array_distinct(array_agg(legal_entity_id)) as gp_legal_entity_ids
-    from {{ ref('int_hr_integration_syncs') }}
+    from {{ ref('int_integration_syncs') }}
     where
         is_gp_resource
         and is_synced

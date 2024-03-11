@@ -12,7 +12,9 @@ with gp_syncs as (
 
     select *
     from {{ ref('fact_integration_syncs') }}
-    where is_gp_resource = true
+    where
+        is_gp_resource = true
+        and external_employee_id is not null
     qualify
         row_number() over (partition by external_employee_id, sync_created_at::date order by sync_created_at desc) = 1
 ),

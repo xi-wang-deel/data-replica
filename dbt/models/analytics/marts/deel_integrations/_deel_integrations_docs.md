@@ -46,7 +46,7 @@ Flag whether the month is the first active month for the integration.
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID**: C05BE04PLTF  
 **Dev Owner**: Integrations  
-**Model description**: This table returns sync events of Accounting and HRIS integrations. One row per sync event.
+**Model description**: This table returns sync events of integrations. One row per sync event.
 {% enddocs %}
 
 {% docs fact_integration_syncs__sync_id %}

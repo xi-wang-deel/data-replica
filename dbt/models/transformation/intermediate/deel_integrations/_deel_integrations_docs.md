@@ -17,3 +17,13 @@ Application name as filled out in the survey submission
 {% docs int_integration_schemas_mapped__is_ms_teams_integration_activated %}
 Flag indicating whether MS Teams integration was activated. (a notification plugin enabled and data synced)
 {% enddocs %}
+
+
+# int_integration_syncs
+
+{% docs int_integration_syncs %}
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID:** C05BE04PLTF  
+**DEV Owner:** Integrations  
+**Model description:** This table returns syncs against integrations except accounting integrations. One row per sync event.
+{% enddocs %}

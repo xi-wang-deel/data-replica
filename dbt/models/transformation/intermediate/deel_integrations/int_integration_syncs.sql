@@ -1,14 +1,14 @@
--- int_hr_integration_syncs.sql
+-- int_integration_syncs.sql
 
 {{
   config(
     materialized = 'table',
-    schema = 'deel_hr',
+    schema = 'deel_integrations',
     tags = ['hourly']
   )
 }}
 
--- hris integrations
+-- Deel-built integrations except accounting
 with integrations as (
 
     select
@@ -23,7 +23,8 @@ with integrations as (
 
     from {{ ref('int_integrations_base') }}
     where
-        integration_category = 'hris'
+        integration_built_by = 'deel'
+        and integration_category != 'accounting'
         and integration_connected_at is not null
 
 ),
