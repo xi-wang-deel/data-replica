@@ -208,6 +208,21 @@ view: fact_work_statements {
     sql: CAST(${TABLE}."TO_BE_APPLIED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: to_be_applied_at {
+    description: "Timestamp when should this statement be applied"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."TO_BE_APPLIED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: first_cycle_day {
     description: "Day of week(1-7)|month(1-31) for payment depends on cycle scale, used in payment cycles dates calculation"
     type: number
