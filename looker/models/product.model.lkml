@@ -424,6 +424,20 @@ explore: fact_integration_syncs {
   }
 }
 
+explore: fact_gp_integration_syncs {
+  view_label: "» GP Integration sync attempts"
+  description: "This table returns GP integration sync events per day per external employee.
+It is designed to find GP sync errors of employees to report on outstanding (unresolved) errors over time."
+
+  from: fact_gp_integration_syncs
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_gp_integration_syncs.organization_id};;
+  }
+}
+
 explore: fact_accounting_integrations_monthly_activity {
   view_label: "» Monthly Accounting Integrations Activity"
   description: "This table returns active months of integrations per organization per month.
