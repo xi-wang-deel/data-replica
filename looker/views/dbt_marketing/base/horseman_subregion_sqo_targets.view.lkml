@@ -41,25 +41,34 @@ view: horseman_subregion_sqo_targets {
     description: "Primary key"
   }
 
-  dimension: target_month {
-    type: date
+  dimension_group: target {
+    type: time
+    timeframes: [
+      month,
+      month_name,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.target_month ;;
     description: "Calendar month of target"
   }
 
   dimension: region {
+    hidden: yes
     type: string
     sql: ${TABLE}.region ;;
     description: "Region of target - that are defined by RevOps team - AMS, EMEA, BRAZIL or APAC"
   }
 
   dimension: subregion {
+    hidden: yes
     type: string
     sql: ${TABLE}.subregion ;;
     description: "Subregion of target - that are defined by RevOps team - UKI, BENELUX, DACH, LATAM NON-BRAZIL etc."
   }
 
   dimension: horseman {
+    hidden: yes
     type: string
     sql: ${TABLE}.horseman ;;
     description: "Horseman of target - Inbound Marketing Direct, Inbound Marketing Influenced, Inbound Product, Inbound Partner, Inbound Partner Influenced, Outbound SDR, Outbound AE"
@@ -80,12 +89,21 @@ view: horseman_subregion_sqo_targets {
   }
 
   measure: sqo_target {
+    group_label: "Counts"
     label: "SQO Target"
     type: sum
     sql:${TABLE}.sqo_target ;;
     value_format_name: decimal_0
     description: "Sales Qualified Opportunity(SQO) target value"
     sql_distinct_key: ${horseman_subregion_month_id} ;;
+  }
+
+  measure: num_sqo_vs_target {
+    label: "SQO vs Target %"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${salesforce_opportunities.num_sales_qualified_opportunities} / nullif(${sqo_target}, 0) ;;
+    value_format_name: percent_1
   }
 
 #}
