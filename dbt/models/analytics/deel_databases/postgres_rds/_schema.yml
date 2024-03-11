@@ -2509,6 +2509,10 @@ models:
         description: |
           {{ doc("deel_public__work_statements__to_be_applied_date") }}
 
+      - name: to_be_applied_at
+        description: |
+          {{ doc("deel_public__work_statements__to_be_applied_at") }}
+
       - name: closest_affected_pay_date
         description: |
           {{ doc("deel_public__work_statements__closest_affected_pay_date") }}
