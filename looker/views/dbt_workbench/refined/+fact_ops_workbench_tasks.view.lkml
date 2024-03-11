@@ -8,7 +8,7 @@ view: +fact_ops_workbench_tasks {
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20
-## Updated date: 2023-12-21
+## Updated date: 2024-03-12
 ## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
 
 
@@ -46,6 +46,15 @@ view: +fact_ops_workbench_tasks {
     filters: [is_breached_sla: "yes"]
     drill_fields: [drill_details*]
     description: "The number of tasks that breached SLA"
+    value_format_name: decimal_0
+  }
+
+  measure: count_reopened_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [is_reopened: "yes"]
+    drill_fields: [drill_details*]
+    description: "The number of tasks that were reopened"
     value_format_name: decimal_0
   }
 
