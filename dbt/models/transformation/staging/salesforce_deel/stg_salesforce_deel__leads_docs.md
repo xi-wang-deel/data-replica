@@ -161,6 +161,11 @@ The last date the lead reached marketing_engaged status (overwritten if it happe
 The last time the lead reached marketing_qualified status (overwritten if it happens multiple times)
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__sales_ready_date %}
+The first time the lead reached sales_ready status - (Sales Ready means A or B graded MQLs)
+It is casted as date because logic runs once a day
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__sales_working_at %}
 The last time the lead reached sales_accepted (sales_working) status (overwritten if it happens multiple times)
 {% enddocs %}

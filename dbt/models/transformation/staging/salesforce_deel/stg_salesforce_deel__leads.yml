@@ -166,6 +166,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_leads__marketing_qualified_at") }}
 
+        - name: sales_ready_date
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__sales_ready_date") }}
+
         - name: sales_working_at
           description: | 
             {{ doc("stg_salesforce_deel_leads__sales_working_at") }}

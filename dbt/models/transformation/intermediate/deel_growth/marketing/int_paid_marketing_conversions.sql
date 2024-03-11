@@ -46,6 +46,7 @@ aggregated as (
         count(attribution.touchpoint_id) as num_touchpoints,
         sum(attribution.prospect_multiplier) as num_prospects,
         sum(attribution.prospect_multiplier * attribution.marketing_qualified) as num_marketing_qualified,
+        sum(attribution.prospect_multiplier * attribution.sales_ready) as num_sales_ready,
         sum(attribution.prospect_multiplier * attribution.demo_occurred) as num_demo_occurred,
         sum(attribution.prospect_multiplier * attribution.sales_working) as num_sales_working,
         sum(attribution.downloads) as num_downloads,
