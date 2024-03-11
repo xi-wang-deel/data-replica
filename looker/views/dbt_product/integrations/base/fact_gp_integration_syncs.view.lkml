@@ -10,7 +10,7 @@ view: fact_gp_integration_syncs {
 ## Owner:'MARCO_MONG' ;;
 ## Created date:03/08/24;;
 ## Updated date:03/08/24;;
-## Description:'';;
+## Description:'This table returns GP integration sync events per day per external employee. It is designed to find GP sync errors of employees to report on outstanding (unresolved) errors over time.';;
 
 #}
 
