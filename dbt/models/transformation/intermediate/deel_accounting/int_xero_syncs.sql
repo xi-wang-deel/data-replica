@@ -31,7 +31,8 @@ syncs as (
         bill_sync_attempt_id as resource_id,
         integration_id as old_integration_id,
         invoice_id,
-        sync_attempt_status as sync_status,
+        -- mapping cases where sync failed without error to sync_ignored
+        iff(sync_attempt_status = 'sync_failed' and is_error = false, 'sync_ignored', sync_attempt_status) as sync_status,
         sync_resource_type as sync_item,
         error_message,
         is_error,

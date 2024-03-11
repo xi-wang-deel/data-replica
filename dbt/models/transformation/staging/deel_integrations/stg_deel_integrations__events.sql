@@ -41,9 +41,7 @@ final as (
         -- Strings
         lower(integration_name) as integration_name,
         lower(type) as event_type,
-
-        -- there are wrong statuses that should be considered as sync_failed
-        iff(lower(status) not in ('sync_completed', 'sync_failed'), 'sync_failed', lower(status)) as event_status_cleaned,
+        lower(status) as event_status_cleaned,
         'sync' as event_category, -- can include plugin in the future
 
         -- to-do: requires more cleaning
