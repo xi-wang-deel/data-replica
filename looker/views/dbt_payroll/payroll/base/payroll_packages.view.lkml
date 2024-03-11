@@ -14,7 +14,8 @@ view: payroll_packages {
     fields: [
       legal_entity_id,
       experience_type,
-      package_type
+      package_type,
+      description
     ]
   }
 
@@ -77,6 +78,15 @@ view: payroll_packages {
     description: "The template ID used in the Global Payroll General Ledger report"
     sql: ${TABLE}."GP_GL_TEMPLATE_ID" ;;
   }
+
+  dimension: customer_deliverable_id {
+    label: "Customer Deliverable ID"
+    group_label: "IDs"
+    type: string
+    description: "ID to identify customer deliverable documents uploaded"
+    sql: ${TABLE}."CUSTOMER_DELIVERABLE_ID" ;;
+  }
+
 
   dimension_group: created {
     group_label: "Date Fields"
@@ -201,6 +211,14 @@ view: payroll_packages {
     group_label: "Payroll Information"
     type: string
     sql: ${TABLE}."UPLOAD_STATUS" ;;
+  }
+
+  dimension: description {
+    label: "Payroll Package Description"
+    group_label: "Payroll Information"
+    type: string
+    description: "Description of payroll package created by PRMs"
+    sql: ${TABLE}."DESCRIPTION" ;;
   }
 
   dimension: is_payroll_entity_setting_active {

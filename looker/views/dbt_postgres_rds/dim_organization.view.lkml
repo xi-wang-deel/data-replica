@@ -778,6 +778,30 @@ view: dim_organization {
   }
 
   #}
+
+  ##################
+  #----ARR----#
+  #{
+
+  dimension: count_eor_overdue_invoices {
+    group_label: "7) Invoice Dimensions"
+    description: "Total number of overdue invoices for EOR contracts"
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_eor_overdue_invoices ;;
+  }
+
+  dimension: total_eor_overdue_invoices_amount {
+    group_label: "7) Invoice Dimensions"
+    description: "Total overdue amount in USD for EOR contracts"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.total_eor_overdue_invoices_amount ;;
+  }
+
+  #}
+
+
 #}
 
 ##################
