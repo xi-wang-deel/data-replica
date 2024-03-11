@@ -42,9 +42,6 @@ services:
             - type: bind
               source: "~/rsa_snowflake_key.p8"
               target: "/usr/local/deel_user_files/rsa_snowflake_key.p8"
-            - type: bind
-              source: "../../.env"
-              target: "/usr/local/.env"
         ports:
             - "8080:8080"
         command: local-runner
