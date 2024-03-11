@@ -69,6 +69,7 @@ with final as (
         crunchbase_crunchbase_rank_c as crunchbase_rank,
         crunchbase_latest_round_money_raised_in_usd_c as crunchbase_latest_round_money_raised_in_usd,
         crunchbase_number_of_acquisitions_c as crunchbase_number_of_acquisitions,
+        enr_employee_count_c as total_workforce,
 
         -- Booleans
         is_reseller_c as is_reseller,
