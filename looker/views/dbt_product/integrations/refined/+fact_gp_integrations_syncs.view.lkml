@@ -24,6 +24,32 @@
 ############
 
 #{
+
+    set: detail {
+      fields: [
+        sync_id,
+        resource_id,
+        integration_id,
+        external_employee_id,
+        raw_external_employee_id,
+        legal_entity_id,
+        organization_id,
+        integration_name,
+        sync_status,
+        sync_item,
+        error_message,
+        number_of_days_to_resolve,
+        number_of_days_still_outstanding,
+        is_synced,
+        is_outstanding,
+        is_now_outstanding,
+        is_resolved,
+        is_resolved_next_date,
+        sync_created_at_date
+
+      ]
+    }
+
 #}
 
 #########################
@@ -38,6 +64,135 @@
 #################
 
 #{
+
+    measure: count_gp_sync_attempts {
+      type: count_distinct
+      description: "count gp sync attempt"
+      sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_successful_gp_syncs {
+      type: count_distinct
+      filters: [is_synced: "yes"]
+      description: "count successful gp syncs"
+      sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_gp_errors {
+      group_label: "GP errors"
+      type: count_distinct
+      filters: [is_synced: "no"]
+      description: "count gp sync errors"
+      sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_outstanding_gp_errors {
+      group_label: "GP errors"
+      type: count_distinct
+      filters: [is_synced: "no",is_outstanding: "yes"]
+      description: "count outstanding gp sync errors"
+      sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_current_outstanding_gp_errors {
+      group_label: "GP errors"
+      type: count_distinct
+      filters: [is_synced: "no",is_now_outstanding: "yes"]
+      description: "count current outstanding gp sync errors"
+      sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_resolved_gp_errors {
+      group_label: "GP errors"
+      type: count_distinct
+      filters: [is_synced: "no",is_resolved: "yes"]
+      description: "count number of gp sync errors ended up being resolved"
+      sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: avg_days_to_resolve_error {
+      group_label: "GP errors"
+      type: average
+      description: "average days it takes to resolve gp sync errors"
+      sql: ${number_of_days_to_resolve} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: median_days_to_resolve_error {
+      group_label: "GP errors"
+      type: median
+      description: "median days it takes to resolve gp sync errors"
+      sql: ${number_of_days_to_resolve} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: avg_days_current_errors_remain_outstanding {
+      group_label: "GP errors"
+      type: average
+      description: "average days current outstanding errors remained outstanding"
+      sql: ${number_of_days_to_resolve} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: median_days_current_errors_remain_outstanding {
+      group_label: "GP errors"
+      type: median
+      description: "median days current outstanding errors remained outstanding"
+      sql: ${number_of_days_to_resolve} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_integration_id {
+      type: count_distinct
+      description: "count distinct integration id"
+      sql: ${integration_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_resource_id {
+      type: count_distinct
+      description: "count distinct resource id"
+      sql: ${resource_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_unique_employee_id {
+      type: count_distinct
+      description: "count distinct external employee id with sync attempts"
+      sql: ${external_employee_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_synced_unique_employee_id {
+      type: count_distinct
+      filters: [is_synced: "yes"]
+      description: "count distinct synced external employee id"
+      sql: ${external_employee_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: count_unique_employee_id_synced_with_errors {
+      type: count_distinct
+      filters: [is_synced : "no"]
+      description: "count distinct external employee id with sync errors"
+      sql: ${external_employee_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: pct_employee_id_synced_with_errors {
+      type: number
+      description: "pct of external employee id with sync errors"
+      value_format_name: percent_1
+      sql: ${count_unique_employee_id_synced_with_errors}/${count_unique_employee_id} ;;
+      drill_fields: [detail*]
+    }
+
 #}
 
 #########################################
