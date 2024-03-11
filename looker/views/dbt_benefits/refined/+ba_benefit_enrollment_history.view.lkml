@@ -36,6 +36,18 @@ view: +ba_benefit_enrollment_history {
 
   set: detail {
     fields: [
+      contract_oid,
+      country,
+      benefit_type,
+      benefit_provider_name,
+      status,
+      observed_month,
+      currency,
+      total_period_contribution,
+      total_period_contribution_usd,
+      premium_percent,
+      revenue_share_amount,
+      revenue_share_amount_usd
     ]
   }
 

@@ -15,19 +15,6 @@ view: ba_benefit_enrollment_history {
 #}
 
 ##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [
-    ]
-  }
-
-#}
-
-##################
 #---DIMENSIONS---#
 ##################
 
@@ -112,6 +99,7 @@ view: ba_benefit_enrollment_history {
   dimension: total_period_contribution {
     type: number
     sql: ${TABLE}.total_period_contribution ;;
+    value_format_name: decimal_2
     description: "Total contribution by employee + client for the period. This is the actual amount expected to be paid by the
     employee + client in the currency of the contract"
   }
@@ -119,6 +107,7 @@ view: ba_benefit_enrollment_history {
   dimension: total_period_contribution_usd {
     type: string
     sql: ${TABLE}.total_period_contribution_usd ;;
+    value_format_name: usd
     description: "total_period_contribution converted to USD"
   }
 
@@ -132,12 +121,14 @@ view: ba_benefit_enrollment_history {
   dimension: revenue_share_amount {
     type: number
     sql: ${TABLE}.revenue_share_amount ;;
+    value_format_name: decimal_2
     description: "Deel's revenue share, calculated as total_period_contribution * premium_percent"
   }
 
   dimension: revenue_share_amount_usd {
     type: number
     sql: ${TABLE}.revenue_share_amount_usd ;;
+    value_format_name: usd
     description: "Deel's revenue share converted to USD, calculated as calculated as total_period_contribution_usd * premium_percent"
   }
 
