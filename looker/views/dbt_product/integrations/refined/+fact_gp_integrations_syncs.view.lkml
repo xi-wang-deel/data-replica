@@ -151,6 +151,7 @@
     measure: avg_days_to_resolve_error {
       group_label: "GP errors"
       type: average
+      value_format_name: decimal_1
       description: "average days it takes to resolve gp sync errors"
       sql: ${number_of_days_to_resolve} ;;
       drill_fields: [detail*]
@@ -159,6 +160,7 @@
     measure: median_days_to_resolve_error {
       group_label: "GP errors"
       type: median
+      value_format_name: decimal_1
       description: "median days it takes to resolve gp sync errors"
       sql: ${number_of_days_to_resolve} ;;
       drill_fields: [detail*]
@@ -167,16 +169,18 @@
     measure: avg_days_current_errors_remain_outstanding {
       group_label: "GP errors"
       type: average
+      value_format_name: decimal_1
       description: "average days current outstanding errors remained outstanding"
-      sql: ${number_of_days_to_resolve} ;;
+      sql: ${number_of_days_still_outstanding} ;;
       drill_fields: [detail*]
     }
 
     measure: median_days_current_errors_remain_outstanding {
       group_label: "GP errors"
       type: median
+      value_format_name: decimal_1
       description: "median days current outstanding errors remained outstanding"
-      sql: ${number_of_days_to_resolve} ;;
+      sql: ${number_of_days_still_outstanding} ;;
       drill_fields: [detail*]
     }
 

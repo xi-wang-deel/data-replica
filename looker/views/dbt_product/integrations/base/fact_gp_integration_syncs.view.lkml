@@ -34,6 +34,7 @@ view: fact_gp_integration_syncs {
 #{
 
   dimension: sync_id {
+    primary_key: yes
     type: string
     sql: ${TABLE}.sync_id ;;
     description: "ID of the sync event."
