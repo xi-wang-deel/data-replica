@@ -236,7 +236,8 @@ By default, the `bootstrap.sh` script creates a username and password for your l
 - Open the Apache Airlfow UI: <http://localhost:8080/>.
 
 
-## Note
+### Notes
+#### DB reset
 Whenever you re-build the image or get airflow database issues, it's advised to reset the db:
 
 ```bash
@@ -247,6 +248,8 @@ Then import the Variables and Connections once again:
 ```bash
 ./mwaa-local-env import-vars && ./mwaa-local-env import-connections
 ```
+#### Secrets
+We use AWS Secrets to store configuration variables and sensitive information. We currently cannot access them in local development. To enable authentication, create a `.env` file in the root (data) folder and add the variables there with the same key as in AWS Secrets, then use the `aws_secrets` function from `airflow/dags/deel_custom_packages/utils/aws_utils.py` to retrieve them. While running locally, your application will get secrets from the `.env` file, and from AWS secrets when running in production. 
 
 ## FAQs
 
