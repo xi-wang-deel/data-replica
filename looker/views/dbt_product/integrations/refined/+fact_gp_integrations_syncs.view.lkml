@@ -168,7 +168,7 @@
       group_label: "GP errors"
       type: average
       description: "average days current outstanding errors remained outstanding"
-      sql: ${number_of_days_to_resolve} ;;
+      sql: ${number_of_days_still_outstanding} ;;
       drill_fields: [detail*]
     }
 
@@ -176,7 +176,7 @@
       group_label: "GP errors"
       type: median
       description: "median days current outstanding errors remained outstanding"
-      sql: ${number_of_days_to_resolve} ;;
+      sql: ${number_of_days_still_outstanding} ;;
       drill_fields: [detail*]
     }
 
