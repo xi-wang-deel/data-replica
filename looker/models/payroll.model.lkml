@@ -899,6 +899,10 @@ explore: dim_legal_entity {
   }
 }
 
+explore: fact_payment_requests {
+  label: ""
+}
+
 explore: fact_employee_payroll_taxes {
   label: "Employee Payroll Taxes"
   view_label: "» Employee Payroll Taxes"
