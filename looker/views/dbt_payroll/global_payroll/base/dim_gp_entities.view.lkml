@@ -131,6 +131,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."PAYMENT_METHOD" ;;
   }
 
+  dimension: icp_name {
+    group_label: "Entity Information"
+    description: "ICP Name of the entity"
+    type: string
+    sql: ${TABLE}."ICP_NAME" ;;
+  }
+
   dimension: is_p90_onboarding {
     group_label: "Entity Information"
     description: "Indicates if the onboarding_time for this entity is in the 90th percentile"
