@@ -131,7 +131,7 @@ tms_reconciliations_invoices as (
         array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
         count(distinct rec_inv.financial_account_id) as count_financial_accounts,
         sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
-        count(distinct treasury_account.currency_code) as count_currency,
+        count(distinct rec_inv.transaction_currency) as count_currency,
         avg(i.net_payment_amount) as net_payment_amount,
         avg(i.net_payment_amount_usd) as net_payment_amount_usd
 
@@ -166,7 +166,7 @@ tms_reconciliations_invoices as (
         array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
         count(distinct rec_inv.financial_account_id) as count_financial_accounts,
         sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
-        count(distinct treasury_account.currency_code) as count_currency,
+        count(distinct rec_inv.transaction_currency) as count_currency,
         avg(i.net_payment_amount_usd) as net_payment_amount,
         avg(i.net_payment_amount_usd) as net_payment_amount_usd
 
