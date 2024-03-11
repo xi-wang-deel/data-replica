@@ -80,6 +80,14 @@
       drill_fields: [detail*]
     }
 
+    measure: pct_gp_synced_successfully {
+      type: number
+      description: "pct of gp syncs succeeded"
+      value_format_name: percent_1
+      sql: iff(${count_gp_sync_attempts} > 0, ${count_successful_gp_syncs}/${count_gp_sync_attempts}, NULL) ;;
+      drill_fields: [detail*]
+    }
+
     measure: count_gp_errors {
       group_label: "GP errors"
       type: count_distinct
@@ -89,12 +97,28 @@
       drill_fields: [detail*]
     }
 
+    measure: pct_gp_syncs_failed {
+      type: number
+      description: "pct of gp syncs failed"
+      value_format_name: percent_1
+      sql: iff(${count_gp_sync_attempts} >0, ${count_gp_errors}/${count_gp_sync_attempts}, NULL) ;;
+      drill_fields: [detail*]
+    }
+
     measure: count_outstanding_gp_errors {
       group_label: "GP errors"
       type: count_distinct
       filters: [is_synced: "no",is_outstanding: "yes"]
       description: "count outstanding gp sync errors"
       sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: pct_gp_errors_outstanding {
+      type: number
+      description: "pct of gp errors are outstanding"
+      value_format_name: percent_1
+      sql: iff(${count_gp_errors} > 0, ${count_outstanding_gp_errors}/${count_gp_errors}, NULL) ;;
       drill_fields: [detail*]
     }
 
@@ -113,6 +137,14 @@
       filters: [is_synced: "no",is_resolved: "yes"]
       description: "count number of gp sync errors ended up being resolved"
       sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: pct_gp_errors_resolved {
+      type: number
+      description: "pct of gp errors resolved"
+      value_format_name: percent_1
+      sql: iff(${count_gp_errors} > 0, ${count_resolved_gp_errors}/${count_gp_errors}, NULL) ;;
       drill_fields: [detail*]
     }
 
@@ -189,7 +221,7 @@
       type: number
       description: "pct of external employee id with sync errors"
       value_format_name: percent_1
-      sql: ${count_unique_employee_id_synced_with_errors}/${count_unique_employee_id} ;;
+      sql: iff(${count_unique_employee_id} > 0, ${count_unique_employee_id_synced_with_errors}/${count_unique_employee_id}, NULL) ;;
       drill_fields: [detail*]
     }
 

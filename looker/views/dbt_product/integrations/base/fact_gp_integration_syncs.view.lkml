@@ -203,7 +203,7 @@ view: fact_gp_integration_syncs {
 #{
 
   measure: count {
-    hidden: no
+    hidden: yes
     type: count
     drill_fields: [detail*]
   }
