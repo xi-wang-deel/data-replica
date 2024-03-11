@@ -594,6 +594,38 @@ view: paid_marketing_performance {
   }
 #}
 
+#srl{
+  measure: num_sales_ready {
+    hidden: yes
+    description: "Count of Sales Ready Leads"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_READY" ;;
+  }
+
+  measure: num_sales_ready_mtd {
+    hidden: yes
+    description: "Count of Sales Ready Leads - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_READY" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: d_num_sales_ready {
+    label: "# SRL"
+    type: number
+    group_label: "Conversions"
+    description: "Dynamic count of Sales Ready leads. This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_sales_ready_mtd}
+      {% else %}
+        ${num_sales_ready}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+#}
+
 #demo{
   measure: num_demo_occurred {
     hidden: yes
@@ -916,6 +948,14 @@ view: paid_marketing_performance {
     value_format: "$#,##0.0"
   }
 
+  measure: cost_per_srl {
+    label: "Cost per SRL"
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_ready},0) ;;
+    value_format: "$#,##0.0"
+  }
+
   measure: cost_per_demo {
     type:  number
     group_label: "Cost per Metric"
@@ -1040,11 +1080,27 @@ view: paid_marketing_performance {
     value_format_name: percent_2
   }
 
+  measure: mql_to_srl {
+    label: "% MQL to SRL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_ready} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: mql_to_demo_occurred {
     label: "% MQL to Demo"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: srl_to_demo_occurred {
+    label: "% SRL to Demo"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_sales_ready}, 0) ;;
     value_format_name: percent_2
   }
 
@@ -1061,6 +1117,14 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: srl_to_sqo {
+    label: "% SRL to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_ready}, 0) ;;
     value_format_name: percent_2
   }
 

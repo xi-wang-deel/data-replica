@@ -472,6 +472,13 @@ view: attribution {
     sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: sales_ready {
+    view_label: "Milestones"
+    type: time
+    timeframes: [day_of_week, date, week, month, quarter, year]
+    sql: ${TABLE}."SALES_READY" ;;
+  }
+
   dimension_group: sales_working {
     view_label: "Milestones"
     type: time
@@ -536,6 +543,14 @@ view: attribution {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ)
+                                                                      when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
+  }
+
+  dimension: mtd_srl_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."SALES_READY_DATE" AS TIMESTAMP_NTZ)
                                                                       when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."TOUCHED_AT" end )  ;;
   }
@@ -778,8 +793,8 @@ view: attribution {
 #{
   set: drill_set {
     fields: [contact_id, lead_id, opportunity_id, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
-      touched_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date,
-      num_downloads, num_marketing_qualified, num_demo, num_sales_qualified, num_closed_won]
+      touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, sales_qualified_date, opportunity_close_date,
+      num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won]
   }
 #}
 
@@ -903,7 +918,50 @@ view: attribution {
     value_format_name: decimal_1
     drill_fields: [drill_set*]
   }
+#}
 
+#srl{
+  measure: num_sales_ready {
+    hidden: yes
+    label: "# SRL"
+    description: "Count of Sales Ready Leads"
+    type: sum
+    sql:
+      case
+          when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_READY" * ${prospect_multiplier} * ${cohort_mql_flag}
+          else ${TABLE}."SALES_READY" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_sales_ready_mtd {
+    hidden: yes
+    description: "Count of Sales Ready Leads - Month to Date"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_READY" * ${prospect_multiplier} * ${cohort_mql_flag}
+        else ${TABLE}."SALES_READY" * ${prospect_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    filters: [mtd_srl_flag: "yes"]
+  }
+
+  measure: d_num_sales_ready {
+    label: "# SRL"
+    type: number
+    group_label: "Conversions"
+    description: "Full month or Month to date count of sales ready leads. This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_sales_ready_mtd}
+      {% else %}
+        ${num_sales_ready}
+      {% endif %};;
+    value_format_name: decimal_1
+    drill_fields: [drill_set*]
+  }
 #}
 
 #swl{
@@ -1316,6 +1374,14 @@ view: attribution {
     value_format_name: percent_2
   }
 
+  measure: mql_to_srl {
+    label: "% MQL to SRL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_ready} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: mql_to_demo {
     label: "% MQL to Demo"
     group_label: "Ratios"
@@ -1332,11 +1398,27 @@ view: attribution {
     value_format_name: percent_2
   }
 
+  measure: srl_to_demo {
+    label: "% SRL to Demo"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_demo} / nullif(${d_num_sales_ready}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: demo_to_sqo {
     label: "% Demo to SQO"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: srl_to_sqo {
+    label: "% SRL to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_ready}, 0) ;;
     value_format_name: percent_2
   }
 
