@@ -713,6 +713,18 @@ view: attribution {
       end ;;
   }
 
+  dimension: d_srl_date {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic sales ready date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Day' then  to_char(${sales_ready_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${sales_ready_week})
+        when {% parameter period_component %} = 'Month' then to_char(${sales_ready_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${sales_ready_quarter})
+      end ;;
+  }
+
   dimension: d_swl_date {
     group_label: "Dynamic Dimension"
     description: "Dynamic sales working date. It will be updated with Period Component parameter."
