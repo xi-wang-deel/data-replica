@@ -689,7 +689,7 @@ with base_stream_union as (
 
     select
         42 as revenue_stream_id,
-        'equity' as revenue_stream,
+        'Equity Annual Fee' as revenue_stream,
         'Equity' as revenue_category,
         'Other' as bod_revenue_category,
         'Company' as revenue_type,
@@ -698,9 +698,9 @@ with base_stream_union as (
         true as is_arr,
         '2022-06-01' as valid_from,
         '2999-12-31' as valid_to,
-        'EOR' as business_unit,
+        'Incubation' as business_unit,
         'SaaS Subscription' as new_revenue_type,
-        'EOR Equity' as new_revenue_stream
+        'Equity Annual Fee  ' as new_revenue_stream
 
     union all
 
@@ -791,8 +791,8 @@ with base_stream_union as (
 
     select
         48 as revenue_stream_id,
-        'legalConsulting' as revenue_stream,
-        'Legal consulting' as revenue_category,
+        'Global HR Consulting Monthly' as revenue_stream,
+        'Global HR Consulting' as revenue_category,
         'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
@@ -801,8 +801,8 @@ with base_stream_union as (
         '2022-10-01' as valid_from,
         '2999-12-31' as valid_to,
         'Incubation' as business_unit,
-        'Services' as new_revenue_type,
-        'Legal Consulting' as new_revenue_stream
+        'SaaS Subscription' as new_revenue_type,
+        'Global HR Consulting Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -1347,6 +1347,108 @@ with base_stream_union as (
         'Payroll' as business_unit,
         'Services' as new_revenue_type,
         'Payroll Parallel Run Fee' as new_revenue_stream
+
+    union all
+
+    select
+        81 as revenue_stream_id,
+        'Equity Implementation Fee' as revenue_stream,
+        'Equity' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'Equity Implementation Fee' as new_revenue_stream
+
+    union all
+
+    select
+        82 as revenue_stream_id,
+        'Equity EOR By Employee Fee' as revenue_stream,
+        'Equity' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Equity EOR By Employee Fee' as new_revenue_stream
+
+    union all
+
+    select
+        83 as revenue_stream_id,
+        'Equity Maintenance Fee' as revenue_stream,
+        'Equity' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'Equity Maintenance Fee' as new_revenue_stream
+
+    union all
+
+    select
+        84 as revenue_stream_id,
+        'Global HR Consulting Project Fee' as revenue_stream,
+        'Global HR Consulting' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'Global HR Consulting Project Fee' as new_revenue_stream
+
+    union all
+
+    select
+        85 as revenue_stream_id,
+        'Global HR Consulting Annual' as revenue_stream,
+        'Global HR Consulting' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Global HR Consulting Annual' as new_revenue_stream
+
+    union all
+
+    select
+        86 as revenue_stream_id,
+        'Payspace' as revenue_stream,
+        'Payspace' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'Payspace' as new_revenue_stream
 
 )
 
