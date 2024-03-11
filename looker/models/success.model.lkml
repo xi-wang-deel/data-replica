@@ -8,7 +8,8 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
-include: "../views/dbt_workbench/fact_ops_workbench_tasks.view.lkml"
+include: "../views/dbt_workbench/base/*.view.lkml"
+include: "../views/dbt_workbench/refined/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -281,7 +282,13 @@ explore: rpt_ic_eor_offboardings {
 
 explore: fact_ops_workbench_tasks {
   label: "Ops Workbench Tasks"
-  view_label: "Ops Workbench Tasks"
+  view_label: "» Tasks"
+  join: fact_ops_workbench_custom_fields {
+    view_label: "Custom Fields"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_custom_fields.task_id} ;;
+  }
 }
 
 named_value_format: currency_value_format {

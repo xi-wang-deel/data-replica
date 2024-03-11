@@ -1525,9 +1525,9 @@ view: dim_organization {
     It will be deleted after the feature has been released to a 100%"
   }
 
-  dimension: daily_digest_50percent_release{
+  dimension: daily_digest_release{
     type: yesno
-    sql: iff(right((${organization_id}),2) < 50, 'true','false');;
+    sql: ${TABLE}."IS_DAILY_DIGEST_ACTIVE";;
     description: "A custom dimension made specifically for the Daily Digest product release in the Notifications team.
     Person to contact - Javi Diez or Penko Atanaschev
     It will be deleted after the feature has been released to a 100%"

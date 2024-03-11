@@ -1099,6 +1099,17 @@ view: +tickets {
     drill_fields: [cs_aggregates*]
   }
 
+  measure: count_requested_internal_help_tickets {
+    label: "Count Internal Help Requested Tickets (any Type) "
+    type: count_distinct
+    sql: ${id};;
+    filters: {
+      field: form_name
+      value: "Support Internal requests"
+    }
+    drill_fields: [ticket_detail*]
+    description: "Count Internal Help Requested Tickets (indicated by using 'Support Internal request' form"
+  }
 
   measure: count_csm_internal {
     group_label: "CS Ops measures"

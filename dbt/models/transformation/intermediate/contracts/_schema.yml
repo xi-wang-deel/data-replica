@@ -1142,9 +1142,13 @@ models:
         description: |
           {{ doc("deel_public__work_statements__reminded_to_approve_at") }}
 
-      - name: to_be_applied_date
+      - name: to_be_applied_at
         description: |
-          {{ doc("deel_public__work_statements__to_be_applied_date") }}
+          {{ doc("deel_public__work_statements__to_be_applied_at") }}
+
+      - name: to_be_applied_at
+        description: |
+          {{ doc("deel_public__work_statements__to_be_applied_at") }}
 
       - name: closest_affected_pay_date
         description: |
@@ -1165,6 +1169,14 @@ models:
       - name: updatedat
         description: |
           {{ doc("deel_public__work_statements__updatedat") }}
+
+      - name: updatedat
+        description: |
+          {{ doc("deel_public__work_statements__updatedat") }}
+
+      - name: next_or_current_effective_date
+        description: |
+          {{ doc("int_work_statements__next_or_current_effective_date") }}
 
 
   - name: int_variable_compensation_activity

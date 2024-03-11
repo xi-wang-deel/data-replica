@@ -346,6 +346,10 @@ models:
       - name: icp_id
         description: |
             FK for ICP models
+      
+      - name: icp_name
+        description: |
+            Name of the ICP
 
       - name: organization_id
         description: |

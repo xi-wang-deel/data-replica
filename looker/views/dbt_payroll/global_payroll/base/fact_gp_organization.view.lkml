@@ -17,6 +17,15 @@ view: fact_gp_organization {
     datatype: date
     sql: ${TABLE}."FIRST_PAYROLL_CYCLE_COMPLETED_AT" ;;
   }
+  dimension_group: first_payroll_submitted_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    description: "Date first payroll submission was made"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_PAYROLL_SUBMITTED_AT" ;;
+  }
   dimension_group: gp_msa_uploaded {
     type: time
     group_label: "GP Payroll Dimensions"
@@ -71,6 +80,26 @@ view: fact_gp_organization {
     sql: ${TABLE}."FIRST_PARALLEL_PAYROLL_CYCLE_GENERATED_AT" ;;
   }
 
+  dimension_group: first_parallel_payroll_submitted_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    description: "Date first parallel payroll submission was made"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_PARALLEL_PAYROLL_SUBMITTED_AT" ;;
+  }
+
+  dimension_group: first_parallel_payroll_approved_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    description: "Date first parallel payroll was approved"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_PARALLEL_PAYROLL_APPROVED_AT" ;;
+  }
+
   dimension_group: first_regular_payroll_cycle_generated_at {
     type: time
     group_label: "GP Payroll Dimensions"
@@ -80,17 +109,7 @@ view: fact_gp_organization {
     sql: ${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_GENERATED_AT" ;;
   }
 
-  dimension_group: first_payroll_submitted_at {
-    type: time
-    group_label: "GP Payroll Dimensions"
-    description: "Date first payroll submission was made"
-    timeframes: [raw, date, week, month, quarter, year]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."FIRST_PAYROLL_SUBMITTED_AT" ;;
-  }
-
-  dimension_group: first_regular_payroll_cycle_completed {
+  dimension_group: first_regular_payroll_cycle_completed_at {
     type: time
     group_label: "GP Payroll Dimensions"
     description: "Date first regular payroll cycle ended"
@@ -98,6 +117,16 @@ view: fact_gp_organization {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_COMPLETED_AT" ;;
+  }
+
+  dimension_group: first_regular_payroll_submitted_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    description: "Date first regular payroll submission was made"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_REGULAR_PAYROLL_SUBMITTED_AT" ;;
   }
 
   dimension: organization_id {
@@ -131,6 +160,7 @@ view: fact_gp_organization {
 
   measure: count {
     type: count
+    drill_fields: [drill_down_set*]
   }
 
   set: drill_down_set {
@@ -140,8 +170,10 @@ view: fact_gp_organization {
       dim_organization.admin_org_link,
       first_entity_created_at_date,
       first_entity_gp_enabled_at_date,
-      first_payroll_submitted_at_date,
-      first_regular_payroll_cycle_completed_date,
+      first_parallel_payroll_submitted_at_date,
+      first_parallel_payroll_approved_at_date,
+      first_regular_payroll_submitted_at_date,
+      first_regular_payroll_cycle_completed_at_date,
       time_to_onboard_client_days]
   }
 }

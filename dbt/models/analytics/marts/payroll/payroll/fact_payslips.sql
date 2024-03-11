@@ -70,12 +70,18 @@ payroll_packages as (
     from {{ ref('int_payroll_package_enriched') }}
 ),
 
-employment as (
+contracts as (
     select
         contract_oid,
+        contract_id
+    from {{ ref('int_contracts') }}
+),
+
+eor_contracts as (
+    select
         eor_contract_id,
-        gp_contract_id
-    from {{ ref('stg_deel_employment__employments') }}
+        contract_id
+    from {{ ref('stg_deel_public__eor_contracts') }}
 ),
 
 user as (
@@ -89,7 +95,8 @@ final as (
     select
         -- IDs
         eps.payslip_id,
-        ee.contract_oid,
+        c.contract_oid,
+        c.contract_id,
         eps.payroll_package_id,
         eps.payroll_event_external_id,
         eps.eor_contract_id,
@@ -153,7 +160,14 @@ final as (
         -- Booleans
         iff(row_number() over (partition by eps.eor_contract_id order by eps.created_at desc) = 1, true, false) as is_most_recent,
         iff(pp.uploader_id = '-100', true, false) as is_api_integration,
-
+        iff(coalesce(eps.eor_contract_id, eps.peo_contract_id, eps.hris_contract_id, eps.global_payroll_contract_id) is null, true, false)
+            as is_missing_contract_id,
+        iff(
+            coalesce(eps.eor_contract_id, eps.peo_contract_id, eps.hris_contract_id, eps.global_payroll_contract_id) is not null
+            and c.contract_id is null,
+            true,
+            false
+        ) as is_deleted_contract_id,
 
         -- Dates
         eps.from_date as cycle_start,
@@ -178,8 +192,10 @@ final as (
             on coalesce(eps.eor_contract_id, eps.global_payroll_contract_id, eps.peo_contract_id, eps.hris_contract_id) = lp.contract_id
         left join payroll_packages as pp
             on eps.payroll_package_id = pp.payroll_package_id
-        left join employment as ee
-            on coalesce(eps.eor_contract_id, eps.global_payroll_contract_id) = coalesce(ee.eor_contract_id, ee.gp_contract_id)
+        left join eor_contracts as eorc
+            on eps.eor_contract_id = eorc.eor_contract_id
+        left join contracts as c
+            on coalesce(eorc.contract_id, eps.global_payroll_contract_id, eps.peo_contract_id, eps.hris_contract_id) = c.contract_id
         left join payslip_approval as pa
             on eps.payslip_id = pa.payslip_id
         left join calendar_comparison

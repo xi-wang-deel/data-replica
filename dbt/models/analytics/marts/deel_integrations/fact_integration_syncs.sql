@@ -7,7 +7,7 @@
     tags = ['hourly']
 ) }}
 
-with hr_syncs as (
+with syncs as (
 
     select
         sync_id,
@@ -15,6 +15,7 @@ with hr_syncs as (
         integration_id,
         organization_id,
         external_employee_id,
+        raw_external_employee_id,
         legal_entity_id,
         integration_name,
         integration_category,
@@ -28,7 +29,7 @@ with hr_syncs as (
         is_deleted,
         sync_created_at
 
-    from {{ ref('int_hr_integration_syncs') }}
+    from {{ ref('int_integration_syncs') }}
 
 ),
 
@@ -40,6 +41,7 @@ accounting_syncs as (
         integration_id,
         organization_id,
         null as external_employee_id,
+        null as raw_external_employee_id,
         null as legal_entity_id,
         integration_name,
         integration_category,
@@ -60,7 +62,7 @@ accounting_syncs as (
 final as (
 
     select *
-    from hr_syncs
+    from syncs
     union all
     select *
     from accounting_syncs

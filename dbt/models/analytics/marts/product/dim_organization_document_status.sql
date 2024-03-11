@@ -25,7 +25,8 @@ final as (
         "ledr.legal_entity_document_requirements_id",
         "ledrl.legal_entity_document_requirement_locations_id",
         "ledsc.legal_entity_document_submission_checks_id",
-        "ledrc.legal_entity_document_requirement_checks_id"
+        "ledrc.legal_entity_document_requirement_checks_id",
+        "ledsf.file_id"
         ]) }} as dim_organization_document_status_id,
         le.organization_id,
         le.created_at as legal_entity_created_at,

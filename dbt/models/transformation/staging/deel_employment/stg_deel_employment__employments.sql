@@ -18,6 +18,7 @@ with final as (
         e.employee_id,
         e.eor_contract_id,
         e.gp_contract_id,
+        e.gp_contract_id as peo_contract_id, -- the backend structure to generate peo and gp contract is the same
         e.contract_oid,
         e.cost_center_id,
         e.employee_number,
@@ -54,6 +55,7 @@ with final as (
         -- Timestamps
         e.created_at,
         e.updated_at,
+        e.deel_start_date as deel_payroll_start_date,
         e.registered_by_icp_at,
         e._fivetran_synced
 

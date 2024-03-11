@@ -14,6 +14,7 @@ prospects as (
     select
         *,
         iff(marketing_qualified_at is not null, 1, 0) as marketing_qualified,
+        iff(sales_ready_date is not null, 1, 0) as sales_ready,
         iff(first_demo_occurred_date is not null, 1, 0) as demo_occurred,
         iff(sales_working_at is not null, 1, 0) as sales_working
     from prospects_base
@@ -144,6 +145,7 @@ final as (
 
         -- Conversions
         marketing_qualified,
+        sales_ready,
         demo_occurred,
         sales_working,
         downloads,
@@ -152,6 +154,7 @@ final as (
         touched_at,
         prospect_created_at,
         marketing_qualified_at,
+        sales_ready_date,
         sales_working_at,
         first_demo_occurred_date
 

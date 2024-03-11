@@ -249,7 +249,7 @@ view: fact_integration_syncs {
     type: number
     description: "Number of sync errors per integrations with sync attempts"
     value_format_name: "decimal_2"
-    sql: ${count_sync_errors}/${number_of_integrations_with_sync_attempts};;
+    sql: iff(${number_of_integrations_with_sync_attempts} > 0, ${count_sync_errors}/${number_of_integrations_with_sync_attempts}, NULL);;
     drill_fields: [detail*]
   }
 
@@ -258,7 +258,7 @@ view: fact_integration_syncs {
     type: number
     description: "Number of sync errors per successful integrations"
     value_format_name: "decimal_2"
-    sql: ${count_sync_errors}/${number_of_integrations_synced};;
+    sql: iff(${number_of_integrations_synced} > 0, ${count_sync_errors}/${number_of_integrations_synced}, NULL);;
     drill_fields: [detail*]
   }
 
@@ -267,7 +267,7 @@ view: fact_integration_syncs {
     type: number
     description: "Number of sync with errors"
     value_format_name: "percent_1"
-    sql: ${count_sync_errors}/${count_sync_attempts};;
+    sql: iff(${count_sync_attempts} > 0, ${count_sync_errors}/${count_sync_attempts}, NULL);;
     drill_fields: [detail*]
   }
 

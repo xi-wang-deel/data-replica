@@ -67,7 +67,7 @@ jobs:
           dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-          dbt docs generate --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          dbt docs generate --no-compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           
       - name: dbt seed
         run: |

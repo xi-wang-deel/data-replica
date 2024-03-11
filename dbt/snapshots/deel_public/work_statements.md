@@ -222,6 +222,10 @@ Timestamp when email of approve was sent
 Date when should this statement be applied
 {% enddocs %}
 
+{% docs deel_public__work_statements__to_be_applied_at %}
+Specific date and time when this statement should be moved to active, for work statements with effective date in the future
+{% enddocs %}
+
 {% docs deel_public__work_statements__closest_affected_pay_date %}
 Date of next closest payment to show what specific payment will be amended even if we don''t have timeline-related changes
 {% enddocs %}

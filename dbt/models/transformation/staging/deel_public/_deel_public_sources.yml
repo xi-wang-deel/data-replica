@@ -271,6 +271,7 @@ sources:
       - name: equity_organization_agreements
       - name: equity_organization_agreements_hris_profiles
       - name: daily_digest_email_settings
+      - name: legal_entity_credit_scores
 
 
 

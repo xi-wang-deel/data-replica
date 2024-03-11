@@ -3,6 +3,10 @@ This is the timestamp of the invite sent by the client to a teammate (also clien
 Taking the last invitation in case of multiple invitations sent.
 {% enddocs %}
 
+{% docs int_work_statements__next_or_current_effective_date %}
+Payment cycle can be changed in the contract, so this field shows till what date payment cycle is valid
+{% enddocs %}
+
 {% docs int_variable_compensation_activity__date %}
 Any day from 2022-01-01 until current date
 {% enddocs %}

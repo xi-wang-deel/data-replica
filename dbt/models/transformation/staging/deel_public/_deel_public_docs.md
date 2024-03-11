@@ -5341,6 +5341,9 @@ Work cycle end date
 Work cycle end date
 {% enddocs %}
 
+{% docs stg_deel_public__payroll_packages__customer_deliverable_id %}
+FK for customer deliverable table
+{% enddocs %}
 
 # stg_deel_public__withdrawal
 
@@ -8046,4 +8049,42 @@ Reference to the hris profile
 # stg_deel_public__daily_digest_email_settings
 {% docs stg_deel_public__daily_digest_email_settings__is_active %}
 is the email daily digest activated for this organization
+{% enddocs %}
+
+# stg_deel_public__legal_entity_credit_scores
+
+{% docs stg_deel_public__legal_entity_credit_scores__insurance_buyer_id %}
+This is the number we will use to identify the client for insurance purposes
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__legal_entity_id %}
+Reference to the legal_entity entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__legal_entity_score_id %}
+legal_entity_credit_scores table pk
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__credit_limit %}
+The limit of credit they can get from Deel
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__credit_limit_currency %}
+The credit limit currency
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__credit_score %}
+The current client score
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__insurance_amount %}
+Amount covered by insurance
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__created_at %}
+Creation date for legal entity credit score record 
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_credit_scores__updated_at %}
+Last time when the legal entity credit score record was updated
 {% enddocs %}

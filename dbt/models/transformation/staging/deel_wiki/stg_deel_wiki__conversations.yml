@@ -42,3 +42,11 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_wiki_conversations__created_at") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("deel_wiki_conversations__profile_type") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_wiki_conversations__profile_id") }}

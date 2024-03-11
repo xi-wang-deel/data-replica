@@ -53,24 +53,6 @@ view: dim_master_country_teams {
     description: "2 letter country code. It is the country the PRM and CFM are assigned to"
   }
 
-  dimension: country_name {
-    type: string
-    sql: ${TABLE}.country_name ;;
-    description: "Country name, string literal. It is the country the PRM and CFM are assigned to"
-  }
-
-  dimension: region {
-    type: string
-    sql: ${TABLE}.region ;;
-    description: "Region. It is the region the PRM and CFM are assigned to"
-  }
-
-  dimension: sub_region {
-    type: string
-    sql: ${TABLE}.sub_region ;;
-    description: "Sub-region. It is the sub-region the PRM and CFM are assigned to"
-  }
-
   dimension: deel_work_email {
     type: string
     sql: ${TABLE}.deel_work_email ;;

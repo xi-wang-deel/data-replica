@@ -17,7 +17,7 @@ with base_stream_union as (
         true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to,
-        'Contractor' as business_unit,
+        'Financial Services' as business_unit,
         'Payment Processing' as new_revenue_type,
         'Contractor Cash Advance' as new_revenue_stream
 
@@ -136,7 +136,7 @@ with base_stream_union as (
         true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to,
-        'Contractor' as business_unit,
+        'Financial Services' as business_unit,
         'Payment Processing' as new_revenue_type,
         'Contractor Early Payout' as new_revenue_stream
 

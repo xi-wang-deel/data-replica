@@ -674,10 +674,10 @@ from final
     left join final as history_week
         on
             final.organization_id = history_week.organization_id
-            and date_trunc('day', final.observed_at) - interval '1 week' - interval '1 day'
+            and date_trunc('day', final.observed_at) - interval '1 week'
             = date_trunc('day', history_week.observed_at)
     left join final as history_month
         on
             final.organization_id = history_month.organization_id
-            and date_trunc('day', final.observed_at) - interval '1 month' - interval '1 day'
+            and date_trunc('day', final.observed_at) - interval '1 month'
             = date_trunc('day', history_month.observed_at)

@@ -33,13 +33,16 @@ include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lk
 include: "../views/dbt_deel_extra/base/*.view.lkml"
 include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
-include: "../views/dbt_workbench/*.view.lkml"
+include: "../views/dbt_workbench/base/*.view.lkml"
+include: "../views/dbt_workbench/refined/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_contracts/refined/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_payments/refined/*.view.lkml"
 include: "../views/dbt_deel_hr/base/deel_hr_hris_profiles.view.lkml"
+include: "../views/dbt_benefits/base/ba_benefit_enrollment_history.view.lkml"
+include: "../views/dbt_benefits/refined/+ba_benefit_enrollment_history.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data
@@ -1202,6 +1205,36 @@ explore: equities {
   }
 }
 
+explore: equity_organization_agreements {
+  description: "Organization equity agreements and documents relating to equity service"
+  view_label: "» Equity Organization agreements"
+  join: equities {
+    view_label: "Equities info"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${equity_organization_agreements.hris_profile_id} = ${equities.hris_profile_id} ;;
+  }
+  join: organizations {
+    from:  dim_organization
+    view_label: "Organizations"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equity_organization_agreements.organization_id} = ${organizations.organization_id} ;;
+  }
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equity_organization_agreements.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+  }
+  join: equities_count_per_hris_profile{
+    view_label: "Average Equity Count per HRIS Profile"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
+  }
+}
 
 explore: scope_of_work {
   view_label: "» Scope of work"
@@ -1755,6 +1788,18 @@ explore: contract_movements_monthly {
 }
 
 explore: dim_shareholders {
+}
+
+explore: ba_benefit_enrollment_history {
+  label: "Benefits history"
+  view_label: "» Benefits history"
+  join: fact_contracts {
+    from: fact_contracts
+    view_label: "Contracts"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${ba_benefit_enrollment_history.contract_id} and ${fact_contracts.activated_month} <= ${ba_benefit_enrollment_history.observed_month} and (${fact_contracts.deactivated_month} >= ${ba_benefit_enrollment_history.observed_month} or ${fact_contracts.deactivated_month} is null);;
+    relationship: many_to_one
+  }
 }
 
 # VALUE FORMATS

@@ -46,17 +46,19 @@ select
     is_pay_before_weekends,
 
     -- Dates
-
-    -- Timestamps
+    to_be_applied_date,
     first_pay_date,
-    client_signed_at,
-    invite_sent_at,
-    contractor_signed_at,
     effective_date,
     next_or_current_effective_date,
     completion_date,
+
+    -- Timestamps
+    client_signed_at,
+    invite_sent_at,
+    contractor_signed_at,
     signed_at,
     created_at,
+    to_be_applied_at,
     updated_at,
     deleted_at
 

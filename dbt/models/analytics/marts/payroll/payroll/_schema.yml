@@ -518,6 +518,14 @@ models:
         description: |
           {{ doc("payroll_packages__work_cycle_start_date") }}
 
+      - name: customer_deliverable_id
+        description: |
+          {{ doc("payroll_packages__customer_deliverable_id") }}
+
+      - name: description
+        description: |
+          {{ doc("payroll_packages__description") }}
+
   - name: gross_to_net_payroll_report_items
     description: |
       Data Owner: Joao Ducatti, Payroll Data
@@ -644,7 +652,20 @@ models:
           - not_null
 
       - name: contract_oid
-        description: 'Foreign key for multiple models. It is the contract OID'
+        description: |
+          {{ doc("fact_payslips__contract_oid") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_payslips__contract_id") }}
+
+      - name: is_missing_contract_id
+        description: |
+          {{ doc("fact_payslips__is_missing_contract_id") }}
+
+      - name: is_deleted_contract_id
+        description: |
+          {{ doc("fact_payslips__is_deleted_contract_id") }}
 
       - name: payroll_package_id
         description: |

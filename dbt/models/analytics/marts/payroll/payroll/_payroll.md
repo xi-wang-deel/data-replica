@@ -474,6 +474,14 @@ Boolean flag to identify whether the payroll cycle has a general ledger generate
 "Work cycle end date"
 {% enddocs %}
 
+{% docs payroll_packages__customer_deliverable_id %}
+FK for customer deliverable table.
+{% enddocs %}
+
+{% docs payroll_packages__description %}
+Payroll package description created by PRMs
+{% enddocs %}
+
 # fact_payslips.sql
 
 {% docs fact_payslips__payslip_type %}
@@ -506,6 +514,22 @@ Difference in days between the publishing deadline and the current day
 
 {% docs fact_payslips__count_approver %}
 Number of payslip approvers
+{% enddocs %}
+
+{% docs fact_payslips__contract_oid %}
+Contract OID. FK for multiples tables
+{% enddocs %}
+
+{% docs fact_payslips__contract_id %}
+Contract ID. FK for multiples tables. It is a coalesce of all types of contract id in the payslip model (eor, gp, hris and peo contract id)
+{% enddocs %}
+
+{% docs fact_payslips__is_missing_contract_id %}
+TRUE if the payslip ID in data source does not have a contract id 
+{% enddocs %}
+
+{% docs fact_payslips__is_deleted_contract_id %}
+TRUE if the contract ID of the payslip is an deleted contract in the contract models 
 {% enddocs %}
 
 # data_changes_management_logs

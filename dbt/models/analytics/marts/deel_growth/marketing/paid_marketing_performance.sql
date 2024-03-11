@@ -54,6 +54,7 @@ final as (
         conversions.num_touchpoints,
         conversions.num_prospects,
         conversions.num_marketing_qualified,
+        conversions.num_sales_ready,
         conversions.num_demo_occurred,
         conversions.num_sales_working,
         conversions.num_downloads,

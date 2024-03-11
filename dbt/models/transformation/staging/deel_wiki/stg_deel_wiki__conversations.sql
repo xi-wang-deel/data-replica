@@ -14,10 +14,12 @@ with final as (
         -- IDs
         id as conversation_id,
         organization_id,
+        profile_id,
 
         -- Strings
         user_type,
         title,
+        profile_type,
 
         -- Numerics
         user_ref,

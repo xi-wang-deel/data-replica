@@ -124,3 +124,11 @@ models:
       - name: slack_message_sent_at
         description: |
           {{ doc("deel_wiki_conversation_content__slack_message_sent_at") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("deel_wiki_conversations__profile_type") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_wiki_conversations__profile_id") }}

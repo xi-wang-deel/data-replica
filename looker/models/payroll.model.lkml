@@ -863,6 +863,11 @@ explore: dim_master_country_teams {
     relationship: one_to_many
     sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
   }
+
+  join: dim_country {
+    relationship: many_to_one
+    sql_on: ${dim_master_country_teams.country_code} = ${dim_country.alpha_2} ;;
+  }
 }
 
 explore: dim_legal_entity {
@@ -922,3 +927,9 @@ explore: fact_employee_payroll_taxes {
     sql_on: ${fact_employee_payroll_taxes.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
+
+explore: fact_prm_pcc_activity {
+  label: "PRMs Activities in PCC"
+  view_label: "» PRMs Activities in PCC"
+  description: "This table records PRMs' daily activity of task completions in the PCC."
+  }

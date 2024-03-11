@@ -45,6 +45,7 @@ final as (
         packages.icp_id,
         packages.uploader_id,
         packages.gp_gl_template_id,
+        packages.customer_deliverable_id,
 
         -- Strings
         payroll_settings.experience_type,
@@ -54,6 +55,7 @@ final as (
         packages.payroll_event_external_type,
         packages.upload_status,
         packages.payroll_event_external_reference,
+        packages.description,
 
         -- Numerics
         packages.number_of_employees,

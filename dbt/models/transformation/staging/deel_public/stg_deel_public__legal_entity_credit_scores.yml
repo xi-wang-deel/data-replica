@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_deel_public__legal_entity_credit_scores
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Staging model with data from the database public.legal_entity_credit_scores to be consumed downstream
+
+    columns:
+      - name: legal_entity_score_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__legal_entity_score_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: insurance_buyer_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__insurance_buyer_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__legal_entity_id") }}
+
+      - name: credit_limit
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__credit_limit") }}
+
+      - name: credit_limit_currency
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__credit_limit_currency") }}
+
+      - name: credit_score
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__credit_score") }}
+
+      - name: insurance_amount
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__insurance_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__legal_entity_credit_scores__updated_at") }}

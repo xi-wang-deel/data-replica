@@ -169,9 +169,9 @@ view: fact_pcc_tasks {
   dimension: task_type {
     type: string
     sql: case
-          when ${task_template_id} in (6, 7,  30, 9,  10, 11, 12, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 31) then 'Manual'
+          when ${task_template_id} in (6, 7,  30, 9,  10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 31) then 'Manual'
           when ${task_template_id} in (13, 14, 26, 27, 28) then 'System'
-          when ${task_template_id} in (5, 19, 29) then 'Client Action'
+          when ${task_template_id} in (5, 29) then 'Client Action'
           else ${task_label}
           end;;
     description: "Type of the task"
@@ -462,6 +462,74 @@ view: fact_pcc_tasks {
     sql: ${count_overdue_payout_package_approval}/ NULLIF(${count_payout_package_approval},0) ;;
     description: "% of payout package approval (Task id 31) not completed on time (overdue)"
   }
+
+  measure: count_milestone_tasks {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count total milestone tasks"
+    filters: [task_template_id: "5, 19, 27, 29"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_milestone_tasks {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count completed milestone tasks"
+    filters: [task_template_id: "5, 19, 27, 29", task_state: "done, not_applicable"]
+    drill_fields: [detail*]
+  }
+
+  measure: milestone_tasks_completion_rate{
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_milestone_tasks}/ NULLIF(${count_milestone_tasks},0) ;;
+    description: "% of milestone tasks completed"
+  }
+
+  measure: count_manual_tasks {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count total manual tasks"
+    filters: [task_type: "Manual"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_manual_tasks {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count completed manual tasks"
+    filters: [ task_type: "Manual",  task_state: "done, not_applicable"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_manual_tasks_in_pcc {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count completed manual tasks in PCC"
+    filters: [ task_type: "Manual",  task_state: "done, not_applicable", action_source: "PCC"]
+    drill_fields: [detail*]
+  }
+
+  measure: manual_tasks_completion_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_manual_tasks}/ NULLIF(${count_manual_tasks},0) ;;
+    description: "% of manual tasks completed"
+  }
+
+  measure: pcc_adoption_rate_manual {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_manual_tasks_in_pcc}/ NULLIF(${count_manual_tasks},0) ;;
+    description: "% of manual tasks completed in PCC"
+  }
+
+
 
 #}
 

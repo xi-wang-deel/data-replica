@@ -206,6 +206,7 @@ view: salesforce_opportunities {
 
   dimension: opportunity_id {
     group_label: "IDs"
+    primary_key: yes
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
     link: {

@@ -211,6 +211,16 @@ explore: salesforce_opportunities {
     relationship: many_to_one
     sql_on: ${salesforce_accounts.csm_id} = ${csm.user_id} ;;
   }
+
+  join: horseman_subregion_sqo_targets {
+    view_label: "Salesforce Opportunities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${horseman_subregion_sqo_targets.region} = ${dim_country.deel_region}
+            and ${horseman_subregion_sqo_targets.subregion} = ${dim_country.subregion}
+            and ${horseman_subregion_sqo_targets.horseman} = ${salesforce_opportunities.qualifying_source_category}
+            and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month};;
+  }
 }
 
 explore: salesforce_prospects {

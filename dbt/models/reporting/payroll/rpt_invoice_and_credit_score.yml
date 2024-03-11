@@ -1,0 +1,18 @@
+version: 2
+
+models:
+
+  - name: rpt_invoice_and_credit_score
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data Team
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Description: This report aims to create invoice-related metrics at the entity and organization level for EOR invoices, adding credit score information for entities. 
+      Report created for stakeholders Sarah R. and Nathalia W.
+
+    columns:
+      - name: unique_key
+        description: "Report PK"
+        tests:
+          - unique
+          - not_null

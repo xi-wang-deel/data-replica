@@ -134,3 +134,10 @@ Email of the user
 Timestamp when the conversation was created
 {% enddocs %}
 
+{% docs deel_wiki_conversations__profile_type %}
+the profile type of the user who starts the conversations
+{% enddocs %}
+
+{% docs deel_wiki_conversations__profile_id %}
+the profile id of the user who starts the conversations
+{% enddocs %}

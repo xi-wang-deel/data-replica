@@ -67,7 +67,10 @@ requests_internal_help_tag as (
         t.updated
     from ticket_tag_history as t
     where
-        t.tag ilike '%internal_help%' -- cause has multiple tags that start like this
+        (
+            t.tag ilike '%internal_help%' -- cause has multiple tags that start like this
+            or t.tag in ('country_ih_request', 'core_ih_request', 'client_ih_request')
+        ) -- in the past few months, these tags have been used instead
         and t.is_tagged = true
         and t.user_id != 387334646758
     qualify row_number() over (partition by t.ticket_id order by t.updated asc) = 1 -- only care about first tag, that repeats in each automation trigger

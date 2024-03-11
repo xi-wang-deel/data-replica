@@ -154,6 +154,20 @@ view: fact_deel_ai_conversations {
     description: " User type of who submits question"
   }
 
+  dimension: profile_type {
+    type: string
+    sql: ${TABLE}.profile_type ;;
+    description: "the profile type of the user who starts the conversations"
+  }
+
+  dimension: profile_id {
+    type: number
+    group_label: "Ids"
+    sql: ${TABLE}.profile_id ;;
+    description: "the profile id of the user who starts the conversations"
+  }
+
+
   dimension_group: created {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]

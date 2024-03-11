@@ -185,14 +185,6 @@ vitally_accounts as (
                 vda.poc_profile_id = dpp.profile_id
 ),
 
-gainsight_company as (
-    select
-        gainsight_company.organization_id,
-        gainsight_company.gs_company_id,
-        gainsight_company.total_workforce
-    from {{ ref('stg_gainsight_deel__company') }} as gainsight_company
-),
-
 churn_input as (
     select
         revenues.organization_id,
@@ -368,7 +360,7 @@ insights_org_min_timestamp as (
 daily_digest_active as (
     select
         organiz.organization_id,
-        coalesce(settings.is_active, iff(right(2, organiz.organization_id) < 50, true, false)) as is_daily_digest_active
+        coalesce(settings.is_active, iff(right(organiz.organization_id, 2) < 50, true, false)) as is_daily_digest_active
     from
         {{ ref('stg_deel_public__organizations') }} as organiz
         left join {{ ref('stg_deel_public__daily_digest_email_settings') }} as settings
@@ -382,7 +374,6 @@ final as (
         org.creator_profile_id,
         aopt.organization_payment_terms_id,
         va.poc_profile_id,
-        gc.total_workforce,
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,
@@ -451,6 +442,7 @@ final as (
         org.count_eor_overdue_invoices,
         org.total_eor_overdue_invoices_amount,
         cps.late_payment_fee as payment_settings_late_payment_fee,
+        salesforce_accounts.total_workforce,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -583,8 +575,6 @@ final as (
             on org.organization_id = ocfle.organization_id
         left join vitally_accounts as va
             on org.organization_id = va.organization_id
-        left join gainsight_company as gc
-            on org.organization_id = gc.organization_id
         left join org_churn_prediction as ocp
             on org.organization_id = ocp.organization_id
         left join ticket_sentiment_indicator as tsi
