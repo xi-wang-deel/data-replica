@@ -160,6 +160,7 @@ view: fact_gp_organization {
 
   measure: count {
     type: count
+    drill_fields: [drill_down_set*]
   }
 
   set: drill_down_set {
