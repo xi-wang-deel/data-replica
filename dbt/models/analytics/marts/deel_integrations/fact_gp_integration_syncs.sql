@@ -63,11 +63,13 @@ processed_syncs as (
             when sync_status = 'sync_failed' then true
             else false
         end as is_outstanding,
+
         iff(
             sync_status = 'sync_failed' and next_sync_status = 'sync_completed' and next_sync_created_at <= sync_created_at + interval '1 day',
             true,
             false
         ) as is_resolved_next_date,
+
         iff(last_sync_status = 'sync_failed' and row_num = 1, true, false) as is_now_outstanding,
 
         -- finding the first failed sync within a group of sync failures
