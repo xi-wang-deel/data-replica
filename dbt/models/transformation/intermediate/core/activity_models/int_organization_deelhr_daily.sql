@@ -78,7 +78,7 @@ custom_data_reports_unioned as ( -- combining FE metrics (views and downloads) w
             -- workaround for the fact that the user_id in amplitude is a mix of int id and uuid while user_id in profiles is an int id
             on events.user_uuid = profiles.user_id::varchar
     where
-        events.user_id is not null
+        events.user_uuid is not null
         and events.page_path like '%/analytics/reports%'
         and events.event_action in ('View as a Report', 'Download report')
         and profiles.last_organization_id is not null
@@ -140,7 +140,7 @@ dashboards_views as ( -- using FE metrics to calculate the number of dashboard v
         inner join {{ ref('int_profile') }} as profiles
             on events.user_uuid = profiles.user_id::varchar
     where
-        events.user_id is not null
+        events.user_uuid is not null
         and events.page_path like '%/analytics/dashboard%'
         and events.event_type = 'Page View'
         and profiles.last_organization_id is not null

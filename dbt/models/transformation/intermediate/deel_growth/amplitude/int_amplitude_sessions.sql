@@ -87,7 +87,7 @@ sessions as (
         session_date,
         contractor_profile_uuid,
         client_profile_uuid,
-        user_id,
+        user_uuid,
         account_type,
         max(utm_source) as utm_source,
         max(utm_medium) as utm_medium,

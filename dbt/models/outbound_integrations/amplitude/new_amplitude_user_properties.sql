@@ -34,10 +34,10 @@ profiles as (
 ),
 
 amplitude_events as (
-    select distinct user_id
+    select distinct user_uuid
     from {{ ref('int_amplitude_events') }}
     where
-        user_id is not null
+        user_uuid is not null
         {% if is_incremental() %}
             and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
         {% endif %}
@@ -45,7 +45,7 @@ amplitude_events as (
 
 final as (
     select distinct
-        users.user_id,
+        users.user_uuid as user_id,
         object_construct(
             'hashed_email', sha2_binary(users.normalized_email, 256),
             'hashed_phone_number', sha2_binary(profiles.phone_number, 256),
