@@ -98,6 +98,7 @@ prep_invoice_overdue_entity as (
 invoice_overdue_entity as (
     select
         ovn.recipient_legal_entity_id,
+
         -- is_overdue_now = true measures
         sum(iff(ovn.is_overdue_now = true, ovn.amount_usd, 0)) as total_amount_eor_overdue_now_invoices_entity,
         count(distinct iff(ovn.is_overdue_now = true, ovn.invoice_id, null)) as count_eor_overdue_now_invoices_entity,
@@ -111,7 +112,7 @@ invoice_overdue_entity as (
     from prep_invoice_overdue_entity as ovn --ovn = overdue_now
         left join prep_invoice_overdue_entity as hbo --hbo = has been overdue
             on ovn.recipient_legal_entity_id = hbo.recipient_legal_entity_id
-    group by 1
+    group by ovn.recipient_legal_entity_id
 ),
 
 /* CTE to calculate count of payroll cycle.
