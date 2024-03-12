@@ -1446,7 +1446,7 @@ with base_stream_union as (
         true as is_arr,
         '2024-02-01' as valid_from,
         '2999-12-31' as valid_to,
-        'Incubation' as business_unit,
+        'Payroll' as business_unit,
         'SaaS Subscription' as new_revenue_type,
         'Payspace' as new_revenue_stream
 
