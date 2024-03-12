@@ -92,11 +92,11 @@ Sync group refers to a group of consecutive failures.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__resolved_at %}
-Timestamp when the sync error was resolved.
+Timestamp when the sync error group was resolved.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__number_of_days_to_resolve %}
-Number of days it took to resolve the sync error from the time it first occurred.
+Number of days it took to resolve the sync error from the time it first occurred. Distinct by resource id.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__number_of_days_still_outstanding %}
