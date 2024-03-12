@@ -50,7 +50,7 @@ with final as (
         _fivetran_synced
 
 
-    from {{ source('gainsight_customer_success', 'call_to_action') }}
+    from {{ ref('base_gainsight_deel__call_to_action') }} -- we utilize a base file here to join to API Deletion data
     where _fivetran_deleted = false
 )
 

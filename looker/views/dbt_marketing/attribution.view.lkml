@@ -476,7 +476,7 @@ view: attribution {
     view_label: "Milestones"
     type: time
     timeframes: [day_of_week, date, week, month, quarter, year]
-    sql: ${TABLE}."SALES_READY" ;;
+    sql: ${TABLE}."SALES_READY_DATE" ;;
   }
 
   dimension_group: sales_working {

@@ -160,6 +160,12 @@ models:
           - not_null
 
 
+  - name: upsell_referrals_syncari
+    description: |
+      Data Owner: CS Analytics Engineering            
+      Model Description: This model takes the Upsell order forms that are filled through the product, and ingests them into Salesforce through Syncari to create a lead.
+
+
 exposures:
 
   - name: syncari
@@ -174,6 +180,7 @@ exposures:
       - ref('dim_organization_syncari')
       - ref('sales_product_signals_syncari')
       - ref('eor_product_signals_syncari')
+      - ref('upsell_referrals_syncari')
     owner:
       name: Marketing & Revenue Analytics
       email: N/A

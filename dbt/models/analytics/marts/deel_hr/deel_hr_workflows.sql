@@ -9,5 +9,9 @@
     )
 }}
 
-select *
-from {{ ref('stg_deel_public__hris_workflows') }}
+with final as (
+    select *
+    from {{ ref('stg_deel_public__hris_workflows') }}
+)
+
+select * from final

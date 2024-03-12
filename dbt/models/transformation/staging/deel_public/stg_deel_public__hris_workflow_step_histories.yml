@@ -1,0 +1,17 @@
+version: 2
+
+models: 
+
+  - name: stg_deel_public__hris_workflow_step_histories
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging our deel_public.hris_workflow_step_histories data source 
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+          - hris_workflow_step_history_id
+          - hris_workflow_history_id
