@@ -45,7 +45,7 @@ final as ( -- use spine to build table with a day for every day between when a C
         d.date = cta.due_date and d.date != cta.closed_date_offset as is_due,
         d.date > cta.due_date and d.date != cta.closed_date_offset as is_overdue,
         d.date = cta.closed_date as is_closed,
-        iff(is_closed = true, days_to_close, NULL ) as days_to_close,
+        iff(is_closed = true, cta.days_to_close, null) as days_to_close,
         cta.created_date,
         cta.original_due_date,
         cta.due_date,
