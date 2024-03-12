@@ -221,6 +221,10 @@ models:
           description: |
             {{ doc("dim_jira_status_duration__total_hours_as_rebranding_in_progress") }}
 
+        - name: total_hours_as_getting_info_from_reporter
+          description: |
+            {{ doc("dim_jira_status_duration__total_hours_as_getting_info_from_reporter") }}
+
         - name: total_business_hours_as_new
           description: |
             {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
@@ -376,6 +380,10 @@ models:
         - name: total_business_hours_as_rebranding_in_progress
           description: |
             {{ doc("dim_jira_status_duration__total_business_hours_as_rebranding_in_progress") }}
+
+        - name: total_business_hours_as_getting_info_from_reporter
+          description: |
+            {{ doc("dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter") }}
 
         - name: total_hours_as_new_in_sprint
           description: |
@@ -1084,6 +1092,10 @@ models:
         - name: pf_product_subcategory_per_pm
           description: |
             {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
+
+        - name: pf_times_duedate_updated
+          description: |
+            {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }} 
 
         - name: pci_interview_type
           description: |

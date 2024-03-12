@@ -510,6 +510,7 @@ final as (
         try_to_number(issues.opsf_org_id) as opsf_org_id,
         issues.gsc_weekly_score,
         issues.opsf_deel_credits_amount,
+        issues.pf_times_duedate_updated,
         case
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.number_of_escalated_tickets
         end as oshd_number_of_escalated_tickets,
@@ -544,7 +545,7 @@ final as (
         issues.is_platform_generated,
         issues.oshd_zendesk_root_cause,
         issues.cohd_region,
-        issues.ops_has_deel_credits_applied,
+        issues.opsf_has_deel_credits_applied,
         issues.is_msa_negotiated_in_ms_word_required,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
