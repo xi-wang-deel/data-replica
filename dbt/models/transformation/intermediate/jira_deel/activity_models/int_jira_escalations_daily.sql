@@ -54,13 +54,13 @@ final as ( -- utilize the data spine and different metric CTEs to build out a un
     select
         {{ dbt_utils.generate_surrogate_key(['d.date', 'csje.organization_id', 'csje.sf_reporter_id']) }} as unique_key,
         d.date,
-        issue_id,
+        csje.issue_id,
         csje.organization_id,
         csje.sf_reporter_id,
-        opsf_churn_risk_score,
-        created_date,
-        closed_date,
-        days_to_close
+        csje.opsf_churn_risk_score,
+        csje.created_date,
+        csje.closed_date,
+        csje.days_to_close
     from date_base as d
         inner join cs_jira_escalations as csje -- update from inner join if we bring in more CTEs
             on d.date between csje.created_date and coalesce(csje.closed_date, current_date) -- for issues still open, we need to coalesce
