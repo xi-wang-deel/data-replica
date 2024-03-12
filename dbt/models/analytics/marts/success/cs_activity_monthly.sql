@@ -232,7 +232,8 @@ call_to_action_daily_agg as ( -- aggregate and define KPIs for organization call
         coalesce(cta_created, 0) + coalesce(cta_open_at_start, 0) as cta_expected,
         count(distinct iff(is_due = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due,
         count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_overdue,
-        count(distinct iff(is_closed = true, cta_id, null)) as cta_closed
+        count(distinct iff(is_closed = true, cta_id, null)) as cta_closed,
+        avg(days_to_close) as cta_avg_days_to_close
     from call_to_action_daily
     group by 1, 2, 3
 ),
@@ -277,10 +278,11 @@ jira_escalations_daily_agg as ( -- aggregate and define KPIs for organization JI
         date_trunc(month, date) as date,
         organization_id,
         sf_reporter_id as sf_owner_id,
-        sum(jira_cs_esc_total) as jira_cs_esc_total,
-        sum(jira_cs_esc_high) as jira_cs_esc_high,
-        sum(jira_cs_esc_med) as jira_cs_esc_med,
-        sum(jira_cs_esc_low) as jira_cs_esc_low
+        count(distinct issue_id) as jira_cs_esc_total,
+        count(distinct iff(opsf_churn_risk_score = 'High', issue_id, null)) as jira_cs_esc_high,
+        count(distinct iff(opsf_churn_risk_score = 'Medium', issue_id, null)) as jira_cs_esc_med,
+        count(distinct iff(opsf_churn_risk_score = 'Low', issue_id, null)) as jira_cs_esc_low,
+        avg(days_to_close) as jira_avg_days_to_close
     from jira_escalations_daily
     group by 1, 2, 3
 ),
@@ -334,6 +336,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         cta.cta_due,
         cta.cta_overdue,
         cta.cta_closed,
+        cta.cta_avg_days_to_close,
 
         -- activity timeline
         atd.act_client_business_reviews,
@@ -352,6 +355,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         je.jira_cs_esc_high,
         je.jira_cs_esc_med,
         je.jira_cs_esc_low,
+        je.jira_avg_days_to_close,
 
         -- contract terminations
         ctd.terminations_executed,

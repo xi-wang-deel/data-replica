@@ -11,6 +11,7 @@
 with date_base as ( -- import date values for date spine
     select date
     from {{ ref('dim_date') }}
+    where date <= current_date
 ),
 
 salesforce_user as ( -- Todo: remove this join from this int file and place on jira model
@@ -35,34 +36,34 @@ jira_issues_enriched as (
 
 cs_jira_escalations as ( -- define CS JIRA metrics by created_date
     select
-        created_at::date as created_date,
+        issue_id,
         opsf_org_id as organization_id,
         sf_reporter_id,
         reporter_email,
-        count(distinct issue_id) as jira_cs_esc_total,
-        count(distinct iff(opsf_churn_risk_score = 'High', issue_id, null)) as jira_cs_esc_high,
-        count(distinct iff(opsf_churn_risk_score = 'Medium', issue_id, null)) as jira_cs_esc_med,
-        count(distinct iff(opsf_churn_risk_score = 'Low', issue_id, null)) as jira_cs_esc_low
+        created_at::date as created_date,
+        resolved_at::date as closed_date,
+        iff(resolved_at is not null, datediff(DAY, created_date, closed_date), null) as days_to_close, --only captured issues that's closed
+        opsf_churn_risk_score
     from jira_issues_enriched
     where
         issue_type in ('Client Escalation', 'Scale Client Escalations')
         and project_key = 'POST'
-    group by 1, 2, 3, 4
 ),
 
 final as ( -- utilize the data spine and different metric CTEs to build out a unified model for all JIRA metrics
     select
         {{ dbt_utils.generate_surrogate_key(['d.date', 'csje.organization_id', 'csje.sf_reporter_id']) }} as unique_key,
         d.date,
+        issue_id,
         csje.organization_id,
         csje.sf_reporter_id,
-        csje.jira_cs_esc_total,
-        csje.jira_cs_esc_high,
-        csje.jira_cs_esc_med,
-        csje.jira_cs_esc_low
+        opsf_churn_risk_score,
+        created_date,
+        closed_date,
+        days_to_close
     from date_base as d
         inner join cs_jira_escalations as csje -- update from inner join if we bring in more CTEs
-            on d.date = csje.created_date
+            on d.date between csje.created_date and coalesce(csje.closed_date, current_date) -- for issues still open, we need to coalesce
 
 )
 
