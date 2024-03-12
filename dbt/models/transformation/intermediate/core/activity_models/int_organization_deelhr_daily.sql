@@ -76,9 +76,9 @@ custom_data_reports_unioned as ( -- combining FE metrics (views and downloads) w
     from {{ ref('stg_amplitude__events') }} as events
         inner join {{ ref('int_profile') }} as profiles
             -- workaround for the fact that the user_id in amplitude is a mix of int id and uuid while user_id in profiles is an int id
-            on events.user_uuid = profiles.user_id::varchar
+            on events.user_id = profiles.user_id::varchar
     where
-        events.user_uuid is not null
+        events.user_id is not null
         and events.page_path like '%/analytics/reports%'
         and events.event_action in ('View as a Report', 'Download report')
         and profiles.last_organization_id is not null
@@ -138,9 +138,9 @@ dashboards_views as ( -- using FE metrics to calculate the number of dashboard v
         count(events.event_uuid) as count_dashboards
     from {{ ref('stg_amplitude__events') }} as events
         inner join {{ ref('int_profile') }} as profiles
-            on events.user_uuid = profiles.user_id::varchar
+            on events.user_id = profiles.user_id::varchar
     where
-        events.user_uuid is not null
+        events.user_id is not null
         and events.page_path like '%/analytics/dashboard%'
         and events.event_type = 'Page View'
         and profiles.last_organization_id is not null
@@ -180,7 +180,7 @@ logins as ( -- calculating the number of logins per organization by date
         count(events.profile_event_id) as count_logins
     from {{ ref('stg_deel_public__profile_events') }} as events
         inner join {{ ref('stg_deel_public__profile') }} as profile
-            on events.profile_uuid = profile.profile_id
+            on events.profile_id = profile.profile_id
         inner join {{ ref('base_profile_organization_mapping') }} as mapping
             on profile.profile_id = mapping.profile_id
     where

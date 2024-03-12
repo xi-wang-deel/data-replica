@@ -29,6 +29,7 @@ final as (
         -- remove the @ from the user_id, casting to int from varchar
         -- replace(user_id, '@', '') as user_id,
         user_id as user_uuid,
+        replace(user_properties['deel_user_id'], '@') as user_id,
 
         -- Strings
         country,

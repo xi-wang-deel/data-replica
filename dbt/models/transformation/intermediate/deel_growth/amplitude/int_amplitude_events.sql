@@ -29,6 +29,7 @@ final as (
         _session_id,
         organization_id,
         user_uuid,
+        user_id,
         contractor_profile_uuid,
         client_profile_uuid,
         employee_profile_uuid,
