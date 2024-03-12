@@ -622,8 +622,24 @@ Whether or not the contractor profile currently has an active contract
 List of contract oids pertaining to currently active contracts connected to the contractor
 {% enddocs %}
 
+{% docs contractor_balances__is_deel_shield %}
+boolean to check if transaction is deel shield (invoice payment_method = 'internal')
+{% enddocs %}
+
+{% docs contractor_balances__is_deel_card %}
+boolean to check if transaction is deel_card (transaction has deel card financial transaction)
+{% enddocs %}
+
+{% docs contractor_balances__is_deel_advance %}
+boolean to check if transaction is deel_advance (pay-in or pay-out) 
+{% enddocs %}
+
 {% docs contractor_balances__is_paired_margin_model %}
 boolean to check if transaction is paired with margin model
+{% enddocs %}
+
+{% docs contractor_balances__is_paired_transaction %}
+boolean to check if transaction is_deel_shield or is_deel_card or is_deel_advance or is_paired_margin_model
 {% enddocs %}
 
 {% docs contractor_balances__is_amount_consistent %}
