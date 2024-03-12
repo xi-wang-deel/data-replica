@@ -953,6 +953,20 @@ Source: JIRA  -customfield_14167 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__opsf_has_deel_credits_applied %}
+POST OPS Feedback Project: Has Deel Credits Applied? -
+label: Deel Credits Applied? - 
+Source: JIRA  -customfield_14540 - 
+Business Owner: georgi.tomov@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_deel_credits_amount %}
+POST OPS Feedback Project: Deel Credits Amount in $ -
+label: Deel Credits Amount in $ - 
+Source: JIRA  -customfield_14541 - 
+Business Owner: georgi.tomov@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__opsf_simplesat_id %}
 POST OPS Feedback Project: Simplesat ID -
 label: Simplesat ID - 
