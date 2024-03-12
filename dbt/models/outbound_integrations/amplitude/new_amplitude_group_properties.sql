@@ -174,7 +174,7 @@ final as (
             on
                 profiles.profile_id = active_client_contracts.profile_id
                 and profiles.profile_type = 'client'
-        left join amplitude_events_contractor_profile_id
+        left join amplitude_events_contractor_profile_uuid
             on
                 profiles.profile_uuid = amplitude_events_contractor_profile_uuid.contractor_profile_uuid
                 and profiles.profile_type = 'contractor'
@@ -195,7 +195,7 @@ final as (
                 profiles.profile_uuid = amplitude_events_employee_profile_uuid.employee_profile_uuid
                 and profiles.profile_type = 'contractor'
                 and profiles.is_employee = true
-        left join amplitude_events_peo_employee_profile_id
+        left join amplitude_events_peo_employee_profile_uuid
             on
                 profiles.profile_uuid = amplitude_events_peo_employee_profile_uuid.peo_employee_profile_uuid
                 and profiles.profile_type = 'peo_employee'
