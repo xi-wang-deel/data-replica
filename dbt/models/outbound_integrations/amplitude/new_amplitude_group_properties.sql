@@ -98,12 +98,12 @@ active_client_contracts as (
 
 
 {% set profile_columns = [
-    "contractor_profile_id",
-    "client_profile_id",
-    "direct_employee_profile_id",
-    "hris_employee_profile_id",
-    "employee_profile_id",
-    "peo_employee_profile_id"
+    "contractor_profile_uuid",
+    "client_profile_uuid",
+    "direct_employee_profile_uuid",
+    "hris_employee_profile_uuid",
+    "employee_profile_uuid",
+    "peo_employee_profile_uuid"
 ] %}
 
 {% for column in profile_columns %}
@@ -176,28 +176,28 @@ final as (
                 and profiles.profile_type = 'client'
         left join amplitude_events_contractor_profile_id
             on
-                profiles.profile_uuid = amplitude_events_contractor_profile_id.contractor_profile_id
+                profiles.profile_uuid = amplitude_events_contractor_profile_id.contractor_profile_uuid
                 and profiles.profile_type = 'contractor'
         left join amplitude_events_client_profile_id
             on
-                profiles.profile_uuid = amplitude_events_client_profile_id.client_profile_id
+                profiles.profile_uuid = amplitude_events_client_profile_id.client_profile_uuid
                 and profiles.profile_type = 'client'
         left join amplitude_events_direct_employee_profile_id
             on
-                profiles.profile_uuid = amplitude_events_direct_employee_profile_id.direct_employee_profile_id
+                profiles.profile_uuid = amplitude_events_direct_employee_profile_id.direct_employee_profile_uuid
                 and profiles.profile_type = 'direct_employee'
         left join amplitude_events_hris_employee_profile_id
             on
-                profiles.profile_uuid = amplitude_events_hris_employee_profile_id.hris_employee_profile_id
+                profiles.profile_uuid = amplitude_events_hris_employee_profile_id.hris_employee_profile_uuid
                 and profiles.profile_type = 'hris_direct_employee'
         left join amplitude_events_employee_profile_id
             on
-                profiles.profile_uuid = amplitude_events_employee_profile_id.employee_profile_id
+                profiles.profile_uuid = amplitude_events_employee_profile_id.employee_profile_uuid
                 and profiles.profile_type = 'contractor'
                 and profiles.is_employee = true
         left join amplitude_events_peo_employee_profile_id
             on
-                profiles.profile_uuid = amplitude_events_peo_employee_profile_id.peo_employee_profile_id
+                profiles.profile_uuid = amplitude_events_peo_employee_profile_id.peo_employee_profile_uuid
                 and profiles.profile_type = 'peo_employee'
         left join organizations
             on

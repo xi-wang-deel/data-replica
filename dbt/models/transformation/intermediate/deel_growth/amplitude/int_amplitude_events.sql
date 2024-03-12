@@ -28,7 +28,7 @@ final as (
         session_id,
         _session_id,
         organization_id,
-        user_id,
+        user_uuid,
         contractor_profile_uuid,
         client_profile_uuid,
         employee_profile_uuid,

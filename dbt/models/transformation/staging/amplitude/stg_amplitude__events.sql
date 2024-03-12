@@ -28,7 +28,7 @@ final as (
         user_properties['PEO_EMPLOYEE'] as peo_employee_profile_uuid,
         -- remove the @ from the user_id, casting to int from varchar
         -- replace(user_id, '@', '') as user_id,
-        user_id,
+        user_id as user_uuid,
 
         -- Strings
         country,

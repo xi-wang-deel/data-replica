@@ -10,7 +10,7 @@
 
 with users as (
     select distinct
-        user_uuid as user_id,
+        user_uuid,
         user_id as internal_user_id,
         iff(
             length(user_id) < 5,
@@ -58,7 +58,7 @@ final as (
             on users.internal_user_id = profiles.user_id
         inner join amplitude_events
             on
-                users.user_id = amplitude_events.user_id
+                users.user_uuid = amplitude_events.user_uuid
 )
 
 select * from final
