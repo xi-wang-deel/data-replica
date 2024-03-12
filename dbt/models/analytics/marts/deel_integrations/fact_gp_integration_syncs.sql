@@ -63,7 +63,11 @@ processed_syncs as (
             when sync_status = 'sync_failed' then true
             else false
         end as is_outstanding,
-        iff(sync_status = 'sync_failed' and next_sync_status = 'sync_completed' and next_sync_created_at <= sync_created_at + interval '1 day', true, false) as is_resolved_next_date,
+        iff(
+            sync_status = 'sync_failed' and next_sync_status = 'sync_completed' and next_sync_created_at <= sync_created_at + interval '1 day',
+            true,
+            false
+        ) as is_resolved_next_date,
         iff(last_sync_status = 'sync_failed' and row_num = 1, true, false) as is_now_outstanding,
 
         -- finding the first failed sync within a group of sync failures
@@ -72,7 +76,9 @@ processed_syncs as (
 
         iff(sync_status = 'sync_failed' and next_sync_status = 'sync_completed', next_sync_created_at, null) as last_item_in_sync_group_resolved_at,
 
-        case when sync_status = 'sync_failed' then max(last_item_in_sync_group_resolved_at) over (partition by external_employee_id, error_group) end as sync_group_resolved_at,
+        case
+            when sync_status = 'sync_failed' then max(last_item_in_sync_group_resolved_at) over (partition by external_employee_id, error_group)
+        end as sync_group_resolved_at,
 
         iff(sync_group_resolved_at is not null, true, false) as is_resolved,
 
