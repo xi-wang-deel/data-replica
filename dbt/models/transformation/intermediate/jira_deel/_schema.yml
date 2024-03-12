@@ -611,6 +611,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
 
+      - name: pf_times_duedate_updated
+        description: |
+          {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}    
+
       - name: pci_interview_type
         description: |
           {{ doc("int_jira_deel_issues__pci_interview_type") }}

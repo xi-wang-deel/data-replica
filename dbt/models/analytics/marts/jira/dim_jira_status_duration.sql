@@ -92,6 +92,7 @@ status_duration as (
         sum(case when status = 'Doc check in progress' then date_diff_hours else 0 end) as total_hours_as_doc_check_in_progress,
         sum(case when status = 'Sent to Vensure' then date_diff_hours else 0 end) as total_hours_as_sent_to_vensure,
         sum(case when status = 'Rebranding in progress' then date_diff_hours else 0 end) as total_hours_as_rebranding_in_progress,
+        sum(case when status = 'Getting more info from reporter' then date_diff_hours else 0 end) as total_hours_as_getting_info_from_reporter,
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in business hours (excluding weekends)
@@ -135,6 +136,9 @@ status_duration as (
         sum(case when status = 'Doc check in progress' then date_diff_business_hours else 0 end) as total_business_hours_as_doc_check_in_progress,
         sum(case when status = 'Sent to Vensure' then date_diff_business_hours else 0 end) as total_business_hours_as_sent_to_vensure,
         sum(case when status = 'Rebranding in progress' then date_diff_business_hours else 0 end) as total_business_hours_as_rebranding_in_progress,
+        sum(case when status = 'Getting more info from reporter' then date_diff_business_hours else 0 end)
+            as total_business_hours_as_getting_info_from_reporter,
+
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in hours (including weekends) only after the issue is added to a sprint
