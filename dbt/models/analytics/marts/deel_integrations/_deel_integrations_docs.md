@@ -96,7 +96,7 @@ Timestamp when the sync error group was resolved.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__number_of_days_to_resolve %}
-Number of days it took to resolve the sync error from the time it first occurred. Distinct by resource id.
+Number of days it took to resolve a group of sync error from the time it first occurred.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__number_of_days_still_outstanding %}
