@@ -164,6 +164,12 @@ models:
     description: |
       Data Owner: CS Analytics Engineering            
       Model Description: This model takes the Upsell order forms that are filled through the product, and ingests them into Salesforce through Syncari to create a lead.
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null
 
 
 exposures:
