@@ -3262,6 +3262,26 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell"
   }
 
+  dimension: opsf_has_deel_credits_applied {
+    type: yesno
+    label: "Has Deel Credits Applied?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_has_deel_credits_applied ;;
+    description: "POST Project: Has Deel Credits Applied?  -
+    Source: JIRA customfield_14540 -
+    Business Owner: georgi.tomov@deel.com"
+  }
+
+  dimension: opsf_deel_credits_amount {
+    type: number
+    label: "Deel Credits Amount in $"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_deel_credits_amount ;;
+    description: "POST Project: Deel Credits Amount in $  -
+    Source: JIRA customfield_14541 -
+    Business Owner: georgi.tomov@deel.com"
+  }
+
   dimension: opsf_case_summary {
     type: string
     label: "Case Summary"

@@ -611,6 +611,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
 
+      - name: pf_times_duedate_updated
+        description: |
+          {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}    
+
       - name: pci_interview_type
         description: |
           {{ doc("int_jira_deel_issues__pci_interview_type") }}
@@ -770,6 +774,14 @@ models:
       - name: opsf_simplesat_survey_id
         description: |
           {{ doc("int_jira_deel_issues__opsf_simplesat_survey_id") }}
+
+      - name: opsf_has_deel_credits_applied
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_has_deel_credits_applied") }}
+
+      - name: opsf_deel_credits_amount
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_deel_credits_amount") }}
 
       - name: opsf_nps_issue_type
         description: |

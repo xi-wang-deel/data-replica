@@ -80,7 +80,8 @@
                             'customfield_13471', 'customfield_13737', 'customfield_13739', 'customfield_13740', 'customfield_14417',
                             'customfield_14418', 'customfield_14419', 'customfield_14420', 'customfield_14421', 'customfield_14422',
                             'customfield_14423', 'customfield_14424', 'customfield_14425', 'customfield_14426', 'customfield_14428',
-                            'customfield_14415', 'customfield_14427', 'customfield_13448', 'customfield_14481', 'customfield_13900'
+                            'customfield_14415', 'customfield_14427', 'customfield_13448', 'customfield_14481', 'customfield_13900',
+                            'customfield_14540', 'customfield_14541'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -490,6 +491,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10513', jira_user3.user_name, null)) as opsf_employee_full_name,
         min(iff(active_fh.field_id = 'customfield_14167', field_opt.field_option_name, null)) as opsf_driver,
         min(iff(active_fh.field_id = 'customfield_14248', active_fh.value, null)) as opsf_case_summary,
+        min(iff(active_fh.field_id = 'customfield_14541', active_fh.value, null)) as opsf_deel_credits_amount,
         --ops_feedback_project -NPS
         min(iff(active_fh.field_id = 'customfield_12944', active_fh.value, null)) as opsf_simplesat_id,
         min(iff(active_fh.field_id = 'customfield_14289', active_fh.value::integer, null)) as opsf_simplesat_survey_id,
@@ -742,6 +744,7 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         min(iff(active_imh.field_id = 'customfield_14008', active_imh.value, null)) as pf_product_category_per_pm,
         min(iff(active_imh.field_id = 'customfield_14009', active_imh.value, null)) as pf_product_subcategory_per_pm,
         --ops_feedback_project
+        min(iff(active_imh.field_id = 'customfield_14540', field_opt.field_option_name, null)) as opsf_has_deel_credits_applied,
         --payroll_service_desk
         array_to_string(array_agg(iff(active_imh.field_id = 'customfield_12981', field_opt.field_option_name, null)), ', ')
             as psd_quality_label_reason,
@@ -765,6 +768,7 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
             'customfield_10895', 'customfield_10927', 'customfield_13878', 'customfield_13868',--go_to_market_project2
             'customfield_12541',--global_mobility_project
             'customfield_12729', 'customfield_14008', 'customfield_14009', --product_feedback_project
+            'customfield_14540', --ops_feedback_project
             'customfield_12981',--payroll_service_desk
             'customfield_13802',--eor_compliance
             'customfield_14114', 'customfield_14115', -- date_team_project
@@ -859,7 +863,8 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
         max(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update ilike 'reopened', ijc_fields.field_updated_at, null)) as last_reopening,
         sum(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update ilike 'reopened', 1, null)) as times_reopened,
         min(iff(ijc_fields.status_update = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status,
-        min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_updated, null))::date as first_release_date
+        min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_updated, null))::date as first_release_date,
+        sum(iff(ijc_fields.field_name = 'Due date' and ijc_fields.field_value_updated is not null, 1, null)) as pf_times_duedate_updated
 
     from
         int_jira_changelogs as ijc_fields
@@ -1167,6 +1172,7 @@ final as ( -- final to combine all CTEs
         aimfhf.pf_product_category,
         aimfhf.pf_product_category_per_pm,
         aimfhf.pf_product_subcategory_per_pm,
+        ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project
         aifhf.pci_interview_type,
@@ -1211,6 +1217,8 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_driver,
         aifhf.opsf_simplesat_id,
         aifhf.opsf_simplesat_survey_id,
+        aimfhf.opsf_has_deel_credits_applied,
+        aifhf.opsf_deel_credits_amount,
         --ops_feedback_project --NPS
         aifhf.opsf_nps_issue_type,
         coalesce(aifhf.opsf_nps_score, aifhf.opsf_nps_rating) as opsf_nps_score,

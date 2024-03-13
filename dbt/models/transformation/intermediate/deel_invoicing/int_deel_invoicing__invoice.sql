@@ -53,7 +53,7 @@ salesforce_prospects as (
         is_won,
         lead_source_category
     from {{ ref('int_salesforce_prospects') }}
-    qualify row_number() over (partition by prospect_company order by prospect_created_at asc) = 1
+    qualify row_number() over (partition by lower(prospect_company) order by prospect_created_at asc) = 1
 ),
 
 final as (
@@ -92,19 +92,11 @@ final as (
         -- Booleans
         i.paid as is_paid,
         coalesce(o.name is not null or o2.poc_email is not null, false) as has_become_deel_client,
-        coalesce(sp.prospect_company is not null or sp2.prospect_email is not null, false) as has_become_sf_lead,
-        coalesce(sp.marketing_qualified_at, sp2.marketing_qualified_at) is not null
-        and coalesce(
-            sp.opportunity_close_date,
-            sp2.opportunity_close_date
-        ) is null as is_non_closed_sf_qualified_lead,
+        coalesce(sp.prospect_company is not null, false) as has_become_sf_lead,
+        sp.marketing_qualified_at is not null and sp.opportunity_close_date is null as is_non_closed_sf_qualified_lead,
         iff(
-            (not sp.is_won or not sp2.is_won)
-            and (
-                sp.lead_source_category = 'Inbound-Marketing'
-                or sp2.lead_source_category = 'Inbound-Marketing'
-            ),
-            coalesce(sp.prospect_company is not null or sp2.prospect_email is not null, false),
+            not sp.is_won and sp.lead_source_category = 'Inbound-Marketing',
+            coalesce(sp.prospect_company is not null, false),
             false
         ) as has_marketing_interaction_but_not_deel_client,
 
@@ -130,9 +122,6 @@ final as (
         -- External Client Becomes SF Lead
         left join salesforce_prospects as sp
             on lower(i.recipient_name) = lower(sp.prospect_company) and i.created_at < sp.prospect_created_at
-        left join salesforce_prospects as sp2
-            on i.recipient_email = sp2.prospect_email and i.created_at < sp2.prospect_created_at
-
 
 )
 

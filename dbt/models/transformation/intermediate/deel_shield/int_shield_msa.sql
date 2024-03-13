@@ -1,3 +1,5 @@
+-- int_shield_msa
+
 {{
   config(
     materialized = 'table',
@@ -85,10 +87,11 @@ final as (
         left join shield_msa_data as smd
             on sw.shield_msa_datum_id = smd.shield_msa_datum_id
         left join contracts as c
-            on c.contract_id = smd.contract_id
+            on smd.contract_id = c.contract_id
         left join teams as t
             on c.team_id = t.team_id
 )
 
 select *
 from final
+qualify row_number() over (partition by contract_id order by sow_created_at desc) = 1
