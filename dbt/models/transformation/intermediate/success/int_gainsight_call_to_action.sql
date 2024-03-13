@@ -64,7 +64,7 @@ final as (
         -- Numbers
         cta.days_past_due_date,
         cta.age,
-        datediff(day, cta.created_date, cta.closed_date) as days_to_close,
+        iff(cta.closed_date > cta.created_date, datediff(day, cta.created_date, cta.closed_date), 0) as days_to_close, --if close date is earlier than created date, define days to close = 0
 
         -- Booleans
         cta.is_created,
