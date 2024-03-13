@@ -23,6 +23,9 @@ models:
       - name: ba_contract_benefit_id
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__ba_contract_benefit_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: provider_id
         description: |

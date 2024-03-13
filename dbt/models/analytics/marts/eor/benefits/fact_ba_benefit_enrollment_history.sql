@@ -35,6 +35,10 @@ with final as (
         revenue_share_amount,
         revenue_share_amount_usd,
 
+        -- Booleans
+        is_offered,
+        is_active,
+
         -- Dates
         month,
 

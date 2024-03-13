@@ -5929,6 +5929,14 @@ models:
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__total_period_contribution_usd") }}
 
+      - name: is_offered
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__is_offered") }}
+
+      - name: is_active
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__is_active") }}
+
       - name: contract_end_at
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__contract_end_at") }}

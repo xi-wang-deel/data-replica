@@ -2226,6 +2226,14 @@ total_period_contribution converted to USD
 Unique key for the specific Benefit on the specific Month
 {% enddocs %}
 
+{% docs fact_ba_benefit_enrollment_history__is_offered %}
+Indicates if the benefit was offered by the client to the employee
+{% enddocs %}
+
+{% docs fact_ba_benefit_enrollment_history__is_active %}
+Indicates if the contract was active on the specified month
+{% enddocs %}
+
 {% docs fact_ba_benefit_enrollment_history__contract_end_at %}
 End date of the contract
 {% enddocs %}
