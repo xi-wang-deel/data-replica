@@ -64,7 +64,7 @@ final as (
         -- Numbers
         cta.days_past_due_date,
         cta.age,
-        datediff(DAY, cta.created_date, cta.closed_date) as days_to_close,
+        datediff(day, cta.created_date, cta.closed_date) as days_to_close,
 
         -- Booleans
         cta.is_created,

@@ -42,7 +42,7 @@ cs_jira_escalations as ( -- define CS JIRA metrics by created_date
         reporter_email,
         created_at::date as created_date,
         resolved_at::date as closed_date,
-        iff(resolved_at is not null, datediff(DAY, created_date, closed_date), null) as days_to_close, --only captured issues that's closed
+        iff(resolved_at is not null, datediff(day, created_date, closed_date), null) as days_to_close, --only captured issues that's closed
         opsf_churn_risk_score
     from jira_issues_enriched
     where
