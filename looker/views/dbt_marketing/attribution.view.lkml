@@ -1410,6 +1410,14 @@ view: attribution {
     value_format_name: percent_2
   }
 
+  measure: srl_to_swl {
+    label: "% SRL to SWL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_sales_ready}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: srl_to_demo {
     label: "% SRL to Demo"
     group_label: "Ratios"
