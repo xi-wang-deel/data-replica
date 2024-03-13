@@ -295,3 +295,54 @@ models:
       - name: resolved_at
         description: |
           {{ doc("fact_gp_integration_syncs__resolved_at") }}
+
+  - name: fact_integration_monthly_activity
+    description: '{{ doc("fact_integration_monthly_activity") }}'
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: integration_category
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_category") }}
+
+      - name: integration_built_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_integration_sync_activities__is_active") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: first_active_month
+        description: |
+          {{ doc("common_fields__first_active_month") }}
+
+      - name: last_active_month
+        description: |
+          {{ doc("common_fields__last_active_month") }}
+
+      - name: deleted_month
+        description: |
+          {{ doc("int_integration_sync_activities__deleted_month") }}
