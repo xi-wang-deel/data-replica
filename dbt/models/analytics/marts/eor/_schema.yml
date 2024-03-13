@@ -1959,6 +1959,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__is_enrolled_to_meal_voucher_benefit") }}
 
+      - name: was_edited
+        description: |
+          {{ doc("dim_eor_contracts__was_job_title_or_scope_edited_by_deel_employee") }}
+
 
   - name: eor_termination_flows
     description: |

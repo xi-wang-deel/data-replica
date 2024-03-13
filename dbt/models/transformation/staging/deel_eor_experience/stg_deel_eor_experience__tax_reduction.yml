@@ -16,14 +16,18 @@ models:
           {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_id") }}
         tests:
           - not_null
-
-      - name: tax_reduction_rule_id
-        description: |
-          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_rule_id") }}
+          - unique
 
       - name: eor_contract_id
         description: |
           {{ doc("stg_deel_eor_experience_tax_reduction__eor_contract_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: tax_reduction_rule_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_rule_id") }}
 
       - name: invoice_id
         description: |

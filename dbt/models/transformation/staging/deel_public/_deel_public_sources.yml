@@ -39,6 +39,7 @@ sources:
       - name: eor_health_providers
       - name: eor_contract_benefits
       - name: eor_contract_deposit_refund_reports
+      - name: eor_contract_job_scope_update_overview
       - name: eor_deposit_refunds
       - name: eor_employee_file_submission
       - name: eor_incorrect_quote_validation_reports

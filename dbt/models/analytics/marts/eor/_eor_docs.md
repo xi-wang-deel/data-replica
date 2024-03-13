@@ -2017,6 +2017,10 @@ Flag (T/F) indicating if employee is currently enrolled to a pension benefit
 Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefit
 {% enddocs %}
 
+{% docs dim_eor_contracts__was_job_title_or_scope_edited_by_deel_employee %}
+Boolean indicating if job title/description was edited by an internal Deel employee to validate quote.
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
