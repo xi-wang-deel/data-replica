@@ -53,7 +53,7 @@ final as (
 
         -- Strings
         cta.comments,
-        cta.over_due_type,
+        cta.over_due_t
         cta.cta_name,
         cta_reason.picklist_name as cta_reason,
         cta_type.picklist_name as cta_type,

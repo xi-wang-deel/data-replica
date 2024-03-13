@@ -278,11 +278,11 @@ jira_escalations_daily_agg as ( -- aggregate and define KPIs for organization JI
         date_trunc(month, date) as date,
         organization_id,
         sf_reporter_id as sf_owner_id,
-        count(distinct issue_id) as jira_cs_esc_total,
-        count(distinct iff(opsf_churn_risk_score = 'High', issue_id, null)) as jira_cs_esc_high,
-        count(distinct iff(opsf_churn_risk_score = 'Medium', issue_id, null)) as jira_cs_esc_med,
-        count(distinct iff(opsf_churn_risk_score = 'Low', issue_id, null)) as jira_cs_esc_low,
-        avg(days_to_close) as jira_avg_days_to_close
+        sum(jira_cs_esc_total) as jira_cs_esc_total,
+        sum(jira_cs_esc_high) as jira_cs_esc_high,
+        sum(jira_cs_esc_med) as jira_cs_esc_med,
+        sum(jira_cs_esc_low) as jira_cs_esc_low,
+        avg(jira_cs_esc_days_to_resolution) as jira_cs_esc_days_to_resolution
     from jira_escalations_daily
     group by 1, 2, 3
 ),
@@ -355,7 +355,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         je.jira_cs_esc_high,
         je.jira_cs_esc_med,
         je.jira_cs_esc_low,
-        je.jira_avg_days_to_close,
+        je.jira_cs_esc_days_to_resolution,
 
         -- contract terminations
         ctd.terminations_executed,

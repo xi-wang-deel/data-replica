@@ -1042,6 +1042,7 @@ final as ( -- final to combine all CTEs
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
         iff(ilspr.resolved_at is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
         datediff('hours', ilspr.created_at, ilspr.resolved_at) as hours_to_resolution,
+        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,
 
         ---OSHD_subcategory & SOP fields
         coalesce(aifhf.oshd_subcategory, aimfhf.oshd_subcategory) as oshd_subcategory,
