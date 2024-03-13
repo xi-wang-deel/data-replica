@@ -147,58 +147,54 @@ Global Ledger Log ID
 TRUE if general ledger report was failed to be generated. It is true when the gl report id is null and gl log id is not null
 {% enddocs %}
 
-# int_deel_master_country_teams
+# int_prm_cfm_countries
 
-{% docs int_deel_master_country_teams__deel_profile_id %}
+{% docs int_prm_cfm_countries__deel_profile_id %}
 Deel Profile ID
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__country_code %}
+{% docs int_prm_cfm_countries__country_code %}
 2 letter country code. It is the country the PRM and CFM are assigned to
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__country_name %}
+{% docs int_prm_cfm_countries__country_name %}
 Country name, string literal. It is the country the PRM and CFM are assigned to
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__deel_work_email %}
+{% docs int_prm_cfm_countries__deel_work_email %}
 PRM and CFMs deel e-mail
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__is_active_now %}
+{% docs int_prm_cfm_countries__is_employee_active_now %}
 TRUE if the deel employee is active. To be active the employee should not have an end date record 
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__manager_type %}
+{% docs int_prm_cfm_countries__manager_type %}
 Identify if the deel employee is or it is working as PRM, PRM backup or CFM for the country
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__name %}
+{% docs int_prm_cfm_countries__name %}
 Deel employee name
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__region %}
-Region. It is the region the PRM and CFM are assigned to
+{% docs int_prm_cfm_countries__unique_key %}
+Table PK. It is the concatenation of country code, manager type, deel work email and ingested date
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__sub_region %}
-Sub-region. It is the sub-region the PRM and CFM are assigned to
+{% docs int_prm_cfm_countries__ingested_date %}
+Date when the data is ingested from the Gsheets datasource
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__unique_key %}
-Table PK. It is the concatenation of country code, manager type and deel work email
-{% enddocs %}
-
-{% docs int_deel_master_country_teams__data_ingested_at %}
-Time when the data is ingested from the Gsheets datasource
-{% enddocs %}
-
-{% docs int_deel_master_country_teams__end_date %}
+{% docs int_prm_cfm_countries__employee_end_date %}
 Deel employee end date
 {% enddocs %}
 
-{% docs int_deel_master_country_teams__start_date %}
+{% docs int_prm_cfm_countries__employee_start_date %}
 Deel employee start date
+{% enddocs %}
+
+{% docs int_prm_cfm_countries__is_current_data %}
+TRUE to indicate that the row has the most up-to-date PRM, backup PRM and CFM per country
 {% enddocs %}
 
 # int_g2n_reports
