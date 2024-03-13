@@ -20,18 +20,18 @@ with final as (
         user_type,
         title,
         profile_type,
-case 
-    when 
-        lower(user_type) in ('deel_user', 'slack_external_user') 
-        and (profile_type is null or profile_type = 'client') then 'client'
+        case
+            when
+                lower(user_type) in ('deel_user', 'slack_external_user')
+                and (profile_type is null or profile_type = 'client') then 'client'
 
-    when 
-        lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'internal'
+            when
+                lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'internal'
 
-    when lower(user_type) = 'deel_user' and profile_type = 'employee' then 'employee'
+            when lower(user_type) = 'deel_user' and profile_type = 'employee' then 'employee'
 
-    else 'unknown'
-end as user_category,
+            else 'unknown'
+        end as user_category,
 
         case
             when contains(lower(user_type), 'slack') then 'slack'
