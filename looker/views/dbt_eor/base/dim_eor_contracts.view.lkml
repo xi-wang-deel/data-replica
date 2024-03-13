@@ -4019,6 +4019,20 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: termination_client_documents_sent_offline {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_client_documents_sent_offline ;;
+    description: "Boolean field to determine if client signed off termination documents offline"
+  }
+
+  dimension: termination_employee_documents_sent_offline {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_employee_documents_sent_offline ;;
+    description: "Boolean field to determine if employee signed off termination documents offline"
+  }
+
   dimension_group: updated_at {
     type: time
     timeframes: [
