@@ -38,8 +38,8 @@ with final as (
         end as user_category,
 
         case
-            when contains(lower(user_type),'slack') then 'slack'
-            when contains(lower(user_type),'zapier') then 'zapier'
+            when contains(lower(user_type), 'slack') then 'slack'
+            when contains(lower(user_type), 'zapier') then 'zapier'
             else 'app'
         end as channel,
 
