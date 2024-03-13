@@ -24,3 +24,53 @@ sso,jira
 sso,jumpcloud
 sso,open_id
 sso,saml2
+accounting,fizard - datev sync
+accounting,puzzle
+aggregator,affix api
+aggregator,finch
+aggregator,kombo
+aggregator,merge
+analytics,tresio (production)
+analytics,tresio (vlad.tresio.ch)
+ats,jazzhr
+ats,jobzmall
+ats,jove
+ats,mangtas
+ats,pinpoint
+ats,teamtailor
+ats,teamtailor na
+ats,webstarted
+automation,make
+automation,scytale
+automation,zapier
+equity,easop
+expense management,navan
+hris,deel engage
+hris,embark - int
+hris,embark by hermis
+hris,fountain
+hris,gifted
+hris,giftedfyi
+hris,giftedwtf
+hris,jobadder
+hris,qlearsite
+hris,pave
+hris,siit
+hris,slack connector for deel
+hris,snappy gifts
+hris,zelt
+internal,deel community
+learning management,workademy
+sso,15five
+sso,guru
+sso,okta workflows
+sso,ramp
+sso,rewatch
+sso,swif
+time tracking,allgeo
+time tracking,harvest
+time tracking,hubstaff
+time tracking,jibble
+time tracking,tackle
+time tracking,timetackle
+time tracking,webwork time tracker organization app

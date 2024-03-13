@@ -238,6 +238,10 @@ final as (
         issues.gtm_who_is_not_impacted,
         issues.gtm_rollout_plan_details,
         issues.gtm_confirm_if_any_implications_associated,
+        issues.gtm_release_friendly_name,
+        issues.gtm_comms_notes,
+        issues.gtm_compliance_related_details,
+        issues.gtm_release_impact_scale,
         issues.all_countries,
         issues.payroll_product_area,
         issues.global_payroll_area,
@@ -287,6 +291,8 @@ final as (
         issues.cxaa_request_type,
         issues.cxaa_root_cause,
         issues.cxaa_root_cause_comment,
+        issues.cxaa_system,
+        issues.cxaa_system_subcategory,
         issues.pf_client,
         issues.pf_client_admin_link,
         issues.pf_client_tier,
@@ -547,6 +553,8 @@ final as (
         issues.cohd_region,
         issues.opsf_has_deel_credits_applied,
         issues.is_msa_negotiated_in_ms_word_required,
+        issues.gtm_release_require_comms_to_be_sent,
+        issues.gtm_release_caused_by_compliance_reason,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
@@ -554,6 +562,11 @@ final as (
         -- Dates
         issues.gsc_peo_prospect_confirmation_date,
         issues.pci_interview_date,
+        issues.gtm_comms_date_1,
+        issues.gtm_comms_date_2,
+        issues.gtm_comms_date_3,
+        issues.gtm_comms_date_4,
+        issues.gtm_comms_date_5,
 
 
         -- Timestamps
