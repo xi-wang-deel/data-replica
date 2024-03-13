@@ -33,6 +33,7 @@ with final as (
         sla_time_seconds,
         sla_time_seconds_historic,
         high_priority,
+        time_to_last_reopened_seconds,
 
         -- Booleans
         is_breached_sla,
