@@ -15,7 +15,6 @@ with final as (
         numeric as country_id,
         official_name,
         common_name,
-        deel_mobility_region,
         deel_region,
         sub_region,
         deel_supported,

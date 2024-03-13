@@ -113,6 +113,12 @@ view: fact_gp_integration_syncs {
     description: "Number of days since the sync error occurred and it has not been resolved yet."
   }
 
+  dimension: rank_error_group {
+    type: number
+    sql: ${TABLE}.rank_error_group ;;
+    description: "The Nth number of error in an error group."
+  }
+
   dimension: is_synced {
     type: yesno
     sql: ${TABLE}.is_synced ;;
@@ -147,6 +153,12 @@ view: fact_gp_integration_syncs {
     type: yesno
     sql: ${TABLE}.is_deleted ;;
     description: "The boolean flagging rows that were deleted or the past versions of the rows changed in the source system."
+  }
+
+  dimension: is_last_in_error_group {
+    type: yesno
+    sql: ${TABLE}.is_last_in_error_group ;;
+    description: "Flag whether the sync error is the last in its error group."
   }
 
   dimension_group: sync_created_at {

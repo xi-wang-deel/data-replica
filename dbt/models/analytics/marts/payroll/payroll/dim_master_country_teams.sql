@@ -21,9 +21,6 @@ final as (
 
         -- Strings
         country_code,
-        country_name,
-        region,
-        sub_region,
         deel_work_email,
         manager_type,
         name,

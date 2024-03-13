@@ -42,10 +42,6 @@ name of the record
 country code of the record
 {% enddocs %}
 
-{% docs deel_mobility_region %}
-mobility region for the country
-{% enddocs %}
-
 {% docs fee_currency %}
 Visa requirements and fees: fee currency
 {% enddocs %}
