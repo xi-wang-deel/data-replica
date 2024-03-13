@@ -600,6 +600,20 @@ explore: signup_and_onboarding {
     relationship: many_to_one
     sql_on: ${profiles.last_organization_id} = ${organizations.organization_id} ;;
   }
+
+  join: fact_gp_employments_activity {
+    view_label: "GP Employments Activity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.contractor_profile_id} = ${signup_and_onboarding.profile_id} ;;
+  }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
 }
 
 explore: dim_signup_and_onbaording_steps_organizations {
