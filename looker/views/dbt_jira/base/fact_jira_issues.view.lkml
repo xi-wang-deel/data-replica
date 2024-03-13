@@ -3078,6 +3078,17 @@ dimension_group: sla_start_timer{
     Business Owner: ivan.ivanko@deel.com."
   }
 
+  dimension: pf_times_duedate_updated {
+    type: number
+    label: "Total Times Due Date was Updated"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_times_duedate_updated ;;
+    description: "Product Feedback Project: Total Times Due Date was Updated -
+    label: Total Times Due Date was Updated -
+    Source: Custom Calculation to get how many times the field value was updated -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
 ################################
 #  OPS FEEDBACK DIMENSIONS  #
 ################################
@@ -3266,7 +3277,7 @@ dimension_group: sla_start_timer{
     type: yesno
     label: "Has Deel Credits Applied?"
     group_label: "OPS Feedback"
-    sql: ${TABLE}.opsf_has_deel_credits_applied ;;
+    sql: ${TABLE}.opsf_has_deel_credits_applied = 'Yes';;
     description: "POST Project: Has Deel Credits Applied?  -
     Source: JIRA customfield_14540 -
     Business Owner: georgi.tomov@deel.com"
