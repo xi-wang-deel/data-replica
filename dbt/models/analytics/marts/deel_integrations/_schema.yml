@@ -252,6 +252,10 @@ models:
         description: |
           {{ doc("fact_gp_integration_syncs__number_of_days_still_outstanding") }}
 
+      - name: rank_error_group
+        description: |
+          {{ doc("fact_gp_integration_syncs__rank_error_group") }}
+
       - name: is_synced
         description: |
           {{ doc("stg_deel_integrations__events__is_synced") }}
@@ -275,6 +279,10 @@ models:
       - name: is_deleted
         description: |
           {{ doc("common_fields__is_fivetran_deleted") }}
+
+      - name: is_last_in_error_group
+        description: |
+          {{ doc("fact_gp_integration_syncs__is_last_in_error_group") }}
 
       - name: sync_created_at
         description: |

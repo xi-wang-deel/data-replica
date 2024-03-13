@@ -86,6 +86,14 @@ Flag whether the sync error has been resolved.
 Flag whether the sync error has been resolved within the next day after a failure.
 {% enddocs %}
 
+{% docs fact_gp_integration_syncs__is_last_in_error_group %}
+Flag whether the sync error is the last in its error group.
+{% enddocs %}
+
+{% docs fact_gp_integration_syncs__rank_error_group %}
+The Nth number of error in an error group.
+{% enddocs %}
+
 {% docs fact_gp_integration_syncs__sync_group_first_failed_at %}
 Timestamp when the first sync failed for the group sync failures.
 Sync group refers to a group of consecutive failures.
