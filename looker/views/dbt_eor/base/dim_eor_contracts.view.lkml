@@ -4466,6 +4466,12 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."onboarding_onboarding_duration_percentile_group" ;;
   }
+  dimension: was_job_title_or_scope_edited_by_deel_employee {
+    type: yesno
+    group_label: "EOR"
+    description: "Boolean field to flag is the job scope or title was edited by the BOP team."
+    sql: ${TABLE}."WAS_JOB_TITLE_OR_SCOPE_EDITED_BY_DEEL_EMPLOYEE" ;;
+  }
 #}
 
 ##################
