@@ -45,8 +45,8 @@ select
     end as user_category,
 
     case
-        when lower(c.user_type) = 'deel_slack' or lower(c.user_type) = 'slack_external_user' then 'slack'
-        when lower(c.user_type) = 'zapier_user' then 'zapier'
+        when contains(lower(c.user_type),'slack') then 'slack'
+        when contains(lower(c.user_type),'zapier') then 'zapier'
         else 'app'
     end as channel,
 
