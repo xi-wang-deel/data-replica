@@ -150,10 +150,10 @@
 
     measure: avg_days_to_resolve_error {
       group_label: "GP errors"
-      type: average_distinct
-      sql_distinct_key: ${sync_group_first_failed_at_raw} ;;
+      type: average
       value_format_name: decimal_1
       description: "average days it takes to resolve gp sync errors"
+      filters: [is_last_in_error_group: "yes"]
       sql: ${number_of_days_to_resolve} ;;
       drill_fields: [detail*]
     }
