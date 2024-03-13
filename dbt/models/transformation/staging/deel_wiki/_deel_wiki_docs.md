@@ -147,5 +147,5 @@ User category who initiated the conversation. // client, employee, internal, unk
 {% enddocs %}
 
 {% docs deel_wiki_conversations__channel %}
-Channel where the chat was conducted. // slack, zapier, app
+Channel where the conversation was conducted. // slack, zapier, app
 {% enddocs %}
