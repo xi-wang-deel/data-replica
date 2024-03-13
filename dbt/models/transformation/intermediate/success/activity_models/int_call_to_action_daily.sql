@@ -40,7 +40,7 @@ final as ( -- use spine to build table with a day for every day between when a C
         cta.organization_id,
         cta.sf_owner_id,
         cta.owner_email,
-        iff(is_created = true, cta.days_to_close, null) as days_to_close,
+        iff(cta.is_created = true, cta.days_to_close, null) as days_to_close,
         d.date = cta.created_date as is_created,
         d.date < cta.closed_date_offset as is_open,
         d.date = cta.due_date and d.date != cta.closed_date_offset as is_due,
