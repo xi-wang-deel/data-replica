@@ -18,11 +18,7 @@ with conversations as (
         created_at::date as activity_date
     from {{ ref('stg_deel_wiki__conversations') }}
     where
-        user_type = 'DEEL_USER'
-        and (
-            profile_type is null
-            or profile_type = 'client'
-        )
+        user_category = 'client'
     qualify row_number() over (partition by user_id, organization_id, activity_date order by activity_date) = 1
 
 ),
