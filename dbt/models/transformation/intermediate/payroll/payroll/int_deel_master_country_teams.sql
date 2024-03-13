@@ -13,9 +13,6 @@ with prm_cfm_countries as (
     select
         data_ingested_at,
         country_code,
-        country_name,
-        region,
-        sub_region,
         prm,
         prm_back_up,
         cfm
@@ -87,9 +84,6 @@ final as (
 
         -- Strings
         pcc.country_code,
-        pcc.country_name,
-        pcc.region,
-        pcc.sub_region,
         ua.deel_work_email,
         ua.manager_type,
         de.name,

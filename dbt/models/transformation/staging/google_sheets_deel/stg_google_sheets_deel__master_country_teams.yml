@@ -23,18 +23,6 @@ models:
           - unique
           - not_null
 
-      - name: country_name
-        description: |
-          {{ doc("google_sheets_deel_master_country_teams__country_name") }}
-
-      - name: region
-        description: |
-          {{ doc("google_sheets_deel_master_country_teams__region") }}
-
-      - name: sub_region
-        description: |
-          {{ doc("google_sheets_deel_master_country_teams__sub_region") }}
-
       - name: mobility_specialists
         description: |
           {{ doc("google_sheets_deel_master_country_teams__mobility_specialists") }}

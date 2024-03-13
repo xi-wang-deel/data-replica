@@ -21,10 +21,6 @@ models:
         description: |
           {{ doc("google_sheets_deel_master_country_teams__country_code") }}
 
-      - name: country_name
-        description: |
-          {{ doc("google_sheets_deel_master_country_teams__country_name") }}
-
       - name: payroll_regional_lead_email
         description: |
           {{ doc("global_payroll_rpt_prm_workload__payroll_regional_lead_email") }}
