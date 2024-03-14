@@ -308,8 +308,7 @@ churn_and_retention_agg as ( -- aggregate and define KPIs for organization Churn
         round(sum(iff(orgs_churned = 1, mrr_diff, 0)), 2) as mrr_churned,
         round(sum(mrr_expected), 2) as mrr_expected,
         round(sum(mrr_upsell), 2) as mrr_growth,
-        round(sum(mrr_no_payment), 2) as mrr_contraction,
-
+        round(sum(mrr_no_payment), 2) as mrr_contraction
     from churn_and_retention
     group by 1, 2, 3
 ),
