@@ -397,6 +397,29 @@ explore: fact_gp_integrations_sync_attempts {
   }
 }
 
+
+explore: fact_connectivity_org_monthly_activity {
+  view_label: "» fact connectivity org monthly activity"
+  description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
+One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."
+
+  from: fact_connectivity_org_monthly_activity
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_connectivity_org_monthly_activity.organization_id};;
+  }
+
+  join: fact_organization_activity {
+    from: fact_organization_activity
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
+    and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+  }
+}
+
 explore: tmp_fact_integrations {
   view_label: "» fact integrations"
   description: "This table returns integrations including both Deel-built and partner-built. One row per integration.

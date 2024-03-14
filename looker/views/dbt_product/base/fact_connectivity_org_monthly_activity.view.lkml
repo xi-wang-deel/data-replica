@@ -1,0 +1,106 @@
+view: fact_connectivity_org_monthly_activity {
+  sql_table_name: dbt_deel_connectivity.fact_connectivity_org_monthly_activity ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'MARCO_MONG' ;;
+## Created date:03/14/24;;
+## Updated date:03/14/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: pk {
+    type: string
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}.pk ;;
+    description: "The primary key of the table, uniquely identifying each row."
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
+  }
+
+  dimension: product_name {
+    type: string
+    sql: ${TABLE}.product_name ;;
+    description: "Name of the product being used e.g. `api`, `slack`, `xero`, `bamboohr` etc."
+  }
+
+  dimension: product_category {
+    type: string
+    sql: ${TABLE}.product_category ;;
+    description: "Category to which the product belongs e.g. `accounting`, `hris`, `expense management`, `api` etc."
+  }
+
+  dimension: product_segment {
+    type: string
+    sql: ${TABLE}.product_segment ;;
+    description: "Segment of the Connectivity product. Can be `Deel-built integration`, `Partner-built integration`, or `Deel API`."
+  }
+
+  dimension: number_of_products_used {
+    type: number
+    sql: ${TABLE}.number_of_products_used ;;
+    description: "Count of the distinct product names used by the organization."
+  }
+
+  dimension: has_active_api_usage {
+    type: yesno
+    sql: ${TABLE}.has_active_api_usage ;;
+    description: "Flag whether the organization has active usage of Deel API."
+  }
+
+  dimension: has_active_deel_integration {
+    type: yesno
+    sql: ${TABLE}.has_active_deel_integration ;;
+    description: "Flag whether the organization has active usage of a Deel-built integration."
+  }
+
+  dimension: has_active_partner_integration {
+    type: yesno
+    sql: ${TABLE}.has_active_partner_integration ;;
+    description: "Flag whether the organization has active usage of a partner-built integration."
+  }
+
+  dimension_group: activity_month {
+    type: time
+    sql: ${TABLE}.activity_month ;;
+    timeframes: [
+      raw,
+      month
+    ]
+    description: "The month of activity."
+  }
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+#}
+
+}
