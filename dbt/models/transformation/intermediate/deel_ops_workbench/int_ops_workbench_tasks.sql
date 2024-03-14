@@ -33,6 +33,21 @@ task_milestones as (
     group by 1
 ),
 
+reopened_tasks as (
+    select
+        tm.task_id,
+        tm.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at as last_reopened_at,
+        max(iff(tl.log_type = 'STATUS_CHANGED' and tl.current_value in ('CLOSED', 'COMPLETED'), tl.created_at, null)) as last_closed_or_completed_at
+    from task_milestones as tm
+        left join ops_workbench_task_logs as tl
+            on
+                tm.task_id = tl.task_id
+                and tm.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at > tl.created_at
+                and tl.log_type = 'STATUS_CHANGED'
+    where tm.first_closed_or_completed_at < tm.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at
+    group by all
+),
+
 time_in_status_raw as (
     select
         task_id,
@@ -84,10 +99,7 @@ final as (
 
         -- Booleans
         coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla,
-        coalesce(
-            milestones.first_closed_or_completed_at < milestones.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at,
-            false
-        ) as is_reopened,
+        reopened.task_id is not null as is_reopened,
 
         -- Numerics
         status_time.time_in_escalated_minutes,
@@ -95,6 +107,7 @@ final as (
         task_configs.sla_time_seconds,
         tasks.sla_time_seconds_historic,
         tasks.high_priority,
+        datediff(second, reopened.last_closed_or_completed_at, reopened.last_reopened_at) as time_to_last_reopened_seconds,
 
         -- Dates
 
@@ -108,7 +121,7 @@ final as (
         milestones.assigned_at,
         milestones.escalated_at,
         milestones.first_status_change_at,
-        iff(is_reopened = true, milestones.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at, null) as last_reopened_at
+        reopened.last_reopened_at
 
         -- Semi-structured data
 
@@ -116,6 +129,8 @@ final as (
         {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
         left join task_milestones as milestones
             on tasks.task_id = milestones.task_id
+        left join reopened_tasks as reopened
+            on tasks.task_id = reopened.task_id
         left join time_in_status as status_time
             on tasks.task_id = status_time.task_id
         left join {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users

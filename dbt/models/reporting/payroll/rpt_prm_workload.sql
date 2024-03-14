@@ -18,7 +18,7 @@ with dim_date as (
 master_country_teams as (
     select
         m.country_code,
-        m.country_name,
+        dc.name as country_name,
         m.prm,
         m.prm_back_up,
         (coalesce(length(m.prm), 0) - coalesce(length(replace(m.prm, ',', '')), 0) + iff(m.prm is null, 0, 1)) as prm_number,
@@ -26,6 +26,7 @@ master_country_teams as (
         dim_date.date_month,
         iff(dim_date.date_month = date_trunc(month, current_date()), prm_number, null) as count_prm
     from {{ ref('master_country_teams') }} as m
+        left join {{ ref('dim_country') }} as dc on m.country_code = dc.alpha_2
         cross join dim_date
 ),
 

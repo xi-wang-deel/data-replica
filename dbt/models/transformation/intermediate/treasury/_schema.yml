@@ -112,7 +112,15 @@ models:
 
         - name: provider
           description: |
-            {{ doc("treasury_fact_treasury_transactions__provider") }}     
+            {{ doc("treasury_fact_treasury_transactions__provider") }}
+
+        - name: transaction_currency
+          description: |
+            {{ doc("int_reconciliation_invoices__transaction_currency") }}
+
+        - name: invoice_currency
+          description: |
+            {{ doc("int_reconciliation_invoices__invoice_currency") }}            
 
         - name: transactions_fees
           description: |
@@ -137,6 +145,10 @@ models:
         - name: invoice_payment_amount_usd
           description: |
             {{ doc("base_invoices__payment_amount_usd") }}               
+
+        - name: is_currency_consistent
+          description: |
+            {{ doc("int_reconciliation_invoices__is_currency_consistent") }}
 
         - name: reconciled_at
           description: |

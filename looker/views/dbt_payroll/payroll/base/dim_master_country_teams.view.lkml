@@ -1,6 +1,6 @@
 view: dim_master_country_teams {
-  label: "dim_master_country_teams"
-  sql_table_name: dbt_payroll.dim_master_country_teams ;;
+  label: "dim_prm_cfm_countries"
+  sql_table_name: dbt_payroll.dim_prm_cfm_countries ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -10,8 +10,8 @@ view: dim_master_country_teams {
 
 ## Owner:Lam Dinh ;;
 ## Created date:02/01/2024;;
-## Updated date:02/01/24;;
-## Description:'';;
+## Updated date:03/13/2024;;
+## Description: 'Dim model with most updated data for countries assigned to PRMs, backup PRMs and CFMs';;
 
 #}
 
@@ -38,7 +38,7 @@ view: dim_master_country_teams {
     type: string
     hidden: yes
     sql: ${TABLE}.unique_key ;;
-    description: "Table PK. It is the concatenation of country code, manager type and deel work email"
+    description: "Table PK. It is the concatenation of country code, manager type, deel work email and ingested date"
   }
 
   dimension: deel_profile_id {
@@ -51,6 +51,12 @@ view: dim_master_country_teams {
     type: string
     sql: ${TABLE}.country_code ;;
     description: "2 letter country code. It is the country the PRM and CFM are assigned to"
+  }
+
+  dimension: country_name {
+    type: string
+    sql: ${TABLE}.country_name ;;
+    description: "Country name, string literal. It is the country the PRM and CFM are assigned to"
   }
 
   dimension: deel_work_email {
@@ -71,36 +77,28 @@ view: dim_master_country_teams {
     description: "Deel employee name"
   }
 
-  dimension: is_active_now {
+  dimension: is_employee_active_now {
     type: yesno
-    sql: ${TABLE}.is_active_now ;;
+    sql: ${TABLE}.is_employee_active_now ;;
     description: "TRUE if the deel employee is active. To be active the employee should not have an end date record"
   }
 
-  dimension: start_date {
+  dimension: employee_start_date {
     type: date
-    sql: ${TABLE}.start_date ;;
+    sql: ${TABLE}.employee_start_date ;;
     description: "Deel employee start date"
   }
 
-  dimension: end_date {
+  dimension: employee_end_date {
     type: date
-    sql: ${TABLE}.end_date ;;
+    sql: ${TABLE}.employee_end_date ;;
     description: "Deel employee end date"
   }
 
-  dimension_group: data_ingested {
-    type: time
-    timeframes: [
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.data_ingested_at ;;
-    description: "Time when the data is ingested from the Gsheets datasource"
+  dimension: ingested_date {
+    type: date
+    sql: ${TABLE}.ingested_date ;;
+    description: "date when the data is ingested from the Gsheets datasource"
   }
 
 #}

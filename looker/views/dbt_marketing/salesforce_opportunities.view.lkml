@@ -244,6 +244,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."NUM_DAYS_SINCE_LAST_STAGE_CHANGE" ;;
   }
 
+  dimension: opportunity_lead_source_category {
+    group_label: "Source / Category"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_LEAD_SOURCE_CATEGORY" ;;
+  }
+
   dimension: opportunity_lead_source {
     group_label: "Source / Category"
     type: string
