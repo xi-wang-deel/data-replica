@@ -56,7 +56,7 @@ view: fact_integration_monthly_activity {
     type: string
     sql: ${TABLE}.integration_category ;;
     description: "The category of the integration.
-    Can be one of: `ats`, `accounting`, `calendar`, `company communications`, `equity`, `expense management`, `hris`, `sso` or `unknown`."
+    Can be e.g. `ats`, `accounting`, `calendar`, `company communications`, `expense management`, `hris` etc."
   }
 
   dimension: integration_built_by {
