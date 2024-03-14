@@ -38,7 +38,7 @@ final as (
         sw.document_file_id,
         sw.remover_user_id,
         c.client_legal_entity_id,
-        c.team_id,
+        sw.team_id,
         t.organization_id,
         t.owner_id,
 
@@ -90,8 +90,8 @@ final as (
             on smd.contract_id = c.contract_id
         left join teams as t
             on c.team_id = t.team_id
+
 )
 
 select *
 from final
-qualify row_number() over (partition by contract_id order by sow_created_at desc) = 1
