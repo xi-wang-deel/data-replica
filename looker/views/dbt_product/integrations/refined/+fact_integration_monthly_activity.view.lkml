@@ -44,6 +44,19 @@ view: +fact_integration_monthly_activity {
 #########################
 
 #{
+
+  dimension: is_deel_built_integration {
+    type: yesno
+    sql: ${TABLE}.integration_built_by = 'deel' ;;
+    description: "Flag whether the integration is built by deel."
+  }
+
+  dimension: is_partner_built_integration {
+    type: yesno
+    sql: ${TABLE}.integration_built_by = 'partner' ;;
+    description: "Flag whether the integration is built by partner."
+  }
+
 #}
 
 #################
@@ -51,15 +64,57 @@ view: +fact_integration_monthly_activity {
 #################
 
 #{
-  measure: count_unique_integrations {
+  measure: count_integrations {
     type: count_distinct
     sql: ${integration_id} ;;
     drill_fields: [detail*]
   }
 
-  measure: count_unique_integrations {
+  measure: count_active_integrations {
     type: count_distinct
     sql: ${integration_id} ;;
+    filters: [is_active: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_active_deel_built_integrations {
+    type: count_distinct
+    sql: ${integration_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_active_partner_built_integrations {
+    type: count_distinct
+    sql: ${integration_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_organizations_with_active_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_organizations_with_active_deel_built_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_organizations_with_active_partner_built_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes"]
     drill_fields: [detail*]
   }
 
