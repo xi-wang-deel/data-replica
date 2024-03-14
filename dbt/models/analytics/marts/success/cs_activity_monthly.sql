@@ -283,7 +283,7 @@ jira_escalations_daily_agg as ( -- aggregate and define KPIs for organization JI
         sum(jira_cs_esc_high) as jira_cs_esc_high,
         sum(jira_cs_esc_med) as jira_cs_esc_med,
         sum(jira_cs_esc_low) as jira_cs_esc_low,
-        avg(jira_cs_esc_days_to_resolution) as jira_cs_esc_days_to_resolution
+        avg(jira_cs_esc_avg_days_to_resolution) as jira_cs_esc_avg_days_to_resolution
     from jira_escalations_daily
     group by 1, 2, 3
 ),
@@ -304,8 +304,8 @@ churn_and_retention_agg as ( -- aggregate and define KPIs for organization Churn
         analysed_month as date,
         organization_id,
         sf_owner_id,
-        sum(orgs_churned) as orgs_churned,
-        round(sum(iff(orgs_churned = 1, mrr_diff, 0)), 2) as mrr_churned,
+        count(distinct iff(organization_activity_type = 'churn', organization_id, null)) as orgs_churned,
+        round(sum(iff(orgs_churned = 1, mrr_no_payment, 0)), 2) as mrr_churned,
         round(sum(mrr_expected), 2) as mrr_expected,
         round(sum(mrr_upsell), 2) as mrr_growth,
         round(sum(mrr_no_payment), 2) as mrr_contraction
@@ -359,7 +359,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         je.jira_cs_esc_high,
         je.jira_cs_esc_med,
         je.jira_cs_esc_low,
-        je.jira_cs_esc_days_to_resolution,
+        je.jira_cs_esc_avg_days_to_resolution,
 
         -- contract terminations
         ctd.terminations_executed,

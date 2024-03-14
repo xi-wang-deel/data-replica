@@ -43,7 +43,7 @@ cs_jira_escalations as ( -- define CS JIRA metrics by created_date
         count(distinct iff(opsf_churn_risk_score = 'High', issue_id, null)) as jira_cs_esc_high,
         count(distinct iff(opsf_churn_risk_score = 'Medium', issue_id, null)) as jira_cs_esc_med,
         count(distinct iff(opsf_churn_risk_score = 'Low', issue_id, null)) as jira_cs_esc_low,
-        avg(days_to_resolution) as jira_cs_esc_days_to_resolution
+        avg(days_to_resolution) as jira_cs_esc_avg_days_to_resolution
     from jira_issues_enriched
     where
         issue_type in ('Client Escalation', 'Scale Client Escalations')
@@ -61,7 +61,7 @@ final as ( -- utilize the data spine and different metric CTEs to build out a un
         csje.jira_cs_esc_high,
         csje.jira_cs_esc_med,
         csje.jira_cs_esc_low,
-        csje.jira_cs_esc_days_to_resolution
+        csje.jira_cs_esc_avg_days_to_resolution
     from date_base as d
         inner join cs_jira_escalations as csje -- update from inner join if we bring in more CTEs
             on d.date = csje.created_date
