@@ -95,7 +95,7 @@ view: dim_master_country_teams {
     description: "Deel employee end date"
   }
 
-  dimension_group: ingested_date {
+  dimension: ingested_date {
     type: date
     sql: ${TABLE}.ingested_date ;;
     description: "date when the data is ingested from the Gsheets datasource"
