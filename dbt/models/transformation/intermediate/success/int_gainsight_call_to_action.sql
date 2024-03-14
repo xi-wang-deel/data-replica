@@ -72,6 +72,7 @@ final as (
         cta.is_due,
         cta.is_overdue,
         cta.is_closed,
+        date_trunc(month, cta.created_date) = date_trunc(month, cta.closed_date) as is_same_month_created_closed,
 
         -- Dates
         cta.created_date,

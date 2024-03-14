@@ -233,6 +233,7 @@ call_to_action_daily_agg as ( -- aggregate and define KPIs for organization call
         count(distinct iff(is_due = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due,
         count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_overdue,
         count(distinct iff(is_closed = true, cta_id, null)) as cta_closed,
+        count(distinct iff(is_same_month_created_closed = true, cta_id, null)) as cta_created_closed_same_month,
         avg(days_to_close) as cta_avg_days_to_close
     from call_to_action_daily
     group by 1, 2, 3
@@ -337,6 +338,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         cta.cta_overdue,
         cta.cta_closed,
         cta.cta_avg_days_to_close,
+        cta.cta_created_closed_same_month,
 
         -- activity timeline
         atd.act_client_business_reviews,
