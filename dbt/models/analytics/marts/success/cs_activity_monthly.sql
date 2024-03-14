@@ -304,9 +304,12 @@ churn_and_retention_agg as ( -- aggregate and define KPIs for organization Churn
         analysed_month as date,
         organization_id,
         sf_owner_id,
+        sum(orgs_churned) as orgs_churned,
+        round(sum(iff(orgs_churned = 1, mrr_diff, 0)), 2) as mrr_churned,
         round(sum(mrr_expected), 2) as mrr_expected,
         round(sum(mrr_upsell), 2) as mrr_growth,
-        round(sum(mrr_no_payment), 2) as mrr_contraction
+        round(sum(mrr_no_payment), 2) as mrr_contraction,
+
     from churn_and_retention
     group by 1, 2, 3
 ),
@@ -363,6 +366,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         ctd.terminations_executed,
         ctd.terminations_addressable_executed,
 
+        cr.orgs_churned,
+        cr.mrr_churned,
         cr.mrr_expected,
         cr.mrr_growth,
         cr.mrr_contraction

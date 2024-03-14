@@ -60,7 +60,8 @@ final as ( -- utilize the data spine and different metric CTEs to build out a un
         csje.jira_cs_esc_total,
         csje.jira_cs_esc_high,
         csje.jira_cs_esc_med,
-        csje.jira_cs_esc_low
+        csje.jira_cs_esc_low,
+        csje.jira_cs_esc_days_to_resolution
     from date_base as d
         inner join cs_jira_escalations as csje -- update from inner join if we bring in more CTEs
             on d.date = csje.created_date
