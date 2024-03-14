@@ -57,6 +57,24 @@ view: +fact_user_daily {
     description: "a flag that indicates whether the email ends in a common email domain, it is flagged as a personal email"
   }
 
+  dimension: trusted_expiry_expiry_days{
+    type: number
+    sql: ${TABLE}.trusted_expiry_expiry_days ;;
+    description: "the number of days a user selected for their device to be trusted"
+  }
+
+  dimension_group: Reporting {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.spine_date ;;
+  }
+
   dimension: dynamic_timeframe_sent {
     type: string
     description: "A dimension used to change the aggregation of the sent date"
