@@ -19,7 +19,7 @@
     'has_multiple_entities', 'account_company_hq_country_name', 'survey_submission_list', 'product_of_interest_list',
     'has_embedded_payroll_enabled', 'has_active_gp', 'has_active_shield', 'has_active_peo', 'current_accounting_software',
     'current_hris', 'current_contractor_eor_provider', 'current_domestic_payroll_provider', 'is_in_onboarding',
-    'eor_hiring_objectives_list'] %}
+    'eor_hiring_objectives_list', 'is_churned', 'profile_country'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -117,20 +117,16 @@ organization_contracts as (
                 and contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
                 then created_at
         end) as first_shield_contractor_start_date,
-        max(case when contract_type = 'eor' then 1 end) as has_active_eor,
-        max(case
-            when
-                contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
-                then 1
-        end) as has_active_ic,
-        max(case when contract_type = 'global_payroll' then 1 end) as has_active_gp,
-        max(case
-            when
-                is_shielded
-                and contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
-                then 1
-        end) as has_active_shield,
-        max(case when contract_type = 'peo' then 1 end) as has_active_peo,
+        max(contract_type = 'eor') as has_active_eor,
+        max(contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
+        ) as has_active_ic,
+        max(contract_type = 'global_payroll') as has_active_gp,
+        max(
+            is_shielded and contract_type in (
+                'payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones'
+            )
+        ) as has_active_shield,
+        max(contract_type = 'peo') as has_active_peo,
         count(case
             when
                 contract_type = 'eor'
@@ -254,11 +250,12 @@ organization_properties as (
         embedded_payroll.organization_id is not null as has_embedded_payroll_enabled,
         right(organizations.organization_id::varchar, 1) = '0' as is_scale_control_group,
         organizations.deel_hr_enabled,
-        organization_contracts.has_active_eor = 1 as has_active_eor,
-        organization_contracts.has_active_ic = 1 as has_active_ic,
-        organization_contracts.has_active_gp = 1 as has_active_gp,
-        organization_contracts.has_active_shield = 1 as has_active_shield,
-        organization_contracts.has_active_peo = 1 as has_active_peo,
+        organization_contracts.has_active_eor,
+        organization_contracts.has_active_ic,
+        organization_contracts.has_active_gp,
+        organization_contracts.has_active_shield,
+        organization_contracts.has_active_peo,
+        organizations.is_churn as is_churned,
         gainsight_stages.is_in_onboarding,
         organization_contracts.first_contract_start_date,
         organization_contracts.first_shield_contractor_start_date
@@ -306,6 +303,7 @@ profiles as (
         last_name,
         profile_id,
         profile_type,
+        country as profile_country,
         is_eligible_for_advance
     from {{ ref('dim_profile') }}
     where not is_unsubscribed
@@ -327,6 +325,7 @@ users_all_orgs as (
         coalesce(profiles.last_name, '') as last_name,
         coalesce(roles.role, '') as role,
         coalesce(profiles.profile_type, '') as profile_type,
+        coalesce(profiles.profile_country, '') as profile_country,
         coalesce(organization_properties.has_multiple_entities, false) as has_multiple_entities,
         coalesce(profiles.is_eligible_for_advance, false) as is_eligible_for_advance,
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
@@ -358,6 +357,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_active_ic, false) as has_active_shield,
         coalesce(organization_properties.has_active_ic, false) as has_active_peo,
         coalesce(organization_properties.is_in_onboarding, false) as is_in_onboarding,
+        coalesce(organization_properties.is_churned, false) as is_churned,
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
         coalesce(organization_properties.has_embedded_payroll_enabled, false) as has_embedded_payroll_enabled,
         coalesce(organization_properties.is_scale_control_group, false) as is_scale_control_group,
