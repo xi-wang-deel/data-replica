@@ -19,7 +19,10 @@ with conversations as (
         created_at::date as activity_date
     from {{ ref('stg_deel_wiki__conversations') }}
 
-    qualify row_number() over (partition by user_id, iff(user_category = 'internal', 0, organization_id), activity_date, user_category order by activity_date) = 1
+    qualify
+        row_number()
+            over (partition by user_id, iff(user_category = 'internal', 0, organization_id), activity_date, user_category order by activity_date)
+        = 1
 
 ),
 
