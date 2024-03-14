@@ -31,9 +31,9 @@ view: +fact_integration_monthly_activity {
       integration_category,
       integration_built_by,
       is_active,
-      activity_month,
-      first_active_month,
-      last_active_month
+      activity_month_date,
+      first_active_month_date,
+      last_active_month_date
     ]
   }
 

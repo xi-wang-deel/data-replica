@@ -72,27 +72,52 @@ view: fact_integration_monthly_activity {
     For ATS integrations 3-month rolling activity is applied. For other integrations, monthly activity is applied."
   }
 
-  dimension: activity_month {
-    type: date
+  dimension_group: activity_month {
+    type: time
     sql: ${TABLE}.activity_month ;;
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
     description: "The month of activity."
+
   }
 
-  dimension: first_active_month {
-    type: date
+  dimension_group: first_active_month {
+    type: time
     sql: ${TABLE}.first_active_month ;;
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
     description: "The first month of activity."
   }
 
-  dimension: last_active_month {
-    type: date
+  dimension_group: last_active_month {
+    type: time
     sql: ${TABLE}.last_active_month ;;
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
     description: "The last month of activity."
   }
 
-  dimension: deleted_month {
-    type: date
+  dimension_group: deleted_month {
+    type: time
     sql: ${TABLE}.deleted_month ;;
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
     description: "The month when integration was deleted."
   }
 
