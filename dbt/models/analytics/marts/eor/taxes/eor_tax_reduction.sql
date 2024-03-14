@@ -1,4 +1,4 @@
--- eor_tax_reduction
+-- eor_tax_reduction.sql
 {{
   config(
     materialized = 'table',
