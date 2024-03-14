@@ -320,7 +320,7 @@ explore: revenues {
   }
 }
 
-# to be depreacted VVV
+# to be depreacted below this line ----------------
 explore: integrations_usage_expense_management {
   from: fact_resources_expense
   join: dim_organization {
@@ -398,7 +398,7 @@ explore: fact_gp_integrations_sync_attempts {
   }
 }
 
-# to be depreacted ^^^
+# to be depreacted above this line ----------------
 
 explore: tmp_fact_integrations {
   view_label: "» fact integrations"
