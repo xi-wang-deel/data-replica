@@ -454,6 +454,13 @@ Active months span from when the integration was first activated until it is del
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_integration_monthly_activity.organization_id};;
   }
+  join: fact_organization_activity {
+    from: fact_organization_activity
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${fact_integration_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
+      and ${fact_integration_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+  }
 }
 
 # to be deprecated
