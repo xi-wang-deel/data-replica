@@ -61,7 +61,7 @@ view: fact_user_daily {
   dimension: is_2fa_enabled {
     type: yesno
     sql: ${TABLE}.is_2fa_enabled ;;
-    description: "a flag that indiciates whether the user has 2fa enabled or not"
+    description: "a flag that indicates whether the user has 2fa enabled or not"
   }
 
   dimension: is_90_day_active_user {
@@ -80,6 +80,12 @@ view: fact_user_daily {
     type: yesno
     sql: ${TABLE}.is_personal_email ;;
     description: "a flag that indicates whether the email ends in a common email domain, it is flagged as a personal email"
+  }
+
+  dimension: trusted_device_expiry_days {
+    type: number
+    sql: ${TABLE}.trusted_device_expiry_days ;;
+    description: "the number of days a user selected for their device to be trusted"
   }
 
 #}
