@@ -62,6 +62,21 @@ combined_activity as (
                 api.activity_month = webhook.activity_month
                 and api.organization_id = webhook.organization_id
 
+),
+
+final as (
+
+    select
+        {{ dbt_utils.generate_surrogate_key(['activity_month', 'organization_id']) }} as pk,
+        organization_id,
+        is_org_actively_using_api,
+        is_org_subscribed_to_webhook,
+        is_org_monthly_using_gp_endpoint,
+        activity_month,
+        min(activity_month) over (partition by organization_id) as first_active_month,
+        max(activity_month) over (partition by organization_id) as last_active_month
+    from combined_activity
+
 )
 
-select * from combined_activity
+select * from final

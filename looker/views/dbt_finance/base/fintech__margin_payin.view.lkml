@@ -166,6 +166,12 @@ view: fintech__margin_payin {
     description: "Breakdown for the fintech_invoice_payment_status, it categorizes patterns in the fintech_cost_reconciliation"
   }
 
+  dimension: deel_organization_type {
+    type: string
+    sql: ${TABLE}.deel_organization_type ;;
+    description: "Classify if organization_id is deel_internal, pay_group or deel_external"
+  }
+
   dimension: amount {
     type: number
     sql: ${TABLE}.amount ;;
@@ -528,13 +534,6 @@ view: fintech__margin_payin {
     group_label: " Booleans"
     sql: ${TABLE}.is_parent_child_amount_consistent ;;
     description: "Boolean to check if parent invoice amount = sum of child invoice amount. True if invoice is child invoice"
-  }
-
-  dimension: is_deel_internal {
-    type: yesno
-    group_label: " Booleans"
-    sql: ${TABLE}.is_deel_internal ;;
-    description: "boolean to check if invoice organization_id is from deel (organization_id in (5230, 72564, 3536))"
   }
 
   dimension_group: issued {

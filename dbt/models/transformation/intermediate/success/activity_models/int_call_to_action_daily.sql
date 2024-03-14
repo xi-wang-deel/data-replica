@@ -26,7 +26,9 @@ gainsight_call_to_action as ( -- import call to action data with start and end d
         original_due_date,
         due_date,
         closed_date,
-        coalesce(closed_date, dateadd(day, 1, current_date)) as closed_date_offset
+        coalesce(closed_date, dateadd(day, 1, current_date)) as closed_date_offset,
+        days_to_close,
+        is_same_month_created_closed
     from {{ ref('int_gainsight_call_to_action') }}
 ),
 
@@ -39,6 +41,8 @@ final as ( -- use spine to build table with a day for every day between when a C
         cta.organization_id,
         cta.sf_owner_id,
         cta.owner_email,
+        iff(d.date = cta.created_date, cta.days_to_close, null) as days_to_close,
+        iff(d.date = cta.created_date, cta.is_same_month_created_closed, null) as is_same_month_created_closed,
         d.date = cta.created_date as is_created,
         d.date < cta.closed_date_offset as is_open,
         d.date = cta.due_date and d.date != cta.closed_date_offset as is_due,

@@ -3,7 +3,7 @@ view: fact_ops_workbench_tasks {
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20
-## Updated date: 2024-03-13
+## Updated date: 2024-03-14
 ## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
 
 ############
@@ -226,6 +226,7 @@ view: fact_ops_workbench_tasks {
   }
 
   dimension: time_to_last_reopened_seconds {
+    group_label: "Time to Last Reopened"
     type: number
     sql: ${TABLE}."TIME_TO_LAST_REOPENED_SECONDS" ;;
     description: "Seconds between when the task was last reopened and when the task was last closed or completed before that"

@@ -1959,10 +1959,61 @@ models:
         description: |
           {{ doc("dim_eor_contracts__is_enrolled_to_meal_voucher_benefit") }}
 
-      - name: was_edited
+      - name: tax_reduction_id
         description: |
-          {{ doc("dim_eor_contracts__was_job_title_or_scope_edited_by_deel_employee") }}
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_id") }}
 
+      - name: tax_reduction_rule_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_rule_id") }}
+
+      - name: tax_reduction_application_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status") }}
+
+      - name: tax_reduction_slack_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_sent_at") }}
+
+      - name: tax_reduction_email_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__email_sent_at") }}
+
+      - name: tax_reduction_employee_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_confirmed_at") }}
+
+      - name: tax_reduction_created_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__created_at") }}
+
+      - name: tax_reduction_deleted_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__deleted_at") }}
+
+      - name: tax_reduction_application_status_updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status_updated_at") }}
+
+      - name: tax_reduction_client_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_confirmed_at") }}
+
+      - name: tax_reduction_updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__updated_at") }}
+
+      - name: tax_reduction_slack_in_progress_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_in_progress_sent_at") }}
+
+      - name: tax_reduction_client_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_status") }}
+
+      - name: tax_reduction_employee_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_status") }}
 
   - name: eor_termination_flows
     description: |

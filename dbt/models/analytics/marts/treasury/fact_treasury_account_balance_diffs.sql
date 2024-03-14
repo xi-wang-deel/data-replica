@@ -130,7 +130,7 @@ final as (
                 then interest_credit_rate * ltb.closing_balance_usd_autofill / nullif(days_interest_currency, 0)
             when
                 ltb.account_use = 'Cash Pooling - Deel Inc' and ltb.closing_balance_usd_autofill < 0
-                then interest_debit_rate * ltb.closing_balance_usd_autofill * -1 / nullif(days_interest_currency, 0)
+                then interest_debit_rate * ltb.closing_balance_usd_autofill / nullif(days_interest_currency, 0)
             else 0
         end as notional_pool_interest_usd,
         (ltb.balance - ltb.opening_balance_local_currency) as close_open_diff,
@@ -172,11 +172,11 @@ final as (
         left join notional_interest_daily_rates as ni
             on
                 ltb.currency_code = ni.currency
-                and ni.date::date = ltb.date::date
+                and date_trunc(day, ni.date) = date_trunc(day, ltb.date)
         left join notional_interest_daily_rates as nim
             on
                 ltb.currency_code = nim.currency
-                and nim.date::date < ltb.date::date
+                and date_trunc(day, nim.date) < date_trunc(day, ltb.date)
                 and nim.is_last_rate = true
 )
 

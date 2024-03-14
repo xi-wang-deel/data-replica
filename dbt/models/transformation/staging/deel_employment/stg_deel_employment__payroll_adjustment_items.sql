@@ -13,7 +13,7 @@ with final as (
         -- IDs
         id as payroll_adjustment_item_id,
         employment_id,
-        payroll_adjustment_id,
+        payroll_tax_adjustment_id as payroll_adjustment_id,
         tax_id,
 
         -- Strings
@@ -30,7 +30,7 @@ with final as (
         -- Timestamps
 
         -- Semi-structured data
-    from {{ source('deel_employment', 'payroll_adjustment_items') }}
+    from {{ source('deel_employment', 'payroll_tax_adjustment_items') }}
     where
         _fivetran_deleted = false
 )

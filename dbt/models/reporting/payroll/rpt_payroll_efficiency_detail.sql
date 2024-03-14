@@ -25,7 +25,7 @@ prms as (
         '2024-01-01' as prms_month,
         country_code,
         count(distinct deel_work_email) as count_prms
-    from {{ ref('dim_master_country_teams') }}
+    from {{ ref('dim_prm_cfm_countries') }}
     where
         manager_type in ('prm')
         and deel_work_email != ''
@@ -34,10 +34,10 @@ prms as (
     union all
 
     select
-        date_trunc(month, data_ingested_at::date) as prms_month,
+        date_trunc(month, ingested_date) as prms_month,
         country_code,
         count(distinct deel_work_email) as count_prms
-    from {{ ref('dim_master_country_teams') }}
+    from {{ ref('dim_prm_cfm_countries') }}
     where
         manager_type in ('prm')
         and deel_work_email != ''
@@ -155,7 +155,7 @@ prms_list as (
         '2024-01-01' as prms_month,
         country_code,
         deel_work_email
-    from {{ ref('dim_master_country_teams') }}
+    from {{ ref('dim_prm_cfm_countries') }}
     where
         manager_type in ('prm')
         and deel_work_email != ''

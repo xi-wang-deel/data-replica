@@ -132,6 +132,19 @@ view: ba_benefit_enrollment_history {
     description: "Deel's revenue share converted to USD, calculated as calculated as total_period_contribution_usd * premium_percent"
   }
 
+  dimension: is_offered {
+    type: yesno
+    sql: ${TABLE}.is_offered ;;
+    description: "Indicates if the benefit was offered by the client to the employee"
+  }
+
+  dimension: is_active {
+    label: "Is active contract"
+    type: yesno
+    sql: ${TABLE}.is_active ;;
+    description: "Indicates if the contract was active on the specified month"
+  }
+
   dimension_group: observed {
     type: time
     sql: ${TABLE}.month ;;
