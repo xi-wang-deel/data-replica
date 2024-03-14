@@ -807,7 +807,7 @@ Email of the user who completed the task
 # dim_prm_cfm_countries
 
 {% docs dim_prm_cfm_countries__unique_key %}
-"Table PK. It is the concatenation of country code, manager type and deel work email"
+"Table PK. It is the concatenation of country code, manager type, deel work email and ingested date"
 {% enddocs %}
 
 {% docs dim_prm_cfm_countries__deel_profile_id %}
