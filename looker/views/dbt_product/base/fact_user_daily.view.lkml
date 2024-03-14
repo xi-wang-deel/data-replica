@@ -88,6 +88,7 @@ view: fact_user_daily {
     description: "the number of days a user selected for their device to be trusted"
   }
 
+
 #}
 
 ##################
