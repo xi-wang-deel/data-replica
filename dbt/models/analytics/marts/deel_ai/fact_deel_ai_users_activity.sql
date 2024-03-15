@@ -18,7 +18,8 @@ with conversations as (
         true as has_activity,
         created_at::date as activity_date
     from {{ ref('stg_deel_wiki__conversations') }}
-
+    where
+        not (user_category != 'internal' and organization_id = 0) --exclude non internal users but org_id = 0
     qualify
         row_number()
             over (partition by user_id, iff(user_category = 'internal', 0, organization_id), activity_date, user_category order by activity_date)
