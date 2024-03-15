@@ -16,6 +16,7 @@ with final as (
         nullif(tag_api_ids, '') as tag_ids,
         nullif(message_id, '') as portal_message_id,
         nullif(conversation_id, '') as portal_conversation_id,
+        {{ dbt_utils.generate_surrogate_key(['conversation_id', 'segment']) }} as conversation_segment_id,
 
         -- Strings
         nullif(lower(direction), '') as message_direction,
@@ -54,7 +55,8 @@ with final as (
         message_date as message_created_at,
         segment_start as segment_start_at,
         segment_end as segment_end_at,
-        last_segment_activity as last_segment_event_at
+        last_segment_activity as last_segment_event_at,
+        snowflake_ingestion_timestamp
 
         -- Semi-structured data
 

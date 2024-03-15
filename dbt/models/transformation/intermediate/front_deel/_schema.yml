@@ -6,8 +6,6 @@ models:
     description: |
       Data Owner: Javier Gamboa
       
-      Slack Channel ID: 
-      
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A conversation is a unique thread of messages. It can appear in one or more inboxes (eg: if you receive an email on contact@ where support@ is CC'd).Even if a conversation's messages has multiple recipients, the conversation resource will always have only one. The main recipient of a conversation can change over the time depending on each message received. It will generally be the sender of the last incoming message.
@@ -61,8 +59,6 @@ models:
     description: |
       Data Owner: Hannah Webb
 
-      Slack Channel ID: 
-
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A message is a resource which can be either received or sent via an inbox. Messages are grouped by conversations. A message can be either inbound (received) or outbound (sent). 
@@ -108,3 +104,64 @@ models:
       - name: previous_incoming_message_at
         description: |
           {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+
+  - name: int_front_deel__conversation_tag_history
+    description: |
+      Data Owner: Hannah Webb
+
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      Tags can be added and removed to conversations. This may be triggered by an automated rule, a teammate or by gmail. This model tracks the changes to tags on each conversation.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_front_deel_conversation_tag_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_id") }}
+
+      - name: tag_id
+        description: |
+          {{ doc("stg_front_deel_tag__tag_id") }}
+
+      - name: source_teammate_id
+        description: |
+          {{ doc("int_front_deel_conversation_tag_history__source_teammate_id") }}
+
+      - name: source_rule_id
+        description: |
+          {{ doc("int_front_deel_conversation_tag_history__source_rule_id") }}
+
+      - name: tag_source_type
+        description: |
+          {{ doc("int_front_deel_conversation_tag_history__tag_source_type") }}
+
+      - name: tag_event_type
+        description: |
+          {{ doc("int_front_deel_conversation_tag_history__tag_event_type") }}
+
+      - name: tag_name
+        description: |
+          {{ doc("stg_front_deel_tag__tag_name") }}
+
+      - name: rule_name
+        description: |
+          {{ doc("stg_front_deel_rule__rule_name") }}
+
+      - name: teammate_email
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_email") }}
+
+      - name: tag_updated_at
+        description: |
+          {{ doc("int_front_deel_conversation_tag_history__tag_updated_at") }}
+
+      - name: tag_removed_at
+        description: |
+          {{ doc("int_front_deel_conversation_tag_history__tag_removed_at") }}
