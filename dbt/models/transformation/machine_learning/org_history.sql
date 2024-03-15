@@ -1086,7 +1086,7 @@ final as (
         left join active_contracts_metrics as acml
             on
                 oma.organization_id = acml.organization_id
-                and oma.analysed_month = acml.analysed_month - interval '3 month'
+                and acml.analysed_month = oma.analysed_month - interval '3 month'
         left join contract_created_metrics as com
             on
                 oma.organization_id = com.organization_id
