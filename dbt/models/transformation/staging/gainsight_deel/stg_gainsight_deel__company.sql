@@ -19,6 +19,8 @@ with final as (
         -- Strings
         name as organization_name,
         stage as gs_onboarding_stage,
+        finance_sponsor_score_gc as stakeholder_seniority_level_finance,
+        hr_sponsor_score_gc as stakeholder_seniority_level_hr,
 
         -- Dates
         created_date::date as created_date,

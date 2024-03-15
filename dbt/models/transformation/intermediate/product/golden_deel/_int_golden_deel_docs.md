@@ -102,6 +102,13 @@ Usage level of misclassification assessment feature - % of active contracts (IC)
 Usage level of Deel AI feature - number of unique conversations with Deel AI; adopted = at least 5 conversations in the last 30 days or 15 conversations in the last 90 days; early_adoption = at least one conversation in the last 90 days; no_adoption = 0 conversations
 {% enddocs %}
 
+{% docs int_golden_deel__stakeholder_seniority_level_finance_usage_level %}
+Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
+{% enddocs %}
+
+{% docs int_golden_deel__stakeholder_seniority_level_hr_usage_level %}
+HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
+{% enddocs %}
 
 {% docs int_golden_deel__workflows_threshold_definition %}
 Definition of workflows threshold. Useful for reading historical data and checking if it changed over time.
@@ -173,6 +180,14 @@ Definition of referral made threshold. Useful for reading historical data and ch
 
 {% docs int_golden_deel__referral_closed_definition %}
 Definition of referral closed threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__stakeholder_seniority_level_finance_definition %}
+Definition of finance stakeholder seniority level threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__stakeholder_seniority_level_hr_definition %}
+Definition of HR stakeholder seniority level threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
 {% docs int_golden_deel__active_ic_contracts %}
@@ -451,6 +466,14 @@ Points granted for CSMs for referrals made.
 Points granted for CSMs for referrals closed.
 {% enddocs %}
 
+{% docs int_golden_deel__points_engagement_stakeholder_seniority_finance %}
+Points granted for CSMs for finance client's stakeholder seniority level.
+{% enddocs %}
+
+{% docs int_golden_deel__points_engagement_stakeholder_seniority_hr %}
+Points granted for CSMs for HR client's stakeholder seniority level.
+{% enddocs %}
+
 {% docs int_golden_deel__points_product_gp %}
 Points granted for CSMs due to product adoption.
 {% enddocs %}
@@ -515,6 +538,10 @@ Points granted for CSMs due to integration adoption.
 Points granted for CSMs due to integration adoption.
 {% enddocs %}
 
+{% docs int_golden_deel__points_integration_api %}
+Points granted for CSM due to API integration adoption.
+{% enddocs %}
+
 {% docs int_golden_deel__product_points %}
 Part of CSM scoring system - 1 product active = 1 point; sum of points from all tracked products
 {% enddocs %}
@@ -553,4 +580,8 @@ Flag (T/F) indicating if an organization is "Golden organization". Golden organi
 
 {% docs int_golden_deel__is_deel_engage_enabled %}
 Has Deel Engage feature enabled?
+{% enddocs %}
+
+{% docs int_golden_deel__is_api_integration_adopted %}
+Has API integration adopted?
 {% enddocs %}

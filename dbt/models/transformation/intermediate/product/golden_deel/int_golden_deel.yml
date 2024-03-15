@@ -18,6 +18,7 @@ models:
       -Hris integration
       -SSO integration
       -Deel Engage
+      -API
 
       Features:
       -Roles
@@ -49,6 +50,8 @@ models:
       Engagement:
       -Referrals made
       -Referrals closed
+      -Stakeholder seniority level - finance
+      -Stakeholder seniority level - HR
 
     columns:
 
@@ -613,4 +616,36 @@ models:
 
       - name: is_deel_engage_enabled
         description: |
-          {{ doc("int_golden_deel__is_deel_engage_enabled") }}"
+          {{ doc("int_golden_deel__is_deel_engage_enabled") }}
+          
+      - name: stakeholder_seniority_level_finance_usage_level
+        description: |
+          {{ doc("int_golden_deel__stakeholder_seniority_level_finance_usage_level") }}
+
+      - name: stakeholder_seniority_level_hr_usage_level
+        description: |
+          {{ doc("int_golden_deel__stakeholder_seniority_level_hr_usage_level") }}
+
+      - name: stakeholder_seniority_level_finance_definition
+        description: |
+          {{ doc("int_golden_deel__stakeholder_seniority_level_finance_definition") }}
+
+      - name: stakeholder_seniority_level_hr_definition
+        description: |
+          {{ doc("int_golden_deel__stakeholder_seniority_level_hr_definition") }}
+
+      - name: points_engagement_stakeholder_seniority_finance
+        description: |
+          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_finance") }}
+
+      - name: points_engagement_stakeholder_seniority_hr
+        description: |
+          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_hr") }}
+
+      - name: points_integration_api
+        description: |
+          {{ doc("int_golden_deel__points_integration_api") }}
+
+      - name: is_api_integration_adopted
+        description: |
+          {{ doc("int_golden_deel__is_api_integration_adopted") }}

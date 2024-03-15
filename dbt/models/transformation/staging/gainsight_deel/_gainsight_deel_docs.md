@@ -306,6 +306,14 @@ Timestamp that the company record was last updated
 Timestamp that the organization record was last updated in fivetran
 {% enddocs %}
 
+{% docs stg_gainsight_deel__company__stakeholder_seniority_level_finance %}
+Seniority level (1-5) of client's finance stakeholder.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__stakeholder_seniority_level_hr %}
+Seniority level (1-5) of client's HR stakeholder.
+{% enddocs %}
+
 
 
 # stg_gainsight_deel__cs_task
