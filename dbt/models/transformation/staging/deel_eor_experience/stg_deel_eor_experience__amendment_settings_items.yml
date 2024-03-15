@@ -11,9 +11,9 @@ models:
       This staging file is for preparing amendment setting item ids for downstream modelling
 
     columns:
-      - name: amendment_item_id
+      - name: amendment_settings_item_id
         description: |
-          {{ doc("deel_eor_experience__amendment_settings_items__amendment_item_id") }}
+          {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_item_id") }}
         tests:
           - unique
           - not_null
