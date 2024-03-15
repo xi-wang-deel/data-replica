@@ -415,7 +415,7 @@ explore: fact_connectivity_org_monthly_activity {
 
   join: fact_organization_activity {
     from: fact_organization_activity
-    type: full_outer
+    type: left_outer
     relationship: many_to_one
     sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
       and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;

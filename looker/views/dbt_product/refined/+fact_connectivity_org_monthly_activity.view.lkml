@@ -1,4 +1,5 @@
 include: "/looker/views/dbt_product/base/fact_connectivity_org_monthly_activity.view.lkml"
+include: "/looker/views/dbt_sales/fact_organization_activity.view.lkml"
 view: +fact_connectivity_org_monthly_activity {
 
 ##################
@@ -43,6 +44,12 @@ view: +fact_connectivity_org_monthly_activity {
 #########################
 
 #{
+  dimension: has_active_contract {
+    type: yesno
+    sql: ${TABLE}.h_total_contracts_active > 0 ;;
+    description: "yes if organization has active contracts for the month"
+  }
+
   dimension: has_adopted_calendar {
      type: yesno
      sql: contains(${product_category},"calendar") ;;
@@ -75,7 +82,7 @@ view: +fact_connectivity_org_monthly_activity {
     type: yesno
     sql: contains(${product_category},'sso') ;;
     group_label: "product category flags"
-    description: "yes if organization has adopted sso as product category"
+    description: "yes if organization has adopted sso as product category, regardless of deel / partner built"
   }
 
   dimension: has_adopted_hris {
@@ -89,15 +96,62 @@ view: +fact_connectivity_org_monthly_activity {
     type: yesno
     sql: contains(${product_category},'expense_management') ;;
     group_label: "product category flags"
-    description: "yes if organization has adopted expense management as product category"
+    description: "yes if organization has adopted expense management as product category, regardless of deel / partner built."
   }
 
   dimension: has_adopted_equity {
     type: yesno
     sql: contains(${product_category},'equity') ;;
     group_label: "product category flags"
-    description: "yes if organization has adopted equity as product category"
+    description: "yes if organization has adopted equity as product category, regardless of deel / partner built."
   }
+
+  # # # # # # # # # # # # # # # partner-built specific categories # # # # # # # # # # # # # # #
+
+  dimension: has_adopted_analytics {
+    type: yesno
+    sql: contains(${product_category},'analytics') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted analytics as product category"
+  }
+
+  dimension: has_adopted_internal {
+    type: yesno
+    sql: contains(${product_category},'internal') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted internal as product category"
+  }
+
+  dimension: has_adopted_learning_management {
+    type: yesno
+    sql: contains(${product_category},'learning_management') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted learning management as product category"
+  }
+
+  dimension: has_adopted_aggregator {
+    type: yesno
+    sql: contains(${product_category},'aggregator') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted aggregator as product category"
+  }
+
+  dimension: has_adopted_time_tracking {
+    type: yesno
+    sql: contains(${product_category},'time_tracking') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted time tracking as product category"
+  }
+
+  dimension: has_adopted_unknown_category {
+    type: yesno
+    sql: contains(${product_category},'unknown') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted unknown as product category"
+  }
+
+
+  # # # # # # # # # # # # # # # api categories # # # # # # # # # # # # # # #
 
   dimension: has_adopted_api {
     type: yesno
@@ -186,7 +240,7 @@ view: +fact_connectivity_org_monthly_activity {
     filters: [has_adopted_sso: "yes"]
     drill_fields: [detail*]
     group_label: "product category organization count"
-    description: "Count organizations that have adopted sso as product category."
+    description: "Count organizations that have adopted sso as product category,regardless of deel / partner built."
   }
 
   measure: count_hris_adopted_organizations {
@@ -204,7 +258,7 @@ view: +fact_connectivity_org_monthly_activity {
     filters: [has_adopted_expense_management: "yes"]
     drill_fields: [detail*]
     group_label: "product category organization count"
-    description: "Count organizations that have adopted expense management as product category."
+    description: "Count organizations that have adopted expense management as product category, regardless of deel / partner built."
   }
 
   measure: count_equity_adopted_organizations {
@@ -213,7 +267,7 @@ view: +fact_connectivity_org_monthly_activity {
     filters: [has_adopted_equity: "yes"]
     drill_fields: [detail*]
     group_label: "product category organization count"
-    description: "Count organizations that have adopted equity as product category."
+    description: "Count organizations that have adopted equity as product category, regardless of deel / partner built."
   }
 
   measure: count_api_adopted_organizations {
@@ -225,13 +279,60 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Count organizations that have adopted api as product category."
   }
 
-  dimension: has_adopted_api {
-    type: yesno
-    sql: contains(${product_category},'api') ;;
-    group_label: "product category flags"
-    description: "yes if organization has adopted api as product category"
+# # # # # # # # # # # # # # # partner-built specific categories # # # # # # # # # # # # # # #
+  measure: count_analytics_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_analytics: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted analytics as product category."
   }
 
+  measure: count_internal_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_internal: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted internal as product category."
+  }
+
+  measure: count_learning_management_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_learning_management: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted learning management as product category."
+  }
+
+  measure: count_aggregator_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_aggregator: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted aggregator as product category."
+  }
+
+  measure: count_time_tracking_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_time_tracking: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted time_tracking as product category."
+  }
+
+  measure: count_unknown_category_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_unknown_category: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted unknown as product category."
+  }
 
 #}
 
