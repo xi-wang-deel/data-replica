@@ -94,6 +94,13 @@ explore: fact_api_org_monthly_activity {
     relationship: many_to_one
     sql_on: ${fact_api_org_monthly_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
+  join: fact_organization_activity {
+    from: fact_organization_activity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_api_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
+      and ${fact_api_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+  }
 
 }
 
@@ -475,6 +482,13 @@ Active months span from when the integration was first activated until it is del
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_integration_monthly_activity.organization_id};;
+  }
+  join: fact_organization_activity {
+    from: fact_organization_activity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_integration_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
+      and ${fact_integration_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
   }
 }
 
