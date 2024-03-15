@@ -18,6 +18,43 @@ with upload_due_date as (
     where task_template_id = 12
 ),
 
+ops as (
+    select
+        t.task_id,
+        t.name as task_name,
+        t.source_type,
+        t.status,
+        t.country,
+        t.created_at,
+        t.due_at,
+        t.completed_at,
+        f.custom_value as contract_oid
+
+    from {{ ref('fact_ops_workbench_tasks') }} as t
+        left join {{ ref('fact_ops_workbench_custom_fields') }} as f
+            on t.task_id = f.task_id
+    where
+        t.source_type = 'PAYROLL_CHANGES_RECORDS'
+        and f.custom_field_name in ('OID')
+),
+
+join_ops as (
+
+    select
+        ps.payslip_id,
+        ps.contract_oid,
+        ps.cycle_start,
+        ps.cycle_end,
+        datediff(day, ps.cycle_end, o.created_at) as datediff_cycle_correction,
+        row_number() over (partition by ps.contract_oid order by datediff_cycle_correction asc) as rank_datediff
+
+    from {{ ref('fact_payslips') }} as ps
+        inner join ops as o
+            on
+                ps.contract_oid = o.contract_oid
+                and datediff(day, ps.cycle_end, o.created_at) >= 0
+),
+
 qa_agg as (
     select
         contract_oid,
@@ -102,7 +139,8 @@ ps as (
         pc.expected_pay_date,
 
         -- Numeric
-        coalesce(qa_agg.count_flag, 0) as count_flag
+        coalesce(qa_agg.count_flag, 0) as count_flag,
+        coalesce(o.datediff_cycle_correction is not null, false) as was_payslip_adjusted
 
     from {{ ref('stg_deel_public__payslips') }} as s
         left join {{ ref('fact_payslips') }} as ps
@@ -127,6 +165,10 @@ ps as (
             on q.payroll_event_id = pc.payroll_event_id
         left join {{ ref('dim_legal_entity') }} as e
             on q.payroll_legal_entity_id = e.legal_entity_id
+        left join join_ops as o
+            on
+                ps.payslip_id = o.payslip_id
+                and o.rank_datediff = 1
     where q.experience_type = 'GP'
 )
 
