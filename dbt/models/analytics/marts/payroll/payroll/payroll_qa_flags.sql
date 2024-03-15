@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
     unique_key = 'unique_key',
-    tags = ['daily'],
+    tags = ['hourly'],
   )
 }}
 
@@ -23,14 +23,17 @@ payroll_qa_flag as (
 
 active_contracts as (
     select
-        date,
-        contract_type_main,
-        contract_oid
-    from {{ ref('int_all_contracts_activity') }}
+        ca.date,
+        ca.contract_type_main,
+        ca.contract_oid,
+        ic.country
+    from {{ ref('int_all_contracts_activity') }} as ca
+        left join {{ ref('int_contracts') }} as ic
+            on ca.contract_oid = ic.contract_oid
     where
-        (is_internal = false or is_internal is null)
-        and date >= '2023-08-16' -- first data in payroll QA flag
-        and contract_type_main in ('gp', 'eor')
+        (ca.is_internal = false or ca.is_internal is null)
+        and ca.date >= '2023-08-16' -- first data in payroll QA flag
+        and ca.contract_type_main in ('gp', 'eor')
 ),
 
 daily_active_contracts as (
@@ -58,6 +61,36 @@ monthly_active_contracts as (
         count(distinct case when contract_type_main = 'eor' then contract_oid end) as count_monthly_active_eor_contracts
     from active_contracts
     group by 1
+),
+
+daily_active_contracts_by_country as (
+    select
+        date,
+        country,
+        count(distinct case when contract_type_main = 'gp' then contract_oid end) as count_daily_active_gp_contracts_by_country,
+        count(distinct case when contract_type_main = 'eor' then contract_oid end) as count_daily_active_eor_contracts_by_country
+    from active_contracts
+    group by 1, 2
+),
+
+weekly_active_contracts_by_country as (
+    select
+        date_trunc('week', date) as week,
+        country,
+        count(distinct case when contract_type_main = 'gp' then contract_oid end) as count_weekly_active_gp_contracts_by_country,
+        count(distinct case when contract_type_main = 'eor' then contract_oid end) as count_weekly_active_eor_contracts_by_country
+    from active_contracts
+    group by 1, 2
+),
+
+monthly_active_contracts_by_country as (
+    select
+        date_trunc('month', date) as month,
+        country,
+        count(distinct case when contract_type_main = 'gp' then contract_oid end) as count_monthly_active_gp_contracts_by_country,
+        count(distinct case when contract_type_main = 'eor' then contract_oid end) as count_monthly_active_eor_contracts_by_country
+    from active_contracts
+    group by 1, 2
 ),
 
 final as (
@@ -93,6 +126,13 @@ final as (
         monthly_active_contracts.count_monthly_active_gp_contracts,
         monthly_active_contracts.count_monthly_active_eor_contracts,
 
+        daily_active_contracts_by_country.count_daily_active_gp_contracts_by_country,
+        daily_active_contracts_by_country.count_daily_active_eor_contracts_by_country,
+        weekly_active_contracts_by_country.count_weekly_active_gp_contracts_by_country,
+        weekly_active_contracts_by_country.count_weekly_active_eor_contracts_by_country,
+        monthly_active_contracts_by_country.count_monthly_active_gp_contracts_by_country,
+        monthly_active_contracts_by_country.count_monthly_active_eor_contracts_by_country,
+
         -- Booleans
 
         -- Dates
@@ -115,6 +155,18 @@ final as (
             on dim_date.calendar_date = weekly_active_contracts.week
         left join monthly_active_contracts
             on dim_date.calendar_date = monthly_active_contracts.month
+        left join daily_active_contracts_by_country
+            on
+                cast(payroll_qa_flag.created_at as date) = daily_active_contracts_by_country.date
+                and payroll_qa_flag.country = daily_active_contracts_by_country.country
+        left join weekly_active_contracts_by_country
+            on
+                date_trunc('week', cast(payroll_qa_flag.created_at as date)) = weekly_active_contracts_by_country.week
+                and payroll_qa_flag.country = weekly_active_contracts_by_country.country
+        left join monthly_active_contracts_by_country
+            on
+                date_trunc('month', cast(payroll_qa_flag.created_at as date)) = monthly_active_contracts_by_country.month
+                and payroll_qa_flag.country = monthly_active_contracts_by_country.country
 )
 
 select *
