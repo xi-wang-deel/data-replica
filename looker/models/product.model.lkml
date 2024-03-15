@@ -1501,6 +1501,7 @@ explore: fact_deel_ai_users_activity {
     from: fact_deel_ai_users_activity
     label: "Deel AI Users Activity"
     view_label: "Deel AI Users Activity"
+    always_filter: {filters:[user_category: "client"]}
 
   join: dim_organization {
     type: left_outer
