@@ -141,3 +141,11 @@ the profile type of the user who starts the conversations
 {% docs deel_wiki_conversations__profile_id %}
 the profile id of the user who starts the conversations
 {% enddocs %}
+
+{% docs deel_wiki_conversations__user_category %}
+User category who initiated the conversation. // client, employee, internal, unknown (profile_type was added in Feb 2024 and there were no values before that. Unknown refers to a deel user could be an employee or client)
+{% enddocs %}
+
+{% docs deel_wiki_conversations__channel %}
+Channel where the conversation was conducted. // slack integration, slack , zapier, app
+{% enddocs %}
