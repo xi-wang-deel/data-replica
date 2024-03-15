@@ -167,6 +167,17 @@ view: fact_deel_ai_conversations {
     description: "the profile id of the user who starts the conversations"
   }
 
+  dimension: user_category {
+    type: string
+    sql: ${TABLE}.user_category ;;
+    description: "User category who initiated the conversation. // client, employee, internal, unknown (profile_type was added in Feb 2024 and there were no values before that. Unknown refers to a deel user could be an employee or client)"
+  }
+
+  dimension: channel {
+    type: string
+    sql: ${TABLE}.channel ;;
+    description: "Channel where the conversation was conducted. // slack integration, slack , zapier, app"
+  }
 
   dimension_group: created {
     type: time
