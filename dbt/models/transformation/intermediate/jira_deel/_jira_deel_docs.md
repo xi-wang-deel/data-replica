@@ -218,6 +218,83 @@ Source: JIRA customfield_13870 -
 Business Owner: Ivan Ivanko.
 {% enddocs %} 
 
+{% docs int_jira_deel_issues__gtm_release_friendly_name %}
+GTM Project: Release User Friendly Name -
+label: Release User Friendly Name
+Source: JIRA customfield_14594 -
+Business Owner: Ivan Ivanko.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__gtm_comms_date_1 %}
+GTM Project: Comms Date 1 -
+label: Comms Date 1
+Source: JIRA customfield_14595 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_comms_date_2 %}
+GTM Project: Comms Date 2 -
+label: Comms Date 2
+Source: JIRA customfield_14596 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_comms_date_3 %}
+GTM Project: Comms Date 3 -
+label: Comms Date 3
+Source: JIRA customfield_14597 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_comms_date_4 %}
+GTM Project: Comms Date 4 -
+label: Comms Date 4
+Source: JIRA customfield_14598 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_comms_date_5 %}
+GTM Project: Comms Date 5 -
+label: Comms Date 5
+Source: JIRA customfield_14599 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_release_require_comms_to_be_sent %}
+GTM Project: Release will require comms to be sent? -
+label: Release will require comms to be sent?
+Source: JIRA customfield_14600 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_comms_notes %}
+GTM Project: Comms Notes -
+label: Comms Notes
+Source: JIRA customfield_14601 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_release_caused_by_compliance_reason %}
+GTM Project: Release caused by compliance reason? -
+label: Release caused by compliance reason?
+Source: JIRA customfield_14602 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_compliance_related_details %}
+GTM Project: Compliance-related details -
+label: Compliance-related details
+Source: JIRA customfield_14603 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gtm_release_impact_scale %}
+GTM Project: Release impact scale -
+label: Release impact scale
+Source: JIRA customfield_14604 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
 {% enddocs %}
@@ -490,6 +567,21 @@ Source: JIRA  -customfield_12705 -
 Business Owner: Juraj Podgajski.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__cxaa_system %}
+CXAA Project: System -
+label: System - 
+Source: JIRA  -customfield_14502 - 
+Business Owner: Juraj Podgajski.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__cxaa_system_subcategory %}
+CXAA Project: System SubCategory -
+label: System SubCategory - 
+Source: JIRA  combination of -customfield_14503, customfield_14504, customfield_14505,
+customfield_14509, customfield_14510- 
+Business Owner: Juraj Podgajski.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_client %}
 Product Feedback Project: Client -
 label: Client - 
@@ -663,6 +755,13 @@ Product Feedback Project: Sub-category per PM -
 label: Sub-category per PM - 
 Source: JIRA  -customfield_14009 - 
 Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pf_times_duedate_updated %}
+Product Feedback Project: Total Times Due Date was Updated -
+label: Total Times Due Date was Updated - 
+Source: Custom Calculation to get how many times the field value was updated - 
+Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__pci_interview_type %}

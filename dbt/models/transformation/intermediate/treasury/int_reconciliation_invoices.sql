@@ -84,7 +84,9 @@ final as (
         base_invoices.payment_amount as invoice_payment_amount,
         base_invoices.payment_amount_usd as invoice_payment_amount_usd,
         transactions.provider,
-        reconciliations.reconciled_at
+        reconciliations.reconciled_at,
+        base_invoices.currency as invoice_currency,
+        coalesce(transaction_currency = base_invoices.currency, false) as is_currency_consistent
 
     from {{ ref('stg_deel_treasury__reconciliations') }} as reconciliations
         left join {{ ref('stg_deel_treasury__financial_transactions') }} as transactions
@@ -117,6 +119,7 @@ select
     direction,
     provider,
     transaction_currency,
+    invoice_currency,
     -- Numerics
     transactions_fees,
     transactions_fees_usd,
@@ -125,6 +128,7 @@ select
     invoice_payment_amount,
     invoice_payment_amount_usd,
     -- Booleans
+    is_currency_consistent,
     -- Dates
     reconciled_at
     -- Timestamps

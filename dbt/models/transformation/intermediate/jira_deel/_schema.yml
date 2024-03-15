@@ -335,6 +335,50 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_confirm_if_any_implications_associated") }}
 
+      - name: gtm_release_friendly_name
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_friendly_name") }}
+
+      - name: gtm_comms_date_1
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_1") }}
+
+      - name: gtm_comms_date_2
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_2") }}
+
+      - name: gtm_comms_date_3
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_3") }}
+
+      - name: gtm_comms_date_4
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_4") }}
+
+      - name: gtm_comms_date_5
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_5") }}
+
+      - name: gtm_release_require_comms_to_be_sent
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_require_comms_to_be_sent") }}
+
+      - name: gtm_comms_notes
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_notes") }}
+
+      - name: gtm_release_caused_by_compliance_reason
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_caused_by_compliance_reason") }}
+
+      - name: gtm_compliance_related_details
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_compliance_related_details") }}
+
+      - name: gtm_release_impact_scale
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
+
       - name: gm_contract_id
         description: |
           {{ doc("int_jira_deel_issues__gm_contract_id") }}
@@ -511,6 +555,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__cxaa_root_cause_comment") }}
 
+      - name: cxaa_system
+        description: |
+          {{ doc("int_jira_deel_issues__cxaa_system") }}
+
+      - name: cxaa_system_subcategory
+        description: |
+          {{ doc("int_jira_deel_issues__cxaa_system_subcategory") }}
+
       - name: pf_client
         description: |
           {{ doc("int_jira_deel_issues__pf_client") }}
@@ -610,6 +662,10 @@ models:
       - name: pf_product_subcategory_per_pm
         description: |
           {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
+
+      - name: pf_times_duedate_updated
+        description: |
+          {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}    
 
       - name: pci_interview_type
         description: |

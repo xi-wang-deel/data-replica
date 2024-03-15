@@ -1,10 +1,9 @@
 --int_work_statements.sql
 
 {{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "contracts",
-    tags = ["hourly"]
+    materialized = 'table',
+    schema = 'contracts',
+    tags = ['hourly']
 ) }}
 
 -- this is the timestamp of the invite sent by the client to a teammate (also client) to sign the contract on their behalf

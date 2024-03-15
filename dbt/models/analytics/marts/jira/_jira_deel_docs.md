@@ -159,6 +159,10 @@ Hours a ticket was in Sent to Vensure Status
 Hours a ticket was in Rebranding In Progress Status
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_hours_as_getting_info_from_reporter %}
+Hours a ticket was in Getting more Info from Reporter Status
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_business_hours_as_new %}
 Business Hours a ticket was in New Status
 {% enddocs %}
@@ -309,6 +313,10 @@ Business Hours a ticket was in Sent to Vensure Status
 
 {% docs dim_jira_status_duration__total_business_hours_as_rebranding_in_progress %}
 Business Hours a ticket was in Rebranding In Progress Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter %}
+Business Hours a ticket was in Getting more Info from Reporter Status
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_as_new_in_sprint %}

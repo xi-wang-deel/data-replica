@@ -670,9 +670,9 @@ models:
         description: |
           {{ doc("country") }}
 
-      - name: deel_mobility_region
+      - name: deel_region
         description: |
-          {{ doc("deel_mobility_region") }}
+          {{ doc("dim_country__deel_region") }}
 
       - name: name
         description: |

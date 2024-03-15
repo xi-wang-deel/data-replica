@@ -4019,6 +4019,20 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: termination_client_documents_sent_offline {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_client_documents_sent_offline ;;
+    description: "Boolean field to determine if client signed off termination documents offline"
+  }
+
+  dimension: termination_employee_documents_sent_offline {
+    group_label: "Termination details"
+    type: yesno
+    sql: ${TABLE}.termination_employee_documents_sent_offline ;;
+    description: "Boolean field to determine if employee signed off termination documents offline"
+  }
+
   dimension_group: updated_at {
     type: time
     timeframes: [
@@ -4451,6 +4465,36 @@ view: dim_eor_contracts {
     type: yesno
     group_label: "EOR"
     sql: ${TABLE}."onboarding_onboarding_duration_percentile_group" ;;
+  }
+  dimension: was_job_title_or_scope_edited_by_deel_employee {
+    type: yesno
+    group_label: "EOR"
+    description: "Boolean field to flag is the job scope or title was edited by the BOP team."
+    sql: ${TABLE}."WAS_JOB_TITLE_OR_SCOPE_EDITED_BY_DEEL_EMPLOYEE" ;;
+  }
+  dimension: tax_reduction_application_status {
+    type: string
+    group_label: "Tax reduction"
+    description: "Status of the client for the tax reduction."
+    sql: ${TABLE}."tax_reduction_application_status" ;;
+  }
+  dimension: tax_reduction_client_status {
+    type: string
+    group_label: "Tax reduction"
+    description: "Status of the application for the tax reduction."
+    sql: ${TABLE}."tax_reduction_client_status" ;;
+  }
+  dimension: tax_reduction_employee_status {
+    type: string
+    group_label: "Tax reduction"
+    description: "Status of the employee for the tax reductionm."
+    sql: ${TABLE}."tax_reduction_employee_status" ;;
+  }
+  dimension: tax_reduction_id {
+    type: string
+    group_label: "Tax reduction"
+    description: "Id of the tax reduction."
+    sql: ${TABLE}."tax_reduction_id" ;;
   }
 #}
 

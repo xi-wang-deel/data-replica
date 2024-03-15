@@ -59,10 +59,12 @@ view: +ba_benefit_enrollment_history {
 
 #{
 
-  measure: count {
-    label: "Count"
-    type: count
-    description: "Count all offered benefits"
+  measure: count_offered_contracts {
+    label: "Count offered contracts"
+    type: count_distinct
+    sql: ${contract_id} ;;
+    filters: [is_offered: "Yes", is_active: "Yes"]
+    description: "Count distinct contracts with offered benefits"
     drill_fields: [detail*]
   }
 

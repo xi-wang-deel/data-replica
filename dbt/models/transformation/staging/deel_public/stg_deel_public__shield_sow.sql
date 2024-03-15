@@ -15,6 +15,7 @@ with final as (
         documentfileid as document_file_id,
         removeruserid as remover_user_id,
         shieldmsadatumid as shield_msa_datum_id,
+        team_id,
 
         -- Strings
         platformfeetype as platform_fee_type,

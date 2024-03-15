@@ -8,7 +8,9 @@
     tags = ['bi_daily']
 ) }}
 
--- CTE for deposit held calculation
+/* CTE for deposit held calculation
+    at entity and org level
+ */
 with deposit_held_entity as (
     select
         i.organization_id,
@@ -32,7 +34,9 @@ deposit_held_org as (
     group by i.organization_id
 ),
 
--- CTE to calculate average days to pay invoice per organization
+/* CTE to calculate average days to pay invoice per organization
+    at entity and org level
+ */
 avg_pay_date_per_invoice as (
     select
         parent.organization_id,
@@ -55,7 +59,8 @@ avg_days_pay_entity as (
     select
         organization_id,
         recipient_legal_entity_id,
-        round(avg(day_diff), 1) as average_days_to_pay_entity
+        round(avg(day_diff), 1) as average_days_to_pay_entity,
+        round(max(day_diff), 1) as max_days_to_pay_entity
     from avg_pay_date_per_invoice
     group by organization_id, recipient_legal_entity_id
 ),
@@ -63,9 +68,51 @@ avg_days_pay_entity as (
 avg_days_pay_org as (
     select
         organization_id,
-        round(avg(day_diff), 1) as average_days_to_pay_org
+        round(avg(day_diff), 1) as average_days_to_pay_org,
+        round(max(day_diff), 1) as max_days_to_pay_org
     from avg_pay_date_per_invoice
     group by organization_id
+),
+
+/* CTE to count and the value in USD of the overdue EOR invoice per entity.
+   Each metric will be split into two: the invoice is overdue now (paid date is null)
+    and the invoice has been overdue any time (payment date after the due date)
+ */
+prep_invoice_overdue_entity as (
+    select
+        child.recipient_legal_entity_id,
+        child.invoice_id,
+        child.amount_usd,
+        coalesce(child.paid_at, child.processed_at) is null as is_overdue_now,
+        coalesce(child.paid_at, child.processed_at) > child.due_date as has_been_overdue,
+        round(datediff('hour', child.due_date, coalesce(child.paid_at, child.processed_at)) / 24, 1) as overdue_day_diff
+    from {{ ref('fact_invoices') }} as child
+        left join {{ ref('fact_invoices') }} as parent
+            on child.parent_invoice_id = parent.invoice_id
+    where
+        child.is_parent_invoice = false
+        and child.is_eor_invoice = true
+        and parent.paid_at::date >= '2023-01-01'
+),
+
+invoice_overdue_entity as (
+    select
+        ovn.recipient_legal_entity_id,
+
+        -- is_overdue_now = true measures
+        sum(iff(ovn.is_overdue_now = true, ovn.amount_usd, 0)) as total_amount_eor_overdue_now_invoices_entity,
+        count(distinct iff(ovn.is_overdue_now = true, ovn.invoice_id, null)) as count_eor_overdue_now_invoices_entity,
+        max(iff(ovn.is_overdue_now = true, ovn.overdue_day_diff, 0)) as max_days_eor_overdue_now_invoices_entity,
+
+        -- has_been_overdue = true measures
+        sum(iff(hbo.has_been_overdue = true, hbo.amount_usd, 0)) as total_amount_eor_overdue_invoices_entity,
+        count(distinct iff(hbo.has_been_overdue = true, hbo.invoice_id, null)) as count_eor_overdue_invoices_entity,
+        max(iff(hbo.has_been_overdue = true, hbo.overdue_day_diff, 0)) as max_days_eor_overdue_invoices_entity
+
+    from prep_invoice_overdue_entity as ovn --ovn = overdue_now
+        left join prep_invoice_overdue_entity as hbo --hbo = has been overdue
+            on ovn.recipient_legal_entity_id = hbo.recipient_legal_entity_id
+    group by ovn.recipient_legal_entity_id
 ),
 
 /* CTE to calculate count of payroll cycle.
@@ -102,53 +149,70 @@ monthly_payroll_org as (
     having count_payroll_org > 1
 ),
 
+/*
+    CTEs to bring organization name and legal entity name
+ */
 organization as (
     select
         organization_id,
-        name as organization_name,
-        total_eor_overdue_invoices_amount as total_eor_overdue_invoices_amount_org,
-        count_eor_overdue_invoices as count_eor_overdue_invoices_org
+        name as organization_name
     from {{ ref('dim_organization') }}
-    where
-        is_churn = false
-        and is_fake_org = false
 ),
 
-credit_score as (
+entity as (
     select
         legal_entity_id,
+        legal_entity_name,
         credit_score as credit_score_entity,
         credit_limit_currency,
         insurance_buyer_id,
         insurance_amount as insurance_amount_entity,
         credit_limit as credit_limit_entity
-    from {{ ref('stg_deel_public__legal_entity_credit_scores') }}
+    from {{ ref('dim_legal_entity') }}
 ),
 
+/*
+    Final query joining all CTEs
+ */
 final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['mpe.organization_id', 'mpe.recipient_legal_entity_id']) }} as unique_key,
         mpe.organization_id,
         mpe.recipient_legal_entity_id as legal_entity_id,
-        cs.insurance_buyer_id,
+        le.insurance_buyer_id,
 
         -- Strings
         o.organization_name,
-        cs.credit_score_entity,
-        cs.credit_limit_currency,
+        le.legal_entity_name,
+        le.credit_score_entity,
+        le.credit_limit_currency,
 
         -- Numerics
-        o.count_eor_overdue_invoices_org,
-        o.total_eor_overdue_invoices_amount_org,
+        sum(ioe.total_amount_eor_overdue_now_invoices_entity)
+            over (partition by mpe.organization_id order by 1)
+            as total_amount_eor_overdue_now_invoices_org,
+        sum(ioe.count_eor_overdue_now_invoices_entity) over (partition by mpe.organization_id order by 1) as count_eor_overdue_now_invoices_org,
+        ioe.total_amount_eor_overdue_now_invoices_entity,
+        ioe.count_eor_overdue_now_invoices_entity,
+        sum(ioe.total_amount_eor_overdue_invoices_entity) over (partition by mpe.organization_id order by 1) as total_amount_eor_overdue_invoices_org,
+        sum(ioe.count_eor_overdue_invoices_entity) over (partition by mpe.organization_id order by 1) as count_eor_overdue_invoices_org,
+        ioe.total_amount_eor_overdue_invoices_entity,
+        ioe.count_eor_overdue_invoices_entity,
         dhe.sum_deposit_held_usd_entity,
         dho.sum_deposit_held_usd_org,
         adpe.average_days_to_pay_entity,
+        adpe.max_days_to_pay_entity,
         adpo.average_days_to_pay_org,
+        adpo.max_days_to_pay_org,
+        max(ioe.max_days_eor_overdue_now_invoices_entity) over (partition by mpe.organization_id order by 1) as max_days_eor_overdue_now_invoices_org,
+        max(ioe.max_days_eor_overdue_invoices_entity) over (partition by mpe.organization_id order by 1) as max_days_eor_overdue_invoices_org,
+        ioe.max_days_eor_overdue_now_invoices_entity,
+        ioe.max_days_eor_overdue_invoices_entity,
         mpe.count_payroll_entity,
         mpo.count_payroll_org,
-        cs.credit_limit_entity,
-        cs.insurance_amount_entity
+        le.credit_limit_entity,
+        le.insurance_amount_entity
 
         -- Booleans
 
@@ -173,8 +237,10 @@ final as (
                 and mpe.organization_id = adpe.organization_id
         left join avg_days_pay_org as adpo
             on mpe.organization_id = adpo.organization_id
-        left join credit_score as cs
-            on mpe.recipient_legal_entity_id = cs.legal_entity_id
+        left join invoice_overdue_entity as ioe
+            on mpe.recipient_legal_entity_id = ioe.recipient_legal_entity_id
+        left join entity as le
+            on mpe.recipient_legal_entity_id = le.legal_entity_id
 )
 
 select *

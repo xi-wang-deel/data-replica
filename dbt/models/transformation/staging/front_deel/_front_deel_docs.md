@@ -640,6 +640,10 @@ Timestamp of the last event that happened in the segment
 Timestamp of when the event was ingested into Snowflake
 {% enddocs %}
 
+{% docs stg_front_deel_events_export__conversation_segment_id %}
+Unique Identifier of the conversation segment created from conversation_id and conversation_segment
+{% enddocs %}
+
 
 # stg_front_deel__messages_export
 

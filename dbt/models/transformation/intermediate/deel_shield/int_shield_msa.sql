@@ -1,3 +1,5 @@
+-- int_shield_msa
+
 {{
   config(
     materialized = 'table',
@@ -36,7 +38,7 @@ final as (
         sw.document_file_id,
         sw.remover_user_id,
         c.client_legal_entity_id,
-        c.team_id,
+        sw.team_id,
         t.organization_id,
         t.owner_id,
 
@@ -85,9 +87,10 @@ final as (
         left join shield_msa_data as smd
             on sw.shield_msa_datum_id = smd.shield_msa_datum_id
         left join contracts as c
-            on c.contract_id = smd.contract_id
+            on smd.contract_id = c.contract_id
         left join teams as t
             on c.team_id = t.team_id
+
 )
 
 select *

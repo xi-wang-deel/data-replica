@@ -1959,6 +1959,61 @@ models:
         description: |
           {{ doc("dim_eor_contracts__is_enrolled_to_meal_voucher_benefit") }}
 
+      - name: tax_reduction_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_id") }}
+
+      - name: tax_reduction_rule_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_rule_id") }}
+
+      - name: tax_reduction_application_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status") }}
+
+      - name: tax_reduction_slack_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_sent_at") }}
+
+      - name: tax_reduction_email_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__email_sent_at") }}
+
+      - name: tax_reduction_employee_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_confirmed_at") }}
+
+      - name: tax_reduction_created_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__created_at") }}
+
+      - name: tax_reduction_deleted_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__deleted_at") }}
+
+      - name: tax_reduction_application_status_updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status_updated_at") }}
+
+      - name: tax_reduction_client_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_confirmed_at") }}
+
+      - name: tax_reduction_updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__updated_at") }}
+
+      - name: tax_reduction_slack_in_progress_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_in_progress_sent_at") }}
+
+      - name: tax_reduction_client_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_status") }}
+
+      - name: tax_reduction_employee_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_status") }}
 
   - name: eor_termination_flows
     description: |
@@ -5839,6 +5894,30 @@ models:
         description: |
           {{ doc("eor_amendment_flow_items__unique_key") }}
 
+      - name: amendment_settings_id
+        description: |
+          {{ doc("eor_amendment_flow_items__amendment_settings_id") }}
+
+      - name: setting_type
+        description: |
+          {{ doc("eor_amendment_flow_items__setting_type") }}
+
+      - name: setting_country
+        description: |
+          {{ doc("eor_amendment_flow_items__setting_country") }}
+
+      - name: is_countersign_enabled
+        description: |
+          {{ doc("eor_amendment_flow_items__is_countersign_enabled") }}
+
+      - name: is_probation_removal_allowed
+        description: |
+          {{ doc("eor_amendment_flow_items__is_probation_removal_allowed") }}
+
+      - name: is_backdating_allowed
+        description: |
+          {{ doc("eor_amendment_flow_items__is_backdating_allowed") }}
+
   - name: fact_ba_benefit_enrollment_history
     description:  |
         Data Owner: Mikael Alafriz, EOR Data Team
@@ -5928,6 +6007,14 @@ models:
       - name: total_period_contribution_usd
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__total_period_contribution_usd") }}
+
+      - name: is_offered
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__is_offered") }}
+
+      - name: is_active
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__is_active") }}
 
       - name: contract_end_at
         description: |

@@ -155,6 +155,14 @@ final as (
         {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date', 'created_at'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
 
+        -- EOR Tax Reduction Fields
+        tax.tax_reduction_id,
+        tax.tax_reduction_rule_id,
+        {{ dbt_utils.star(from=ref('stg_deel_eor_experience__tax_reduction'), except=['tax_reduction_id', 'tax_reduction_rule_id', 'eor_contract_id',
+                                                                     'client_confirmed_data', 'has_client_confirmed','has_employee_confirmed',
+                                                                     'invoice_id'],
+                          relation_alias = 'tax', prefix = 'TAX_REDUCTION_') }},
+
         -- To consider: Should we add organization-level fields?
 
         {{ dbt_greatest(['ec.eor_contract_updated_at', 'ec.sow_updated_at']) }} as updated_at,
@@ -188,6 +196,8 @@ final as (
             on ec.employee_contract_id = i9_1.contract_id
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
             on ec.employee_contract_id = i9_2.contract_id
+        left join {{ ref('stg_deel_eor_experience__tax_reduction') }} as tax
+            on ec.eor_contract_id = tax.eor_contract_id
         left join mobility_flags as mob
             on ec.contract_id = mob.contract_id
         left join benefits_flags as bf

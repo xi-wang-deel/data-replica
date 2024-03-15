@@ -12,7 +12,7 @@ with final as (
     select
 
         --primary key
-        id as amendment_item_id,
+        id as amendment_settings_item_id,
 
         --ids
         amendment_settings_id,

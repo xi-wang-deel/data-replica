@@ -73,7 +73,7 @@ with final as (
         modified_date as updated_at,
         _fivetran_synced
 
-    from {{ source('gainsight_customer_success', 'success_plan') }}
+    from {{ ref('base_gainsight_deel__success_plan') }} -- we utilize a base file here to join to API Deletion data
     where _fivetran_deleted = false
 )
 

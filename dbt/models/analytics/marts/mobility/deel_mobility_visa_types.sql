@@ -15,7 +15,7 @@ with final as (
         types.id,
         requir.id as requirement_id,
         types.country_code,
-        country.deel_mobility_region,
+        country.deel_region,
         types.name,
         types.fee_currency,
         types.fee,
