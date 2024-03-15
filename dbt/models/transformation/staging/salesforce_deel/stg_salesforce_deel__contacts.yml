@@ -160,7 +160,11 @@ models:
 
         - name: first_demo_occurred_date
           description: | 
-            {{ doc("stg_salesforce_deel_contacts__first_demo_occurred_date") }}            
+            {{ doc("stg_salesforce_deel_contacts__first_demo_occurred_date") }}
+
+        - name: last_activity_date
+          description: | 
+            {{ doc("stg_salesforce_deel_contacts__last_activity_date") }}  
 
         - name: nurtured_at
           description: | 

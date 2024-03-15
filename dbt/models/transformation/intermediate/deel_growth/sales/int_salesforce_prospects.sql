@@ -93,6 +93,7 @@ lead_contact as (
         contacts.is_no_show,
 
         -- Dates
+        coalesce(contacts.last_activity_date, leads.last_activity_date) as last_activity_date,
         coalesce(contacts.marketing_engaged_date, leads.marketing_engaged_date) as marketing_engaged_date,
         coalesce(contacts.first_demo_occurred_date, leads.first_demo_occurred_date) as first_demo_occurred_date,
         coalesce(contacts.sales_ready_date, leads.sales_ready_date) as sales_ready_date,

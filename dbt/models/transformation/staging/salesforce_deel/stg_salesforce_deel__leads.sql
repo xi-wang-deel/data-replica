@@ -83,6 +83,7 @@ with final as (
         sales_working_date_c as sales_working_at,
         first_demo_date_c as first_demo_date,
         first_demo_occurred_c::date as first_demo_occurred_date,
+        last_activity_date,
         nurture_date_c as nurtured_at
 
     from {{ source('salesforce', 'lead') }}

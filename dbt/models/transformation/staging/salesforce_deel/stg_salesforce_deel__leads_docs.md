@@ -177,6 +177,10 @@ Note:
 - This field is not considered reliable by Revops, first_demo_occurred_date is preferred
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__last_activity_date %}
+The date of last touch of sales team to contact. It can be call, meeting or email.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__first_demo_occurred_date %}
 The date of the first demo for a lead, can't be altered manually on Salesforce. Entries will be deleted and updated 
 automatically if a demo is cancelled/rescheduled
