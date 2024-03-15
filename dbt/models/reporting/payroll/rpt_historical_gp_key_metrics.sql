@@ -1,4 +1,4 @@
--- rpt_snapshot_gp_key_metrics.sql
+-- rpt_historical_gp_key_metrics.sql
 
 {{ config(
     materialized = 'incremental',
@@ -9,7 +9,7 @@
 ) }}
 
 
-with active_gp_contracts as ( --OK
+with active_gp_contracts as (
     select
         date_trunc('month', a.activity_date) as month,
         count(
@@ -29,7 +29,7 @@ with active_gp_contracts as ( --OK
     group by 1
 ),
 
-active_gp_entities as ( --ok
+active_gp_entities as (
     select
         date_trunc('month', date) as month,
         count(distinct payroll_legal_entity_id) as monthly_active_gp_entities
@@ -42,7 +42,7 @@ active_gp_entities as ( --ok
     group by 1
 ),
 
-active_gp_clients as ( --ok
+active_gp_clients as (
     select
         date_trunc('month', ea.date) as month,
         count(distinct le.organization_id) as monthly_active_gp_clients
@@ -57,7 +57,7 @@ active_gp_clients as ( --ok
     group by 1
 ),
 
-revenue as ( --ok
+revenue as (
     select
         date_trunc('month', r.revenue_date) as month,
         sum(r.revenue_in_usd) as monthly_gp_revenue_usd
