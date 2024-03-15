@@ -82,6 +82,15 @@ view: +fact_jira_issues {
     default_value: "Date"
   }
 
+  parameter: created_at_or_resolved_at_picker {
+    label: "Parameter Picker: Created at or Resolved at"
+    description: "Parameter to use in the dynamic timeframes which lets you have different date aggregations (Created at, Resolved at, etc)"
+    type: string
+    allowed_value: { value: "Created at" }
+    allowed_value: { value: "Resolved at" }
+    default_value: "Created at"
+  }
+
   dimension: dynamic_timeframe_created {
     type: string
     description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the moment the SLA timer was triggered ( Considers latest Creation/Reopening Date)"
@@ -142,6 +151,24 @@ view: +fact_jira_issues {
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${latest_release_date_group_quarter})
     END ;;
   }
+
+  dimension: dynamic_timeframe_ticket_created_or_resolved {
+    type: string
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the issue created date or resolved date by different timeframe aggregations"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' and {% parameter created_at_or_resolved_at_picker %} = 'Created at' THEN to_char(${created_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' and {% parameter created_at_or_resolved_at_picker %} = 'Created at' THEN to_char(${created_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' and {% parameter created_at_or_resolved_at_picker %} = 'Created at' THEN to_char(${created_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' and {% parameter created_at_or_resolved_at_picker %} = 'Created at' THEN to_char(${created_at_quarter})
+    WHEN {% parameter timeframe_picker %} = 'Date' and {% parameter created_at_or_resolved_at_picker %} = 'Resolved at' THEN to_char(${resolved_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' and {% parameter created_at_or_resolved_at_picker %} = 'Resolved at' THEN to_char(${resolved_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' and {% parameter created_at_or_resolved_at_picker %} = 'Resolved at' THEN to_char(${resolved_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' and {% parameter created_at_or_resolved_at_picker %} = 'Resolved at' THEN to_char(${resolved_at_quarter})
+    END ;;
+  }
+
+
 
 #}
 

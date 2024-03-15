@@ -47,11 +47,7 @@ payroll_invoices as (
         inner join {{ ref('stg_deel_public__service_reports') }} as sr
             on inv.invoice_id = sr.invoice_id
     where
-        (
-            inv.is_paid = true
-            or (inv.status = 'processing')
-            or (inv.processed_at is not null)
-        )
+        inv.status in ('pending', 'preprocessing', 'processing', 'paid')
         and inv.type in ('US_PAYROLL')
         and sr.type in ('us_payroll_platform_fee', 'us_payroll_payroll_registration_setup_fee', 'us_payroll_franchise_registration_setup_fee')
 

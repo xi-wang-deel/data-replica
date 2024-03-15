@@ -929,3 +929,16 @@ explore: fact_prm_pcc_activity {
   view_label: "» PRMs Activities in PCC"
   description: "This table records PRMs' daily activity of task completions in the PCC."
   }
+
+explore: rpt_invoice_and_credit_score {
+  label: "EOR invoice and credit score"
+  view_label: "» EOR invoice and credit score"
+  description: "This report have some EOR invoice, payment and payroll measures per entity and client level for Sarah R. and Nathalia W."
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: inner
+    relationship: one_to_one
+    sql_on: ${rpt_invoice_and_credit_score.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}

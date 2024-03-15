@@ -58,6 +58,7 @@ select
     contractor_signed_at,
     signed_at,
     created_at,
+    to_be_applied_at,
     updated_at,
     deleted_at
 

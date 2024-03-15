@@ -70,13 +70,23 @@ final as (
         reconciliations.deel_platform_type,
         transactions.fee as transactions_fees,
         transactions.fee * transactions.usd_amount / transactions.amount as transactions_fees_usd,
-        transactions.amount * direction_multiplier as transaction_amount,
-        transactions.usd_amount * direction_multiplier as transaction_usd_amount,
+        /*
+        pay-in outgoing transactions are refunds done in USD.
+        we're using the counter party amount to get the LC refunded amount, so we're able to compute the net amount in LC
+         */
+        iff(transactions.direction = 'OUTGOING', transactions.counter_party_amount, transactions.amount) * direction_multiplier as transaction_amount,
+        iff(
+            transactions.direction = 'OUTGOING',
+            transaction_amount * base_invoices.payment_amount_usd / base_invoices.payment_amount,
+            transactions.usd_amount)
+            as transaction_usd_amount,
+        iff(transactions.direction = 'OUTGOING', transactions.counter_party_currency, transactions.currency) as transaction_currency,
         base_invoices.payment_amount as invoice_payment_amount,
         base_invoices.payment_amount_usd as invoice_payment_amount_usd,
         transactions.provider,
         reconciliations.reconciled_at,
-        transactions.currency as transaction_currency
+        base_invoices.currency as invoice_currency,
+        coalesce(transaction_currency = base_invoices.currency, false) as is_currency_consistent
 
     from {{ ref('stg_deel_treasury__reconciliations') }} as reconciliations
         left join {{ ref('stg_deel_treasury__financial_transactions') }} as transactions
@@ -109,6 +119,7 @@ select
     direction,
     provider,
     transaction_currency,
+    invoice_currency,
     -- Numerics
     transactions_fees,
     transactions_fees_usd,
@@ -117,6 +128,7 @@ select
     invoice_payment_amount,
     invoice_payment_amount_usd,
     -- Booleans
+    is_currency_consistent,
     -- Dates
     reconciled_at
     -- Timestamps

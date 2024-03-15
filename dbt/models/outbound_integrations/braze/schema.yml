@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__profile_type") }}
 
+      - name: profile_country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}         
+
       - name: is_eligible_for_deel_advance
         description: ''
 
@@ -100,7 +104,11 @@ models:
           {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}  
           
       - name: has_active_eor
-        description: '' 
+        description: ''
+
+      - name: is_churned
+        description: |
+          {{ doc("base_organization__is_churn") }}     
 
       - name: first_contractor_start_date
         description: ''

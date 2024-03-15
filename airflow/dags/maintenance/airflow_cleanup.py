@@ -64,7 +64,7 @@ ENABLE_DELETE = True
 OBJECTS_TO_CLEAN = [
     # {BaseJob,BaseJob.latest_heartbeat],
     [DagModel, DagModel.last_parsed_time],
-    [DagRun, DagRun.start_date],
+    [DagRun, DagRun.execution_date],
     [ImportError, ImportError.timestamp],
     [Log, Log.dttm],
     [SlaMiss, SlaMiss.execution_date],
@@ -199,7 +199,8 @@ def dagrun_maxdate() -> dict:
     """
     get the time between two Dag run schedules in days, then multiply the DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS
     variable, and use this to calculate the oldest date for each dagrun such that the will be at least
-    DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS number of dagruns after this date.
+    DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS number of dagruns after this date. If a dag has catchup = True, get the start date
+    and delete dagruns older than this day.
     """
     dag_bag = DagBag()
 
@@ -212,7 +213,6 @@ def dagrun_maxdate() -> dict:
             catchup = dag.catchup if dag.catchup else False
             start_date = dag.start_date if dag.start_date else max_date
             if catchup:
-                logging.info(f"{dag_id} with start date {start_date} has catchup = True and dagruns won't be deleted")
                 oldest_dagrun_date[dag_id] = start_date
 
         return oldest_dagrun_date
@@ -231,16 +231,15 @@ def cleanup_db_fn(**db_object):
     print("session: ", str(session))
 
     if airflow_db_model.__name__ == "DagRun":
-        print("preparing to clean dagruns older than the date below for each dag")
         for dag_id, max_date in dagrun_maxdate().items():
-            print(dag_id, max_date.strftime("%Y-%m-%d"))
-            query = session.query(airflow_db_model).filter(dag_id == dag_id, age_check_column <= max_date)
+            query = session.query(airflow_db_model).filter(DagRun.dag_id == dag_id, age_check_column < max_date)
 
-        result = str(query.all())
-        print(result)
-        query.delete(synchronize_session=False)
+            result = query.all()
+            if result:
+                logging.info(f"Deleting DagRuns for dag {dag_id} older than {max_date.strftime('%Y-%m-%d')}")
+                query.delete(synchronize_session=False)
 
-        session.commit()
+                session.commit()
 
         return "OK"
 

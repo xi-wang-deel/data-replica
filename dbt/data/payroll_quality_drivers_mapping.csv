@@ -1,0 +1,23 @@
+key_driver,driven_by
+1.submitted:late,client
+1.submitted:missing_calendar,Deel
+1.submitted:not submitted,client
+2.prm uploaded:late,prm
+2.prm uploaded:missing_calendar,Deel
+2.prm uploaded:not uploaded,prm
+2.prm uploaded:overdue,prm
+3.published:late,prm
+3.published:missing_calendar,Deel
+3.published:not published,prm
+4.approved:late,client
+4.approved:missing_calendar,Deel
+4.approved:not approved,client
+5.late_payslips,prm
+multiple g2n uploaded,prm
+items_adjusted,prm
+items_adjusted_and_payslips_deleted,prm
+payslips_deleted,prm
+payroll_rejected,prm
+customer_contacted,Deel
+missing_payment_timestamp,Deel
+paid_late,Deel

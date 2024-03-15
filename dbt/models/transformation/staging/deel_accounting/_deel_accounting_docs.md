@@ -86,5 +86,5 @@ The type of resource associated with sync attempt e.g. `bill`
 {% enddocs %}
 
 {% docs stg_deel_accounting__bills__sync_attempt_status %}
-The status of the sync attempt e.g. `failed`, `succeeded`, `pending` etc.
+The status of the sync attempt e.g. `sync_failed`, `sync_completed`, `sync_ignored`.
 {% enddocs %}

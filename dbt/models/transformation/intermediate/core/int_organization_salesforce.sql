@@ -68,6 +68,7 @@ final as (
         csm.name as csm,
         csm.email as csm_email,
         alliance_source_accounts.account_name as alliance_account_name,
+        alliance_source_accounts.total_workforce,
         alliance_managers.name as alliance_manager,
         salesforce_accounts_platform.credit_control_email,
         salesforce_accounts.cs_customer_tier,

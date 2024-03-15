@@ -23,6 +23,7 @@ service_reports as (
     from {{ ref('stg_deel_public__service_reports') }}
     where
         type in ('peo_fee')
+        or type in ('peo_fee', 'peo_payroll_cost') and description ilike '%Fee%'
         and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 ),
 
@@ -43,7 +44,7 @@ invoices as (
     from {{ ref('stg_deel_public__invoice') }}
     where
         status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
-        and contract_id in (-233)
+        and contract_id in (-233, -250)
         and type in ('PEO')
 ),
 

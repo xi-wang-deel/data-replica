@@ -3,7 +3,7 @@ view: fact_ops_workbench_tasks {
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20
-## Updated date: 2023-12-21
+## Updated date: 2024-03-14
 ## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
 
 ############
@@ -152,6 +152,13 @@ view: fact_ops_workbench_tasks {
     description: "First time task status was changed to TO_DO"
   }
 
+  dimension_group: last_reopened {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."LAST_REOPENED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Most recent timestamp the task was transitioned to status escalated, in progress, on hold, or to do when the task is indicated to be reopened (is_reopened = yes)"
+  }
+
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;
@@ -162,6 +169,12 @@ view: fact_ops_workbench_tasks {
     type: yesno
     sql: ${TABLE}."IS_BREACHED_SLA" ;;
     description: "True if completed or current time higher than due_at time"
+  }
+
+  dimension: is_reopened {
+    type: yesno
+    sql: ${TABLE}."IS_REOPENED" ;;
+    description: "True if closed or completed at some time in the past and transitioned to escalated, in progress, on hold, or to do at some time after"
   }
 
   dimension: source_id {
@@ -210,6 +223,13 @@ view: fact_ops_workbench_tasks {
     type: number
     sql: ${TABLE}."TIME_ON_HOLD_MINUTES" ;;
     description: "Time task was in ON_HOLD status in minutes"
+  }
+
+  dimension: time_to_last_reopened_seconds {
+    group_label: "Time to Last Reopened"
+    type: number
+    sql: ${TABLE}."TIME_TO_LAST_REOPENED_SECONDS" ;;
+    description: "Seconds between when the task was last reopened and when the task was last closed or completed before that"
   }
 #}
 

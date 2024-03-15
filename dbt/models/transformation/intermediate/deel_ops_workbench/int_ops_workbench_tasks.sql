@@ -24,9 +24,28 @@ task_milestones as (
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'TO_DO', created_at, null)) as moved_to_do_at,
         min(iff(log_type = 'ASSIGNEE_CHANGED', created_at, null)) as assigned_at,
         min(iff(log_type = 'STATUS_CHANGED' and current_value = 'ESCALATED', created_at, null)) as escalated_at,
-        min(iff(log_type = 'STATUS_CHANGED', created_at, null)) as first_status_change_at
+        min(iff(log_type = 'STATUS_CHANGED', created_at, null)) as first_status_change_at,
+        min(iff(log_type = 'STATUS_CHANGED' and current_value in ('CLOSED', 'COMPLETED'), created_at, null)) as first_closed_or_completed_at,
+        max(
+            iff(log_type = 'STATUS_CHANGED' and current_value in ('ESCALATED', 'IN_PROGRESS', 'ON_HOLD', 'TO_DO'), created_at, null)
+        ) as most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at
     from ops_workbench_task_logs
     group by 1
+),
+
+reopened_tasks as (
+    select
+        tm.task_id,
+        tm.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at as last_reopened_at,
+        max(iff(tl.log_type = 'STATUS_CHANGED' and tl.current_value in ('CLOSED', 'COMPLETED'), tl.created_at, null)) as last_closed_or_completed_at
+    from task_milestones as tm
+        left join ops_workbench_task_logs as tl
+            on
+                tm.task_id = tl.task_id
+                and tm.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at > tl.created_at
+                and tl.log_type = 'STATUS_CHANGED'
+    where tm.first_closed_or_completed_at < tm.most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at
+    group by all
 ),
 
 time_in_status_raw as (
@@ -78,12 +97,17 @@ final as (
         tasks.country,
         tasks.redirect_to_url,
 
+        -- Booleans
+        coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla,
+        reopened.task_id is not null as is_reopened,
+
         -- Numerics
         status_time.time_in_escalated_minutes,
         status_time.time_on_hold_minutes,
         task_configs.sla_time_seconds,
         tasks.sla_time_seconds_historic,
         tasks.high_priority,
+        datediff(second, reopened.last_closed_or_completed_at, reopened.last_reopened_at) as time_to_last_reopened_seconds,
 
         -- Dates
 
@@ -97,28 +121,23 @@ final as (
         milestones.assigned_at,
         milestones.escalated_at,
         milestones.first_status_change_at,
-
-        -- Booleans
-        coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla
+        reopened.last_reopened_at
 
         -- Semi-structured data
 
     from
         {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
-        left join
-            task_milestones as milestones
+        left join task_milestones as milestones
             on tasks.task_id = milestones.task_id
-        left join
-            time_in_status as status_time
+        left join reopened_tasks as reopened
+            on tasks.task_id = reopened.task_id
+        left join time_in_status as status_time
             on tasks.task_id = status_time.task_id
-        left join
-            {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users
+        left join {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users
             on tasks.assignee_id = ops_users.ops_users_id
-        left join
-            {{ ref('stg_deel_public__users') }} as user
+        left join {{ ref('stg_deel_public__users') }} as user
             on ops_users.user_id = user.user_id
-        left join
-            {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
+        left join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
             on tasks.task_configuration_id = task_configs.task_configuration_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa

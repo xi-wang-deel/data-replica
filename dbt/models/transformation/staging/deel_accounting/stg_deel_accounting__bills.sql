@@ -14,11 +14,15 @@ with renamed as (
         iff(contains(invoiceref, 'deel'), replace(invoiceref, 'deel'), invoiceref)::varchar as invoice_id,
 
         'bill' as sync_resource_type,
-        lower(status) as sync_attempt_status,
+        case lower(status)
+            when 'failed' then 'sync_failed'
+            when 'succeeded' then 'sync_completed'
+            when 'ignored' then 'sync_ignored'
+        end as sync_attempt_status,
 
         -- error should not be empty string in JSON
-        iff(sync_attempt_status = 'failed' and parse_json(result)::varchar != '{}', true, false) as is_error,
-        iff(sync_attempt_status = 'succeeded', true, false) as is_synced,
+        iff(sync_attempt_status = 'sync_failed' and parse_json(result)::varchar != '{}', true, false) as is_error,
+        iff(sync_attempt_status = 'sync_completed', true, false) as is_synced,
 
         createdat::timestamp as sync_attempt_created_at,
         updatedat::timestamp as sync_attempt_updated_at,
@@ -50,7 +54,8 @@ final as (
                 v:details:data:Message,
                 v:data:error,
                 v:data:Message,
-                v:details:data:Detail
+                v:details:data:Detail,
+                v:details:data
             )::varchar, null
         ) as error_message,
 

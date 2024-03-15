@@ -314,7 +314,8 @@ quality as (
         coalesce(pc.count_payslips = pc.count_payslips_published_on_time, false) as was_cycle_ontime,
         coalesce(
             coalesce(pc.count_payslips_deleted_after_publishing, 0) = 0
-            and coalesce(adj.count_payslips_with_items_adjusted_after_publishing_date, 0) = 0,
+            and coalesce(adj.count_payslips_with_items_adjusted_after_publishing_date, 0) = 0
+            and coalesce(rm.count_rejected_by_client > 0, false) = false,
             false
         ) as was_cycle_accurate,
         coalesce(g2n.count_g2n = 1, false) as is_single_g2n_upload,
@@ -432,6 +433,7 @@ accuracy_status as (
         cycle_start_date,
         cycle_end_date,
         case
+            when was_rejected_by_client = true then 'client_rejected'
             when
                 count_payslips_with_items_adjusted_after_publishing_date > 0 and count_payslips_deleted_after_publishing > 0
                 then 'items_adjusted_and_payslips_deleted'
@@ -508,7 +510,23 @@ qa_flags as (
     group by payroll_event_id
 ),
 
-final as (
+pcc_prm as (
+    select
+        payroll_event_id,
+        completed_by,
+        completed_by_email,
+        completed_by_name,
+        completed_by_title,
+        task_template_id,
+        task_completed_at,
+        row_number() over (partition by payroll_event_id order by task_completed_at desc) as rank_task
+    from {{ ref('fact_pcc_tasks') }}
+    where
+        task_template_id in (6, 7, 30, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25)
+        and completed_by_email ilike '%deel.com%'
+),
+
+quality_join as (
     select distinct
         -- IDs
         rpt.payroll_event_id,
@@ -573,7 +591,7 @@ final as (
         case
             when rpt.was_cycle_ontime = false then coalesce(concat(p.stage, ':', p.status), '5.late_payslips')
             when rpt.is_single_g2n_upload = false then g2n.g2n_status
-            when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
+            when rpt.was_rejected = true then 'payroll_rejected'
             when rpt.payment_status != 'paid_on_time' then rpt.payment_status
             when rpt.was_cycle_accurate = false then a.accuracy_status
             when rpt.has_customer_contact = true then coalesce(er.custom_domain, 'customer contacted')
@@ -629,6 +647,23 @@ final as (
         rpt.cycle_end_date between '2023-06-01' and current_date()
         and pc.payroll_event_type = 'REGULAR'
         and pc.experience_type != 'EOR'
+),
+
+final as (
+    select
+        q.*,
+        d.driven_by,
+        p.task_template_id,
+        p.completed_by_email,
+        p.completed_by_name,
+        p.completed_by_title
+    from quality_join as q
+        left join {{ ref('payroll_quality_drivers_mapping') }} as d
+            on q.key_driver = d.key_driver
+        left join pcc_prm as p
+            on
+                q.payroll_event_id = p.payroll_event_id
+                and p.rank_task = 1
 )
 
 select * from final

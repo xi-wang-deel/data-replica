@@ -22,7 +22,14 @@ view: dim_gp_entities {
       payroll_legal_entity_id,
       legal_entity_name,
       organization_id,
-      country_code
+      country_code,
+      created_date,
+      gp_enabled_at_date,
+      first_parallel_payroll_submitted_at_date,
+      first_parallel_payroll_approved_at_date,
+      first_regular_payroll_submitted_at_date,
+      first_regular_payroll_cycle_end_at_date,
+      time_to_onboard_entity_days
     ]
   }
 
@@ -122,6 +129,13 @@ view: dim_gp_entities {
     description: "Defines whether payroll is paid through Deel or not"
     type: string
     sql: ${TABLE}."PAYMENT_METHOD" ;;
+  }
+
+  dimension: icp_name {
+    group_label: "Entity Information"
+    description: "ICP Name of the entity"
+    type: string
+    sql: ${TABLE}."ICP_NAME" ;;
   }
 
   dimension: is_p90_onboarding {
@@ -370,6 +384,70 @@ view: dim_gp_entities {
       year
     ]
     sql: CAST(${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_parallel_payroll_submitted_at {
+    group_label: "Date Fields"
+    description: "Date when an entity's first payroll cycle was submitted"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PARALLEL_PAYROLL_SUBMITTED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_parallel_payroll_approved_at {
+    group_label: "Date Fields"
+    description: "Date when an entity's first parallel payroll cycle was approved"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PARALLEL_PAYROLL_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_regular_payroll_submitted_at {
+    group_label: "Date Fields"
+    description: "Date when an entity's first regular payroll cycle was submitted"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_SUBMITTED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_regular_payroll_cycle_end_at {
+    group_label: "Date Fields"
+    description: "Date when an entity's first regular payroll cycle ended."
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_COMPLETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
 #########################

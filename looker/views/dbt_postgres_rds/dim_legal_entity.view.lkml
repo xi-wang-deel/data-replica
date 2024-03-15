@@ -40,6 +40,13 @@ view: dim_legal_entity {
     sql: ${TABLE}."VAT_ID" ;;
   }
 
+  dimension: insurance_buyer_id {
+    label: "Insurance Buyer ID"
+    description: "This is the number we will use to identify the client for insurance purposes"
+    type: string
+    sql: ${TABLE}."INSURANCE_BUYER_ID" ;;
+  }
+
   dimension: is_deel_shield {
     type: yesno
     sql: ${TABLE}."IS_DEEL_SHIELD" ;;
@@ -101,6 +108,36 @@ view: dim_legal_entity {
   dimension: ZIP {
     type: string
     sql: ${TABLE}."ZIP" ;;
+  }
+
+  dimension: credit_score {
+    label: "Credit Score"
+    description: "The current client score"
+    type: string
+    sql: ${TABLE}."CREDIT_SCORE" ;;
+  }
+
+  dimension: credit_limit_currency {
+    label: "Currency of Credit Limit"
+    description: "The credit limit currency"
+    type: string
+    sql: ${TABLE}."CREDIT_LIMIT_CURRENCY" ;;
+  }
+
+  dimension: credit_limit {
+    label: "Credit Limit"
+    description: "The limit of credit they can get from Deel"
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."CREDIT_LIMIT" ;;
+  }
+
+  dimension: insurance_amount {
+    label: "Insurance Amount"
+    description: "Amount covered by insurance"
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."INSURANCE_AMOUNT" ;;
   }
 
   dimension_group: created_at {

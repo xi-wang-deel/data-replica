@@ -25,8 +25,8 @@ sources:
       - name: payout_requests
       - name: payroll_event_versions
       - name: payroll_taxes
-      - name: payroll_adjustment_items
-      - name: payroll_adjustments
+      - name: payroll_tax_adjustment_items
+      - name: payroll_tax_adjustments
       - name: global_ledger_logs
       - name: third_parties
       - name: third_parties_settings

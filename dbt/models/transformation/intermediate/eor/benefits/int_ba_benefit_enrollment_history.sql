@@ -36,6 +36,7 @@ benefits_snapshots as (
         contract_type,
         employee_period_contribution, -- Column ideally not needed, but kept for cross-checking purposes
         employee_total_contribution as total_period_contribution, -- Actual column used for contribution calculations
+        client_total_contribution, -- Needed to calculate an exception for US data on Feb 2024
         dbt_updated_at,
         coalesce(dbt_valid_to, date_trunc(month, current_date)) as dbt_valid_to,
         case -- For status, follow the custom logic enforced in stg_deel_public__ba_contract_benefits. Modify for snapshot purposes
@@ -114,6 +115,7 @@ monthly_snapshots as (
         contract_type,
         employee_period_contribution,
         total_period_contribution,
+        client_total_contribution,
         dbt_updated_at,
         ended_at,
         deleted_at,
@@ -136,6 +138,7 @@ monthly_snapshots as (
         contract_type,
         employee_period_contribution,
         employee_total_contribution as total_period_contribution,
+        client_total_contribution,
         current_timestamp as dbt_updated_at,
         ended_at,
         deleted_at,
@@ -179,6 +182,15 @@ ba_benefit_providers as (
 
 ),
 
+monthly_active_contracts as (
+
+    select distinct
+        date_trunc(month, date) as month,
+        contract_id
+    from {{ ref('int_all_contracts_activity') }}
+
+),
+
 final as (
 
     select distinct
@@ -213,30 +225,47 @@ final as (
         end as status_final,
         c.country,
         c.currency,
-        b.benefit_type,
+        iff(
+            eor.eor_contract_id is not null or m.contract_type = 'EOR',
+            b.benefit_name,
+            b.benefit_type
+        ) as benefit_type,
         b.ba_benefit_provider_id,
         b.benefit_provider_name,
+        client_selection_mapping.provider_id is not null as is_offered,
+        act.contract_id is not null as is_active,
         m.employee_period_contribution,
-        m.total_period_contribution,
-        m.total_period_contribution / fx.fx_rate as total_period_contribution_usd,
+        case -- Exception: For US clients on Feb 2024, total contribution = total_period_contribution + client_total_contribution
+            when
+                b.benefit_provider_name = 'UnitedHealthcare' and c.country = 'US' and k.month = '2024-02-01'
+                then m.total_period_contribution + m.client_total_contribution
+            else m.total_period_contribution
+        end as total_period_contribution_final,
+        total_period_contribution_final / fx.fx_rate as total_period_contribution_usd,
         p.premium_percent,
-        iff(status_final = 'ENROLLED', m.total_period_contribution * p.premium_percent, null) as revenue_share_amount,
+        iff(status_final = 'ENROLLED', total_period_contribution_final * p.premium_percent, null) as revenue_share_amount,
         revenue_share_amount / fx.fx_rate as revenue_share_amount_usd
     from last_value_keys as k
         left join monthly_snapshots as m
             on
                 k.month_join_key = m.month
                 and k.id_join_key = m.ba_contract_benefit_id
-        left join ba_benefit_providers as b
-            on m.selected_benefit_provider_id = b.ba_benefit_provider_id
         left join enrolled_months as e
             on
                 k.month = e.month
                 and k.ba_contract_benefit_id = e.ba_contract_benefit_id
+        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as client_selection_mapping
+            on m.ba_contract_benefit_id = client_selection_mapping.ba_contract_benefit_id
+        left join ba_benefit_providers as b
+            on coalesce(m.selected_benefit_provider_id, client_selection_mapping.provider_id) = b.ba_benefit_provider_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on m.contract_id = c.contract_id
         left join {{ ref('int_eor_contracts') }} as eor
             on m.contract_id = eor.contract_id
+        left join monthly_active_contracts as act
+            on
+                m.contract_id = act.contract_id
+                and k.month = act.month
         left join {{ ref('benefits_premiums') }} as p
             on
                 b.benefit_provider_name = p.benefit_provider_name
@@ -269,11 +298,15 @@ select
 
     -- Numerics
     employee_period_contribution,
-    total_period_contribution,
+    total_period_contribution_final as total_period_contribution,
     total_period_contribution_usd,
     premium_percent,
     revenue_share_amount,
     revenue_share_amount_usd,
+
+    -- Booleans
+    is_offered,
+    is_active,
 
     -- Dates
     month,

@@ -10,9 +10,6 @@ with final as (
     select
         _row as row_id,
         country_code_ as country_code,
-        country_name_ as country_name,
-        region,
-        sub_region_ as sub_region,
         entity_name,
         mobility_specialists,
         mobility_regional_lead,

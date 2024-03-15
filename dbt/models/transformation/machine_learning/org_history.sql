@@ -54,6 +54,43 @@ org_monthly_analysis as (
     group by 1, 2, 3, 4
 ),
 
+contracts as (
+    -- Filter and lighter preprocess contracts as frequently used
+    select
+        c.contract_oid,
+        c.organization_id,
+        c.is_shielded,
+        c.payment_cycle_scale,
+        c.contract_type_main,
+        c.contract_type_group,
+        c.created_at,
+        date(cad.activated_at) as activated_at,
+        coalesce(date(cad.deactivated_at), current_date()) as deactivated_at
+    from
+        {{ ref('int_contracts') }} as c
+        left join {{ ref('int_all_contracts_activation_dates') }} as cad
+            on c.contract_oid = cad.contract_oid
+    where c.contract_id > 0
+),
+
+invoices as (
+    -- Filter and preprocess invoices as frequently used
+    select
+        organization_id,
+        paid_at,
+        coalesce(
+            amount_usd,
+            amount / coalesce(currency_rates['rates'][currency], 1)::numeric(38, 8)
+        ) as amount_usd,
+        iff(contract_id > 0, 'real', 'deel') as invoice_type
+    from {{ ref('base_invoices') }}
+    where
+        is_paid = true
+        and type = 'PAYMENT'
+        and is_parent_invoice = false
+),
+
+
 legal_entities as (
     select
         le.organization_id,
@@ -66,26 +103,30 @@ legal_entities as (
         org_monthly_analysis as oma
         left join {{ ref('dim_legal_entity') }} as le
             on oma.organization_id = le.organization_id
-    where
-        le.created_at < oma.analysed_month
+    where le.created_at < oma.analysed_month
     group by 1, 2, 3
     qualify row_number() over (partition by le.organization_id order by count(le.country_code) desc) = 1
 ),
 
 invoice_metrics as (
     select
-        i.organization_id,
+        oma.organization_id,
         oma.analysed_month,
         count(*) as total_invoices,
         min(i.paid_at) as first_invoice_paid_at,
         max(i.paid_at) as last_invoice_paid_at,
-        sum(case when i.paid_at >= oma.analysed_month - interval '1 month' then 1 else 0 end)
-            as invoices_paid_lag_1,
+        sum(case
+            when
+                i.paid_at >= oma.analysed_month - interval '1 month'
+                then 1
+            else 0
+        end) as invoices_paid_lag_1,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '2 months'
                 and i.paid_at < oma.analysed_month - interval '1 month'
                 then 1
+            else 0
         end) as invoices_paid_lag_2,
         sum(case
             when
@@ -93,92 +134,100 @@ invoice_metrics as (
                 and i.paid_at < oma.analysed_month - interval '2 months'
                 then 1
         end) as invoices_paid_lag_3,
-        sum(case when i.paid_at >= oma.analysed_month - interval '3 months' then 1 else 0 end)
-            as invoices_paid_3_months,
-        sum(case when i.paid_at >= oma.analysed_month - interval '6 months' then 1 else 0 end)
-            as invoices_paid_6_months,
-        sum(case when i.paid_at >= oma.analysed_month - interval '12 months' then 1 else 0 end)
-            as invoices_paid_12_months,
+        sum(case
+            when
+                i.paid_at >= oma.analysed_month - interval '3 months'
+                then 1
+            else 0
+        end) as invoices_paid_3_months,
+        sum(case
+            when
+                i.paid_at >= oma.analysed_month - interval '6 months'
+                then 1
+            else 0
+        end) as invoices_paid_6_months,
+        sum(case
+            when
+                i.paid_at >= oma.analysed_month - interval '12 months'
+                then 1
+            else 0
+        end) as invoices_paid_12_months,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '1 month'
-                and i.contract_id > 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'real'
+                then i.amount_usd
             else 0
         end) as real_invoices_amount_lag_1,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '2 months'
                 and i.paid_at < oma.analysed_month - interval '1 month'
-                and i.contract_id > 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'real'
+                then i.amount_usd
             else 0
         end) as real_invoices_amount_lag_2,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '3 months'
                 and i.paid_at < oma.analysed_month - interval '2 months'
-                and i.contract_id > 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'real'
+                then i.amount_usd
             else 0
         end) as real_invoices_amount_lag_3,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '3 months'
-                and i.contract_id > 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'real'
+                then i.amount_usd
             else 0
         end) as real_invoices_amount_3_months,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '6 months'
-                and i.contract_id > 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'real'
+                then i.amount_usd
             else 0
         end) as real_invoices_amount_6_months,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '12 months'
-                and i.contract_id > 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'real'
+                then i.amount_usd
             else 0
         end) as real_invoices_amount_12_months,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '3 months'
-                and i.contract_id < 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'deel'
+                then i.amount_usd
             else 0
         end) as deel_invoices_amount_3_months,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '6 months'
-                and i.contract_id < 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'deel'
+                then i.amount_usd
             else 0
         end) as deel_invoices_amount_6_months,
         sum(case
             when
                 i.paid_at >= oma.analysed_month - interval '12 months'
-                and i.contract_id < 0
-                then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38, 8)
+                and i.invoice_type = 'deel'
+                then i.amount_usd
             else 0
         end) as deel_invoices_amount_12_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('base_invoices') }} as i
+        left join invoices as i
             on oma.organization_id = i.organization_id
-    where
-        i.is_paid = true
-        and i.type = 'PAYMENT'
-        and i.is_parent_invoice = false
-        and i.paid_at < oma.analysed_month
+    where i.paid_at < oma.analysed_month
     group by 1, 2
 ),
 
 revenue_metrics as (
     select
-        fr.organization_id,
+        oma.organization_id,
         oma.analysed_month,
         sum(case
             when
@@ -234,14 +283,43 @@ revenue_metrics as (
     group by 1, 2
 ),
 
-contract_metrics as (
+active_contracts_metrics as (
     select
-        te.organization_id,
+        oma.organization_id,
+        oma.analysed_month,
+        count(*) as total_contracts,
+        sum(iff(c.contract_type_main = 'ic', 1, 0)) as active_ic_contracts,
+        sum(iff(c.contract_type_main = 'eor', 1, 0)) as active_eor_contracts,
+        sum(iff(c.contract_type_main = 'gp', 1, 0)) as active_gp_contracts,
+        sum(iff(c.contract_type_main = 'hris', 1, 0)) as active_hris_contracts,
+        sum(iff(c.contract_type_main = 'peo', 1, 0)) as active_peo_contracts,
+        sum(iff(c.is_shielded, 1, 0)) as active_shield_contracts,
+        sum(iff(c.payment_cycle_scale in ('daily', 'hourly'), 1, 0)) as contracts_daily_frequency,
+        sum(iff(c.payment_cycle_scale in ('weekly', 'biweekly'), 1, 0)) as contracts_weekly_frequency,
+        sum(iff(c.payment_cycle_scale in ('semimonthly'), 1, 0)) as contracts_semimonthly_frequency,
+        sum(iff(c.payment_cycle_scale in ('calendar-month', 'monthly'), 1, 0)) as contracts_monthly_frequency,
+        sum(iff(c.payment_cycle_scale is null, 1, 0)) as contracts_other_frequency
+    from
+        org_monthly_analysis as oma
+        left join contracts as c
+            on
+                oma.organization_id = c.organization_id
+                and oma.analysed_month between c.activated_at and c.deactivated_at
+    where c.created_at < oma.analysed_month
+    group by 1, 2
+),
+
+contract_created_metrics as (
+    select
+        oma.organization_id,
         oma.analysed_month,
         max(c.created_at) as last_contract_created_at,
-        count(*) as total_contracts,
-        sum(case when c.created_at >= (oma.analysed_month - interval '1 month') then 1 else 0 end)
-            as contracts_created_1_month,
+        sum(case
+            when
+                c.created_at >= (oma.analysed_month - interval '1 month')
+                then 1
+            else 0
+        end) as contracts_created_1_month,
         sum(case
             when
                 c.created_at >= (oma.analysed_month - interval '2 months')
@@ -256,51 +334,57 @@ contract_metrics as (
                 then 1
             else 0
         end) as contracts_created_lag_3,
-        sum(case when c.created_at >= (oma.analysed_month - interval '3 months') then 1 else 0 end)
-            as contracts_created_3_months,
-        sum(case when c.created_at >= (oma.analysed_month - interval '6 months') then 1 else 0 end)
-            as contracts_created_6_months,
-        sum(case when c.created_at >= (oma.analysed_month - interval '12 months') then 1 else 0 end)
-            as contracts_created_12_months,
         sum(case
-            when c.created_at >= (oma.analysed_month - interval '1 month') and c.contract_type_group = 'eor'
+            when
+                c.created_at >= (oma.analysed_month - interval '3 months')
+                then 1
+            else 0
+        end) as contracts_created_3_months,
+        sum(case
+            when
+                c.created_at >= (oma.analysed_month - interval '6 months')
+                then 1
+            else 0
+        end) as contracts_created_6_months,
+        sum(case
+            when
+                c.created_at >= (oma.analysed_month - interval '12 months')
+                then 1
+            else 0
+        end) as contracts_created_12_months,
+        sum(case
+            when
+                c.created_at >= (oma.analysed_month - interval '1 month')
+                and c.contract_type_group = 'eor'
                 then 1
             else 0
         end) as eor_contracts_created_1_month,
         sum(case
-            when c.created_at >= (oma.analysed_month - interval '3 months') and c.contract_type_group = 'eor'
+            when
+                c.created_at >= (oma.analysed_month - interval '3 months')
+                and c.contract_type_group = 'eor'
                 then 1
             else 0
         end) as eor_contracts_created_3_months,
         sum(case
-            when c.created_at >= (oma.analysed_month - interval '6 months') and c.contract_type_group = 'eor'
+            when
+                c.created_at >= (oma.analysed_month - interval '6 months')
+                and c.contract_type_group = 'eor'
                 then 1
             else 0
         end) as eor_contracts_created_6_months,
         sum(case
-            when c.created_at >= (oma.analysed_month - interval '12 months') and c.contract_type_group = 'eor'
+            when
+                c.created_at >= (oma.analysed_month - interval '12 months')
+                and c.contract_type_group = 'eor'
                 then 1
             else 0
-        end) as eor_contracts_created_12_months,
-        sum(case when c.payment_cycle_scale in ('daily', 'hourly') then 1 else 0 end)
-            as contracts_daily_frequency,
-        sum(case when c.payment_cycle_scale in ('weekly', 'biweekly') then 1 else 0 end)
-            as contracts_weekly_frequency,
-        sum(case when c.payment_cycle_scale in ('semimonthly') then 1 else 0 end)
-            as contracts_semimonthly_frequency,
-        sum(case when c.payment_cycle_scale in ('calendar-month', 'monthly') then 1 else 0 end)
-            as contracts_monthly_frequency,
-        sum(case when c.payment_cycle_scale is null then 1 else 0 end)
-            as contracts_other_frequency
+        end) as eor_contracts_created_12_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
-            on oma.organization_id = te.organization_id
-        left join {{ ref('int_contracts') }} as c
-            on te.team_id = c.team_id
-    where
-        c.created_at < oma.analysed_month
-        and c.contract_id > 0
+        left join contracts as c
+            on oma.organization_id = c.organization_id
+    where c.created_at < oma.analysed_month
     group by 1, 2
 ),
 
@@ -319,10 +403,14 @@ csat_reviews as (
 
 csat_metrics as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
-        sum(case when cr.created_at >= (oma.analysed_month - interval '1 month') then 1 else 0 end)
-            as csat_reviews_lag_1,
+        sum(case
+            when
+                cr.created_at >= (oma.analysed_month - interval '1 month')
+                then 1
+            else 0
+        end) as csat_reviews_lag_1,
         sum(case
             when
                 cr.created_at >= (oma.analysed_month - interval '2 months')
@@ -359,8 +447,6 @@ csat_metrics as (
             on oma.organization_id = te.organization_id
         left join {{ ref('dim_team_profiles') }} as tp
             on te.team_id = tp.team_id
-        left join {{ ref('dim_profile') }} as p
-            on tp.profile_id = p.profile_id
         left join csat_reviews as cr
             on tp.profile_id = cr.profile_id
     where cr.created_at < oma.analysed_month
@@ -369,13 +455,18 @@ csat_metrics as (
 
 team_metrics as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
         listagg(te.team_countries_array, ',') as team_countries_array,
         max(te.created_at) as last_team_created_at,
         count(*) as total_teams,
-        sum(case when te.created_at >= (oma.analysed_month - interval '1 month') then 1 else 0 end)
-            as teams_created_lag_1,
+        sum(iff(te.is_auto_pay_enabled, 1, 0)) as total_teams_with_autopay,
+        sum(case
+            when
+                te.created_at >= (oma.analysed_month - interval '1 month')
+                then 1
+            else 0
+        end) as teams_created_lag_1,
         sum(case
             when
                 te.created_at >= (oma.analysed_month - interval '2 months')
@@ -390,12 +481,24 @@ team_metrics as (
                 then 1
             else 0
         end) as teams_created_lag_3,
-        sum(case when te.created_at >= (oma.analysed_month - interval '3 months') then 1 else 0 end)
-            as teams_created_3_months,
-        sum(case when te.created_at >= (oma.analysed_month - interval '6 months') then 1 else 0 end)
-            as teams_created_6_months,
-        sum(case when te.created_at >= (oma.analysed_month - interval '12 months') then 1 else 0 end)
-            as teams_created_12_months
+        sum(case
+            when
+                te.created_at >= (oma.analysed_month - interval '3 months')
+                then 1
+            else 0
+        end) as teams_created_3_months,
+        sum(case
+            when
+                te.created_at >= (oma.analysed_month - interval '6 months')
+                then 1
+            else 0
+        end) as teams_created_6_months,
+        sum(case
+            when
+                te.created_at >= (oma.analysed_month - interval '12 months')
+                then 1
+            else 0
+        end) as teams_created_12_months
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
@@ -406,14 +509,18 @@ team_metrics as (
 
 profile_metrics as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
         max(p.created_at) as last_profile_created_at,
         count(*) as total_profiles,
-        sum(case when p.kyc in ('trusted', 'verified') then 1 else 0 end) as total_kyc_profiles,
-        sum(case when u.is_blocked = 'true' then 1 else 0 end) as total_blocked_profiles,
-        sum(case when p.created_at >= (oma.analysed_month - interval '1 month') then 1 else 0 end)
-            as profiles_created_lag_1,
+        sum(iff(p.kyc in ('trusted', 'verified'), 1, 0)) as total_kyc_profiles,
+        sum(iff(u.is_blocked = 'true', 1, 0)) as total_blocked_profiles,
+        sum(case
+            when
+                p.created_at >= (oma.analysed_month - interval '1 month')
+                then 1
+            else 0
+        end) as profiles_created_lag_1,
         sum(case
             when
                 p.created_at >= (oma.analysed_month - interval '2 months')
@@ -428,12 +535,24 @@ profile_metrics as (
                 then 1
             else 0
         end) as profiles_created_lag_3,
-        sum(case when p.created_at >= (oma.analysed_month - interval '3 months') then 1 else 0 end)
-            as profiles_created_3_months,
-        sum(case when p.created_at >= (oma.analysed_month - interval '6 months') then 1 else 0 end)
-            as profiles_created_6_months,
-        sum(case when p.created_at >= (oma.analysed_month - interval '12 months') then 1 else 0 end)
-            as profiles_created_12_months
+        sum(case
+            when
+                p.created_at >= (oma.analysed_month - interval '3 months')
+                then 1
+            else 0
+        end) as profiles_created_3_months,
+        sum(case
+            when
+                p.created_at >= (oma.analysed_month - interval '6 months')
+                then 1
+            else 0
+        end) as profiles_created_6_months,
+        sum(case
+            when
+                p.created_at >= (oma.analysed_month - interval '12 months')
+                then 1
+            else 0
+        end) as profiles_created_12_months
     from
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} as te
@@ -445,6 +564,43 @@ profile_metrics as (
         left join {{ ref('stg_deel_public__users') }} as u
             on p.user_id = u.user_id
     where p.created_at < oma.analysed_month
+    group by 1, 2
+),
+
+workflow_metrics as (
+    select
+        oma.organization_id,
+        oma.analysed_month,
+        count(distinct w.hris_workflow_id) as total_active_workflows
+    from
+        org_monthly_analysis as oma
+        left join {{ ref('stg_deel_public__hris_workflows') }} as w
+            on oma.organization_id = w.organization_id
+    where w.created_at < oma.analysed_month
+    group by 1, 2
+),
+
+active_integrations_metrics as (
+    select
+        oma.organization_id,
+        oma.analysed_month,
+        sum(iff(i.integration_category = 'ats', 1, 0)) as count_active_ats_integrations,
+        sum(iff(i.integration_category = 'accounting', 1, 0)) as count_active_bookkeeping_integrations,
+        sum(iff(i.integration_category = 'calendar', 1, 0)) as count_active_calendar_integrations,
+        sum(iff(i.integration_category = 'company communications', 1, 0)) as count_active_company_communications_integrations,
+        sum(iff(i.integration_category = 'expense management', 1, 0)) as count_active_expense_management_integrations,
+        sum(iff(i.integration_category = 'hris', 1, 0)) as count_active_hris_integrations,
+        sum(iff(i.integration_category = 'sso', 1, 0)) as count_active_sso_integrations
+    from
+        org_monthly_analysis as oma
+        left join {{ ref('tmp_fact_integrations') }} as i
+            on
+                i.organization_id::int = oma.organization_id
+                and oma.analysed_month between
+                date(i.integration_activated_at) and coalesce(date(i.integration_deleted_at), current_date())
+    where
+        i.integration_created_at < oma.analysed_month
+        and i.integration_built_by = 'deel'
     group by 1, 2
 ),
 
@@ -495,8 +651,6 @@ support_tickets as (
         t.created_at,
         s.ticket_sentiment as sentiment,
         t.cx_csat_score,
-        --t.custom_deel_cs_csat_score,
-        --t.custom_agent_empathy_score,
         t.count_requester_wait_time,
         t.last_chat_load_root_cause,
         sum(case when co.comment_author_role = 'Requester' then 1 else 0 end) as count_user_comments,
@@ -543,14 +697,6 @@ support_tickets_metrics as (
             as avg_user_csat_score_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.cx_csat_score end)
             as avg_user_csat_score_3_months,
-        --avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_deel_cs_csat_score end)
-        --  as avg_qa_csat_score_1_month,
-        --avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_deel_cs_csat_score end)
-        --   as avg_qa_csat_score_3_months,
-        --avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_empathy_score end)
-        --    as avg_qa_empathy_score_1_month,
-        --avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_empathy_score end)
-        --    as avg_qa_empathy_score_3_months,
         avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.count_requester_wait_time end)
             as avg_wait_times_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.count_requester_wait_time end)
@@ -774,9 +920,28 @@ final as (
         coalesce(revm.total_saas_rev_usd_3_months, 0) as total_saas_rev_usd_3_months,
         coalesce(revm.total_saas_rev_usd_6_months, 0) as total_saas_rev_usd_6_months,
         coalesce(revm.total_saas_rev_usd_12_months, 0) as total_saas_rev_usd_12_months,
-        -- Contracts
+        -- Active contracts
+        coalesce(acm.total_contracts, 0) as total_contracts,
+        coalesce(acm.active_ic_contracts, 0) as active_ic_contracts,
+        coalesce(acm.active_eor_contracts, 0) as active_eor_contracts,
+        coalesce(acm.active_gp_contracts, 0) as active_gp_contracts,
+        coalesce(acm.active_hris_contracts, 0) as active_hris_contracts,
+        coalesce(acm.active_peo_contracts, 0) as active_peo_contracts,
+        coalesce(acm.active_shield_contracts, 0) as active_shield_contracts,
+        coalesce(acm.contracts_daily_frequency, 0) as contracts_daily_frequency,
+        coalesce(acm.contracts_weekly_frequency, 0) as contracts_weekly_frequency,
+        coalesce(acm.contracts_semimonthly_frequency, 0) as contracts_semimonthly_frequency,
+        coalesce(acm.contracts_monthly_frequency, 0) as contracts_monthly_frequency,
+        coalesce(acm.contracts_other_frequency, 0) as contracts_other_frequency,
+        coalesce(acml.total_contracts, 0) as total_contracts_lag_3,
+        coalesce(acml.active_ic_contracts, 0) as active_ic_contracts_lag_3,
+        coalesce(acml.active_eor_contracts, 0) as active_eor_contracts_lag_3,
+        coalesce(acml.active_gp_contracts, 0) as active_gp_contracts_lag_3,
+        coalesce(acml.active_hris_contracts, 0) as active_hris_contracts_lag_3,
+        coalesce(acml.active_peo_contracts, 0) as active_peo_contracts_lag_3,
+        coalesce(acml.active_shield_contracts, 0) as active_shield_contracts_lag_3,
+        -- Contracts created
         coalesce(datediff('day', com.last_contract_created_at, oma.analysed_month), 0) as days_since_last_contract_created,
-        coalesce(com.total_contracts, 0) as total_contracts,
         coalesce(com.contracts_created_1_month, 0) as contracts_created_1_month,
         coalesce(com.contracts_created_lag_2, 0) as contracts_created_lag_2,
         coalesce(com.contracts_created_lag_3, 0) as contracts_created_lag_3,
@@ -787,14 +952,10 @@ final as (
         coalesce(com.eor_contracts_created_3_months, 0) as eor_contracts_created_3_months,
         coalesce(com.eor_contracts_created_6_months, 0) as eor_contracts_created_6_months,
         coalesce(com.eor_contracts_created_12_months, 0) as eor_contracts_created_12_months,
-        coalesce(com.contracts_daily_frequency, 0) as contracts_daily_frequency,
-        coalesce(com.contracts_weekly_frequency, 0) as contracts_weekly_frequency,
-        coalesce(com.contracts_semimonthly_frequency, 0) as contracts_semimonthly_frequency,
-        coalesce(com.contracts_monthly_frequency, 0) as contracts_monthly_frequency,
-        coalesce(com.contracts_other_frequency, 0) as contracts_other_frequency,
         -- Teams
         coalesce(datediff('day', tem.last_team_created_at, oma.analysed_month), 0) as days_since_last_team_created,
         coalesce(tem.total_teams, 0) as total_teams,
+        coalesce(tem.total_teams_with_autopay, 0) as total_teams_with_autopay,
         coalesce(tem.teams_created_lag_1, 0) as teams_created_lag_1,
         coalesce(tem.teams_created_lag_2, 0) as teams_created_lag_2,
         coalesce(tem.teams_created_lag_3, 0) as teams_created_lag_3,
@@ -819,22 +980,27 @@ final as (
         coalesce(csm.csat_reviews_score_lag_1, 0) as csat_reviews_score_lag_1,
         coalesce(csm.csat_reviews_score_lag_2, 0) as csat_reviews_score_lag_2,
         coalesce(csm.csat_reviews_score_lag_3, 0) as csat_reviews_score_lag_3,
+        -- Workflow
+        coalesce(wfm.total_active_workflows, 0) as total_active_workflows,
         -- Integrations
+        coalesce(aim.count_active_ats_integrations, 0) as count_active_ats_integrations,
+        coalesce(aim.count_active_bookkeeping_integrations, 0) as count_active_bookkeeping_integrations,
+        coalesce(aim.count_active_calendar_integrations, 0) as count_active_calendar_integrations,
+        coalesce(aim.count_active_company_communications_integrations, 0) as count_active_company_communications_integrations,
+        coalesce(aim.count_active_expense_management_integrations, 0) as count_active_expense_management_integrations,
+        coalesce(aim.count_active_hris_integrations, 0) as count_active_hris_integrations,
+        coalesce(aim.count_active_sso_integrations, 0) as count_active_sso_integrations,
         coalesce(ais.total_synced_integrations, 0) as total_synced_accounting_integrations,
         coalesce(ais.total_synced_contractors, 0) as total_synced_accounting_contractors,
         coalesce(his.total_synced_integrations, 0) as total_synced_hr_integrations,
         coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors,
-        -- Tickets
+        -- Support tickets
         coalesce(stm.tickets_created_1_month, 0) as tickets_created_1_month,
         coalesce(stm.tickets_created_3_months, 0) as tickets_created_3_months,
         coalesce(stm.avg_sentiment_1_month, 0.21) as avg_sentiment_1_month,
         coalesce(stm.avg_sentiment_3_months, 0.21) as avg_sentiment_3_months,
         coalesce(stm.avg_user_csat_score_1_month, 4.5) as avg_user_csat_score_1_month,
         coalesce(stm.avg_user_csat_score_3_months, 4.5) as avg_user_csat_score_3_months,
-        --coalesce(stm.avg_qa_csat_score_1_month, 4.5) as avg_qa_csat_score_1_month,
-        --coalesce(stm.avg_qa_csat_score_3_months, 4.5) as avg_qa_csat_score_3_months,
-        --coalesce(stm.avg_qa_empathy_score_1_month, 4.5) as avg_qa_empathy_score_1_month,
-        --coalesce(stm.avg_qa_empathy_score_3_months, 4.5) as avg_qa_empathy_score_3_months,
         coalesce(stm.avg_wait_times_1_month, 0.9) as avg_wait_times_1_month,
         coalesce(stm.avg_wait_times_3_months, 0.9) as avg_wait_times_3_months,
         coalesce(stfm.tickets_fastlane_created_1_month, 0) as tickets_fastlane_created_1_month,
@@ -913,7 +1079,15 @@ final as (
             on
                 oma.organization_id = revm.organization_id
                 and oma.analysed_month = revm.analysed_month
-        left join contract_metrics as com
+        left join active_contracts_metrics as acm
+            on
+                oma.organization_id = acm.organization_id
+                and oma.analysed_month = acm.analysed_month
+        left join active_contracts_metrics as acml
+            on
+                oma.organization_id = acml.organization_id
+                and oma.analysed_month = acml.analysed_month - interval '3 month'
+        left join contract_created_metrics as com
             on
                 oma.organization_id = com.organization_id
                 and oma.analysed_month = com.analysed_month
@@ -929,6 +1103,14 @@ final as (
             on
                 oma.organization_id = csm.organization_id
                 and oma.analysed_month = csm.analysed_month
+        left join workflow_metrics as wfm
+            on
+                oma.organization_id = wfm.organization_id
+                and oma.analysed_month = wfm.analysed_month
+        left join active_integrations_metrics as aim
+            on
+                oma.organization_id = aim.organization_id
+                and oma.analysed_month = aim.analysed_month
         left join accounting_integrations_synced as ais
             on
                 oma.organization_id = ais.organization_id

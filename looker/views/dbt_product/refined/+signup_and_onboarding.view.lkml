@@ -299,7 +299,7 @@ view: +signup_and_onboarding {
     label: "Onboarded in 30 days over Total Signed up"
     type: number
     value_format_name: percent_0
-    sql:  ${onboarded_in_30_days} / ${profiles_signups_completed};;
+    sql:  div0(${onboarded_in_30_days}, ${profiles_signups_completed});;
   }
 
   measure: total_onboarded_out_of_total_signed_up {

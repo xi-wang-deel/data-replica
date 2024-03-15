@@ -4,7 +4,7 @@ view: fact_payslips {
 
   dimension: payslip_id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}."PAYSLIP_ID" ;;
   }
 
@@ -75,12 +75,12 @@ view: fact_payslips {
   }
 
   dimension: employee_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}."EMPLOYEE_PROFILE_ID" ;;
   }
 
   dimension: eor_contract_id {
-    type: number
+    type: string
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
@@ -101,7 +101,7 @@ view: fact_payslips {
   }
 
   dimension: payroll_package_id {
-    type: number
+    type: string
     sql: ${TABLE}."PAYROLL_PACKAGE_ID" ;;
   }
 
@@ -121,7 +121,7 @@ view: fact_payslips {
   }
 
   dimension: rejected_by_user_id {
-    type: number
+    type: string
     sql: ${TABLE}."REJECTED_BY_USER_ID" ;;
   }
 
@@ -166,7 +166,7 @@ view: fact_payslips {
   }
 
   dimension: uploader_user_id {
-    type: number
+    type: string
     sql: ${TABLE}."UPLOADER_USER_ID" ;;
   }
 
@@ -187,28 +187,35 @@ view: fact_payslips {
   }
 
   dimension: published_by {
-    type: number
+    type: string
     sql: ${TABLE}."PUBLISHED_BY" ;;
   }
 
   dimension: global_payroll_details_id {
-    type: number
+    type: string
     sql: ${TABLE}."GLOBAL_PAYROLL_DETAILS_ID" ;;
   }
 
   dimension: global_payroll_contract_id {
-    type: number
+    type: string
     sql: ${TABLE}."GLOBAL_PAYROLL_CONTRACT_ID" ;;
   }
 
   dimension: peo_contract_id {
-    type: number
+    type: string
     sql: ${TABLE}."PEO_CONTRACT_ID" ;;
   }
 
   dimension: hris_contract_id {
-    type: number
+    type: string
     sql: ${TABLE}."HRIS_CONTRACT_ID" ;;
+  }
+
+  dimension: contract_id {
+    label: "Contract ID"
+    type: string
+    description: "ID of contracts. It is a coalesce of eor contract id, peo contract id, gp contract id and hris contract"
+    sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
   dimension: payslip_publishing_status {
@@ -282,6 +289,20 @@ view: fact_payslips {
     type: yesno
     description: "Identifies whether the integration of payslips between payroll platforms was done via API"
     sql: ${TABLE}."IS_API_INTEGRATION" ;;
+  }
+
+  dimension: is_missing_contract_id {
+    label: "Is Missing Contract ID"
+    type: yesno
+    description: "Identifies whether the payslip contract ID is missing in data source"
+    sql: ${TABLE}."IS_MISSING_CONTRACT_ID" ;;
+  }
+
+  dimension: is_deleted_contract_id {
+    label: "IS Deleted Contract ID"
+    type: yesno
+    description: "Identifies whether the payslip contract ID is a deleted contract in contracts tables. If yes it means the contract ID should you need to carefully evaluate whether the contract should be considered in the payslip metrics"
+    sql: ${TABLE}."IS_DELETED_CONTRACT_ID" ;;
   }
 
   dimension: count_approver {

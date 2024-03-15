@@ -119,7 +119,7 @@ tms_reconciliations_invoices as (
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
-        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc)[0]::string as provider,
+        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string as provider,
         sum(rec_inv.transaction_amount) as net_tms_cashin,
         sum(rec_inv.transaction_usd_amount) as net_tms_cashin_usd,
         sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_amount, 0)) as tms_cashin,
@@ -128,10 +128,11 @@ tms_reconciliations_invoices as (
         sum(iff(rec_inv.direction = 'OUTGOING', rec_inv.transaction_usd_amount, 0)) as tms_cashout_usd,
         sum(rec_inv.transactions_fees) as tms_fees,
         sum(rec_inv.invoice_payment_amount) as invoice_payment_amount,
-        array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
+        array_agg(rec_inv.financial_account_id) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string
+            as financial_account_id,
         count(distinct rec_inv.financial_account_id) as count_financial_accounts,
         sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
-        count(distinct treasury_account.currency_code) as count_currency,
+        count(distinct rec_inv.transaction_currency) as count_currency,
         avg(i.net_payment_amount) as net_payment_amount,
         avg(i.net_payment_amount_usd) as net_payment_amount_usd
 
@@ -154,7 +155,7 @@ tms_reconciliations_invoices as (
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
-        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc)[0]::string as provider,
+        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string as provider,
         sum(rec_inv.transaction_usd_amount) as net_tms_cashin,
         sum(rec_inv.transaction_usd_amount) as net_tms_cashin_usd,
         sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_usd_amount, 0)) as tms_cashin,
@@ -163,10 +164,11 @@ tms_reconciliations_invoices as (
         sum(iff(rec_inv.direction = 'OUTGOING', rec_inv.transaction_usd_amount, 0)) as tms_cashout_usd,
         sum(rec_inv.transactions_fees_usd) as tms_fees,
         sum(iff(rec_inv.direction = 'INCOMING', rec_inv.invoice_payment_amount_usd, 0)) as invoice_payment_amount,
-        array_agg(distinct rec_inv.financial_account_id)[0] as financial_account_id,
+        array_agg(rec_inv.financial_account_id) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string
+            as financial_account_id,
         count(distinct rec_inv.financial_account_id) as count_financial_accounts,
         sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
-        count(distinct treasury_account.currency_code) as count_currency,
+        count(distinct rec_inv.transaction_currency) as count_currency,
         avg(i.net_payment_amount_usd) as net_payment_amount,
         avg(i.net_payment_amount_usd) as net_payment_amount_usd
 
@@ -175,7 +177,6 @@ tms_reconciliations_invoices as (
             on rec_inv.financial_account_id = treasury_account.financial_account_id
         left join fact_invoices as i
             on rec_inv.invoice_id = i.invoice_id
-
     group by all
     having count_currency > 1
 ),
@@ -186,14 +187,10 @@ reconciliation_invoices_agg as (
         count(distinct reconciliation_id) as total_reconciliations,
         count(distinct reconciliation_id) > 1 as has_invoice_more_than_1_reconciliation,
         count(distinct deel_platform_type) as count_deel_platform_type,
-        array_agg(distinct reconciliation_id) as array_reconciliation_id,
-        array_size(array_reconciliation_id) as array_size_reconciliation_id,
-        array_reconciliation_id[0] as reconciliation_id,
-        array_agg(distinct netsuite_journal_entry_id) as array_netsuite_journal_entry_id,
-        array_netsuite_journal_entry_id[0] as netsuite_journal_entry_id,
-        array_agg(distinct financial_transaction_id) as array_financial_transaction_id,
-        array_financial_transaction_id[0] as financial_transaction_id,
-        max(reconciled_at) as reconciled_at
+        array_agg(reconciliation_id) within group (order by direction asc, reconciled_at desc)[0]::string as reconciliation_id,
+        array_agg(netsuite_journal_entry_id) within group (order by direction asc, reconciled_at desc)[0]::string as netsuite_journal_entry_id,
+        array_agg(financial_transaction_id) within group (order by direction asc, reconciled_at desc)[0]::string as financial_transaction_id,
+        array_agg(reconciled_at) within group (order by direction asc, reconciled_at desc)[0]::string as reconciled_at
 
     from {{ ref('int_reconciliation_invoices') }}
     where invoice_id is not null
@@ -270,6 +267,12 @@ child_invoice_total_amount as (
     group by 1
 ),
 
+paygroup_organization as (
+    select distinct organization_id
+    from {{ ref('fact_admin_tags') }}
+    where tag_name = 'pay group customer'
+),
+
 final as (
     select
         -- IDs
@@ -303,11 +306,22 @@ final as (
                 then 'one invoice many transactions - multiple currencies'
             when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'many invoices one transaction'
+            when
+                t.deel_platform_type = 'InvoicePaymentTransaction'
+                and t.total_reconciliations > 1
+                and t.count_financial_accounts > 1
+                and t.count_currency = 1
+                then 'one invoice many transactions - same currency multiple accounts'
             when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts > 1 and t.count_currency > 1
                 then 'many invoices many transaction - multiple currencies'
             when t.financial_account_id is null
                 then 'not paired tms transaction'
         end as client_payment_invoice_type,
+        case
+            when i.organization_id in (5230, 72564, 3536) then 'deel_internal'
+            when pg.organization_id is not null then 'pay_group'
+            else 'deel_external'
+        end as deel_organization_type,
         -- Numerics
         coalesce(
             t.net_tms_cashin_usd / nullif(t.net_tms_cashin, 0),
@@ -373,9 +387,7 @@ final as (
         case
             when
                 (
-                    client_payment_invoice_type in (
-                        'one invoice many transactions - multiple currencies', 'many invoices many transaction - multiple currencies'
-                    )
+                    t.count_currency > 1
                     or iff(a.currency_code = i.payment_currency, true, false) = false
                 )
                 and a.currency_code is not null --iff is not paired, calculate the cost reconciliation in LC
@@ -405,7 +417,6 @@ final as (
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         iff(i.is_parent_invoice = true, coalesce(abs(ci.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
             as is_parent_child_amount_consistent,
-        coalesce(i.organization_id in (5230, 72564, 3536), false) as is_deel_internal,
         -- Timestamps
         i.issued_at,
         i.paid_at,
@@ -424,6 +435,8 @@ final as (
             on i.invoice_id = ci.invoice_id
         left join fx_shield_revenue_usd as sr
             on i.invoice_id = sr.internal_msa_parent_invoice_id
+        left join paygroup_organization as pg
+            on i.organization_id = pg.organization_id
 
     where
         i.payment_method not in ('internal', 'client_balance')
@@ -474,6 +487,7 @@ select
         when fintech_cost_reconciliation_usd <= -50 then '4.2 overpaid_50_1000'
         when fintech_cost_reconciliation_usd <= -2 then '4.1 overpaid_2_50'
     end as fintech_invoice_payment_sub_status,
+    deel_organization_type,
     -- Numerics
     amount,
     amount_usd,
@@ -531,7 +545,6 @@ select
     is_paired_tms_transaction,
     is_currency_consistent,
     is_parent_child_amount_consistent,
-    is_deel_internal,
     -- Timestamps
     issued_at,
     paid_at,

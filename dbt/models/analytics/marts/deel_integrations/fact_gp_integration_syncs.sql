@@ -12,7 +12,9 @@ with gp_syncs as (
 
     select *
     from {{ ref('fact_integration_syncs') }}
-    where is_gp_resource = true
+    where
+        is_gp_resource = true
+        and external_employee_id is not null
     qualify
         row_number() over (partition by external_employee_id, sync_created_at::date order by sync_created_at desc) = 1
 ),
@@ -55,25 +57,49 @@ processed_syncs as (
             when sync_status = 'sync_failed' and next_sync_status = 'sync_failed' then true
             when sync_status = 'sync_failed' and next_sync_status = 'sync_completed'
                 then
-                    -- if sync_completed time is > 1 day after sync_failed time, it is outstanding 
+                    -- if sync_completed time is > 1 day after sync_failed time, it is outstanding
                     case when next_sync_created_at > sync_created_at + interval '1 day' then true else false end  -- noqa: ST02
             when sync_status = 'sync_completed' then false
             when sync_status = 'sync_failed' then true
             else false
         end as is_outstanding,
-        iff(sync_status = 'sync_failed' and next_sync_status = 'sync_completed', true, false) as is_resolved,
-        iff(is_resolved = true and next_sync_created_at <= sync_created_at + interval '1 day', true, false) as is_resolved_next_date,
+
+        iff(
+            sync_status = 'sync_failed' and next_sync_status = 'sync_completed' and next_sync_created_at <= sync_created_at + interval '1 day',
+            true,
+            false
+        ) as is_resolved_next_date,
+
         iff(last_sync_status = 'sync_failed' and row_num = 1, true, false) as is_now_outstanding,
 
         -- finding the first failed sync within a group of sync failures
         case when sync_status = 'sync_failed' then min(sync_created_at) over (partition by external_employee_id, error_group) end
             as sync_group_first_failed_at,
 
-        iff(sync_status = 'sync_failed' and next_sync_status = 'sync_completed', next_sync_created_at, null) as resolved_at,
-        datediff(day, sync_group_first_failed_at, resolved_at) as number_of_days_to_resolve,
+        iff(sync_status = 'sync_failed' and next_sync_status = 'sync_completed', next_sync_created_at, null) as last_item_in_sync_group_resolved_at,
+
+        case
+            when sync_status = 'sync_failed' then max(last_item_in_sync_group_resolved_at) over (partition by external_employee_id, error_group)
+        end as sync_group_resolved_at,
+
+        iff(sync_group_resolved_at is not null, true, false) as is_resolved,
+
+        datediff(day, sync_group_first_failed_at, sync_group_resolved_at) as number_of_days_to_resolve,
 
         -- last day ignored when finding the datediff as the next day's row can get a different status
-        iff(is_now_outstanding, datediff(day, sync_group_first_failed_at, current_date - 1), null) as number_of_days_still_outstanding
+        iff(is_now_outstanding, datediff(day, sync_group_first_failed_at, current_date - 1), null) as number_of_days_still_outstanding,
+
+        case
+            when sync_status = 'sync_failed' then
+                rank() over (partition by external_employee_id, error_group order by sync_created_at)
+        end as rank_error_group,
+
+        case
+            when sync_status = 'sync_failed' then
+                rank() over (partition by external_employee_id, error_group order by sync_created_at desc)
+        end as desc_rank_error_group,
+
+        iff(desc_rank_error_group = 1, true, false) as is_last_in_error_group
 
     from sync_errors
 
@@ -100,6 +126,7 @@ final as (
         -- Numerics
         number_of_days_to_resolve,
         number_of_days_still_outstanding,
+        rank_error_group,
 
         -- Booleans
         is_synced,
@@ -108,11 +135,12 @@ final as (
         is_resolved,
         is_resolved_next_date,
         is_deleted,
+        is_last_in_error_group,
 
         -- Timestamps
         sync_created_at,
         sync_group_first_failed_at,
-        resolved_at
+        sync_group_resolved_at as resolved_at
 
     from processed_syncs
 

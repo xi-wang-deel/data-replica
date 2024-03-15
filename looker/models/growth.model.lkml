@@ -213,7 +213,7 @@ explore: salesforce_opportunities {
   }
 
   join: horseman_subregion_sqo_targets {
-    view_label: "Horseman Subregion SQO Targets"
+    view_label: "Salesforce Opportunities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${horseman_subregion_sqo_targets.region} = ${dim_country.deel_region}

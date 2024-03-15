@@ -64,6 +64,7 @@ final as (
         -- Numbers
         cta.days_past_due_date,
         cta.age,
+        iff(cta.closed_date > cta.created_date, datediff(day, cta.created_date, cta.closed_date), 0) as days_to_close, --if close date is earlier than created date, define days to close = 0
 
         -- Booleans
         cta.is_created,
@@ -71,6 +72,7 @@ final as (
         cta.is_due,
         cta.is_overdue,
         cta.is_closed,
+        date_trunc(month, cta.created_date) = date_trunc(month, cta.closed_date) as is_same_month_created_closed,
 
         -- Dates
         cta.created_date,

@@ -27,6 +27,18 @@
     'gp_payroll_entity_setup_fee', 'gp_payroll_funding_fee', 'gp_payroll_funding_fee')
     %}
 
+{% set all_gp_types = (
+    'gp_payroll_entity_setup_fee', 'gp_payroll_funding_fee', 'gp_payroll_funding_fee', 'gp_offcycle_modifications_or_rerun_fee', 'gp_global_rerun_of_payroll_reports',
+    'gp_new_reports_and_modifications', 'gp_payroll_onboarding_fee', 'gp_payroll_offboarding_fee', 'gp_payroll_connect_fee',
+    'gp_add_on_fee', 'gp_meal_vouchers',
+    'gp_work_visas', 'gp_advance_payments','gp_electronic_safe_payslips',
+    'gp_bank_accounts_opened', 'gp_china_declarations',
+    'gp_non_automated_lodgements', 'gp_employee_agreements',
+    'gp_new_branch_creation_assistances', 'gp_exceptional_matters_hours',
+    'gp_legal_control_assistance_hours', 'gp_medical_visits', 'gp_payroll_employee_fee', 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_entity_setup_fee', 'gp_yearly_closing_fee', 'gp_parallel_run_fee')
+    %}
+
+
 -- 36 (Platform fee) + 45
 with conversion as (
     select
@@ -53,22 +65,13 @@ hourly_report as (
             when hr.type in {{ gp_new_reports }} then 'gp_new_reports_fee'
             -- rev stream id 78 add ons fee
             when hr.type in {{ gp_add_ons }} then 'gp_add_ons'
-            --rev stream id 36 platform fee
-            when hr.type = 'gp_payroll_employee_fee' then 'gp_platform_fee'
-            -- rev stream id 51 setup fee
-            when hr.type = 'gp_payroll_entity_setup_fee' then 'gp_setup_fee'
-            -- rev stream 46 funding fee
-            when hr.type = 'gp_payroll_funding_fee' then 'gp_funding_fee'
-            --rev stream 79 yearly closing fee
-            when hr.type = 'gp_yearly_closing_fee' then 'gp_yearly_closing_fee'
-            --rev stream 80 gp parallel fee
-            when hr.type = 'gp_parallel_run_fee' then 'gp_parallel_run_fee'
+            else hr.type
         end as gp_fee_type,
         hr.total as gp_fee
 
     from {{ ref('stg_deel_public__hourly_report') }} as hr
     where
-        gp_fee_type is not null
+        hr.type in {{ all_gp_types }}
 
 ),
 

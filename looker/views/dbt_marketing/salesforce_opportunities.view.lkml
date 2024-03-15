@@ -206,6 +206,7 @@ view: salesforce_opportunities {
 
   dimension: opportunity_id {
     group_label: "IDs"
+    primary_key: yes
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
     link: {
@@ -241,6 +242,12 @@ view: salesforce_opportunities {
     label: "# Days Since Last Stage Change"
     description: "Number of days the opportunity has been in the current stage"
     sql: ${TABLE}."NUM_DAYS_SINCE_LAST_STAGE_CHANGE" ;;
+  }
+
+  dimension: opportunity_lead_source_category {
+    group_label: "Source / Category"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_LEAD_SOURCE_CATEGORY" ;;
   }
 
   dimension: opportunity_lead_source {

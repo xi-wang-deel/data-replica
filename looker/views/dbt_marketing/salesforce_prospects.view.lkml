@@ -253,6 +253,21 @@ view: salesforce_prospects {
     sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: sales_ready {
+    view_label: "Milestones"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SALES_READY_DATE" ;;
+  }
+
   dimension_group: sales_working {
     view_label: "Milestones"
     type: time
@@ -376,6 +391,12 @@ view: salesforce_prospects {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) )  ;;
   }
 
+  dimension: mtd_srl_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."SALES_READY_DATE" AS TIMESTAMP_NTZ) )  ;;
+  }
+
   dimension: mtd_swl_flag  {
     type: yesno
     hidden: yes
@@ -460,6 +481,27 @@ view: salesforce_prospects {
     filters: [
       marketing_qualified_date: "-NULL",
       mtd_mql_flag: "yes"
+    ]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_sales_ready {
+    type: count
+    label: "# SRL"
+    description: "Number of prospects that are qualified to be sales ready, based on lead scoring"
+    filters: [
+      sales_ready_date: "-NULL"
+    ]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_sales_ready_mtd {
+    type: count
+    label: "# SRL MtD"
+    description: "Number of prospects that are qualified to be sales ready, based on lead scoring, month to date"
+    filters: [
+      sales_ready_date: "-NULL",
+      mtd_srl_flag: "yes"
     ]
     drill_fields: [drill_set*]
   }

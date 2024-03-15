@@ -112,6 +112,7 @@ final as (
         assessment_applications.visa_application_id,
         assessment_applications.applicant_id,
         assessment_applications.agent_id,
+        agent_p.profile_id as agent_profile_id,
         assessment_applications.assess_created_at,
         eor_contracts.eor_contract_id,
         public_contracts.contract_id,
@@ -148,6 +149,10 @@ final as (
             on public_contracts.contract_id = eor_contracts.contract_id
         left join timestamp_cte as timestamps
             on assessment_applications.id = timestamps.ticket_id
+        left join {{ ref('stg_deel_mobility__agents') }} as agent
+            on agent.agent_id = assessment_applications.agent_id
+        left join {{ ref('stg_deel_mobility__profiles') }} as agent_p
+            on agent_p.id = agent.profile_id
 )
 
 select * from final

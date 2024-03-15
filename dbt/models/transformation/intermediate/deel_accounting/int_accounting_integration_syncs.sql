@@ -62,6 +62,7 @@ xero_syncs as (
         sync_updated_at as sync_created_at  -- data gets updated in this table, hence taking sync_updated_at
 
     from {{ ref('int_xero_syncs') }}
+    where sync_status != 'sync_ignored'  -- exclude ignored syncs, only 42 rows
 
 ),
 

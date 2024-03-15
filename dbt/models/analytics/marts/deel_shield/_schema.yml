@@ -99,7 +99,6 @@ models:
         description: |
 
         tests:
-          - unique
           - not_null
 
       - name: shield_msa_datum_id

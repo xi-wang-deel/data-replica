@@ -33,6 +33,11 @@ with final as (
         sla_time_seconds,
         sla_time_seconds_historic,
         high_priority,
+        time_to_last_reopened_seconds,
+
+        -- Booleans
+        is_breached_sla,
+        is_reopened,
 
         -- Dates
 
@@ -46,9 +51,7 @@ with final as (
         assigned_at,
         escalated_at,
         first_status_change_at,
-
-        -- Booleans
-        is_breached_sla
+        last_reopened_at
 
         -- Semi-structured data
     from {{ ref('int_ops_workbench_tasks') }}

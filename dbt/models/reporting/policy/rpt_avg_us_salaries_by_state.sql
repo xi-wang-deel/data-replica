@@ -172,5 +172,5 @@ final as (
 select *
 from final
 {% if is_incremental() %}
-    where date_trunc(day, inserted_at) > (select distinct date_trunc(day, inserted_at) from {{ this }} where inserted_at is not null)
+    where date_trunc(day, inserted_at) > (select max(date_trunc(day, inserted_at)) from {{ this }} where inserted_at is not null)
 {% endif %}

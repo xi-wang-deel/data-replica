@@ -10,8 +10,8 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['issues.issue_id' , 'spr_h.sprint_id', 'changelog.field_name',
-            'changelog.field_value_updated' , 'changelog.field_updated_at']) }} as jira_issues_changelog_id,
+        {{ dbt_utils.generate_surrogate_key(['issues.issue_id', 'changelog.field_name',
+            'changelog.field_value_updated', 'changelog.field_updated_at']) }} as jira_issues_changelog_id,
         issues.issue_id,
         spr_h.sprint_id,
         changelog.field_name,
@@ -21,7 +21,10 @@ with final as (
         changelog.status_update,
         changelog.update_is_active,
         changelog.user_name as field_changed_by,
-        coalesce(changelog.field_updated_at between spr_h.sprint_start_date and spr_h.sprint_end_date, false) as was_change_in_sprint,
+        coalesce(
+            cast(changelog.field_updated_at as date) between cast(spr_h.sprint_start_date as date) and cast(spr_h.sprint_end_date as date), false
+        )
+            as was_change_in_sprint,
         changelog.field_updated_at
     from
         {{ ref('int_jira_deel__issues') }} as issues

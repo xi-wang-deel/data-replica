@@ -46,7 +46,7 @@ Flag whether the month is the first active month for the integration.
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID**: C05BE04PLTF  
 **Dev Owner**: Integrations  
-**Model description**: This table returns sync events of Accounting and HRIS integrations. One row per sync event.
+**Model description**: This table returns sync events of integrations. One row per sync event.
 {% enddocs %}
 
 {% docs fact_integration_syncs__sync_id %}
@@ -86,17 +86,25 @@ Flag whether the sync error has been resolved.
 Flag whether the sync error has been resolved within the next day after a failure.
 {% enddocs %}
 
+{% docs fact_gp_integration_syncs__is_last_in_error_group %}
+Flag whether the sync error is the last in its error group.
+{% enddocs %}
+
+{% docs fact_gp_integration_syncs__rank_error_group %}
+The Nth number of error in an error group.
+{% enddocs %}
+
 {% docs fact_gp_integration_syncs__sync_group_first_failed_at %}
 Timestamp when the first sync failed for the group sync failures.
 Sync group refers to a group of consecutive failures.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__resolved_at %}
-Timestamp when the sync error was resolved.
+Timestamp when the sync error group was resolved.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__number_of_days_to_resolve %}
-Number of days it took to resolve the sync error from the time it first occurred.
+Number of days it took to resolve a group of sync error from the time it first occurred.
 {% enddocs %}
 
 {% docs fact_gp_integration_syncs__number_of_days_still_outstanding %}
@@ -124,4 +132,15 @@ Flag whether integration was synced an invoice within first week since it was cr
 
 {% docs tmp_fact_integrations__integration_details %}
 Details of the integration in json, storing data for audit purposes.
+{% enddocs %}
+
+# fact_integration_monthly_activity
+
+{% docs fact_integration_monthly_activity %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Integrations  
+**Model description**: This table returns active months of integrations, with one row per integration per month.  
+For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).  
+Active months span from when the integration was first activated until it is deleted or the current month.
 {% enddocs %}

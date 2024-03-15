@@ -1391,6 +1391,14 @@ explore: fact_invoices {
     sql_on: ${fact_invoices.contractor_profile_id} = ${child_contractor.profile_id} ;;
   }
 
+  join: child_contractor_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Child Contractor Country"
+    sql_on: ${child_contractor.country} = ${child_contractor_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+
   join: automation_rules {
     from: dim_automation_rule
     type: left_outer
