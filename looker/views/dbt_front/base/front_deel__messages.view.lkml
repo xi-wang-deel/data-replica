@@ -34,8 +34,8 @@ view: front_deel__messages {
 #{
 
   dimension: message_id {
-    type: string
     primary_key: yes
+    type: string
     sql: ${TABLE}.message_id ;;
     description: "Message Table Unique Identifier"
   }
@@ -50,6 +50,18 @@ view: front_deel__messages {
     type: string
     sql: ${TABLE}.author_id ;;
     description: "Author/User Table Unique Identifier"
+  }
+
+  dimension: portal_message_id {
+    type: string
+    sql: ${TABLE}.portal_message_id ;;
+    description: "Unique Message Identifier that is displayed in the Front portal"
+  }
+
+  dimension: last_assigned_teammate_id {
+    type: string
+    sql: ${TABLE}.last_assigned_teammate_id ;;
+    description: "Unique Identifier of the teammate that was last assigned to the linked conversation."
   }
 
   dimension: message_type {
@@ -76,6 +88,12 @@ view: front_deel__messages {
     description: "Number of attachments added to the message"
   }
 
+  dimension: handle_time_secs {
+    type: string
+    sql: ${TABLE}.handle_time_secs ;;
+    description: "For outbound messages, the number of seconds between starting a draft message and sending the message"
+  }
+
   dimension: first_message_in_conversation {
     type: yesno
     sql: ${TABLE}.first_message_in_conversation ;;
@@ -92,6 +110,12 @@ view: front_deel__messages {
     type: yesno
     sql: ${TABLE}.first_inbound_message_in_conversation ;;
     description: "Boolean to indicate if the message was the first inbound message in a conversation (ie. either initiating the conversation or the first inbound reply)"
+  }
+
+  dimension: follow_up_message_without_response {
+    type: yesno
+    sql: ${TABLE}.follow_up_message_without_response ;;
+    description: "Boolean: True if the message is the same direction as the previous message, False if not."
   }
 
   dimension_group: message_created_at {
@@ -137,6 +161,21 @@ view: front_deel__messages {
     ]
     sql: ${TABLE}.previous_incoming_message_at ;;
     description: "For outgoing messages, the timestamp of the previous incoming message"
+  }
+
+  dimension_group: last_assigned_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_assigned_at ;;
+    description: "For outbound messages: the timestamp when the linked conversation was last assigned to a teammate."
   }
 
 #}

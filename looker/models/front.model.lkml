@@ -21,7 +21,7 @@ explore: front_deel__messages {
     relationship: many_to_one
   }
   join: front_deel__teammates {
-    view_label: "Front Team Members"
+    view_label: "Message Author Team Member"
     type: left_outer
     sql_on: ${front_deel__teammates.teammate_id} = ${front_deel__messages.author_id} ;;
     relationship: many_to_one

@@ -34,8 +34,8 @@ view: front_deel__conversations {
 #{
 
   dimension: conversation_id {
-    type: string
     primary_key: yes
+    type: string
     sql: ${TABLE}.conversation_id ;;
     description: "Conversation Table Unique Identifier"
   }
@@ -44,6 +44,12 @@ view: front_deel__conversations {
     type: string
     sql: ${TABLE}.teammate_id ;;
     description: "Teammate Table Unique Identifier"
+  }
+
+  dimension: most_frequent_message_author_id {
+    type: string
+    sql: ${TABLE}.most_frequent_message_author_id ;;
+    description: "Unique Identifier of the teammate who sent the most messages in the conversation."
   }
 
   dimension: conversation_recipient {
@@ -118,6 +124,42 @@ view: front_deel__conversations {
     description: "Number of outbound messages from the conversation."
   }
 
+  dimension: sla_warning_tag_count {
+    type: number
+    sql: ${TABLE}.sla_warning_tag_count ;;
+    description: "Number of times the 'SLA Warning' tag has been applied to the conversation"
+  }
+
+  dimension: sla_breach_tag_count {
+    type: number
+    sql: ${TABLE}.sla_breach_tag_count ;;
+    description: "Number of times the 'SLA Breach' tag has been applied to the conversation"
+  }
+
+  dimension: sla_applies_tag_count {
+    type: number
+    sql: ${TABLE}.sla_applies_tag_count ;;
+    description: "Number of times the 'SLA Applies' tag has been applied to the conversation"
+  }
+
+  dimension: has_sla_breach_tag {
+    type: yesno
+    sql: ${TABLE}.has_sla_breach_tag ;;
+    description: "Boolean: True if the conversation has had an 'SLA Breach' tag added, False if not"
+  }
+
+  dimension: has_sla_warning_tag {
+    type: yesno
+    sql: ${TABLE}.has_sla_warning_tag ;;
+    description: "Boolean: True if the conversation has had an 'SLA Warning' tag added, False if not"
+  }
+
+  dimension: has_sla_applies_tag {
+    type: yesno
+    sql: ${TABLE}.has_sla_applies_tag ;;
+    description: "Boolean: True if the conversation has had an 'SLA Applies' tag added, False if not"
+  }
+
   dimension_group: conversation_created_at {
     type: time
     timeframes: [
@@ -146,6 +188,36 @@ view: front_deel__conversations {
     ]
     sql: ${TABLE}.last_message_in_conversation_created_at ;;
     description: "Timestamp that the last message in the conversation was sent"
+  }
+
+  dimension_group: first_sla_breach_tag_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_sla_breach_tag_at ;;
+    description: "Timestamp that the conversation first had an 'SLA Breach' tag added"
+  }
+
+  dimension_group: first_sla_warning_tag_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_sla_warning_tag_at ;;
+    description: "Timestamp that the conversation first had an 'SLA Warning' tag added"
   }
 
 #}
