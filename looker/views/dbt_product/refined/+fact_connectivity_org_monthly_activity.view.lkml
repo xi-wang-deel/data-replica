@@ -43,6 +43,69 @@ view: +fact_connectivity_org_monthly_activity {
 #########################
 
 #{
+  dimension: has_adopted_calendar {
+     type: yesno
+     sql: contains(${product_category},"calendar") ;;
+     group_label: "product category flags"
+     description: "yes if organization has adopted calendar as product category"
+ }
+
+  dimension: has_adopted_ats {
+    type: yesno
+    sql: contains(${product_category},'ats') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted ats as product category"
+  }
+
+  dimension: has_adopted_company_communications {
+    type: yesno
+    sql: contains(${product_category},'company_communications') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted company communications as product category"
+  }
+
+  dimension: has_adopted_accounting {
+    type: yesno
+    sql: contains(${product_category},'accounting') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted accounting as product category"
+  }
+
+  dimension: has_adopted_sso {
+    type: yesno
+    sql: contains(${product_category},'sso') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted sso as product category"
+  }
+
+  dimension: has_adopted_hris {
+    type: yesno
+    sql: contains(${product_category},'hris') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted hris as product category"
+  }
+
+  dimension: has_adopted_expense_management {
+    type: yesno
+    sql: contains(${product_category},'expense_management') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted expense management as product category"
+  }
+
+  dimension: has_adopted_equity {
+    type: yesno
+    sql: contains(${product_category},'equity') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted equity as product category"
+  }
+
+  dimension: has_adopted_api {
+    type: yesno
+    sql: contains(${product_category},'api') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted api as product category"
+  }
+
 #}
 
 #################
@@ -55,6 +118,94 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${organization_id} ;;
     drill_fields: [detail*]
     description: "Count unique organizations."
+  }
+
+  measure: count_calendar_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_calendar: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted calendar as product category."
+  }
+
+  measure: count_ats_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_ats: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted ats as product category."
+  }
+
+  measure: count_company_communications_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_company_communications: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted company communications as product category."
+  }
+
+  measure: count_accounting_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_accounting: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted accounting as product category."
+  }
+
+  measure: count_sso_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_sso: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted sso as product category."
+  }
+
+  measure: count_hris_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_hris: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted hris as product category."
+  }
+
+  measure: count_expense_management_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_expense_management: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted expense management as product category."
+  }
+
+  measure: count_equity_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_equity: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted equity as product category."
+  }
+
+  measure: count_api_adopted_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_adopted_api: "yes"]
+    drill_fields: [detail*]
+    group_label: "product category organization count"
+    description: "Count organizations that have adopted api as product category."
+  }
+
+  dimension: has_adopted_api {
+    type: yesno
+    sql: contains(${product_category},'api') ;;
+    group_label: "product category flags"
+    description: "yes if organization has adopted api as product category"
   }
 
 

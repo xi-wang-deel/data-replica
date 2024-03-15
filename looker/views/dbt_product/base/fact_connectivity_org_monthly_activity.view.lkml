@@ -90,7 +90,9 @@ view: fact_connectivity_org_monthly_activity {
     sql: ${TABLE}.activity_month ;;
     timeframes: [
       raw,
-      month
+      month,
+      quarter,
+      year
     ]
     description: "The month of activity."
   }
