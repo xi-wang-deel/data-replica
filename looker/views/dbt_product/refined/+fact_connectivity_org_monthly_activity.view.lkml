@@ -120,6 +120,30 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Count unique organizations."
   }
 
+  measure: count_organizations_adopted_deel_built_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_active_deel_integration: "yes"]
+    drill_fields: [detail*]
+    description: "Count unique organizations adopted with deel built integrations"
+  }
+
+  measure: count_organizations_adopted_partner_built_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_active_partner_integration: "yes"]
+    drill_fields: [detail*]
+    description: "Count unique organizations adopted with partner built integrations"
+  }
+
+  measure: count_organizations_adopted_api_integrations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_active_api_usage: "yes"]
+    drill_fields: [detail*]
+    description: "Count unique organizations adopted with api"
+  }
+
   measure: count_calendar_adopted_organizations {
     type: count_distinct
     sql: ${organization_id} ;;
