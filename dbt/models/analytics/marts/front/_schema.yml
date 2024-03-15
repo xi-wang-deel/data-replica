@@ -15,10 +15,10 @@ models:
         - name: teammate_id
           description: |
             {{ doc("stg_front_deel_teammate__teammate_id") }}
-
           tests:
             - not_null
             - unique
+
         - name: teammate_email
           description: |
             {{ doc("stg_front_deel_teammate__teammate_email") }}
@@ -69,6 +69,10 @@ models:
           description: |
             {{ doc("stg_front_deel_conversation__teammate_id") }}
 
+        - name: most_frequent_message_author_id
+          description: |
+            {{ doc("front_conversations__most_frequent_message_author_id") }}
+
         - name: conversation_recipient
           description: |
             {{ doc("stg_front_deel_conversation__conversation_recipient") }}
@@ -113,6 +117,30 @@ models:
           description: |
             {{ doc("front_conversations__outbound_message_count") }}
 
+        - name: sla_breach_tag_count
+          description: |
+            {{ doc("front_conversations__sla_breach_tag_count") }}
+
+        - name: sla_warning_tag_count
+          description: |
+            {{ doc("front_conversations__sla_warning_tag_count") }}
+
+        - name: sla_applies_tag_count
+          description: |
+            {{ doc("front_conversations__sla_applies_tag_count") }}
+
+        - name: has_sla_breach_tag
+          description: |
+            {{ doc("front_conversations__has_sla_breach_tag") }}
+
+        - name: has_sla_warning_tag
+          description: |
+            {{ doc("front_conversations__has_sla_warning_tag") }}
+
+        - name: has_sla_applies_tag
+          description: |
+            {{ doc("front_conversations__has_sla_applies_tag") }}
+
         - name: conversation_initiation_direction
           description: |
             {{ doc("front_conversations__conversation_initiation_direction") }}
@@ -120,6 +148,14 @@ models:
         - name: last_message_direction
           description: |
             {{ doc("front_conversations__last_message_direction") }}
+
+        - name: first_sla_breach_tag_at
+          description: |
+            {{ doc("front_conversations__first_sla_breach_tag_at") }}
+
+        - name: first_sla_warning_tag_at
+          description: |
+            {{ doc("front_conversations__first_sla_warning_tag_at") }}
 
         - name: last_message_in_conversation_created_at
           description: |
@@ -133,7 +169,7 @@ models:
   
         DEV Owner: N/A
   
-        Model Description: "Fact Front Messages" is on a message level.
+        Model Description: "Front Deel Messages" is on a message level.
 
       columns:
         - name: message_id
@@ -155,6 +191,14 @@ models:
           description: |
             {{ doc("stg_front_deel_message__author_id") }}
 
+        - name: last_assigned_teammate_id
+          description: |
+            {{ doc("front_messages__last_assigned_teammate_id") }}
+
+        - name: portal_message_id
+          description: |
+            {{ doc("stg_front_deel_events_export__portal_message_id") }}
+
         - name: message_type
           description: |
             {{ doc("stg_front_deel_message__message_type") }}
@@ -171,6 +215,10 @@ models:
           description: |
             {{ doc("int_front_deel_messages__attachment_count") }}
 
+        - name: handle_time_secs
+          description: |
+            {{ doc("stg_front_deel_events_export__handle_time_secs") }}
+
         - name: next_replied_at
           description: |
             {{ doc("int_front_deel_messages__next_replied_at") }}
@@ -178,6 +226,10 @@ models:
         - name: previous_incoming_message_at
           description: |
             {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+
+        - name: last_assigned_at
+          description: |
+            {{ doc("front_messages__last_assigned_at") }}
 
         - name: first_message_in_conversation
           description: |
@@ -190,3 +242,7 @@ models:
         - name: first_outbound_message_in_conversation
           description: |
             {{ doc("front_messages__first_outbound_message_in_conversation") }}
+
+        - name: follow_up_message_without_response
+          description: |
+            {{ doc("front_messages__follow_up_message_without_response") }}

@@ -22,6 +22,7 @@ with final as (
         nullif(activity_id, '') as portal_event_id,
         nullif(message_id, '') as portal_message_id,
         nullif(conversation_id, '') as portal_conversation_id,
+        {{ dbt_utils.generate_surrogate_key(['conversation_id', 'segment']) }} as conversation_segment_id,
 
         -- Strings
         nullif(type, '') as event_type,
