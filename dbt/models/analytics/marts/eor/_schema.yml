@@ -5894,6 +5894,30 @@ models:
         description: |
           {{ doc("eor_amendment_flow_items__unique_key") }}
 
+      - name: amendment_settings_id
+        description: |
+          {{ doc("eor_amendment_flow_items__amendment_settings_id") }}
+
+      - name: setting_type
+        description: |
+          {{ doc("eor_amendment_flow_items__setting_type") }}
+
+      - name: setting_country
+        description: |
+          {{ doc("eor_amendment_flow_items__setting_country") }}
+
+      - name: is_countersign_enabled
+        description: |
+          {{ doc("eor_amendment_flow_items__is_countersign_enabled") }}
+
+      - name: is_probation_removal_allowed
+        description: |
+          {{ doc("eor_amendment_flow_items__is_probation_removal_allowed") }}
+
+      - name: is_backdating_allowed
+        description: |
+          {{ doc("eor_amendment_flow_items__is_backdating_allowed") }}
+
   - name: fact_ba_benefit_enrollment_history
     description:  |
         Data Owner: Mikael Alafriz, EOR Data Team

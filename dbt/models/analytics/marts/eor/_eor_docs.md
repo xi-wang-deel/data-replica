@@ -2147,6 +2147,30 @@ New value after amendment
 Previous value before amendment
 {% enddocs %}
 
+{% docs eor_amendment_flow_items__amendment_settings_id %}
+ID corresponding to settings of the amendment item
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__setting_type %}
+Type corresponding to settings of the amendment item
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__setting_country %}
+Country corresponding to settings of the amendment item. Each item in each country as a unique setting.
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__is_countersign_enabled %}
+Item Setting indicating whether countersign is enabled.
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__is_probation_removal_allowed %}
+Item Setting indicating whether removal of probation period is allowed.
+{% enddocs %}
+
+{% docs eor_amendment_flow_items__is_backdating_allowed %}
+Item Setting indicating whether backdating is allowed.
+{% enddocs %}
+
 # EOR Redline Requests
 
 {% docs eor_redline_requests__redline_request_status_on_admin_platform %}
