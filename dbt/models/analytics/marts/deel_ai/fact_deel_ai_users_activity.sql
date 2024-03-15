@@ -7,7 +7,7 @@
     tags = ['daily']
 ) }}
 
--- conversation per user, org and date
+-- conversation per user, org , user_category and date
 with conversations as (
 
     select
