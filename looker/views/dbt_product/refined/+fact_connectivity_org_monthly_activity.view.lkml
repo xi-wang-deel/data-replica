@@ -46,7 +46,7 @@ view: +fact_connectivity_org_monthly_activity {
 #{
   dimension: has_active_contract {
     type: yesno
-    sql: ${TABLE}.h_total_contracts_active > 0 ;;
+    sql: ${fact_organization_activity.h_total_contracts_active} > 0 ;;
     description: "yes if organization has active contracts for the month"
   }
 
