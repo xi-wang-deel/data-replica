@@ -21,7 +21,7 @@ with final as (
         ac.trial_ends_at,
         ac.last_sync_finished_at,
         iff(ac.status in ('expired', 'uninstalled'), ac.last_sync_finished_at, null)::date as plugin_end_date,
-        coalesce(ac.status = 'active', false) as is_active,
+        coalesce(ac.status = 'GOO', false) as is_active,
         case
             when ac.status = 'GOO' then 'active'
             when ac.status = 'CLO' then 'uninstalled'
