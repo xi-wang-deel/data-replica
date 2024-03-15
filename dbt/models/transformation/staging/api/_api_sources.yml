@@ -50,3 +50,6 @@ sources:
       - name: front_events_api_data
       - name: front_messages_api_data
       - name: jira_users
+      - name: gainsight_cta_api_data
+      - name: gainsight_task_api_data
+      - name: gainsight_successplan_api_data

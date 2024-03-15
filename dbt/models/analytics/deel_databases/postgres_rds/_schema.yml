@@ -305,6 +305,9 @@ models:
       - name: sum_total_advance_outstanding_usd
         description: "Outstanding USD amount of advances on a given activity day"
 
+      - name: is_eligible_for_advance
+        description: "True if contractor is eligible for deel advance"
+
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:

@@ -56,3 +56,7 @@ True if completed or current time higher than due_at time
 {% docs int_ops_workbench_tasks__is_reopened %}
 Whether or not the task had status either closed or completed at some point and was transitioned to status escalated, in progress, on hold, or to do at some time after
 {% enddocs %}
+
+{% docs int_ops_workbench_tasks__time_to_last_reopened_seconds %}
+Seconds between when the task was last reopened and when the task was last closed or completed before that
+{% enddocs %}

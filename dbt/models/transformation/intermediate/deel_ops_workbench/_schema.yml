@@ -100,6 +100,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__high_priority") }}
 
+      - name: time_to_last_reopened_seconds
+        description: |
+          {{ doc("int_ops_workbench_tasks__time_to_last_reopened_seconds") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_at") }}

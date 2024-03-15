@@ -1,4 +1,4 @@
--- dim_master_country_teams.sql
+-- dim_prm_cfm_countries.sql
 
 {{ config(
     materialized = 'table',
@@ -8,9 +8,10 @@
     tags = ['daily']
 ) }}
 
-with master_countries as (
+with prm_cfm as (
     select *
-    from {{ ref('int_deel_master_country_teams') }}
+    from {{ ref('int_prm_cfm_countries') }}
+    where is_current_data = true
 ),
 
 final as (
@@ -22,24 +23,22 @@ final as (
         -- Strings
         country_code,
         country_name,
-        region,
-        sub_region,
         deel_work_email,
         manager_type,
         name,
 
         -- Numerics
         -- Booleans
-        is_active_now,
+        is_employee_active_now,
 
         -- Dates
-        start_date,
-        end_date,
+        employee_start_date,
+        employee_end_date,
+        ingested_date
 
         -- Timestamps
-        data_ingested_at
 
-    from master_countries
+    from prm_cfm
 )
 
 select *

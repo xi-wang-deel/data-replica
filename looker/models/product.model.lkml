@@ -320,6 +320,7 @@ explore: revenues {
   }
 }
 
+# to be depreacted below this line ----------------
 explore: integrations_usage_expense_management {
   from: fact_resources_expense
   join: dim_organization {
@@ -397,11 +398,12 @@ explore: fact_gp_integrations_sync_attempts {
   }
 }
 
+# to be depreacted above this line ----------------
 
 explore: fact_connectivity_org_monthly_activity {
   view_label: "» fact connectivity org monthly activity"
   description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
-One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."
+  One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."
 
   from: fact_connectivity_org_monthly_activity
   join: organization {
@@ -416,9 +418,10 @@ One organization can have activity on multiple Connectivity product segments e.g
     type: full_outer
     relationship: many_to_one
     sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
-    and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+      and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
   }
 }
+
 
 explore: tmp_fact_integrations {
   view_label: "» fact integrations"
@@ -461,6 +464,22 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
   }
 }
 
+explore: fact_integration_monthly_activity {
+  view_label: "» Monthly Integrations Activity"
+  description: "This table returns active months of integrations, with one row per integration per month.
+For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).
+Active months span from when the integration was first activated until it is deleted or the current month."
+
+  from: fact_integration_monthly_activity
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_integration_monthly_activity.organization_id};;
+  }
+}
+
+# to be deprecated
 explore: fact_accounting_integrations_monthly_activity {
   view_label: "» Monthly Accounting Integrations Activity"
   description: "This table returns active months of integrations per organization per month.
@@ -475,7 +494,7 @@ Active months span from when the integration was first activated until it is del
     sql_on: ${organization.id} = ${fact_accounting_integrations_monthly_activity.organization_id};;
   }
 }
-
+# to be deprecated
 explore: fact_accounting_integrations_daily_activity {
   view_label: "» Daily Accounting Integrations Activity"
   description: "This table returns active integrations per organization per day.
@@ -622,6 +641,20 @@ explore: signup_and_onboarding {
     type: left_outer
     relationship: many_to_one
     sql_on: ${profiles.last_organization_id} = ${organizations.organization_id} ;;
+  }
+
+  join: fact_gp_employments_activity {
+    view_label: "GP Employments Activity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.contractor_profile_id} = ${signup_and_onboarding.profile_id} ;;
+  }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 }
 

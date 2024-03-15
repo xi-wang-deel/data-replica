@@ -443,70 +443,66 @@ models:
         description: |
           {{ doc("stg_deel_public__payroll_packages__customer_deliverable_id") }}
 
-  - name: int_deel_master_country_teams
+  - name: int_prm_cfm_countries
     description:  |
         Data Owner: Joao Ducatti, Payroll
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None 
         
-        Countries and regions assigned to PRMs and CFMs.
-        Ingestion of this sheet,: https://docs.google.com/spreadsheets/d/1dHyK27O00j3x7PDtr4aVYgJ2gGRRvRl_IYgAek2PWvc/edit#gid=0
+        Intermediate model with historical data for countries assigned to PRMs, backup PRMs and CFMs
+        Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
 
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_deel_master_country_teams__unique_key") }}
+          {{ doc("int_prm_cfm_countries__unique_key") }}
         test:
           - not_null
           - unique
 
       - name: deel_profile_id
         description: |
-          {{ doc("int_deel_master_country_teams__deel_profile_id") }}
+          {{ doc("int_prm_cfm_countries__deel_profile_id") }}
 
       - name: country_code
         description: |
-          {{ doc("int_deel_master_country_teams__country_code") }}
+          {{ doc("int_prm_cfm_countries__country_code") }}
 
       - name: country_name
         description: |
-          {{ doc("int_deel_master_country_teams__country_name") }}
+          {{ doc("int_prm_cfm_countries__country_name") }}
 
       - name: deel_work_email
         description: |
-          {{ doc("int_deel_master_country_teams__deel_work_email") }}
+          {{ doc("int_prm_cfm_countries__deel_work_email") }}
 
-      - name: is_active_now
+      - name: is_employee_active_now
         description: |
-          {{ doc("int_deel_master_country_teams__is_active_now") }}
+          {{ doc("int_prm_cfm_countries__is_employee_active_now") }}
 
       - name: manager_type
         description: |
-          {{ doc("int_deel_master_country_teams__manager_type") }}
+          {{ doc("int_prm_cfm_countries__manager_type") }}
 
       - name: name
         description: |
-          {{ doc("int_deel_master_country_teams__name") }}
+          {{ doc("int_prm_cfm_countries__name") }}
 
-      - name: region
+      - name: employee_start_date
         description: |
-          {{ doc("int_deel_master_country_teams__region") }}
+          {{ doc("int_prm_cfm_countries__employee_start_date") }}
 
-      - name: sub_region
+      - name: employee_end_date
         description: |
-          {{ doc("int_deel_master_country_teams__sub_region") }}
+          {{ doc("int_prm_cfm_countries__employee_end_date") }}
 
-      - name: data_ingested_at
+      - name: ingested_date
         description: |
-          {{ doc("int_deel_master_country_teams__data_ingested_at") }}
+          {{ doc("int_prm_cfm_countries__ingested_date") }}
 
-      - name: end_date
+      - name: is_current_data
         description: |
-          {{ doc("int_deel_master_country_teams__end_date") }}
-
-      - name: start_date
-        description: |
-          {{ doc("int_deel_master_country_teams__start_date") }}
+          {{ doc("int_prm_cfm_countries__is_current_data") }}
 
   - name: int_g2n_reports
     description:  |

@@ -56,7 +56,7 @@ with final as (
         dependency_meta,
         dyna_metadata
 
-    from {{ source('gainsight_customer_success', 'cs_task') }}
+    from {{ ref('base_gainsight_deel__cs_task') }} -- we utilize a base file here to join to API Deletion data
     where _fivetran_deleted = false
 )
 

@@ -357,6 +357,24 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  measure: avg_total_hours_as_getting_info_from_reporter {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_getting_info_from_reporter} ;;
+    description: "Average hours on status Getting More Info from Reporter"
+    drill_fields: [gsc_details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_parked {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_parked} ;;
+    description: "Average hours on status Parked"
+    drill_fields: [gsc_details*]
+    value_format_name: duration_hours
+  }
+
   measure: avg_total_hours_processing_by_ex {
     group_label: "Hs on a Status - Avg"
     type: average
@@ -559,7 +577,7 @@ view: +dim_jira_status_duration {
   measure: median_total_hours_as_doc_check_in_progress {
     group_label: "Hs on a Status - Median"
     type: number
-    sql: ${total_hours_as_doc_check_in_progress} ;;
+    sql: median(${total_hours_as_doc_check_in_progress}) ;;
     description: "Median hours on status Doc Check in Progress"
     drill_fields: [gsc_details*]
     value_format_name: duration_hours
@@ -568,7 +586,7 @@ view: +dim_jira_status_duration {
   measure: median_total_hours_as_sent_to_vensure {
     group_label: "Hs on a Status - Median"
     type: number
-    sql: ${total_hours_as_sent_to_vensure} ;;
+    sql: median(${total_hours_as_sent_to_vensure}) ;;
     description: "Median hours on status Sent to Vensure"
     drill_fields: [gsc_details*]
     value_format_name: duration_hours
@@ -577,8 +595,26 @@ view: +dim_jira_status_duration {
   measure: median_total_hours_as_rebranding_in_progress {
     group_label: "Hs on a Status - Median"
     type: number
-    sql: ${total_hours_as_rebranding_in_progress} ;;
+    sql: median(${total_hours_as_rebranding_in_progress}) ;;
     description: "Median hours on status Rebranding in Progress"
+    drill_fields: [gsc_details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_getting_info_from_reporter {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_getting_info_from_reporter}) ;;
+    description: "Median hours on status Getting more Info from Reporter"
+    drill_fields: [gsc_details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_parked {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_parked}) ;;
+    description: "Median hours on status Parked"
     drill_fields: [gsc_details*]
     value_format_name: duration_hours
   }
@@ -586,7 +622,7 @@ view: +dim_jira_status_duration {
   measure: median_total_hours_as_resolved_on_branch {
     group_label: "Hs on a Status - Median"
     type: number
-    sql: ${total_hours_as_resolved_on_branch} ;;
+    sql: median(${total_hours_as_resolved_on_branch}) ;;
     description: "Median hours on status Resolved on Branch"
     drill_fields: [gsc_details*]
     value_format_name: duration_hours
@@ -595,7 +631,7 @@ view: +dim_jira_status_duration {
   measure: median_total_hours_as_pending_merge {
     group_label: "Hs on a Status - Median"
     type: number
-    sql: ${total_hours_as_pending_merge} ;;
+    sql: median(${total_hours_as_pending_merge}) ;;
     description: "Median hours on status Pending Merge"
     drill_fields: [gsc_details*]
     value_format_name: duration_hours

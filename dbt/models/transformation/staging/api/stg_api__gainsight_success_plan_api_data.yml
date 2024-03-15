@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_api__gainsight_success_plan_api_data
+    description:  |
+      Data Owner: CS Analytics Engineering      
+      
+      DEV Owner: N/A
+
+      This model is for staging the Deleted Success Plan data. We use a custom API connection as Fivetran does not track deletes.
+
+    columns:
+
+      - name: success_plan_id
+        description: ''
+        tests:
+          - unique
+          - not_null

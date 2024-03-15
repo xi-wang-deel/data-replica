@@ -510,6 +510,22 @@ qa_flags as (
     group by payroll_event_id
 ),
 
+pcc_prm as (
+    select
+        payroll_event_id,
+        completed_by,
+        completed_by_email,
+        completed_by_name,
+        completed_by_title,
+        task_template_id,
+        task_completed_at,
+        row_number() over (partition by payroll_event_id order by task_completed_at desc) as rank_task
+    from {{ ref('fact_pcc_tasks') }}
+    where
+        task_template_id in (6, 7, 30, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25)
+        and completed_by_email ilike '%deel.com%'
+),
+
 quality_join as (
     select distinct
         -- IDs
@@ -636,10 +652,18 @@ quality_join as (
 final as (
     select
         q.*,
-        d.driven_by
+        d.driven_by,
+        p.task_template_id,
+        p.completed_by_email,
+        p.completed_by_name,
+        p.completed_by_title
     from quality_join as q
         left join {{ ref('payroll_quality_drivers_mapping') }} as d
             on q.key_driver = d.key_driver
+        left join pcc_prm as p
+            on
+                q.payroll_event_id = p.payroll_event_id
+                and p.rank_task = 1
 )
 
 select * from final

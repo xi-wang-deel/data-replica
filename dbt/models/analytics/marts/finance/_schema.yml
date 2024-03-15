@@ -267,7 +267,11 @@ models:
 
       - name: fintech_invoice_payment_sub_status
         description: |
-          {{ doc("fintech_margin_payin__fintech_invoice_payment_sub_status") }}          
+          {{ doc("fintech_margin_payin__fintech_invoice_payment_sub_status") }}
+
+      - name: deel_organization_type
+        description: |
+          {{ doc("fintech_margin_payin__deel_organization_type") }}          
 
       - name: amount
         description: |

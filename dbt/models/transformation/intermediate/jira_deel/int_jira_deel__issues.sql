@@ -81,7 +81,10 @@
                             'customfield_14418', 'customfield_14419', 'customfield_14420', 'customfield_14421', 'customfield_14422',
                             'customfield_14423', 'customfield_14424', 'customfield_14425', 'customfield_14426', 'customfield_14428',
                             'customfield_14415', 'customfield_14427', 'customfield_13448', 'customfield_14481', 'customfield_13900',
-                            'customfield_14540', 'customfield_14541'
+                            'customfield_14540', 'customfield_14541', 'customfield_14502', 'customfield_14503', 'customfield_14504',
+                            'customfield_14505', 'customfield_14509', 'customfield_14510', 'customfield_14594', 'customfield_14595',
+                            'customfield_14596', 'customfield_14597', 'customfield_14598', 'customfield_14599', 'customfield_14600',
+                            'customfield_14601', 'customfield_14602', 'customfield_14603', 'customfield_14604'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -374,6 +377,17 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13869', active_fh.value, null)) as gtm_who_is_not_impacted,
         min(iff(active_fh.field_id = 'customfield_13867', active_fh.value, null)) as gtm_rollout_plan_details,
         min(iff(active_fh.field_id = 'customfield_13870', field_opt.field_option_name, null)) as gtm_confirm_if_any_implications_associated,
+        min(iff(active_fh.field_id = 'customfield_14594', active_fh.value, null)) as gtm_release_friendly_name,
+        min(iff(active_fh.field_id = 'customfield_14595', active_fh.value, null)) as gtm_comms_date_1,
+        min(iff(active_fh.field_id = 'customfield_14596', active_fh.value, null)) as gtm_comms_date_2,
+        min(iff(active_fh.field_id = 'customfield_14597', active_fh.value, null)) as gtm_comms_date_3,
+        min(iff(active_fh.field_id = 'customfield_14598', active_fh.value, null)) as gtm_comms_date_4,
+        min(iff(active_fh.field_id = 'customfield_14599', active_fh.value, null)) as gtm_comms_date_5,
+        min(iff(active_fh.field_id = 'customfield_14600', field_opt.field_option_name, null)) as gtm_release_require_comms_to_be_sent,
+        min(iff(active_fh.field_id = 'customfield_14601', active_fh.value, null)) as gtm_comms_notes,
+        min(iff(active_fh.field_id = 'customfield_14602', field_opt.field_option_name, null)) as gtm_release_caused_by_compliance_reason,
+        min(iff(active_fh.field_id = 'customfield_14603', active_fh.value, null)) as gtm_compliance_related_details,
+        min(iff(active_fh.field_id = 'customfield_14604', field_opt.field_option_name, null)) as gtm_release_impact_scale,
         --global_mobility_project
         min(iff(active_fh.field_id = 'customfield_12520', active_fh.value, null)) as gm_contract_id,
         min(iff(active_fh.field_id = 'customfield_11145', field_opt.field_option_name, null)) as gm_country,
@@ -427,6 +441,12 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_12692', field_opt.field_option_name, null)) as cxaa_request_type,
         min(iff(active_fh.field_id = 'customfield_12704', field_opt.field_option_name, null)) as cxaa_root_cause,
         min(iff(active_fh.field_id = 'customfield_12705', field_opt.field_option_name, null)) as cxaa_root_cause_comment,
+        min(iff(active_fh.field_id = 'customfield_14502', field_opt.field_option_name, null)) as cxaa_system,
+        min(iff(active_fh.field_id = 'customfield_14503', field_opt.field_option_name, null)) as cxaa_system_ai_subcategory,
+        min(iff(active_fh.field_id = 'customfield_14504', field_opt.field_option_name, null)) as cxaa_system_jira_subcategory,
+        min(iff(active_fh.field_id = 'customfield_14505', field_opt.field_option_name, null)) as cxaa_system_slack_subcategory,
+        min(iff(active_fh.field_id = 'customfield_14509', field_opt.field_option_name, null)) as cxaa_system_zapier_subcategory,
+        min(iff(active_fh.field_id = 'customfield_14510', field_opt.field_option_name, null)) as cxaa_system_zendesk_subcategory,
         --product_feedback_project
         min(iff(active_fh.field_id = 'customfield_12721', active_fh.value, null)) as pf_client,
         min(iff(active_fh.field_id = 'customfield_12862', active_fh.value, null)) as pf_client_admin_link,
@@ -744,7 +764,7 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         min(iff(active_imh.field_id = 'customfield_14008', active_imh.value, null)) as pf_product_category_per_pm,
         min(iff(active_imh.field_id = 'customfield_14009', active_imh.value, null)) as pf_product_subcategory_per_pm,
         --ops_feedback_project
-        min(iff(active_imh.field_id = 'customfield_14540', field_opt.field_option_name, null)) as ops_has_deel_credits_applied,
+        min(iff(active_imh.field_id = 'customfield_14540', field_opt.field_option_name, null)) as opsf_has_deel_credits_applied,
         --payroll_service_desk
         array_to_string(array_agg(iff(active_imh.field_id = 'customfield_12981', field_opt.field_option_name, null)), ', ')
             as psd_quality_label_reason,
@@ -863,7 +883,8 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
         max(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update ilike 'reopened', ijc_fields.field_updated_at, null)) as last_reopening,
         sum(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update ilike 'reopened', 1, null)) as times_reopened,
         min(iff(ijc_fields.status_update = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status,
-        min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_updated, null))::date as first_release_date
+        min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_updated, null))::date as first_release_date,
+        sum(iff(ijc_fields.field_name = 'Due date' and ijc_fields.field_value_updated is not null, 1, null)) as pf_times_duedate_updated
 
     from
         int_jira_changelogs as ijc_fields
@@ -1046,6 +1067,7 @@ final as ( -- final to combine all CTEs
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
         iff(ilspr.resolved_at is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
         datediff('hours', ilspr.created_at, ilspr.resolved_at) as hours_to_resolution,
+        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,
 
         ---OSHD_subcategory & SOP fields
         coalesce(aifhf.oshd_subcategory, aimfhf.oshd_subcategory) as oshd_subcategory,
@@ -1088,6 +1110,17 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_who_is_not_impacted,
         aifhf.gtm_rollout_plan_details,
         aifhf.gtm_confirm_if_any_implications_associated,
+        aifhf.gtm_release_friendly_name,
+        try_to_date(aifhf.gtm_comms_date_1) as gtm_comms_date_1,
+        try_to_date(aifhf.gtm_comms_date_2) as gtm_comms_date_2,
+        try_to_date(aifhf.gtm_comms_date_3) as gtm_comms_date_3,
+        try_to_date(aifhf.gtm_comms_date_4) as gtm_comms_date_4,
+        try_to_date(aifhf.gtm_comms_date_5) as gtm_comms_date_5,
+        iff(aifhf.gtm_release_require_comms_to_be_sent = 'Yes', true, null) as gtm_release_require_comms_to_be_sent,
+        aifhf.gtm_comms_notes,
+        iff(aifhf.gtm_release_caused_by_compliance_reason = 'Yes', true, null) as gtm_release_caused_by_compliance_reason,
+        aifhf.gtm_compliance_related_details,
+        aifhf.gtm_release_impact_scale,
 
         --global_mobility_project
         aifhf.gm_contract_id,
@@ -1144,6 +1177,11 @@ final as ( -- final to combine all CTEs
         aifhf.cxaa_request_type,
         aifhf.cxaa_root_cause,
         aifhf.cxaa_root_cause_comment,
+        aifhf.cxaa_system,
+        coalesce(
+            aifhf.cxaa_system_ai_subcategory, aifhf.cxaa_system_jira_subcategory, aifhf.cxaa_system_slack_subcategory,
+            aifhf.cxaa_system_zapier_subcategory, aifhf.cxaa_system_zendesk_subcategory
+        ) as cxaa_system_subcategory,
 
         --product_feedback_project
         aifhf.pf_client,
@@ -1171,6 +1209,7 @@ final as ( -- final to combine all CTEs
         aimfhf.pf_product_category,
         aimfhf.pf_product_category_per_pm,
         aimfhf.pf_product_subcategory_per_pm,
+        ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project
         aifhf.pci_interview_type,
@@ -1215,7 +1254,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_driver,
         aifhf.opsf_simplesat_id,
         aifhf.opsf_simplesat_survey_id,
-        aimfhf.ops_has_deel_credits_applied,
+        aimfhf.opsf_has_deel_credits_applied,
         aifhf.opsf_deel_credits_amount,
         --ops_feedback_project --NPS
         aifhf.opsf_nps_issue_type,

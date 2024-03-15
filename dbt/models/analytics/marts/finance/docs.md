@@ -71,6 +71,10 @@ Breakdown for the fintech_invoice_payment_status, it categorizes patterns in the
 It's divided in levels (3.1, 3.1.1) to enable a better clusterization of the fintech_invoice_payment_status  
 {% enddocs %}
 
+{% docs fintech_margin_payin__deel_organization_type %}
+Classify if organization_id is deel_internal, pay_group or deel_external
+{% enddocs %}
+
 {% docs fintech_margin_payin__payment_currency %}
 denomination of currency paid in
 {% enddocs %}

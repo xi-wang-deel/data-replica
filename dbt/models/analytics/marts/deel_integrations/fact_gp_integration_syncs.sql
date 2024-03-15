@@ -87,7 +87,19 @@ processed_syncs as (
         datediff(day, sync_group_first_failed_at, sync_group_resolved_at) as number_of_days_to_resolve,
 
         -- last day ignored when finding the datediff as the next day's row can get a different status
-        iff(is_now_outstanding, datediff(day, sync_group_first_failed_at, current_date - 1), null) as number_of_days_still_outstanding
+        iff(is_now_outstanding, datediff(day, sync_group_first_failed_at, current_date - 1), null) as number_of_days_still_outstanding,
+
+        case
+            when sync_status = 'sync_failed' then
+                rank() over (partition by external_employee_id, error_group order by sync_created_at)
+        end as rank_error_group,
+
+        case
+            when sync_status = 'sync_failed' then
+                rank() over (partition by external_employee_id, error_group order by sync_created_at desc)
+        end as desc_rank_error_group,
+
+        iff(desc_rank_error_group = 1, true, false) as is_last_in_error_group
 
     from sync_errors
 
@@ -114,6 +126,7 @@ final as (
         -- Numerics
         number_of_days_to_resolve,
         number_of_days_still_outstanding,
+        rank_error_group,
 
         -- Booleans
         is_synced,
@@ -122,6 +135,7 @@ final as (
         is_resolved,
         is_resolved_next_date,
         is_deleted,
+        is_last_in_error_group,
 
         -- Timestamps
         sync_created_at,
