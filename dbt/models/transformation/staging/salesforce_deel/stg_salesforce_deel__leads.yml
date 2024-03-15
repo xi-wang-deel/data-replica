@@ -182,6 +182,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_leads__first_demo_occurred_date") }}
 
+        - name: last_activity_date
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__last_activity_date") }}
+
         - name: nurtured_at
           description: | 
             {{ doc("stg_salesforce_deel_leads__nurtured_at") }}

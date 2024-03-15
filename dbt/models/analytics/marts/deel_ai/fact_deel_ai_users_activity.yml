@@ -9,21 +9,23 @@ models:
 
       DEV Owner: Deel AI
 
-      This table returns one row per user per organization per day since user was active.
+      This table returns one row per user per user category per organization per day since user was active.
       User activity refers that a user had a conversation with Deel AI.
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - user_id
-            - organization_id
-            - date_day
 
     columns:
+      - name: pk
+        description: '{{ doc("common_fields__pk") }}'
+        tests:
+          - unique
+
       - name: date_day
         description: '{{ doc("common_fields__date_day") }}'
 
       - name: user_id
         description: '{{ doc("deel_wiki_conversations__user_ref") }}'
+
+      - name: user_category
+        description: '{{ doc("deel_wiki_conversations__user_category") }}'
 
       - name: organization_id
         description: '{{ doc("deel_wiki_conversations__organization_id") }}'

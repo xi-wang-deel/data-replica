@@ -50,54 +50,63 @@ view: dim_third_parties {
 
   dimension: third_party_id {
     type: string
+    group_label: "IDs"
     sql: ${TABLE}.third_party_id ;;
     description: "Third Party ID"
   }
 
   dimension: external_method_id {
-    type: number
+    type: string
+    group_label: "IDs"
     sql: ${TABLE}.external_method_id ;;
     description: "Payment method reference to payment service"
   }
 
   dimension: legal_entity_id {
-    type: number
+    type: string
+    group_label: "IDs"
     sql: ${TABLE}.legal_entity_id ;;
     description: "Entity ID with third party exception"
   }
 
   dimension: third_party_name {
     type: string
+    group_label: "Third Party Information"
     sql: ${TABLE}.third_party_name ;;
     description: "Name of third party"
   }
 
   dimension: third_party_label {
     type: string
+    group_label: "Third Party Information"
     sql: ${TABLE}.third_party_label ;;
     description: "The client facing name of the third party"
   }
 
   dimension: third_party_country {
     type: string
+    group_label: "Third Party Information"
     sql: ${TABLE}.third_party_country ;;
     description: "Country of third party"
   }
 
   dimension: third_party_type {
     type: string
+    group_label: "Third Party Information"
     sql: ${TABLE}.third_party_type ;;
     description: ""
   }
 
   dimension: default_payer {
     type: string
+    group_label: "Third Party Information"
     sql: ${TABLE}.default_payer ;;
     description: ""
   }
 
   dimension: remittance_cadence {
     type: string
+    group_label: "Third Party Information"
     sql: ${TABLE}.remittance_cadence ;;
     description: ""
   }
@@ -165,7 +174,7 @@ view: dim_third_parties {
     type: count_distinct
     sql: ${TABLE}.legal_entity_id ;;
     drill_fields: [detail*]
-    description: "Count distinct legal entities"
+    description: "Count distinct legal entities with a specific third party"
   }
 
 #}

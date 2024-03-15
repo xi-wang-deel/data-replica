@@ -50,3 +50,11 @@ models:
       - name: profile_id
         description: |
           {{ doc("deel_wiki_conversations__profile_id") }}
+
+      - name: user_category
+        description: |
+          {{ doc("deel_wiki_conversations__user_category") }}
+
+      - name: channel
+        description: |
+          {{ doc("deel_wiki_conversations__channel") }}

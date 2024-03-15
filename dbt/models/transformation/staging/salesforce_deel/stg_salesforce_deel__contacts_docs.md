@@ -168,6 +168,10 @@ The date of the first demo for a contact, can't be altered manually on Salesforc
 automatically if a demo is cancelled/rescheduled
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__last_activity_date %}
+The date of last touch of sales team to contact. It can be call, meeting or email.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__nurtured_at %}
 The last time the lead reached nurture status (overwritten if it happens multiple times)
 {% enddocs %}
