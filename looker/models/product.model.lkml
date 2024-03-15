@@ -422,7 +422,6 @@ explore: fact_connectivity_org_monthly_activity {
   }
 }
 
-
 explore: tmp_fact_integrations {
   view_label: "» fact integrations"
   description: "This table returns integrations including both Deel-built and partner-built. One row per integration.
