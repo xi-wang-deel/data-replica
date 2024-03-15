@@ -300,4 +300,10 @@ from full_outer as sfo
     left join advance_eligibility as advance_eligibility
         on
             coalesce(sfo.contractor_id, aca.contractor_id) = advance_eligibility.contractor_id
-            and coalesce(sfo.day, aca.date) between advance_eligibility.validity_start_date and advance_eligibility.validity_end_date
+            and (
+                (advance_eligibility.validity_end_date is null and coalesce(sfo.day, aca.date) >= advance_eligibility.validity_start_date)
+                or (
+                    advance_eligibility.validity_end_date is not null
+                    and coalesce(sfo.day, aca.date) between advance_eligibility.validity_start_date and advance_eligibility.validity_end_date
+                )
+            )
