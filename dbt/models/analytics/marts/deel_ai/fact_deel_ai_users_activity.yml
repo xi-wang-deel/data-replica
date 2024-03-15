@@ -20,6 +20,11 @@ models:
             - user_category
 
     columns:
+      - name: pk
+        description: '{{ doc("common_fields__pk") }}'
+        tests:
+          - unique
+
       - name: date_day
         description: '{{ doc("common_fields__date_day") }}'
 

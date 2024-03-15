@@ -65,6 +65,7 @@ spined as (
 final as (
 
     select
+        {{ dbt_utils.generate_surrogate_key(['spined.date_day', 'spined.user_id','spined.organization_id','spined.user_category']) }} as pk,
         spined.date_day,
         spined.user_id,
         spined.organization_id,
