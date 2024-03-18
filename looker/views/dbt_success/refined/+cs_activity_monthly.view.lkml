@@ -371,6 +371,22 @@ view: +cs_activity_monthly {
     description: "MRR this month divided by MRR previous month"
   }
 
+  measure: pct_growth {
+    group_label: "Retention Measures"
+    type: number
+    value_format_name: percent_0
+    sql:${sum_mrr_growth} / nullif(${sum_previous_mrr_expected},0) ;;
+    description: "sum_mrr_growth this month divided by starting MRR (MRR previous month)"
+  }
+
+  measure: pct_contraction {
+    group_label: "Retention Measures"
+    type: number
+    value_format_name: percent_0
+    sql:${sum_mrr_contraction} / nullif(${sum_previous_mrr_expected},0) ;;
+    description: "MRR this month divided by starting MRR (MRR previous month)"
+  }
+
 
 
 #}
