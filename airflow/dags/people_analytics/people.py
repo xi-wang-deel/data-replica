@@ -26,7 +26,7 @@ dag = DAG(
 dbt_build = BashOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser --target {DBT_TARGET} build -s tag:people {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:people --target {DBT_TARGET} {DBT_CONFIG}",
     on_failure_callback=send_dbt_failure_alert,
 )
 
