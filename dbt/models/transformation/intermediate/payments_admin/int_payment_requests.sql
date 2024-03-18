@@ -115,6 +115,7 @@ select
     prs.payment_reference,
     prs.currency,
     prs.payout_type,
+    prs.payer,
     pp.package_name,
     prp.automation_status,
     prp.automation_result_message,

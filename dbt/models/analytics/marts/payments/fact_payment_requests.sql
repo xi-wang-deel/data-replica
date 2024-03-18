@@ -38,6 +38,7 @@ select
     payment_reference,
     currency,
     payout_type,
+    payer,
     package_name,
     automation_status,
     automation_result_message,
