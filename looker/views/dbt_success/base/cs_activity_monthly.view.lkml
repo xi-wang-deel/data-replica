@@ -291,7 +291,7 @@ view: cs_activity_monthly {
     group_label: "GS CTA Dimensions"
     type: number
     sql: ${TABLE}.cta_created_closed_same_month ;;
-    description: ""
+    description: "The number of CTAs was created and closed in the same month"
     link: {
       label: "View Call to Action Details"
       url: "https://deel.cloud.looker.com/looks/6253?
@@ -307,7 +307,7 @@ view: cs_activity_monthly {
     group_label: "GS CTA Dimensions"
     type: number
     sql: ${TABLE}.cta_avg_days_to_close ;;
-    description: ""
+    description: "The average days between creation until closed."
   }
 
   dimension: csat_submitted_total {
@@ -447,7 +447,7 @@ view: cs_activity_monthly {
     group_label: "JIRA Dimensions"
     type: number
     sql: ${TABLE}.jira_cs_esc_avg_days_to_resolution ;;
-    description: ""
+    description: "The average days between creation until resolved."
   }
 
   dimension: mrr_expected {

@@ -150,7 +150,7 @@ view: +cs_activity_monthly {
     group_label: "GS CTA Measures"
     type: average
     sql: ${TABLE}.cta_avg_days_to_close ;;
-    description: "The average days took to close the CTA"
+    description: "The average days between creation until closed."
     drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
   }
 
@@ -167,7 +167,7 @@ view: +cs_activity_monthly {
     type: number
     value_format_name: percent_0
     sql:${sum_cta_created_closed_same_month} / nullif(${sum_cta_created},0) ;;
-    description: ""
+    description: "numbers of CTAs closed (and created in the same month) divided by numbers of CTA created"
     drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
   }
 
@@ -269,7 +269,7 @@ view: +cs_activity_monthly {
     group_label: "JIRA Measures"
     type: average
     sql: ${TABLE}.jira_cs_esc_avg_days_to_resolution ;;
-    description: "The average numbers of days took to solve the escalation"
+    description: "The average days from creation until resolved"
   }
 
   measure: sum_terminations_executed {
@@ -368,7 +368,7 @@ view: +cs_activity_monthly {
     type: number
     value_format_name: percent_0
     sql:${sum_mrr_expected} / nullif(${sum_previous_mrr_expected},0) ;;
-    description: ""
+    description: "MRR this month divided by MRR previous month"
   }
 
 
