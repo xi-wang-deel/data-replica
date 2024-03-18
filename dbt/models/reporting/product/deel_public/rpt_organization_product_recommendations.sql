@@ -123,7 +123,7 @@ webpage_and_app_intent as (
     from int_amplitude_events
         inner join base_profile_organization_mapping
             on
-                coalesce(int_amplitude_events.client_profile_id, int_amplitude_events.contractor_profile_id)
+                coalesce(int_amplitude_events.client_profile_uuid, int_amplitude_events.contractor_profile_uuid)
                 = base_profile_organization_mapping.profile_id
     where
         base_profile_organization_mapping.organization_id is not null
