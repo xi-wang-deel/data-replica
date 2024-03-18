@@ -22,8 +22,8 @@ with integrations as (
     from {{ ref('int_integrations_base') }}
     where
         is_activated = true
-        -- these categories require syncs as activity and are handled in int_integration_sync_activities.sql
-        and integration_category not in ('accounting', 'hris', 'ats')
+        -- these categories of Deel-built integrations require syncs as activity and are handled in int_integration_sync_activities.sql
+        and not (integration_built_by = 'deel' and integration_category in ('hris', 'accounting', 'ats'))
         -- keeping partner-built integrations as there can be > 1 active integration of the same type,
         -- selecting last Deel-built integration activated per integration_name in a month, as only one integration of the same type can be active at a time
     qualify
