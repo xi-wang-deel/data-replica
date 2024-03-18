@@ -1,0 +1,113 @@
+# SQL Formatting
+
+SQL formatting standards are crucial for readability and consistency across database projects, enhancing maintainability and facilitating collaboration. Adherence to these standards streamlines code reviews and reduces the risk of errors.
+
+## SQL Lint
+Implementing a team-wide SQL linter for formatting ensures consistency and adherence to coding standards while streamlining collaboration and code reviews within the team. For example, when a developer submits SQL code, the linter automatically flags any deviations from the established formatting standards, such as inconsistent indentation or improper naming conventions. 
+
+You can read more about specific Lint rules [here](https://github.com/letsdeel/data/blob/master/dbt/.sqlfluff). We utilize the code below to run the `sqlfluff` command locally and apply fixes before PR submission.
+```
+sqlfluff fix models/[path_to_model].sql --templater jinja
+```
+
+## SQL Format Guides
+Below you can find a range of formatting guides. Please adhere to these during development within dbt.
+
+
+<details>
+<summary> Column Naming </summary>
+
+* Any **ID** columns should have a suffix `_id` 
+  * Example: `user_id`
+* Name **boolean** columns with prefix `is_`, `has_`, or `was_`
+  * Example: `is_active`, `has_hr_integration`
+* Name **date** columns with proper suffix: `_date`, `_month`, etc.
+  * Example: `expiration_date`, `activity_month`
+* Name **timestamp** with suffix `_at`
+  * Example: `created_at`
+</details>
+
+<details>
+<summary> Column Organization </summary>
+
+To maintain a standard within models, it is easiest to utilize a team-wide column structure that is used by all models. The recommended order may not always be a perfect fit due to the nature of a model’s data. 
+
+1. IDs 
+2. Strings 
+3. Numerics 
+4. Booleans 
+5. Dates 
+6. Timestamps 
+7. Semi-structured data
+
+Notes: 
+* Within each section above, calculated fields should be placed last
+* A model with an output of under 10 columns does not need to follow these standards
+
+</details>
+
+<details>
+<summary> Casting </summary>
+
+* When applying `casting`, we utilize the `::` format
+* Note, we need to break this standard when utilizing the `surrogate key` utility 
+  * This is due to the utility using the `CAST AS` format
+</details>
+
+<details>
+<summary> Parsing JSON </summary>
+
+* It is imperative to parse JSON objects in the staging layer
+* When we parse, we utilize the `json_column['object']` format
+</details>
+
+<details>
+<summary> Formatting Strings </summary>
+
+* Apply the `lower()` function to standardize keywords
+* Apply the `trim()` function to remove extra whitespace from keywords
+</details>
+
+<details>
+<summary> Filtering with Booleans </summary>
+
+* When filtering by booleans, utilize `column = true` or `column = false`
+* This is more readable and clear for which direction the field is being filtered
+</details>
+
+<details>
+<summary> Handling Deleted Data </summary>
+
+* It is a best practice to remove deleted data as far upstream as possible
+  * We filter this data out in the `staging` layer
+* We utilize Fivetran for ingesting our data, be mindful to filter for `_fivetran_deleted`
+* In Postgres, we have the deleted_at timestamp on a number of source
+  * Be mindful to review the source model and filter out deleted records as needed
+</details>
+
+<details>
+<summary> Importing CTEs </summary>
+
+* Segment your code into dedicated CTEs per source at the top of the model
+  * This makes it very easy for a developer to understand what datasets contribute to a model
+* In your importing CTEs, select only the columns you need
+  * If you need more than 10 columns, just use `select *` 
+* Apply filtering to source models so that we limit the amount of data we run transformations on
+* Comment about the purpose of each CTE and any nuances worth noting
+</details>
+
+<details>
+<summary> <code>final</code> CTEs </summary>
+
+* Utilize a `final` CTE as the last CTE before you final `select` statement
+* This helps with organization as well as troubleshooting
+  * In the case that we have an error, we can swap CTE references and drill into the output of each piece of the code
+</details>
+
+<details>
+<summary> Inline Commenting </summary>
+
+* Add comments to your code!
+* Explain complex concepts, reasons for filtering, nuances to the source data, etc.
+  * Document your code under the assumption that someone else will be working with the model 
+</details>

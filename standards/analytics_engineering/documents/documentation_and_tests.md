@@ -1,0 +1,230 @@
+# Documentation and Tests
+## Documentation Types
+### Model Descriptions
+
+For each model, we need to create a description and assign a model owner in one of our `.yml` files. In the model description, make sure to touch on the purpose of the model, as well as any nuances to the model that another developer should understand before working with the dataset. Lastly, it is helpful to include context to a model's granularity. This can be as simple as declaring what a single row in the model represents.
+
+<details>
+<summary> We have created a template version to apply to all model descriptions: </summary><p></p>
+<pre>
+
+    - name: [model_name]
+        description: |
+         Data Owner: [Data Owner], [Data Team Vertical]
+
+         DEV Owner: [DEV Owner], [DEV Team]
+    
+         Model Description: [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model]
+</pre>
+</details>
+
+### Field Descriptions
+
+For data models, we need to maintain thorough documentation to provide context to specific fields and calculations. We organize this information in `docs.md` files, containing the string descriptions for all fields included in a given table. Using a markdown file, we can leverage `doc blocks` and assign a description to a variable and reuse the same string in downstream `.yml` files.
+
+<details>
+<summary> Field Documentation Example </summary><p></p>
+
+Docs blocks are named [model_name]__[field_name]
+```
+#[model_name]
+
+{% docs [model_name]__organization_name %}
+Name of the organization.
+{% enddocs %}
+```
+️❗ When we introduce a **new model** to a `docs.md` file, we should add the model name above the related columns as a **commented line** 
+
+In a downstream staging file where alias id as object_id, you can apply the same variable description to the `.yml` file as such:
+```
+columns:
+      - name: id
+        description: |
+          {{ doc("[source]_[table]__id") }}
+```
+</details>
+
+<details>
+<summary> Quick Documentation Tip ✏️ </summary><p></p>
+
+You can access the DEV team’s table documentation via Pycharm. See here for details on using Quick Documentation. 
+1. In PyCharm, right-click on the table to find Quick Documentation.
+    1. <img width="475" alt="Screenshot 2024-03-14 at 7 34 53 AM" src="https://github.com/letsdeel/data/assets/102390158/1e0946e6-6e60-44f2-8271-399aa436b0e0">
+
+3. The comments & other auto-generated info about the table can be found in the popup window if you scroll down.
+    1. <img width="621" alt="Screenshot 2024-03-14 at 7 35 07 AM" src="https://github.com/letsdeel/data/assets/102390158/20c84775-5a03-45e9-b833-ac44e4e73794">
+
+</details>
+
+### Source Documentation
+
+For data sources in our RAW databases, we document them in `.yml` files within our dbt project. To keep our file tree navigable, we organize dbt source files by their schema in the staging directory. Each schema should have an independent source file to document the data sources that pertain to that schema in the native system.
+
+These source files must follow the same naming convention as their schema and appear as so `_[schema]_sources.yml`. This will keep the source file at the top of the file tree per directory.
+
+## Testing
+
+Basic assumptions should be tested as early as the staging files. Where the data can only have a certain set of values, have tests deployed for that. Tests should raise an error, or warning, if we receive unexpected values.
+
+<details>
+<summary> Severity </summary><p></p>
+
+If the test should not block downstream execution, but still want to be warned about violations, configure the test to warn severity. (More on severity in the [docs](https://docs.getdbt.com/reference/resource-configs/severity).)
+
+Example test from `withdrawal_notification.yml`:
+```
+- name: notification_type
+        description: |
+          The withdrawal notification type:
+          * UPDATE - Payment provider submitted a payment update, usually the status.
+          * RFI - Payment provider is requesting additional documents from the recipient to execute the payout.
+        tests:
+          - accepted_values:
+              values: ['UPDATE', 'RFI']
+              config:
+                severity: warn
+```
+</details>
+
+<details>
+<summary> Standard Generic Tests </summary><p></p>
+
+dbt has 4 in-house tests:
+* `unique`: this test is added to a column to see if the value is unique 
+  * Use this test on primary keys. 
+* `not_null`: this test is added to a column to see if there are any nulls present.
+  * Use this test on primary keys.
+* `accepted_values`: this test will check a column has ONLY the specified values 
+  * Use this test with warn severity, if a certain field can only contain a limited set of values.
+* `relationships` (aka referential): this test will check a column has a correlated reference in a specific table/field 
+  * Optionally, use this test if within the docs you see one table reference another. In the below example `withdrawalNotification.payment_id` references the `Payment` table.
+
+Example
+```
+version: 2
+
+models:
+  - name: orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['placed', 'shipped', 'completed', 'returned']
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('customers')
+              field: id
+```
+
+In plain English, these tests translate to:
+* `unique`: the `order_id` column in the `orders` model should be unique
+* `not_null`: the `order_id` column in the `orders` model should not contain null values
+* `accepted_values`: the `status` column in the `orders` should be one of `placed`, `shipped`, `completed`, or `returned`
+* `relationships`: each `customer_id` in the orders model exists as an `id` in the `customers` table
+</details>
+
+<details>
+<summary> Singular Tests </summary><p></p>
+
+A singular test is a `.sql` file that is dedicated to a single purpose. This may include running against a specific model to confirm all values are positive.
+```
+select
+    order_id,
+    sum(amount) as total_amount
+from {{ ref('fct_payments' )}}
+group by 1
+having not(total_amount >= 0)
+
+```
+This would return the records with negative, telling us there is an error in this table.
+</details>
+
+
+<details>
+<summary> Custom Generic Tests </summary><p></p>
+
+Custom Generic Tests can be set up to table a set up inputs and run some SQL to return an output representing errors in the database.
+
+For example, you may want to test a model or number of models to see if the column “amount” is negative. Below, we have a generic test set up to perform a check on a model and column to see if any values are negative.
+```
+{% test warn_if_value_has_negatives(model, column_name) %}
+
+    {{ config(severity = 'warn') }}
+
+    with validation as (
+        select
+            {{ column_name }} as positive_values
+        from {{ model }}
+    ),
+
+    validation_errors as (
+        select
+            positive_values
+        from validation
+        where positive_values < 0
+    )
+
+    select *
+    from validation_errors
+```
+* If there are negative values, they are returned in the CTE “validation_errors”. 
+* Tests return a number of violating records (failures), most often this is the count of rows returned by the test query. Therefore, in order for a test to pass, it must result in 0 rows. If the result has records, that test fails. 
+* Severity: It's possible to configure tests to return warnings instead of errors, or to make the test status conditional on the number of failures returned. Maybe 1 duplicate record can count as a warning, but 10 duplicate records should count as an error.
+
+To add this test to a column, you can simply specify the name of the test under the schema file.
+```
+- name: rate
+  description: |
+    {{ doc("api_forex__rate") }}
+  tests:
+    - warn_if_value_has_negatives
+```
+</details>
+
+<details>
+<summary> Data freshness </summary><p></p>
+
+We can test data freshness on any models, including our data sources.
+
+However, if we do so, it’s not enough to set the freshness threshold (e.g., 24 hours), we also have to specify which timestamp field should be used when doing this test, otherwise there will be no freshness test performed.
+
+Example ([Source](https://docs.getdbt.com/docs/build/sources#declaring-source-freshness))
+```
+version: 2
+
+sources:
+  - name: jaffle_shop
+    database: raw
+    freshness: # default freshness
+      warn_after: {count: 12, period: hour}
+      error_after: {count: 24, period: hour}
+    loaded_at_field: _etl_loaded_at
+
+    tables:
+      - name: orders
+        freshness: # make this a little more strict
+          warn_after: {count: 6, period: hour}
+          error_after: {count: 12, period: hour}
+
+      - name: customers # this will use the freshness defined above
+
+      - name: product_skus
+        freshness: null # do not check freshness for this table
+```
+
+* In the freshness block, one or both of `warn_after` and `error_after` can be provided. If neither is provided, then dbt will not calculate freshness snapshots for the tables in this source. 
+* Additionally, the `loaded_at_field` is required to calculate freshness for a table. If a `loaded_at_field` is not provided, then dbt will not calculate freshness for the table.
+</details>
+
+
+### Where do we get alerted to test failures?
+We have set up Slack alerting for dbt test failures, providing a convenient way to stay informed about data quality issues. This ensures that the right teams are promptly alerted to any test failures, enabling quick resolution and efficient debugging.
+
+With this functionality, we output messaging to the [#data-pipeline-error-alerts](https://letsdeel.slack.com/archives/C06BXR86VJ7) channel in Slack. We have an internal On-Call Schedule that dedicates Analytics Engineers to coverage of the channel for a dedicated period. You can refer [here](https://docs.google.com/document/d/1GTLvFEx-prymYkuUtSZDWG0tsN8Hpcnf8RKMK2ig3JU/edit) for more context to this system.
+
+<img width="974" alt="Screenshot 2024-03-14 at 7 35 18 AM" src="https://github.com/letsdeel/data/assets/102390158/5da8e353-e29c-4d9c-86a3-73472d6ed459">
