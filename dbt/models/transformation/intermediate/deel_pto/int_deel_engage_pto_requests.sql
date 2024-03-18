@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'deel_pto',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 with final as (

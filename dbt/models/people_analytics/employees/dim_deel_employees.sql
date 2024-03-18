@@ -26,7 +26,7 @@ latest_ic_work_statement_info as (
         effective_date,
         status,
         amended_fields
-    from analytics.dbt_contracts.int_work_statements
+    from {{ ref('int_work_statements') }}
     -- getting the latest salary for each contract
     qualify row_number() over (partition by contract_id order by created_at desc) = 1
 ),
