@@ -15,3 +15,15 @@ models:
               config:
                 severity: warn
           - not_null
+
+  - name: dim_deel_profile
+    description: |
+      Data Owner: Elijah Evans 
+      Table of all Deel Employee profiles from int_profile
+
+    columns:
+      - name: profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
