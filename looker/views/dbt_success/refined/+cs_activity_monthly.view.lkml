@@ -7,7 +7,6 @@ view: +cs_activity_monthly {
 ##################
 
 #{
-
   measure: sum_orgs_assigned_csm {
     group_label: "CS Assignment Measures"
     type: sum
@@ -147,6 +146,31 @@ view: +cs_activity_monthly {
     drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
   }
 
+  measure: avg_cta_days_to_close {
+    group_label: "GS CTA Measures"
+    type: average
+    sql: ${TABLE}.cta_avg_days_to_close ;;
+    description: "The average days took to close the CTA"
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: sum_cta_created_closed_same_month {
+    group_label: "GS CTA Measures"
+    type: sum
+    sql: ${TABLE}.cta_created_closed_same_month ;;
+    description: "The number of CTAs that are created and closed in the same month"
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
+  measure: pct_cta_close_rate {
+    group_label: "GS CTA Measures"
+    type: number
+    value_format_name: percent_0
+    sql:${sum_cta_created_closed_same_month} / nullif(${sum_cta_created},0) ;;
+    description: ""
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+  }
+
   measure: sum_csat_submitted_total {
     group_label: "CSAT Measures"
     type: sum
@@ -241,6 +265,13 @@ view: +cs_activity_monthly {
     drill_fields: [detail*, jira_cs_esc_low]
   }
 
+  measure: avg_jira_cs_esc_days_to_resolution {
+    group_label: "JIRA Measures"
+    type: average
+    sql: ${TABLE}.jira_cs_esc_avg_days_to_resolution ;;
+    description: "The average numbers of days took to solve the escalation"
+  }
+
   measure: sum_terminations_executed {
     group_label: "Termination Measures"
     type: sum
@@ -284,7 +315,7 @@ view: +cs_activity_monthly {
     filters: [mrr_growth: ">0"]
     sql: ${TABLE}.mrr_growth ;;
     description: "The sum of MRR Upsell (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR Upsell represents all SaaS revenue that contracts generate due to an organization bringing on new contract-revenue AFTER their first month of revenue. This is only reported for CSM assignments."
-    drill_fields: [detail*, mrr_growth, mrr_contraction]
+    drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
   }
 
   measure: sum_mrr_contraction {
@@ -294,8 +325,53 @@ view: +cs_activity_monthly {
     filters: [mrr_contraction: ">0"]
     sql: ${TABLE}.mrr_contraction ;;
     description: "The sum of MRR No Payment (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR No Payment represents all SaaS revenue that contracts loss due to 2-months of not generating revenue. This is only reported for CSM assignments."
-    drill_fields: [detail*, mrr_growth, mrr_contraction]
+    drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
   }
+
+  measure: sum_mrr_churned {
+    group_label: "Retention Measures"
+    type: sum
+    value_format_name: currency_value_format_2dec
+    filters: [mrr_churned: ">0"]
+    sql: ${TABLE}.mrr_churned ;;
+    description: "The sum of MRR was lost due to cancellations (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. This is only reported for CSM assignments."
+    drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
+  }
+
+  measure: sum_orgs_churned {
+    group_label: "Retention Measures"
+    type: sum
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.orgs_churned ;;
+    description: "The count of logos was lost due to cancellations during the month that the CSM was assigned to the account. This is only reported for CSM assignments."
+    drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
+  }
+
+  measure: pct_churn_rate {
+    group_label: "Retention Measures"
+    type: number
+    value_format_name: percent_0
+    sql:${sum_orgs_churned} / nullif(${sum_orgs_assigned_csm},0) ;;
+    description: "The number of org churned divided by sum of the number of organizations assigned to a CSM"
+  }
+
+  measure: sum_previous_mrr_expected {
+    group_label: "Retention Measures"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: LAG(${sum_mrr_expected}) OVER (ORDER BY ${date_month}) ;;
+    description: "The sum of expected SaaS revenue for an organization in previous month"
+  }
+
+  measure: pct_retention_rate {
+    group_label: "Retention Measures"
+    type: number
+    value_format_name: percent_0
+    sql:${sum_mrr_expected} / nullif(${sum_previous_mrr_expected},0) ;;
+    description: ""
+  }
+
+
 
 #}
 
