@@ -319,6 +319,16 @@ ammendments_count as (
     group by 1
 ),
 
+job_scope_updates as (
+
+    select distinct eor_contract_id
+    from {{ ref('stg_deel_public__eor_contract_job_scope_update_overview') }}
+    where
+        old_job_description != new_job_description
+        or old_job_title != new_job_title
+
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -731,7 +741,10 @@ final as (
 
         -- EOR Country Fields
         eorcountry.is_fx_currency_allowed,
-        eorcountry.is_ea_wet_ink_signature_required
+        eorcountry.is_ea_wet_ink_signature_required,
+
+        -- EOR Job Scope Updates
+        jso.eor_contract_id is not null as was_job_title_or_scope_edited_by_deel_employee
 
     from
         -- Primary Joins
@@ -818,9 +831,10 @@ final as (
             on ec.employee_contract_id = i9_2.contract_id
         left join {{ ref('int_eor_country_data') }} as eorcountry
             on ec.country_data_version_id = eorcountry.country_data_id
+        left join job_scope_updates as jso
+            on ec.eor_contract_id = jso.eor_contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
-
 )
 
 -- Order columns by type
@@ -993,6 +1007,7 @@ select
     has_nonoptional_missing_contract_requirements,
     is_i9_section_2_approved,
     is_onboarding_solved,
+    was_job_title_or_scope_edited_by_deel_employee,
 
     -- Dates
     contract_effective_date,

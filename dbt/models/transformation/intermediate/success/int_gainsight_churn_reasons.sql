@@ -43,6 +43,11 @@ final as (
         churned_addressable,
         'gainsight' as root_system -- add a system reference as this is unioned with Vitally data
     from gainsight_company_churn_reason_with_max_date
+    where
+        gainsight_churn_reasons_id not in ( -- removing erroneous records per CS request (DP-232)
+            'cf5dae6e3466f092c2999c1073f0736f',
+            '3170cf97803d7c898ecab7cde0716640'
+        )
     qualify row_number() over (partition by organization_id, last_churn_month order by max_date desc) = 1
     -- use qualify in the case that two different reasons are entered in a single month
 )

@@ -376,6 +376,57 @@ select
     and coalesce(history_month.points_engagement_referral_made, 0) = 0 as is_org_new_adopter_of_engagement_referral_made_month,
     coalesce(final.points_engagement_referral_made, 0) = 0
     and coalesce(history_month.points_engagement_referral_made, 0) = 1 as is_org_churned_adopter_of_engagement_referral_made_month,
+    --_engagement_stakeholder_seniority_finance
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
+    and coalesce(history_day.points_engagement_stakeholder_seniority_finance, 0)
+    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_day,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
+    and coalesce(history_day.points_engagement_stakeholder_seniority_finance, 0)
+    = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_finance_day,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 0
+    and coalesce(history_day.points_engagement_stakeholder_seniority_finance, 0)
+    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_day,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
+    and coalesce(history_week.points_engagement_stakeholder_seniority_finance, 0)
+    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_week,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
+    and coalesce(history_week.points_engagement_stakeholder_seniority_finance, 0)
+    = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_finance_week,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 0
+    and coalesce(history_week.points_engagement_stakeholder_seniority_finance, 0)
+    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_week,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
+    and coalesce(history_month.points_engagement_stakeholder_seniority_finance, 0)
+    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_month,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
+    and coalesce(history_month.points_engagement_stakeholder_seniority_finance, 0)
+    = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_finance_month,
+    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 0
+    and coalesce(history_month.points_engagement_stakeholder_seniority_finance, 0)
+    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_month,
+    --_engagement_stakeholder_seniority_hr
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
+    and coalesce(history_day.points_engagement_stakeholder_seniority_hr, 0) = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_day,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
+    and coalesce(history_day.points_engagement_stakeholder_seniority_hr, 0) = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_hr_day,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 0
+    and coalesce(history_day.points_engagement_stakeholder_seniority_hr, 0) = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_day,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
+    and coalesce(history_week.points_engagement_stakeholder_seniority_hr, 0)
+    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_week,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
+    and coalesce(history_week.points_engagement_stakeholder_seniority_hr, 0) = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_hr_week,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 0
+    and coalesce(history_week.points_engagement_stakeholder_seniority_hr, 0)
+    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_week,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
+    and coalesce(history_month.points_engagement_stakeholder_seniority_hr, 0)
+    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_month,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
+    and coalesce(history_month.points_engagement_stakeholder_seniority_hr, 0) = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_hr_month,
+    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 0
+    and coalesce(history_month.points_engagement_stakeholder_seniority_hr, 0)
+    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_month,
     --_feature_deel_ai
     coalesce(final.points_feature_deel_ai, 0) = 1
     and coalesce(history_day.points_feature_deel_ai, 0) = 1 as is_org_ongoing_adopter_of_feature_deel_ai_day,
@@ -664,7 +715,26 @@ select
     coalesce(final.points_integration_sso, 0) = 1
     and coalesce(history_month.points_integration_sso, 0) = 0 as is_org_new_adopter_of_integration_sso_month,
     coalesce(final.points_integration_sso, 0) = 0
-    and coalesce(history_month.points_integration_sso, 0) = 1 as is_org_churned_adopter_of_integration_sso_month
+    and coalesce(history_month.points_integration_sso, 0) = 1 as is_org_churned_adopter_of_integration_sso_month,
+    --_integration_API
+    coalesce(final.points_integration_api, 0) = 1
+    and coalesce(history_day.points_integration_api, 0) = 1 as is_org_ongoing_adopter_of_integration_api_day,
+    coalesce(final.points_integration_api, 0) = 1
+    and coalesce(history_day.points_integration_api, 0) = 0 as is_org_new_adopter_of_integration_api_day,
+    coalesce(final.points_integration_api, 0) = 0
+    and coalesce(history_day.points_integration_api, 0) = 1 as is_org_churned_adopter_of_integration_api_day,
+    coalesce(final.points_integration_api, 0) = 1
+    and coalesce(history_week.points_integration_api, 0) = 1 as is_org_ongoing_adopter_of_integration_api_week,
+    coalesce(final.points_integration_api, 0) = 1
+    and coalesce(history_week.points_integration_api, 0) = 0 as is_org_new_adopter_of_integration_api_week,
+    coalesce(final.points_integration_api, 0) = 0
+    and coalesce(history_week.points_integration_api, 0) = 1 as is_org_churned_adopter_of_integration_api_week,
+    coalesce(final.points_integration_api, 0) = 1
+    and coalesce(history_month.points_integration_api, 0) = 1 as is_org_ongoing_adopter_of_integration_api_month,
+    coalesce(final.points_integration_api, 0) = 1
+    and coalesce(history_month.points_integration_api, 0) = 0 as is_org_new_adopter_of_integration_api_month,
+    coalesce(final.points_integration_api, 0) = 0
+    and coalesce(history_month.points_integration_api, 0) = 1 as is_org_churned_adopter_of_integration_api_month
 
 from final
     left join final as history_day

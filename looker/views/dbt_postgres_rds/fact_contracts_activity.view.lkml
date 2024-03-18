@@ -1,5 +1,5 @@
 view: fact_contracts_activity {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACTS_ACTIVITY"
+  sql_table_name: "DBT_CONTRACTS"."FACT_CONTRACTS_ACTIVITY"
     ;;
 
 ##################
@@ -411,13 +411,6 @@ view: fact_contracts_activity {
       description: "True if the contract is associated with a background check"
     }
 
-    dimension: is_activated_or_deactivated {
-      type: string
-      group_label: "Contract Activity"
-      sql: ${TABLE}.is_activated_or_deactivated ;;
-      description: ""
-    }
-
     dimension: is_effective {
       type: yesno
       group_label: "Contract Activity"
@@ -462,20 +455,6 @@ view: fact_contracts_activity {
       ]
       sql: ${TABLE}.start_date ;;
       description: "Start date of the employee/contractor"
-    }
-
-    dimension: previous_date {
-      type: date
-      group_label: "Contract Activity"
-      sql: ${TABLE}.previous_date ;;
-      description: "Previous date"
-    }
-
-    dimension: next_date {
-      type: date
-      group_label: "Contract Activity"
-      sql: ${TABLE}.next_date ;;
-      description: "Next date"
     }
 
     dimension_group: activated_at {
@@ -635,20 +614,6 @@ view: fact_contracts_activity {
     sql: ${TABLE}."CONTRACT_ID" ;;
     description: "Count distinct contracts"
     drill_fields: [detail*]
-  }
-
-  measure: count_activated {
-    type: sum
-    sql: case when ${is_activated_or_deactivated} = 'activated_contract' then 1 else 0 end ;;
-    filters: [is_activated_or_deactivated: "activated_contract"]
-    drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
-  }
-
-  measure: count_deactivated {
-    type: sum
-    sql: case when ${is_activated_or_deactivated} = 'deactivated_contract' then -1 else 0 end ;;
-    filters: [is_activated_or_deactivated: "deactivated_contract"]
-    drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
   }
 
   measure: total_annual_salary_usd {

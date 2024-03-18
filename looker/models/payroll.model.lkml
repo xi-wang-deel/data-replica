@@ -870,37 +870,16 @@ explore: dim_master_country_teams {
   }
 }
 
-explore: dim_legal_entity {
-  label: "Third Party Liabilities Usage"
-  view_label: "» Legal Entities"
-  description: "This explore presents legal entities and their usage of third party liabilities"
+explore: dim_third_parties {
+  label: "Third Party Liabilities and Salaries"
+  view_label: "» Third Party"
+  description: "Explore with third party definitions based country and entity"
 
-  join: fact_payment_requests {
-    view_label: "Third Party Payout Packages"
+  join: dim_legal_entity {
+    view_label: "Entities information"
     type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_payment_requests.legal_entity_id} ;;
-    fields: [fact_payment_requests.count_third_party_packages]
-  }
-
-  join: dim_third_parties {
-    view_label: "Third Party Profiles"
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${dim_legal_entity.country_code} = ${dim_third_parties.third_party_country} ;;
-    fields: [
-      dim_third_parties.count_third_party_profiles,
-      dim_third_parties.count_external_third_party_profiles,
-      dim_third_parties.count_internal_third_party_profiles,
-      dim_third_parties.third_party_type,
-      dim_third_parties.third_party_name,
-      dim_third_parties.third_party_id,
-      dim_third_parties.third_party_label,
-      dim_third_parties.third_party_type,
-      dim_third_parties.third_party_country,
-      dim_third_parties.created_at_time,
-      dim_third_parties.updated_at_date
-    ]
+    relationship: many_to_one
+    sql_on: ${dim_third_parties.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
 
@@ -929,3 +908,16 @@ explore: fact_prm_pcc_activity {
   view_label: "» PRMs Activities in PCC"
   description: "This table records PRMs' daily activity of task completions in the PCC."
   }
+
+explore: rpt_invoice_and_credit_score {
+  label: "EOR invoice and credit score"
+  view_label: "» EOR invoice and credit score"
+  description: "This report have some EOR invoice, payment and payroll measures per entity and client level for Sarah R. and Nathalia W."
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: inner
+    relationship: one_to_one
+    sql_on: ${rpt_invoice_and_credit_score.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}

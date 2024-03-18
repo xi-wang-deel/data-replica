@@ -299,6 +299,20 @@ view: salesforce_prospects {
     sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
   }
 
+  dimension_group: last_activity {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LAST_ACTIVITY_DATE" ;;
+  }
+
   dimension_group: nurtured {
     view_label: "Milestones"
     type: time

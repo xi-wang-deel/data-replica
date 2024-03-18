@@ -30,7 +30,7 @@ with final as (
         updated_at
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_adjustments') }}
+    from {{ source('deel_employment', 'payroll_tax_adjustments') }}
     where _fivetran_deleted = false
 )
 

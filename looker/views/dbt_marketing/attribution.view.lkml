@@ -476,7 +476,7 @@ view: attribution {
     view_label: "Milestones"
     type: time
     timeframes: [day_of_week, date, week, month, quarter, year]
-    sql: ${TABLE}."SALES_READY" ;;
+    sql: ${TABLE}."SALES_READY_DATE" ;;
   }
 
   dimension_group: sales_working {
@@ -1407,6 +1407,14 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_demo} / nullif(${d_num_sales_working}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: srl_to_swl {
+    label: "% SRL to SWL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_sales_ready}, 0) ;;
     value_format_name: percent_2
   }
 

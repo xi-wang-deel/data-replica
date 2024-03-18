@@ -27,6 +27,8 @@ select
     cc.ai_type,
     c.user_type,
     c.profile_type,
+    c.user_category,
+    c.channel,
     -- Numerics
     cc.feedback_score,
     cc.feedback_last_response_time,

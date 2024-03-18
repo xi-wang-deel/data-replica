@@ -285,6 +285,41 @@ view: rpt_payroll_cycle_quality_framework {
     description: "Experience type of the payroll cycle, e.g. GP, PEO, EOR."
   }
 
+  dimension: driven_by {
+    type: string
+    sql: ${TABLE}.driven_by ;;
+    description: "Department or person that drives the key reason of the imperfect cycle"
+  }
+
+  dimension: completed_by {
+    type: string
+    sql: ${TABLE}.completed_by ;;
+    description: "User id of the Deel employee that completed the last task of the cycle"
+  }
+
+  dimension: completed_by_name {
+    type: string
+    sql: ${TABLE}.completed_by_name ;;
+    description: "Name of the Deel employee who completed the last task of the cycle"
+  }
+
+  dimension: completed_by_email {
+    type: string
+    sql: ${TABLE}.completed_by_email ;;
+    description: "Email of the Deel employee who completed the last task of the cycle"
+  }
+
+  dimension: completed_by_title {
+    type: string
+    sql: ${TABLE}.completed_by_title ;;
+    description: "Job title of the Deel employee who completed the last task of the cycle"
+  }
+
+  dimension: task_template_id {
+    type: string
+    sql: ${TABLE}.task_template_id ;;
+    description: "The ID of the last task that was manually completed of the cycle"
+  }
 
 
 #}

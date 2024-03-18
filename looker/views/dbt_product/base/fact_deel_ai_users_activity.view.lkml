@@ -33,6 +33,14 @@ view: fact_deel_ai_users_activity {
 
 #{
 
+  dimension: pk {
+    type: string
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}.date_day ;;
+    description: "primary key"
+  }
+
   dimension: date_day {
     type: date
     sql: ${TABLE}.date_day ;;
@@ -61,6 +69,12 @@ view: fact_deel_ai_users_activity {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Id of the organization."
+  }
+
+  dimension: user_category {
+    type: string
+    sql: ${TABLE}.user_category ;;
+    description: "User category who initiated the conversation. // client, employee, internal, unknown (profile_type was added in Feb 2024 and there were no values before that. Unknown refers to a deel user could be an employee or client)"
   }
 
   dimension: is_active_today {

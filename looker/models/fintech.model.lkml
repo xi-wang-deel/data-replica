@@ -6,6 +6,8 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
+include: "../views/dbt_fintech/base/*.view.lkml"
+include: "../views/dbt_fintech/refined/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 
 ################
@@ -13,34 +15,41 @@ include: "../views/dbt_payments/*.view.lkml"
 ################
 
 explore: dim_profile {
-  label: "Fact Advances"
-  join: advances {
+  label: "Deel Advance"
+  view_label: "» Contractors"
+  sql_always_where: ${dim_profile.profile_type} = 'contractor' ;;
+  join: fact_advances {
+    view_label: "Advances"
     from: fact_advances
     relationship: one_to_many
-    sql_on: ${dim_profile.profile_id} = ${advances.contractor_id} ;;
+    sql_on: ${dim_profile.profile_id} = ${fact_advances.contractor_id} ;;
   }
-  join: contracts {
+  join: fact_contracts {
+    view_label: "Contracts"
     from: fact_contracts
     relationship: many_to_one
-    sql_on: ${advances.contract_id} = ${contracts.contract_id} ;;
+    sql_on: ${fact_advances.contract_id} = ${fact_contracts.contract_id} ;;
   }
   join: clients {
+    view_label: "Clients"
     from: dim_profile
     relationship: many_to_one
-    sql_on: ${contracts.client_profile_id} = ${clients.profile_id} ;;
+    sql_on: ${fact_contracts.client_profile_id} = ${clients.profile_id} ;;
   }
-  join: organizations {
+  join: dim_organization {
+    view_label: "Organizations"
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organizations.id} = ${contracts.organization_id} ;;
+    sql_on: ${dim_organization.id} = ${fact_contracts.organization_id} ;;
   }
-  join: work_statements {
+  join: fact_work_statements {
+    view_label: "Work Statements"
     from: fact_work_statements
     type: left_outer
     relationship: one_to_one
-    sql_on: ${advances.contract_id} = ${work_statements.contract_id}
-     and ${advances.created_at_date} between ${work_statements.effective_date} and ${work_statements.next_or_current_effective_date};;
+    sql_on: ${fact_advances.contract_id} = ${fact_work_statements.contract_id}
+     and ${fact_advances.created_date} between ${fact_work_statements.effective_date} and ${fact_work_statements.next_or_current_effective_date};;
   }
 }
 

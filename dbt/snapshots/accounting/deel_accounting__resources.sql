@@ -1,13 +1,15 @@
 {% snapshot deel_accounting__resources_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'hr_snapshot', 'snapshot'],
+    tags = ['do_not_run'],
     target_schema = 'deel_accounting',
     unique_key = 'id',
     strategy = 'check',
     check_cols = 'all',
   )
 }}
+
+-- DEPRECATED, WILL BE REMOVED
 
     select
         coalesce(old_id::text, id::text)::number(38,0) as id, -- coalesce used to correct primary key change in Nov 2023

@@ -134,7 +134,7 @@ deel_ai_per_org as (
     group by 1
 ),
 
--- REFERRALS
+-- ENGAGEMENT: REFERRALS
 referrals_per_org as (
     select
         p.last_organization_id as organization_id,
@@ -146,6 +146,16 @@ referrals_per_org as (
         r.status != 'INVALID'
         and r.inviter_type = 'client'
         and r.demo_date >= current_timestamp() - interval '6 months'
+    group by 1
+),
+
+-- ENGAGEMENT: VP + FINANCE & VP + HR
+stakeholder_seniority_level_per_org as (
+    select
+        organization_id,
+        max(stakeholder_seniority_level_finance) as stakeholder_seniority_level_finance,
+        max(stakeholder_seniority_level_hr) as stakeholder_seniority_level_hr
+    from {{ ref('stg_gainsight_deel__company') }}
     group by 1
 ),
 
@@ -306,6 +316,15 @@ integrations_per_org as (
     group by 1
 ),
 
+api_per_org as (
+    select organization_id
+    from {{ ref('fact_api_org_monthly_activity') }}
+    where
+        activity_month = date_trunc('month', current_date() - interval '1 day')
+        and (is_org_subscribed_to_webhook = true or is_org_actively_using_api = true)
+    group by 1
+),
+
 
 -----------------------------------------
 -- AGGREGATES
@@ -408,6 +427,7 @@ aggregates as (
         ipo.count_active_expense_management_integrations,
         ipo.count_active_hris_integrations,
         ipo.count_active_sso_integrations,
+        iff(api.organization_id is not null, true, false) as is_api_integration_adopted,
 
 
         -- ORG LEVEL FEATURES
@@ -488,6 +508,22 @@ aggregates as (
             when refpo.count_closed_referrals >= 1 then 'adopted'
             else 'no_adoption'
         end as referral_closed_usage_level,
+
+        -- Client stakeholder seniority levels
+        sslpo.stakeholder_seniority_level_finance,
+        sslpo.stakeholder_seniority_level_hr,
+        'Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing'
+            as stakeholder_seniority_level_finance_definition,
+        'HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing'
+            as stakeholder_seniority_level_hr_definition,
+        case
+            when sslpo.stakeholder_seniority_level_finance in (4, 5) then 'adopted'
+            else 'no_adoption'
+        end as stakeholder_seniority_level_finance_usage_level,
+        case
+            when sslpo.stakeholder_seniority_level_hr in (4, 5) then 'adopted'
+            else 'no_adoption'
+        end as stakeholder_seniority_level_hr_usage_level,
 
         -- CONTRACT LEVEL FEATURES
         -- equipment - all contract types
@@ -624,6 +660,8 @@ aggregates as (
 
         iff(referral_made_usage_level = 'adopted', 1, 0) as points_engagement_referral_made,
         iff(referral_closed_usage_level = 'adopted', 1, 0) as points_engagement_referral_closed,
+        iff(stakeholder_seniority_level_finance_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_finance,
+        iff(stakeholder_seniority_level_hr_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_hr,
 
         iff(active_gp_contracts > 0, 1, 0) as points_product_gp,
         iff(active_eor_contracts > 0, 1, 0) as points_product_eor,
@@ -642,6 +680,7 @@ aggregates as (
         iff(ipo.count_active_hris_integrations > 0, 1, 0) as points_integration_hris,
         iff(org.is_deel_engage_enabled = true, 1, 0) as points_integration_deel_engage,
         iff(ipo.count_active_sso_integrations > 0, 1, 0) as points_integration_sso,
+        iff(is_api_integration_adopted = true, 1, 0) as points_integration_api,
 
         points_feature_workflows
         + points_feature_org_chart
@@ -661,7 +700,9 @@ aggregates as (
         + points_feature_deel_ai as feature_points,
 
         points_engagement_referral_made
-        + points_engagement_referral_closed as engagement_points,
+        + points_engagement_referral_closed
+        + points_engagement_stakeholder_seniority_finance
+        + points_engagement_stakeholder_seniority_hr as engagement_points,
 
         points_product_gp
         + points_product_eor
@@ -679,7 +720,8 @@ aggregates as (
         + points_integration_expense_management
         + points_integration_hris
         + points_integration_deel_engage
-        + points_integration_sso as integration_points,
+        + points_integration_sso
+        + points_integration_api as integration_points,
 
         feature_points + product_points + integration_points + engagement_points as total_points,
 
@@ -711,6 +753,10 @@ aggregates as (
             on org.organization_id = dapo.organization_id
         left join referrals_per_org as refpo
             on org.organization_id = refpo.organization_id
+        left join api_per_org as api
+            on org.organization_id = api.organization_id
+        left join stakeholder_seniority_level_per_org as sslpo
+            on org.organization_id = sslpo.organization_id
 
         -- PER CONTRACT CTEs
         left join aggregates_contract_level as acl
@@ -750,6 +796,8 @@ final as (
         deel_ai_usage_level,
         referral_made_usage_level,
         referral_closed_usage_level,
+        stakeholder_seniority_level_finance_usage_level,
+        stakeholder_seniority_level_hr_usage_level,
 
         workflows_threshold_definition,
         org_chart_threshold_definition,
@@ -769,6 +817,8 @@ final as (
         deel_ai_threshold_definition,
         referral_made_definition,
         referral_closed_definition,
+        stakeholder_seniority_level_finance_definition,
+        stakeholder_seniority_level_hr_definition,
 
         -- Numerics
         active_ic_contracts,
@@ -844,6 +894,8 @@ final as (
 
         points_engagement_referral_made,
         points_engagement_referral_closed,
+        points_engagement_stakeholder_seniority_finance,
+        points_engagement_stakeholder_seniority_hr,
 
         points_product_gp,
         points_product_eor,
@@ -862,6 +914,7 @@ final as (
         points_integration_hris,
         points_integration_deel_engage,
         points_integration_sso,
+        points_integration_api,
 
         feature_points,
         product_points,
@@ -876,7 +929,8 @@ final as (
         is_deel_hr_adopted,
         has_deel_iq_enabled,
         is_golden_organization,
-        is_deel_engage_enabled
+        is_deel_engage_enabled,
+        is_api_integration_adopted
 
     from aggregates
 )

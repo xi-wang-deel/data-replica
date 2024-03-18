@@ -884,8 +884,8 @@ Specifies if amendment backdating (effective date in the past) is allowed or not
 
 -- AMENDMENT SETTINGS ITEMS
 
-{% docs deel_eor_experience__amendment_settings_items__amendment_item_id %}
-Primary key Id of the item
+{% docs deel_eor_experience__amendment_settings_items__amendment_settings_item_id %}
+Primary key Id of the settings item
 {% enddocs %}
 
 {% docs deel_eor_experience__amendment_settings_items__amendment_settings_id %}

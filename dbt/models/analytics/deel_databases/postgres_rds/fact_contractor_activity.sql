@@ -212,9 +212,20 @@ full_outer as (
                 acc.day = cip.date
                 and acc.contractor_id = cip.contractor_id
                 and coalesce(acc.organization_id, 0) = coalesce(cip.organization_id, 0)
+),
+
+advance_eligibility as (
+    select distinct
+        contractor_id,
+        validity_start_at::date as validity_start_date,
+        validity_end_at::date as validity_end_date
+    from {{ ref('stg_deel_public__advance_eligibility_intervals') }}
+    where
+        validity_start_at != validity_end_at
+        or validity_end_at is null
 )
 
-select
+select distinct
         -- Primary key
     {{ dbt_utils.generate_surrogate_key([
         'coalesce(sfo.day, aca.date)', 
@@ -269,6 +280,7 @@ select
     coalesce(cii.count_total_invoices_issued_at_paid_processing, 0) as count_total_invoices_issued_at_paid_processing,
     coalesce(cii.sum_total_invoices_issued_at_usd_paid_processing, 0) as sum_total_invoices_issued_at_usd_paid_processing,
     -- Advances
+    advance_eligibility.contractor_id is not null as is_eligible_for_advance,
     coalesce(aca.count_total_advances_active, 0) as count_total_advances_active,
     coalesce(aca.sum_total_advance_amount_active_usd, 0) as sum_total_advance_amount_active_usd,
     coalesce(aca.sum_total_advance_revenue_active_usd, 0) as sum_total_advance_revenue_active_usd,
@@ -285,3 +297,13 @@ from full_outer as sfo
         -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
         and sfo.contractor_id = cii.contractor_id
         and sfo.organization_id = cii.organization_id
+    left join advance_eligibility as advance_eligibility
+        on
+            coalesce(sfo.contractor_id, aca.contractor_id) = advance_eligibility.contractor_id
+            and (
+                (advance_eligibility.validity_end_date is null and coalesce(sfo.day, aca.date) >= advance_eligibility.validity_start_date)
+                or (
+                    advance_eligibility.validity_end_date is not null
+                    and coalesce(sfo.day, aca.date) between advance_eligibility.validity_start_date and advance_eligibility.validity_end_date
+                )
+            )

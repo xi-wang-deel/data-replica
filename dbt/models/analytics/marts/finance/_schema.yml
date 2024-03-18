@@ -89,9 +89,25 @@ models:
         description: |
           {{ doc("contractor_balances__has_currently_active_contract") }}
 
+      - name: is_deel_shield
+        description: |
+          {{ doc("contractor_balances__is_deel_shield") }}
+
+      - name: is_deel_card
+        description: |
+          {{ doc("contractor_balances__is_deel_card") }}
+
+      - name: is_deel_advance
+        description: |
+          {{ doc("contractor_balances__is_deel_advance") }}
+
       - name: is_paired_margin_model
         description: |
           {{ doc("contractor_balances__is_paired_margin_model") }}
+
+      - name: is_paired_transaction
+        description: |
+          {{ doc("contractor_balances__is_paired_transaction") }}          
 
       - name: is_amount_consistent
         description: |
@@ -251,7 +267,11 @@ models:
 
       - name: fintech_invoice_payment_sub_status
         description: |
-          {{ doc("fintech_margin_payin__fintech_invoice_payment_sub_status") }}          
+          {{ doc("fintech_margin_payin__fintech_invoice_payment_sub_status") }}
+
+      - name: deel_organization_type
+        description: |
+          {{ doc("fintech_margin_payin__deel_organization_type") }}          
 
       - name: amount
         description: |

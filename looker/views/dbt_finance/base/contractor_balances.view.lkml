@@ -171,6 +171,34 @@ view: contractor_balances {
     sql: ${TABLE}.is_paired_margin_model ;;
   }
 
+  dimension: is_deel_shield {
+    type: yesno
+    group_label: " Booleans"
+    description: "boolean to check if transaction is deel shield (invoice payment_method = 'internal')"
+    sql: ${TABLE}.is_deel_shield ;;
+  }
+
+  dimension: is_deel_card {
+    type: yesno
+    group_label: " Booleans"
+    description: "boolean to check if transaction is deel_card (transaction has deel card financial transaction)"
+    sql: ${TABLE}.is_deel_card ;;
+  }
+
+  dimension: is_deel_advance {
+    type: yesno
+    group_label: " Booleans"
+    description: "boolean to check if transaction is deel_advance (pay-in or pay-out) "
+    sql: ${TABLE}.is_deel_advance ;;
+  }
+
+  dimension: is_paired_transaction {
+    type: yesno
+    group_label: " Booleans"
+    description: "boolean to check if transaction is_deel_shield or is_deel_card or is_deel_advance or is_paired_margin_model"
+    sql: ${TABLE}.is_paired_transaction ;;
+  }
+
   dimension: is_amount_consistent {
     type: yesno
     group_label: " Booleans"

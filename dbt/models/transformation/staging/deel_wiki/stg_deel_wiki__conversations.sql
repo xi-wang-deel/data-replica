@@ -20,6 +20,25 @@ with final as (
         user_type,
         title,
         profile_type,
+        case
+            when
+                lower(user_type) in ('deel_user', 'slack_external_user')
+                and (profile_type is null or profile_type = 'client') then 'client'
+
+            when
+                lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'internal'
+
+            when lower(user_type) = 'deel_user' and profile_type = 'employee' then 'employee'
+
+            else 'unknown'
+        end as user_category,
+
+        case
+            when lower(user_type) = 'slack_external_user' then 'slack integration'
+            when contains(lower(user_type), 'slack') then 'slack'
+            when contains(lower(user_type), 'zapier') then 'zapier'
+            else 'app'
+        end as channel,
 
         -- Numerics
         user_ref,

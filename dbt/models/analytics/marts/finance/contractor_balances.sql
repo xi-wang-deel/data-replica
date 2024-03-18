@@ -230,6 +230,19 @@ fintech__margin_payin as (
     qualify row_number() over (partition by invoice_id order by issued_at asc) = 1
 ),
 
+treasury_reconciliations as (
+    select
+        r.deel_platform_id,
+        r.deel_platform_type,
+        sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount
+    from {{ ref('fact_treasury_reconciliations') }} as r
+        left join {{ ref('fact_treasury_transactions') }} as t
+            on r.reconciliation_id = t.reconciliation_id
+    where
+        r.is_reconciled = true
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -266,7 +279,11 @@ final as (
         do.name = 'Deel HQ' as is_deel_internal,
         iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
         ac.currently_active_contract_oids, -- String field, but logically belongs here
+        coalesce(fi.payment_method = 'internal', false) as is_deel_shield,
+        coalesce(r.deel_platform_id is not null, false) as is_deel_card,
+        coalesce(ft.advance_id is not null or ft.repayment_id, false) as is_deel_advance,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
+        is_deel_shield or is_deel_card or is_deel_advance or is_paired_margin_model as is_paired_transaction,
         iff(cb.transaction_type = 'pay_out', cb.amount_usd - cwm.initial_withdrawal_amount_usd < 1, cb.amount_usd - fi.amount_usd < 1)
             as is_amount_consistent,
         -- Dates
@@ -295,6 +312,13 @@ final as (
                 and cb.transaction_type = 'pay_in'
         left join fintech__margin_payin as fmp
             on fi.parent_invoice_id = fmp.invoice_id
+        left join treasury_reconciliations as r
+            on
+                cb.transaction_type = 'pay_in'
+                and cb.transaction_id = r.deel_platform_id
+                and r.deel_platform_type = 'Transaction'
+        left join {{ ref('fact_transactions') }} as ft
+            on cb.transaction_id = ft.transaction_id
 )
 
 select *

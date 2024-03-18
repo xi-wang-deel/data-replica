@@ -9,7 +9,7 @@
 with opportunities as (
     select
         *,
-        opportunity_type = 'New Business' as is_new_business
+        opportunity_type in ('New Business', 'PAYGO - New Business') as is_new_business
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
