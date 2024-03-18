@@ -15,7 +15,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id="bi_daily",
+    dag_id="people_analytics",
     schedule_interval="0 */12 * * *",
     tags=["people"],
     default_args=default_args,
