@@ -1043,6 +1043,26 @@ Creation date of the third party record
 Last updated time for the third party record
 {% enddocs %}
 
+{% docs dim_third_parties__bank_country_code %}
+Country code of the bank. It is registered as alpha2 country code.
+{% enddocs %}
+
+{% docs dim_third_parties__bank_name %}
+Name of the bank.
+{% enddocs %}
+
+{% docs dim_third_parties__currency %}
+Currency code of the transfer. It is registered in three letters format.
+{% enddocs %}
+
+{% docs dim_third_parties__swift_bic %}
+Bank SWIFT BIC code.
+{% enddocs %}
+
+{% docs dim_third_parties__iban %}
+Bank IBAN code.
+{% enddocs %}
+
 # fact_prm_pcc_activity
 
 {% docs fact_prm_pcc_activity__task_template_id %}
