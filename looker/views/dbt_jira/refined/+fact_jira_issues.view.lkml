@@ -202,7 +202,7 @@ view: +fact_jira_issues {
 
   dimension: jira_issue_link {
     type: string
-    sql: ${TABLE}."ISSUE_KEY"  ;;
+    sql: ${TABLE}.issue_key  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "View in Jira"
     description: "JIRA Issue Hyperlink"
@@ -210,7 +210,7 @@ view: +fact_jira_issues {
 
   dimension: jira_epic_link {
     type: string
-    sql: ${TABLE}."EPIC_KEY"  ;;
+    sql: ${TABLE}.epic_key  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "View EPIC in Jira"
     description: "JIRA Epic Hyperlink"
@@ -218,7 +218,7 @@ view: +fact_jira_issues {
 
   dimension: label_tag {
     type: string
-    sql: array_to_string(${TABLE}."LABELS_ARRAY", ', ') ;;
+    sql: array_to_string(${TABLE}.labels_array, ', ') ;;
     description: "Labels/Tags inserted into the Issue"
   }
 
@@ -238,43 +238,43 @@ view: +fact_jira_issues {
 
   dimension: assignee_email {
     type: string
-    sql: substring(${TABLE}."ASSIGNEE_EMAIL", 0, position('@' in ${TABLE}."ASSIGNEE_EMAIL") - 1) || '@deel.com' ;;
+    sql: substring(${TABLE}.assignee_email, 0, position('@' in ${TABLE}.assignee_email) - 1) || '@deel.com' ;;
     description: "Assignee Email."
   }
 
   dimension: issue_type_is_task {
     type: yesno
-    sql: ${TABLE}."ISSUE_TYPE" = 'Task' ;;
+    sql: ${TABLE}.issue_type = 'Task' ;;
     description: "Filters Issue of Type equal to Task."
   }
 
   dimension: issue_type_is_bug {
     type: yesno
-    sql: ${TABLE}."ISSUE_TYPE" = 'Bug' ;;
+    sql: ${TABLE}.issue_type = 'Bug' ;;
     description: "Filters Issue of Type equal to Bug"
   }
 
   dimension: issue_type_is_task_subtask {
     type: yesno
-    sql: ${TABLE}."ISSUE_TYPE" in ('Task', 'Subtask');;
+    sql: ${TABLE}.issue_type in ('Task', 'Subtask');;
     description: "Filters Issue of Type equal to Task/Subtask."
   }
 
   dimension: has_code_changes {
     type: yesno
-    sql: ${TABLE}."HAS_CODE_CHANGES" = 1   ;;
+    sql: ${TABLE}.has_code_changes = 1   ;;
     description: "Is true if Issue has any pull request linked in Jira"
   }
 
   dimension: was_escalated {
     type: yesno
-    sql: ${TABLE}."WAS_ESCALATED" = 'Escalated'   ;;
+    sql: ${TABLE}.was_escalated = 'Escalated'   ;;
     description: "Is true if issue had Escalated status in Jira"
   }
 
   dimension: is_reopened {
     type: yesno
-    sql: ${TABLE}."TIMES_REOPENED" > 0  ;;
+    sql: ${TABLE}.times_reopened > 0  ;;
     description: "Is true if issues were reopened"
   }
 
@@ -286,19 +286,19 @@ view: +fact_jira_issues {
 
   dimension: is_cs_dev_bug {
     type: yesno
-    sql: ${TABLE}."PRODUCTION_BUG" in ('CS Production Bug')   ;;
+    sql: ${TABLE}.production_bug in ('CS Production Bug')   ;;
     description: "Is true for issues_type = 'Bug', with Code Changes/PR in Github and assigned to CS-Dev"
   }
 
   dimension: user_is_dev {
     type: yesno
-    sql: ${TABLE}."USER_GROUP_DEV" in ('dev')  ;;
+    sql: ${TABLE}.user_group_dev in ('dev')  ;;
     description: "Is true if user is from dev group"
   }
 
   dimension: oshd_duration_hours_of_escalated_tickets {
     type: number
-    sql: coalesce(${TABLE}."OSHD_DURATION_MIN_OF_ESCALATED_TICKETS",0)/60 ;;
+    sql: coalesce(${TABLE}.oshd_duration_min_of_escalated_tickets,0)/60 ;;
     description: "How much time did it take to resolve escalated issues (in hours)?"
   }
 
@@ -311,7 +311,7 @@ view: +fact_jira_issues {
 
   dimension: team_handling {
     type: string
-    sql: coalesce(${TABLE}."OSHD_TEAM_HANDLING",${TABLE}."TEAM_HANDLING") ;;
+    sql: coalesce(${TABLE}.oshd_team_handling,${TABLE}.team_handling) ;;
     description: "Team Handling the Request"
   }
 
@@ -330,13 +330,13 @@ view: +fact_jira_issues {
   dimension: standardised_employment_country {
     type: string
     sql: case
-            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Cyprus - Affiliate' then 'Cyprus'
-            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Czech Republic' then 'Czechia'
-            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'South Korea' then 'Korea, Republic of'
-            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Taiwan' then 'Taiwan, Province of China'
-            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'United States of America' then 'United States'
-            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Vietnam' then 'Viet Nam'
-            else ${TABLE}."EMPLOYMENT_COUNTRY"
+            when ${TABLE}.employment_country = 'Cyprus - Affiliate' then 'Cyprus'
+            when ${TABLE}.employment_country = 'Czech Republic' then 'Czechia'
+            when ${TABLE}.employment_country = 'South Korea' then 'Korea, Republic of'
+            when ${TABLE}.employment_country = 'Taiwan' then 'Taiwan, Province of China'
+            when ${TABLE}.employment_country = 'United States of America' then 'United States'
+            when ${TABLE}.employment_country = 'Vietnam' then 'Viet Nam'
+            else ${TABLE}.employment_country
         end;;
     description: "Custom Standarised names for employment country"
   }
@@ -344,7 +344,7 @@ view: +fact_jira_issues {
   dimension: was_declined {
     label: "Was Declined?"
     type: yesno
-    sql: ${TABLE}."RESOLUTION" = 'Declined';;
+    sql: ${TABLE}.resolution = 'Declined';;
     description: "Is true When ticket labeled as declined"
   }
 
@@ -367,7 +367,7 @@ view: +fact_jira_issues {
     label: "Release Type Array"
     group_label: "GTM"
     type: string
-    sql: array_to_string(${TABLE}."RELEASE_TYPE", ', ') ;;
+    sql: array_to_string(${TABLE}.release_type, ', ') ;;
     description: "GTM Release Type"
   }
 
@@ -375,14 +375,14 @@ view: +fact_jira_issues {
     label: "Stakeholders Array"
     group_label: "GTM"
     type: string
-    sql: array_to_string(${TABLE}."STAKEHOLDERS", ', ') ;;
+    sql: array_to_string(${TABLE}.stakeholders, ', ') ;;
     description: "GTM Stakeholders"
   }
 
   dimension: gtm_issue_link {
     type: string
     group_label: "GTM"
-    sql: array_to_string(${TABLE}."CAUSED_BY_ISSUE_KEYS", ', ')  ;;
+    sql: array_to_string(${TABLE}.caused_by_issue_keys, ', ')  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "View GTM project issue in Jira"
     description: "View GTM project issue in Jira"
@@ -853,7 +853,7 @@ measure: count_cs_dev_tickets {
 
     measure: total_story_points {
       type: sum
-      sql: ${TABLE}."STORY_POINTS" ;;
+      sql: ${TABLE}.story_points ;;
       description: "Total Story Points assigned to the Issue"
     }
 
@@ -1265,7 +1265,7 @@ measure: count_cs_dev_tickets {
 
   measure: max_priority_order {
     type: string
-    sql: min(${TABLE}."PRIORITY_ORDER");;
+    sql: min(${TABLE}.priority_order);;
     group_label: "Priority metrics"
     description: "Displays the Highest Priority Order for the aggregated JIRA Issues"
   }
@@ -1273,7 +1273,7 @@ measure: count_cs_dev_tickets {
   measure: avg_priority_order {
     type: average
     value_format: "0.0"
-    sql: split_part(${TABLE}."PRIORITY_ORDER", ')', 1)::number;;
+    sql: split_part(${TABLE}.priority_order, ')', 1)::number;;
     group_label: "Priority metrics"
     description: "Average Priority Order for the aggregated JIRA Issues"
   }

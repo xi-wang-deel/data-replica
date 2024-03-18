@@ -113,7 +113,7 @@ view: fact_jira_issues {
 
   dimension: issue_description {
     type: string
-    sql: ${TABLE}."ISSUE_DESCRIPTION";;
+    sql: ${TABLE}.issue_description;;
     description: "Issue summary describing the problem."
   }
 
@@ -1970,7 +1970,7 @@ dimension_group: sla_start_timer{
     label: "Release Date"
     group_label: "GTM"
     type: date
-    sql: ${TABLE}."CURRENT_RELEASE_DATE";;
+    sql: ${TABLE}.current_release_date;;
     description: "GTM Release Date - JIRA Project Customfield"
   }
 
@@ -1988,7 +1988,7 @@ dimension_group: sla_start_timer{
       year
     ]
     #convert_tz: no
-    sql: ${TABLE}."CURRENT_RELEASE_DATE" ;;
+    sql: ${TABLE}.current_release_date ;;
   description: "GTM Latest Release Date - JIRA Project Customfield"
   }
 
@@ -2006,7 +2006,7 @@ dimension_group: sla_start_timer{
       year
     ]
     #convert_tz: no
-    sql: ${TABLE}."FIRST_RELEASE_DATE" ;;
+    sql: ${TABLE}.first_release_date ;;
   description: "GTM First original Release Date - JIRA Project Customfield"
   }
 
@@ -2014,7 +2014,7 @@ dimension_group: sla_start_timer{
     label: "Release PM"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."RELEASE_PM";;
+    sql: ${TABLE}.release_pm;;
   description: "GTM Release PM"
   }
 
@@ -2022,7 +2022,7 @@ dimension_group: sla_start_timer{
     label: "Product Ops"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."PRODUCT_OPS";;
+    sql: ${TABLE}.product_ops;;
     description: "GTM Product OPS"
   }
 
@@ -2030,7 +2030,7 @@ dimension_group: sla_start_timer{
     label: "Release Tier"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."RELEASE_TIER";;
+    sql: ${TABLE}.release_tier;;
     description: "GTM Release Tier"
   }
 
@@ -2038,14 +2038,14 @@ dimension_group: sla_start_timer{
     label: "Item"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_ITEM";;
+    sql: ${TABLE}.gtm_item;;
   description: " GTM Item customfield "
   }
 
   dimension: financial_implications {
     hidden:yes
     type: string
-    sql: ${TABLE}."FINANCIAL_IMPLICATIONS";;
+    sql: ${TABLE}.financial_implications;;
   description: "Indicates if Issue has Financial Implications"
   }
 
@@ -2053,7 +2053,7 @@ dimension_group: sla_start_timer{
     label: "Financial Implications"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_FINANCIAL_IMPLICATIONS";;
+    sql: ${TABLE}.caused_by_issue_financial_implications;;
     description: "GTM Financial Implications"
   }
 
@@ -2061,7 +2061,7 @@ dimension_group: sla_start_timer{
     label: "Product Vertical"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_PRODUCT_VERTICAL";;
+    sql: ${TABLE}.gtm_product_vertical;;
     description: "GTM Product Vertical"
   }
 
@@ -2069,7 +2069,7 @@ dimension_group: sla_start_timer{
     label: "Product Team"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_PRODUCT_TEAM" ;;
+    sql: ${TABLE}.gtm_product_team ;;
     description: "The GTM Product team"
   }
 
@@ -2077,7 +2077,7 @@ dimension_group: sla_start_timer{
     label: "Product SLA Compliance"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_PRODUCT_SLA_COMPLIANCE";;
+    sql: ${TABLE}.gtm_product_sla_compliance;;
     description: "This field is one out of three responsible to define the Successful GTM compliance epic. It relates to when product provids documentation, confirms and involves stakeholders on time as per process's mandatory notice periods."
   }
 
@@ -2085,7 +2085,7 @@ dimension_group: sla_start_timer{
     label: "Product Governance Compliance"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_COMPLIANCE";;
+    sql: ${TABLE}.gtm_product_governance_compliance;;
     description: "This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is when product closed all product tickets before gtm epic went live and gtm epic transited into Live status without delay"
   }
 
@@ -2093,7 +2093,7 @@ dimension_group: sla_start_timer{
     label: "Product Governance Epic Delays"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_EPIC_DELAYS";;
+    sql: ${TABLE}.gtm_product_governance_epic_delays;;
     description: "This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info)"
   }
 
@@ -2101,7 +2101,7 @@ dimension_group: sla_start_timer{
     label: "Product Governance Closed Tickets"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_CLOSED_TICKETS";;
+    sql: ${TABLE}.gtm_product_governance_closed_tickets;;
     description: "This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info)"
   }
 
@@ -2373,7 +2373,7 @@ dimension_group: sla_start_timer{
     label: "Stakeholder Governance Closed Tickets"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_STAKEHOLDER_GOVERNANCE_CLOSED_TICKETS";;
+    sql: ${TABLE}.gtm_stakeholder_governance_closed_tickets;;
     description: "This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is to track if stakeholder tickets were closed before the gtm epic went live."
   }
 
@@ -2381,7 +2381,7 @@ dimension_group: sla_start_timer{
     label: "Successful Compliance"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_SUCCESSFUL_COMPLIANCE";;
+    sql: ${TABLE}.gtm_successful_compliance;;
     description: "This field defines if the GTM epic was compliant or not. It is defined based on the following fields : gtm_product_governance_compliance, gtm_product_governance_epic_delays and gtm_stakeholder_governance_closed_tickets"
   }
 
@@ -2389,7 +2389,7 @@ dimension_group: sla_start_timer{
     label: "GTM Ticket Type"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_TICKET_TYPE";;
+    sql: ${TABLE}.gtm_ticket_type;;
     description: "This filed is used to identify the type of GTM ticket."
   }
 
@@ -2397,7 +2397,7 @@ dimension_group: sla_start_timer{
     label: "Stakeholder Ticket Type"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_STAKEHOLDER_TICKET_TYPE";;
+    sql: ${TABLE}.gtm_stakeholder_ticket_type;;
     description: "This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project."
   }
 
@@ -2405,28 +2405,28 @@ dimension_group: sla_start_timer{
     label: "Stakeholder Governance - Team Level Compliance"
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."GTM_STAKEHOLDER_GOVERNANCE_TEAM_LEVEL_COMPLIANCE";;
+    sql: ${TABLE}.gtm_stakeholder_governance_team_level_compliance;;
     description: "This field is used only in the GTM JIRA project and with it we can identify on ticket level, if the responsible stakeholder met the compliance criteria or not."
   }
 
   dimension: caused_by_issue_ids {
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_IDS";;
+    sql: ${TABLE}.caused_by_issue_ids;;
     description: "GTM Caused by Issue IDs"
   }
 
   dimension: caused_by_issue_keys {
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_KEYS";;
+    sql: ${TABLE}.caused_by_issue_keys;;
     description: "GTM Caused by Issue Keys"
   }
 
   dimension: caused_by_issue_statuses {
     group_label: "GTM"
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_STATUSES";;
+    sql: ${TABLE}.caused_by_issue_statuses;;
     description: "GTM Cause by Issue Statuses"
   }
 
@@ -2502,7 +2502,7 @@ dimension_group: sla_start_timer{
     type: string
     label: "GM Contract ID"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_CONTRACT_ID" ;;
+    sql: ${TABLE}.gm_contract_id ;;
     description: "Contract ID for visa being serviced by GM"
   }
 
@@ -2510,7 +2510,7 @@ dimension_group: sla_start_timer{
     type: string
     label: "Visa Country"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_COUNTRY" ;;
+    sql: ${TABLE}.gm_country" ;;
     description: "Country for visa being serviced by GM"
   }
 
@@ -2518,7 +2518,7 @@ dimension_group: sla_start_timer{
     type: string
     label: "GM Request Type"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_REQUEST_TYPE" ;;
+    sql: ${TABLE}.gm_request_type ;;
     description: "Main-category for Mobility Tickets"
   }
 
@@ -2526,7 +2526,7 @@ dimension_group: sla_start_timer{
     type: string
     label: "GM Request Sub-Type"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_REQUEST_SUBTYPE" ;;
+    sql: ${TABLE}.gm_request_subtype ;;
     description: "Sub-category for Mobility Tickets"
   }
 
@@ -2534,7 +2534,7 @@ dimension_group: sla_start_timer{
     type: string
     label: "Visa Type"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_VISA_TYPE_ARRAY" ;;
+    sql: ${TABLE}.gm_visa_type_array ;;
     description: "Type of visa being serviced by GM"
   }
 
@@ -2542,7 +2542,7 @@ dimension_group: sla_start_timer{
     type: yesno
     label: "Internal Visa"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_INTERNAL_VISA" ;;
+    sql: ${TABLE}.gm_internal_visa ;;
     description: "Indicates whether ther visa being serviced by GM is for an internal employee"
   }
 
@@ -2619,7 +2619,7 @@ dimension_group: sla_start_timer{
     ]
     label: "Visa Issuance Date"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_VISA_ISSUANCE_DATE" ;;
+    sql: ${TABLE}.gm_visa_issuance_date ;;
     description: "Date the visa was issued by country to beneficiary"
   }
 
@@ -2635,7 +2635,7 @@ dimension_group: sla_start_timer{
     ]
     label: "Visa Expiration Date"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_VISA_EXPIRATION_DATE" ;;
+    sql: ${TABLE}.gm_visa_expiration_date ;;
     description: "Date the visa expires"
   }
 
@@ -2651,7 +2651,7 @@ dimension_group: sla_start_timer{
     ]
     label: "Primary Applicant Fee - Invoice Issued Date"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_PA_FEE_INVOICE_ISSUED_DATE" ;;
+    sql: ${TABLE}.gm_pa_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the primary applicant fee"
   }
 
@@ -2667,7 +2667,7 @@ dimension_group: sla_start_timer{
     ]
     label: "Per Dependent Fee - Invoice Issued Date"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_DEP_FEE_INVOICE_ISSUED_DATE" ;;
+    sql: ${TABLE}.gm_dep_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the per dependent fee"
   }
 
@@ -2683,7 +2683,7 @@ dimension_group: sla_start_timer{
     ]
     label: "Documentation Fee - Invoice Issued Date"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_DOC_FEE_INVOICE_ISSUED_DATE" ;;
+    sql: ${TABLE}.gm_doc_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the documentation fee"
   }
 
@@ -2699,7 +2699,7 @@ dimension_group: sla_start_timer{
     ]
     label: "Cancellation Fee - Invoice Issued Date"
     group_label: "Global Mobility"
-    sql: ${TABLE}."GM_CANCELLATION_FEE_INVOICE_ISSUED_DATE" ;;
+    sql: ${TABLE}.gm_cancellation_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the cancellation fee"
   }
 
