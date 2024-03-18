@@ -1,7 +1,7 @@
 {% snapshot deel_hr__resources_snapshot %} -- noqa: PRS
 
 {{ config(
-    tags = ['hourly', 'hr_snapshot', 'snapshot'],
+    tags = ['do_not_run'],
     target_schema = 'deel_hr',
     unique_key = 'id',
     strategy = 'check',
@@ -10,6 +10,7 @@
   )
 }}
 
+-- DEPRECATED, WILL BE REMOVED
     select
         {{ dbt_utils.star(source('deel_hr', 'resources')) }}
     from

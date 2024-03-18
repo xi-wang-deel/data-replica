@@ -8,7 +8,9 @@
     check_cols = 'all',
   )
 }}
--- TODO: Change bck to timestamp strategy
+
+-- DEPRECATED, WILL BE REMOVED
+
     select
         id as hr_integration_id,
         -- serviceid as service_id, -- Removed from PG
