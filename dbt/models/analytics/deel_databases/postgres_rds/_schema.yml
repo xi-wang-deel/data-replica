@@ -527,6 +527,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__description") }}
 
+      - name: payment_method_type
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method_type") }}
+
       - name: cancellation_reason
         description: |
           {{ doc("stg_deel_public__invoice__cancellation_reason") }}

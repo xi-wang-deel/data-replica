@@ -50,6 +50,7 @@ with final as (
         filename,
         ref,
         description,
+        payment_method_type,
         cancellation_reason,
         admin_dash_link,
         gp_one_off_invoice_reason,
