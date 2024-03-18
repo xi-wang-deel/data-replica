@@ -181,6 +181,10 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__is_liabilities_report_uploaded") }}
 
+      - name: is_deel_liabilities_report_uploaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_deel_liabilities_report_uploaded") }}
+
       - name: is_liability_payment_uploaded
         description: |
           {{ doc("fact_payroll_cycles__is_liability_payment_uploaded") }}

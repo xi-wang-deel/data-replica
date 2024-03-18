@@ -147,6 +147,10 @@
 "TRUE value if a payroll event has uploaded Liabilities report"
 {% enddocs %}
 
+{% docs fact_payroll_cycles__is_deel_liabilities_report_uploaded %}
+"TRUE value if a payroll event has uploaded Deel Liabilities report. It is the payroll package type deelLiabilitiesReport"
+{% enddocs %}
+
 {% docs fact_payroll_cycles__is_liability_payment_uploaded %}
 "TRUE value if a payroll event has generated Liability Payment package"
 {% enddocs %}
