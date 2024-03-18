@@ -70,6 +70,23 @@ view: fact_eor_employee_onboarding_logs {
     sql: CAST(${TABLE}."NEXT_STATUS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: next_status_or_escalation_at {
+    type: time
+    group_label: "GSC only"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    sql: coalesce(${eor_employee_onboarding_escalations.escalation_time}, ${next_status_timestamp_time}) ;;
+  }
+
   dimension: onboarding_flow_id {
     type: number
     sql: ${TABLE}."ONBOARDING_FLOW_ID" ;;
@@ -176,6 +193,18 @@ view: fact_eor_employee_onboarding_logs {
     WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${next_status_timestamp_week})
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${next_status_timestamp_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${next_status_timestamp_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_next_status_or_escalation {
+    type: string
+    group_label: "GSC only"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${next_status_or_escalation_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${next_status_or_escalation_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${next_status_or_escalation_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${next_status_or_escalation_at_quarter})
     END ;;
   }
 
