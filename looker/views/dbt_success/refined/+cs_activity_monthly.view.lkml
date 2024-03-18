@@ -89,7 +89,7 @@ view: +cs_activity_monthly {
     filters: [cta_created: ">0"]
     sql: ${TABLE}.cta_created ;;
     description: "The number of CTAs that are created"
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: sum_cta_expected {
@@ -98,7 +98,7 @@ view: +cs_activity_monthly {
     filters: [cta_expected: ">0"]
     sql: ${TABLE}.cta_expected ;;
     description: "The number of CTAs that are created in a given month, plus the number of CTAs that were open and carried over from the previous month. This acts as a total for a monthly funnel of CTA activity."
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: sum_cta_open {
@@ -107,7 +107,7 @@ view: +cs_activity_monthly {
     filters: [cta_open: ">0"]
     sql: ${TABLE}.cta_open ;;
     description: "The number of CTAs that were open at the end of the month or in the current day of the current month"
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: sum_cta_due {
@@ -116,7 +116,7 @@ view: +cs_activity_monthly {
     filters: [cta_due: ">0"]
     sql: ${TABLE}.cta_due ;;
     description: "The number of CTAs that were due at the end of the month or in the current day of the current month"
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: sum_cta_overdue {
@@ -125,7 +125,7 @@ view: +cs_activity_monthly {
     filters: [cta_open: ">0"]
     sql: ${TABLE}.cta_overdue ;;
     description: "The number of CTAs that were overdue at the end of the month or in the current day of the current month"
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: pct_cta_overdue {
@@ -134,7 +134,7 @@ view: +cs_activity_monthly {
     value_format_name: percent_0
     sql: ${sum_cta_overdue} / nullif(${sum_cta_open},0) ;;
     description: ""
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: sum_cta_closed {
@@ -143,7 +143,7 @@ view: +cs_activity_monthly {
     filters: [cta_closed: ">0"]
     sql: ${TABLE}.cta_closed ;;
     description: "The number of CTAs that are closed"
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: avg_cta_days_to_close {
@@ -151,7 +151,7 @@ view: +cs_activity_monthly {
     type: average
     sql: ${TABLE}.cta_avg_days_to_close ;;
     description: "The average days between creation until closed."
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: sum_cta_created_closed_same_month {
@@ -168,7 +168,7 @@ view: +cs_activity_monthly {
     value_format_name: percent_0
     sql:${sum_cta_created_closed_same_month} / nullif(${sum_cta_created},0) ;;
     description: "numbers of CTAs closed (and created in the same month) divided by numbers of CTA created"
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: sum_csat_submitted_total {
