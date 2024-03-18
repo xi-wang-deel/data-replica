@@ -54,6 +54,26 @@ The client type. A (client_type, client_ref) pair represents a unique method own
 Country code of lead. It is registered as alpha2 country code.
 {% enddocs %}
 
+{% docs stg_deel_payments_method__bank_name %}
+Name of the bank.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__bank_country_code %}
+Country code of the bank. It is registered as alpha2 country code.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__currency %}
+Currency code of the transfer. It is registered in three letters format.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__iban %}
+Bank IBAN code.
+{% enddocs %}
+
+{% docs stg_deel_payments_method__swift_bic %}
+Bank SWIFT BIC code.
+{% enddocs %}
+
 {% docs stg_deel_payments_method__funds_distribution %}
 Percentage of funds distribution between methods (bank accounts) of client/employee.
 {% enddocs %}

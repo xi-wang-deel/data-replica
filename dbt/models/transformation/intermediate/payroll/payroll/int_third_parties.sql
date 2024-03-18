@@ -19,6 +19,18 @@ third_parties_settings as (
     from {{ ref('stg_deel_employment__third_parties_settings') }}
 ),
 
+liabilities_bank_dimensions as (
+    select
+        payment_method_id,
+        bank_name,
+        bank_country_code,
+        currency,
+        iban,
+        swift_bic
+    from {{ ref('stg_deel_payments__method') }}
+    where client_type = 'THIRD_PARTY_V1'
+),
+
 final as (
     select
         -- IDs
@@ -34,6 +46,11 @@ final as (
         tp.third_party_type,
         tps.default_payer,
         tps.remittance_cadence,
+        bank.bank_name,
+        bank.bank_country_code,
+        bank.currency,
+        bank.iban,
+        bank.swift_bic,
 
         -- Numerics
 
@@ -55,6 +72,8 @@ final as (
     from third_parties as tp
         inner join third_parties_settings as tps
             on tp.third_party_id = tps.third_party_id
+        left join liabilities_bank_dimensions as bank
+            on tp.external_method_id = bank.payment_method_id
 )
 
 select *

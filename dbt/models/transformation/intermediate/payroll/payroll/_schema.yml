@@ -655,3 +655,23 @@ models:
       - name: updated_at
         description: |
           {{ doc("int_third_parties__updated_at") }}
+
+      - name: bank_country_code
+        description: |
+          {{ doc("int_third_parties__bank_country_code") }}
+
+      - name: bank_name
+        description: |
+          {{ doc("int_third_parties__bank_name") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_third_parties__currency") }}
+
+      - name: iban
+        description: |
+          {{ doc("int_third_parties__iban") }}
+
+      - name: swift_bic
+        description: |
+          {{ doc("int_third_parties__swift_bic") }}
