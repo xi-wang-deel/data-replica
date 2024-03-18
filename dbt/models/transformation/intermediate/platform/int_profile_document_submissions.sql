@@ -69,7 +69,7 @@ final as (
             -- if the file is not present in worker_document_requirements, then the file is a custom file
             when iff(worker_document_requirements.worker_document_requirement_id is null, 'compliance', 'custom') = 'custom'
                 then greatest(union_cte.file_created_at, union_cte.profile_created_at)
-            else union_cte.file_created_at
+            else union_cte.profile_created_at
         end as requested_at
     from union_cte
         left join {{ ref('worker_document_requirements') }} as worker_document_requirements
