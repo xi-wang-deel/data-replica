@@ -159,7 +159,7 @@ view: +cs_activity_monthly {
     type: sum
     sql: ${TABLE}.cta_created_closed_same_month ;;
     description: "The number of CTAs that are created and closed in the same month"
-    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed]
+    drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
 
   measure: pct_cta_close_rate {
@@ -353,38 +353,6 @@ view: +cs_activity_monthly {
     value_format_name: percent_0
     sql:${sum_orgs_churned} / nullif(${sum_orgs_assigned_csm},0) ;;
     description: "The number of org churned divided by sum of the number of organizations assigned to a CSM"
-  }
-
-  measure: sum_previous_mrr_expected {
-    group_label: "Retention Measures"
-    type: number
-    value_format_name: currency_value_format_2dec
-    sql: LAG(${sum_mrr_expected}) OVER (ORDER BY ${date_month}) ;;
-    description: "The sum of expected SaaS revenue for an organization in previous month"
-  }
-
-  measure: pct_revenue_retention_rate {
-    group_label: "Retention Measures"
-    type: number
-    value_format_name: percent_0
-    sql:${sum_mrr_expected} / nullif(${sum_previous_mrr_expected},0) ;;
-    description: "MRR this month divided by MRR previous month"
-  }
-
-  measure: pct_revenue_growth {
-    group_label: "Retention Measures"
-    type: number
-    value_format_name: percent_0
-    sql:${sum_mrr_growth} / nullif(${sum_previous_mrr_expected},0) ;;
-    description: "sum_mrr_growth this month divided by starting MRR (MRR previous month)"
-  }
-
-  measure: pct_revenue_contraction {
-    group_label: "Retention Measures"
-    type: number
-    value_format_name: percent_0
-    sql:${sum_mrr_contraction} / nullif(${sum_previous_mrr_expected},0) ;;
-    description: "MRR this month divided by starting MRR (MRR previous month)"
   }
 
 #}
