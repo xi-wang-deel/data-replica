@@ -61,6 +61,7 @@ select
     -- Dates
     payroll_cycle_start,
     payroll_cycle_end,
+    payout_package_due_date,
 
     -- Timestamps
     max_arrival_time,

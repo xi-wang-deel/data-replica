@@ -1352,6 +1352,10 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__payroll_cycle_end") }}
 
+      - name: payout_package_due_date
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__due_date") }}
+
       - name: max_arrival_time
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__max_arrival_time") }}

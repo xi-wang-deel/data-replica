@@ -40,7 +40,7 @@ models:
 
       - name: due_date
         description: |
-          {{ doc("deel_employment_payout_packages__due_date") }}
+          {{ doc("stg_deel_employment__payout_packages__due_date") }}
 
       - name: amount
         description: |
