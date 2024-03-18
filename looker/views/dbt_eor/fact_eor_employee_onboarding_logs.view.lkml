@@ -84,7 +84,7 @@ view: fact_eor_employee_onboarding_logs {
       hour_of_day,
       day_of_week
     ]
-    sql: coalesce(${eor_employee_onboarding_escalations.escalation_time}, ${next_status_timestamp_time}) ;;
+    sql: coalesce(${eor_employee_onboarding_escalations.escalation_raw}, ${next_status_timestamp_raw}) ;;
   }
 
   dimension: onboarding_flow_id {
