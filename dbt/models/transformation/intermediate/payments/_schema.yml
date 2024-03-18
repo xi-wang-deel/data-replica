@@ -156,6 +156,10 @@ models:
         description: |
           {{ doc("fact_withdrawals__is_net_new_per_withdrawer_profile_id_payment_provider") }}
 
+      - name: is_delayed
+        description: |
+          {{ doc("fact_withdrawals__is_delayed") }}
+
       - name: paid_at
         description: |
           {{ doc("stg_deel_public__withdrawal__paid_at") }}

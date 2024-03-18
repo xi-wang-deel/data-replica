@@ -89,6 +89,10 @@ Is the withdrawal net new (the first paid) when grouped by withdrawer_profile_id
 Is the withdrawal net new (the first paid) when group by withdrawer_profile_id, payment provider, and currency
 {% enddocs %}
 
+{% docs fact_withdrawals__is_delayed %}
+True if there's at least one PROVIDER_DELAY notification, False otherwise 
+{% enddocs %}
+
 {% docs fact_withdrawals__first_ever_failed_cancelled_at %}
 Timestamp when the withdrawal first went into a status of cancelled or failed
 {% enddocs %}
