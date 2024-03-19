@@ -385,6 +385,30 @@ models:
         description: |  
           {{ doc("fact_payroll_cycles__is_gpgl_report_uploaded") }}
 
+      - name: has_payroll_milestone_due_today
+        description: |  
+          {{ doc("fact_payroll_cycles__has_payroll_milestone_due_today") }}
+
+      - name: has_payroll_milestone_overdue
+        description: |  
+          {{ doc("fact_payroll_cycles__has_payroll_milestone_overdue") }}
+
+      - name: has_payment_milestone_due_today
+        description: |  
+          {{ doc("fact_payroll_cycles__has_payment_milestone_due_today") }}
+
+      - name: has_payment_milestone_overdue
+        description: |  
+          {{ doc("fact_payroll_cycles__has_payment_milestone_overdue") }}
+
+      - name: has_milestone_due_today
+        description: |  
+          {{ doc("fact_payroll_cycles__has_milestone_due_today") }}
+
+      - name: has_milestone_overdue
+        description: |  
+          {{ doc("fact_payroll_cycles__has_milestone_overdue") }}
+
   - name: payroll_packages
     description:  |
         Data Owner: Joao Ducatti, Payroll
