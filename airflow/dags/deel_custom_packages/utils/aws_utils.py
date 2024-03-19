@@ -8,7 +8,9 @@ import shutil
 from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
+from dotenv import load_dotenv
 
+load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
@@ -19,7 +21,7 @@ log = logging.getLogger(__name__)
 def aws_secret(secret_id: str) -> str:
     """Returns a secret string from AWS"""
     if Variable.get("is_prod", "false") != "true":
-        return Variable.get(secret_id, default_var="missing")
+        return os.getenv(secret_id)
 
     secret_name = "data/prod/doppler"
     hook = None
@@ -152,9 +154,7 @@ def prep_copy_file(
         filename = os.path.basename(file_path)
         table_name = filename.replace(".csv", "")
         headers = get_csv_headers(file_path, add_column_quotes=add_column_quotes)
-        s3_stage = (
-            "s3_stage" if Variable.get("is_prod", "false") == "true" else "dev_s3_stage"
-        )
+        s3_stage = "s3_stage"
         sql_truncate = (
             f"""          truncate table {raw_db}.api.{table_name};"""
             if do_truncate
