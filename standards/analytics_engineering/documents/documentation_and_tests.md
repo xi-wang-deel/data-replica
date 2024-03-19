@@ -14,13 +14,24 @@ For each model, we need to create a description and assign a model owner in one 
 
          DEV Owner: [DEV Owner], [DEV Team]
     
-         Model Description: [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model]
+         Model Description: [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model. Always explain what a single row of the model represents]
 </pre>
 </details>
 
 ### Field Descriptions
 
 For data models, we need to maintain thorough documentation to provide context to specific fields and calculations. We organize this information in `docs.md` files, containing the string descriptions for all fields included in a given table. Using a markdown file, we can leverage `doc blocks` and assign a description to a variable and reuse the same string in downstream `.yml` files.
+
+<details>
+<summary> <b>Descriptions should describe what is not obvious️❗</b> </summary><p></p>
+
+* ❌ If the description of a column named `contract_activated_at` is "time at which the contract is activated", **it's not valuable**. 
+* ✅ Think about the underlying meaning of columns, and explain unexpected behaviours. 
+    * For example: `contract_created_at` = "Timestamp when the contract is activated. This generally happens after there have been two signatures from both parties (employer and employee), and can happen before the employee starts working. More detailed info here: "link") 
+
+* **Tip:** include possible options for low cardinality field (or examples for high cardinality field).
+    * E.g. `deel_region` = "Region of the accounts billing country, owned by RevOps - options here: [link to region mapping]" 
+</details>
 
 <details>
 <summary> Field Documentation Example </summary><p></p>
