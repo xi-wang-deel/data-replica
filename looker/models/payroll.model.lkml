@@ -494,7 +494,8 @@ explore: dim_gp_entities {
     sql_where: ${fact_payroll_cycles.experience_type} = 'GP' ;;
     fields: [
       fact_payroll_cycles.payroll_event_id,
-      fact_payroll_cycles.global_ledger_log_id
+      fact_payroll_cycles.global_ledger_log_id,
+      fact_payroll_cycles.is_deel_liabilities_report_uploaded
     ]
   }
 
