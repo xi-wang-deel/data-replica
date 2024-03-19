@@ -971,7 +971,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP All Mobility Tickets Including Jira"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${deel_mobility_visa_applicants.id} = ${all_mobility_tickets.applicant_id};;
+    sql_on: ${contract.contract_id} = ${all_mobility_tickets.contract_id};;
   }
 
     join: fact_jira_issues {

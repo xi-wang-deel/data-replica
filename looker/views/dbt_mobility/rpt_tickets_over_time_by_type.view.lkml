@@ -20,6 +20,11 @@ view: mobility_tickets_over_time_by_type {
     sql: ${TABLE}."APPLICANT_ID" ;;
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -77,6 +82,16 @@ view: mobility_tickets_over_time_by_type {
   dimension: reporter_name {
     type: string
     sql: ${TABLE}."REPORTER_NAME" ;;
+  }
+
+  dimension: agent_name {
+    type: string
+    sql: ${TABLE}."AGENT_NAME" ;;
+  }
+
+  dimension: agent_email {
+    type: string
+    sql: ${TABLE}."AGENT_EMAIL" ;;
   }
 
 #### MEASURES ####
