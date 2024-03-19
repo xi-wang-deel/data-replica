@@ -44,6 +44,7 @@ view: horseman_subregion_sqo_targets {
   dimension_group: target {
     type: time
     timeframes: [
+      date,
       month,
       month_name,
       quarter,
@@ -92,9 +93,9 @@ view: horseman_subregion_sqo_targets {
     group_label: "Counts"
     label: "SQO Target"
     type: sum
-    sql:${TABLE}.sqo_target ;;
+    sql:iff(date_trunc(month, current_date) = ${target_date}, div0(${TABLE}.sqo_target, dayofmonth(last_day(current_date))) *dayofmonth(current_date), ${TABLE}.sqo_target) ;;
     value_format_name: decimal_0
-    description: "Sales Qualified Opportunity(SQO) target value"
+    description: "Sales Qualified Opportunity(SQO) target value - for current month, it is realized for number of day of month passed"
     sql_distinct_key: ${horseman_subregion_month_id} ;;
   }
 
