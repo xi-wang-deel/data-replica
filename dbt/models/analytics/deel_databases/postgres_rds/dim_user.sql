@@ -161,6 +161,7 @@ final as (
         u.totp_secret,
         u.affiliate,
         u.reason_blocked,
+        u.blocked_comment,
         uld.last_login_method,
         ucc.user_contract_classifier,
         u.backup_email,
