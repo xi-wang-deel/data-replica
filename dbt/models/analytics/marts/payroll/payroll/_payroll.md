@@ -147,6 +147,10 @@
 "TRUE value if a payroll event has uploaded Liabilities report"
 {% enddocs %}
 
+{% docs fact_payroll_cycles__is_deel_liabilities_report_uploaded %}
+"TRUE value if a payroll event has uploaded Deel Liabilities report. It is the payroll package type deelLiabilitiesReport"
+{% enddocs %}
+
 {% docs fact_payroll_cycles__is_liability_payment_uploaded %}
 "TRUE value if a payroll event has generated Liability Payment package"
 {% enddocs %}
@@ -1041,6 +1045,26 @@ Creation date of the third party record
 
 {% docs dim_third_parties__updated_at %}
 Last updated time for the third party record
+{% enddocs %}
+
+{% docs dim_third_parties__bank_country_code %}
+Country code of the bank. It is registered as alpha2 country code.
+{% enddocs %}
+
+{% docs dim_third_parties__bank_name %}
+Name of the bank.
+{% enddocs %}
+
+{% docs dim_third_parties__currency %}
+Currency code of the transfer. It is registered in three letters format.
+{% enddocs %}
+
+{% docs dim_third_parties__swift_bic %}
+Bank SWIFT BIC code.
+{% enddocs %}
+
+{% docs dim_third_parties__iban %}
+Bank IBAN code.
 {% enddocs %}
 
 # fact_prm_pcc_activity

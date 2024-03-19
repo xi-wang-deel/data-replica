@@ -11,11 +11,16 @@ Identifier for a user's device in Amplitude as we best know it. Based on cookie 
 {% enddocs %}
 
 {% docs stg_amplitude_events__profile_id %}
-Profile ID from Deel's side, can be used to connect Amplitude sessions to Deel backend data
+Profile UUID from Deel's side, can be used to connect Amplitude sessions to Deel backend data using the uuid 
+from dim_user and dim_profile model.
+{% enddocs %}
+
+{% docs stg_amplitude_events__user_uuid %}
+Front-end User ID, if used it needs to be matched with the user_uuid from the dim_user model to match Deel backend data
 {% enddocs %}
 
 {% docs stg_amplitude_events__user_id %}
-User ID from Deel's side, can be used to connect Amplitude sessions to Deel backend data
+Back-end User ID, can be used to connect Amplitude events or sessions to Deel backend data
 {% enddocs %}
 
 {% docs stg_amplitude_events__session_id %}

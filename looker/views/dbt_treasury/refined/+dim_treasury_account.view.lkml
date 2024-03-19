@@ -66,6 +66,29 @@ view: +dim_treasury_account {
           else 'Others'
         end ;;
   }
+
+  dimension: is_fx_cash_pooling_account {
+    type: yesno
+    group_label: "Notional Pool"
+    description: "Checks if financial accounts is part of FX cash pooling group. FX cash pooling are accounts with lower debit rates"
+    sql:${financial_account_id} in (5547) ;;
+    }
+  dimension: notional_pool_financial_accounts {
+    type: string
+    group_label: "Notional Pool"
+    group_item_label: "Financial Account ID"
+    description: "Financial account id ajustment for notional pool FX Cash pooling accounts"
+    sql:
+      iff(${financial_account_id} = 5547, 3557, ${financial_account_id}) ;;
+  }
+  dimension: notional_pool_name {
+    type: string
+    group_label: "Notional Pool"
+    group_item_label: "Name"
+    description: "Financial account name ajustment for notional pool FX Cash pooling accounts"
+    sql:
+      iff(${financial_account_id} = 5547, 'JPM Lux - USD - Deel Inc - Cash Pooling - 3557', ${name}) ;;
+  }
 #}
 
 #################

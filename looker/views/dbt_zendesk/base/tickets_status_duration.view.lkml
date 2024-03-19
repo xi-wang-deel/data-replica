@@ -24,91 +24,91 @@ view: tickets_status_duration {
   dimension: closed_status_duration_hours {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."CLOSED_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.closed_status_duration_hours ;;
   }
 
   dimension: ex_closed_status_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."EX_CLOSED_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.ex_closed_status_duration_hours ;;
   }
 
   dimension: ex_hold_status_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."EX_HOLD_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.ex_hold_status_duration_hours ;;
   }
 
   dimension: ex_new_status_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."EX_NEW_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.ex_new_status_duration_hours ;;
   }
 
   dimension: ex_open_status_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."EX_OPEN_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.ex_open_status_duration_hours ;;
   }
 
   dimension: ex_pending_status_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."EX_PENDING_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.ex_pending_status_duration_hours ;;
   }
 
   dimension: ex_solved_status_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."EX_SOLVED_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.ex_solved_status_duration_hours ;;
   }
 
   dimension: hold_status_duration_hours {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."HOLD_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.hold_status_duration_hours ;;
   }
 
   dimension: new_status_duration_hours {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."NEW_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.new_status_duration_hours ;;
   }
 
   dimension: open_status_duration_hours {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.open_status_duration_hours ;;
   }
 
   dimension: pending_status_duration_hours {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."PENDING_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.pending_status_duration_hours ;;
   }
 
   dimension: solved_status_duration_hours {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."SOLVED_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.solved_status_duration_hours ;;
   }
 
   dimension: partial_inbetween_solved_status_duration_hours {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."PARTIAL_INBETWEEN_SOLVED_STATUS_DURATION_HOURS" ;;
+    sql: ${TABLE}.partial_inbetween_solved_status_duration_hours ;;
   }
 
   dimension: open_status_duration_hours_before_first_escalation {
     group_label: "General dimensions"
     type: number
-    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS_BEFORE_FIRST_ESCALATION" ;;
+    sql: ${TABLE}.open_status_duration_hours_before_first_escalation ;;
   }
 
   dimension: ticket_id {
     primary_key: yes
     type: number
-    sql: ${TABLE}."TICKET_ID" ;;
+    sql: ${TABLE}.ticket_id ;;
   }
 
 }

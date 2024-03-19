@@ -11,6 +11,7 @@ from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
 from deel_custom_packages.utils.aws_utils import aws_secret
+from typing import List, Tuple
 
 
 snowflake_config = BaseHook.get_connection("snowflake_conn")
@@ -582,3 +583,20 @@ def insert_delta_data(db: str, table_name: str, unique_key: str):
     """
     logging.info(f"Preparing merge, runing query: {query}")
     execute_query(query=query, log="Load finished, rows successfully inserted.")
+
+
+def bulk_insert(sql: str, values: List[Tuple]):
+    """
+    Takes in an insert SQL statement with placeholders(%s) and a list of tuples to be inserted as values and inserts the
+    data into snowflake.
+    """
+    try:
+        with snowflake_connection() as con:
+            cursor = con.cursor()
+            cursor.executemany(sql, values)
+            con.commit()
+            logging.info(f"Insert query {sql} executed successfully with the values {values}")
+
+    except snowflake.connector.errors.ProgrammingError as e:
+        error = f"An error occurred while executing the query: {e}"
+        raise Exception(error)

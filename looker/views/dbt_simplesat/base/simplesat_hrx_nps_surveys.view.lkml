@@ -1,5 +1,5 @@
 view: simplesat_hrx_nps_surveys {
-  sql_table_name: "DBT_SIMPLESAT"."SIMPLESAT_HRX_NPS_SURVEYS" ;;
+  sql_table_name: dbt_simplesat.simplesat_hrx_nps_surveys ;;
 
 ##################
 #---VIEW ADMIN---#

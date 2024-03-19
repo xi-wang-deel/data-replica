@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
@@ -15,6 +16,7 @@ include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
 include: "../views/dbt_product/dim_public_files.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_client_payments/refined/+fact_payment_statement_fx_fees_comparisons.view.lkml"
+include: "../views/dbt_contracts/base/*.view.lkml"
 
 ################
 #---EXPLORES---#

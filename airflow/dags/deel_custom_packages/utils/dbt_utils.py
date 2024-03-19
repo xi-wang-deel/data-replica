@@ -209,7 +209,7 @@ def upload_dbt_log_to_s3(dbt_log_path: str):
     """
     try:
         s3 = S3Interface()
-        s3.write(file_path=dbt_log_path + "/dbt.log", key_folder="staging/dbt_logs")
+        s3.write(file_path=dbt_log_path + "/dbt.log", key_folder="/staging/dbt_logs")
 
         return logging.info("dbt.log file successfully written to S3")
 

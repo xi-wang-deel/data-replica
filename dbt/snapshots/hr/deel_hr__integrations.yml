@@ -2,7 +2,7 @@ version: 2
 
 snapshots:
   - name: deel_hr__integrations_snapshot
-    description: "Clean hr.integrations table on transformation DB"
+    description: DEPRECATED
 
     columns:
       - name: hr_integration_id

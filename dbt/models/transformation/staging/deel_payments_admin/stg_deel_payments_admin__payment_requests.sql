@@ -51,6 +51,7 @@ with final as (
         payment_reference,
         currency,
         payout_type,
+        payer,
 
         -- Numerics
         amount,

@@ -48,6 +48,7 @@ final as (
         aprs.payment_reference,
         aprs.currency,
         aprs.payout_type,
+        aprs.payer,
 
         -- Numerics
         aprs.amount,

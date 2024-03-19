@@ -6090,6 +6090,13 @@ external invoice reference
 Extra text description to show in list
 {% enddocs %}
 
+{% docs stg_deel_public__invoice__payment_method_type %}
+Type of payment method.
+
+* pull: Deel initiates payment, e.g. automatic debit, etc.
+* push: client initiates payment, e.g. Deel gives client payment information and client transfers money from their bank using that information
+{% enddocs %}
+
 {% docs stg_deel_public__invoice__cancellation_reason %}
 Reason for invoice cancellation
 {% enddocs %}

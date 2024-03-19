@@ -39,8 +39,9 @@ view: rpt_payroll_efficiency {
     primary_key: yes
     type: date_month
     sql: ${TABLE}.date_month ;;
-    description: "the month of the payroll cycle"
+    description: "the month of the payroll cycle."
   }
+
 
 
 #}
@@ -53,9 +54,16 @@ view: rpt_payroll_efficiency {
 
   measure: count_prms{
     type: sum
-    label: "Count PRMs"
+    label: "Count PRMs Historical"
     sql: ${TABLE}.count_prms;;
-    description: "The number of PRMs"
+    description: "The number of PRMs before Jan 2024 bases on job title: historical data "
+  }
+
+  measure: count_master_prms{
+    type: sum
+    label: "Count Master PRMs"
+    sql: ${TABLE}.count_master_prms;;
+    description: "The number of PRMs on and after Jan 2024 based on [Master] Country Teams V3 google sheets "
   }
 
   measure: count_gp_active_contracts{

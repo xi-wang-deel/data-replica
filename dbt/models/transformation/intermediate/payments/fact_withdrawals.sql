@@ -65,6 +65,7 @@ transactions as (
 payments as (
     select
         transaction_id,
+        payment_id,
         provider,
         account_type,
         payment_type,
@@ -72,6 +73,12 @@ payments as (
         payment_method_aba,
         is_wire
     from {{ ref('int_payments_payment') }}
+),
+
+delayed_withdrawals as (
+    select distinct payment_id
+    from {{ ref('fact_withdrawal_notifications') }}
+    where notification_type = 'PROVIDER_DELAY'
 ),
 
 first_cancelled_or_failed_updated_at as (
@@ -109,6 +116,9 @@ joined_decorated as (
         (t.amount * -1) as transaction_amount,
         round(abs(t.amount / conversion_rate), 2) as withdrawal_amount_usd,
 
+        --Booleans
+        dw.payment_id is not null as is_delayed,
+
         -- Timestamps
         fco.first_ever_failed_cancelled_at,
         fpa.first_ever_paid_at
@@ -126,6 +136,8 @@ joined_decorated as (
             on w.withdrawal_id = fpa.withdrawal_id
         left join payments as p
             on w.transaction_id = p.transaction_id
+        left join delayed_withdrawals as dw
+            on p.payment_id = dw.payment_id
     where {{ filter_out_test_data(profile_id_field = 't.profile_id') }}
 ),
 
@@ -195,6 +207,7 @@ final as (
         j.skip_fees,
         iff(nnwp.withdrawal_id is not null, true, false) as is_net_new_per_withdrawer_profile_id_payment_provider,
         iff(nnwpc.withdrawal_id is not null, true, false) as is_net_new_per_withdrawer_profile_id_payment_provider_currency,
+        j.is_delayed,
 
         -- Dates
 

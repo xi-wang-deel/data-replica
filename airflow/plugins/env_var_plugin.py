@@ -10,6 +10,7 @@ os.environ["SNOWFLAKE_ANALYTICS_DB"] = "ANALYTICS"
 os.environ["SNOWFLAKE_TRANSFORMATION_DB"] = "TRANSFORMATION"
 os.environ["SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB"] = "OUTBOUND_INTEGRATIONS"
 os.environ["SNOWFLAKE_RAW_DB"] = "RAW"
+os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = "PEOPLE_ANALYTICS"
 
 # New dbt vars, we can remove the flags on the dbt commands
 if Variable.get("is_prod", "false") != "true":  # dev env

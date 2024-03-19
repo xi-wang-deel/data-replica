@@ -204,7 +204,10 @@ final as (
         acc.start_balance_diff_at,
         tt.treasury_transactions_before_opening_date = 0
         or tt.treasury_transactions_before_opening_date is null as has_0_transactions_before_opening_date,
-        abs(b.count_of_missing_balances) < 3 or b.count_of_missing_balances is null as has_less_than_3_missing_balances,
+        abs(b.count_of_missing_balances) < 3
+        or b.count_of_missing_balances is null
+        or datediff(days, b.first_missing_balance_at, current_date()) <= 14
+            as has_less_than_3_missing_balances,
         abs(b.balance_diff_total) < 1000
         or b.diffs_1_2_3_less_than_1000 = true
         or b.diffs_1_2_3_less_than_1000 is null as has_balance_diff_less_than_1000,

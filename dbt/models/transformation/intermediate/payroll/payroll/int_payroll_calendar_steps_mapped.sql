@@ -44,6 +44,7 @@ gp_packages as (
         coalesce(max(package_type = 'generalLedger'), false) as is_gl_report_uploaded,
         coalesce(max(package_type = 'gpGeneralLedger'), false) as is_gpgl_report_uploaded,
         coalesce(max(package_type = 'liabilities'), false) as is_liabilities_report_uploaded,
+        coalesce(max(package_type = 'deelLiabilitiesReport'), false) as is_deel_liabilities_report_uploaded,
         coalesce(max(package_type = 'G2N'), false) as is_g2n_report_uploaded
     from {{ ref('int_payroll_package_enriched') }}
     group by payroll_event_external_id
@@ -76,6 +77,7 @@ final as (
         gp_packages.is_gl_report_uploaded,
         gp_packages.is_gpgl_report_uploaded,
         gp_packages.is_liabilities_report_uploaded,
+        gp_packages.is_deel_liabilities_report_uploaded,
         gp_packages.is_g2n_report_uploaded,
         payroll_events.is_soft_gp_enabled,
         coalesce(

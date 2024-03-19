@@ -52,10 +52,12 @@ class FivetranApiOperator(BaseOperator, SkipMixin):
     Connector Details
     """
 
-    def __init__(self, group_id, **kwargs):
+    def __init__(self, group_id: str, method: str = None, connector_id: str = None, **kwargs):
         super().__init__(**kwargs)
         self.base_url = "https://api.fivetran.com/v1"
         self.group_id = group_id
+        self.method = method
+        self.connector_id = connector_id
         self.session = ""
         self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.existing_columns = []
@@ -168,5 +170,9 @@ class FivetranApiOperator(BaseOperator, SkipMixin):
 
     def execute(self, context: dict):
         self._start_requests_session()
+        if self.method == "get_schemas":
+            return self._get_connector_schema_meta(connector_id=self.connector_id)
+        elif self.method == "get_tables":
+            return self._get_connector_tables_meta(connector_id=self.connector_id)
         copy_dict = self._process_and_store()
         return copy_dict

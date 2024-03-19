@@ -9,6 +9,8 @@
   )
 }}
 
+-- DEPRECATED, WILL BE REMOVED
+
     select
         id as accounting_integration_id,
         -- serviceid as service_id, -- Removed in PG

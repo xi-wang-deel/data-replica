@@ -35,6 +35,10 @@ models:
           description: |
             {{ doc("stg_amplitude_events__profile_id") }}
 
+        - name: user_uuid
+          description: |
+            {{ doc("stg_amplitude_events__user_uuid") }}
+
         - name: user_id
           description: |
             {{ doc("stg_amplitude_events__user_id") }}

@@ -98,6 +98,7 @@ final as (
         accounts.crunchbase_rank,
         accounts.crunchbase_latest_round_money_raised_in_usd,
         accounts.crunchbase_number_of_acquisitions,
+        accounts.total_workforce,
 
         -- Booleans
         accounts.is_reseller,

@@ -108,9 +108,21 @@ view: +contractor_withdrawals_fintech_margin {
   }
   dimension: is_initial_and_final_currency_the_same{
     type: yesno
-    group_label: "Calculated Fields"
+    group_label: " Booleans"
     description: "${initial_withdrawal_currency} = ${final_withdrawal_currency}"
     sql: ${initial_withdrawal_currency} = ${final_withdrawal_currency} ;;
+  }
+
+  dimension: fx_revenue_usd{
+    type: number
+    group_label: "Calculated Fields"
+    description: "if(is_initial_and_final_currency_the_same = 'No';
+                  fintech_revenue_usd - (provider_fixed_revenue_usd + provider_variable_revenue_usd)"
+    sql:
+      iff(
+        ${is_initial_and_final_currency_the_same} = 'No',
+        ${fintech_revenue_usd} - (${provider_fixed_revenue_usd} + ${provider_variable_revenue_usd}),
+        0);;
   }
 #}
 
@@ -129,6 +141,12 @@ view: +contractor_withdrawals_fintech_margin {
     type: count_distinct
     group_label: "Count of IDs"
     sql: ${transaction_id} ;;
+  }
+  measure: count_fx_transactions {
+    type: count_distinct
+    group_label: "Count of IDs"
+    description: "Count transactions where is_initial_and_final_currency_the_same = no"
+    sql: iff(${is_initial_and_final_currency_the_same} = 'No', ${transaction_id}, null) ;;
   }
   measure: total_withdrawal_status_paid {
     type:  count_distinct
@@ -240,29 +258,6 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: currency_value_format
     sql: ${total_cashout_usd} ;;
   }
-  measure: total_provider_fx_final_withdrawal_amount_usd {
-    type: sum
-    group_label: "Sum USD"
-    description: "iff(${is_provider_running_fx_conversion}='Yes', 0,${final_withdrawal_amount_usd})"
-    value_format_name: currency_value_format
-    sql: iff(${is_provider_running_fx_conversion}='Yes', 0,${final_withdrawal_amount_usd}) ;;
-  }
-  measure: total_fx_withdrawal_amount_usd {
-    type: sum
-    group_label: "Sum USD"
-    label: "Total FX Withdrawal Amount USD"
-    description: "iff(${has_fx_initial_final_withdrawal_currency}='Yes', 0,${final_withdrawal_amount_usd})"
-    value_format_name: currency_value_format
-    sql: iff(${is_initial_and_final_currency_the_same}='Yes', 0,${final_withdrawal_amount_usd}) ;;
-  }
-  measure: total_non_fx_withdrawal_amount_usd {
-    type: sum
-    group_label: "Sum USD"
-    label:: "Total non-FX Withdrawal Amount USD"
-    description: "iff(${has_fx_initial_final_withdrawal_currency}='No', 0,${final_withdrawal_amount_usd})"
-    value_format_name: currency_value_format
-    sql: iff(${is_initial_and_final_currency_the_same}='No', 0,${final_withdrawal_amount_usd}) ;;
-  }
   measure: total_provider_cross_border_revenue_usd {
     type: sum
     group_label: "Sum USD"
@@ -291,7 +286,70 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: currency_value_format
     sql: ${fintech_revenue_cost_usd} ;;
   }
+  measure: fintech_margin_usd_per_payment {
+    type: number
+    group_label: "Sum USD"
+    label:: "Fintech Margin USD per Payment"
+    description: "total_fintech_margin_usd /  count_transactions"
+    value_format_name: currency_value_format
+    sql: ${total_fintech_margin_usd} /  ${count_transactions};;
+  }
   #}
+
+  ########################
+  #--- Sum USD - Calculated ---#
+  ########################
+
+  measure: total_fx_revenue_usd {
+    type: sum
+    group_label: "Sum USD - FX"
+    label:: "Total FX Revenue USD"
+    value_format_name: currency_value_format
+    sql: ${fx_revenue_usd};;
+  }
+  measure: avg_fx_revenue_usd {
+    type: number
+    group_label: "Sum USD - FX"
+    label:: "Avg FX Revenue USD"
+    description: "total_fx_revenue_usd / count_transactions"
+    value_format_name: currency_value_format
+    sql: ${total_fx_revenue_usd} / ${count_transactions};;
+  }
+  measure: fx_revenue_per_fx_transaction {
+    type: number
+    group_label: "Sum USD - FX"
+    label:: "FX Revenue USD per FX Transaction "
+    description: "total_fx_revenue_usd / count_fx_transactions"
+    value_format_name: currency_value_format
+    sql:div0(${total_fx_revenue_usd}, ${count_fx_transactions});;
+  }
+
+  ########################
+  #--- Revenue to GMV ---#
+  ########################
+  measure: total_provider_fx_final_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD - FX"
+    description: "iff(${is_provider_running_fx_conversion}='Yes', 0,${final_withdrawal_amount_usd})"
+    value_format_name: currency_value_format
+    sql: iff(${is_provider_running_fx_conversion}='Yes', 0,${final_withdrawal_amount_usd}) ;;
+  }
+  measure: total_fx_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD - FX"
+    label: "Total FX Withdrawal Amount USD"
+    description: "iff(${has_fx_initial_final_withdrawal_currency}='Yes', 0,${final_withdrawal_amount_usd})"
+    value_format_name: currency_value_format
+    sql: iff(${is_initial_and_final_currency_the_same}='Yes', 0,${final_withdrawal_amount_usd}) ;;
+  }
+  measure: total_non_fx_withdrawal_amount_usd {
+    type: sum
+    group_label: "Sum USD - FX"
+    label:: "Total non-FX Withdrawal Amount USD"
+    description: "iff(${has_fx_initial_final_withdrawal_currency}='No', 0,${final_withdrawal_amount_usd})"
+    value_format_name: currency_value_format
+    sql: iff(${is_initial_and_final_currency_the_same}='No', 0,${final_withdrawal_amount_usd}) ;;
+  }
 
   ########################
   #--- Revenue to GMV ---#

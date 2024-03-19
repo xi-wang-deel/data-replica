@@ -39,8 +39,11 @@ view: golden_deel_max_adoption_per_org {
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Benefits' then ${max_points_feature_benefits}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Misclassification Assessment' then ${max_points_feature_misclassification_assessment}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Deel AI' then ${max_points_feature_deel_ai}
-          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Referrals Made' then ${max_points_engagement_referral_made}
-          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Referrals Closed' then ${max_points_engagement_referral_closed}
+
+          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: Referrals Made' then ${max_points_engagement_referral_made}
+          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: Referrals Closed' then ${max_points_engagement_referral_closed}
+          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: VP+ HR' then ${max_points_engagement_stakeholder_seniority_hr}
+          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: VP+ Finance' then ${max_points_engagement_stakeholder_seniority_finance}
 
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Product: IC' then ${max_points_product_ic}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Product: IC Shield' then ${max_points_product_ic_shielded}
@@ -59,6 +62,7 @@ view: golden_deel_max_adoption_per_org {
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: Expense Management' then ${max_points_integration_expense_management}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: HRIS' then ${max_points_integration_hris}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: Deel Engage' then ${max_points_integration_deel_engage}
+          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: API' then ${max_points_integration_api}
         end ;;
   }
 
@@ -191,6 +195,18 @@ view: golden_deel_max_adoption_per_org {
     description: "Maximum number of referrals closed points an organization collected throughout golden deel model existence."
   }
 
+  dimension: max_points_engagement_stakeholder_seniority_finance {
+    type: number
+    sql: ${TABLE}.max_points_engagement_stakeholder_seniority_finance ;;
+    description: "Maximum number of finance stakeholder seniority points an organization collected throughout golden deel model existence."
+  }
+
+  dimension: max_points_engagement_stakeholder_seniority_hr {
+    type: number
+    sql: ${TABLE}.max_points_engagement_stakeholder_seniority_hr ;;
+    description: "Maximum number of HR stakeholder seniority points an organization collected throughout golden deel model existence."
+  }
+
   dimension: max_points_product_gp {
     type: number
     sql: ${TABLE}.max_points_product_gp ;;
@@ -285,6 +301,12 @@ view: golden_deel_max_adoption_per_org {
     type: number
     sql: ${TABLE}.max_points_integration_sso ;;
     description: "Maximum number of SSO integration points an organization collected throughout golden deel model existence."
+  }
+
+  dimension: max_points_integration_api {
+    type: number
+    sql: ${TABLE}.max_points_integration_api ;;
+    description: "Maximum number of API integration points an organization collected throughout golden deel model existence."
   }
 
   dimension: max_feature_points {

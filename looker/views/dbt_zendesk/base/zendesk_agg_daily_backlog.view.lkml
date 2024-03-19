@@ -65,7 +65,7 @@ view: zendesk_agg_daily_backlog {
   dimension: date_day_number {
     type: number
     hidden: yes
-    sql: ${TABLE}."D_DAY_NUMBER" ;;
+    sql: ${TABLE}.d_day_number ;;
   }
 
     dimension: status {

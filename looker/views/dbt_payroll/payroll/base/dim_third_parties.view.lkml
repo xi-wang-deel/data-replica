@@ -111,6 +111,41 @@ view: dim_third_parties {
     description: ""
   }
 
+  dimension: bank_name {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.bank_name ;;
+    description: "Name of the bank"
+  }
+
+  dimension: bank_country_code {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.bank_country_code ;;
+    description: "Country code of the bank. It is registered as alpha2 country code"
+  }
+
+  dimension: currency {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.currency ;;
+    description: "Currency code of the bank transfer. It is registered in three letters format."
+  }
+
+  dimension: iban {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.iban ;;
+    description: "Bank IBAN code"
+  }
+
+  dimension: swift_bic {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.swift_bic ;;
+    description: "Bank SWIFT BIC code"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [

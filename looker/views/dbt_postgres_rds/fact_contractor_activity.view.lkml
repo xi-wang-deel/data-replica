@@ -211,7 +211,7 @@ view: contractor_activity {
   }
 
   dimension: is_eligible_for_advance {
-    type: number
+    type: yesno
     sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
     description: "True if contractor is eligible for deel advance"
   }

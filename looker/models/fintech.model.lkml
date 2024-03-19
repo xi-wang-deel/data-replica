@@ -17,7 +17,7 @@ include: "../views/dbt_payments/*.view.lkml"
 explore: dim_profile {
   label: "Deel Advance"
   view_label: "» Contractors"
-  sql_always_where: ${dim_profile.profile_type} = "contractor" ;;
+  sql_always_where: ${dim_profile.profile_type} = 'contractor' ;;
   join: fact_advances {
     view_label: "Advances"
     from: fact_advances

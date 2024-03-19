@@ -24,7 +24,7 @@ rules = all
 # L034 is the rule that dictates column order (wildcard -> columns -> functions/aggregations) 
 # L029 is the rule that dictates aliasing
 # L031 is the rule that dictates keywords
-exclude_rules = L034, L029, L031
+exclude_rules = L034, L029, L031, CV11
 
 # Below controls SQLFluff output, see max_line_length for SQL output
 output_line_length = 80

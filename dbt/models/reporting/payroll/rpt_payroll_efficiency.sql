@@ -44,13 +44,15 @@ prm_spine as (
         inner join prms as e
             on
                 d.date_month between e.start_date and coalesce(e.end_date, current_date())
+    where
+        --used only for historical data: Jan - Dec 2023
+        d.date_month <= '2023-12-01'
     group by all
 ),
 
 active_contracts as (
     select
         date_trunc(month, date) as activity_month,
-        -- coalesce(employment_country, country) as country,
         count(distinct case when contract_type_main = 'gp' then contract_id end) as count_gp_active_contracts,
         count(distinct case when contract_type_main = 'eor' then contract_id end) as count_eor_active_contracts,
         count(distinct case when contract_type_main = 'peo' then contract_id end) as count_peo_active_contracts
@@ -63,22 +65,42 @@ active_contracts as (
 published_payslips as (
     select
         date_trunc('month', fp.cycle_start) as payslip_month,
-        -- coalesce(dc.employment_country, dc.country) as country_code,
         count(distinct case when fp.payslip_type = 'Global Payroll' then fp.payslip_id end) as count_gp_payslips,
         count(distinct case when fp.payslip_type = 'EOR' then fp.payslip_id end) as count_eor_payslips,
         count(distinct case when fp.payslip_type = 'PEO' then fp.payslip_id end) as count_peo_payslips
     from {{ ref('fact_payslips') }} as fp
-        left join {{ ref('dim_contracts') }} as dc
-            on fp.contract_oid = dc.contract_oid
     where
         fp.status = 'published'
     group by all
+),
+
+--prm based on the [Master] Country Teams V3: https://docs.google.com/spreadsheets/d/1sgePyFb5GdJG0ESrlJ5jXxQ_-m8djw1BRh9W8wwl_-U/edit#gid=824182807
+--used for prm data on and after Jan 2024
+int_prm as (
+    select
+        date_trunc('month', ingested_date) as prm_month,
+        deel_work_email
+    from {{ ref('int_prm_cfm_countries') }}
+    where
+        manager_type in ('prm')
+        and deel_work_email != 'country_without_prm'
+    -- selects 1 prm record per month with the most recent ingested_date
+    qualify row_number() over (partition by prm_month, deel_work_email order by ingested_date desc) = 1
+),
+
+int_prm_agg as (
+    select
+        prm_month,
+        count(distinct deel_work_email) as count_master_prms
+    from int_prm
+    group by prm_month
 ),
 
 final as (
     select
         d.date_month,
         prm_spine.count_prms,
+        prm_master.count_master_prms,
         ac.count_gp_active_contracts,
         ac.count_eor_active_contracts,
         p.count_gp_payslips,
@@ -90,6 +112,8 @@ final as (
             on d.date_month = ac.activity_month
         left join published_payslips as p
             on d.date_month = p.payslip_month
+        left join int_prm_agg as prm_master
+            on d.date_month = prm_master.prm_month
 )
 
 select *

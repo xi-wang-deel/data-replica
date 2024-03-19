@@ -105,6 +105,10 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__payout_type") }}
 
+      - name: payer
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payer") }}
+
       - name: amount
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__amount") }}

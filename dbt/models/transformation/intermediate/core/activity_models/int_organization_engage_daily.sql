@@ -15,26 +15,28 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
-plugin_connections as (
-    select *
+plugin_connections as ( -- getting plugin connection data, and filtering out inactive plugins
+    select
+        organization_id,
+        plugin_installation_id,
+        created_at,
+        plugin_end_date
     from {{ ref('int_deel_engage_plugin_connections') }}
-    where created_at is not null
+    where created_at is not null and status = 'active'
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'pc.organization_id']) }} as unique_key,
-        d.date,
-        d.is_month_last_day_or_now,
-        coalesce(pc.organization_id::text, 'no_organization_attributed') as organization_id,
+        {{ dbt_utils.generate_surrogate_key(['date_base.date', 'connections.organization_id']) }} as unique_key,
         'benefits' as business_unit,
-        count(distinct pc.plugin_installation_id) as engage_plugins_active
-
-    from
-        date_base as d
-        left join plugin_connections as pc
-            on d.date between pc.created_at and coalesce(pc.plugin_end_date, current_date)
-    group by 1, 2, 3, 4, 5
+        date_base.date,
+        date_base.is_month_last_day_or_now,
+        coalesce(connections.organization_id::text, 'no_organization_attributed') as organization_id,
+        count(distinct connections.plugin_installation_id) as engage_plugins_active
+    from date_base
+        left join plugin_connections as connections
+            on date_base.date between connections.created_at and coalesce(connections.plugin_end_date, current_date)
+    {{ dbt_utils.group_by(5) }} --noqa
 )
 
 select *

@@ -306,6 +306,54 @@ view: payroll_qa_flags {
     sql: ${TABLE}.count_monthly_active_eor_contracts  ;;
   }
 
+  dimension: count_daily_active_gp_contracts_by_country {
+    hidden: yes
+    type: number
+    description: "The total number of daily active GP contracts"
+    label: "Daily Active Contracts by Country"
+    sql: ${TABLE}.count_daily_active_gp_contracts_by_country ;;
+  }
+
+  dimension: count_weekly_active_gp_contracts_by_country {
+    hidden: yes
+    type: number
+    description: "The total number of weekly active GP contracts"
+    label: "Weekly Active Contracts by Country"
+    sql: ${TABLE}.count_weekly_active_gp_contracts_by_country  ;;
+  }
+
+  dimension: count_monthly_active_gp_contracts_by_country {
+    hidden: yes
+    type: number
+    description: "The total number of monthly active GP contracts"
+    label: "Monthly Active Contracts by Country"
+    sql: ${TABLE}.count_monthly_active_gp_contracts_by_country  ;;
+  }
+
+  dimension: count_daily_active_eor_contracts_by_country {
+    hidden: yes
+    type: number
+    description: "The total number of daily active EOR contracts excluding internal contracts"
+    label: "Daily Active Contracts by Country"
+    sql: ${TABLE}.count_daily_active_eor_contracts_by_country ;;
+  }
+
+  dimension: count_weekly_active_eor_contracts_by_country {
+    hidden: yes
+    type: number
+    description: "The total number of weekly active EOR contracts excluding internal contracts"
+    label: "Weekly Active Contracts by Country"
+    sql: ${TABLE}.count_weekly_active_eor_contracts_by_country  ;;
+  }
+
+  dimension: count_monthly_active_eor_contracts_by_country {
+    hidden: yes
+    type: number
+    description: "The total number of monthly active EOR contracts excluding internal contracts"
+    label: "Monthly Active Contracts by Country"
+    sql: ${TABLE}.count_monthly_active_eor_contracts_by_country  ;;
+  }
+
 #}
 
 ##################

@@ -287,6 +287,29 @@ view: cs_activity_monthly {
     }
   }
 
+  dimension: cta_created_closed_same_month {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_created_closed_same_month ;;
+    description: "The number of CTAs was created and closed in the same month"
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+      &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+      &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
+      &f[gainsight_call_to_action.created_date]={{ cs_activity_monthly.date_month._value }}
+      "
+    }
+  }
+
+  dimension: cta_avg_days_to_close {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_avg_days_to_close ;;
+    description: "The average days between creation until closed."
+  }
+
   dimension: csat_submitted_total {
     group_label: "CSAT Dimensions"
     type: number
@@ -420,6 +443,13 @@ view: cs_activity_monthly {
     }
   }
 
+  dimension: jira_cs_esc_avg_days_to_resolution {
+    group_label: "JIRA Dimensions"
+    type: number
+    sql: ${TABLE}.jira_cs_esc_avg_days_to_resolution ;;
+    description: "The average days between creation until resolved."
+  }
+
   dimension: mrr_expected {
     group_label: "Retention Dimensions"
     type: number
@@ -454,13 +484,42 @@ view: cs_activity_monthly {
     type: number
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}.mrr_contraction ;;
-    description: "The sum of MRR No Payment (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR No Payment represents all SaaS revenue that contracts loss due to 2-months of not generating revenue. This is only reported for CSM assignments. See hover for detailed view."
+    description: "The sum of MRR was lost due to cancellations or contractions (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. This is only reported for CSM assignments. See hover for detailed view."
     link: {
       label: "View Retention Details"
       url: "https://deel.cloud.looker.com/looks/6244?
         &f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}
         &f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}
         "
+    }
+  }
+
+  dimension: orgs_churned {
+    group_label: "Retention Dimensions"
+    type: number
+    sql: ${TABLE}.orgs_churned ;;
+    description: "The count of logos was lost due to cancellations during the month that the CSM was assigned to the account. This is only reported for CSM assignments. See hover for detailed view."
+    link: {
+      label: "View Retention Details"
+      url: "https://deel.cloud.looker.com/looks/6244?
+      &f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}
+      "
+    }
+  }
+
+  dimension: mrr_churned {
+    group_label: "Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_churned ;;
+    description: "The sum of MRR was lost due to cancellations (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. This is only reported for CSM assignments. See hover for detailed view."
+    link: {
+      label: "View Retention Details"
+      url: "https://deel.cloud.looker.com/looks/6244?
+      &f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}
+      "
     }
   }
 
