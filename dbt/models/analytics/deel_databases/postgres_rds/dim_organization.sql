@@ -217,7 +217,7 @@ org_ent_nam as (
         country_code in ('US', 'CA')
 ),
 
---------- Payroll and Payment -------------
+--------- Payroll and Payment Milestones -------------
 payroll_payment_milestones as (
     select
         organization_id,
