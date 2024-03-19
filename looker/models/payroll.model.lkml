@@ -777,6 +777,14 @@ explore: rpt_pcc_by_payroll_cycle {
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
+  }
+
 }
 
 explore: fact_gp_customer_deliverables {

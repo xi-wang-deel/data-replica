@@ -23,6 +23,19 @@ view: rpt_pcc_by_payroll_cycle {
 
   set: detail {
     fields: [
+      dim_legal_entity.legal_entity_id,
+      dim_legal_entity.legal_entity_name,
+      dim_country.country,
+      fact_payroll_cycles.cycle_type,
+      fact_payroll_cycles.payroll_event_type,
+      fact_payroll_cycles.payroll_cycle_reference,
+      cycle_start_date,
+      cycle_end_date,
+      days_client_submission_to_upload_g2n,
+      days_icp_g2n_to_upload_payslips,
+      days_upload_payslips_to_publish_payroll,
+      days_published_payroll_to_pubish_payslip,
+      days_to_process_payroll_cycles
     ]
   }
 
@@ -89,8 +102,46 @@ view: rpt_pcc_by_payroll_cycle {
   dimension: days_to_process_payroll_cycles {
     type: number
     sql: ${TABLE}.days_to_process_payroll_cycles ;;
-    description: "The number of days from client submission task complete to payment released task complete"
+    description: "The number of days from client submission task complete to publish payslips task complete"
   }
+
+  dimension: days_client_submission_to_upload_g2n {
+    type: number
+    sql: ${TABLE}.days_to_upload_g2n ;;
+    description: "The number of days from client submission to ICP G2N uploaded"
+  }
+
+  dimension: days_icp_g2n_to_upload_payslips {
+    type: number
+    sql: ${TABLE}.days_icp_g2n_to_upload_payslips ;;
+    description: "The number of days from ICP G2N uploaded to upload payslip"
+  }
+
+  dimension: days_upload_payslips_to_publish_payroll {
+    type: number
+    sql: ${TABLE}.days_upload_payslips_to_published_package ;;
+    description: "The number of days from upload payslip to PRM published payroll packages"
+  }
+
+  dimension: days_client_submission_to_publish_payroll {
+    type: number
+    sql: ${TABLE}.days_to_publish_payroll_packages ;;
+    description: "The number of days from upload payslip to PRM published payroll packages"
+  }
+
+  dimension: days_publish_payroll_to_approve_packages {
+    type: number
+    sql: ${TABLE}.days_to_approve_payroll_packages ;;
+    description: "The number of days from PRM published payroll packages to client reviewed payroll packages"
+  }
+
+  dimension: days_published_payroll_to_pubish_payslip {
+    type: number
+    sql: ${TABLE}.days_published_package_to_pubish_payslip;;
+    description: "The number of days from PRM published payroll packages to publish payslips"
+  }
+
+
 
 
 #}
@@ -143,26 +194,68 @@ view: rpt_pcc_by_payroll_cycle {
     description: "Tasks completion ontime rate: number of tasks completed ontime/ total tasks"
   }
 
+  measure: avg_days_to_process_payroll_cycles {
+    type: average
+    sql: ${TABLE}.days_to_process_payroll_cycles ;;
+    value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
+    description: "The average number of days from client submission task complete to publish payslips task complete"
+  }
+
   measure: days_to_upload_g2n {
     type: average
+    group_label: "Avg Days to Process Cycle Stages"
     sql: ${TABLE}.days_to_upload_g2n ;;
     value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
     description: "Days from client submission to ICP G2N uploaded"
   }
 
   measure: days_to_publish_payroll_packages {
     type: average
+    group_label: "Avg Days to Process Cycle Stages"
     sql: ${TABLE}.days_to_publish_payroll_packages ;;
     value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
     description: "Days from client submission to PRM published payroll packages"
   }
 
   measure: days_to_approve_payroll_packages {
     type: average
+    group_label: "Avg Days to Process Cycle Stages"
     sql: ${TABLE}.days_to_approve_payroll_packages ;;
     value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
     description: "Days from PRM published payroll packages to client reviewed payroll packages"
   }
+
+  measure: avg_days_icp_g2n_to_upload_payslips {
+    type: average
+    group_label: "Avg Days to Process Cycle Stages"
+    sql: ${TABLE}.days_icp_g2n_to_upload_payslips ;;
+    value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
+    description: "The average number of days from ICP G2N uploaded to upload payslip."
+  }
+
+  measure: avg_days_upload_payslips_to_publish_package {
+    type: average
+    group_label: "Avg Days to Process Cycle Stages"
+    sql: ${TABLE}.days_upload_payslips_to_published_package ;;
+    value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
+    description: "The average number of days from upload payslip to PRM published payroll packages"
+  }
+
+  measure: avg_days_published_package_to_pubish_payslip {
+    type: average
+    group_label: "Avg Days to Process Cycle Stages"
+    sql: ${TABLE}.days_published_package_to_pubish_payslip ;;
+    value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
+    description: "The average number of days from PRM published payroll packages to publish payslips"
+  }
+
 
 
 #}
