@@ -532,9 +532,11 @@ quality_join as (
         rpt.payroll_event_id,
         pc.payroll_legal_entity_id,
         -- Payroll cycle data
+        e.legal_entity_name,
         rpt.cycle_start_date,
         rpt.cycle_end_date,
         pc.experience_type,
+        coalesce(gp.has_embedded_payroll_enabled = true, false) as is_embedded_payroll_cycle,
         -- Payroll cycle quality metrics
        case  --noqa
            when  --noqa
@@ -643,10 +645,13 @@ quality_join as (
             on rpt.payroll_event_id = pc.payroll_event_id
         left join {{ ref('dim_payroll_entities') }} as e
             on pc.payroll_legal_entity_id = e.payroll_legal_entity_id
+        left join {{ ref('dim_gp_entities') }} as gp
+            on pc.payroll_legal_entity_id = gp.payroll_legal_entity_id
     where
         rpt.cycle_end_date between '2023-06-01' and current_date()
         and pc.payroll_event_type = 'REGULAR'
         and pc.experience_type != 'EOR'
+        and e.legal_entity_name not ilike '%deel%'
 ),
 
 final as (
