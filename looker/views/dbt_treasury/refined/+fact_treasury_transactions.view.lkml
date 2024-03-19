@@ -70,6 +70,14 @@ view: +fact_treasury_transactions {
     sql: ${TABLE}."FEE" * (round(${TABLE}."USD_AMOUNT",2)/nullif(${TABLE}."AMOUNT",0)) ;;
   }
 
+  dimension: notional_pool_direction {
+    type: string
+    group_label: " Notional pool"
+    group_item_label: "Direction"
+    description: "hard coded fix for FX cash pooling accounts. These accounts will not show as a outgoing if the transactions is negative, the amount is always net with the main currency account"
+    sql: iff(${financial_account_id} = 5547, 'INCOMING',${direction}) ;;
+  }
+
 #}
 
 #################
