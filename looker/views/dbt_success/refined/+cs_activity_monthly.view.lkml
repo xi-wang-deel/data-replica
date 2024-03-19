@@ -343,7 +343,6 @@ view: +cs_activity_monthly {
   measure: sum_orgs_churned {
     group_label: "Retention Measures"
     type: sum
-    value_format_name: currency_value_format_2dec
     sql: ${TABLE}.orgs_churned ;;
     description: "The count of logos was lost due to cancellations during the month that the CSM was assigned to the account. This is only reported for CSM assignments."
     drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
