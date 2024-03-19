@@ -22,6 +22,8 @@ with final as (
         name as referral_name,
         referral_type_c as referral_type,
         stage_c as referral_stage,
+        products_of_interest_c as products_of_interest,
+        signals_c as pql_signal_list,
 
         -- Timestamps
         created_date as referral_created_at

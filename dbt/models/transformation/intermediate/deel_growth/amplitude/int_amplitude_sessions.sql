@@ -4,7 +4,8 @@
     schema = 'marketing',
     materialized = 'incremental',
     unique_key = 'session_date_id',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    on_schema_change = 'append_new_columns'
 ) }}
 
 with events as (
@@ -48,18 +49,18 @@ with_first_utms as (
     select
         events.session_id,
         events.device_id,
-        first_value(events.contractor_profile_id) over (
+        first_value(events.contractor_profile_uuid) over (
             partition by events.session_id, events.device_id, events.event_at::date
             order by events.event_at
-        ) as contractor_profile_id,
-        first_value(events.client_profile_id) over (
+        ) as contractor_profile_uuid,
+        first_value(events.client_profile_uuid) over (
             partition by events.session_id, events.device_id, events.event_at::date
             order by events.event_at
-        ) as client_profile_id,
-        first_value(events.user_id) over (
+        ) as client_profile_uuid,
+        first_value(events.user_uuid) over (
             partition by events.session_id, events.device_id, events.event_at::date
             order by events.event_at
-        ) as user_id,
+        ) as user_uuid,
         first_value(events.account_type) over (
             partition by events.session_id, events.device_id, events.event_at::date
             order by events.event_at
@@ -85,9 +86,9 @@ sessions as (
         session_id,
         device_id,
         session_date,
-        contractor_profile_id,
-        client_profile_id,
-        user_id,
+        contractor_profile_uuid,
+        client_profile_uuid,
+        user_uuid,
         account_type,
         max(utm_source) as utm_source,
         max(utm_medium) as utm_medium,

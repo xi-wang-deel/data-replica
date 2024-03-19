@@ -82,7 +82,9 @@ view: +golden_deel {
       count_made_referrals,
       referral_made_usage_level,
       count_closed_referrals,
-      referral_closed_usage_level
+      referral_closed_usage_level,
+      stakeholder_seniority_level_finance_usage_level,
+      stakeholder_seniority_level_hr_usage_level
     ]
   }
 

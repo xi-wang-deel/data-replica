@@ -15,6 +15,7 @@ jobs:
       SNOWFLAKE_ANALYTICS_DB: ANALYTICS
       SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
       SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
+      SNOWFLAKE_PEOPLE_ANALYTICS_DB: PEOPLE_ANALYTICS
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -117,6 +118,7 @@ jobs:
             yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml
             yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
             uv pip install -r orchestration/dbt_test/requirements.txt
             cd dbt

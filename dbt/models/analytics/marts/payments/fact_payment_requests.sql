@@ -38,6 +38,7 @@ select
     payment_reference,
     currency,
     payout_type,
+    payer,
     package_name,
     automation_status,
     automation_result_message,
@@ -61,6 +62,7 @@ select
     -- Dates
     payroll_cycle_start,
     payroll_cycle_end,
+    payout_package_due_date,
 
     -- Timestamps
     max_arrival_time,

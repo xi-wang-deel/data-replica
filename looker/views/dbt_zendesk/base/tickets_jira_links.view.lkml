@@ -58,7 +58,7 @@ view: zd_jira_links {
 
   dimension: jira_issue_link {
     type: string
-    sql: ${TABLE}."JIRA_ISSUE_KEY"  ;;
+    sql: ${TABLE}.jira_issue_key  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "Jira Ticket ID"
   }

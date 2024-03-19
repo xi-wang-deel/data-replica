@@ -8,7 +8,7 @@ SNOWFLAKE_DRONE_USER = os.getenv("DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER")
 SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH = os.getenv("PRIVATE_KEY_PATH")
 SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE = os.getenv("DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE")
 PROD_DBS = os.getenv(
-    "DATA_PROD_DOPPLER_SNOWFLAKE_DBS", "transformation,analytics,outbound_integrations"
+    "DATA_PROD_DOPPLER_SNOWFLAKE_DBS", "transformation,analytics,outbound_integrations,people_analytics"
 ).split(",")
 
 # GitHub

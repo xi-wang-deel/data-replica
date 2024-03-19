@@ -20,3 +20,7 @@ snowflake:
     analitics:
       <<: *snowflake-common
       database: ANALYTICS
+
+    people_analytics:
+      <<: *snowflake-common
+      database: PEOPLE_ANALYTICS

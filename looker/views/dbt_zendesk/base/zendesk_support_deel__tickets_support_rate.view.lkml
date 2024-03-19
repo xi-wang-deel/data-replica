@@ -1,5 +1,5 @@
 view: zendesk_support_deel__tickets_support_rate {
-  sql_table_name: "DBT_ZENDESK_SUPPORT"."ZENDESK_SUPPORT_DEEL__TICKETS_SUPPORT_RATE"
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_support_rate
     ;;
 
 ##################
@@ -25,26 +25,26 @@ view: zendesk_support_deel__tickets_support_rate {
     type: number
     primary_key: yes
     hidden: yes
-    sql: ${TABLE}."TICKET_ID" ;;
+    sql: ${TABLE}.ticket_id ;;
   }
 
 
   dimension: total_active_clients {
     type: number
     hidden: yes
-    sql: ${TABLE}."TOTAL_ACTIVE_CLIENTS" ;;
+    sql: ${TABLE}.total_active_clients ;;
   }
 
   dimension: total_active_contractors {
     type: number
     hidden: yes
-    sql: ${TABLE}."TOTAL_ACTIVE_CONTRACTORS" ;;
+    sql: ${TABLE}.total_active_contractors ;;
   }
 
   dimension: ticket_counts {
     type: number
     hidden: yes
-    sql: ${TABLE}."TICKET_COUNTS" ;;
+    sql: ${TABLE}.ticket_counts ;;
   }
 
   dimension_group: month {
@@ -59,7 +59,7 @@ view: zendesk_support_deel__tickets_support_rate {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."MONTH" ;;
+    sql: ${TABLE}.month ;;
   }
 
     dimension_group: created {
@@ -72,337 +72,336 @@ view: zendesk_support_deel__tickets_support_rate {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: ${TABLE}.created_at ;;
   }
 
   dimension: team_name {
     type: string
-    sql: ${TABLE}."TEAM_NAME" ;;
+    sql: ${TABLE}.team_name ;;
   }
 
   dimension: count_total_contracts_active {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}.count_total_contracts_active ;;
   }
 
   dimension: count_contractor_contracts_active {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_CONTRACTOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}.count_contractor_contracts_active ;;
   }
 
   dimension: count_eor_contracts_active {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}.count_eor_contracts_active ;;
   }
 
   dimension: count_gp_contracts_active {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_GP_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}.count_gp_contracts_active ;;
   }
 
   dimension: count_active_contracts_with_benefits {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_ACTIVE_CONTRACTS_WITH_BENEFITS" ;;
+    sql: ${TABLE}.count_active_contracts_with_benefits ;;
   }
 
   dimension: count_total_terminations{
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_TOTAL_TERMINATIONS" ;;
+    sql: ${TABLE}.count_total_terminations ;;
   }
 
   dimension: count_regular_terminations{
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_REGULAR_TERMINATIONS" ;;
+    sql: ${TABLE}.count_regular_terminations ;;
   }
 
   dimension: count_resignation_terminations{
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_RESIGNATIONS" ;;
+    sql: ${TABLE}.count_resignations ;;
   }
 
   dimension: count_total_contracts_active_w_work_visa {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
+    sql: ${TABLE}.count_total_contracts_active_w_work_visa ;;
   }
 
   dimension: count_eor_contracts_active_w_work_visa {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
+    sql: ${TABLE}.count_eor_contracts_active_w_work_visa ;;
   }
 
   dimension: count_shielded_contracts_active {
     type: number
     hidden: yes
-    sql: ${TABLE}."COUNT_SHIELDED_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}.count_shielded_contracts_active ;;
   }
 
   dimension: payments_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYMENTS_OSHD_TICKETS" ;;
+    sql: ${TABLE}.payments_oshd_tickets ;;
   }
 
   dimension: payments_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYMENTS_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.payments_oshd_tier2_tickets ;;
   }
 
   dimension: payin_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYIN_OSHD_TICKETS" ;;
+    sql: ${TABLE}.payin_oshd_tickets ;;
   }
 
   dimension: payin_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYIN_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.payin_oshd_tier2_tickets ;;
   }
 
   dimension: payout_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYOUT_OSHD_TICKETS" ;;
+    sql: ${TABLE}.payout_oshd_tickets ;;
   }
 
   dimension: payouts_contractors_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYOUTS_CONTRACTORS_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.payouts_contractors_oshd_tier2_tickets ;;
   }
 
   dimension: payouts_eor_gp_payouts_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYOUTS_EOR_GP_PAYOUTS_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.payouts_eor_gp_payouts_oshd_tier2_tickets ;;
   }
 
   dimension: deel_card_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."DEEL_CARD_OSHD_TICKETS" ;;
+    sql: ${TABLE}.deel_card_oshd_tickets ;;
   }
 
   dimension: deel_card_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."DEEL_CARD_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.deel_card_oshd_tier2_tickets ;;
   }
 
   dimension: deel_advance_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."DEEL_ADVANCE_OSHD_TICKETS" ;;
+    sql: ${TABLE}.deel_advance_oshd_tickets ;;
   }
 
   dimension: deel_advance_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."DEEL_ADVANCE_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.deel_advance_oshd_tier2_tickets ;;
   }
 
   dimension: deel_undefined_card_and_advance_oshd_tier_3_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."DEEL_UNDEFINED_CARD_AND_ADVANCE_OSHD_TIER_3_TICKETS" ;;
+    sql: ${TABLE}.deel_undefined_card_and_advance_oshd_tier_3_tickets ;;
   }
 
   dimension: eor_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."EOR_OSHD_TICKETS" ;;
+    sql: ${TABLE}.eor_oshd_tickets ;;
   }
 
   dimension: eor_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."EOR_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.eor_oshd_tier2_tickets ;;
   }
 
   dimension: contracts_core_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."CONTRACTS_CORE_OSHD_TICKETS" ;;
+    sql: ${TABLE}.contracts_core_oshd_tickets ;;
   }
 
   dimension: contracts_core_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."CONTRACTS_CORE_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.contracts_core_oshd_tier2_tickets ;;
   }
 
   dimension: platform_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PLATFORM_OSHD_TICKETS" ;;
+    sql: ${TABLE}.platform_oshd_tickets ;;
   }
 
   dimension: platform_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PLATFORM_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.platform_oshd_tier2_tickets ;;
   }
 
   dimension: hris_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."HRIS_OSHD_TICKETS" ;;
+    sql: ${TABLE}.hris_oshd_tickets ;;
   }
 
   dimension: extra_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."EXTRA_OSHD_TICKETS" ;;
+    sql: ${TABLE}.extra_oshd_tickets ;;
   }
 
   dimension: extra_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."EXTRA_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.extra_oshd_tier2_tickets ;;
   }
 
   dimension: shield_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."SHIELD_OSHD_TICKETS" ;;
+    sql: ${TABLE}.shield_oshd_tickets ;;
   }
 
   dimension: shield_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."SHIELD_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.shield_oshd_tier2_tickets ;;
   }
 
   dimension: onboarding_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."ONBOARDING_OSHD_TICKETS" ;;
+    sql: ${TABLE}.onboarding_oshd_tickets ;;
   }
 
   dimension: onboarding_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."ONBOARDING_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.onboarding_oshd_tier2_tickets ;;
   }
 
   dimension: documents_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."DOCUMENTS_OSHD_TICKETS" ;;
+    sql: ${TABLE}.documents_oshd_tickets ;;
   }
 
   dimension: documents_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."DOCUMENTS_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.documents_oshd_tier2_tickets ;;
   }
 
   dimension: verification_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."VERIFICATION_OSHD_TICKETS" ;;
+    sql: ${TABLE}.verification_oshd_tickets ;;
   }
 
   dimension: verification_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."VERIFICATION_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.verification_oshd_tier2_tickets ;;
   }
 
   dimension: ex_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."EX_OSHD_TICKETS" ;;
+    sql: ${TABLE}.ex_oshd_tickets ;;
   }
 
   dimension: core_ops_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."CORE_OPS_OSHD_TICKETS" ;;
+    sql: ${TABLE}.core_ops_oshd_tickets ;;
   }
 
   dimension: eor_tech_ops_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."EOR_TECH_OPS_OSHD_TICKETS" ;;
+    sql: ${TABLE}.eor_tech_ops_oshd_tickets ;;
   }
 
   dimension: integrations_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."INTEGRATIONS_OSHD_TICKETS" ;;
+    sql: ${TABLE}.integrations_oshd_tickets ;;
   }
 
   dimension: integrations_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."INTEGRATIONS_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.integrations_oshd_tier2_tickets ;;
   }
 
   dimension: api_oshd_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."API_OSHD_TICKETS" ;;
+    sql: ${TABLE}.api_oshd_tickets ;;
   }
 
   dimension: api_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."API_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}.api_oshd_tier2_tickets ;;
   }
-
 
   dimension: total_distinct_card_users {
     type: number
     hidden: yes
-    sql: ${TABLE}."TOTAL_DISTINCT_CARD_USERS" ;;
+    sql: ${TABLE}.total_distinct_card_users ;;
   }
 
   dimension: zd_distinct_cards_tickets_escalated {
     type: number
     hidden: yes
-    sql: ${TABLE}."ZD_CARDS_ESCALATED" ;;
+    sql: ${TABLE}.zd_cards_escalated ;;
   }
 
   dimension: zd_cards_tickets_escalated_to_techops {
     type: number
     hidden: yes
-    sql: ${TABLE}."ZD_CARDS_ESCALATED_TO_TECHOPS" ;;
+    sql: ${TABLE}.zd_cards_escalated_to_techops ;;
   }
 
   dimension: zd_cards_escalated_to_fintech {
     type: number
     hidden: yes
-    sql: ${TABLE}."ZD_CARDS_ESCALATED_TO_FINTECH" ;;
+    sql: ${TABLE}.zd_cards_escalated_to_fintech ;;
   }
 
   dimension: zd_cards_escalated_to_payments_eng {
     type: number
     hidden: yes
-    sql: ${TABLE}."ZD_CARDS_ESCALATED_TO_PAYMENTS_ENG" ;;
+    sql: ${TABLE}.zd_cards_escalated_to_payments_eng ;;
   }
 
   dimension: adjustment_count {
     type: number
     hidden: yes
-    sql: ${TABLE}."ADJUSTMENT_COUNT" ;;
+    sql: ${TABLE}.adjustment_count ;;
   }
 
-    dimension: expense_count {
+  dimension: expense_count {
     type: number
     hidden: yes
-    sql: ${TABLE}."EXPENSE_COUNT" ;;
+    sql: ${TABLE}.expense_count ;;
   }
 
 #}

@@ -329,3 +329,22 @@ Creation date of the third party record
 Last updated time for the third party record
 {% enddocs %}
 
+{% docs int_third_parties__bank_country_code %}
+Country code of the bank. It is registered as alpha2 country code.
+{% enddocs %}
+
+{% docs int_third_parties__bank_name %}
+Name of the bank.
+{% enddocs %}
+
+{% docs int_third_parties__currency %}
+Currency code of the transfer. It is registered in three letters format.
+{% enddocs %}
+
+{% docs int_third_parties__swift_bic %}
+Bank SWIFT BIC code.
+{% enddocs %}
+
+{% docs int_third_parties__iban %}
+Bank IBAN code.
+{% enddocs %}

@@ -23,6 +23,11 @@ with final as (
         method_name,
         client_type,
         trim(data['countryCode'], '"') as country_code,
+        coalesce(trim(data['bankName']::string, '"'), trim(data['fullName']::string, '"')) as bank_name,
+        trim(data['bankCountryCode']::string, '"') as bank_country_code,
+        trim(data['currency']::string, '"') as currency,
+        trim(data['iban']::string, '"') as iban,
+        trim(data['swiftBic']::string, '"') as swift_bic,
 
         -- Numerics
         funds_distribution,

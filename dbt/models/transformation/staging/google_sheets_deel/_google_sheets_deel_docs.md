@@ -521,3 +521,38 @@ Horseman of target - GROWTH-DIRECT, SDR-GROWTH-INFLUENCED, OUTBOUND-AE, OUTBOUND
 {% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target %}
 Sales Qualified Opportunity(SQO) target value
 {% enddocs %}
+
+
+# stg_google_sheets_deel__jira_manual_mappings_customfields
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__customfield_id %}
+Custom field Unique Identifier
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__created_by %}
+User who created the Custom field 
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__customfield_status %}
+Flags if the custom field is active or deleted
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__field_type %}
+Flags if the custom field accepts a single value or multiplevalues
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__projects_using_field %}
+Lists all the projects that are currently using this customfield
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__is_available_in_snowflake %}
+Flags if the custom field is available in Snowflake to be ingested downstream
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__field_snowflake_name %}
+Assigns the custom field a fiendly-user name in Snowflake
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_jira_manual_mappings_customfields__snowflake_field_selection %}
+Indicates what field type is used by the custom field, to map it and get the logic automatically in the macro
+{% enddocs %}
