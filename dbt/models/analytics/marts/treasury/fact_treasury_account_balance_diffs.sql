@@ -126,7 +126,12 @@ final as (
         coalesce(ni.days_currency, nim.days_currency) as days_interest_currency,
         case
             when
-                ltb.account_use = 'Cash Pooling - Deel Inc' and ltb.closing_balance_usd_autofill > 0
+                ltb.account_use = 'Cash Pooling - Deel Inc'
+                /*
+                for 'FX cash pooling' accounts, if the account balance is negative, we we'll use the credit rate instead of the debit rate
+                these are accounts that we'll have a 'discount' if the balance is negative
+                */
+                and (ltb.closing_balance_usd_autofill > 0 or ltb.financial_account_id in (5547))
                 then interest_credit_rate * ltb.closing_balance_usd_autofill / nullif(days_interest_currency, 0)
             when
                 ltb.account_use = 'Cash Pooling - Deel Inc' and ltb.closing_balance_usd_autofill < 0
