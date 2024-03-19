@@ -202,6 +202,13 @@ payroll_payment_status as (
             on cs.payroll_event_id = calendar.payroll_event_id
 ),
 
+legal_entity as (
+    select
+        legal_entity_id,
+        organization_id
+    from {{ ref('dim_legal_entity') }}
+),
+
 final as (
     select
         -- IDs
@@ -209,6 +216,7 @@ final as (
         pe.payroll_settings_id,
         pe.payroll_schedule_id,
         pe.payroll_legal_entity_id,
+        le.organization_id,
         pe.icp_id,
         calendar.payroll_calendar_id,
         pe.global_ledger_report_id,
@@ -322,6 +330,8 @@ final as (
             on pe.global_ledger_log_id = gll.global_ledger_log_id
         left join payroll_payment_status as pps
             on pe.payroll_event_id = pps.payroll_event_id
+        left join legal_entity as le
+            on pe.payroll_legal_entity_id = le.legal_entity_id
 )
 
 select *
