@@ -1811,13 +1811,13 @@ models:
         description: |
           {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}
 
-      - name: count_entities_milestone_due_today
+      - name: count_gp_entities_milestone_due_today
         description: |
-          {{ doc("deel_public_organization__count_entities_milestone_due_today") }}
+          {{ doc("deel_public_organization__count_gp_entities_milestone_due_today") }}
 
-      - name: count_entities_milestone_overdue
+      - name: count_gp_entities_milestone_overdue
         description: |
-          {{ doc("deel_public_organization__count_entities_milestone_overdue") }}
+          {{ doc("deel_public_organization__count_gp_entities_milestone_overdue") }}
 
   - name: dim_profile
     description: |
