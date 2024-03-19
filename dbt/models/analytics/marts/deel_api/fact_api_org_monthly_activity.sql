@@ -4,11 +4,22 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_api',
-    tags = ['daily']
+    tags = ['bi_daily']
 ) }}
 
+
+with active_orgs as (
+
+    select distinct
+        organization_id,
+        date as activity_month
+    from {{ ref('fact_organization_monthly') }}
+    where contracts_active is not null
+
+),
+
 -- active orgs using API per month
-with active_orgs_api_monthly as (
+active_orgs_api_monthly as (
 
     select distinct
         date_trunc('month', activity_date) as activity_month,
@@ -17,6 +28,9 @@ with active_orgs_api_monthly as (
         is_org_monthly_using_gp_endpoint as is_org_monthly_using_gp_endpoint
 
     from {{ ref('fact_api_org_daily_activity') }}
+    where
+        is_org_monthly_active = true
+        or is_org_monthly_using_gp_endpoint = true
 
 ),
 
@@ -48,7 +62,7 @@ active_orgs_webhooks_monthly as (
 
 ),
 
-combined_activity as (
+api_activity as (
 
     select
         coalesce(api.organization_id::varchar, webhook.organization_id::varchar) as organization_id,
@@ -67,15 +81,21 @@ combined_activity as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['activity_month', 'organization_id']) }} as pk,
-        organization_id,
-        is_org_actively_using_api,
-        is_org_subscribed_to_webhook,
-        is_org_monthly_using_gp_endpoint,
-        activity_month,
-        min(activity_month) over (partition by organization_id) as first_active_month,
-        max(activity_month) over (partition by organization_id) as last_active_month
-    from combined_activity
+        {{ dbt_utils.generate_surrogate_key(['api_activity.activity_month', 'api_activity.organization_id']) }} as pk,
+        api_activity.organization_id,
+        iff(api_activity.is_org_actively_using_api = true or api_activity.is_org_subscribed_to_webhook = true, true, false)
+            as has_active_api_usage,
+        api_activity.is_org_actively_using_api,
+        api_activity.is_org_subscribed_to_webhook,
+        api_activity.is_org_monthly_using_gp_endpoint,
+        api_activity.activity_month,
+        min(api_activity.activity_month) over (partition by api_activity.organization_id) as first_active_month,
+        max(api_activity.activity_month) over (partition by api_activity.organization_id) as last_active_month
+    from api_activity
+        inner join active_orgs
+            on
+                api_activity.organization_id = active_orgs.organization_id
+                and api_activity.activity_month = active_orgs.activity_month
 
 )
 

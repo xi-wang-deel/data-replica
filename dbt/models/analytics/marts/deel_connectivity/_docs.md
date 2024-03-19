@@ -1,9 +1,9 @@
 # fact_connectivity_org_monthly_activity
 
 {% docs fact_connectivity_org_monthly_activity %}
-**Data Owner**: Kadir Senkaya, Connectivity & Fintech
-**Slack Channel ID**: C05BE04PLTF
-**Dev Owner**: API & Strategic Integrations
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: API & Strategic Integrations  
 **Model description**: This table returns active months of organizations using Connectivity products with one row per organization_id per month.  
 One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row.
 {% enddocs %}
@@ -34,4 +34,8 @@ Flag whether the organization has active usage of a Deel-built integration.
 
 {% docs fact_connectivity_org_monthly_activity__has_active_partner_integration %}
 Flag whether the organization has active usage of a partner-built integration.
+{% enddocs %}
+
+{% docs fact_connectivity_org_monthly_activity__has_active_connectivity_usage %}
+Flag whether the organization has active usage of a Connectivity product.
 {% enddocs %}
