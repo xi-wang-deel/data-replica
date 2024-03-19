@@ -346,6 +346,13 @@ view: fact_payroll_cycles {
     description: "YES value if a payroll event has uploaded Liabilities report"
   }
 
+  dimension: is_deel_liabilities_report_uploaded {
+    type: yesno
+    group_label: "Payroll Flags"
+    sql: ${TABLE}.is_deel_liabilities_report_uploaded ;;
+    description: "YES value if a payroll event has uploaded Deel Liabilities report"
+  }
+
   dimension: is_g2n_report_uploaded {
     type: yesno
     group_label: "Payroll Flags"
