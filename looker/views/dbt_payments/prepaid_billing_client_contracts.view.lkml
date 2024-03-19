@@ -42,6 +42,11 @@ view: prepaid_billing_client_contracts {
     sql: ${TABLE}."END_DATE" ;;
   }
 
+  dimension: contract_length_months {
+    type: number
+    sql: datediff('months', ${start_date}, ${end_date}) ;;
+  }
+
   dimension: invoice_id {
     type: number
     sql: ${TABLE}."INVOICE_ID" ;;
