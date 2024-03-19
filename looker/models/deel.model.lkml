@@ -19,6 +19,7 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_marketing/base/*.view.lkml"
 include: "../views/dbt_treasury/base/*.view.lkml"
 include: "../views/dbt_treasury/refined/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
@@ -1778,6 +1779,11 @@ explore: prepaid_billing_client_contracts {
     relationship: many_to_one
     sql_on: ${prepaid_billing_client_contracts.organization_id} = ${organization.id} ;;
   }
+  join: account_owner {
+  from: salesforce_users
+  relationship: many_to_one
+  sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+}
 }
 
 explore: fact_paygroup_invoices {

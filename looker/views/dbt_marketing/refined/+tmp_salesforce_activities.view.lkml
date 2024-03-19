@@ -8,7 +8,7 @@ view: +tmp_salesforce_activities {
     description: "The number of Activites (events/calls) undertaken"
     label: "# Activities"
     type: count
-    drill_fields: [activity_id, subject, activity_date, activity_category, activity_sub_category]
+    drill_fields: [drill_set*]
   }
 
   measure: num_contacts {
@@ -30,6 +30,7 @@ view: +tmp_salesforce_activities {
     filters: [
       activity_type: "Call"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_calls_over_three_minutes {
@@ -47,6 +48,7 @@ view: +tmp_salesforce_activities {
     filters: [
       activity_type: "Email"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_others {
@@ -67,6 +69,10 @@ view: +tmp_salesforce_activities {
     description: "Date of the last activity"
     type: date
     sql: max(case when ${is_past} then ${activity_date} end) ;;
+  }
+
+  set: drill_set {
+    fields: [activity_id, account_id, subject, activity_date, activity_category, activity_sub_category]
   }
 
 

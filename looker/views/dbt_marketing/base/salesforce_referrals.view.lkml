@@ -48,6 +48,18 @@ view: salesforce_referrals {
     description: "ID of the CSM"
   }
 
+  dimension: pql_signal_list {
+    type: string
+    sql: ${TABLE}.pql_signal_list ;;
+    description: "List of PQL signals that generated the referral"
+  }
+
+  dimension: products_of_interest {
+    type: string
+    sql: ${TABLE}.products_of_interest ;;
+    description: "Products the user has specified an interest in"
+  }
+
   dimension: record_type_id {
     type: string
     sql: ${TABLE}.record_type_id ;;
