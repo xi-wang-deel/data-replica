@@ -1,5 +1,7 @@
 view: dim_profile {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_PROFILE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_profile
+    -- if prod -- analytics.dbt_postgres_rds.dim_profile
     ;;
 
   dimension: age {
