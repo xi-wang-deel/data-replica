@@ -25,6 +25,9 @@ view: +front_deel__conversations {
 ############
 
 #{
+  set: conversation_details {
+    fields: [conversation_id, conversation_created_at_time, conversation_recipient, inbound_message_count, outbound_message_count]
+  }
 #}
 
 #########################
@@ -32,6 +35,12 @@ view: +front_deel__conversations {
 #########################
 
 #{
+
+  dimension: is_in_onboarding_inbox {
+    type: yesno
+    sql: contains(lower(${conversation_inbox_names}), 'onboarding');;
+    description: "Is the conversation in the Onboarding inbox?"
+  }
 
 #}
 
@@ -43,6 +52,7 @@ view: +front_deel__conversations {
   measure: unique_conversation_count {
     type: count_distinct
     sql: ${conversation_id} ;;
+    drill_fields: [conversation_details*]
   }
 
 #}

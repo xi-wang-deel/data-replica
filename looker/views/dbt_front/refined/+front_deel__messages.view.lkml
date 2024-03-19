@@ -29,6 +29,17 @@ view: +front_deel__messages {
     default_value: "12"
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "Parameter to use in the dynamic timeframes which lets you have different date aggregations (Date, Week, Month, etc)"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
 #}
 
 ############
@@ -36,6 +47,13 @@ view: +front_deel__messages {
 ############
 
 #{
+  set: message_details {
+    fields: [message_id, conversation_id, front_deel__teammates.teammate_email, message_created_at_time, message_direction]
+  }
+
+  set: sla_details {
+    fields: [message_id, conversation_id, message_created_at_time, message_direction, hours_time_since_previous_incoming_message, first_outbound_message_in_conversation, follow_up_message_without_response, has_sla_message_breach]
+  }
 #}
 
 #########################
@@ -69,6 +87,16 @@ view: +front_deel__messages {
     description: "Only relevant for outbound messages: time since previous inbound message was sent"
     sql_start: ${previous_incoming_message_at_time} ;;
     sql_end: ${message_created_at_time} ;;
+  }
+
+  dimension: dynamic_timeframe_message_created_at {
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then to_char(${message_created_at_date})
+      when {% parameter timeframe_picker %} = 'Week' then to_char(${message_created_at_week})
+      when {% parameter timeframe_picker %} = 'Month' then to_char(${message_created_at_month})
+      when {% parameter timeframe_picker %} = 'Quarter' then to_char(${message_created_at_quarter})
+    end ;;
   }
 
   dimension_group: time_since_conversation_assigned {
@@ -129,6 +157,7 @@ measure: average_response_time_secs {
   }
   value_format_name: decimal_0
   description: "Average Response Time in seconds"
+  drill_fields: [sla_details*]
 }
 
   measure: average_response_time_minutes {
@@ -141,6 +170,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Average Response Time in minutes"
+    drill_fields: [sla_details*]
   }
 
   measure: average_response_time_hours {
@@ -153,6 +183,46 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_2
     description: "Average Response Time in hours"
+    drill_fields: [sla_details*]
+  }
+
+  measure: average_first_response_time_secs {
+    type: average
+    group_label: "Average First Response Time"
+    sql: ${seconds_time_since_previous_incoming_message} ;;
+    filters: {
+      field: first_outbound_message_in_conversation
+      value: "Yes"
+    }
+    value_format_name: decimal_0
+    description: "Average First Response Time in seconds"
+    drill_fields: [sla_details*]
+  }
+
+  measure: average_first_response_time_minutes {
+    type: average
+    group_label: "Average First Response Time"
+    sql: ${minutes_time_since_previous_incoming_message} ;;
+    filters: {
+      field: first_outbound_message_in_conversation
+      value: "Yes"
+    }
+    value_format_name: decimal_0
+    description: "Average First Response Time in minutes"
+    drill_fields: [sla_details*]
+  }
+
+  measure: average_first_response_time_hours {
+    type: average
+    group_label: "Average First Response Time"
+    sql: ${hours_time_since_previous_incoming_message} ;;
+    filters: {
+      field: first_outbound_message_in_conversation
+      value: "Yes"
+    }
+    value_format_name: decimal_2
+    description: "Average First Response Time in hours"
+    drill_fields: [sla_details*]
   }
 
   measure: average_handle_time_secs {
@@ -165,6 +235,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Average Handle Time in seconds; measured between conversation assigned and message sent"
+    drill_fields: [sla_details*]
   }
 
   measure: average_handle_time_minutes {
@@ -177,6 +248,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Average Handle Time in minutes; measured between conversation assigned and message sent"
+    drill_fields: [sla_details*]
   }
 
   measure: average_handle_time_hours {
@@ -189,6 +261,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_2
     description: "Average Handle Time in hours; measured between conversation assigned and message sent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_handle_time_secs {
@@ -201,6 +274,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Sum of Handle Time in seconds; measured between conversation assigned and message sent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_handle_time_minutes {
@@ -213,6 +287,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Sum of Handle Time in minutes; measured between conversation assigned and message sent"
+    drill_fields: [sla_details*]
   }
 
   measure: sum_handle_time_hours {
@@ -225,6 +300,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_2
     description: "Sum of Handle Time in hours; measured between conversation assigned and message sent"
+    drill_fields: [sla_details*]
   }
 
   measure: average_handle_time_secs_business_hours {
@@ -258,17 +334,78 @@ measure: average_response_time_secs {
       field: has_sla_message_breach
       value: "Yes"
     }
+    group_label: "SLA Counts"
     description: "Number of messages with SLA breaches"
+    drill_fields: [sla_details*]
   }
 
-  measure: count_sla_warning_breach {
+  measure: count_sla_message_warning {
     type: count_distinct
     sql: ${message_id} ;;
     filters: {
       field: has_sla_message_warning
       value: "Yes"
     }
+    group_label: "SLA Counts"
     description: "Number of messages with SLA warnings"
+    drill_fields: [sla_details*]
+  }
+
+  measure: count_inbound_messages {
+    type: count_distinct
+    sql: ${message_id} ;;
+    filters: {
+      field: message_direction
+      value: "inbound"
+    }
+    group_label: "Message Counts"
+    description: "Number of inbound messages, either initiating the conversation or replying"
+    drill_fields: [message_details*]
+  }
+
+  measure: count_outbound_messages {
+    type: count_distinct
+    sql: ${message_id} ;;
+    filters: {
+      field: message_direction
+      value: "outbound"
+    }
+    group_label: "Message Counts"
+    description: "Number of outbound messages, either initiating the conversation or replying"
+    drill_fields: [message_details*]
+  }
+
+  measure: count_outbound_replies {
+    type: count_distinct
+    sql: ${message_id} ;;
+    filters: [
+      message_direction: "outbound",
+      first_message_in_conversation: "no"
+    ]
+    group_label: "Message Counts"
+    description: "Number of outbound messages, replying to an inbound message"
+    drill_fields: [message_details*]
+  }
+
+  measure: count_inbound_replies {
+    type: count_distinct
+    sql: ${message_id} ;;
+    filters: [
+      message_direction: "inbound",
+      first_message_in_conversation: "no"
+    ]
+    group_label: "Message Counts"
+    description: "Number of inbound messages, replying to an outbound message"
+    drill_fields: [message_details*]
+  }
+
+  measure: perc_sla_breaches {
+    label: "% SLA Breaches"
+    type: number
+    sql: ${count_sla_message_breach} / nullif(${count_outbound_replies},0) ;;
+    description: "Numerator: number of messages with SLA breaches, denominator: number of outbound messages sent as a reply"
+    value_format_name: percent_1
+    drill_fields: [sla_details*]
   }
 
 #}

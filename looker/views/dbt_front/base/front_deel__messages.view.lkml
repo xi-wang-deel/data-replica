@@ -127,7 +127,9 @@ view: front_deel__messages {
       week,
       month,
       quarter,
-      year
+      year,
+      hour_of_day,
+      day_of_week
     ]
     sql: ${TABLE}.message_created_at ;;
     description: "Message creation timestamp"
