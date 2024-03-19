@@ -149,6 +149,7 @@ view: +cs_activity_monthly {
   measure: avg_cta_days_to_close {
     group_label: "GS CTA Measures"
     type: average
+    value_format: "0.0"
     sql: ${TABLE}.cta_avg_days_to_close ;;
     description: "The average days between creation until closed."
     drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
@@ -268,6 +269,7 @@ view: +cs_activity_monthly {
   measure: avg_jira_cs_esc_days_to_resolution {
     group_label: "JIRA Measures"
     type: average
+    value_format: "0.0"
     sql: ${TABLE}.jira_cs_esc_avg_days_to_resolution ;;
     description: "The average days from creation until resolved"
   }
@@ -347,7 +349,7 @@ view: +cs_activity_monthly {
     drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
   }
 
-  measure: pct_logo_churn_rate {
+  measure: pct_assigned_logo_churn_rate {
     group_label: "Retention Measures"
     type: number
     value_format_name: percent_0
