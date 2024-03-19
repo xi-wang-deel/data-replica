@@ -409,7 +409,7 @@ view: fact_pcc_tasks {
     hidden: no
     type: count_distinct
     sql: ${unique_key};;
-    description: "Count of total overdue tasks, all tasks, regardless of task type"
+    description: "Count of total overdue tasks, regardless of task type"
     drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
     filters: [days_till_task_completion: "<0"]
   }
