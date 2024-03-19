@@ -50,6 +50,17 @@ gp_packages as (
     group by payroll_event_external_id
 ),
 
+payout_packages as (
+    select
+        payroll_event_id,
+        updated_at as payment_receipt_date
+    from {{ ref('stg_deel_employment__payout_packages') }}
+    where
+        is_completed = true
+        and status = 'COMPLETED'
+        and deleted_at is null
+),
+
 final as (
     select
         -- IDs
@@ -123,6 +134,7 @@ final as (
         cycle_steps.last_payroll_published_at,
         cycle_steps.first_payroll_approved_at,
         cycle_steps.last_payroll_approved_at,
+        payout_packages.payment_receipt_date,
         gp_calendar.updated_at as calendar_updated_at,
         gp_payslip_published.first_payslip_published_at,
         gp_payslip_published.last_payslip_published_at
@@ -136,6 +148,8 @@ final as (
             on payroll_events.payroll_event_id = gp_payslip_published.payroll_event_external_id
         left join gp_packages
             on payroll_events.payroll_event_id = gp_packages.payroll_event_external_id
+        left join payout_packages
+            on payroll_events.payroll_event_id = payout_packages.payroll_event_id
 )
 
 select *
