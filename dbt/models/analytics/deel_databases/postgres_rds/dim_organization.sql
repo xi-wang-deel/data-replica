@@ -224,7 +224,7 @@ payroll_payment_milestones as (
         count(distinct iff(has_milestone_due_today = true, payroll_legal_entity_id, null)) as count_entities_milestone_due_today,
         count(distinct iff(has_milestone_overdue = true, payroll_legal_entity_id, null)) as count_entities_milestone_overdue
     from {{ ref('fact_payroll_cycles') }}
-    group by organization_id
+    group by 1
 ),
 
 final as (
