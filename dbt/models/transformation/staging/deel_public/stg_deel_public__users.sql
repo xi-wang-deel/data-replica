@@ -31,6 +31,7 @@ with final as (
         reasonblocked as reason_blocked,
         lastlogindata,
         backup_email,
+        othersource as other_source,
 
         -- Booleans
         can_fallback_to_email_otp,

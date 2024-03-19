@@ -10,14 +10,17 @@
 with ic_contracts_by_user as (
     select
         dp.user_id,
-        sum(case when fc.client_signed_at is not null and fc.contractor_signed_at is not null and fc.completed_at is not null then 1 else 0 end) as count_completed_ic_contracts,
-        sum(case when fc.client_signed_at is not null and fc.contractor_signed_at is not null and fc.completed_at is null then 1 else 0 end) as count_in_progress_ic_contracts
+        sum(case when fc.client_signed_at is not null and fc.contractor_signed_at is not null and fc.completed_at is not null then 1 else 0 end)
+            as count_completed_ic_contracts,
+        sum(case when fc.client_signed_at is not null and fc.contractor_signed_at is not null and fc.completed_at is null then 1 else 0 end)
+            as count_in_progress_ic_contracts
 
     from
         {{ ref('stg_deel_public__profile') }} as dp
         left join {{ ref('int_contracts') }} as fc
-            on fc.contractor_profile_id = dp.profile_id
-    where true
+            on dp.profile_id = fc.contractor_profile_id
+    where
+        true
         and fc.contract_id is not null
         and dp.user_id > 0
         and fc.contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
@@ -27,17 +30,20 @@ with ic_contracts_by_user as (
 eor_contracts_by_user as (
     select
         dp.user_id,
-        sum(case when ec.deel_countersign_ea_at is not null and fc.status not in ('in_progress', 'processing_payment') then 1 else 0 end) as count_completed_eor_contracts,
-        sum(case when fc.status in ('in_progress', 'processing_payment') and fc.completed_at is null then 1 else 0 end) as count_in_progress_eor_contracts
+        sum(case when ec.deel_countersign_ea_at is not null and fc.status not in ('in_progress', 'processing_payment') then 1 else 0 end)
+            as count_completed_eor_contracts,
+        sum(case when fc.status in ('in_progress', 'processing_payment') and fc.completed_at is null then 1 else 0 end)
+            as count_in_progress_eor_contracts
     from
         {{ ref('stg_deel_public__profile') }} as dp
         left join {{ ref('fact_eor_contracts') }} as ec
-            on ec.employee_profile_id = dp.profile_id
+            on dp.profile_id = ec.employee_profile_id
         left join {{ ref('int_contracts') }} as fc
-            on fc.contract_id = ec.contract_id
+            on ec.contract_id = fc.contract_id
         left join {{ ref('int_contracts') }} as fce
-            on fce.contract_id = ec.employee_contract_id
-    where true
+            on ec.employee_contract_id = fce.contract_id
+    where
+        true
         and fc.contract_id is not null
         and dp.user_id > 0
         and fc.contract_type = 'eor'
@@ -48,12 +54,15 @@ all_users_with_contract_classifier as (
     select
         u.user_id,
         case
-            when coalesce(ec.count_in_progress_eor_contracts, 0) > 0
+            when
+                coalesce(ec.count_in_progress_eor_contracts, 0) > 0
                 and coalesce(ic.count_in_progress_ic_contracts, 0) > 0 then 'active_eor_active_contractor'
-            when coalesce(ec.count_in_progress_eor_contracts, 0) > 0
+            when
+                coalesce(ec.count_in_progress_eor_contracts, 0) > 0
                 and coalesce(ic.count_in_progress_ic_contracts, 0) = 0
                 and coalesce(ic.count_completed_ic_contracts, 0) > 0 then 'active_eor_inactive_contractor'
-            when coalesce(ec.count_in_progress_eor_contracts, 0) = 0
+            when
+                coalesce(ec.count_in_progress_eor_contracts, 0) = 0
                 and coalesce(ec.count_completed_eor_contracts, 0) > 0
                 and coalesce(ic.count_in_progress_ic_contracts, 0) > 0 then 'inactive_eor_active_contractor'
             else 'other'
@@ -61,9 +70,9 @@ all_users_with_contract_classifier as (
     from
         {{ ref('stg_deel_public__users') }} as u
         left join eor_contracts_by_user as ec
-            on ec.user_id = u.user_id
+            on u.user_id = ec.user_id
         left join ic_contracts_by_user as ic
-            on ic.user_id = u.user_id
+            on u.user_id = ic.user_id
 
 ),
 
@@ -82,9 +91,9 @@ used_and_then_disabled_totp as (
         du.totp_secret,
         du.totp_secret is null as totp_used_and_then_disabled
     from
-        {{ ref('stg_deel_public__users') }} du
-        join users_used_totp tot
-            on tot.user_id = du.user_id -- get only the users which used totp at any point in time
+        {{ ref('stg_deel_public__users') }} as du
+        inner join users_used_totp as tot
+            on du.user_id = tot.user_id -- get only the users which used totp at any point in time
 
 ),
 
@@ -108,7 +117,7 @@ users_login_data as (
             when lastlogindata['okta']::timestamp is not null then lastlogindata['okta']::timestamp
             else '1900-01-01'::timestamp
         end as okta,
-        greatest(password,google,totp,okta) as last_login_timestamp_preliminary,
+        greatest(password, google, totp, okta) as last_login_timestamp_preliminary,
         case
             when lastlogindata is null then null
             when last_login_timestamp_preliminary = password then 'password'
@@ -116,7 +125,8 @@ users_login_data as (
             when last_login_timestamp_preliminary = totp then 'totp'
             when last_login_timestamp_preliminary = okta then 'okta'
         end as last_login_method,
-        case when last_login_timestamp_preliminary = '1900-01-01 00:00:00.000000000' then null else last_login_timestamp_preliminary end as last_login_timestamp
+        case when last_login_timestamp_preliminary = '1900-01-01 00:00:00.000000000' then null else last_login_timestamp_preliminary end
+            as last_login_timestamp
     from {{ ref('stg_deel_public__users') }}
 ),
 
@@ -125,7 +135,7 @@ number_profiles as (
         bp.user_id,
         count(distinct bp.profile_id) as unique_profiles_per_user
     from
-        {{ ref('stg_deel_public__profile') }} bp
+        {{ ref('stg_deel_public__profile') }} as bp
     group by
         1
 ),
@@ -154,6 +164,7 @@ final as (
         uld.last_login_method,
         ucc.user_contract_classifier,
         u.backup_email,
+        u.other_source,
 
         -- Booleans
         u.can_fallback_to_email_otp,
@@ -179,13 +190,13 @@ final as (
     from
         {{ ref('stg_deel_public__users') }} as u
         left join used_and_then_disabled_totp as ud
-            on ud.user_id = u.user_id
+            on u.user_id = ud.user_id
         left join users_login_data as uld
-            on uld.user_id = u.user_id
+            on u.user_id = uld.user_id
         left join all_users_with_contract_classifier as ucc
-            on ucc.user_id = u.user_id
+            on u.user_id = ucc.user_id
         left join number_profiles as np
-            on np.user_id = u.user_id
+            on u.user_id = np.user_id
 )
 
 select *
