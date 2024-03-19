@@ -277,8 +277,22 @@ final as (
         calendar.is_first_regular_cycle,
         scheduled_publish.is_active as has_active_autopublish_setting,
         coalesce(scheduled_publish.published_at is not null, true) as is_auto_published,
-        iff(payroll_submission_status = 'due_today' or payroll_publishing_status = 'due_today' or payroll_approval_status = 'due_today' or payslip_publishing_status = 'due_today', true, false) as has_payroll_milestone_due_today,
-        iff(payroll_submission_status = 'overdue' or payroll_publishing_status = 'overdue' or payroll_approval_status = 'overdue' or payslip_publishing_status = 'overdue', true, false) as has_payroll_milestone_overdue,
+        iff(
+            payroll_submission_status = 'due_today'
+            or payroll_publishing_status = 'due_today'
+            or payroll_approval_status = 'due_today'
+            or payslip_publishing_status = 'due_today',
+            true,
+            false
+        ) as has_payroll_milestone_due_today,
+        iff(
+            payroll_submission_status = 'overdue'
+            or payroll_publishing_status = 'overdue'
+            or payroll_approval_status = 'overdue'
+            or payslip_publishing_status = 'overdue',
+            true,
+            false
+        ) as has_payroll_milestone_overdue,
         iff(payment_receipt_status = 'due_today', true, false) as has_payment_milestone_due_today,
         iff(payment_receipt_status = 'overdue', true, false) as has_payment_milestone_overdue,
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
