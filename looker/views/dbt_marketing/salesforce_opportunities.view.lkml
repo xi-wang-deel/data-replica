@@ -292,7 +292,7 @@ view: salesforce_opportunities {
              when ${qualifying_source_category} in ('Inbound Partner Influenced') then 'Inbound Partner Influenced'
              when ${qualifying_source_category} in ('Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
              when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Inbound Partner'
-             when ${qualifying_source_category} in ('Existing Business') then 'Inbound Partner'
+             when ${qualifying_source_category} in ('Existing Business') then 'Existing Business'
         else 'Other' end ;;
   }
 
