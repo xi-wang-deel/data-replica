@@ -25,6 +25,10 @@ Below you can find a range of formatting guides. Please adhere to these during d
   * Example: `expiration_date`, `activity_month`
 * Name **timestamp** with suffix `_at`
   * Example: `created_at`
+* Name **currency** for monetary values describing a currency, always append the currency. If the monetary value is without an append, it must be next to a `currency` column
+  * Example: `revenue_usd`, `revenue_local`
+* Name **ratios** to be explicit, always include counter and denominator 
+  * Example: `contracts_per_organization`, `payslips_per_month`
 </details>
 
 <details>
