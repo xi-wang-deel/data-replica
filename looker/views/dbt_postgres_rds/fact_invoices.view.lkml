@@ -536,6 +536,15 @@ view: fact_invoices {
     sql: ${TABLE}."PAYMENT_METHOD" ;;
   }
 
+  dimension: payment_method_type {
+    description: "Type of payment method.
+                  * pull: Deel initiates payment, e.g. automatic debit, etc.
+                  * push: client initiates payment, e.g. Deel gives client payment information and client transfers money from their bank using that information"
+    type: string
+    sql: ${TABLE}."PAYMENT_METHOD_TYPE" ;;
+  }
+
+
   dimension: payment_method_fees {
     description: "Fees associated with payment method"
     type: string
@@ -1171,9 +1180,11 @@ view: fact_invoices {
   }
 
   dimension: days_paid_before_due {
-    description: "Days between the invoice being paid and first_due"
+    description: "Days between the first_due_time and:
+                * for pull methods —> paid_time
+                * for push methods —> money_received_time"
     type: number
-    sql: datediff(day, ${paid_time}, ${first_due_time}) ;;
+    sql: iff(${payment_method_type} = 'pull', datediff(day, ${paid_time}, ${first_due_time}),  datediff(day, ${money_received_time}, ${first_due_time})) ;;
   }
 
   dimension: days_money_received_after_issue {
@@ -1225,8 +1236,8 @@ view: fact_invoices {
     description: "Grouping category for days paid before due cutoff"
     type: string
     sql: case
-          when datediff(day, ${paid_time}, ${first_due_time}) > 0 then '1) before due date'
-          when datediff(day, ${paid_time}, ${first_due_time}) = 0 then '2) on due date'
+          when ${days_paid_before_due} > 0 then '1) before due date'
+          when ${days_paid_before_due} = 0 then '2) on due date'
           else '3) after due date'
         end ;;
   }
