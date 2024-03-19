@@ -53,12 +53,14 @@ gp_packages as (
 payout_packages as (
     select
         payroll_event_id,
-        updated_at as payment_receipt_date
+        max(updated_at) as payment_receipt_date
     from {{ ref('stg_deel_employment__payout_packages') }}
     where
         is_completed = true
         and status = 'COMPLETED'
         and deleted_at is null
+        and payout_type in ('EOR_SALARY', 'GP_SALARY')
+    group by payroll_event_id
 ),
 
 final as (
