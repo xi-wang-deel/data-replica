@@ -216,8 +216,8 @@ explore: salesforce_opportunities {
     view_label: "Salesforce Opportunities"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${horseman_subregion_sqo_targets.region} = ${dim_country.deel_region}
-            and ${horseman_subregion_sqo_targets.subregion} = ${dim_country.subregion}
+    sql_on: ${horseman_subregion_sqo_targets.region} = ${opportunity_owner_current.region}
+            and ${horseman_subregion_sqo_targets.subregion} = ${opportunity_owner_current.sub_region}
             and ${horseman_subregion_sqo_targets.horseman} = ${salesforce_opportunities.qualifying_source_category}
             and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month};;
   }
