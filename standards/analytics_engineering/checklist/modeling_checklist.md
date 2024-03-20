@@ -12,6 +12,14 @@ Let's dive into each step to ensure a seamless modeling experience.
   - If it does not exist, then add a new file named `_[schema]_sources.yml` to add the reference
 - [ ] Within the `.yml` file, add freshness testing and documentation as needed
 
+## Adding a [base](../documents/project_and_model_structure.md#base) model
+- [ ] Base models are named / stored by source schema
+  - Base models should be developed in the `transformation/staging/base/[schema]` directory and named with the `base_[schema]__[entity]s.sql` convention
+- [ ] Materialize as a `view`
+- [ ] Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file
+- [ ] Add testing for the Base model
+  - **At a minimum, all models should test uniqueness.** We often see duplicate data from external systems, and even our product datasets
+
 ## Creating a [staging](../documents/project_and_model_structure.md#staging) model
 - [ ] Staging models are named / stored by source schema
   - Staging model should be developed in the `transformation/staging/[schema]` directory and named with the `stg_[schema]__[entity]s.sql` convention
