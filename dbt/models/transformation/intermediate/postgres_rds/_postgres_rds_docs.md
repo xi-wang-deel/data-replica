@@ -1,5 +1,9 @@
 # int_hourly_report
 
+{% docs int_hourly_report__fx_rate %}
+FX rate used to calculate total USD
+{% enddocs %}
+
 {% docs int_hourly_report__total_usd %}
 Total amount in USD
 {% enddocs %}
