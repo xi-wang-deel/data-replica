@@ -208,12 +208,6 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_2.contract_id} ;;
     relationship: one_to_many
   }
-  join: eor_termination_upsell {
-    from: fact_eor_termination_upsell
-    type: left_outer
-    sql_on: ${eor_termination_upsell.contract_oid} =  ${contract.contract_oid} ;;
-    relationship: many_to_one
-  }
   join: fact_ba_benefits {
     view_label: "Benefits Admin Contracts"
     type: left_outer
