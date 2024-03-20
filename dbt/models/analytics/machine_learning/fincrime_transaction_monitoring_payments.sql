@@ -34,11 +34,15 @@ with client_for_contractor_pay_ins as (
 ),
 
 client_for_contractor_pay_ins_last_month as (
-    select *
+    select
+        pins.*,
+        coalesce(finv.admin_invoice_cycle_type = 'one_off', false) as is_one_off
     from
-        client_for_contractor_pay_ins
+        client_for_contractor_pay_ins as pins
+        left join {{ ref('base_invoices') }} as finv
+            on pins.transaction_id = finv.transaction_id
     where
-        created_at >= dateadd(day, -30, current_timestamp())
+        pins.created_at >= dateadd(day, -30, current_timestamp())
 ),
 
 amount_per_invoice as (
@@ -185,6 +189,16 @@ lifetime_medians as (
         lifetime_median
     from
         timelined_medians
+),
+
+admin_tags as (
+    select
+        profile_id,
+        coalesce(tag_description = 'TM-Safe', false) as is_safe,
+        coalesce(tag_description = 'TM-Monitor', false) as is_monitor
+    from
+        {{ ref('product_admin_tags') }}
+    where profile_id is not null
 )
 
 select
@@ -197,6 +211,11 @@ select
     mai.amount_usd,
     mai.company_size_segment,
     mai.cs_customer_tier,
+    mai.is_one_off,
+    coalesce(adtco.is_safe, false) as is_contractor_safe,
+    coalesce(adtco.is_monitor, false) as is_contractor_monitor,
+    coalesce(adtcl.is_safe, false) as is_client_safe,
+    coalesce(adtcl.is_monitor, false) as is_client_monitor,
     api.total_invoice_amount_usd_last_30_days,
     pag.total_pair_amount_usd_last_30_days,
     pag.total_pair_count_last_30_days,
@@ -239,3 +258,7 @@ from client_for_contractor_pay_ins_last_month as mai
         on mai.organization_id = csm.organization_id
     left join company_tier_medians as ctm
         on mai.organization_id = ctm.organization_id
+    left join admin_tags as adtco
+        on mai.contractor_id = adtco.profile_id
+    left join admin_tags as adtcl
+        on mai.client_id = adtcl.profile_id
