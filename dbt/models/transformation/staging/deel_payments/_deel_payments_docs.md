@@ -50,6 +50,34 @@ Name for the method given by the user.
 The client type. A (client_type, client_ref) pair represents a unique method owner.
 {% enddocs %}
 
+{% docs stg_deel_payments_method__original_name %}
+Original name of entity the method belongs to
+{% enddocs %}
+
+{% docs stg_deel_payments_method__full_name %}
+Full name of entity the method belongs to
+{% enddocs %}
+
+{% docs stg_deel_payments_method__address_line_1 %}
+First address line of entity the method belongs to
+{% enddocs %}
+
+{% docs stg_deel_payments_method__address_line_2 %}
+Second address line of entity the method belongs to
+{% enddocs %}
+
+{% docs stg_deel_payments_method__city %}
+City of entity the method belongs to
+{% enddocs %}
+
+{% docs stg_deel_payments_method__postal_code %}
+Postal code of entity the method belongs to
+{% enddocs %}
+
+{% docs stg_deel_payments_method__province_state %}
+Province state of entity the method belongs to
+{% enddocs %}
+
 {% docs stg_deel_payments_method__country_code %}
 Country code of lead. It is registered as alpha2 country code.
 {% enddocs %}

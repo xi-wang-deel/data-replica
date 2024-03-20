@@ -675,3 +675,35 @@ models:
       - name: swift_bic
         description: |
           {{ doc("int_third_parties__swift_bic") }}
+
+      - name: address_line_1
+        description: |
+          {{ doc("int_third_parties__address_line_1") }}
+
+      - name: address_line_2
+        description: |
+          {{ doc("int_third_parties__address_line_2") }}
+
+      - name: city
+        description: |
+          {{ doc("int_third_parties__city") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_third_parties__country_code") }}
+
+      - name: full_name
+        description: |
+          {{ doc("int_third_parties__full_name") }}
+
+      - name: original_name
+        description: |
+          {{ doc("int_third_parties__original_name") }}
+
+      - name: postal_code
+        description: |
+          {{ doc("int_third_parties__postal_code") }}
+
+      - name: province_state
+        description: |
+          {{ doc("int_third_parties__province_state") }}

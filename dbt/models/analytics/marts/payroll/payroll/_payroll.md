@@ -1090,6 +1090,38 @@ Bank SWIFT BIC code.
 Bank IBAN code.
 {% enddocs %}
 
+{% docs dim_third_parties__address_line_1 %}
+First address line of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__address_line_2 %}
+Second address line of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__city %}
+City of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__country_code %}
+Country code of lead. It is registered as alpha2 country code.
+{% enddocs %}
+
+{% docs dim_third_parties__full_name %}
+Full name of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__original_name %}
+Original name of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__postal_code %}
+Postal code of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__province_state %}
+Province state of entity the method belongs to
+{% enddocs %}
+
 # fact_prm_pcc_activity
 
 {% docs fact_prm_pcc_activity__task_template_id %}
