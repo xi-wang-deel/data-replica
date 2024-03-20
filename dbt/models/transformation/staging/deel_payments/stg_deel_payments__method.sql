@@ -23,7 +23,7 @@ with final as (
         method_name,
         client_type,
         trim(data['originalName'], '"') as original_name,
-        trim(data['fullName']::string, '"')) as full_name,
+        trim(data['fullName']::string, '"') as full_name,
         trim(data['addressLine1'], '"') as address_line_1,
         trim(data['addressLine2'], '"') as address_line_2,
         trim(data['city'], '"') as city,
