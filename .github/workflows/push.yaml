@@ -52,8 +52,6 @@ jobs:
           touch dbt/rsa_dbt_enc_key.p8
           chmod 777 dbt/rsa_dbt_enc_key.p8
           echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}" >> dbt/rsa_dbt_enc_key.p8
-          cp -a dbt/. airflow/dags/dbt/
-          cp -a sql/. airflow/dags/sql/
 
       - name: dbt config
         id: dbt_config
@@ -68,6 +66,12 @@ jobs:
             yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
             yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
+
+      - name: post dbt config
+        id: post_dbt_config
+        run: |
+          cp -a dbt/. airflow/dags/dbt/
+          cp -a sql/. airflow/dags/sql/
 
       - name: build dbt
         run: |
@@ -87,11 +91,11 @@ jobs:
           PRIVATE_KEY_PATH: ./airflow/dags/dbt/rsa_dbt_enc_key.p8
           GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
       - name: set key path
-        run: |
-          sudo add-apt-repository ppa:rmescandon/yq
-          sudo apt-get install -y yq
-          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i airflow/dags/dbt/profiles.yml
-          yq eval '.target-path = "${{ env.DBT_TARGET }}"' -i airflow/dags/dbt/dbt_project.yml
+        uses: mikefarah/yq@master
+        with:
+          cmd: |
+            yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i airflow/dags/dbt/profiles.yml
+            yq eval '.target-path = "${{ env.DBT_TARGET }}"' -i airflow/dags/dbt/dbt_project.yml
         env:
           DBT_TARGET: /tmp/dbt_target
       - name: run adhoc sql
