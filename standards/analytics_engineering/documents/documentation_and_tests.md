@@ -73,6 +73,31 @@ For data sources in our RAW databases, we document them in `.yml` files within o
 
 These source files must follow the same naming convention as their schema and appear as so `_[schema]_sources.yml`. This will keep the source file at the top of the file tree per directory.
 
+### Macro Documentation
+
+We store and document macros within the `dbt/macros` directory of our dbt project. Within this directory, we group related macros into specific directories and store a single `_schema.yml` file per directory.
+
+Within the `_schema.yml` file, it is imperative that you document the function / purpose of the macro and all arguments included in the macro definition.
+
+<details>
+<summary>Example</summary>
+
+```
+version: 2
+
+macros:
+  - name: cents_to_dollars
+    description: A macro to convert cents to dollars.
+    arguments:
+      - name: column_name
+        type: string
+        description: The name of the column you want to convert.
+      - name: precision
+        type: integer
+        description: Number of decimal places.
+```
+</details>
+
 ## Testing
 
 Basic assumptions should be tested as early as the staging files. Where the data can only have a certain set of values, have tests deployed for that. Tests should raise an error, or warning, if we receive unexpected values.

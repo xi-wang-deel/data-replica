@@ -15,31 +15,48 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
 - models
    - analytics
     - marts
+      - _payments_docs.md
+      - _schema.yml      
       - payments
       - withdrawal_notifications.sql
       - withdrawals.sql
   - transformation
     - intermediate
       - payments
+        - _int_payments_docs.md
+        - _schema.yml        
         - fact_payments.sql
         - fact_withdrawal_notifications.sql
         - fact_withdrawals.sql
       - treasury
+        - _int_treasury_docs.md
+        - _schema.yml           
         - int_forex.sql
     - staging
       - api
+        - _api_docs.sql
+        - _schema.sql
         - stg_api__forex.sql
+        - stg_api__forex.yml
       - deel_payments
+        - _deel_payments_docs.md
+        - _deel_playments_sources.yml
         - stg_deel_payments__payment.sql
+        - stg_deel_payments__payment.yml
         - stg_deel_payments__withdrawal_notification.sql
+        - stg_deel_payments__withdrawal_notification.yml
       - deel_public
         - stg_deel_public__withdrawal.sql
+        - stg_deel_public__withdrawal.yml
 - snapshots
   - deel_payments
     - payment.sql
+    - payment.yml
     - withdrawal_notification.sql
+    - withdrawal_notification.yml
   - deel_public
     - withdrawal.sql
+    - withdrawal.yml
 ```
 </details>
 
@@ -67,7 +84,7 @@ We use staging files to prepare source data for further transformation needs. Th
     {{
       config(
         materialized = 'view',
-        schema = '[source]',
+        schema = '[schema]',
         tags = ['']
       )
     }}
@@ -82,7 +99,7 @@ We use staging files to prepare source data for further transformation needs. Th
                 -- Timestamps
                 -- Semi-structured data
             from
-                {{ source([source], [entity]) }}
+                {{ source([schema], [entity]) }}
     where _fivetran_deleted = false
     -- note to check for deleted_at records and remove these as well
     )
@@ -95,19 +112,19 @@ We use staging files to prepare source data for further transformation needs. Th
 ### Recommendations
 
 <details>
-<summary> ✅ Store by source <code>transformation/staging/[source]</code> and name using <code>stg_[source]__[entity]s.sql</code> </summary><p></p>
+<summary> ✅ Store by source <code>transformation/staging/[schema]</code> and name using <code>stg_[schema]__[entity]s.sql</code> </summary><p></p>
 
 If we break things up by business too early, we risk having overlap as we see in the example of transaction tables:
   * We have two of the following PostgreSQL tables:
     * `public.transaction`,
     * `payments.Transaction`.
-  * If we use the naming convention above, we can make it unambiguous which one is which. A better standard is to pass the source into the file name:
+  * If we use the naming convention above, we can make it unambiguous which one is which. A better standard is to pass the source schema into the file name:
     * `stg_deel_public__transaction`,
     * `stg_deel_payments__transaction`.
 
  Use the `deel_` **prefix** for PostreSQL tables to be future-proof. However, for sources that DON’T exist in PostreSQL, we **postfix** the name with `_deel`. 
   * This standard has two benefits:
-    * First, this disambiguates cases when the source name would coincide with one of our PostgreSQL schemas. 
+    * First, this disambiguates cases when the schema name would coincide with one of our PostgreSQL schemas. 
       * For example, let’s say in the future we introduce a schema into PostgreSQL called `jira`. We already have a `jira` source, so with the above, we have a way to differentiate them:
         * `deel.jira.[entity]` will have a model called: `stg_deel_jira__[entity]`, while
         * `[entity]` from `jira` source will have a model: `stg_jira_deel__[entity]`. 
@@ -139,7 +156,7 @@ If we break things up by business too early, we risk having overlap as we see in
 <summary> ✅ Document fields and set up model testing </summary><p></p>
 
 * Staging files should have a dedicated `[model_name].yml` file.
-* We should document all fields from the staging file in a single `_[source]_docs.md` file.
+* We should document all fields from the staging file in a single `_[schema]_docs.md` file.
 * The staging layer is the best layer to test simple data validation against our source data.
 </details>
 
@@ -179,7 +196,7 @@ We utilize intermediate files as a layer between our staging files, and our fina
         -- Timestamps
         -- Semi-structured data
     from
-        {{ ref('stg_[source]__[entity]s') }}
+        {{ ref('stg_[schema]__[entity]s') }}
 </pre>
 </details>
 
@@ -187,7 +204,7 @@ We utilize intermediate files as a layer between our staging files, and our fina
 ### Recommendations
 
 <details>
-<summary> ✅ Store by business need, <code>transformation/intermediate/[business]</code> </summary><p></p>
+<summary> ✅ Store by business need, <code>transformation/intermediate/[domain]</code> </summary><p></p>
 
 * This layer is for shaping sources or multiple sources of data to provide a business driven solution. Grouping these by business provides organization based on functionality / purpose.
 </details>
@@ -336,7 +353,7 @@ We use snapshots to record the historical logs of our data sources and transform
 ### Recommendations
 
 <details>
-<summary> ✅ Store and name snapshots by source, <code>[source]__[table]_snapshot</code></summary><p></p>
+<summary> ✅ Store and name snapshots by source, <code>[schema]__[table]_snapshot</code></summary><p></p>
 
 * The double underscore is there to disambiguate the name of the table from its source. 
 * Use the `deel_` prefix for PostreSQL tables to be future-proof. In addition, for sources that DON’T exist in PostreSQL, we postfix the name with `_deel`. 
@@ -361,6 +378,22 @@ We, at times, need to snapshot our Snowflake data models for external integratio
 </details>
 
 <details>
+
+<summary> ✅ Specify a snapshot strategy </summary><p></p>
+
+A snapshot strategy defines the process to tracking record changes.
+
+* It is a recommended best practice to utilize the `timestamp` strategy
+  * The `timestamp` strategy uses an `updated_at` field to determine if a row has changed. If the configured `updated_at` column for a row is more recent than the last time the snapshot ran, then dbt will invalidate the old record and record the new one.
+* ✏️ Please note, at Deel we at times do not have a timestamp field that is updated on all DB changes. Any Non ORM DB updates will likely NOT trigger an update on the `updated_at` column for a given table.
+  * For this reason, we tend to utilize `strategy = 'check'`.
+    * The `check` strategy is useful for tables which do not have a reliable `updated_at` column. This strategy works by comparing a list of columns (or ALL) between their current and historical values. If any of these columns have changed, then dbt will invalidate the old record and record the new one.
+      * IF you have a set number of slowly changing dimensions, you can utilize a list of columns for the `check_cols = ['name', 'email']`
+      * If you need to run a check across all columns, you can utilize `check_cols = 'all'`
+</details>
+
+<details>
+
 <summary> ❌ Don’t use joins within snapshots </summary><p></p>
 
 * Snapshots should be kept separate and have a 1-to-1 relationship with the data sources, as we should treat them sort of as a data source.

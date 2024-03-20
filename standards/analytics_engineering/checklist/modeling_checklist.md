@@ -14,7 +14,7 @@ Let's dive into each step to ensure a seamless modeling experience.
 
 ## Creating a [staging](../documents/project_and_model_structure.md#staging) model
 - [ ] Staging models are named / stored by source schema
-  - Staging model should be developed in the `transformation/staging/[source]` directory and named with the `stg_[source]__[entity]s.sql` convention
+  - Staging model should be developed in the `transformation/staging/[schema]` directory and named with the `stg_[schema]__[entity]s.sql` convention
 - [ ] Follow standard formatting for Staging models
   - Materialize as a `view` (if performance becomes an issue, consider a different materialization)
   - Create a single `final` CTE to reference the source and a `select` statement referencing `final`
@@ -22,7 +22,7 @@ Let's dive into each step to ensure a seamless modeling experience.
   - Unpack semi-structured data to dedicated columns, and avoid passing semi-structured columns downstream
 - [ ] Add documentation for the Staging model and each column ingested from the source
   - Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file
-  - We create a single `_[source]_docs.md` file to store all descriptions for sources under a specific schema
+  - We create a single `_[schema]_docs.md` file to store all descriptions for sources under a specific schema
     - Utilize the [Quick Documentation](../documents/documentation_and_tests.md#field-descriptions) in PyCharm to carry over PostgreSQL descriptions
 - [ ] Add testing for the Staging model
   - **At a minimum, all models should test uniqueness.** We often see duplicate data from external systems, and even our product datasets
