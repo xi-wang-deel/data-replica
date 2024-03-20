@@ -22,20 +22,8 @@ view: fact_pcc_tasks {
 #{
 
   set: detail {
-    fields: [
-      payroll_event_id,
-      task_template_id,
-      task_name,
-      task_type,
-      task_state,
-      task_due_at,
-      task_completed_at,
-      completed_by_name,
-      action_source,
-      days_till_task_completion,
-      task_overdue]
-    }
-
+    fields: [dim_legal_entity.legal_entity_name, cycle_start_date, cycle_end_date ,task_template_id, task_name, task_completed_at, task_due_date, action_source, completed_by_email]
+  }
 #}
 
 ##################
@@ -99,13 +87,13 @@ view: fact_pcc_tasks {
 
   dimension: task_completed_ontime {
     type: yesno
-    sql: ${task_completed_at_date} <= ${task_due_at} ;;
+    sql: ${task_completed_at_date} <= ${task_due_date} ;;
     description: "Boolean field indicates whether the task was completed before or on due date"
   }
 
   dimension: task_completed_late {
     type: yesno
-    sql: ${task_completed_at_date} > ${task_due_at} ;;
+    sql: ${task_completed_at_date} > ${task_due_date} ;;
     description: "Boolean field indicates whether the task was completed after due date"
   }
 
@@ -183,10 +171,25 @@ view: fact_pcc_tasks {
     description: "State of the task"
   }
 
-  dimension: task_due_at {
-    type: date
+  # dimension: task_due_at {
+  #   type: date
+  #   sql: ${TABLE}.task_due_at ;;
+  #   description: "Due date of the task"
+  # }
+
+  dimension_group: task_due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.task_due_at ;;
-    description: "Due date of the task"
+    description: "Task due date"
   }
 
   dimension_group: task_started_at {
@@ -275,7 +278,7 @@ view: fact_pcc_tasks {
 
   dimension: days_till_task_completion {
     type: number
-    sql: datediff(day,coalesce(${task_completed_at_raw},current_date()),${task_due_at}) ;;
+    sql: datediff(day,coalesce(${task_completed_at_raw},current_date()),${task_due_raw}) ;;
     description: "Days from task completed at to task due at"
   }
 
@@ -340,7 +343,7 @@ view: fact_pcc_tasks {
     drill_fields: [detail*]
   }
 
-  measure: count_completed_late_task {
+  measure: count_completed_late_tasks {
     hidden: no
     type: count_distinct
     sql: ${unique_key} ;;
@@ -354,6 +357,20 @@ view: fact_pcc_tasks {
     value_format_name: percent_2
     sql: ${count_completed_task}/ NULLIF(${count_task},0) ;;
     description: "Task completion rate"
+  }
+
+  measure: task_completion_ontime_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_ontime_task}/ NULLIF(${count_task},0) ;;
+    description: "Task completion ontime rate"
+  }
+
+  measure: task_completion_late_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_late_tasks}/ NULLIF(${count_task},0) ;;
+    description: "Task completion late rate"
   }
 
   measure: pcc_adoption_rate{
@@ -382,10 +399,19 @@ view: fact_pcc_tasks {
     description: "Last timestamp the task was completed at"
   }
 
-  measure: task_due_date {
+  measure: task_due {
     type: date
     sql: max(${TABLE}.task_due_at) ;;
     description: "Last timestamp the task was completed at"
+  }
+
+  measure: count_total_overdue_tasks {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key};;
+    description: "Count of total overdue tasks, regardless of task type"
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
+    filters: [days_till_task_completion: "<0"]
   }
 
   measure: count_overdue_publish_payroll_package {
@@ -393,7 +419,7 @@ view: fact_pcc_tasks {
     type: count_distinct
     sql: ${unique_key};;
     description: "Count of overdue publish payroll packages"
-    drill_fields: [detail*]
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
     filters: [task_template_id: "19", days_till_task_completion: "<0"]
   }
 
@@ -418,7 +444,7 @@ view: fact_pcc_tasks {
     type: count_distinct
     sql: ${unique_key};;
     description: "Count of overdue upload payslips"
-    drill_fields: [detail*]
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
     filters: [task_template_id: "12", days_till_task_completion: "<0"]
   }
 
@@ -443,7 +469,7 @@ view: fact_pcc_tasks {
     type: count_distinct
     sql: ${unique_key};;
     description: "Count of overdue payout package approval"
-    drill_fields: [detail*]
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
     filters: [task_template_id: "31", days_till_task_completion: "<0"]
   }
 
@@ -529,7 +555,63 @@ view: fact_pcc_tasks {
     description: "% of manual tasks completed in PCC"
   }
 
+  measure: count_tasks_no_due_date {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count total task without due date"
+    filters: [task_due_date: "NULL"]
+    drill_fields: [detail*]
+  }
 
+  measure: count_completed_tasks_no_due_date {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count completed task without due date"
+    filters: [task_state: "done, not_applicable", task_due_date: "NULL"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_tasks_no_timestamp {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count total task without completed timestamp"
+    filters: [task_state: "done, not_applicable", task_completed_at_date: "NULL"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_tasks_with_error {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count tasks with error"
+    filters: [task_state: "error"]
+    drill_fields: [detail*]
+  }
+
+
+  measure: task_completed_no_due_date_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_tasks_no_due_date}/ NULLIF(${count_task},0) ;;
+    description: "% of tasks completed without due date"
+  }
+
+  measure: task_completed_no_timestamp_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_completed_tasks_no_timestamp}/ NULLIF(${count_task},0) ;;
+    description: "% of tasks completed without completed timestamp"
+    }
+
+  measure: task_with_error_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_tasks_with_error}/ NULLIF(${count_task},0) ;;
+    description: "% of tasks with error"
+  }
 
 #}
 

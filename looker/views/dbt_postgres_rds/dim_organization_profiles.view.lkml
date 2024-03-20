@@ -60,6 +60,16 @@ view: dim_organization_profiles {
     sql: ${TABLE}."PROFILE_ID" ;;
   }
 
+  dimension: job_seniority_id {
+    type: number
+    sql: ${TABLE}."JOB_SENIORITY_ID" ;;
+  }
+
+  dimension: job_title {
+    type: string
+    sql: ${TABLE}."JOB_TITLE" ;;
+  }
+
   dimension: role {
     type: string
     sql: ${TABLE}."ROLE" ;;

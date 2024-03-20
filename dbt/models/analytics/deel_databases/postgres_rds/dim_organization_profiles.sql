@@ -34,10 +34,12 @@ final as (
         organization_profile.organization_profile_id,
         organization_profile.profile_id,
         organization_profile.organization_id,
+        organization_profile.job_seniority_id,
 
         -- Strings
         organization_profile.role,
         organization_profile.department,
+        organization_profile.job_title,
         profile.name,
         profile.email,
 

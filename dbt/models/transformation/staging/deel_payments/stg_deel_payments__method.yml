@@ -55,6 +55,26 @@ models:
         description: |
           {{ doc("stg_deel_payments_method__country_code") }}
 
+      - name: bank_name
+        description: |
+          {{ doc("stg_deel_payments_method__bank_name") }}
+
+      - name: bank_country_code
+        description: |
+          {{ doc("stg_deel_payments_method__bank_country_code") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments_method__currency") }}
+
+      - name: iban
+        description: |
+          {{ doc("stg_deel_payments_method__iban") }}
+
+      - name: swift_bic
+        description: |
+          {{ doc("stg_deel_payments_method__swift_bic") }}
+
       - name: funds_distribution
         description: |
           {{ doc("stg_deel_payments_method__funds_distribution") }}

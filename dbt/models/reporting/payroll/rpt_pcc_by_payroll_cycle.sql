@@ -58,8 +58,8 @@ final as (
         datediff(hour, last_client_submission_timestamp, last_pubish_payslip_timestamp) as hours_to_process_payroll_cycles,
         datediff(day, last_upload_icp_g2n_timestamp, last_upload_payslips_timestamp) as days_icp_g2n_to_upload_payslips,
         datediff(day, last_upload_payslips_timestamp, last_prm_published_package_timestamp) as days_upload_payslips_to_published_package,
-        datediff(day, last_prm_published_package_timestamp, last_payments_qa_timestamp) as days_published_package_to_payments_qa,
-        datediff(day, last_payments_qa_timestamp, last_pubish_payslip_timestamp) as days_payments_qa_to_pubish_payslip,
+        datediff(day, last_prm_published_package_timestamp, last_generate_payout_timestamp) as days_published_package_to_generate_payout,
+        datediff(day, last_generate_payout_timestamp, last_pubish_payslip_timestamp) as days_generate_payout_to_pubish_payslip,
         datediff(day, last_prm_published_package_timestamp, last_pubish_payslip_timestamp) as days_published_package_to_pubish_payslip,
         datediff(day, last_generate_payout_timestamp, last_payout_approval_timestamp) as days_generate_payout_to_approval,
         datediff(day, cycle_start, last_payment_released_timestamp) as days_to_complete_cycle

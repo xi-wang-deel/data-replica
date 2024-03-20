@@ -277,7 +277,7 @@ view: product_roadmap_labels {
 
   dimension: issue_link {
     type: string
-    sql: ${TABLE}."ISSUE_LINK";;
+    sql: ${TABLE}.issue_link;;
     html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "Issues - View in Jira"
   }

@@ -6,11 +6,24 @@
     tags = ['hourly']
 ) }}
 
-with fx_rates as (
+with invoices_fx as (
     select
         i.invoice_id,
-        i.fx_rate
+        i.paid_at,
+        i.updated_at,
+        i.currency,
+        i.fx_rate as invoice_fx_rate,
+        i.currency_rates
     from {{ ref('base_invoices') }} as i
+),
+
+conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate as forex_fx_rate
+    from {{ ref('int_forex') }}
 )
 
 select
@@ -45,7 +58,15 @@ select
     hr.amount,
     hr.total,
     hr.deel_commission,
-    hr.total / coalesce(fx_rates.fx_rate, 1) as total_usd,
+    -- when hourly report currency is same as invoice currency, or hourly report currency is null, use invoice fx rate
+    -- otherwise get fx rate from invoice currency rates or daily conversion rates
+    -- Note, invoice currency and hourly report currency SHOULD be the same, but sometimes they are not
+    iff(
+        i.invoice_fx_rate is not null and (i.currency = hr.currency or hr.currency is null),
+        i.invoice_fx_rate,
+        coalesce(i.currency_rates['rates'][hr.currency], c.forex_fx_rate, 1)::numeric(38, 8)
+    ) as fx_rate,
+    hr.total / fx_rate as total_usd,
 
     -- Booleans
     hr.is_confirmed,
@@ -70,4 +91,9 @@ from
     {{ ref('stg_deel_public__hourly_report') }} as hr
     left join {{ ref('int_eor_contracts') }} as ec
         on hr.contract_id = ec.contract_id
-    left join fx_rates on hr.invoice_id = fx_rates.invoice_id
+    left join invoices_fx as i
+        on hr.invoice_id = i.invoice_id
+    left join conversion as c
+        on
+            hr.currency = c.to_currency
+            and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date

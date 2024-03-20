@@ -378,6 +378,36 @@ view: golden_deel_history {
           ;;
   }
 
+  dimension: stakeholder_seniority_level_finance_usage_level  {
+    type: string
+    group_label: "Engagement: Stakeholder Seniority Level"
+    sql: ${TABLE}.stakeholder_seniority_level_finance_usage_level  ;;
+    description: "Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
+  dimension: stakeholder_seniority_level_hr_usage_level {
+    type: string
+    group_label: "Engagement: Stakeholder Seniority Level"
+    sql: ${TABLE}.stakeholder_seniority_level_hr_usage_level ;;
+    description: "Usage level of deel AI feature - number of unique conversations with Deel AI; adopted = at least 5 conversations in the last 30 days or 15 conversations in the last 90 days; early_adoption = at least one conversation in the last 90 days; no_adoption = 0 conversations"
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
   dimension: workflows_threshold_definition {
     type: string
     group_label: "Feature: Workflows"
@@ -502,6 +532,20 @@ view: golden_deel_history {
     group_label: "Engagement: Referrals"
     sql: ${TABLE}.referral_closed_definition ;;
     description: "Definition of referral closed threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: stakeholder_seniority_level_finance_definition {
+    type: string
+    group_label: "Engagement: Stakeholder Seniority Level"
+    sql: ${TABLE}.stakeholder_seniority_level_finance_definition ;;
+    description: "Definition of finance stakeholder seniority level threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: stakeholder_seniority_level_hr_definition {
+    type: string
+    group_label: "Engagement: Stakeholder Seniority Level"
+    sql: ${TABLE}.stakeholder_seniority_level_hr_definition ;;
+    description: "Definition of HR stakeholder seniority level threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: active_ic_contracts {
@@ -958,6 +1002,13 @@ view: golden_deel_history {
     description: "1 point per Org if DEEL ENGAGE integration is active (no matter how many unique integrations)."
   }
 
+  dimension: points_integration_api {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_api ;;
+    description: "Points granted for CSM due to API integration adoption."
+  }
+
 
   #FEATURE POINTS
 
@@ -1073,6 +1124,8 @@ view: golden_deel_history {
     description: "1 point per Org if DEEL AI feature is adopted."
   }
 
+  # ENGAGEMENT POINTS
+
   dimension: points_engagement_referral_made {
     type: number
     group_label: "Engagement: Referrals"
@@ -1086,6 +1139,21 @@ view: golden_deel_history {
     sql:  ${TABLE}.points_engagement_referral_closed ;;
     description: "1 point per Org if referral was closed successfully in the last 6 months."
   }
+
+  dimension: points_engagement_stakeholder_seniority_finance {
+    type: number
+    group_label: "Engagement: Stakeholder Seniority Level"
+    sql:  ${TABLE}.points_engagement_stakeholder_seniority_finance ;;
+    description: "Points granted for CSMs for finance client's stakeholder seniority level."
+  }
+
+  dimension: points_engagement_stakeholder_seniority_hr {
+    type: number
+    group_label: "Engagement: Stakeholder Seniority Level"
+    sql:  ${TABLE}.points_engagement_stakeholder_seniority_hr ;;
+    description: "Points granted for CSMs for HR client's stakeholder seniority level."
+  }
+
 
 
   #PRODUCT POINTS
@@ -1224,6 +1292,14 @@ view: golden_deel_history {
     group_label: "Integrations"
     sql: ${TABLE}.is_deel_engage_enabled ;;
     description: "Has Deel Engage feature enabled?"
+  }
+
+  dimension: is_api_integration_adopted {
+    type: yesno
+    label: "Is API integration adopted"
+    group_label: "Integrations"
+    sql: ${TABLE}.is_api_integration_adopted ;;
+    description: "Has API integration adopted?"
   }
 
   dimension: is_org_ongoing_adopter_of_golden_status_day {
@@ -3431,5 +3507,193 @@ view: golden_deel_history {
     description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
   }
 
+  dimension: is_org_ongoing_adopter_of_integration_api_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_integration_api_day ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before."
+  }
+
+  dimension: is_org_new_adopter_of_integration_api_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_integration_api_day ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before."
+  }
+
+  dimension: is_org_churned_adopter_of_integration_api_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_integration_api_day ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_integration_api_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_integration_api_week ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before."
+  }
+
+  dimension: is_org_new_adopter_of_integration_api_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_integration_api_week ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before."
+  }
+
+  dimension: is_org_churned_adopter_of_integration_api_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_integration_api_week ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_integration_api_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_integration_api_month ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before."
+  }
+
+  dimension: is_org_new_adopter_of_integration_api_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_integration_api_month ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before."
+  }
+
+  dimension: is_org_churned_adopter_of_integration_api_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_integration_api_month ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_day ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before."
+  }
+
+  dimension: is_org_new_adopter_of_engagement_stakeholder_seniority_finance_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_engagement_stakeholder_seniority_finance_day ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before."
+  }
+
+  dimension: is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_day ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_week ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before."
+  }
+
+  dimension: is_org_new_adopter_of_engagement_stakeholder_seniority_finance_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_engagement_stakeholder_seniority_finance_week ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before."
+  }
+
+  dimension: is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_week ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_month ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before."
+  }
+
+  dimension: is_org_new_adopter_of_engagement_stakeholder_seniority_finance_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_engagement_stakeholder_seniority_finance_month ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before."
+  }
+
+  dimension: is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_month ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_day ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before."
+  }
+
+  dimension: is_org_new_adopter_of_engagement_stakeholder_seniority_hr_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_engagement_stakeholder_seniority_hr_day ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before."
+  }
+
+  dimension: is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_day ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_week ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before."
+  }
+
+  dimension: is_org_new_adopter_of_engagement_stakeholder_seniority_hr_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_engagement_stakeholder_seniority_hr_week ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before."
+  }
+
+  dimension: is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_week ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_month ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before."
+  }
+
+  dimension: is_org_new_adopter_of_engagement_stakeholder_seniority_hr_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_engagement_stakeholder_seniority_hr_month ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before."
+  }
+
+  dimension: is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_integration_api_month ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
+  }
 #}
 }

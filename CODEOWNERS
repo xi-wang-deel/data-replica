@@ -70,3 +70,7 @@
 
 # All Looker view changes to EOR require EOR Data Analytics approval
 /looker/views/dbt_eor/ @letsdeel/eor-data-analytics
+
+# Github and Analytics Engineering Standards
+/standards/analytics_engineering/ @trevor-pahigian-deel @elijah-evans-deel
+/standards/github/ @trevor-pahigian-deel @elijah-evans-deel

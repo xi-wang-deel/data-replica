@@ -28,9 +28,11 @@ with final as (
         fingerprint as finger_print,
         totpsecret as totp_secret,
         affiliate,
-        reasonblocked as reason_blocked,
+        blocked_reason as reason_blocked,
+        blocked_comment,
         lastlogindata,
         backup_email,
+        othersource as other_source,
 
         -- Booleans
         can_fallback_to_email_otp,

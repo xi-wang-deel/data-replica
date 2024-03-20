@@ -105,4 +105,58 @@ view: +payroll_qa_flags {
     sql: ${count_monthly_active_eor_contracts} ;;
   }
 
+  measure: daily_active_gp_contracts_by_country {
+    type: average
+    label: "Daily Active GP Contracts by Country"
+    group_label: "GP and EOR Measures"
+    value_format_name: decimal_0
+    description: "The total number of daily active GP contracts. This measure only works with daily date fields and country together"
+    sql: ${count_daily_active_gp_contracts_by_country} ;;
+  }
+
+  measure: weekly_active_gp_contracts_by_country {
+    type: average
+    label: "Weekly Active GP Contracts by Country"
+    group_label: "GP and EOR Measures"
+    value_format_name: decimal_0
+    description: "The total number of weekly active GP contracts. This measure only works with weekly date fields and country together"
+    sql: ${count_weekly_active_gp_contracts_by_country} ;;
+  }
+
+  measure: monthly_active_gp_contracts_by_country {
+    type: average
+    label: "Monthly Active GP Contracts by Country"
+    group_label: "GP and EOR Measures"
+    value_format_name: decimal_0
+    description: "The total number of monthyl active GP contracts. This measure only works with monthly date fields and country together"
+    sql: ${count_monthly_active_gp_contracts_by_country} ;;
+  }
+
+  measure: daily_active_eor_contracts_by_country {
+    type: average
+    label: "Daily Active EOR Contracts by Country"
+    group_label: "GP and EOR Measures"
+    value_format_name: decimal_0
+    description: "The total number of daily active EOR contracts excluding internal contracts. This measure only works with daily date fields and country together"
+    sql: ${count_daily_active_eor_contracts_by_country} ;;
+  }
+
+  measure: weekly_active_eor_contracts_by_country {
+    type: average
+    label: "Weekly Active EOR Contracts by Country"
+    group_label: "GP and EOR Measures"
+    value_format_name: decimal_0
+    description: "The total number of weekly active EOR contracts excluding internal contracts. This measure only works with weekly date fields and country together"
+    sql: ${count_weekly_active_eor_contracts_by_country} ;;
+  }
+
+  measure: monthly_active_eor_contracts_by_country {
+    type: average
+    label: "Monthly Active EOR Contracts by Country"
+    group_label: "GP and EOR Measures"
+    value_format_name: decimal_0
+    description: "The total number of monthyl active EOR contracts excluding internal contracts. This measure only works with monthly date fields and country together"
+    sql: ${count_monthly_active_eor_contracts_by_country} ;;
+  }
+
 }

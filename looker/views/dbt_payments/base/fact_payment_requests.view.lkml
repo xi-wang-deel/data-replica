@@ -407,6 +407,11 @@ view: fact_payment_requests {
     description: "ID of treasury transaction from debit_confirmation_data JSON"
   }
 
+  dimension: payer {
+    type: string
+    sql: ${TABLE}."PAYER" ;;
+    description: "The source of debtor details"
+  }
 
   dimension_group: debit_confirmed {
     type: time

@@ -744,6 +744,14 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_referrals__referral_stage") }}
 
+        - name: products_of_interest
+          description: |
+            {{ doc("stg_salesforce_deel_referrals__products_of_interest") }}
+
+        - name: pql_signal_list
+          description: |
+            {{ doc("stg_salesforce_deel_referrals__pql_signal_list") }}
+
         - name: referral_created_at
           description: |
             {{ doc("stg_salesforce_deel_referrals__referral_created_at") }}

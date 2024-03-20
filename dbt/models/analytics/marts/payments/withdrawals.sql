@@ -53,6 +53,7 @@ select
     skip_fees,
     is_net_new_per_withdrawer_profile_id_payment_provider,
     is_net_new_per_withdrawer_profile_id_payment_provider_currency,
+    is_delayed,
 
     -- Dates
 

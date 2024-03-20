@@ -9,6 +9,29 @@
   )
 }}
 
+{% set pull_payment_methods = (
+    'stripe_ach',
+    'stripe_card',
+    'stripe_sepa_debit',
+    'brex',
+    'go_cardless',
+    'stripe_bacs_debit',
+    'go_cardless_becs',
+    'client_balance',
+    'internal',
+    'fee_credits',
+    'bt_card'
+) %}
+
+{% set push_payment_methods = (
+    'bank_transfer',
+    'transferwise',
+    'mercury_wire',
+    'coinbase',
+    'pay_pal',
+    'bt_pay_pal'
+) %}
+
 with final as (
     select
         -- IDs
@@ -52,6 +75,10 @@ with final as (
         ref,
         description,
         cancellation_reason,
+        case
+            when payment_method in {{ pull_payment_methods }} then 'pull'
+            when payment_method in {{ push_payment_methods }} then 'push'
+        end as payment_method_type,
 
         -- Numerics
         shield_exchange_fee,

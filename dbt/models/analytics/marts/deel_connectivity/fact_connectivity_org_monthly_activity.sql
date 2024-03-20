@@ -4,10 +4,20 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_connectivity',
-    tags = ['hourly']
+    tags = ['bi_daily']
 ) }}
 
-with api_activity as (
+with active_orgs as (
+
+    select distinct
+        organization_id,
+        date as activity_month
+    from {{ ref('fact_organization_monthly') }}
+    where contracts_active is not null
+
+),
+
+api_activity as (
 
     select
         organization_id,
@@ -47,7 +57,7 @@ integration_activity as (
 
 ),
 
-joined as (
+connectivity_activity as (
 
     select
         coalesce(integration_activity.organization_id, api_activity.organization_id) as organization_id,
@@ -87,18 +97,23 @@ joined as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['activity_month', 'organization_id']) }} as pk,
-        organization_id,
-        product_name,
-        product_category,
-        product_segment,
-        number_of_products_used,
-        has_active_api_usage,
-        has_active_deel_integration,
-        has_active_partner_integration,
-        activity_month
+        {{ dbt_utils.generate_surrogate_key(['connectivity_activity.activity_month', 'connectivity_activity.organization_id']) }} as pk,
+        connectivity_activity.organization_id,
+        connectivity_activity.product_name,
+        connectivity_activity.product_category,
+        connectivity_activity.product_segment,
+        connectivity_activity.number_of_products_used,
+        true as has_active_connectivity_usage,
+        connectivity_activity.has_active_api_usage,
+        connectivity_activity.has_active_deel_integration,
+        connectivity_activity.has_active_partner_integration,
+        connectivity_activity.activity_month
 
-    from joined
+    from connectivity_activity
+        inner join active_orgs
+            on
+                connectivity_activity.organization_id = active_orgs.organization_id
+                and connectivity_activity.activity_month = active_orgs.activity_month
 
 )
 

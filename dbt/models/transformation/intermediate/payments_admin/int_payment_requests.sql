@@ -70,7 +70,8 @@ payout_packages as (
 deel_employment_payout_package as (
     select
         payout_package_id,
-        payroll_event_id
+        payroll_event_id,
+        due_date
     from {{ ref('stg_deel_employment__payout_packages') }}
 ),
 
@@ -114,6 +115,7 @@ select
     prs.payment_reference,
     prs.currency,
     prs.payout_type,
+    prs.payer,
     pp.package_name,
     prp.automation_status,
     prp.automation_result_message,
@@ -137,6 +139,7 @@ select
     -- Dates
     prs.payroll_cycle_start,
     prs.payroll_cycle_end,
+    epp.due_date as payout_package_due_date,
 
     -- Timestamps
     prs.max_arrival_time,

@@ -28,6 +28,11 @@ final as (
         third_party_type,
         default_payer,
         remittance_cadence,
+        bank_name,
+        bank_country_code,
+        currency,
+        iban,
+        swift_bic,
 
         -- Numerics
 

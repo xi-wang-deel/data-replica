@@ -653,4 +653,10 @@ Stage of a referral:
 Time when a referral was created
 {% enddocs %} 
 
+{% docs stg_salesforce_deel_referrals__pql_signal_list %}
+For product qualified leads, a concatenated list of the signals that triggered the referral
+{% enddocs %} 
 
+{% docs stg_salesforce_deel_referrals__products_of_interest %}
+Time when a referral was created
+{% enddocs %}

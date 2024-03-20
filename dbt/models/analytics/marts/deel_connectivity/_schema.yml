@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("fact_connectivity_org_monthly_activity__number_of_products_used") }}
 
+      - name: has_active_connectivity_usage
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_connectivity_usage") }}
+
       - name: has_active_api_usage
         description: |
           {{ doc("fact_connectivity_org_monthly_activity__has_active_api_usage") }}

@@ -167,7 +167,8 @@ VALUES:
       time,
       date,
       week,
-      month
+      month,
+      raw
     ]
     sql: ${TABLE}.escalation_timestamp ;;
     description: "Timestamp when the escalation was raised. Refers to creation date, not modification date."

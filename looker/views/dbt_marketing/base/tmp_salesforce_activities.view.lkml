@@ -24,6 +24,10 @@ view: tmp_salesforce_activities {
     type: string
     sql: ${TABLE}.account_id ;;
     description: "The account an activity relates to"
+    link: {
+      label: "View Account in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Account/{{ value }}/view"
+    }
   }
 
   dimension: call_disposition {

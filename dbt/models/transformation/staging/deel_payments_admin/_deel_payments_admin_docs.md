@@ -212,6 +212,10 @@ Currency of the amount to send
 specifies either payout type is net salary or off-cycle or liabilities
 {% enddocs %}
 
+{% docs stg_deel_payments_admin__payment_requests__payer %}
+source of debtor details
+{% enddocs %}
+
 {% docs stg_deel_payments_admin__payment_requests__amount %}
 The amount of money to be transferred in the currency specified by the currency column. This amount is guaranteed to be received by the beneficiary
 {% enddocs %}
