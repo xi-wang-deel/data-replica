@@ -7,7 +7,7 @@ models:
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
-        Table description 
+        This tables keeps track of Global Payroll's cost centers feature. 
 
     columns:
       - name: cost_centers_id
