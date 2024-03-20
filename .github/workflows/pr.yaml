@@ -97,17 +97,13 @@ jobs:
           fi
 
       - name: dbt config
+        id: dbt_config
         env:
-          CHANGED_MODELS: ${{ env.CHANGED_MODELS }}
           RAW_DB: RAW
           DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
-          PYTHONPATH: ${{ github.workspace }}/orchestration
-          DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
-        run: |
-          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "Found dbt models changed. Setting up dbt environment..."
-            sudo add-apt-repository ppa:rmescandon/yq
-            sudo apt-get install -y yq
+        uses: mikefarah/yq@master
+        with:
+          cmd: |
             yq eval '.snowflake.outputs.transformation.threads = 8' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
@@ -120,6 +116,13 @@ jobs:
             yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml
             yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
+
+      - name: dbt prep
+        env:
+          CHANGED_MODELS: ${{ env.CHANGED_MODELS }}
+        run: |
+          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Found dbt models changed. Setting up dbt environment..."
             uv pip install -r orchestration/dbt_test/requirements.txt
             cd dbt
             dbt clean
