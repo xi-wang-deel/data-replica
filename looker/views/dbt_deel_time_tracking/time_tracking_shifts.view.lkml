@@ -18,6 +18,21 @@ view: time_tracking_shifts {
     sql: ${TABLE}.time_sheet_id  ;;
   }
 
+  dimension_group: shift_created_at {
+    description:"Timestamp of the shift creation date"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.shift_created_at ;;
+  }
+
   dimension_group: shift_start {
     description:"Timestamp of the time the shift starts"
     type: time
