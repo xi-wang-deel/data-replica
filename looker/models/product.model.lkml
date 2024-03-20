@@ -494,37 +494,6 @@ Active months span from when the integration was first activated until it is del
   }
 }
 
-# to be deprecated
-explore: fact_accounting_integrations_monthly_activity {
-  view_label: "» Monthly Accounting Integrations Activity"
-  description: "This table returns active months of integrations per organization per month.
-Active refers that an integration synced an invoice in a given month or has auto-sync enabled. If no invoice synced in a given month, is_active will be false.
-Active months span from when the integration was first activated until it is deleted or the current month."
-
-  from: fact_accounting_integrations_monthly_activity
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_accounting_integrations_monthly_activity.organization_id};;
-  }
-}
-# to be deprecated
-explore: fact_accounting_integrations_daily_activity {
-  view_label: "» Daily Accounting Integrations Activity"
-  description: "This table returns active integrations per organization per day.
-Active refers that an integration synced an invoice once or has auto-sync enabled.
-Active days span from when the integration was first activated until it is deleted, or the current date."
-
-  from: fact_accounting_integrations_daily_activity
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_accounting_integrations_daily_activity.organization_id};;
-  }
-}
-
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   join: dim_profile {
