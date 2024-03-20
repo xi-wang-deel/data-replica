@@ -229,6 +229,13 @@ Timestamp when the org became equity enabled. This is only required for eor empl
 Date the organization has completed all onboarding steps on the platform
 {% enddocs %}
 
+{% docs deel_public_organization__count_gp_entities_milestone_due_today %}
+Number of GP entities with a payroll or payment milestones due today
+{% enddocs %}
+
+{% docs deel_public_organization__count_gp_entities_milestone_overdue %}
+Number of GP entities with a payroll or payment milestones overdue
+{% enddocs %}
 
 # fact_poa_verifications
 

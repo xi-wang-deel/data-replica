@@ -78,14 +78,131 @@ calendar_comparison as (
         datediff(day, first_payroll_published_at, expected_payroll_publishing_date) as payroll_publishing_datediff,
         datediff(day, first_payroll_approved_at, expected_payroll_approval_date) as payroll_approval_datediff,
         datediff(day, first_payslip_published_at, expected_payslips_published_date) as payslip_published_datediff,
+        datediff(day, payment_receipt_date, expected_payment_receipt_date) as payment_receipt_datediff,
         datediff(day, current_date(), expected_payroll_submission_date) as days_till_expected_payroll_submission,
         datediff(day, current_date(), expected_payroll_publishing_date) as days_till_expected_payroll_publishing,
         datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval,
         datediff(day, current_date(), expected_payslips_published_date) as days_till_expected_payslip_published,
+        datediff(day, current_date(), expected_payment_receipt_date) as days_till_expected_payment_receipt_date,
         datediff(hour, first_payroll_submitted_at, first_payroll_prm_uploaded_at) as hours_between_submitted_to_prm_uploaded,
         datediff(hour, first_payroll_prm_uploaded_at, first_payroll_published_at) as hours_between_prm_uploaded_to_published,
-        datediff(hour, first_payroll_published_at, first_payroll_approved_at) as hours_between_published_to_approved
+        datediff(hour, first_payroll_published_at, first_payroll_approved_at) as hours_between_published_to_approved,
+
+        -- status definition
+
+        case
+            when payroll_submission_datediff = 0
+                then 'on_time'
+            when payroll_submission_datediff > 0
+                then 'early'
+            when payroll_submission_datediff < 0
+                then 'late'
+            when expected_payroll_submission_date is null
+                then 'missing_calendar'
+            when first_payroll_submitted_at is null
+                then
+                    case
+                        when days_till_expected_payroll_submission = 0
+                            then 'due_today'
+                        when days_till_expected_payroll_submission < 0
+                            then 'overdue'
+                        when days_till_expected_payroll_submission > 0
+                            then 'due_later'
+                    end
+        end as payroll_submission_status,
+
+        case
+            when payroll_publishing_datediff = 0
+                then 'on_time'
+            when payroll_publishing_datediff > 0
+                then 'early'
+            when payroll_publishing_datediff < 0
+                then 'late'
+            when expected_payroll_publishing_date is null
+                then 'missing_calendar'
+            when first_payroll_published_at is null
+                then
+                    case
+                        when days_till_expected_payroll_publishing = 0
+                            then 'due_today'
+                        when days_till_expected_payroll_publishing < 0
+                            then 'overdue'
+                        when days_till_expected_payroll_publishing > 0
+                            then 'due_later'
+                    end
+        end as payroll_publishing_status,
+
+        case
+            when payroll_approval_datediff = 0
+                then 'on_time'
+            when payroll_approval_datediff > 0
+                then 'early'
+            when payroll_approval_datediff < 0
+                then 'late'
+            when expected_payroll_approval_date is null
+                then 'missing_calendar'
+            when first_payroll_approved_at is null
+                then
+                    case
+                        when days_till_expected_payroll_approval = 0
+                            then 'due_today'
+                        when days_till_expected_payroll_approval < 0
+                            then 'overdue'
+                        when days_till_expected_payroll_approval > 0
+                            then 'due_later'
+                    end
+        end as payroll_approval_status,
+
+        case
+            when payslip_published_datediff = 0
+                then 'on_time'
+            when payslip_published_datediff > 0
+                then 'early'
+            when payslip_published_datediff < 0
+                then 'late'
+            when days_till_expected_payslip_published is null
+                then 'missing_calendar'
+            when first_payslip_published_at is null
+                then
+                    case
+                        when days_till_expected_payslip_published = 0
+                            then 'due_today'
+                        when days_till_expected_payslip_published < 0
+                            then 'overdue'
+                        when days_till_expected_payslip_published > 0
+                            then 'due_later'
+                    end
+        end as payslip_publishing_status,
+
+        case
+            when payment_receipt_datediff = 0
+                then 'on_time'
+            when payment_receipt_datediff > 0
+                then 'early'
+            when payment_receipt_datediff < 0
+                then 'late'
+            when days_till_expected_payment_receipt_date is null
+                then 'missing_calendar'
+            when payment_receipt_date is null
+                then
+                    case
+                        when days_till_expected_payment_receipt_date = 0
+                            then 'due_today'
+                        when days_till_expected_payment_receipt_date < 0
+                            then 'overdue'
+                        when days_till_expected_payment_receipt_date > 0
+                            then 'due_later'
+                    end
+        end as payment_receipt_status
+
     from calendar
+),
+
+legal_entity as (
+    select
+        legal_entity_id,
+        organization_id
+    from {{ ref('dim_legal_entity') }}
 ),
 
 final as (
@@ -95,6 +212,7 @@ final as (
         pe.payroll_settings_id,
         pe.payroll_schedule_id,
         pe.payroll_legal_entity_id,
+        le.organization_id,
         pe.icp_id,
         calendar.payroll_calendar_id,
         pe.global_ledger_report_id,
@@ -108,100 +226,23 @@ final as (
         pe.experience_type,
         pe.payroll_event_type,
         gll.type as gl_log_type,
-
-        case
-            when calendar_comparison.payroll_submission_datediff = 0
-                then 'on_time'
-            when calendar_comparison.payroll_submission_datediff > 0
-                then 'early'
-            when calendar_comparison.payroll_submission_datediff < 0
-                then 'late'
-            when calendar.expected_payroll_submission_date is null
-                then 'missing_calendar'
-            when calendar.first_payroll_submitted_at is null
-                then
-                    case
-                        when calendar_comparison.days_till_expected_payroll_submission = 0
-                            then 'due_today'
-                        when calendar_comparison.days_till_expected_payroll_submission < 0
-                            then 'overdue'
-                        when calendar_comparison.days_till_expected_payroll_submission > 0
-                            then 'due_later'
-                    end
-        end as payroll_submission_status,
-
-        case
-            when calendar_comparison.payroll_publishing_datediff = 0
-                then 'on_time'
-            when calendar_comparison.payroll_publishing_datediff > 0
-                then 'early'
-            when calendar_comparison.payroll_publishing_datediff < 0
-                then 'late'
-            when calendar.expected_payroll_publishing_date is null
-                then 'missing_calendar'
-            when calendar.first_payroll_published_at is null
-                then
-                    case
-                        when calendar_comparison.days_till_expected_payroll_publishing = 0
-                            then 'due_today'
-                        when calendar_comparison.days_till_expected_payroll_publishing < 0
-                            then 'overdue'
-                        when calendar_comparison.days_till_expected_payroll_publishing > 0
-                            then 'due_later'
-                    end
-        end as payroll_publishing_status,
-
-        case
-            when calendar_comparison.payroll_approval_datediff = 0
-                then 'on_time'
-            when calendar_comparison.payroll_approval_datediff > 0
-                then 'early'
-            when calendar_comparison.payroll_approval_datediff < 0
-                then 'late'
-            when calendar.expected_payroll_approval_date is null
-                then 'missing_calendar'
-            when calendar.first_payroll_approved_at is null
-                then
-                    case
-                        when calendar_comparison.days_till_expected_payroll_approval = 0
-                            then 'due_today'
-                        when calendar_comparison.days_till_expected_payroll_approval < 0
-                            then 'overdue'
-                        when calendar_comparison.days_till_expected_payroll_approval > 0
-                            then 'due_later'
-                    end
-        end as payroll_approval_status,
-
-        case
-            when calendar_comparison.payslip_published_datediff = 0
-                then 'on_time'
-            when calendar_comparison.payslip_published_datediff > 0
-                then 'early'
-            when calendar_comparison.payslip_published_datediff < 0
-                then 'late'
-            when calendar_comparison.days_till_expected_payslip_published is null
-                then 'missing_calendar'
-            when calendar.first_payslip_published_at is null
-                then
-                    case
-                        when calendar_comparison.days_till_expected_payslip_published = 0
-                            then 'due_today'
-                        when calendar_comparison.days_till_expected_payslip_published < 0
-                            then 'overdue'
-                        when calendar_comparison.days_till_expected_payslip_published > 0
-                            then 'due_later'
-                    end
-        end as payslip_publishing_status,
+        calendar_comparison.payroll_submission_status,
+        calendar_comparison.payroll_publishing_status,
+        calendar_comparison.payroll_approval_status,
+        calendar_comparison.payslip_publishing_status,
+        calendar_comparison.payment_receipt_status,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
         calendar_comparison.payroll_publishing_datediff,
         calendar_comparison.payroll_approval_datediff,
         calendar_comparison.payslip_published_datediff,
+        calendar_comparison.payment_receipt_datediff,
         calendar_comparison.days_till_expected_payroll_submission,
         calendar_comparison.days_till_expected_payroll_publishing,
         calendar_comparison.days_till_expected_payroll_approval,
         calendar_comparison.days_till_expected_payslip_published,
+        calendar_comparison.days_till_expected_payment_receipt_date,
         calendar_comparison.hours_between_submitted_to_prm_uploaded,
         calendar_comparison.hours_between_prm_uploaded_to_published,
         calendar_comparison.hours_between_published_to_approved,
@@ -232,7 +273,26 @@ final as (
         calendar.is_first_regular_cycle,
         scheduled_publish.is_active as has_active_autopublish_setting,
         coalesce(scheduled_publish.published_at is not null, true) as is_auto_published,
-
+        iff(
+            calendar_comparison.payroll_submission_status = 'due_today'
+            or calendar_comparison.payroll_publishing_status = 'due_today'
+            or calendar_comparison.payroll_approval_status = 'due_today'
+            or calendar_comparison.payslip_publishing_status = 'due_today',
+            true,
+            false
+        ) as has_payroll_milestone_due_today,
+        iff(
+            calendar_comparison.payroll_submission_status = 'overdue'
+            or calendar_comparison.payroll_publishing_status = 'overdue'
+            or calendar_comparison.payroll_approval_status = 'overdue'
+            or calendar_comparison.payslip_publishing_status = 'overdue',
+            true,
+            false
+        ) as has_payroll_milestone_overdue,
+        iff(calendar_comparison.payment_receipt_status = 'due_today', true, false) as has_payment_milestone_due_today,
+        iff(calendar_comparison.payment_receipt_status = 'overdue', true, false) as has_payment_milestone_overdue,
+        iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
+        iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
 
         -- Dates
         pe.cycle_start_date,
@@ -259,6 +319,7 @@ final as (
         calendar.calendar_updated_at,
         calendar.first_payslip_published_at,
         coalesce(calendar.last_payslip_published_at, scheduled_publish.published_at) as last_payslip_published_at,
+        calendar.payment_receipt_date,
         scheduled_publish.published_at as auto_published_at,
         scheduled_publish.created_at as auto_publish_created_at,
         g2n.g2n_created_at,
@@ -279,6 +340,8 @@ final as (
             on pe.payroll_event_id = crc.payroll_event_id
         left join gl_log as gll
             on pe.global_ledger_log_id = gll.global_ledger_log_id
+        left join legal_entity as le
+            on pe.payroll_legal_entity_id = le.legal_entity_id
 )
 
 select *

@@ -351,6 +351,29 @@ Global Ledger Log ID
 Boolean flag to identify whether the payroll cycle has a general ledger generated through the platform 
 {% enddocs %}
 
+{% docs fact_payroll_cycles__has_payroll_milestone_due_today %}
+TRUE if the payroll cycle has a payroll milestone due in the current date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_payroll_milestone_overdue %}
+TRUE if the payroll cycle has a payroll milestone overdue
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_payment_milestone_due_today %}
+TRUE if the payroll cycle has a payment milestone due in the current date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_payment_milestone_overdue %}
+TRUE if the payroll cycle has a payment milestone overdue
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_milestone_due_today %}
+TRUE if the payroll cycle has a payment or a payroll milestone due in the current date 
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_milestone_overdue %}
+TRUE if the payroll cycle has a payment or a payroll milestone overdue
+{% enddocs %}
 
 # payroll_packages
 
