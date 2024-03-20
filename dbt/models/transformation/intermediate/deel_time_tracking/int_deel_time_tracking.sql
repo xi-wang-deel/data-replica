@@ -41,6 +41,7 @@ with time_tracking_contracts as (
 shifts as (
     select
         s.shift_id,
+        s.shift_created_at,
         s.time_sheet_id,
         s.time_sheet_status,
         s.shift_approval_due_date,
@@ -108,6 +109,7 @@ final as (
         --BOOLEAN
         ttc.is_hourly,
         --DATES
+        s.shift_created_at,
         s.shift_approval_due_date,
         pe.cycle_start_date,
         pe.cycle_end_date,
