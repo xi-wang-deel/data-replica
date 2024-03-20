@@ -73,6 +73,12 @@ view: fact_connectivity_org_monthly_activity {
     description: "Flag whether the organization has active usage of Deel API."
   }
 
+  dimension: has_active_connectivity_usage {
+    type: yesno
+    sql: ${TABLE}.has_active_connectivity_usage ;;
+    description: "Flag whether the organization has active usage of a Connectivity product."
+  }
+
   dimension: has_active_deel_integration {
     type: yesno
     sql: ${TABLE}.has_active_deel_integration ;;

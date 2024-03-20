@@ -1,5 +1,4 @@
 include: "/looker/views/dbt_product/base/fact_connectivity_org_monthly_activity.view.lkml"
-include: "/looker/views/dbt_sales/fact_organization_activity.view.lkml"
 view: +fact_connectivity_org_monthly_activity {
 
 ##################
@@ -44,11 +43,6 @@ view: +fact_connectivity_org_monthly_activity {
 #########################
 
 #{
-  dimension: has_active_contract {
-    type: yesno
-    sql: ${fact_organization_activity.h_total_contracts_active} > 0 ;;
-    description: "yes if organization has active contracts for the month"
-  }
 
   dimension: has_adopted_calendar {
      type: yesno

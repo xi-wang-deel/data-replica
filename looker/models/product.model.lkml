@@ -20,6 +20,8 @@ include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_product/refined/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
 
 
 
@@ -95,12 +97,12 @@ explore: fact_api_org_monthly_activity {
     relationship: many_to_one
     sql_on: ${fact_api_org_monthly_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: fact_organization_activity {
-    from: fact_organization_activity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_api_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
-      and ${fact_api_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_api_org_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
+      and ${fact_api_org_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
   }
 
 }
@@ -409,25 +411,24 @@ explore: fact_gp_integrations_sync_attempts {
 # to be depreacted above this line ----------------
 
 explore: fact_connectivity_org_monthly_activity {
-  view_label: "» fact connectivity org monthly activity"
+  label: "Connectivity Org Monthly Activity"
   description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
   One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."
-
   from: fact_connectivity_org_monthly_activity
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_connectivity_org_monthly_activity.organization_id};;
+    sql_on: ${fact_organization_monthly.organization_id} = ${organization.id};;
+  }
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
+      and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
   }
 
-  join: fact_organization_activity {
-    from: fact_organization_activity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
-      and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
-  }
 }
 
 explore: tmp_fact_integrations {
@@ -472,7 +473,7 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
 }
 
 explore: fact_integration_monthly_activity {
-  view_label: "» Monthly Integrations Activity"
+  label: "Integration Monthly Activity"
   description: "This table returns active months of integrations, with one row per integration per month.
 For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).
 Active months span from when the integration was first activated until it is deleted or the current month."
@@ -484,12 +485,12 @@ Active months span from when the integration was first activated until it is del
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_integration_monthly_activity.organization_id};;
   }
-  join: fact_organization_activity {
-    from: fact_organization_activity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_integration_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
-      and ${fact_integration_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_integration_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
+      and ${fact_integration_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
   }
 }
 
