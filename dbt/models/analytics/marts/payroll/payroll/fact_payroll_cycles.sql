@@ -97,9 +97,9 @@ calendar_comparison as (
                 then 'early'
             when payroll_submission_datediff < 0
                 then 'late'
-            when calendar.expected_payroll_submission_date is null
+            when expected_payroll_submission_date is null
                 then 'missing_calendar'
-            when calendar.first_payroll_submitted_at is null
+            when first_payroll_submitted_at is null
                 then
                     case
                         when days_till_expected_payroll_submission = 0
@@ -118,9 +118,9 @@ calendar_comparison as (
                 then 'early'
             when payroll_publishing_datediff < 0
                 then 'late'
-            when calendar.expected_payroll_publishing_date is null
+            when expected_payroll_publishing_date is null
                 then 'missing_calendar'
-            when calendar.first_payroll_published_at is null
+            when first_payroll_published_at is null
                 then
                     case
                         when days_till_expected_payroll_publishing = 0
@@ -139,9 +139,9 @@ calendar_comparison as (
                 then 'early'
             when payroll_approval_datediff < 0
                 then 'late'
-            when calendar.expected_payroll_approval_date is null
+            when expected_payroll_approval_date is null
                 then 'missing_calendar'
-            when calendar.first_payroll_approved_at is null
+            when first_payroll_approved_at is null
                 then
                     case
                         when days_till_expected_payroll_approval = 0
@@ -162,7 +162,7 @@ calendar_comparison as (
                 then 'late'
             when days_till_expected_payslip_published is null
                 then 'missing_calendar'
-            when calendar.first_payslip_published_at is null
+            when first_payslip_published_at is null
                 then
                     case
                         when days_till_expected_payslip_published = 0
@@ -183,7 +183,7 @@ calendar_comparison as (
                 then 'late'
             when days_till_expected_payment_receipt_date is null
                 then 'missing_calendar'
-            when calendar.payment_receipt_date is null
+            when payment_receipt_date is null
                 then
                     case
                         when days_till_expected_payment_receipt_date = 0
