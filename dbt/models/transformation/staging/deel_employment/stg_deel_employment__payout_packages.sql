@@ -23,6 +23,7 @@ with final as (
         country::text as country,
         currency::text as currency,
         payout_type::text as payout_type,
+        status,
 
         -- Numerics
         number_of_payout_requests::int as number_of_payout_requests,
@@ -37,7 +38,8 @@ with final as (
 
         -- Timestamps
         created_at::timestamp_ntz as created_at,
-        updated_at::timestamp_ntz as updated_at
+        updated_at::timestamp_ntz as updated_at,
+        deleted_at::timestamp_ntz as deleted_at
 
         -- Semi-structured data
 

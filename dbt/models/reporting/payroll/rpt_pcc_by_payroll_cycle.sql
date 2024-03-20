@@ -29,7 +29,7 @@ with payroll_cycles_agg as (
         max(case when task_template_id = 22 then task_completed_at end) as last_payments_qa_timestamp,
         max(case when task_template_id = 29 then task_completed_at end) as last_client_reviewed_timestamp,
         max(case when task_template_id = 31 then task_completed_at end) as last_payout_approval_timestamp,
-        max(case when task_template_id = 27 then task_completed_at end) as last_pubish_payslip_timestamp,
+        max(case when task_template_id = 27 then task_completed_at end) as last_publish_payslip_timestamp,
         max(case when task_template_id = 28 then task_completed_at end) as last_payment_released_timestamp,
         max(case when task_template_id = 28 then task_due_at end) as payment_released_due_at
     from {{ ref('fact_pcc_tasks') }}
@@ -54,13 +54,13 @@ final as (
         datediff(day, last_client_submission_timestamp, last_upload_icp_g2n_timestamp) as days_to_upload_g2n,
         datediff(day, last_client_submission_timestamp, last_prm_published_package_timestamp) as days_to_publish_payroll_packages,
         datediff(day, last_prm_published_package_timestamp, last_client_reviewed_timestamp) as days_to_approve_payroll_packages,
-        datediff(day, last_client_submission_timestamp, last_pubish_payslip_timestamp) as days_to_process_payroll_cycles,
-        datediff(hour, last_client_submission_timestamp, last_pubish_payslip_timestamp) as hours_to_process_payroll_cycles,
+        datediff(day, last_client_submission_timestamp, last_publish_payslip_timestamp) as days_to_process_payroll_cycles,
+        datediff(hour, last_client_submission_timestamp, last_publish_payslip_timestamp) as hours_to_process_payroll_cycles,
         datediff(day, last_upload_icp_g2n_timestamp, last_upload_payslips_timestamp) as days_icp_g2n_to_upload_payslips,
         datediff(day, last_upload_payslips_timestamp, last_prm_published_package_timestamp) as days_upload_payslips_to_published_package,
         datediff(day, last_prm_published_package_timestamp, last_generate_payout_timestamp) as days_published_package_to_generate_payout,
-        datediff(day, last_generate_payout_timestamp, last_pubish_payslip_timestamp) as days_generate_payout_to_pubish_payslip,
-        datediff(day, last_prm_published_package_timestamp, last_pubish_payslip_timestamp) as days_published_package_to_pubish_payslip,
+        datediff(day, last_generate_payout_timestamp, last_publish_payslip_timestamp) as days_generate_payout_to_publish_payslip,
+        datediff(day, last_prm_published_package_timestamp, last_publish_payslip_timestamp) as days_published_package_to_publish_payslip,
         datediff(day, last_generate_payout_timestamp, last_payout_approval_timestamp) as days_generate_payout_to_approval,
         datediff(day, cycle_start, last_payment_released_timestamp) as days_to_complete_cycle
     from payroll_cycles_agg

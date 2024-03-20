@@ -15,31 +15,48 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
 - models
    - analytics
     - marts
+      - _payments_docs.md
+      - _schema.yml      
       - payments
       - withdrawal_notifications.sql
       - withdrawals.sql
   - transformation
     - intermediate
       - payments
+        - _int_payments_docs.md
+        - _schema.yml        
         - fact_payments.sql
         - fact_withdrawal_notifications.sql
         - fact_withdrawals.sql
       - treasury
+        - _int_treasury_docs.md
+        - _schema.yml           
         - int_forex.sql
     - staging
       - api
+        - _api_docs.sql
+        - _schema.sql
         - stg_api__forex.sql
+        - stg_api__forex.yml
       - deel_payments
+        - _deel_payments_docs.md
+        - _deel_playments_sources.yml
         - stg_deel_payments__payment.sql
+        - stg_deel_payments__payment.yml
         - stg_deel_payments__withdrawal_notification.sql
+        - stg_deel_payments__withdrawal_notification.yml
       - deel_public
         - stg_deel_public__withdrawal.sql
+        - stg_deel_public__withdrawal.yml
 - snapshots
   - deel_payments
     - payment.sql
+    - payment.yml
     - withdrawal_notification.sql
+    - withdrawal_notification.yml
   - deel_public
     - withdrawal.sql
+    - withdrawal.yml
 ```
 </details>
 
@@ -48,13 +65,13 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
 
 End-to-end date source should follow this flow, where (parenthesis) denote optional layers:
 ```
-source → (snapshot) → staging → (intermediate) → mart → (exposures)
+source → (snapshot) → (base) → staging → (intermediate) → mart → (exposures)
 ```
 *Note that snapshots are an extension of the source, rather than a basis for modeling.*
 
 # Model Types
 ## [Staging](https://docs.getdbt.com/guides/best-practices/how-we-structure/2-staging)
-> “Throughout this guide, we'll emphasize the importance of thinking modularly when working with dbt. We'll consider our data pipeline in terms of distinct layers, each building upon the previous one to create increasingly refined and useful outputs. The staging layer is the first step in this process, where we take the raw data from our source systems and apply initial transformations and cleaning steps. This prepares the data for further processing in the intermediate and mart layers, where it will be combined and aggregated to create the final tables and views used by our end users and applications.”
+> Throughout this guide, we'll emphasize the importance of thinking modularly when working with dbt. We'll consider our data pipeline in terms of distinct layers, each building upon the previous one to create increasingly refined and useful outputs. The staging layer is the first step in this process, where we take the raw data from our source systems and apply initial transformations and cleaning steps. This prepares the data for further processing in the intermediate and mart layers, where it will be combined and aggregated to create the final tables and views used by our end users and applications.
 
 We use staging files to prepare source data for further transformation needs. This model should always be based on the source data table to ensure that we are using non-transformed data as a starting layer. Simple column transformations are performed on this layer, such as aliasing, casting, extracting JSON values, etc.
 
@@ -67,7 +84,7 @@ We use staging files to prepare source data for further transformation needs. Th
     {{
       config(
         materialized = 'view',
-        schema = '[source]',
+        schema = '[schema]',
         tags = ['']
       )
     }}
@@ -82,7 +99,7 @@ We use staging files to prepare source data for further transformation needs. Th
                 -- Timestamps
                 -- Semi-structured data
             from
-                {{ source([source], [entity]) }}
+                {{ source([schema], [entity]) }}
     where _fivetran_deleted = false
     -- note to check for deleted_at records and remove these as well
     )
@@ -95,19 +112,19 @@ We use staging files to prepare source data for further transformation needs. Th
 ### Recommendations
 
 <details>
-<summary> ✅ Store by source <code>transformation/staging/[source]</code> and name using <code>stg_[source]__[entity]s.sql</code> </summary><p></p>
+<summary> ✅ Store by source <code>transformation/staging/[schema]</code> and name using <code>stg_[schema]__[entity]s.sql</code> </summary><p></p>
 
 If we break things up by business too early, we risk having overlap as we see in the example of transaction tables:
   * We have two of the following PostgreSQL tables:
     * `public.transaction`,
     * `payments.Transaction`.
-  * If we use the naming convention above, we can make it unambiguous which one is which. A better standard is to pass the source into the file name:
+  * If we use the naming convention above, we can make it unambiguous which one is which. A better standard is to pass the source schema into the file name:
     * `stg_deel_public__transaction`,
     * `stg_deel_payments__transaction`.
 
  Use the `deel_` **prefix** for PostreSQL tables to be future-proof. However, for sources that DON’T exist in PostreSQL, we **postfix** the name with `_deel`. 
   * This standard has two benefits:
-    * First, this disambiguates cases when the source name would coincide with one of our PostgreSQL schemas. 
+    * First, this disambiguates cases when the schema name would coincide with one of our PostgreSQL schemas. 
       * For example, let’s say in the future we introduce a schema into PostgreSQL called `jira`. We already have a `jira` source, so with the above, we have a way to differentiate them:
         * `deel.jira.[entity]` will have a model called: `stg_deel_jira__[entity]`, while
         * `[entity]` from `jira` source will have a model: `stg_jira_deel__[entity]`. 
@@ -126,6 +143,7 @@ If we break things up by business too early, we risk having overlap as we see in
   * Type casting
   * Basic computations (e.g. cents to dollars)
   * Categorizing (using conditional logic to group values into buckets or booleans)
+* If you need to perform a JOIN in order to stage a dataset, see below for details on [Base]((../documents/project_and_model_structure.md#base)) files
 </details>
 
 <details>
@@ -139,7 +157,7 @@ If we break things up by business too early, we risk having overlap as we see in
 <summary> ✅ Document fields and set up model testing </summary><p></p>
 
 * Staging files should have a dedicated `[model_name].yml` file.
-* We should document all fields from the staging file in a single `_[source]_docs.md` file.
+* We should document all fields from the staging file in a single `_[schema]_docs.md` file.
 * The staging layer is the best layer to test simple data validation against our source data.
 </details>
 
@@ -151,7 +169,7 @@ If we break things up by business too early, we risk having overlap as we see in
 </details>
 
 ## [Intermediate](https://docs.getdbt.com/guides/best-practices/how-we-structure/3-intermediate)
-> “In the process of building our data products, we'll create intermediate tables that sit between the staging layer and the mart layer. These tables will contain data that has been transformed and aggregated from the raw data in the staging layer, but is not yet in its final form for consumption in the mart layer. The intermediate tables serve specific purposes and are designed to support the creation of the final tables and views in the mart layer that will be used by end users and applications.”
+> In the process of building our data products, we'll create intermediate tables that sit between the staging layer and the mart layer. These tables will contain data that has been transformed and aggregated from the raw data in the staging layer, but is not yet in its final form for consumption in the mart layer. The intermediate tables serve specific purposes and are designed to support the creation of the final tables and views in the mart layer that will be used by end users and applications.
 
 We utilize intermediate files as a layer between our staging files, and our final data marts. This is where we perform heavy transformation and isolate complex transformations.
 
@@ -179,7 +197,7 @@ We utilize intermediate files as a layer between our staging files, and our fina
         -- Timestamps
         -- Semi-structured data
     from
-        {{ ref('stg_[source]__[entity]s') }}
+        {{ ref('stg_[schema]__[entity]s') }}
 </pre>
 </details>
 
@@ -187,7 +205,7 @@ We utilize intermediate files as a layer between our staging files, and our fina
 ### Recommendations
 
 <details>
-<summary> ✅ Store by business need, <code>transformation/intermediate/[business]</code> </summary><p></p>
+<summary> ✅ Store by business need, <code>transformation/intermediate/[domain]</code> </summary><p></p>
 
 * This layer is for shaping sources or multiple sources of data to provide a business driven solution. Grouping these by business provides organization based on functionality / purpose.
 </details>
@@ -219,7 +237,7 @@ We utilize intermediate files as a layer between our staging files, and our fina
 </details>
 
 ## [Marts](https://docs.getdbt.com/guides/best-practices/how-we-structure/4-marts)
-> “The mart layer is where we bring together the data from the staging and intermediate layers to create tables and views that represent specific entities or concepts at their unique level of granularity. We often refer to this as the entity layer or concept layer to emphasize that each mart is designed to capture a distinct unit of information or idea. The mart layer is the final layer in our data pipeline, where the data is fully processed and ready for consumption by end users and applications.”
+> The mart layer is where we bring together the data from the staging and intermediate layers to create tables and views that represent specific entities or concepts at their unique level of granularity. We often refer to this as the entity layer or concept layer to emphasize that each mart is designed to capture a distinct unit of information or idea. The mart layer is the final layer in our data pipeline, where the data is fully processed and ready for consumption by end users and applications.
 
 Data marts are the final layer for our infrastructure. This is where we store our joined/enriched data sets that are ready for consumption by the end user. We store these tables in analytics to be used for Looker Explores, as well as external teams that query the snowflake database.
 
@@ -304,8 +322,84 @@ Data marts are the final layer for our infrastructure. This is where we store ou
 * While this isn’t a hard rule, if you’re bringing together more than 4 or 5 concepts to create your mart, you may benefit from adding some intermediate models for added clarity.
 </details>
 
+
+## [Base](https://docs.getdbt.com/best-practices/how-we-structure/2-staging#staging-other-considerations)
+> Base models in dbt represent the foundational layer of transformed data. These models are typically derived from raw data sources and undergo initial cleaning, transformation, and structuring. Base models serve as the starting point for building more complex analytics models and are usually stored in the model's directory within your dbt project.
+
+Sometimes, in order to maintain a clean and DRY staging layer we do need to implement some joins or union two symmetrical sources to create a solid concept for our building blocks. In these cases, we recommend creating a sub-directory in the staging directory for the source system in question and building base models.
+
+<details>
+<summary>See Base Template</summary><p></p>
+<pre>
+
+    -- model_name.sql
+    
+    {{
+      config(
+        materialized = 'view',
+        schema = 'schema',
+        tags = ['']
+      )
+    }}
+    
+    with source_object as (
+        select *
+        from {{ source('[schema]', '[entity]') }}
+    ),
+    
+    deleted_object as (
+        select *
+        from {{ source('[schema]', '[entity]_deleted') }}
+    ),
+    
+    final as (
+        select o.*
+        from source_object as o
+            left join deleted_object as do
+                on do.id = do.id
+        where do.id is null -- filter out deletes from data
+    )
+    
+    select *
+    from final
+</pre>
+</details>
+
+### Recommendations
+
+<details>
+<summary> ✅ Store by source <code>transformation/staging/base/[schema]</code> and name using <code>base_[schema]__[entity]s.sql</code></summary><p></p>
+
+* Base files are very similar to staging files in that we store them by source schema.
+* Similar to staging files, we should also include the schema name in the model name. 
+  * See [Staging]((../documents/project_and_model_structure.md#staging)) section for more context about benefits to this convention
+</details>
+
+<details>
+<summary> ✅ Joining in separate delete tables </summary><p></p>
+
+* Sometimes a source system might store deletes in a separate table. Typically we’ll want to make sure we can mark or filter out deleted records for all our models, so we’ll need to join these delete records and filter/label as needed. 
+  * We can utilize the base layer to do this join and filtering, to then stage the processed/clean dataset.
+</details>
+
+<details>
+<summary> ✅ Unioning disparate but symmetrical sources </summary><p></p>
+
+* In some cases, we might have perfectly identical sources, but all loaded into separate schemas in the DB. In this case, it’s easier to maintain staging transformations if all of our sources are unioned together. 
+  * In this case, we’d want to handle the unioning in a base model before we carry on with our usual staging model transformations on the (now complete) set — you can dig into more detail on this use case [here](https://discourse.getdbt.com/t/unioning-identically-structured-data-sources/921).
+</details>
+
+<details>
+<summary> ❌ Joining entities for business analytics </summary><p></p>
+
+* The base layer is not for bringing together different data objects for business analytics. 
+  * If we have a use case for bringing together different source objects, this likely qualifies for an intermediate model.
+* The base layer is meant to be before the staging layer, and should only be utilized for cleaning and preparing a source dataset.
+</details>
+
+
 ## [Snapshots](https://docs.getdbt.com/docs/build/snapshots)
-> “Analysts often need to "look back in time" at previous data states in their mutable tables. While some source data systems are built in a way that makes accessing historical data possible, this is not always the case. dbt provides a mechanism, snapshots, which records changes to a mutable table over time.”
+> Analysts often need to "look back in time" at previous data states in their mutable tables. While some source data systems are built in a way that makes accessing historical data possible, this is not always the case. dbt provides a mechanism, snapshots, which records changes to a mutable table over time.
 
 We use snapshots to record the historical logs of our data sources and transformed models. Sources with slowly-changing dimensions are good candidates for the snapshotting functionality. Snapshots should be treated almost as a data source (as it’s the log of the raw data).
 
@@ -336,7 +430,7 @@ We use snapshots to record the historical logs of our data sources and transform
 ### Recommendations
 
 <details>
-<summary> ✅ Store and name snapshots by source, <code>[source]__[table]_snapshot</code></summary><p></p>
+<summary> ✅ Store and name snapshots by source, <code>[schema]__[table]_snapshot</code></summary><p></p>
 
 * The double underscore is there to disambiguate the name of the table from its source. 
 * Use the `deel_` prefix for PostreSQL tables to be future-proof. In addition, for sources that DON’T exist in PostreSQL, we postfix the name with `_deel`. 
@@ -361,6 +455,22 @@ We, at times, need to snapshot our Snowflake data models for external integratio
 </details>
 
 <details>
+
+<summary> ✅ Specify a snapshot strategy </summary><p></p>
+
+A snapshot strategy defines the process to tracking record changes.
+
+* It is a recommended best practice to utilize the `timestamp` strategy
+  * The `timestamp` strategy uses an `updated_at` field to determine if a row has changed. If the configured `updated_at` column for a row is more recent than the last time the snapshot ran, then dbt will invalidate the old record and record the new one.
+* ✏️ Please note, at Deel we at times do not have a timestamp field that is updated on all DB changes. Any Non ORM DB updates will likely NOT trigger an update on the `updated_at` column for a given table.
+  * For this reason, we tend to utilize `strategy = 'check'`.
+    * The `check` strategy is useful for tables which do not have a reliable `updated_at` column. This strategy works by comparing a list of columns (or ALL) between their current and historical values. If any of these columns have changed, then dbt will invalidate the old record and record the new one.
+      * IF you have a set number of slowly changing dimensions, you can utilize a list of columns for the `check_cols = ['name', 'email']`
+      * If you need to run a check across all columns, you can utilize `check_cols = 'all'`
+</details>
+
+<details>
+
 <summary> ❌ Don’t use joins within snapshots </summary><p></p>
 
 * Snapshots should be kept separate and have a 1-to-1 relationship with the data sources, as we should treat them sort of as a data source.

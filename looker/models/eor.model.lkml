@@ -28,7 +28,6 @@ access_grant: can_access_pii_data {
   allowed_values: [ "yes" ]
 }
 
-
 ################
 #---EXPLORES---#
 ################
@@ -250,11 +249,6 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${contract_hourly_report.invoice_id} = ${contract_invoice.invoice_id} ;;
   }
-  join: derived_active_nondeel_country_count {
-    type: left_outer
-    sql_on: ${eor_contracts_base.employment_country} = ${derived_active_nondeel_country_count.employment_country} ;;
-    relationship: many_to_one
-  }
   join: employee_bank_info {
     from: dim_employee_bank_info
     type: left_outer
@@ -439,12 +433,6 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${eor_employee_onboarding_escalations.resolution_event_id} = ${eor_employee_onboarding_logs.unique_key} ;;
   }
-  join: eor_onboarding_obstacle_flags {
-    from: eor_onboarding_obstacle_flags
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_onboarding_obstacle_flags.eor_contract_id} ;;
-  }
   join: organization_country {
     from: dim_country
     type: left_outer
@@ -560,20 +548,6 @@ explore: eor_contracts {
     sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
 
-}
-
-explore: eors {
-  from: dim_eors
-  view_name: eors
-
-  join: payroll_settings_and_schedules {
-    view_label: "EOR Payroll settings and schedules"
-    from: payroll_settings_and_schedules
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${payroll_settings_and_schedules.payroll_legal_entity_id} = ${eors.legal_entity_id}
-            and  ${payroll_settings_and_schedules.icp_id} = ${eors.icp_id} ;;
-  }
 }
 
 explore: eor_payslip_approvals {

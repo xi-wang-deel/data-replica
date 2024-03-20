@@ -44,6 +44,7 @@ with final as (
         -- Booleans
         is_hourly,
         --Date
+        shift_created_at,
         shift_approval_due_date,
         cycle_start_date,
         cycle_end_date,
@@ -59,5 +60,3 @@ with final as (
 
 select *
 from final
-
-

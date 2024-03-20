@@ -4476,25 +4476,25 @@ view: dim_eor_contracts {
     type: string
     group_label: "Tax reduction"
     description: "Status of the client for the tax reduction."
-    sql: ${TABLE}."tax_reduction_application_status" ;;
+    sql: ${TABLE}."TAX_REDUCTION_APPLICATION_STATUS" ;;
   }
   dimension: tax_reduction_client_status {
     type: string
     group_label: "Tax reduction"
     description: "Status of the application for the tax reduction."
-    sql: ${TABLE}."tax_reduction_client_status" ;;
+    sql: ${TABLE}."TAX_REDUCTION_CLIENT_STATUS" ;;
   }
   dimension: tax_reduction_employee_status {
     type: string
     group_label: "Tax reduction"
     description: "Status of the employee for the tax reductionm."
-    sql: ${TABLE}."tax_reduction_employee_status" ;;
+    sql: ${TABLE}."TAX_REDUCTION_EMPLOYEE_STATUS" ;;
   }
   dimension: tax_reduction_id {
     type: string
     group_label: "Tax reduction"
     description: "Id of the tax reduction."
-    sql: ${TABLE}."tax_reduction_id" ;;
+    sql: ${TABLE}."TAX_REDUCTION_ID" ;;
   }
 #}
 
