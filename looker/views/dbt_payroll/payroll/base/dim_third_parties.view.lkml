@@ -146,6 +146,62 @@ view: dim_third_parties {
     description: "Bank SWIFT BIC code"
   }
 
+  dimension: address_line_1 {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.address_line_1 ;;
+    description: "First address line of entity the method belongs to"
+  }
+
+  dimension: address_line_2 {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.address_line_2 ;;
+    description: "Second address line of entity the method belongs to"
+  }
+
+  dimension: city {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.city ;;
+    description: "City of entity the method belongs to"
+  }
+
+  dimension: country_code {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.country_code ;;
+    description: "Country code of lead. It is registered as alpha2 country code."
+  }
+
+  dimension: full_name {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.full_name ;;
+    description: "Full name of entity the method belongs to"
+  }
+
+  dimension: original_name {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.original_name ;;
+    description: "Original name of entity the method belongs to"
+  }
+
+  dimension: postal_code {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.postal_code ;;
+    description: "Postal code of entity the method belongs to"
+  }
+
+  dimension: province_state {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.province_state ;;
+    description: "Province state of entity the method belongs to"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
