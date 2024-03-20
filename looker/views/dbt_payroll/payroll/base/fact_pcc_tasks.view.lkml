@@ -405,12 +405,21 @@ view: fact_pcc_tasks {
     description: "Last timestamp the task was completed at"
   }
 
+  measure: count_total_overdue_tasks {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key};;
+    description: "Count of total overdue tasks, regardless of task type"
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
+    filters: [days_till_task_completion: "<0"]
+  }
+
   measure: count_overdue_publish_payroll_package {
     hidden: no
     type: count_distinct
     sql: ${unique_key};;
     description: "Count of overdue publish payroll packages"
-    drill_fields: [detail*]
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
     filters: [task_template_id: "19", days_till_task_completion: "<0"]
   }
 
@@ -435,7 +444,7 @@ view: fact_pcc_tasks {
     type: count_distinct
     sql: ${unique_key};;
     description: "Count of overdue upload payslips"
-    drill_fields: [detail*]
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
     filters: [task_template_id: "12", days_till_task_completion: "<0"]
   }
 
@@ -460,7 +469,7 @@ view: fact_pcc_tasks {
     type: count_distinct
     sql: ${unique_key};;
     description: "Count of overdue payout package approval"
-    drill_fields: [detail*]
+    drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
     filters: [task_template_id: "31", days_till_task_completion: "<0"]
   }
 
