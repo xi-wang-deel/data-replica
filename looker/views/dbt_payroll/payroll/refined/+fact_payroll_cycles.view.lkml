@@ -356,4 +356,68 @@ view: +fact_payroll_cycles {
     sql: ${days_between_expected_to_submitted} ;;
   }
 
+#########################
+#--- Payroll and Payment Milestones ---#
+#########################
+
+  measure: count_entity_payroll_milestone_due_today {
+    label: "# entities with payroll milestone due today"
+    type: count_distinct
+    group_label: "Metrics for milestones"
+    value_format_name: decimal_0
+    description: "Number of entities with at least one payroll milestone due today"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_payroll_milestone_due_today: "Yes"]
+  }
+
+  measure: count_entity_payroll_milestone_overdue {
+    label: "# entities with payroll milestone overdue"
+    type: count_distinct
+    group_label: "Metrics for milestones"
+    value_format_name: decimal_0
+    description: "Number of entities with at least one payroll milestone overdue"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_payroll_milestone_overdue: "Yes"]
+  }
+
+  measure: count_entity_payment_milestone_due_today {
+    label: "# entities with payment milestone due today"
+    type: count_distinct
+    group_label: "Metrics for milestones"
+    value_format_name: decimal_0
+    description: "Number of entities with at least one payment milestone due today"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_payment_milestone_due_today: "Yes"]
+  }
+
+  measure: count_entity_payment_milestone_overdue {
+    label: "# entities with payment milestone overdue"
+    type: count_distinct
+    group_label: "Metrics for milestones"
+    value_format_name: decimal_0
+    description: "Number of entities with at least one payment milestone overdue"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_payment_milestone_overdue: "Yes"]
+  }
+
+  measure: count_entity_milestone_due_today {
+    label: "# entities with milestone due today"
+    type: count_distinct
+    group_label: "Metrics for milestones"
+    value_format_name: decimal_0
+    description: "Number of entities with at least one payroll or one payment milestone due today"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_milestone_due_today: "Yes"]
+  }
+
+  measure: count_entity_milestone_overdue {
+    label: "# entities with milestone overdue"
+    type: count_distinct
+    group_label: "Metrics for milestones"
+    value_format_name: decimal_0
+    description: "Number of entities with at least one payroll or one payment milestone overdue"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_milestone_overdue: "Yes"]
+  }
+
 }

@@ -801,7 +801,6 @@ view: dim_organization {
 
   #}
 
-
 #}
 
 ##################
@@ -2003,8 +2002,27 @@ view: dim_organization {
 
 #}
 
+  ##################
+  #----Payroll and Payment Milestones----#
+  #{
 
+  measure: count_gp_entities_milestone_due_today {
+    group_label: "Payroll Cycle Milestones"
+    description: "Number of GP entities with a payroll or payment milestones due today"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_gp_entities_milestone_due_today ;;
+  }
 
+  measure: count_gp_entities_milestone_overdue {
+    group_label: "Payroll Cycle Milestones"
+    description: "Number of GP entities with a payroll or payment milestones overdue"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_gp_entities_milestone_overdue ;;
+  }
+
+  #}
 
 
 }
