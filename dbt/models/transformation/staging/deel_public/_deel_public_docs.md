@@ -8175,3 +8175,63 @@ When did client signed the contract
 {% docs deel_public_shield_contracts__client_signature_audit %}
 Json with signature info
 {% enddocs %}
+
+# stg_deel_public__cost_centers
+
+{% docs stg_deel_public__cost_centers__client_legal_entity_id %}
+Legal entity id of the client
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__cost_centers_id %}
+Id of cost centers
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__name %}
+Name of the cost centers
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__number %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__created_at %}
+Cost centers created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__updated_at %}
+Cost centers updated at timestamp
+{% enddocs %}
+
+# stg_deel_public__g2n_report_items_variance_reasons
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__g2n_report_item_variance_reason_id %}
+Id of the variance reason
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__active %}
+Boolean field indicates whether the variance reason is active
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__country %}
+Country code
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__default_note %}
+Variance reason's default note
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__requires_custom_note %}
+Variance reason's custom note
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__title %}
+Title of the variance reason
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__created_at %}
+Variance reason's created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__updated_at %}
+Variance reason's updated at timestamp
+{% enddocs %}
