@@ -411,7 +411,7 @@ view: fact_pcc_tasks {
     sql: ${unique_key};;
     description: "Count of total overdue tasks, regardless of task type"
     drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
-    filters: [days_till_task_completion: "<0"]
+    filters: [days_till_task_completion: "<0", task_state: "-done, -not_applicable, -disabled"]
   }
 
   measure: count_overdue_publish_payroll_package {
@@ -420,7 +420,7 @@ view: fact_pcc_tasks {
     sql: ${unique_key};;
     description: "Count of overdue publish payroll packages"
     drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
-    filters: [task_template_id: "19", days_till_task_completion: "<0"]
+    filters: [task_template_id: "19", days_till_task_completion: "<0", task_state: "-done, -not_applicable, -disabled"]
   }
 
   measure: count_publish_payroll_package {
@@ -445,7 +445,7 @@ view: fact_pcc_tasks {
     sql: ${unique_key};;
     description: "Count of overdue upload payslips"
     drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
-    filters: [task_template_id: "12", days_till_task_completion: "<0"]
+    filters: [task_template_id: "12", days_till_task_completion: "<0", task_state: "-done, -not_applicable, -disabled"]
   }
 
   measure: count_upload_payslip {
@@ -470,7 +470,7 @@ view: fact_pcc_tasks {
     sql: ${unique_key};;
     description: "Count of overdue payout package approval"
     drill_fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name, task_name, task_type, fact_payroll_cycles.experience_type, days_till_task_completion, task_state]
-    filters: [task_template_id: "31", days_till_task_completion: "<0"]
+    filters: [task_template_id: "31", days_till_task_completion: "<0", task_state: "-done, -not_applicable, -disabled"]
   }
 
   measure: count_payout_package_approval {
