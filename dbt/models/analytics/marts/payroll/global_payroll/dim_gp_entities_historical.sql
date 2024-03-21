@@ -130,6 +130,20 @@ funding_request_g2n_feature as (
     group by legal_entity_id
 ),
 
+most_recent_approved_cycle_by_entity as (
+    select
+        payroll_legal_entity_id,
+        max(cycle_start_date) as most_recent_approved_cycle_start_date,
+        max(cycle_end_date) as most_recent_approved_cycle_end_date
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where
+        --removes current month and future cycles
+        cycle_start_date < date_trunc(month, current_date())
+        and experience_type = 'GP'
+        and first_payroll_approved_at is not null
+    group by payroll_legal_entity_id
+),
+
 final as (
     select
         -- IDs
@@ -198,6 +212,34 @@ final as (
         fpce.first_parallel_payroll_cycle_completed_at,
         fpce.first_parallel_payroll_submitted_at,
         fpce.first_parallel_payroll_approved_at,
+        case
+            when mrc.most_recent_approved_cycle_start_date is null then null
+            when
+                --entity run at least one approved regular cycle (already onboarded) before the previous complete month 
+                frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '1 months'
+                --entity run the last approved cycle in the month immediately before the previous complete month
+                and date_trunc(month, mrc.most_recent_approved_cycle_start_date) = date_trunc(month, current_date()) - interval '2 months'
+                --entity has no approved cycle run in the previous complete month
+                and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '1 months'
+                then true
+            else false
+        end as is_gp_soft_churn,
+        case
+            when is_gp_soft_churn then mrc.most_recent_approved_cycle_end_date
+        end as gp_soft_churn_date,
+        case
+            when mrc.most_recent_approved_cycle_start_date is null then null
+            when
+                --entity run at least one approved regular cycle (already onboarded) before the previous 2 complete month
+                frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '2 months'
+                --entity has no approved cycle run in the previous 2 complete month
+                and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '2 months'
+                then true
+            else false
+        end as is_gp_hard_churn,
+        case
+            when is_gp_hard_churn then mrc.most_recent_approved_cycle_end_date
+        end as gp_hard_churn_date,
 
         fr.funding_request_g2n_feature_enabled_at,
 
@@ -233,6 +275,8 @@ final as (
             on settings.payroll_legal_entity_id = fr.legal_entity_id
         left join icp
             on settings.icp_id = icp.icp_id
+        left join most_recent_approved_cycle_by_entity as mrc
+            on settings.payroll_legal_entity_id = mrc.payroll_legal_entity_id
 )
 
 select * exclude row_num
