@@ -116,6 +116,14 @@ customer_deliverables as (
     group by legal_entity_id
 ),
 
+cost_centers as (
+    select
+        client_legal_entity_id,
+        count(distinct cost_centers_id) as count_cost_centers
+    from {{ ref('stg_deel_public__cost_centers') }}
+    group by client_legal_entity_id
+),
+
 gp_pricing as (
     select distinct legal_entity_id
     from {{ ref('int_gp_pricing') }}
@@ -182,6 +190,7 @@ final as (
         coalesce(chart_accounts.number_chart_account, 0) as number_chart_account,
         cd.count_customer_deliverables,
         coalesce(active_contracts.count_active_gp_contracts, 0) as count_active_gp_contracts,
+        coalesce(cc.count_cost_centers, 0) as count_cost_centers,
 
         -- Timestamps
         entities.gp_employee_app_access_allowed_at,
@@ -277,6 +286,8 @@ final as (
             on settings.icp_id = icp.icp_id
         left join most_recent_approved_cycle_by_entity as mrc
             on settings.payroll_legal_entity_id = mrc.payroll_legal_entity_id
+        left join cost_centers as cc
+            on settings.payroll_legal_entity_id = cc.client_legal_entity_id
 )
 
 select * exclude row_num
