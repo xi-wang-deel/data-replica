@@ -42,7 +42,7 @@ onboarding_cancellation_milestone as ( -- CS uses milestones to captures success
         activity_date as onboarding_cancelled_activity_date
     from {{ ref('stg_gainsight_deel__activity_timeline') }}
     where milestone_type_name = 'Onboarding Cancelled'
-    qualify row_number() over (partition by gs_company_id, context_id order by activity_date desc nulls last) = 1 -- utilize a qualify as this change of status can happen multiple times per success plan
+    qualify row_number() over (partition by gs_company_id, context_id order by created_at desc nulls last) = 1 -- utilize a qualify as this change of status can happen multiple times per success plan
 ),
 
 call_to_action_latest as ( -- for each success plan get the latest non completed call to action i.e. objective

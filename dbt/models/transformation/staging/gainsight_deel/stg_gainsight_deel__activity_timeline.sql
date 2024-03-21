@@ -63,7 +63,9 @@ with final as (
         _fivetran_synced
 
     from {{ source('gainsight_customer_success', 'activity_timeline') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and gs_company_id != '1P022G65EFIZJOUFBY3V3PCDAEXHOYI8ZEZ9' -- todo: temp removal due to duplication, 2 companies with matching org_ids
 )
 
 select *
