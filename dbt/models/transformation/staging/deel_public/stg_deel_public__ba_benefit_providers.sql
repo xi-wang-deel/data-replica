@@ -24,6 +24,7 @@ with final as (
         eligibility_rule,
         eligibility_value,
         -- Booleans
+        coalesce(administered_by_deel, false) as is_administered_by_deel,
         -- Dates
         -- Timestamps
         created_at,

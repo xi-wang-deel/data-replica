@@ -79,8 +79,9 @@ ba_benefit_providers as (
         -- Numerics
         p.billing_period_rule,
         p.eligibility_rule,
-        p.eligibility_value
+        p.eligibility_value,
         -- Booleans
+        p.is_administered_by_deel
         -- Dates
         -- Timestamps
         -- Semi-structured data
@@ -177,6 +178,7 @@ final as (
             client_selected_provider.benefit_type
         ) as benefit_type,
         client_selected_provider.benefit_provider_name as client_selected_provider_name,
+        client_selected_provider.is_administered_by_deel as is_client_selected_provider_administered_by_deel,
         client_selected_provider.country as provider_country,
         client_selected_provider.billing_period_rule as client_selected_provider_billing_period_rule,
         client_selected_provider.eligibility_rule as client_selected_provider_eligibility_rule,
@@ -197,6 +199,7 @@ final as (
             employee_selected_provider.benefit_type
         ) as employee_selected_benefit_type,
         employee_selected_provider.benefit_provider_name as employee_selected_provider_name,
+        employee_selected_provider.is_administered_by_deel as is_employee_selected_provider_administered_by_deel,
         employee_selected_provider_plan.name as employee_selected_plan_name,
         employee_selected_provider_plan.policy_number as employee_selected_plan_policy_number,
         employee_selected_provider_plan.description as employee_selected_plan_description,

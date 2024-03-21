@@ -47,3 +47,7 @@ models:
       - name: eligibility_value
         description: |
           {{ doc("stg_deel_public__ba_benefit_providers__eligibility_value") }}
+
+      - name: is_administered_by_deel
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__is_administered_by_deel") }}

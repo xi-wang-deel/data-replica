@@ -3736,6 +3736,10 @@ The eligibility rule for the benefit plan, determining when an employee becomes 
 The value of the eligibility rule. For example, if the eligibility rule is NUMBER_OF_DAYS, the value is the number of days an employee must be employed to be eligible for benefits
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_benefit_providers__is_administered_by_deel %}
+Flag indicates if provider is administered by Deel in BanAdmin.
+{% enddocs %}
+
 # stg_deel_public__ba_benefit_provider_plans
 
 {% docs  stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id %}

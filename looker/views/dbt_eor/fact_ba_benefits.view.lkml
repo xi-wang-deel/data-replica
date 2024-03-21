@@ -270,6 +270,16 @@ view: fact_ba_benefits {
     type: string
     sql: ${TABLE}."STATUS" ;;
   }
+  dimension: is_client_selected_provider_administered_by_deel {
+    type: yesno
+    sql: ${TABLE}.is_client_selected_provider_administered_by_deel ;;
+    description: "Flag indicates if provider is administered by Deel in BanAdmin."
+  }
+  dimension: is_employee_selected_provider_administered_by_deel {
+    type: yesno
+    sql: ${TABLE}.is_employee_selected_provider_administered_by_deel ;;
+    description: "Flag indicates if provider is administered by Deel in BanAdmin."
+  }
   dimension_group: updated {
     hidden: yes
     type: time

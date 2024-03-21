@@ -445,6 +445,12 @@ view: fact_ba_change_report {
     sql: ${TABLE}.updated_at ;;
   }
 
+  dimension: is_employee_selected_provider_administered_by_deel {
+    type: yesno
+    sql: ${TABLE}.is_employee_selected_provider_administered_by_deel ;;
+    description: "Flag indicates if provider is administered by Deel in BanAdmin."
+  }
+
 #}
 
 ##################
