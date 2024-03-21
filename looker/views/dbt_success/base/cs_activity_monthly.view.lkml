@@ -354,15 +354,43 @@ view: cs_activity_monthly {
     }
   }
 
+  dimension: contracts_active_total {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_active_total ;;
+    description: "The sum of all contracts that are active in a given month"
+  }
+
+  dimension: contracts_active_eor {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_active_eor ;;
+    description: "The sum of all eor contracts that are active in a given month"
+  }
+
+  dimension: contracts_active_ic {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_active_ic ;;
+    description: "The sum of all ic contracts that are active in a given month"
+  }
+
+  dimension: contracts_active_shielded {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_active_shielded ;;
+    description: "The sum of all shielded ic-contracts that are active in a given month"
+  }
+
   dimension: terminations_addressable_executed {
-    group_label: "Terminations Dimensions"
+    group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.terminations_addressable_executed ;;
     description: ""
   }
 
   dimension: terminations_executed {
-    group_label: "Terminations Dimensions"
+    group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.terminations_executed ;;
     description: "The total number of terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment. See hover for detailed view."
@@ -451,7 +479,7 @@ view: cs_activity_monthly {
   }
 
   dimension: mrr_expected {
-    group_label: "Retention Dimensions"
+    group_label: "Revenue & Retention Dimensions"
     type: number
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}.mrr_expected ;;
@@ -466,7 +494,7 @@ view: cs_activity_monthly {
   }
 
   dimension: mrr_growth {
-    group_label: "Retention Dimensions"
+    group_label: "Revenue & Retention Dimensions"
     type: number
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}.mrr_growth ;;
@@ -480,7 +508,7 @@ view: cs_activity_monthly {
   }
 
   dimension: mrr_contraction {
-    group_label: "Retention Dimensions"
+    group_label: "Revenue & Retention Dimensions"
     type: number
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}.mrr_contraction ;;
@@ -494,8 +522,80 @@ view: cs_activity_monthly {
     }
   }
 
+  dimension: arr_in_usd {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.arr_in_usd ;;
+    description: ""
+  }
+
+  dimension: mrr_upsell {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_upsell ;;
+    description: ""
+  }
+
+  dimension: mrr_price_up {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_price_up ;;
+    description: ""
+  }
+
+  dimension: mrr_price_down {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_price_down ;;
+    description: ""
+  }
+
+  dimension: mrr_flat {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_flat ;;
+    description: ""
+  }
+
+  dimension: mrr_at_risk {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_at_risk ;;
+    description: ""
+  }
+
+  dimension: mrr_no_payment {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_no_payment ;;
+    description: ""
+  }
+
+  dimension: mrr_realized {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_realized ;;
+    description: ""
+  }
+
+  dimension: mrr_churned {
+    group_label: "Revenue & Retention Dimensions"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${TABLE}.mrr_churned ;;
+    description: ""
+  }
+
   dimension: orgs_churned {
-    group_label: "Retention Dimensions"
+    group_label: "Logo & Retention Dimensions"
     type: number
     sql: ${TABLE}.orgs_churned ;;
     description: "The count of logos was lost due to cancellations during the month that the CSM was assigned to the account. This is only reported for CSM assignments. See hover for detailed view."
@@ -508,20 +608,20 @@ view: cs_activity_monthly {
     }
   }
 
-  dimension: mrr_churned {
-    group_label: "Retention Dimensions"
+  dimension: orgs_expected {
+    group_label: "Logo & Retention Dimensions"
     type: number
-    value_format_name: currency_value_format_2dec
-    sql: ${TABLE}.mrr_churned ;;
-    description: "The sum of MRR was lost due to cancellations (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. This is only reported for CSM assignments. See hover for detailed view."
-    link: {
-      label: "View Retention Details"
-      url: "https://deel.cloud.looker.com/looks/6244?
-      &f[churn_and_retention.organization_id]={{ cs_activity_monthly.organization_id._value }}
-      &f[churn_and_retention.analysed_month_month]={{ cs_activity_monthly.date_month._value }}
-      "
-    }
+    sql: ${TABLE}.orgs_expected ;;
+    description: ""
   }
+
+  dimension: orgs_retained {
+    group_label: "Logo & Retention Dimensions"
+    type: number
+    sql: ${TABLE}.orgs_retained ;;
+    description: ""
+  }
+
 
 #}
 
