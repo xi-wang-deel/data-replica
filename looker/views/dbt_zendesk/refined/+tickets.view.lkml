@@ -830,6 +830,14 @@ view: +tickets {
     description: "Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved"
   }
 
+  dimension: are_hours_to_solve_excluding_pending_and_partial_inbetween_solved_less_24 {
+    label: "Is TPT solved within 24hs ?"
+    type: yesno
+    sql: ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} <= 24;;
+    group_label: "Processing times"
+    description: "Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved are less than 24hs"
+  }
+
 
   ######## Calculation for CSM Inboxes
 
@@ -2418,6 +2426,25 @@ view: +tickets {
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
     description: "90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
+  }
+
+  measure: count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
+    type: count
+    label: "Count TPT solved within 24hs"
+    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    filters: [is_solved: "Yes", are_hours_to_solve_excluding_pending_and_partial_inbetween_solved_less_24: "Yes"]
+    drill_fields: [response_detail*]
+    description: "Count tickets in 'solved' status that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
+  }
+
+  measure: pct_tpt_solved_within_24hs {
+    label: "% TPT solved within 24hs"
+    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved}/nullif(${count_solved_tickets},0) * 100 ;;
+    drill_fields: [response_detail*]
+    description: "Percentage of tickets that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
   }
 
   measure: my_avg_days_to_solve {

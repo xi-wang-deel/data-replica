@@ -32,6 +32,7 @@ view: fact_jira_issue_links {
 
   dimension: issue_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}.issue_id ;;
     description: "Is the Database Unique Identifier for each JIRA Issue."
   }
