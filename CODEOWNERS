@@ -74,3 +74,7 @@
 # Github and Analytics Engineering Standards
 /standards/analytics_engineering/ @trevor-pahigian-deel @elijah-evans-deel
 /standards/github/ @trevor-pahigian-deel @elijah-evans-deel
+
+# dim_contracts and int_contracts model changes require AE Contracts group approval
+/dbt/models/transformation/dbt_contracts/int_contracts.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
+/dbt/models/transformation/base/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
