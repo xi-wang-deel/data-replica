@@ -98,6 +98,32 @@ macros:
 ```
 </details>
 
+### Seed Documentation
+
+We store seeds within the `dbt/data` directory and document them in `_schema.yml` and `_docs.md`.
+
+<details>
+<summary>Example</summary>
+
+```
+version: 2
+
+seeds:
+  - name: country_codes
+    description: A mapping of two letter country codes to country names.
+    columns:
+      - name: country_code
+        description: |
+          {{ doc("country_codes__country_code") }}
+        tests:
+          - unique
+          - not_null
+      - name: country_name
+        description: |
+          {{ doc("country_codes__country_name") }}
+```
+</details>
+
 ## Testing
 
 Basic assumptions should be tested as early as the staging files. Where the data can only have a certain set of values, have tests deployed for that. Tests should raise an error, or warning, if we receive unexpected values.

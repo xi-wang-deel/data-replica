@@ -398,6 +398,8 @@ Sometimes, in order to maintain a clean and DRY staging layer we do need to impl
 </details>
 
 
+# The Rest of The Project
+
 ## [Snapshots](https://docs.getdbt.com/docs/build/snapshots)
 > Analysts often need to "look back in time" at previous data states in their mutable tables. While some source data systems are built in a way that makes accessing historical data possible, this is not always the case. dbt provides a mechanism, snapshots, which records changes to a mutable table over time.
 
@@ -430,7 +432,7 @@ We use snapshots to record the historical logs of our data sources and transform
 ### Recommendations
 
 <details>
-<summary> ✅ Store and name snapshots by source, <code>[schema]__[table]_snapshot</code></summary><p></p>
+<summary> ✅ Store them by schema <code>snapshots/[schema]</code> and name using <code>[schema]__[table]_snapshot</code>. Leave the file name as <code>[table].sql</code></summary><p></p>
 
 * The double underscore is there to disambiguate the name of the table from its source. 
 * Use the `deel_` prefix for PostreSQL tables to be future-proof. In addition, for sources that DON’T exist in PostreSQL, we postfix the name with `_deel`. 
@@ -475,4 +477,29 @@ A snapshot strategy defines the process to tracking record changes.
 
 * Snapshots should be kept separate and have a 1-to-1 relationship with the data sources, as we should treat them sort of as a data source.
 * Joins in a snapshot would mean that we are bringing in new data sources or making transformations to the snapshotted data (both might result in data loss).
+</details>
+
+## [Seeds](https://docs.getdbt.com/docs/build/seeds)
+Seeds are CSV files in the dbt project. They are best suited to static data which doesn't change often.
+
+### Recommendations
+
+<details>
+<summary> ✅ Store seeds in <code>data/</code> and name using <code>[table]s.csv</code>.</summary><p></p>
+
+Consider storing seeds in a sub-directory `data/[domain]/` if there are multiple seeds by area of concern.
+</details>
+
+<details>
+<summary> ✅ Use seeds for lookup tables. </summary><p></p>
+
+* The most common use case for seeds is loading lookup tables that are helpful for modeling but don’t exist in any source systems. For example, 
+  * List of mappings of country codes to country names 
+  * List of mappings of UTM parameters to marketing campaigns 
+  * List of test IDs to exclude
+</details>
+<details>
+<summary> ❌ Don’t use seeds for loading raw data.</summary><p></p>
+
+* Loading CSVs using seed is not performant for large files. If raw data exists in a system, we should be loading it with a proper EL pipeline. When in doubt, make sure to Slack `@data-platform`.
 </details>
