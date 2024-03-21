@@ -154,6 +154,11 @@ models:
         Dev Owner: Hansel Abraham Mendoza Garcia, Shield
         
         Captures both deposits and refunds for shield
+      
+        The logic largely consists of:
+          - connecting Shield MSA invoices with shielded contractor contract deposit invoices via MSA invoice hourly report data
+          - filtering based on combinations of the MSA and deposit invoice status (for manual refunds) and information we might have in 
+            the `public.shield_deposit_refunds` table (e.g. refunded on or off platform)
 
     columns:
       - name: contract_id
@@ -168,13 +173,13 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__invoice_id") }}
 
-      - name: amount
+      - name: invoice_amount
         description: |
-          {{ doc("int_shield_deposit_liabilities__amount") }}
+          {{ doc("int_shield_deposit_liabilities__invoice_amount") }}
 
-      - name: currency
+      - name: deposit_currency
         description: |
-          {{ doc("int_shield_deposit_liabilities__currency") }}
+          {{ doc("int_shield_deposit_liabilities__deposit_currency") }}
 
       - name: transaction_type
         description: |

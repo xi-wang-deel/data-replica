@@ -1332,13 +1332,13 @@ models:
         description: |
           {{ doc("deposit_liabilities__invoice_id") }}
 
-      - name: amount
+      - name: invoice_amount
         description: |
-          {{ doc("deposit_liabilities__amount") }}
+          {{ doc("deposit_liabilities__invoice_amount") }}
 
-      - name: currency
+      - name: deposit_currency
         description: |
-          {{ doc("deposit_liabilities__currency") }}
+          {{ doc("deposit_liabilities__deposit_currency") }}
 
       - name: transaction_type
         description: |
@@ -1366,32 +1366,40 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+          {{ doc("deposit_liabilities__organization_id") }}
 
       - name: legal_entity_id
         description: |
-          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+          {{ doc("deposit_liabilities__legal_entity_id") }}
 
       - name: organization_name
         description: |
-          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+          {{ doc("deposit_liabilities__organization_name") }}
 
       - name: legal_entity_name
         description: |
-          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+          {{ doc("deposit_liabilities__legal_entity_name") }}
 
       - name: payment_currency
         description: |
-          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+          {{ doc("deposit_liabilities__payment_currency") }}
 
       - name: payment_amount
         description: |
-          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+          {{ doc("deposit_liabilities__payment_amount") }}
 
       - name: invoice_amount_usd_todays_fx_rate
         description: |
-          {{ doc("int_shield_deposit_liabilities__invoice_amount_usd_todays_fx_rate") }}
+          {{ doc("deposit_liabilities__invoice_amount_usd_todays_fx_rate") }}
 
       - name: fx_rate
         description: |
-          {{ doc("int_shield_deposit_liabilities__fx_rate") }}
+          {{ doc("deposit_liabilities__fx_rate") }}
+
+      - name: contract_name
+        description: |
+          {{ doc("deposit_liabilities__contract_name") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("deposit_liabilities__contract_status") }}

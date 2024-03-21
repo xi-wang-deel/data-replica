@@ -24,119 +24,202 @@ invoices as (
         type,
         status,
         payment_amount,
-        payment_currency
+        payment_currency,
+        payment_processed_at
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
-shield_deposits as (
+contracts as (
     select
-        ci.contract_id,
-        ci.currency as deposit_currency,
-        ci.invoice_id,
+        contract_id,
+        contract_oid,
+        team_id,
+        contract_type
+    from {{ ref('stg_deel_public__contract') }}
+),
+
+hourly_reports as (
+    select
+        hourly_report_id,
+        invoice_id,
+        shield_source_invoice_id,
+        type
+    from {{ ref('stg_deel_public__hourly_report') }}
+),
+
+teams as (
+    select
+        team_id,
+        organization_id
+    from {{ ref('stg_deel_public__teams') }}
+),
+
+organizations as (
+    select
+        organization_id,
+        name
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
+legal_entities as (
+    select
+        legal_entity_id,
+        name
+    from {{ ref('stg_deel_public__legal_entities') }}
+),
+
+shield_deposits as (
+    -- since we are using MSA invoices as the base, there are cases where a shielded invoice is connected
+    -- to 1 or more MSA invoices (e.g. 1 MSA invoice cancelled and 1 MSA invoice paid, etc). Thus, we use
+    -- distinct shielded invoices
+    select distinct
+        shield_i.contract_id,
+        shield_i.currency as deposit_currency,
+        shield_i.invoice_id,
         'shield_deposits' as deposit_name,
         'deposit' as category,
-        ci.amount as invoice_amount,
-        ci.issued_at,
-        ci.paid_at as transacted_at,
-        c.contract_oid,
-        ci.payment_amount,
-        ci.payment_currency,
+        shield_i.amount as invoice_amount,
+        shield_i.issued_at,
+        shield_i.paid_at as transacted_at,
+        shield_c.contract_oid,
+        shield_i.payment_amount,
+        shield_i.payment_currency,
         le.legal_entity_id,
         le.name as legal_entity_name,
         teams.organization_id,
         o.name as organization_name
     from
-        invoices as ci
-        inner join invoices as pi
-            on ci.parent_invoice_id = pi.invoice_id
-        left join invoices as shield_msa_invoices
-            on pi.shield_msa_invoice_id = shield_msa_invoices.invoice_id
-        left join {{ ref('stg_deel_public__contract') }} as c
-            on ci.contract_id = c.contract_id
-        inner join {{ ref('stg_deel_public__teams') }} as teams
-            on c.team_id = teams.team_id
+        invoices as msa_i
+        inner join contracts as msa_c
+            on msa_i.contract_id = msa_c.contract_id
+        left join hourly_reports as msa_hr
+            on msa_i.invoice_id = msa_hr.invoice_id
+        left join invoices as shield_i
+            on msa_hr.shield_source_invoice_id = shield_i.invoice_id
+        left join contracts as shield_c
+            on shield_i.contract_id = shield_c.contract_id
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
-            on c.contract_id = shield_deposit_refunds.contract_id
-        inner join {{ ref('stg_deel_public__organizations') }} as o
+            on shield_c.contract_id = shield_deposit_refunds.contract_id
+        inner join teams as teams
+            on shield_c.team_id = teams.team_id
+        inner join organizations as o
             on teams.organization_id = o.organization_id
         inner join {{ ref('stg_deel_public__shield_contracts') }} as sadc
-            on c.contract_id = sadc.contract_id
+            on shield_c.contract_id = sadc.contract_id
         inner join {{ ref('stg_deel_public__shield_agreements') }} as sad
             on sadc.shield_agreement_datum_id = sad.shield_agreement_id
-        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+        inner join legal_entities as le
             on sad.client_legal_entity_id = le.legal_entity_id
     where
-        ci.type = 'SHIELD_DEPOSIT'
-        and ci.is_parent_invoice = false
-        and pi.is_parent_invoice = true
-        and shield_msa_invoices.invoice_id is not null
+        msa_c.contract_type = 'shield_msa'
+        and msa_hr.type = 'deposit'
+        and shield_i.type = 'SHIELD_DEPOSIT'
+        and shield_i.is_parent_invoice = false
+        and msa_i.invoice_id is not null
         -- filter logic given by engineer on Shield team
         and (
-            (shield_msa_invoices.status = 'paid' and ci.status = 'paid')
-            or (shield_msa_invoices.status = 'refunded' and ci.status = 'failed')
-            or (shield_msa_invoices.status = 'paid' and ci.status = 'refunded')
-            or (shield_deposit_refunds.shield_deposit_refund_id is not null and (
-                -- refunded off platform
-                shield_deposit_refunds.refunded_off_platform = true
-                -- refunded on platform
-                or (shield_deposit_refunds.refunded_off_platform = false and shield_deposit_refunds.refund_status = 'PAID')
-            ))
+            -- deposit is just paid and not refunded
+            -- when msa invoice status is paid use payment_processed_at as an extra layer of security to ensure payment was made
+            (msa_i.status = 'paid' and msa_i.payment_processed_at is not null and shield_i.status = 'paid')
+            -- logic to check for manual refunds
+            -- when msa invoice status is paid use payment_processed_at as an extra layer of security to ensure payment was made
+            or (msa_i.status = 'refunded' and shield_i.status = 'failed')
+            or (msa_i.status = 'paid' and msa_i.payment_processed_at is not null and shield_i.status = 'refunded')
+            or (msa_i.status = 'refunded' and shield_i.status = 'paid')
+            or (msa_i.status = 'failed' and shield_i.status = 'refunded')
+            -- logic to check for refunded on/off platform
+            or (
+                shield_deposit_refunds.shield_deposit_refund_id is not null and (
+                    -- refunded off platform
+                    shield_deposit_refunds.refunded_off_platform = true
+                    -- refunded on platform
+                    or (
+                        shield_deposit_refunds.refunded_off_platform = false
+                        and shield_deposit_refunds.refund_status = 'PAID'
+                    )
+                )
+            )
         )
 
 ),
 
 shield_deposit_refunds as (
-    select
-        ci.contract_id,
-        ci.currency as deposit_currency,
-        ci.invoice_id as invoice_id,
+    -- since we are using MSA invoices as the base, there are cases where a shielded invoice is connected
+    -- to 1 or more MSA invoices (e.g. 1 MSA invoice cancelled and 1 MSA invoice paid, etc). Thus, we use
+    -- distinct shielded invoices
+    select distinct
+        shield_i.contract_id,
+        case
+            when shield_deposit_refunds.shield_deposit_refund_id is not null then shield_deposit_refunds.currency
+            else shield_i.currency
+        end as deposit_currency,
+        shield_i.invoice_id as invoice_id,
         'shield_deposit_refunds' as deposit_name,
         'refund' as category,
-        ci.amount * -1 as invoice_amount,
-        ci.issued_at as issued_at,
-        ci.updated_at as transacted_at,
-        c.contract_oid,
-        ci.payment_amount,
-        ci.payment_currency,
+        -- for refunded amount, use shield_deposit_refunds.total when available
+        -- total is positive when is_refunded_off_platform = true and negative when is_refunded_on_platform = true
+        -- Therefore, we take the absolute value and multiple by -1 since we want refunds to all be negative in this model
+        case
+            when shield_deposit_refunds.shield_deposit_refund_id is not null then abs(shield_deposit_refunds.total) * -1.0
+            else shield_i.amount * -1.0
+        end as invoice_amount,
+        shield_i.issued_at as issued_at,
+        shield_i.updated_at as transacted_at,
+        shield_c.contract_oid,
+        shield_i.payment_amount,
+        shield_i.payment_currency,
         le.legal_entity_id,
         le.name as legal_entity_name,
         teams.organization_id,
         o.name as organization_name
     from
-        invoices as ci
-        inner join invoices as pi
-            on ci.parent_invoice_id = pi.invoice_id
-        left join invoices as shield_msa_invoices
-            on pi.shield_msa_invoice_id = shield_msa_invoices.invoice_id
-        left join {{ ref('stg_deel_public__contract') }} as c
-            on ci.contract_id = c.contract_id
-        inner join {{ ref('stg_deel_public__teams') }} as teams
-            on c.team_id = teams.team_id
+        invoices as msa_i
+        inner join contracts as msa_c
+            on msa_i.contract_id = msa_c.contract_id
+        left join hourly_reports as msa_hr
+            on msa_i.invoice_id = msa_hr.invoice_id
+        left join invoices as shield_i
+            on msa_hr.shield_source_invoice_id = shield_i.invoice_id
+        left join contracts as shield_c
+            on shield_i.contract_id = shield_c.contract_id
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
-            on c.contract_id = shield_deposit_refunds.contract_id
-        inner join {{ ref('stg_deel_public__organizations') }} as o
+            on shield_c.contract_id = shield_deposit_refunds.contract_id
+        inner join teams as teams
+            on shield_c.team_id = teams.team_id
+        inner join organizations as o
             on teams.organization_id = o.organization_id
         inner join {{ ref('stg_deel_public__shield_contracts') }} as sadc
-            on c.contract_id = sadc.contract_id
+            on shield_c.contract_id = sadc.contract_id
         inner join {{ ref('stg_deel_public__shield_agreements') }} as sad
             on sadc.shield_agreement_datum_id = sad.shield_agreement_id
-        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+        inner join legal_entities as le
             on sad.client_legal_entity_id = le.legal_entity_id
     where
-        ci.type = 'SHIELD_DEPOSIT'
-        and ci.is_parent_invoice = false
-        and pi.is_parent_invoice = true
-        and shield_msa_invoices.invoice_id is not null
+        msa_c.contract_type = 'shield_msa'
+        and msa_hr.type = 'deposit'
+        and shield_i.type = 'SHIELD_DEPOSIT'
+        and shield_i.is_parent_invoice = false
+        and msa_i.invoice_id is not null
         -- filter logic given by engineer on Shield team
         and (
-            (shield_msa_invoices.status = 'refunded' and ci.status = 'failed')
-            or (shield_msa_invoices.status = 'paid' and ci.status = 'refunded')
-            or (shield_deposit_refunds.shield_deposit_refund_id is not null and (
-                -- refunded off platform
-                shield_deposit_refunds.refunded_off_platform = true
-                -- refunded on platform
-                or (shield_deposit_refunds.refunded_off_platform = false and shield_deposit_refunds.refund_status = 'PAID')
-            ))
+            -- logic to check for manual refunds
+            -- when msa invoice status is paid use payment_processed_at as an extra layer of security to ensure payment was made
+            (msa_i.status = 'refunded' and shield_i.status = 'failed')
+            or (msa_i.status = 'paid' and msa_i.payment_processed_at is not null and shield_i.status = 'refunded')
+            or (msa_i.status = 'refunded' and shield_i.status = 'paid')
+            or (msa_i.status = 'failed' and shield_i.status = 'refunded')
+            -- logic to check for refunded on/off platform
+            or (
+                shield_deposit_refunds.shield_deposit_refund_id is not null and (
+                    -- refunded off platform
+                    shield_deposit_refunds.refunded_off_platform = true
+                    -- refunded on platform
+                    or (
+                        shield_deposit_refunds.refunded_off_platform = false
+                        and shield_deposit_refunds.refund_status = 'PAID'
+                    )
+                )
+            )
         )
 ),
 

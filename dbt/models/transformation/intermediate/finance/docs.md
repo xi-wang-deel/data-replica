@@ -100,12 +100,18 @@ Hashed ID for the contract, used on Deel Platform
 Invoice ID from deel public invoices
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__amount %}
+{% docs int_shield_deposit_liabilities__invoice_amount %}
 transactional value
+
+For refunds, this amount is the `total` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund amount is the invoice amount on the deposit invoice.
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__currency %}
-currency used for the refund
+{% docs int_shield_deposit_liabilities__deposit_currency %}
+currency used for the transaction
+
+For refunds, this currency is the `currency` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund currency is the invoice currency on the deposit invoice.
 {% enddocs %}
 
 {% docs int_shield_deposit_liabilities__transaction_type %}

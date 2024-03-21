@@ -880,12 +880,50 @@ Boolean to check if abs(payment_amount_usd + settlement_amount_usd - total_fees_
 "Invoice ID from deel public invoices"
 {% enddocs %}
 
-{% docs deposit_liabilities__amount %}
-"transactional value"
+{% docs deposit_liabilities__organization_id %}
+organization id
 {% enddocs %}
 
-{% docs deposit_liabilities__currency %}
-"Payment currency of the contract"
+{% docs deposit_liabilities__legal_entity_id %}
+legal entity id
+{% enddocs %}
+
+{% docs deposit_liabilities__organization_name %}
+organization name
+{% enddocs %}
+
+{% docs deposit_liabilities__legal_entity_name %}
+legal entity name
+{% enddocs %}
+
+{% docs deposit_liabilities__contract_name %}
+Contract name
+{% enddocs %}
+
+{% docs deposit_liabilities__contract_status %}
+Status of contract
+{% enddocs %}
+
+{% docs deposit_liabilities__payment_currency %}
+currency that the payment was made in
+{% enddocs %}
+
+{% docs deposit_liabilities__payment_amount %}
+transactional amount of payment
+{% enddocs %}
+
+{% docs deposit_liabilities__invoice_amount %}
+transactional value
+
+For Shield refunds, this amount is the `total` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund amount is the invoice amount on the deposit invoice.
+{% enddocs %}
+
+{% docs deposit_liabilities__deposit_currency %}
+Payment currency of the contract
+
+For Shield refunds, this currency is the `currency` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund currency is the invoice currency on the deposit invoice.
 {% enddocs %}
 
 {% docs deposit_liabilities__transaction_type %}
@@ -922,10 +960,10 @@ Whether or not money received at info (i.e. transacted_date) is null
 "Surrogate key generated from contract_id and invoice_id"
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__invoice_amount_usd_todays_fx_rate %}
+{% docs deposit_liabilities__invoice_amount_usd_todays_fx_rate %}
 this field converts invoice amount to a USD amount by dividing todays USD rate for that specific currency
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__fx_rate %}
+{% docs deposit_liabilities__fx_rate %}
 daily fx rate which is generated from int_forex model
 {% enddocs %}
