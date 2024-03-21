@@ -35,6 +35,13 @@ view: users {
     description: "False if user has been deleted"
   }
 
+  dimension: is_profile_tagged_in_admin_as_vip_eor {
+    label: "Is User 'VIP EOR'?"
+    type: yesno
+    sql: ${TABLE}.is_profile_tagged_in_admin_as_vip_eor ;;
+    description: "True if user profile is tagged in admin as 'VIP EOR'"
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
