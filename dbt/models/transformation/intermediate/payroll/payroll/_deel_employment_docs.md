@@ -298,11 +298,11 @@ Third Party ID
 {% enddocs %}
 
 {% docs int_third_parties__remittance_cadence %}
-""
+Remittance cadence of third party
 {% enddocs %}
 
 {% docs int_third_parties__remittance_cadence_description %}
-""
+Description of remittance cadence when user choose the Other option
 {% enddocs %}
 
 {% docs int_third_parties__third_party_country %}
