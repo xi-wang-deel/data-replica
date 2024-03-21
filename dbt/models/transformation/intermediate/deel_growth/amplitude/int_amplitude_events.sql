@@ -5,7 +5,7 @@
     materialized = 'incremental',
     unique_key = 'event_uuid',
     tags = ['salesforce'],
-    on_schema_change='append_new_columns'
+    on_schema_change='sync_all_columns'
 ) }}
 
 with events as (
@@ -62,6 +62,8 @@ final as (
         product,
         event_product,
         slide_name,
+        article_name,
+        contract_oid,
 
         -- Booleans
         is_deel_internal,

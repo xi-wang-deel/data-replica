@@ -147,6 +147,14 @@ models:
           description: |
             {{ doc("stg_amplitude_events__prompt_type") }}
 
+        - name: article_name
+          description: |
+            {{ doc("stg_amplitude_events__article_name") }}
+
+        - name: contract_oid
+          description: |
+            {{ doc("stg_amplitude_events__contract_oid") }}
+
         - name: category
           description: |
             {{ doc("stg_amplitude_events__category") }}
