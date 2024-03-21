@@ -248,8 +248,8 @@ withdrawal_method_ratio_last_6_months as (
 admin_tags as (
     select
         profile_id,
-        coalesce(tag_description = 'TM-Safe', false) as is_safe,
-        coalesce(tag_description = 'TM-Monitor', false) as is_monitor
+        coalesce(lower(tag_name) = 'tm-safe', false) as is_safe,
+        coalesce(lower(tag_name) = 'tm-monitor', false) as is_monitor
     from
         {{ ref('product_admin_tags') }}
     where profile_id is not null
