@@ -71,7 +71,6 @@ final as (
         event_properties['event_product']::varchar as event_product,
         event_properties['slide_name']::varchar as slide_name,
         event_properties['article_name']::varchar as article_name,
-        event_properties['contract_oid']::varchar as contract_oid,
         event_properties['organization_id']::varchar as organization_id,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
