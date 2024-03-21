@@ -56,9 +56,11 @@ columns:
 </details>
 
 <details>
-<summary> Quick Documentation Tip ✏️ </summary><p></p>
+<summary> Quick Documentation / DB Docs Tip ✏️ </summary><p></p>
 
-You can access the DEV team’s table documentation via Pycharm. See here for details on using Quick Documentation. 
+We have all Postgres fields /descriptions available on [dbdocs.deel.network](https://dbdocs.deel.network/ ), and we should pass all source field descriptions into Snowflake. Keep in mind, we need to improve any descriptions that do not provide value in their current form.
+
+You can also access the DEV team’s table documentation via Pycharm. See here for details on using Quick Documentation. 
 1. In PyCharm, right-click on the table to find Quick Documentation.
     1. <img width="475" alt="Screenshot 2024-03-14 at 7 34 53 AM" src="https://github.com/letsdeel/data/assets/102390158/1e0946e6-6e60-44f2-8271-399aa436b0e0">
 

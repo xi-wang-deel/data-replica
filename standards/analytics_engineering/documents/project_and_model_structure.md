@@ -403,7 +403,10 @@ Sometimes, in order to maintain a clean and DRY staging layer we do need to impl
 ## [Snapshots](https://docs.getdbt.com/docs/build/snapshots)
 > Analysts often need to "look back in time" at previous data states in their mutable tables. While some source data systems are built in a way that makes accessing historical data possible, this is not always the case. dbt provides a mechanism, snapshots, which records changes to a mutable table over time.
 
-We use snapshots to record the historical logs of our data sources and transformed models. Sources with slowly-changing dimensions are good candidates for the snapshotting functionality. Snapshots should be treated almost as a data source (as it’s the log of the raw data).
+We use snapshots to record the historical logs of our data sources and transformed models. Sources with slowly-changing dimensions are good candidates for the snapshotting functionality. Snapshots should be treated almost as a data source (as it’s the log of the raw data). Note, you need to utilize the `dbt build` command to snapshot locally.
+
+❗Note that we historically misused dbt Snapshots. In the past, we snapshotted ALL sources and even event stream data. In 2023, we revamped this approach to remove snapshots with no uses and improve snapshots running in excess of 1 minute. **PLEASE be mindful when creating Snapshots**, and 
+only build them they're needed for our downstream models.
 
 <details>
 <summary>See Snapshot Template</summary><p></p>

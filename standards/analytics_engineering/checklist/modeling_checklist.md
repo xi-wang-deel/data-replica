@@ -33,7 +33,7 @@ Let's dive into each step to ensure a seamless modeling experience.
   - We create a single `_[schema]_docs.md` file to store all descriptions for sources under a specific schema
     - Utilize the [Quick Documentation](../documents/documentation_and_tests.md#field-descriptions) in PyCharm to carry over PostgreSQL descriptions
 - [ ] Add testing for the Staging model
-  - **At a minimum, all models should test uniqueness.** We often see duplicate data from external systems, and even our product datasets
+  - **At a minimum, all models should test a primary key is unique and not_null.** We often see duplicate data from external systems, and even our product datasets
 
 ## Creating an [intermediate](../documents/project_and_model_structure.md#intermediate) model
 - [ ] Intermediate models are stored by domain, and named by the entity they measure
@@ -46,7 +46,7 @@ Let's dive into each step to ensure a seamless modeling experience.
   - These field descriptions can then be referenced in downstream model `.ymls` that utilize them
 - [ ] Add model descriptions to the `_schema.yml` for the schema/directory
 - [ ] Add data validation as required
-  - We utilize the Intermediate layer to perform JOINs and complex aggregations, so it's a best practice to test uniqueness
+  - We utilize the Intermediate layer to perform JOINs and complex aggregations, so it's a best practice to at least test a primary key is unique and not_null.
 
 ## Creating a [mart](../documents/project_and_model_structure.md#marts) model
 - [ ] Mart models are stored by domain, and named by the entity they measure
@@ -57,4 +57,4 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] If you create a field in `ANALYTICS`, document new fields in a `_[domain]_docs.md` file in the `marts/[domain]` directory 
 - [ ] Add model descriptions to the `_schema.yml` for the schema/directory
 - [ ] Add data validation as required
-  - We utilize the Mart layer to perform `JOINs`, so it's a best practice to test `uniqueness`
+  - We utilize the Mart layer to perform JOINs, so it's a best practice to at least test a primary key is unique and not_null.
