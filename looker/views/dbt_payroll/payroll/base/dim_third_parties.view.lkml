@@ -108,7 +108,14 @@ view: dim_third_parties {
     type: string
     group_label: "Third Party Information"
     sql: ${TABLE}.remittance_cadence ;;
-    description: ""
+    description: "Remittance cadence of third party"
+  }
+
+  dimension: remittance_cadence_description {
+    type: string
+    group_label: "Third Party Information"
+    sql: ${TABLE}.remittance_cadence_description ;;
+    description: "Description of remittance cadence when user choose the Other option"
   }
 
   dimension: bank_name {
