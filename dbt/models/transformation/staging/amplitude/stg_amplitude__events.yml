@@ -31,9 +31,9 @@ models:
           description: |
             {{ doc("stg_amplitude_events__session_id") }}
 
-        - name: profile_id
+        - name: profile_uuid
           description: |
-            {{ doc("stg_amplitude_events__profile_id") }}
+            {{ doc("stg_amplitude_events__profile_uuid") }}
 
         - name: user_uuid
           description: |
