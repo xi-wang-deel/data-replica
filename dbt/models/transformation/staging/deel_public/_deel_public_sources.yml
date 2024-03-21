@@ -274,6 +274,9 @@ sources:
       - name: daily_digest_email_settings
       - name: hris_workflow_step_histories
       - name: legal_entity_credit_scores
+      - name: g2n_report_items_variance_reasons
+      - name: cost_centers
+
 
 
 
