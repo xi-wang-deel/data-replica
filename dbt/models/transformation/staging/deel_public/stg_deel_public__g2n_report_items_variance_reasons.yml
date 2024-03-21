@@ -19,7 +19,7 @@ models:
 
       - name: active
         description: |
-          {{ doc("stg_deel_public__g2n_report_items_variance_reasons__active") }}
+          {{ doc("stg_deel_public__g2n_report_items_variance_reasons__is_active") }}
 
       - name: country
         description: |
@@ -31,7 +31,7 @@ models:
 
       - name: requires_custom_note
         description: |
-          {{ doc("stg_deel_public__g2n_report_items_variance_reasons__requires_custom_note") }}
+          {{ doc("stg_deel_public__g2n_report_items_variance_reasons__has_custom_note") }}
 
       - name: title
         description: |

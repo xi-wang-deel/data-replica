@@ -13,13 +13,13 @@ with final as (
         client_legal_entity_id,
 
         -- Strings
-        name, 
+        name,
         number,
 
         -- Numerics
 
         -- Booleans
-        
+
         -- Dates
 
         -- Timestamps

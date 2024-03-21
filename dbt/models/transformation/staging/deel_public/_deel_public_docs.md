@@ -8208,7 +8208,7 @@ Cost centers updated at timestamp
 Id of the variance reason
 {% enddocs %}
 
-{% docs stg_deel_public__g2n_report_items_variance_reasons__active %}
+{% docs stg_deel_public__g2n_report_items_variance_reasons__is_active %}
 Boolean field indicates whether the variance reason is active
 {% enddocs %}
 
@@ -8220,7 +8220,7 @@ Country code
 Variance reason's default note
 {% enddocs %}
 
-{% docs stg_deel_public__g2n_report_items_variance_reasons__requires_custom_note %}
+{% docs stg_deel_public__g2n_report_items_variance_reasons__has_custom_note %}
 Variance reason's custom note
 {% enddocs %}
 

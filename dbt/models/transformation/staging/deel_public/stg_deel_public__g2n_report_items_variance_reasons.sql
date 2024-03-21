@@ -12,14 +12,14 @@ with final as (
         id::string as g2n_report_item_variance_reason_id,
 
         -- Strings
-        title, 
+        title,
         country,
         default_note,
 
         -- Numerics
 
         -- Booleans
-        active,
+        active as is_active,
         requires_custom_note,
 
         -- Dates
