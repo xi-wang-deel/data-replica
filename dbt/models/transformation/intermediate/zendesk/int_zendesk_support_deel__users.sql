@@ -15,6 +15,7 @@ zd_email_admin_data as (
     select
         u.user_id,
         listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
+        max(iff(pt.tag_name = 'vip eor', true, false)) as is_profile_tagged_in_admin_as_vip_eor,
         max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
         min(eor.start_date) as employee_start_date
@@ -22,6 +23,8 @@ zd_email_admin_data as (
         zd_users as u
         left join {{ ref('stg_deel_public__profile') }} as p
             on lower(u.email) = lower(p.email)
+        left join {{ ref('product_admin_tags') }} as pt
+            on p.profile_id = pt.profile_id
         left join {{ ref('stg_deel_public__organizations') }} as org
             on p.last_organization_id = org.organization_id
         left join {{ ref('base_eor_contracts') }} as eor
@@ -62,6 +65,7 @@ select
     u.support_team_lead,
     u.pod_affiliation,
     ad.profile_type,
+    ad.is_profile_tagged_in_admin_as_vip_eor,
     ad.organization_name,
 
     -- Numerics
