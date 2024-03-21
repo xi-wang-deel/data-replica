@@ -40,7 +40,12 @@ organizations as (
         min(first_parallel_payroll_submitted_at) as first_parallel_payroll_submitted_at,
         min(first_parallel_payroll_approved_at) as first_parallel_payroll_approved_at,
         min(first_regular_payroll_submitted_at) as first_regular_payroll_submitted_at,
-        min(first_regular_payroll_approved_at) as first_regular_payroll_approved_at
+        min(first_regular_payroll_approved_at) as first_regular_payroll_approved_at,
+        count(distinct payroll_legal_entity_id) as count_entity,
+        count(distinct case when is_gp_soft_churn then payroll_legal_entity_id end) as count_entity_soft_churn,
+        count(distinct case when is_gp_hard_churn then payroll_legal_entity_id end) as count_entity_hard_churn,
+        max(gp_soft_churn_date) as last_gp_entity_soft_churn_date,
+        max(gp_hard_churn_date) as last_gp_entity_hard_churn_date
     from {{ ref('dim_gp_entities') }}
     where organization_id is not null
     group by 1
@@ -66,6 +71,8 @@ organization_contracts as (
     group by 1
 ),
 
+
+
 final as (
     select
         org.organization_id,
@@ -88,6 +95,12 @@ final as (
         org.first_regular_payroll_cycle_completed_at,
         org.first_regular_payroll_submitted_at,
         org.first_regular_payroll_approved_at,
+        --all entities are is_gp_soft_churn
+        org.count_entity = org.count_entity_soft_churn as is_gp_soft_churn,
+        --all entities are is_gp_hard_churn
+        org.count_entity = org.count_entity_hard_churn as is_gp_hard_churn,
+        case when is_gp_soft_churn then org.last_gp_entity_soft_churn_date end as gp_soft_churn_date,
+        case when is_gp_hard_churn then org.last_gp_entity_hard_churn_date end as gp_hard_churn_date,
 
         /*
         -- this is the new GP client onboarding metric:
