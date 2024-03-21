@@ -301,6 +301,10 @@ Third Party ID
 ""
 {% enddocs %}
 
+{% docs int_third_parties__remittance_cadence_description %}
+""
+{% enddocs %}
+
 {% docs int_third_parties__third_party_country %}
 Country of third party
 {% enddocs %}

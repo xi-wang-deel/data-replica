@@ -698,6 +698,10 @@ Third party setting ID
 ""
 {% enddocs %}
 
+{% docs stg_deel_employment__third_parties_settings__remittance_cadence_description %}
+""
+{% enddocs %}
+
 {% docs stg_deel_employment__third_parties_settings__created_at %}
 ""
 {% enddocs %}

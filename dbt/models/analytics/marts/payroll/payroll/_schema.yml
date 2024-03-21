@@ -1587,6 +1587,10 @@ models:
         description: |
           {{ doc("dim_third_parties__remittance_cadence") }}
 
+      - name: remittance_cadence_description
+        description: |
+          {{ doc("dim_third_parties__remittance_cadence_description") }}
+
       - name: third_party_country
         description: |
           {{ doc("dim_third_parties__third_party_country") }}

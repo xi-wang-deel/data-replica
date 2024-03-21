@@ -28,6 +28,7 @@ final as (
         third_party_type,
         default_payer,
         remittance_cadence,
+        remittance_cadence_description,
         original_name,
         full_name,
         address_line_1,

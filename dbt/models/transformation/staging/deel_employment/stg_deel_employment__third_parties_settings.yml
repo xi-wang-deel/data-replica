@@ -33,6 +33,10 @@ models:
         description: |
           {{ doc("stg_deel_employment__third_parties_settings__remittance_cadence") }}
 
+      - name: remittance_cadence_description
+        description: |
+          {{ doc("stg_deel_employment__third_parties_settings__remittance_cadence_description") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_employment__third_parties_settings__created_at") }}
