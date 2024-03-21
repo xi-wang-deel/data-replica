@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with time_offs_flagged as (
     select *
     from {{ ref('int_eor_time_offs_time_off_resources_joined') }}
@@ -44,13 +45,14 @@ final as (
         time_offs_flagged.created_at
 
     from time_offs_flagged
-    left join base_eor_contracts
-        on time_offs_flagged.eor_contract_id = base_eor_contracts.eor_contract_id
-    left join fact_contracts
-        on base_eor_contracts.contract_id = fact_contracts.contract_id
-    left join time_off_integrations
-        on date_trunc('day', time_offs_flagged.created_at) = date_trunc('day', time_off_integrations.date)
-            and fact_contracts.organization_id = time_off_integrations.organization_id
+        left join base_eor_contracts
+            on time_offs_flagged.eor_contract_id = base_eor_contracts.eor_contract_id
+        left join fact_contracts
+            on base_eor_contracts.contract_id = fact_contracts.contract_id
+        left join time_off_integrations
+            on
+                date_trunc('day', time_offs_flagged.created_at) = date_trunc('day', time_off_integrations.date)
+                and fact_contracts.organization_id = time_off_integrations.organization_id
 )
 
 select *

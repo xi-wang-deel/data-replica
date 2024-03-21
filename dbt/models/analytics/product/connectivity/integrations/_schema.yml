@@ -9,7 +9,7 @@ models:
   
       DEV Owner: API Team
   
-      The model contains the data about integrations that organization has in the selected month.
+      DEPRECATED: DO NOT USE!
 
     columns:
       - name: organization_id

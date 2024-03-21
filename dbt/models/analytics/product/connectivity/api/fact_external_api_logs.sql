@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with api_logs as (
     select *
     from {{ ref('int_datadog_external_api_logs') }}
@@ -43,8 +44,8 @@ final as (
         api_logs.requested_at,
         api_logs.response_at
     from api_logs
-    left join dim_org
-        on api_logs.organization_id = dim_org.organization_id
+        left join dim_org
+            on api_logs.organization_id = dim_org.organization_id
 )
 
 select *

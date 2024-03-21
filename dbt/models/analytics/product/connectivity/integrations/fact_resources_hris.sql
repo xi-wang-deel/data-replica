@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with current_resources as (
     select *
     from {{ ref('stg_deel_hr__resources') }}
@@ -42,8 +43,11 @@ final as (
                             then 'profile_creator'
                         when current_resources.type in ('employment_status', 'compensation', 'job_information', 'jobinformation')
                             then 'job_info_updater'
-                        when current_resources.type in ('compliance_document', 'contract_document', 'dpa_contract', 'eor_amendment', 'equipment_contract',
-                            'file', 'identification_document', 'payslip')
+                        when
+                            current_resources.type in (
+                                'compliance_document', 'contract_document', 'dpa_contract', 'eor_amendment', 'equipment_contract',
+                                'file', 'identification_document', 'payslip'
+                            )
                             then 'documents'
                         when current_resources.type in ('draft_contract')
                             then 'eor_onboarding'
@@ -65,10 +69,10 @@ final as (
         -- Timestamps
         current_resources.created_at
     from current_resources
-    left join hris_integrations
-        on current_resources.integration_id = hris_integrations.integration_id
-    left join integration_time_offs
-        on current_resources.resource_id = integration_time_offs.resource_id
+        left join hris_integrations
+            on current_resources.integration_id = hris_integrations.integration_id
+        left join integration_time_offs
+            on current_resources.resource_id = integration_time_offs.resource_id
 )
 
 select *

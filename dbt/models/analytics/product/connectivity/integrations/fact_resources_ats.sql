@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with hr_resources as (
     select *
     from {{ ref('stg_deel_hr__resources') }}
@@ -72,14 +73,14 @@ final as (
                 then hr_resources.updated_at
         end as synced_at
     from hr_resources
-    left join first_failed_sync
-        on hr_resources.resource_id = first_failed_sync.resource_id
-    left join hr_integrations
-        on hr_resources.integration_id = hr_integrations.integration_id
-    left join fact_draft_contracts
-        on hr_resources.reference = fact_draft_contracts.draft_contract_id::string
-    left join fact_contracts
-        on fact_draft_contracts.contract_id::string = fact_contracts.contract_id::string
+        left join first_failed_sync
+            on hr_resources.resource_id = first_failed_sync.resource_id
+        left join hr_integrations
+            on hr_resources.integration_id = hr_integrations.integration_id
+        left join fact_draft_contracts
+            on hr_resources.reference = fact_draft_contracts.draft_contract_id::string
+        left join fact_contracts
+            on fact_draft_contracts.contract_id::string = fact_contracts.contract_id::string
 )
 
 select *

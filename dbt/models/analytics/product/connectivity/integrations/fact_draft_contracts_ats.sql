@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE
 with draft_contracts as (
     select *
     from {{ ref('fact_draft_contracts') }}
@@ -40,11 +41,12 @@ final as (
         draft_contracts.deleted_at
         -- Semi-structured data
     from draft_contracts
-    left join ats_resrouces
-        on draft_contracts.draft_contract_id::string = ats_resrouces.draft_contract_id
-    left join integration_activity
-        on date_trunc('day', draft_contracts.created_at) = date_trunc('day', integration_activity.date)
-            and draft_contracts.organization_id = integration_activity.organization_id
+        left join ats_resrouces
+            on draft_contracts.draft_contract_id::string = ats_resrouces.draft_contract_id
+        left join integration_activity
+            on
+                date_trunc('day', draft_contracts.created_at) = date_trunc('day', integration_activity.date)
+                and draft_contracts.organization_id = integration_activity.organization_id
 )
 
 select *

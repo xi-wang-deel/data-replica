@@ -9,6 +9,7 @@
   )
 }}
 
+-- DEPRECATED: DO NOT USE!
 with hr_int_history as (
     select *
     from {{ ref('int_hr_integrations') }}

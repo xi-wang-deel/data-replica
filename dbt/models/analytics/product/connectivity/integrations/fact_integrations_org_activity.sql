@@ -7,6 +7,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with integrations_activity as (
     select *
     from {{ ref('int_integrations_activity') }}
