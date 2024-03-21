@@ -54,6 +54,7 @@ final as (
         tp.third_party_type,
         tps.default_payer,
         tps.remittance_cadence,
+        tps.remittance_cadence_description,
         bank.original_name,
         bank.full_name,
         bank.address_line_1,
