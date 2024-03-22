@@ -3,6 +3,8 @@
 # This determines the PR approval permissions for the deel-data repository
 # More information can be found here: https://docs.google.com/document/d/11sC8bKNIjU1eLOyLdbJyQ3Qxy_4nQn5u_vHx2ufZkcs/edit?usp=sharing
 
+# Friday Merge Freeze
+/looker/ @elijah-evans-deel
 
 # All dbt model changes require AE approval
 /dbt/models/ @letsdeel/analytics-engineer-data-team
