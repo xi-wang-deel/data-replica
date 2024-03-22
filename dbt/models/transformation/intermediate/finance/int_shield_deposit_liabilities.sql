@@ -127,6 +127,7 @@ shield_deposits as (
             or (msa_i.status = 'paid' and msa_i.payment_processed_at is not null and shield_i.status = 'refunded')
             or (msa_i.status = 'refunded' and shield_i.status = 'paid')
             or (msa_i.status = 'failed' and shield_i.status = 'refunded')
+            or (msa_i.status = 'refunded' and shield_i.status = 'refunded')
             -- logic to check for refunded on/off platform
             or (
                 shield_deposit_refunds.shield_deposit_refund_id is not null and (
@@ -208,6 +209,7 @@ shield_deposit_refunds as (
             or (msa_i.status = 'paid' and msa_i.payment_processed_at is not null and shield_i.status = 'refunded')
             or (msa_i.status = 'refunded' and shield_i.status = 'paid')
             or (msa_i.status = 'failed' and shield_i.status = 'refunded')
+            or (msa_i.status = 'refunded' and shield_i.status = 'refunded')
             -- logic to check for refunded on/off platform
             or (
                 shield_deposit_refunds.shield_deposit_refund_id is not null and (
