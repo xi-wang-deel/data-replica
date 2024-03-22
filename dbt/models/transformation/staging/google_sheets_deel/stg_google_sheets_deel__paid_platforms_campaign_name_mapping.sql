@@ -13,7 +13,8 @@ with final as (
         utm_medium,
         utm_source,
         listicle_name,
-        campaign_name
+        campaign_name,
+        ad_name
     from
         {{ source('google_sheets', 'paid_platforms_campaign_name_mapping') }}
 )
