@@ -23,7 +23,7 @@ final as (
         l.traffic_date,
         null as iso_country_code_2,
         null as ad_id,
-        null as ad_name,
+        c.ad_name,
         null as campaign_id,
         c.campaign_name,
         c.campaign_name as campaign_join_key,

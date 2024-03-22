@@ -533,6 +533,11 @@ Shows whether there is any wework access active related to this contract
 Shows whether there is any active provided equipment related to this contract
 {% enddocs %}
 
+{% docs int_contracts__worker_profile_id %}
+This is the profile id that corresponds to the contractor_profile_id of the relevant contract.
+For eor contracts, this shows the contractor_profile_id of the corresponding employee contract
+{% enddocs %}
+
 
 # int_all_contracts_activity
 
