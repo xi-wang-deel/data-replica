@@ -1047,47 +1047,67 @@ models:
         description: |
           {{ doc("base_organization__first_payment_date") }}          
 
-      - name: contractor_user_id
+      - name: worker_user_id
         description: |
           {{ doc("stg_deel_public__profile__profile_id") }}
 
-      - name: contractor_profile_type
+      - name: worker_profile_type
         description: |
           {{ doc("stg_deel_public__profile__profile_type") }}
 
-      - name: contractor_name
+      - name: worker_name
         description: |
           {{ doc("stg_deel_public__profile__name") }}
 
-      - name: contractor_job_title
+      - name: worker_first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: worker_last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+
+      - name: worker_job_title
         description: |
           {{ doc("stg_deel_public__profile__job_title") }}          
 
-      - name: contractor_email
+      - name: worker_email
         description: |
           {{ doc("stg_deel_public__profile__email") }}          
 
-      - name: contractor_country
+      - name: worker_country
         description: |
           {{ doc("stg_deel_public__profile__country") }}          
 
-      - name: contractor_legal_company_name
+      - name: worker_citizen_country
+        description: |
+          {{ doc("stg_deel_public__profile__citizen_country") }}
+
+      - name: worker_residential_country
+        description: |
+          {{ doc("stg_deel_public__profile__residential_country") }}
+
+      - name: worker_tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: worker_legal_company_name
         description: |
           {{ doc("stg_deel_public__profile__legal_company_name") }}
 
-      - name: contractor_company_country
+      - name: worker_company_country
         description: |
           {{ doc("stg_deel_public__profile__company_country") }}
 
-      - name: contractor_domain
+      - name: worker_domain
         description: |
           {{ doc("stg_deel_public__profile__domain") }} 
 
-      - name: contractor_kyc
+      - name: worker_kyc
         description: |
           {{ doc("stg_deel_public__profile__kyc") }} 
 
-      - name: contractor_created_at
+      - name: worker_created_at
         description: |
           {{ doc("stg_deel_public__profile__created_at") }} 
 
@@ -1095,19 +1115,19 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__last_login") }} 
 
-      - name: contractor_email_onboarded_at
+      - name: worker_email_onboarded_at
         description: |
           {{ doc("int_contracts__email_onboarded_at") }}
 
-      - name: contractor_first_client_invoice_at
+      - name: worker_first_client_invoice_at
         description: |
           {{ doc("int_contracts__first_client_invoice_at") }}
 
-      - name: contractor_last_paid_invoice
+      - name: worker_last_paid_invoice_at
         description: |
           {{ doc("int_contracts__last_paid_invoice") }}
 
-      - name: contractor_profile_blocked_at
+      - name: worker_profile_blocked_at
         description: |
           {{ doc("contractor_balances__profile_blocked_at") }}
 

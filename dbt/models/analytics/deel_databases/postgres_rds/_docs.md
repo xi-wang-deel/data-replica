@@ -326,12 +326,6 @@ Column for back-office cleanliness dashboard
 ""
 {% enddocs %}
 
-# int_profile
-
-{% docs int_profile__onboarding_status %}
-The onboarding status of each user profile.
-{% enddocs %}
-
 # running_active_clients
 
 {% docs running_active_clients %}
