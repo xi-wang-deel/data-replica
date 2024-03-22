@@ -9,10 +9,9 @@ from deel_custom_packages.utils.slack_utils import (
     send_task_failure_alert,
     send_slack_message_api
 )
-from deel_custom_packages.utils.snowflake_utils import create_table, bulk_insert
+from deel_custom_packages.utils.table_ingestion_log_utils import insert_table_ingestion_logs
 from deel_custom_packages.utils.postgres_utils import execute_sql
 import logging
-import os
 import pandas as pd
 
 default_args = {
@@ -132,33 +131,7 @@ def update_log_table(**kwargs):
     values = [
         ("REMOVE_FROM_PUBLICATION", "deel", d['schema_name'], d['table_name'], "AIRFLOW", time_utc) for d in drop_list
     ]
-    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-    schema = "data_observability"
-    table_name = "table_ingestion_log"
-    table_ingestion_log_cols = {
-        "id": "INTEGER IDENTITY PRIMARY KEY",
-        "operation": "VARCHAR",
-        "table_source": "VARCHAR",
-        "schema_name": "VARCHAR",
-        "table_name": "VARCHAR",
-        "created_by": "VARCHAR",
-        "created_at": "TIMESTAMP_TZ",
-    }
-    create_table(
-        db=raw_db,
-        schema=schema,
-        table_name=table_name,
-        cols_dict=table_ingestion_log_cols
-    )
-    columns = ', '.join([col for col in table_ingestion_log_cols.keys() if col != "id"])
-    placeholders = ', '.join(['%s'] * (len(table_ingestion_log_cols)-1))
-
-    sql = f"""
-        INSERT INTO {raw_db}.{schema}.{table_name} ({columns})
-        VALUES ({placeholders})
-    """
-    print(sql)
-    bulk_insert(sql=sql, values=values)
+    insert_table_ingestion_logs(values=values)
 
 
 def send_slack_alert(**kwargs):
