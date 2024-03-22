@@ -1002,7 +1002,11 @@ models:
 
       - name: count_transactions
         description: |
-          {{ doc("monthly_fintech_margin__count_transactions") }} 
+          {{ doc("monthly_fintech_margin__count_transactions") }}
+
+      - name: is_not_paid_revenue
+        description: |
+          {{ doc("monthly_fintech_margin__is_not_paid_revenue") }}          
 
   - name: fintech_margin_failed_payin
     description:  |

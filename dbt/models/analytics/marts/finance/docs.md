@@ -40,6 +40,10 @@ Total USD amount (final_withdrawal_amount_usd and receiver_amount_usd) for trans
 Number of transactions. It counts transaction_id for contractor withdrawals and Deel Cards, invoice_id for payin and intercompany_transaction_id for intercompany
 {% enddocs %}
 
+{% docs monthly_fintech_margin__is_not_paid_revenue %}
+Boolean, true the invoice is not paid
+{% enddocs %}
+
 {% docs monthly_fintech_margin__monthly_fintech_margin_id %}
 Surrogate key for fintech margins. Uses type, revenue_usd, count_transactions and month
 {% enddocs %}
