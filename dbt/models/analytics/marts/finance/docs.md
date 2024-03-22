@@ -779,8 +779,8 @@ date timestamp of transaction payout
 {% docs fintech_margin_refund_payin__payin_refund_id %}
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__tx_id_adj %}
-Ajusted transaction_id to join with withdrawal model (transaction_id - 2)
+{% docs fintech_margin_refund_payin__refund_source %}
+client_balance or direct_refund
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__settlement_amount_usd %}
@@ -827,12 +827,28 @@ Total Fintech cost charged by Provider for processing the payment
 Total Fintech cost charged by Provider for processing the payment, in USD
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__total_cashin %}
+{% docs fintech_margin_refund_payin__tms_cashin %}
 sum of money received in Deel bank accounts following client payment of the invoice in question
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__total_cashin_usd %}
-sum of money received in Deel bank accounts following client payment of the invoice in question, in USD
+{% docs fintech_margin_refund_payin__tms_cashin_usd %}
+sum of money (Incoming) received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__tms_cashout %}
+sum of money (Incoming)  received in Deel bank accounts following client payment of the invoice in question
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__tms_cashout_usd %}
+sum of money (outgoing) received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__net_tms_cashout %}
+sum of net money received in Deel bank accounts following client payment of the invoice in question
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__net_tms_cashout_usd %}
+sum of net money received in Deel bank accounts following client payment of the invoice in question, in USD
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__fintech_margin %}
@@ -861,6 +877,10 @@ Boolean to check if the payment currency (platform) corresponds to the currency 
 
 {% docs fintech_margin_refund_payin__is_amount_consistent %}
 Boolean to check if abs(payment_amount_usd + settlement_amount_usd - total_fees_usd) < 1
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__has_incoming_transaction %}
+Checks if refund invoice has a incoming financial transaction
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__ %}

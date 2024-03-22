@@ -166,6 +166,10 @@ models:
         description: |
           {{ doc("rpt_false_positive_reconciliations__id") }}
 
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_dim_treasury_account__financial_account_id") }}          
+
       - name: id_type
         description: |
           {{ doc("rpt_false_positive_reconciliations__id_type") }}
@@ -173,6 +177,10 @@ models:
       - name: false_positive_tag
         description: |
           {{ doc("rpt_false_positive_reconciliations__false_positive_type") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
 
       - name: usd_amount
         description: |

@@ -281,7 +281,7 @@ final as (
         ac.currently_active_contract_oids, -- String field, but logically belongs here
         coalesce(fi.payment_method = 'internal', false) as is_deel_shield,
         coalesce(r.deel_platform_id is not null, false) as is_deel_card,
-        coalesce(ft.advance_id is not null or ft.repayment_id, false) as is_deel_advance,
+        coalesce(ft.advance_id is not null or ft.repayment_id is not null, false) as is_deel_advance,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
         is_deel_shield or is_deel_card or is_deel_advance or is_paired_margin_model as is_paired_transaction,
         iff(cb.transaction_type = 'pay_out', cb.amount_usd - cwm.initial_withdrawal_amount_usd < 1, cb.amount_usd - fi.amount_usd < 1)

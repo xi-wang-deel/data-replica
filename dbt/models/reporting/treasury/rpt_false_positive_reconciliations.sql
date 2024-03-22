@@ -10,6 +10,8 @@
 with base_transactions as (
     select
         t.financial_transaction_id,
+        t.financial_account_id,
+        t.provider,
         t.created_at,
         t.usd_amount,
         r.is_reconciled = true
@@ -57,6 +59,8 @@ base_intercompany as (
         buyer_tms_transaction_id,
         buyer_created_at,
         buyer_amount_usd,
+        buyer_account,
+        buyer_provider,
         receiver_tms_transaction_id is null as intercompany_null_receiver,
         abs(datediff(day, buyer_created_at, receiver_created_at)) > 5 as intercompany_diff_dates,
         buyer_amount_usd < 10000 and buyer_provider not in ('binance', 'coinbase') as intercompany_less_than_10k
@@ -68,6 +72,8 @@ final as (
     select
         financial_transaction_id as id,
         'financial_transaction_id' as id_type,
+        financial_account_id,
+        provider,
         created_at,
         usd_amount,
         false_positive_type
@@ -90,6 +96,8 @@ final as (
     select
         buyer_tms_transaction_id as id,
         'buyer_tms_transaction_id' as id_type,
+        buyer_account as financial_account_id,
+        buyer_provider as provider,
         buyer_created_at as created_at,
         buyer_amount_usd as usd_amount,
         false_positive_type
@@ -108,6 +116,8 @@ final as (
     select
         t.financial_transaction_id as id,
         'financial_transaction_id' as id_type,
+        t.financial_account_id,
+        t.provider,
         t.created_at,
         t.usd_amount,
         iff(r.deel_platform_type = 'Payslip', 'PAYSLIP_DUPLICATED', 'WITHDRAWAL_DUPLICATED') as false_positive_type
@@ -125,9 +135,11 @@ select
     -- IDs
     {{ dbt_utils.generate_surrogate_key(['id', 'created_at', 'false_positive_type']) }} as false_positive_reconciliation_id,
     id,
+    financial_account_id,
     -- Strings
     id_type,
     false_positive_type,
+    provider,
     -- Numerics
     usd_amount,
     -- Booleans
