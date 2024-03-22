@@ -1641,6 +1641,130 @@ dimension_group: sla_start_timer{
     Business Owner: tiago@deel.com."
   }
 
+  dimension: ec_bo_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Backoffice Operations"
+    type: string
+    sql: ${TABLE}.ec_bo_responsible ;;
+    description: "EC Project: Backoffice Operations Responsible -
+    label: Backoffice Operations Team Responsible -
+    Source: JIRA  - customfield_14569 -
+    Business Owner: tiago@deel.com.  "
+  }
+
+  dimension: ec_enablement_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Support Enablement"
+    type: string
+    sql: ${TABLE}.ec_enablement_responsible ;;
+    description: "EC Project: Support Enablement Team Responsible -
+    label: Support Enablement Team Responsible -
+    Source: JIRA  - customfield_14568 -
+    Business Owner: samuel.james@deel.com.   "
+  }
+
+  dimension: ec_enablement_success_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Enablement & Success"
+    type: string
+    sql: ${TABLE}.ec_enablement_success_responsible ;;
+    description: "EC Project: Enablement & Success Team Responsible -
+    label: Enablement & Success Team Responsible -
+    Source: JIRA  - customfield_14567 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_mobility_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Mobility"
+    type: string
+    sql: ${TABLE}.ec_mobility_responsible ;;
+    description: "EC Project: Mobility Team Responsible -
+    label: Mobility Team Responsible -
+    Source: JIRA  - customfield_14182 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_treasury_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Treasury"
+    type: string
+    sql: ${TABLE}.ec_treasury_responsible ;;
+    description: "EC Project: Treasury Team Responsible -
+    label: Treasury Team Responsible -
+    Source: JIRA  - customfield_12403 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: list_of_impacted_users {
+    group_label: "EOR Compliance Team"
+    label: "List of Impacted Users"
+    type: string
+    sql: ${TABLE}.list_of_impacted_users ;;
+    description: "List of Impacted Users -
+    label: List of Impacted Users -
+    Source: JIRA  - customfield_14410 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: number_of_impacted_users {
+    group_label: "EOR Compliance Team"
+    label: "Number of Impacted Users"
+    type: string
+    sql: ${TABLE}.number_of_impacted_users ;;
+    description: "Number of Impacted Users -
+    label: Number of Impacted Users -
+    Source: JIRA  - customfield_14482 -
+    Business Owner: samuel.james@deel.com. "
+  }
+
+
+  dimension: ec_compliance_category_multi {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Category Multi"
+    type: string
+    sql: ${TABLE}.ec_compliance_category_multi ;;
+    description: "EC Project: Compliance Category Multi -
+    label: Compliance Category Multi -
+    Source: JIRA  - customfield_14483 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_compliance_category {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Category"
+    type: string
+    sql: ${TABLE}.ec_compliance_category ;;
+    description: "EC Project: Compliance Category  -
+    label: Compliance Category  -
+    Source: JIRA  - customfield_14396 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_compliance_announcement_date {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Announcement Date"
+    type: date
+    sql: ${TABLE}.ec_compliance_announcement_date ;;
+    description: "EC Project: Compliance Announcement Date-
+    label: Compliance Announcement Date -
+    Source: JIRA  - customfield_14336 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_compliance_release_date {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Release Date"
+    type: date
+    sql: ${TABLE}.ec_compliance_release_date ;;
+    description: "EC Project: Compliance Release Date  -
+    label: Compliance Release Date  -
+    Source: JIRA  - customfield_14335 -
+    Business Owner: samuel.james@deel.com. "
+  }
+
+
+
 
   ###########################
   #---Global Service DESK---#
