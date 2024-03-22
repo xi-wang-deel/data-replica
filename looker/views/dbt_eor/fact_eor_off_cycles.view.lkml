@@ -1,5 +1,7 @@
 view: fact_eor_off_cycles {
-  sql_table_name: "DBT_EOR"."FACT_EOR_OFF_CYCLES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_off_cycles
+    -- if prod -- analytics.dbt_eor.fact_eor_off_cycles
     ;;
 
   dimension: contract_id {

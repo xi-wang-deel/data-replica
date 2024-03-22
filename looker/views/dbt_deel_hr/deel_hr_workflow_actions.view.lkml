@@ -1,5 +1,8 @@
 view: deel_hr_workflow_actions {
-  sql_table_name: dbt_deel_hr.deel_hr_hris_workflow_actions ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_hris_workflow_actions
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_hris_workflow_actions
+    ;;
 
 ##################
 #---VIEW ADMIN---#

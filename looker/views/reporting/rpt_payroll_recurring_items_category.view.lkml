@@ -1,6 +1,9 @@
 view: rpt_payroll_recurring_items_category {
   label: "rpt_payroll_recurring_items_category"
-  sql_table_name: dbt_payroll.rpt_payroll_recurring_items_category ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.rpt_payroll_recurring_items_category
+    -- if prod -- analytics.dbt_payroll.rpt_payroll_recurring_items_category
+    ;;
 
 ##################
 #---VIEW ADMIN---#

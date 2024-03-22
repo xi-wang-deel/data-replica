@@ -1,5 +1,7 @@
 view: time_off_policies {
-  sql_table_name: "DBT_DEEL_TIME_OFF"."TIME_OFF_POLICIES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_time_off.time_off_policies
+    -- if prod -- analytics.dbt_deel_time_off.time_off_policies
     ;;
 
   dimension: accrual_unit {

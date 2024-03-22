@@ -1,5 +1,8 @@
 view: deel_mobility_retention {
-  sql_table_name: dbt_mobility.deel_mobility_retention ;;
+    sql_table_name:
+    -- if dev -- dev_analytics.dbt_mobility.deel_mobility_retention
+    -- if prod -- analytics.dbt_mobility.deel_mobility_retention
+    ;;
 
 ##################
 #---VIEW ADMIN---#

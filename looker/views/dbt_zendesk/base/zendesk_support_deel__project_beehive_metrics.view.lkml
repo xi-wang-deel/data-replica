@@ -1,6 +1,8 @@
 view: zendesk_support_deel__project_beehive_metrics {
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__project_beehive_metrics ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__project_beehive_metrics
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__project_beehive_metrics
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

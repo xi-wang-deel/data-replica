@@ -1,5 +1,7 @@
 view: legalpad_salesforce_opportunity_contact_roles {
-  sql_table_name: "DBT_SALES_LEGALPAD"."LEGALPAD_SALESFORCE_OPPORTUNITY_CONTACT_ROLES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_salesforce_opportunity_contact_roles
+    -- if prod -- analytics.dbt_sales_legalpad.legalpad_salesforce_opportunity_contact_roles
     ;;
 
   dimension: contact_id {

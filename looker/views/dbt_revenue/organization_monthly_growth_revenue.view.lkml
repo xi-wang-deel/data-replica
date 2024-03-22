@@ -1,6 +1,9 @@
 view: organization_monthly_growth_revenue {
-  sql_table_name: "DBT_PRODUCT"."ORGANIZATION_MONTHLY_GROWTH_REVENUE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.organization_monthly_growth_revenue
+    -- if prod -- analytics.dbt_product.organization_monthly_growth_revenue
     ;;
+
   drill_fields: [organization_monthly_growth_revenue_id]
 
   dimension: organization_monthly_growth_revenue_id {

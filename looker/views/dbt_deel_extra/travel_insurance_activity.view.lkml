@@ -1,6 +1,9 @@
 view: travel_insurance_activity {
-   sql_table_name: "DBT_DEEL_EXTRA"."TRAVEL_INSURANCE_ACTIVITY"
-  ;;
+   sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.travel_insurance_activity
+    -- if prod -- analytics.dbt_deel_extra.travel_insurance_activity
+    ;;
+
   set: details {
     fields: [
       travel_insurance_id,

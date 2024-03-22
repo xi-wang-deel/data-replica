@@ -1,5 +1,7 @@
 view: fact_invoices {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_INVOICES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_invoices
+    -- if prod -- analytics.dbt_postgres_rds.fact_invoices
     ;;
 
   dimension: actual_amount_paid {

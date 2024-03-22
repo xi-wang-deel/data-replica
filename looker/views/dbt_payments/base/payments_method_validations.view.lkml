@@ -1,5 +1,8 @@
 view: payments_method_validations {
-  sql_table_name: dbt_payments.payments_method_validations ;;
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.payments_method_validations
+        -- if prod -- analytics.dbt_payments.payments_method_validations
+    ;;
 
 ##################
 #---VIEW ADMIN---#

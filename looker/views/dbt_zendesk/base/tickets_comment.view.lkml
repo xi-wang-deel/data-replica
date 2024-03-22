@@ -2,8 +2,10 @@ include: "tickets_comment.view.lkml"
 
 
 view: tickets_comment {
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_comments ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__tickets_comments
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__tickets_comments
+    ;;
 
 ##################
 #---VIEW ADMIN---#

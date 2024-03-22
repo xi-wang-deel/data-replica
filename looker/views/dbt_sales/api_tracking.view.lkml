@@ -1,5 +1,7 @@
 view: api_tracking {
-  sql_table_name: "DBT_REVENUE"."FACT_API_TRACKING"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revenue.fact_api_tracking
+    -- if prod -- analytics.dbt_revenue.fact_api_tracking
     ;;
 
   dimension_group: created_at {

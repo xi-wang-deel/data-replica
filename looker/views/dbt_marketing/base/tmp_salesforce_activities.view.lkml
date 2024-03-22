@@ -1,5 +1,8 @@
 view: tmp_salesforce_activities {
-  sql_table_name: "DBT_MARKETING"."TMP_SALESFORCE_ACTIVITIES" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.tmp_salesforce_activities
+    -- if prod -- analytics.dbt_marketing.tmp_salesforce_activities
+    ;;
 
 ##################
 #---DIMENSIONS---#

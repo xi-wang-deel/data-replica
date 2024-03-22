@@ -1,5 +1,7 @@
 view: payments {
-  sql_table_name: "DBT_PAYMENTS"."PAYMENTS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.payments
+        -- if prod -- analytics.dbt_payments.payments
     ;;
 
   dimension: amount {

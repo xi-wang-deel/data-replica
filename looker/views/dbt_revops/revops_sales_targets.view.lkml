@@ -1,5 +1,7 @@
 view: revops_sales_targets {
-  sql_table_name: "DBT_REVOPS"."REVOPS_SALES_TARGETS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revops.revops_sales_targets
+    -- if prod -- analytics.dbt_revops.revops_sales_targets
     ;;
 
   dimension: revops_sales_targets_id {

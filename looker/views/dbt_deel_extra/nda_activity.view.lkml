@@ -1,5 +1,8 @@
 view: nda_activity {
-  sql_table_name: "DBT_DEEL_EXTRA"."NDA_ACTIVITY" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.nda_activity
+    -- if prod -- analytics.dbt_deel_extra.nda_activity
+    ;;
 
   set: details {
     fields: [

@@ -1,7 +1,10 @@
 
 view: rpt_payroll_efficiency {
   label: "rpt_payroll_efficiency"
-  sql_table_name: dbt_payroll.rpt_payroll_efficiency ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.rpt_payroll_efficiency
+    -- if prod -- analytics.dbt_payroll.rpt_payroll_efficiency
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,8 @@
 view: vitally_tasks_api {
-  sql_table_name: "DBT_SUCCESS"."VITALLY_TASKS_API" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.vitally_tasks_api
+    -- if prod -- analytics.dbt_success.vitally_tasks_api
+    ;;
 
   dimension: account_id {
     hidden: yes

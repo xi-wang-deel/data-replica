@@ -1,5 +1,8 @@
 view: dim_looker_users {
-  sql_table_name: dbt_admin.dim_looker_users ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.dim_looker_users
+    -- if prod -- analytics.dbt_admin.dim_looker_users
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,6 +1,8 @@
-  view: fintech_invoice_monthly_checks {
-    sql_table_name: "DBT_BUSINESS_CONTROL"."FINTECH_INVOICE_MONTHLY_CHECKS"
-      ;;
+view: fintech_invoice_monthly_checks {
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_business_control.fintech_invoice_monthly_checks
+        -- if prod -- analytics.dbt_business_control.fintech_invoice_monthly_checks
+        ;;
 
     dimension_group: analysed_month {
       type: time

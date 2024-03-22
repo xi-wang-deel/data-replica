@@ -1,5 +1,7 @@
 view: unsubscribe_list {
-  sql_table_name: "DBT_MARKETING"."UNSUBSCRIBE_LIST"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.unsubscribe_list
+    -- if prod -- analytics.dbt_marketing.unsubscribe_list
     ;;
 
     dimension: email {

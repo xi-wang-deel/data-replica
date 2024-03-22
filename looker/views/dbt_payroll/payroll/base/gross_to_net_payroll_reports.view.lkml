@@ -1,6 +1,9 @@
 view: gross_to_net_payroll_reports {
   label: "Gross to Net Reports"
-  sql_table_name: dbt_payroll.gross_to_net_payroll_reports ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.gross_to_net_payroll_reports
+    -- if prod -- analytics.dbt_payroll.gross_to_net_payroll_reports
+    ;;
 
 ##################
 #---VIEW ADMIN---#

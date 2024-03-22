@@ -1,5 +1,7 @@
 view: fact_referral_emails {
-  sql_table_name: "DBT_PRODUCT"."FACT_REFERRAL_EMAILS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_referral_emails
+    -- if prod -- analytics.dbt_product.fact_referral_emails
     ;;
 
   dimension: email_id {

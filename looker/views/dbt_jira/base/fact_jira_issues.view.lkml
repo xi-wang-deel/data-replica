@@ -1,6 +1,8 @@
 view: fact_jira_issues {
-  sql_table_name: dbt_jira.fact_jira_issues ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_jira.fact_jira_issues
+    -- if prod -- analytics.dbt_jira.fact_jira_issues
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

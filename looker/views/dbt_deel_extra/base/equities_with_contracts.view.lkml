@@ -1,5 +1,8 @@
 view: equities_with_contracts {
-  sql_table_name: dbt_deel_extra.equities_with_contracts ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.equities_with_contracts
+    -- if prod -- analytics.dbt_deel_extra.equities_with_contracts
+    ;;
 
 ##################
 #---VIEW ADMIN---#

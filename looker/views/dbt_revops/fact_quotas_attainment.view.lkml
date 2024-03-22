@@ -1,5 +1,7 @@
 view: fact_quotas_attainment {
-  sql_table_name: "DBT_REVOPS"."FACT_QUOTAS_ATTAINMENT"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revops.fact_quotas_attainment
+    -- if prod -- analytics.dbt_revops.fact_quotas_attainment
     ;;
 
   dimension: manager {

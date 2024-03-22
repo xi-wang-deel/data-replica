@@ -1,5 +1,7 @@
 view: dim_crediting_multipliers {
-  sql_table_name: "DBT_REVOPS"."DIM_CREDITING_MULTIPLIERS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revops.dim_crediting_multipliers
+    -- if prod -- analytics.dbt_revops.dim_crediting_multipliers
     ;;
 
   dimension: multiplier {

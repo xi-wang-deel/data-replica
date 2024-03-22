@@ -1,5 +1,8 @@
 view: active_contractors_30d {
-  sql_table_name: "DBT_POSTGRES_RDS"."RUNNING_30D_ACTIVE_CONTRACTORS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.running_30d_active_contractors
+    -- if prod -- analytics.dbt_postgres_rds.running_30d_active_contractors
+    ;;
 
   dimension: running_30d_active_contractors {
     type: number

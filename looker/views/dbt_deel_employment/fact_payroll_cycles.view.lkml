@@ -1,6 +1,9 @@
 view: fact_payroll_cycles {
   label: "Fact Payroll Cycles"
-  sql_table_name: dbt_payroll.fact_payroll_cycles ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.fact_payroll_cycles
+    -- if prod -- analytics.dbt_payroll.fact_payroll_cycles
+    ;;
 
 ##################
 #---VIEW ADMIN---#

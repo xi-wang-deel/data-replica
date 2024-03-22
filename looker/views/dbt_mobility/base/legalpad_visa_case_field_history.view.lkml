@@ -1,6 +1,8 @@
 view: legalpad_visa_field_history {
-  sql_table_name: dbt_mobility.legalpad_visa_field_history ;;
-
+    sql_table_name:
+    -- if dev -- dev_analytics.dbt_mobility.legalpad_visa_field_history
+    -- if prod -- analytics.dbt_mobility.legalpad_visa_field_history
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

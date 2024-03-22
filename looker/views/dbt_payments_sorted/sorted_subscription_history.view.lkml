@@ -1,7 +1,9 @@
 view: sorted_subscription_history {
   view_label: "Sorted Stripe Subscription History"
-  sql_table_name: "DBT_STRIPE_SORTED"."SORTED_SUBSCRIPTION_HISTORY"
-  ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_stripe_sorted.sorted_subscription_history
+    -- if prod -- analytics.dbt_stripe_sorted.sorted_subscription_history
+    ;;
 
   dimension: subscription_id {
     type: string

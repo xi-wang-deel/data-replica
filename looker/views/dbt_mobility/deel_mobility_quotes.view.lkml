@@ -1,6 +1,9 @@
 view: deel_mobility_quotes {
-  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_QUOTES"
+    sql_table_name:
+    -- if dev -- dev_analytics.dbt_mobility.deel_mobility_quotes
+    -- if prod -- analytics.dbt_mobility.deel_mobility_quotes
     ;;
+
   dimension: quote_id {
     primary_key: yes
     type: string

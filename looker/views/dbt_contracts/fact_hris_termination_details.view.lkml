@@ -1,5 +1,7 @@
 view: fact_hris_termination_details {
-  sql_table_name: "DBT_CONTRACTS"."FACT_HRIS_TERMINATION_DETAILS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.fact_hris_termination_details
+    -- if prod -- analytics.dbt_contracts.fact_hris_termination_details
     ;;
 
 ##################

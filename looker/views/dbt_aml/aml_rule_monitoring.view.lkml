@@ -1,5 +1,7 @@
 view: aml_rule_monitoring {
-  sql_table_name: "DBT_AML"."AML_RULE_MONITORING"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_aml.aml_rule_monitoring
+    -- if prod -- analytics.dbt_aml.aml_rule_monitoring
     ;;
 
   dimension: created_at {

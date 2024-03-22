@@ -1,5 +1,7 @@
 view: zendesk_support_deel__tickets_support_rate {
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_support_rate
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__tickets_support_rate
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__tickets_support_rate
     ;;
 
 ##################

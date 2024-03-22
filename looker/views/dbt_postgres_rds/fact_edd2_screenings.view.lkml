@@ -1,5 +1,7 @@
 view: fact_edd2_screenings {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_EDD2_SCREENINGS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_edd2_screenings
+    -- if prod -- analytics.dbt_postgres_rds.fact_edd2_screenings
     ;;
 
   dimension: additional_file_id {

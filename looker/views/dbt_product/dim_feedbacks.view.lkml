@@ -1,5 +1,8 @@
 view: dim_feedbacks {
-  sql_table_name: "DBT_PRODUCT"."DIM_FEEDBACKS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.dim_feedbacks
+    -- if prod -- analytics.dbt_product.dim_feedbacks
+    ;;
 
   ##################
 #---VIEW ADMIN---#

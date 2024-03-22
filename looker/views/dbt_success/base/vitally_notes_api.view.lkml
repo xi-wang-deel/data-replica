@@ -1,5 +1,8 @@
 view: vitally_notes_api {
-  sql_table_name: "DBT_SUCCESS"."VITALLY_NOTES_API" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.vitally_notes_api
+    -- if prod -- analytics.dbt_success.vitally_notes_api
+    ;;
 
   dimension: note_assignee_email {
     description: "The email of the Admin assigned to the note"

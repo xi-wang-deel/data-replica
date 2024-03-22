@@ -1,5 +1,7 @@
 view: sorted_business {
-  sql_table_name: "DBT_SORTED_PUBLIC"."SORTED_BUSINESS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sorted_public.sorted_business
+    -- if prod -- analytics.dbt_sorted_public.sorted_business
     ;;
 
   dimension: assigned_tax_advisor_id {

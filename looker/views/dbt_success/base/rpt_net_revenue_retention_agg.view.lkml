@@ -1,5 +1,8 @@
 view: rpt_net_revenue_retention_agg {
-  sql_table_name: "DBT_SUCCESS"."RPT_NET_REVENUE_RETENTION_AGG" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.rpt_net_revenue_retention_agg
+    -- if prod -- analytics.dbt_success.rpt_net_revenue_retention_agg
+    ;;
 
   dimension_group: analysed_month {
     description: "Month of revenue activity, using revenue date from the revenues table"

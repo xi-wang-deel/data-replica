@@ -1,5 +1,7 @@
 view: time_off_requests {
-  sql_table_name: "DBT_DEEL_TIME_OFF"."TIME_OFF_REQUESTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_time_off.time_off_requests
+    -- if prod -- analytics.dbt_deel_time_off.time_off_requests
     ;;
 
   dimension_group: approved_at {

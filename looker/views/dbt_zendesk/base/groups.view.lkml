@@ -2,8 +2,10 @@ include: "groups.view.lkml"
 
 
 view: groups {
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__groups ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__groups
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__groups
+    ;;
 
 ##################
 #---VIEW ADMIN---#

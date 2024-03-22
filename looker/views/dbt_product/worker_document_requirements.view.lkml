@@ -1,5 +1,9 @@
 view: worker_document_requirements {
-  sql_table_name: "DBT_PRODUCT"."WORKER_DOCUMENT_REQUIREMENTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.worker_document_requirements
+    -- if prod -- analytics.dbt_product.worker_document_requirements
+    ;;
+
   drill_fields: [worker_document_requirement_id]
 
   dimension: worker_document_requirement_id {

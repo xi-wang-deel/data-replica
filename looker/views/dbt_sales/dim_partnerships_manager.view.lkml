@@ -1,6 +1,8 @@
 view: dim_partnerships_manager {
-  sql_table_name: "DBT_SALES"."DIM_PARTNERSHIPS_MANAGER"
-  ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.dim_partnerships_manager
+    -- if prod -- analytics.dbt_sales.dim_partnerships_manager
+    ;;
 
   dimension: account_name {
     type: string

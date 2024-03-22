@@ -1,5 +1,7 @@
 view: share_authorizations {
-  sql_table_name: "DBT_PAYMENTS"."SHARE_AUTHORIZATIONS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.share_authorizations
+        -- if prod -- analytics.dbt_payments.share_authorizations
     ;;
 
   set: detail {

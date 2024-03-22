@@ -1,5 +1,7 @@
 view: team_kpis {
-  sql_table_name: "DBT_OKRS"."TEAM_KPIS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_okrs.team_kpis
+    -- if prod -- analytics.dbt_okrs.team_kpis
     ;;
 
   dimension_group: as_of {

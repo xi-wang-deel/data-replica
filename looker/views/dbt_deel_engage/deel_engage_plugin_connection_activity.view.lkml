@@ -1,5 +1,8 @@
 view: deel_engage_plugin_connection_activity {
-  sql_table_name: "DBT_DEEL_ENGAGE"."DEEL_ENGAGE_PLUGIN_CONNECTION_ACTIVITY" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_engage.deel_engage_plugin_connection_activity
+    -- if prod -- analytics.dbt_deel_engage.deel_engage_plugin_connection_activity
+    ;;
 
   dimension: unique_key {
     type: string

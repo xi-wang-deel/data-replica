@@ -1,5 +1,7 @@
 view: mobility_tickets_over_time_by_type {
-  sql_table_name: "DBT_MOBILITY"."RPT_TICKETS_OVER_TIME_BY_TYPE"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.rpt_tickets_over_time_by_type
+        -- if prod -- analytics.dbt_mobility.rpt_tickets_over_time_by_type
     ;;
 
   dimension: unique_key {

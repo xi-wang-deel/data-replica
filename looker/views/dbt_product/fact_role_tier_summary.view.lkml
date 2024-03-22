@@ -1,5 +1,7 @@
 view: fact_role_tier_summary {
-  sql_table_name: "DBT_PRODUCT"."FACT_ROLE_TIER_SUMMARY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_role_tier_summary
+    -- if prod -- analytics.dbt_product.fact_role_tier_summary
     ;;
 
   dimension: organization_id {

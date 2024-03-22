@@ -1,6 +1,8 @@
-  view: rpt_false_positive_reconciliations {
-    sql_table_name: "DBT_TREASURY"."RPT_FALSE_POSITIVE_RECONCILIATIONS"
-      ;;
+view: rpt_false_positive_reconciliations {
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.rpt_false_positive_reconciliations
+    -- if prod -- analytics.dbt_treasury.rpt_false_positive_reconciliations
+    ;;
 
 ##################
 #---VIEW ADMIN---#

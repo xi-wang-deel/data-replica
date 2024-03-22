@@ -1,5 +1,8 @@
 view: fact_poa_verifications {
-  sql_table_name: dbt_postgres_rds.fact_poa_verifications ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_poa_verifications
+    -- if prod -- analytics.dbt_postgres_rds.fact_poa_verifications
+    ;;
 
   ##################
   #---VIEW ADMIN---#

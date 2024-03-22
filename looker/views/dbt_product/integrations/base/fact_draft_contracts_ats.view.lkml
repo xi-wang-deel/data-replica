@@ -1,5 +1,7 @@
 view: fact_draft_contracts_ats {
-  sql_table_name: "DBT_PRODUCT"."FACT_DRAFT_CONTRACTS_ATS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_draft_contracts_ats
+    -- if prod -- analytics.dbt_product.fact_draft_contracts_ats
     ;;
 
   dimension: contract_id {

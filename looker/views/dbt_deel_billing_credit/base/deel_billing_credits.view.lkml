@@ -1,5 +1,8 @@
 view: deel_billing_credits {
-  sql_table_name: dbt_payments.deel_billing_credits ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payments.deel_billing_credits
+    -- if prod -- analytics.dbt_payments.deel_billing_credits
+    ;;
 
 ##################
 #---DESCRIPTION---#

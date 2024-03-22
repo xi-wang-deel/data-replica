@@ -1,5 +1,7 @@
 view: legalpad_visa_cases {
-  sql_table_name: "DBT_MOBILITY"."LEGALPAD_VISA_CASES"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.legalpad_visa_cases
+        -- if prod -- analytics.dbt_mobility.legalpad_visa_cases
     ;;
 
   dimension: account_executive_id {

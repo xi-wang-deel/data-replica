@@ -1,5 +1,7 @@
 view: manual_screenings_per_active_contractor {
-  sql_table_name: "DBT_PRODUCT"."MANUAL_SCREENINGS_PER_ACTIVE_CONTRACTOR"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.manual_screenings_per_active_contractor
+    -- if prod -- analytics.dbt_product.manual_screenings_per_active_contractor
     ;;
 
   dimension_group: month {

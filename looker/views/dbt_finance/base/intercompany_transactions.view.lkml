@@ -1,5 +1,8 @@
 view: intercompany_transactions {
-  sql_table_name: dbt_finance.fintech_intercompany_transactions ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_finance.fintech_intercompany_transactions
+    -- if prod -- analytics.dbt_finance.fintech_intercompany_transactions
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,7 @@
 view: contractor_failed_reactivated_invoices_paid_to_contractors {
-  sql_table_name: "DBT_BUSINESS_CONTROL"."CONTRACTOR_FAILED_REACTIVATED_INVOICES_PAID_TO_CONTRACTORS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_business_control.contractor_failed_reactivated_invoices_paid_to_contractors
+    -- if prod -- analytics.dbt_business_control.contractor_failed_reactivated_invoices_paid_to_contractors
     ;;
 
   dimension: automation_rules_name {

@@ -1,5 +1,7 @@
 view: resource_downloads {
-  sql_table_name: "DBT_MARKETING"."RESOURCE_DOWNLOADS_ATTRIBUTION"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.resource_downloads_attribution
+    -- if prod -- analytics.dbt_marketing.resource_downloads_attribution
     ;;
 
   dimension: conversion_id {

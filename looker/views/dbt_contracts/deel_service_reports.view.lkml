@@ -1,5 +1,7 @@
 view: deel_service_reports {
-  sql_table_name: "DBT_CONTRACTS"."DEEL_SERVICE_REPORTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.deel_service_reports
+    -- if prod -- analytics.dbt_contracts.deel_service_reports
     ;;
 
   dimension: amount {

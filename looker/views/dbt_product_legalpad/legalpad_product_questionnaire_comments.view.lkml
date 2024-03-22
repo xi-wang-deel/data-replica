@@ -1,5 +1,7 @@
 view: legalpad_product_questionnaire_comments {
-  sql_table_name: "DBT_PRODUCT_LEGALPAD"."LEGALPAD_PRODUCT_QUESTIONNAIRE_COMMENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product_legalpad.legalpad_product_questionnaire_comments
+    -- if prod -- analytics.dbt_product_legalpad.legalpad_product_questionnaire_comments
     ;;
 
   dimension: answer_id {

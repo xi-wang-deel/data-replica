@@ -1,5 +1,8 @@
 view: fact_background_checks {
-  sql_table_name: dbt_product.fact_background_checks ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_background_checks
+    -- if prod -- analytics.dbt_product.fact_background_checks
+    ;;
 
 ##################
 #---VIEW ADMIN---#

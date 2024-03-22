@@ -1,5 +1,7 @@
 view: dim_background_check_accounts {
-  sql_table_name: "DBT_PRODUCT"."DIM_BACKGROUND_CHECK_ACCOUNTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.dim_background_check_accounts
+    -- if prod -- analytics.dbt_product.dim_background_check_accounts
     ;;
 
   dimension: background_check_account_id {

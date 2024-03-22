@@ -1,5 +1,7 @@
 view: paid_marketing_performance {
-  sql_table_name: "DBT_MARKETING"."PAID_MARKETING_PERFORMANCE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.paid_marketing_performance
+    -- if prod -- analytics.dbt_marketing.paid_marketing_performance
     ;;
 
   #################

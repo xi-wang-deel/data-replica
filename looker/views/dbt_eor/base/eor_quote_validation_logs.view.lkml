@@ -1,5 +1,8 @@
 view: eor_quote_validation_logs {
-  sql_table_name: dbt_eor.eor_quote_validation_logs ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.eor_quote_validation_logs
+    -- if prod -- analytics.dbt_eor.eor_quote_validation_logs
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,8 @@
 view: fact_integration_sync_attempts {
-  sql_table_name: dbt_deel_integrations.fact_integration_sync_attempts ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_integrations.fact_integration_sync_attempts
+    -- if prod -- analytics.dbt_deel_integrations.fact_integration_sync_attempts
+    ;;
 
 ##################
 #---VIEW ADMIN---#

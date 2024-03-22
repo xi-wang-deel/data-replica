@@ -1,5 +1,7 @@
 view: fact_signup_and_onboarding_organizations {
-  sql_table_name: "DBT_PRODUCT"."FACT_SIGNUP_AND_ONBOARDING_ORGANIZATIONS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_signup_and_onboarding_organizations
+    -- if prod -- analytics.dbt_product.fact_signup_and_onboarding_organizations
     ;;
 
   dimension: organization_id {

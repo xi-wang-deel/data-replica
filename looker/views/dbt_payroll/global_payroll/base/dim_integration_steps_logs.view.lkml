@@ -1,5 +1,7 @@
 view: dim_integration_steps_logs {
-  sql_table_name: "DBT_PAYROLL"."DIM_INTEGRATION_STEPS_LOGS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_integration_steps_logs
+    -- if prod -- analytics.dbt_payroll.dim_integration_steps_logs
     ;;
 
   #####################

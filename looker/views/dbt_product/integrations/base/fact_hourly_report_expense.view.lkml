@@ -1,5 +1,7 @@
 view: fact_hourly_report_expense {
-  sql_table_name: "DBT_PRODUCT"."FACT_HOURLY_REPORT_EXPENSE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_hourly_report_expense
+    -- if prod -- analytics.dbt_product.fact_hourly_report_expense
     ;;
 
   dimension: contract_id {

@@ -1,5 +1,8 @@
 view: rpt_ic_eor_offboardings {
-  sql_table_name: dbt_success.rpt_ic_eor_offboardings ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.rpt_ic_eor_offboardings
+    -- if prod -- analytics.dbt_success.rpt_ic_eor_offboardings
+    ;;
 
 ##################
 #---DESCRIPTION---#

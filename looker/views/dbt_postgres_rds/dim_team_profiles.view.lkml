@@ -1,5 +1,7 @@
 view: dim_team_profiles {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_TEAM_PROFILES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_team_profiles
+    -- if prod -- analytics.dbt_postgres_rds.dim_team_profiles
     ;;
 
   dimension: organization_team_profile_id {

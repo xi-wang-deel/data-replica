@@ -1,5 +1,7 @@
 view: upselling_deel_premium {
-  sql_table_name: "DBT_PRODUCT"."UPSELLING_DEEL_PREMIUM"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.upselling_deel_premium
+    -- if prod -- analytics.dbt_product.upselling_deel_premium
     ;;
 
   dimension_group: date {

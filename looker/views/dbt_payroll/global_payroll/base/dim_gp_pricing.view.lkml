@@ -1,6 +1,10 @@
 view: dim_gp_pricing {
   label: "dim_gp_pricing"
-  sql_table_name: dbt_payroll.dim_gp_pricing ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_gp_pricing
+    -- if prod -- analytics.dbt_payroll.dim_gp_pricing
+    ;;
+
 
 ##################
 #---VIEW ADMIN---#

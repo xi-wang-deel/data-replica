@@ -1,5 +1,7 @@
 view: salesforce_opportunities {
-  sql_table_name: "DBT_MARKETING"."SALESFORCE_OPPORTUNITIES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.salesforce_opportunities
+    -- if prod -- analytics.dbt_marketing.salesforce_opportunities
     ;;
 
   dimension: account_id {

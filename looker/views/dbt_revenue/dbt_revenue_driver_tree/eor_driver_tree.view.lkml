@@ -1,7 +1,8 @@
 view: eor_driver_tree {
-  sql_table_name: "DBT_REVENUE_DRIVER_TREE"."EOR_DRIVER_TREE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revenue_driver_tree.eor_driver_tree
+    -- if prod -- analytics.dbt_revenue_driver_tree.eor_driver_tree
     ;;
-
   dimension: analysed_month {
     type: string
     sql: ${TABLE}."MTH_TO_ANALYSE" ;;  

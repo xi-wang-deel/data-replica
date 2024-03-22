@@ -1,6 +1,9 @@
 view: dim_revenue_stream {
-  sql_table_name: "DBT_REVENUE"."DIM_REVENUE_STREAM"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revenue.dim_revenue_stream
+    -- if prod -- analytics.dbt_revenue.dim_revenue_stream
     ;;
+
 
   dimension: revenue_stream_id {
     primary_key: yes

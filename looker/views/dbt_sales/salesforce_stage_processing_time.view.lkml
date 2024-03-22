@@ -1,5 +1,7 @@
 view: salesforce_stage_processing_time {
-  sql_table_name: "DBT_SALES"."SALESFORCE_STAGE_PROCESSING_TIME"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.salesforce_stage_processing_time
+    -- if prod -- analytics.dbt_sales.salesforce_stage_processing_time
     ;;
 
   dimension: opportunity_id {

@@ -1,6 +1,10 @@
 view: fact_deel_engine_rules {
   label: "fact_deel_engine_rules"
-  sql_table_name: dbt_deel_engine.fact_deel_engine_rules ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_engine.fact_deel_engine_rules
+    -- if prod -- analytics.dbt_deel_engine.fact_deel_engine_rules
+    ;;
+
 
 ##################
 #---VIEW ADMIN---#

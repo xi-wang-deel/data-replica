@@ -1,5 +1,8 @@
 view: rpt_reconciliation_metric {
-  sql_table_name: dbt_treasury.rpt_reconciliation_metric ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.rpt_reconciliation_metric
+    -- if prod -- analytics.dbt_treasury.rpt_reconciliation_metric
+    ;;
 
 ##################
 #---VIEW ADMIN---#

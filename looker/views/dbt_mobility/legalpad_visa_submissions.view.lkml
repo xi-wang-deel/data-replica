@@ -1,5 +1,7 @@
 view: legalpad_visa_submissions {
-  sql_table_name: "DBT_MOBILITY"."LEGALPAD_VISA_SUBMISSIONS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.legalpad_visa_submissions
+        -- if prod -- analytics.dbt_mobility.legalpad_visa_submissions
     ;;
 
   dimension_group: case_approval {

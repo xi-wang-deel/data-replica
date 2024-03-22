@@ -1,5 +1,7 @@
 view: fact_contracts_activity {
-  sql_table_name: "DBT_CONTRACTS"."FACT_CONTRACTS_ACTIVITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.fact_contracts_activity
+    -- if prod -- analytics.dbt_contracts.fact_contracts_activity
     ;;
 
 ##################

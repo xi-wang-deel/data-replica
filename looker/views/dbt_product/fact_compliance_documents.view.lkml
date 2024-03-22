@@ -1,5 +1,8 @@
 view: fact_compliance_documents {
-  sql_table_name: dbt_product.fact_compliance_documents ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_compliance_documents
+    -- if prod -- analytics.dbt_product.fact_compliance_documents
+    ;;
 
 ##################
 #---VIEW ADMIN---#

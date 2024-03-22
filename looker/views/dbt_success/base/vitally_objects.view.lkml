@@ -1,5 +1,7 @@
 view: vitally_objects {
-  sql_table_name: "DBT_SUCCESS"."CS_LEADERBOARD"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.cs_leaderboard
+    -- if prod -- analytics.dbt_success.cs_leaderboard
     ;;
 
   dimension: vitally_object_id {

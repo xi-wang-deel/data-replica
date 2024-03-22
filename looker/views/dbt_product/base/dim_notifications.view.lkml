@@ -1,8 +1,8 @@
 view: dim_notifications {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_product.dim_notifications
-  -- if prod -- analytics.dbt_product.dim_notifications
-  ;;
+    -- if dev -- dev_analytics.dbt_product.dim_notifications
+    -- if prod -- analytics.dbt_product.dim_notifications
+    ;;
 
 ##################
 #---VIEW ADMIN---#

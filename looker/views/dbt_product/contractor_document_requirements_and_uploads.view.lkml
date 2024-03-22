@@ -1,5 +1,7 @@
 view: contractor_document_requirements_and_uploads {
-  sql_table_name: "DBT_PRODUCT"."CONTRACTOR_DOCUMENT_REQUIREMENTS_AND_UPLOADS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.contractor_document_requirements_and_uploads
+    -- if prod -- analytics.dbt_product.contractor_document_requirements_and_uploads
     ;;
 
   dimension_group: approved {

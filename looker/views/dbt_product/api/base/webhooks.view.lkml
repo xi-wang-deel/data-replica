@@ -1,5 +1,8 @@
 view: webhooks {
-  sql_table_name: "DBT_PRODUCT"."WEBHOOKS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.webhooks
+    -- if prod -- analytics.dbt_product.webhooks
+    ;;
 
   dimension: webhook_id {
     primary_key: yes

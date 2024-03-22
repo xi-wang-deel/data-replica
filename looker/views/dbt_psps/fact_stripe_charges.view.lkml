@@ -1,5 +1,7 @@
 view: fact_stripe_charges {
-  sql_table_name: "DBT_PSPS"."FACT_STRIPE_CHARGES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_psps.fact_stripe_charges
+    -- if prod -- analytics.dbt_psps.fact_stripe_charges
     ;;
 
   dimension: amount {

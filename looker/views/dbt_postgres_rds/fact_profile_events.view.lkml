@@ -1,5 +1,7 @@
 view: fact_profile_events {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_PROFILE_EVENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_profile_events
+    -- if prod -- analytics.dbt_postgres_rds.fact_profile_events
     ;;
 
   dimension: actor_id {

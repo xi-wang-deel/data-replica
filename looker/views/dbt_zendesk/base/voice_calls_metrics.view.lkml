@@ -1,7 +1,9 @@
 view: voice_calls_metrics {
   view_label: "Voice Calls"
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__calls_metrics ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__calls_metrics
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__calls_metrics
+    ;;
 
 ##################
 #---VIEW ADMIN---#

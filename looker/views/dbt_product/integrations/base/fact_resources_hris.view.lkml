@@ -1,5 +1,7 @@
 view: fact_resources_hris {
-  sql_table_name: "DBT_PRODUCT"."FACT_RESOURCES_HRIS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_resources_hris
+    -- if prod -- analytics.dbt_product.fact_resources_hris
     ;;
 
   dimension_group: created {

@@ -1,5 +1,7 @@
 view: base_sales_reporting {
-  sql_table_name: "DBT_REVOPS"."BASE_SALES_REPORTING"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revops.base_sales_reporting
+    -- if prod -- analytics.dbt_revops.base_sales_reporting
     ;;
 
 #######

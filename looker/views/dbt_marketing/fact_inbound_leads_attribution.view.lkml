@@ -1,5 +1,7 @@
 view: inbound_leads {
-  sql_table_name: "DBT_MARKETING"."FACT_INBOUND_LEADS_ATTRIBUTION"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.fact_inbound_leads_attribution
+    -- if prod -- analytics.dbt_marketing.fact_inbound_leads_attribution
     ;;
 
   dimension: id {

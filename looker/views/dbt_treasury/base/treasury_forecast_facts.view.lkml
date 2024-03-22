@@ -1,5 +1,8 @@
 view: treasury_forecast_facts {
-  sql_table_name: dbt_treasury.treasury_forecast_facts ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.treasury_forecast_facts
+    -- if prod -- analytics.dbt_treasury.treasury_forecast_facts
+    ;;
 
 ##################
 #---VIEW ADMIN---#

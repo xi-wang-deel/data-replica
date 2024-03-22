@@ -1,5 +1,7 @@
 view: deel_wav_review_requests {
-  sql_table_name: "DBT_DEEL_SHIELD"."DEEL_WAV_REVIEW_REQUESTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_shield.deel_wav_review_requests
+    -- if prod -- analytics.dbt_deel_shield.deel_wav_review_requests
     ;;
 
   set: details {

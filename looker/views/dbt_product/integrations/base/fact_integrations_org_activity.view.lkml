@@ -1,5 +1,7 @@
 view: fact_integrations_org_activity {
-  sql_table_name: "DBT_PRODUCT"."FACT_INTEGRATIONS_ORG_ACTIVITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_integrations_org_activity
+    -- if prod -- analytics.dbt_product.fact_integrations_org_activity
     ;;
 
   dimension_group: activity_month {

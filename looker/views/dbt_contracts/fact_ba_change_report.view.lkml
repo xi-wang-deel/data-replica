@@ -1,6 +1,8 @@
-
 view: fact_ba_change_report {
-  sql_table_name: dbt_eor.fact_ba_change_report ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_ba_change_report
+    -- if prod -- analytics.dbt_eor.fact_ba_change_report
+    ;;
 
 ##################
 #---VIEW ADMIN---#

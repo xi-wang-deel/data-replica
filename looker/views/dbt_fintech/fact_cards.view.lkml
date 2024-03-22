@@ -1,5 +1,9 @@
 view: fact_cards {
-  sql_table_name: "DBT_DEEL_CARDS"."FACT_CARDS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_cards.fact_cards
+    -- if prod -- analytics.dbt_deel_cards.fact_cards
+    ;;
+
   drill_fields: [card_transaction_id]
 
   measure: count {

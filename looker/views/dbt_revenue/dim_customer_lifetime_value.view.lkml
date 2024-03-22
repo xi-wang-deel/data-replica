@@ -1,5 +1,7 @@
 view: dim_customer_lifetime_value {
-  sql_table_name: "DBT_REVENUE"."DIM_CUSTOMER_LIFETIME_VALUE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revenue.dim_customer_lifetime_value
+    -- if prod -- analytics.dbt_revenue.dim_customer_lifetime_value
     ;;
 
   dimension: avg_months_tenure {

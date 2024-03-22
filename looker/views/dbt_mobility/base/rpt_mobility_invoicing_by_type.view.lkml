@@ -10,8 +10,10 @@
 ## Description:'Data Owner: Orest Tokovenko, Platform & HR\nSlack Channel ID: C05B5SLE8CX\nDev Owner: None\n\nA combination of manual and automated background checks and their respective statuses\n';;
 
 view: rpt_mobility_invoicing_by_type {
-  sql_table_name: "DBT_MOBILITY"."RPT_MOBILITY_INVOICING_BY_TYPE" ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_mobility.rpt_mobility_invoicing_by_type
+    -- if prod -- analytics.dbt_mobility.rpt_mobility_invoicing_by_type
+    ;;
 #}
 
 ##################

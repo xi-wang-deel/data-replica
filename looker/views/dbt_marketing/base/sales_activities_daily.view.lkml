@@ -1,5 +1,8 @@
 view: sales_activities_daily {
-  sql_table_name: dbt_sales.sales_activities_daily ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.sales_activities_daily
+    -- if prod -- analytics.dbt_sales.sales_activities_daily
+    ;;
 
 ##################
 #---VIEW ADMIN---#

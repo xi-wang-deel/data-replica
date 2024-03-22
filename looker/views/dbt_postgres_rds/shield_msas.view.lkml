@@ -1,5 +1,7 @@
 view: shield_msas {
-  sql_table_name: "DBT_DEEL_SHIELD"."SHIELD_MSAS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_shield.shield_msas
+    -- if prod -- analytics.dbt_deel_shield.shield_msas
     ;;
 
   dimension: contract_id {

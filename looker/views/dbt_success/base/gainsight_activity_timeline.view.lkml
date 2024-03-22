@@ -1,5 +1,8 @@
 view: gainsight_activity_timeline {
-  sql_table_name: dbt_success.gainsight_activity_timeline ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.gainsight_activity_timeline
+    -- if prod -- analytics.dbt_success.gainsight_activity_timeline
+    ;;
 
 ##################
 #---VIEW ADMIN---#

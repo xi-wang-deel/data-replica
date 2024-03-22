@@ -1,5 +1,7 @@
 view: dim_salesforce_user {
-  sql_table_name: "DBT_SALES"."DIM_SALESFORCE_USER"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.dim_salesforce_user
+    -- if prod -- analytics.dbt_sales.dim_salesforce_user
     ;;
 
   dimension_group: created {

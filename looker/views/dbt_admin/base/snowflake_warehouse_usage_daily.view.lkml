@@ -1,5 +1,8 @@
 view: snowflake_warehouse_usage_daily {
-  sql_table_name: dbt_admin.snowflake_warehouse_usage_daily ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.snowflake_warehouse_usage_daily
+    -- if prod -- analytics.dbt_admin.snowflake_warehouse_usage_daily
+    ;;
 
 ##################
 #---VIEW ADMIN---#

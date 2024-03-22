@@ -1,5 +1,7 @@
 view: mailing_list {
-  sql_table_name: "DBT_MARKETING"."MAILING_LIST"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.mailing_list
+    -- if prod -- analytics.dbt_marketing.mailing_list
     ;;
 
   dimension: all_roles {

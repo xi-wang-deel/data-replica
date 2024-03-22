@@ -1,5 +1,7 @@
 view: fact_eor_payrolls {
-  sql_table_name: "DBT_EOR"."FACT_EOR_PAYROLLS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_payrolls
+    -- if prod -- analytics.dbt_eor.fact_eor_payrolls
     ;;
 
   dimension: amendment_user_id {

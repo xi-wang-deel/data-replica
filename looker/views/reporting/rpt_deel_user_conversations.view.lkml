@@ -1,6 +1,8 @@
 view: rpt_deel_user_conversations {
-  sql_table_name: "DBT_DEEL_WIKI"."RPT_DEEL_USER_CONVERSATIONS" ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_wiki.rpt_deel_user_conversations
+    -- if prod -- analytics.dbt_deel_wiki.rpt_deel_user_conversations
+    ;;
   dimension: answer {
     type: string
     sql: ${TABLE}."ANSWER" ;;

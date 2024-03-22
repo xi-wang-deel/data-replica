@@ -1,6 +1,9 @@
 view: rpt_recurring_items_potential_adopters {
   label: "rpt_recurring_items_potential_adopters"
-  sql_table_name: dbt_payroll.rpt_recurring_items_potential_adopters ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.rpt_recurring_items_potential_adopters
+    -- if prod -- analytics.dbt_payroll.rpt_recurring_items_potential_adopters
+    ;;
 
 ##################
 #---VIEW ADMIN---#

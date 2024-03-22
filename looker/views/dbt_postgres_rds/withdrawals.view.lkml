@@ -1,5 +1,7 @@
 view: withdrawals {
-  sql_table_name: "DBT_PAYMENTS"."WITHDRAWALS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payments.withdrawals
+    -- if prod -- analytics.dbt_payments.withdrawals
     ;;
 
   dimension: approval_required_reason {

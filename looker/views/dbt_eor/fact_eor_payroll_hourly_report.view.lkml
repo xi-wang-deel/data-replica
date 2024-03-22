@@ -1,7 +1,9 @@
 view: fact_eor_payroll_hourly_report {
-  sql_table_name: "DBT_EOR"."FACT_EOR_PAYROLL_HOURLY_REPORT"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_payroll_hourly_report
+    -- if prod -- analytics.dbt_eor.fact_eor_payroll_hourly_report
     ;;
-
+    
   dimension: hourly_report_id {
     type: number
     sql: ${TABLE}."HOURLY_REPORT_ID" ;;

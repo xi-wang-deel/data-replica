@@ -1,5 +1,8 @@
 view: fact_contracts {
-  sql_table_name: "DBT_CONTRACTS"."DIM_CONTRACTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.dim_contracts
+    -- if prod -- analytics.dbt_contracts.dim_contracts
+    ;;
 
     dimension: contract_id {
       group_label: "Contract Info"

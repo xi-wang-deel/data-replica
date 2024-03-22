@@ -1,6 +1,8 @@
 view: simplesat_hrx_nps_surveys {
-  sql_table_name: dbt_simplesat.simplesat_hrx_nps_surveys ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_simplesat.simplesat_hrx_nps_surveys
+    -- if prod -- analytics.dbt_simplesat.simplesat_hrx_nps_surveys
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

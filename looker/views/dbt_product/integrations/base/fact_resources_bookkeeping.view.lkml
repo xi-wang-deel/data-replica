@@ -1,5 +1,7 @@
 view: fact_resources_bookkeeping {
-  sql_table_name: "DBT_PRODUCT"."FACT_RESOURCES_BOOKKEEPING"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_resources_bookkeeping
+    -- if prod -- analytics.dbt_product.fact_resources_bookkeeping
     ;;
 
   dimension_group: created {

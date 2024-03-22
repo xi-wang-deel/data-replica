@@ -1,5 +1,8 @@
 view: provided_equipments {
-  sql_table_name: dbt_deel_extra.provided_equipments ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.provided_equipments
+    -- if prod -- analytics.dbt_deel_extra.provided_equipments
+    ;;
 
 ##################
 #---VIEW ADMIN---#

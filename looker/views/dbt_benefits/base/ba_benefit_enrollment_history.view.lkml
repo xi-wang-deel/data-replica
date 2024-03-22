@@ -1,5 +1,8 @@
 view: ba_benefit_enrollment_history {
-  sql_table_name: dbt_eor.fact_ba_benefit_enrollment_history ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_ba_benefit_enrollment_history
+    -- if prod -- analytics.dbt_eor.fact_ba_benefit_enrollment_history
+    ;;
 
 ##################
 #---VIEW ADMIN---#

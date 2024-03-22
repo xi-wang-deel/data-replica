@@ -1,5 +1,10 @@
 view: document_templates {
-  sql_table_name: "DBT_DEEL_FRAMEWORK"."DOCUMENT_TEMPLATES" ;;
+   sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_framework.document_templates
+    -- if prod -- analytics.dbt_deel_framework.document_templates
+    ;;
+
+
   set: details {
     fields: [
       document_template_id,

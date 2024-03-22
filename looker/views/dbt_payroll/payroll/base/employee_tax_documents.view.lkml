@@ -1,5 +1,7 @@
 view: employee_tax_documents {
-  sql_table_name: "DBT_PAYROLL"."EMPLOYEE_TAX_DOCUMENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.employee_tax_documents
+    -- if prod -- analytics.dbt_payroll.employee_tax_documents
     ;;
 
   ##################

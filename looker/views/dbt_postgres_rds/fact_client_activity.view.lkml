@@ -1,5 +1,7 @@
 view: client_activity {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CLIENT_ACTIVITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_client_activity
+    -- if prod -- analytics.dbt_postgres_rds.fact_client_activity
     ;;
 
   dimension_group: day {

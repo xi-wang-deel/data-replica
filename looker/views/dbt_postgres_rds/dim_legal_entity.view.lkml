@@ -1,5 +1,7 @@
 view: dim_legal_entity {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_LEGAL_ENTITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_legal_entity
+    -- if prod -- analytics.dbt_postgres_rds.dim_legal_entity
     ;;
 
 

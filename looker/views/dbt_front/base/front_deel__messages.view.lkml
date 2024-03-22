@@ -1,6 +1,8 @@
 view: front_deel__messages {
-  sql_table_name: dbt_front.front_deel__messages ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_front.front_deel__messages
+    -- if prod -- analytics.dbt_front.front_deel__messages
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

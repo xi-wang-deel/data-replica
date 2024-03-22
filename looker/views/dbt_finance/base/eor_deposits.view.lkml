@@ -1,5 +1,8 @@
 view: eor_deposits {
-  sql_table_name: "DBT_FINANCE"."EOR_DEPOSITS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_finance.eor_deposits
+    -- if prod -- analytics.dbt_finance.eor_deposits
+    ;;
 
 ##################
 #---VIEW ADMIN---#

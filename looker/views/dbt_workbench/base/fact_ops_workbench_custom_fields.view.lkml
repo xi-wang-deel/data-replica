@@ -1,5 +1,8 @@
 view: fact_ops_workbench_custom_fields {
-  sql_table_name: dbt_deel_ops_workbench.fact_ops_workbench_custom_fields ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench_custom_fields
+    -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench_custom_fields
+    ;;
 
 ##################
 #---VIEW ADMIN---#

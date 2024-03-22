@@ -1,5 +1,7 @@
 view: dim_organization_onboarding_info {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_ORGANIZATION_ONBOARDING_INFO"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_organization_onboarding_info
+    -- if prod -- analytics.dbt_postgres_rds.dim_organization_onboarding_info
     ;;
 
   dimension: organization_id {

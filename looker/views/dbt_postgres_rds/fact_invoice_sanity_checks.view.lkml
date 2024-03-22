@@ -1,5 +1,8 @@
 view: fact_invoice_sanity_checks {
-  sql_table_name: "DBT_INVOICES"."FACT_INVOICE_SANITY_CHECKS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_invoices.fact_invoice_sanity_checks
+    -- if prod -- analytics.dbt_invoices.fact_invoice_sanity_checks
+    ;;
 
   #########################
   #---    DIMENSIONS   ---#

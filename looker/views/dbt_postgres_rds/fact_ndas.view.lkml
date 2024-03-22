@@ -1,5 +1,7 @@
 view: fact_ndas {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_NDAS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_ndas
+    -- if prod -- analytics.dbt_postgres_rds.fact_ndas
     ;;
 
   dimension: client_signature {

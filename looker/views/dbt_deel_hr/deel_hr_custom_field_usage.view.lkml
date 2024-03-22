@@ -1,5 +1,7 @@
 view: deel_hr_custom_field_usage {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_CUSTOM_FIELD_USAGE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_custom_field_usage
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_custom_field_usage
     ;;
 
   dimension: contract_id {

@@ -1,5 +1,8 @@
 view: deel_abandoned_contracts {
-  sql_table_name: "DBT_CONTRACTS"."DEEL_ABANDONED_CONTRACTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.deel_abandoned_contracts
+    -- if prod -- analytics.dbt_contracts.deel_abandoned_contracts
+    ;;
 
   set: details {
     fields: [

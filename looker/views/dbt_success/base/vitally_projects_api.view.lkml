@@ -1,5 +1,8 @@
 view: vitally_projects_api {
-  sql_table_name: "DBT_SUCCESS"."VITALLY_PROJECTS_API" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.vitally_projects_api
+    -- if prod -- analytics.dbt_success.vitally_projects_api
+    ;;
 
   dimension: project_org_country_key {
     description: "This is a join key for joining GP projects to the CSAT submissions for GP onboarding phases"

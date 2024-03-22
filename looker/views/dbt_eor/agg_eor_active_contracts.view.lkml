@@ -1,7 +1,8 @@
-  view: agg_eor_active_contracts {
-  sql_table_name: "DBT_EOR"."AGG_EOR_ACTIVE_CONTRACTS"
+view: agg_eor_active_contracts {
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.agg_eor_active_contracts
+    -- if prod -- analytics.dbt_eor.agg_eor_active_contracts
     ;;
-
 
   ##################
   #---PARAMETERS---#

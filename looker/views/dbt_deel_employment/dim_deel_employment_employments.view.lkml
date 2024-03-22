@@ -1,5 +1,9 @@
 view: dim_deel_employment_employments {
-  sql_table_name: "DBT_PAYROLL"."DIM_PAYROLL_EMPLOYMENTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_payroll_employments
+    -- if prod -- analytics.dbt_payroll.dim_payroll_employments
+    ;;
+
 
   dimension: is_active_now {
     type: string

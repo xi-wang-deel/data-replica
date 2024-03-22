@@ -1,5 +1,7 @@
 view: fact_edd2_checks {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_EDD2_CHECKS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_edd2_checks
+    -- if prod -- analytics.dbt_postgres_rds.fact_edd2_checks
     ;;
 
   dimension: edd2_check_id {

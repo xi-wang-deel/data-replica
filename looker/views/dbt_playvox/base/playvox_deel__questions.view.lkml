@@ -1,5 +1,8 @@
 view: playvox_deel__questions {
-  sql_table_name: dbt_playvox.playvox_deel__questions ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_playvox.playvox_deel__questions
+    -- if prod -- analytics.dbt_playvox.playvox_deel__questions
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,8 @@
 view: active_clients {
-  sql_table_name: "DBT_POSTGRES_RDS"."RUNNING_ACTIVE_CLIENTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.running_active_clients
+    -- if prod -- analytics.dbt_postgres_rds.running_active_clients
+    ;;
 
   dimension: running_30d_active_clients {
     type: number

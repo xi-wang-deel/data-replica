@@ -1,5 +1,8 @@
 view: organization_eor_deposit_rules {
-  sql_table_name: dbt_deel_eor_experience.organization_eor_deposit_rules ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_eor_experience.organization_eor_deposit_rules
+    -- if prod -- analytics.dbt_deel_eor_experience.organization_eor_deposit_rules
+    ;;
 
 ##################
 #---VIEW ADMIN---#

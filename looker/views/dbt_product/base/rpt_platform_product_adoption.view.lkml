@@ -1,6 +1,8 @@
 view: rpt_platform_product_adoption {
-  sql_table_name: dbt_product.rpt_platform_product_adoption ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.rpt_platform_product_adoption
+    -- if prod -- analytics.dbt_product.rpt_platform_product_adoption
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

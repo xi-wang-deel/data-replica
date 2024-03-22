@@ -1,5 +1,7 @@
 view: fact_integration_survey_answers {
-  sql_table_name: "DBT_PRODUCT"."FACT_INTEGRATION_SURVEY_ANSWERS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_integration_survey_answers
+    -- if prod -- analytics.dbt_product.fact_integration_survey_answers
     ;;
 
   dimension: answer_id {

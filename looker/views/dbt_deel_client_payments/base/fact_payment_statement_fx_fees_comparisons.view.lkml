@@ -1,5 +1,8 @@
 view: fact_payment_statement_fx_fees_comparisons {
-  sql_table_name: dbt_deel_client_payments.fact_payment_statement_fx_fees_comparisons ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_client_payments.fact_payment_statement_fx_fees_comparisons
+    -- if prod -- analytics.dbt_deel_client_payments.fact_payment_statement_fx_fees_comparisons
+    ;;
 
 ##################
 #---VIEW ADMIN---#

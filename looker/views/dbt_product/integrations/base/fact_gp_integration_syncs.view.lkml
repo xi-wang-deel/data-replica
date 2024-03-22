@@ -1,5 +1,8 @@
 view: fact_gp_integration_syncs {
-  sql_table_name: dbt_deel_integrations.fact_gp_integration_syncs ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_integrations.fact_gp_integration_syncs
+    -- if prod -- analytics.dbt_deel_integrations.fact_gp_integration_syncs
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,8 @@
 view: horseman_subregion_sqo_targets {
-  sql_table_name: dbt_marketing.horseman_subregion_sqo_targets ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.horseman_subregion_sqo_targets
+    -- if prod -- analytics.dbt_marketing.horseman_subregion_sqo_targets
+    ;;
 
 ##################
 #---VIEW ADMIN---#

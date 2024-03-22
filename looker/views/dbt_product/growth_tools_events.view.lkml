@@ -1,5 +1,7 @@
 view: growth_tools_events {
-  sql_table_name: "DBT_PRODUCT"."GROWTH_TOOLS_EVENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.growth_tools_events
+    -- if prod -- analytics.dbt_product.growth_tools_events
     ;;
 
   dimension: event_name {

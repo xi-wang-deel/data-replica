@@ -1,6 +1,9 @@
 view: dim_employee_contract_additional_info {
-  sql_table_name: "DBT_EOR"."DIM_EMPLOYEE_CONTRACT_ADDITIONAL_INFO"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.dim_employee_contract_additional_info
+    -- if prod -- analytics.dbt_eor.dim_employee_contract_additional_info
     ;;
+
   drill_fields: [detail*]
 
   dimension: employee_contract_id {

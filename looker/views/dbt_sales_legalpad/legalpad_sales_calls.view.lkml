@@ -1,5 +1,7 @@
 view: legalpad_sales_calls {
-  sql_table_name: "DBT_SALES_LEGALPAD"."LEGALPAD_SALES_CALLS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_sales_calls
+    -- if prod -- analytics.dbt_sales_legalpad.legalpad_sales_calls
     ;;
 
   dimension: account_id {

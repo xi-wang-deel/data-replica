@@ -1,5 +1,8 @@
 view: fact_gp_organization {
-  sql_table_name: "DBT_PAYROLL"."FACT_GP_ORGANIZATION" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.fact_gp_organization
+    -- if prod -- analytics.dbt_payroll.fact_gp_organization
+    ;;
 
   dimension_group: first_payroll_cycle_generated {
     type: time

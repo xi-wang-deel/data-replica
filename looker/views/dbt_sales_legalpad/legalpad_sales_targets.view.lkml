@@ -1,5 +1,7 @@
 view: legalpad_sales_targets {
-  sql_table_name: "DBT_SALES_LEGALPAD"."LEGALPAD_SALES_TARGETS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_sales_targets
+    -- if prod -- analytics.dbt_sales_legalpad.legalpad_sales_targets
     ;;
 
   dimension: ae_headcount {

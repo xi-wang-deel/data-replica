@@ -1,6 +1,9 @@
 view: deel_mobility_visas {
-  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_VISAS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_visas
+        -- if prod -- analytics.dbt_mobility.deel_mobility_visas
     ;;
+
   drill_fields: [id]
 
   dimension: id {

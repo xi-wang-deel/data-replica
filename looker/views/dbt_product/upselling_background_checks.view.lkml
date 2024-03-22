@@ -1,5 +1,7 @@
 view: upselling_background_checks {
-  sql_table_name: "DBT_PRODUCT"."UPSELLING_BACKGROUND_CHECKS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.upselling_background_checks
+    -- if prod -- analytics.dbt_product.upselling_background_checks
     ;;
 
   dimension_group: date {

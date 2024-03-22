@@ -1,5 +1,8 @@
 view: dim_gp_smoke_test_logs {
-  sql_table_name: dbt_product.dim_gp_smoke_test_logs ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.dim_gp_smoke_test_logs
+    -- if prod -- analytics.dbt_product.dim_gp_smoke_test_logs
+    ;;
 
 ##################
 #---VIEW ADMIN---#

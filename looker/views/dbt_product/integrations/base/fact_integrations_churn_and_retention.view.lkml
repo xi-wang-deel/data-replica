@@ -1,5 +1,7 @@
 view: fact_integrations_churn_and_retention {
-  sql_table_name: "DBT_PRODUCT"."FACT_INTEGRATIONS_CHURN_AND_RETENTION"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_integrations_churn_and_retention
+    -- if prod -- analytics.dbt_product.fact_integrations_churn_and_retention
     ;;
 
   dimension_group: analyzed_month {

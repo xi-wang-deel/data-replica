@@ -1,5 +1,7 @@
 view: fact_contract_statuses_history {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACT_STATUSES_HISTORY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_contract_statuses_history
+    -- if prod -- analytics.dbt_postgres_rds.fact_contract_statuses_history
     ;;
 
   dimension: contract_id {

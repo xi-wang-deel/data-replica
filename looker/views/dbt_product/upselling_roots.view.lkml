@@ -1,5 +1,7 @@
 view: upselling_roots {
-  sql_table_name: "DBT_PRODUCT"."UPSELLING_ROOTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.upselling_roots
+    -- if prod -- analytics.dbt_product.upselling_roots
     ;;
 
   dimension_group: date {

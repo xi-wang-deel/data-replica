@@ -1,6 +1,9 @@
 view: rpt_payroll_gp_scorecard {
   label: "payroll"
-  sql_table_name: dbt_payroll.rpt_payroll_gp_scorecard ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.rpt_payroll_gp_scorecard
+    -- if prod -- analytics.dbt_payroll.rpt_payroll_gp_scorecard
+    ;;
 
 ##################
 #---VIEW ADMIN---#

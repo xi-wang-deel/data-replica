@@ -1,5 +1,7 @@
 view: fact_eor_sow {
-  sql_table_name: "DBT_EOR"."FACT_EOR_SOW"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_sow
+    -- if prod -- analytics.dbt_eor.fact_eor_sow
     ;;
 
   dimension: amended_items {

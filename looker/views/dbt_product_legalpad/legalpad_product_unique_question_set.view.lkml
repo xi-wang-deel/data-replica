@@ -1,5 +1,7 @@
 view: legalpad_product_unique_question_set {
-  sql_table_name: "DBT_PRODUCT_LEGALPAD"."LEGALPAD_PRODUCT_UNIQUE_QUESTION_SET"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product_legalpad.legalpad_product_unique_question_set
+    -- if prod -- analytics.dbt_product_legalpad.legalpad_product_unique_question_set
     ;;
 
   dimension: field_name {

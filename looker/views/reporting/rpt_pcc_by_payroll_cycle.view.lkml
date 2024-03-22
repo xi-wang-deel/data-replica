@@ -1,7 +1,9 @@
 view: rpt_pcc_by_payroll_cycle {
   label: "rpt_pcc_by_payroll_cycle"
-  sql_table_name: dbt_payroll.rpt_pcc_by_payroll_cycle ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.rpt_pcc_by_payroll_cycle
+    -- if prod -- analytics.dbt_payroll.rpt_pcc_by_payroll_cycle
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

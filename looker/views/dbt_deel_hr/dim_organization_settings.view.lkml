@@ -1,5 +1,8 @@
 view: dim_organization_settings {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_ORGANIZATION_SETTINGS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_organization_settings
+    -- if prod -- analytics.dbt_postgres_rds.dim_organization_settings
+    ;;
 
   dimension_group: created_at {
     type: time

@@ -1,6 +1,8 @@
 view: fact_connectivity_org_monthly_activity {
-  sql_table_name: dbt_deel_connectivity.fact_connectivity_org_monthly_activity ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_connectivity.fact_connectivity_org_monthly_activity
+    -- if prod -- analytics.dbt_deel_connectivity.fact_connectivity_org_monthly_activity
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

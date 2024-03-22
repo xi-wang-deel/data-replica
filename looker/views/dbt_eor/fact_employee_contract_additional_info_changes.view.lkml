@@ -1,5 +1,7 @@
 view: fact_employee_contract_additional_info_changes {
-  sql_table_name: "DBT_EOR"."FACT_EMPLOYEE_CONTRACT_ADDITIONAL_INFO_CHANGES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_employee_contract_additional_info_changes
+    -- if prod -- analytics.dbt_eor.fact_employee_contract_additional_info_changes
     ;;
 
   dimension_group: change {

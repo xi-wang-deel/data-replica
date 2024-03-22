@@ -1,5 +1,8 @@
 view: rpt_eor_termination_fact_jira {
-  sql_table_name: dbt_success.rpt_eor_termination_fact_jira ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.rpt_eor_termination_fact_jira
+    -- if prod -- analytics.dbt_success.rpt_eor_termination_fact_jira
+    ;;
 
 ##################
 #---DESCRIPTION---#

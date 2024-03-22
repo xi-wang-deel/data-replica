@@ -1,5 +1,7 @@
 view: fact_external_api_logs {
-  sql_table_name: "DBT_PRODUCT"."FACT_EXTERNAL_API_LOGS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_external_api_logs
+    -- if prod -- analytics.dbt_product.fact_external_api_logs
     ;;
 
   dimension: base_url {

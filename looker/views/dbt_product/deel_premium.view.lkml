@@ -1,5 +1,7 @@
 view: deel_premium {
-  sql_table_name: "DBT_PRODUCT"."DEEL_PREMIUM"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.deel_premium
+    -- if prod -- analytics.dbt_product.deel_premium
     ;;
 
   dimension: assessment {

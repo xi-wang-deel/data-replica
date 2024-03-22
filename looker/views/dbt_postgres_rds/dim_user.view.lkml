@@ -1,5 +1,7 @@
 view: dim_user {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_USER"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_user
+    -- if prod -- analytics.dbt_postgres_rds.dim_user
     ;;
 
   dimension_group: created {

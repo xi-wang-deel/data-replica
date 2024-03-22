@@ -1,5 +1,8 @@
 view: fact_ops_workbench_tasks {
-  sql_table_name: "DBT_DEEL_OPS_WORKBENCH"."FACT_OPS_WORKBENCH_TASKS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench_tasks
+    -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench_tasks
+    ;;
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20

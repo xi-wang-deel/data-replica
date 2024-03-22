@@ -1,5 +1,7 @@
 view: hris_upselling_heap_events {
-  sql_table_name: "DBT_PRODUCT"."HRIS_UPSELLING_HEAP_EVENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.hris_upselling_heap_events
+    -- if prod -- analytics.dbt_product.hris_upselling_heap_events
     ;;
 
   dimension: event_name {

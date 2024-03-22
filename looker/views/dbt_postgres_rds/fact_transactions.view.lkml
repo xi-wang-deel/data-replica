@@ -1,7 +1,8 @@
 view: fact_transactions {
-  sql_table_name: "DBT_PAYMENTS"."FACT_TRANSACTIONS"
-  ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payments.fact_transactions
+    -- if prod -- analytics.dbt_payments.fact_transactions
+    ;;
 
 ############    DIMENSIONS        ##############
 

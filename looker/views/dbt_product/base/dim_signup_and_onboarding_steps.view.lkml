@@ -1,5 +1,8 @@
 view: dim_signup_and_onboarding_steps {
-  sql_table_name: dbt_product.dim_signup_and_onboarding_profile_steps ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.dim_signup_and_onboarding_steps
+    -- if prod -- analytics.dbt_product.dim_signup_and_onboarding_steps
+    ;;
 
 ##################
 #---VIEW ADMIN---#

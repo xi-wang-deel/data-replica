@@ -1,5 +1,8 @@
 view: fact_deel_ai_users_activity {
-  sql_table_name: dbt_deel_ai.fact_deel_ai_users_activity ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_ai.fact_deel_ai_users_activity
+    -- if prod -- analytics.dbt_deel_ai.fact_deel_ai_users_activity
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,8 @@
 view: fact_activation_revenue_contributors {
-    sql_table_name: "DBT_BUSINESS_CONTROL"."FACT_ACTIVATION_REVENUE_CONTRIBUTORS";;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_business_control.fact_activation_revenue_contributors
+    -- if prod -- analytics.dbt_business_control.fact_activation_revenue_contributors
+    ;;
 
   ##################
   #---VIEW ADMIN---#

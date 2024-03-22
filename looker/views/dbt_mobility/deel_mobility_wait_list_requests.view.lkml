@@ -1,5 +1,7 @@
 view: deel_mobility_wait_list_requests {
-  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_WAIT_LIST_REQUESTS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_wait_list_requests
+        -- if prod -- analytics.dbt_mobility.deel_mobility_wait_list_requests
     ;;
 
   dimension: visa_wait_list_request_id {

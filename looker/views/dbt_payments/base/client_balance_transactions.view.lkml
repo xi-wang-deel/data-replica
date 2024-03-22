@@ -1,5 +1,8 @@
 view: client_balance_transactions {
-  sql_table_name: dbt_payments.client_balance_transactions ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payments.client_balance_transactions
+    -- if prod -- analytics.dbt_payments.client_balance_transactions
+    ;;
 
 ##################
 #---VIEW ADMIN---#

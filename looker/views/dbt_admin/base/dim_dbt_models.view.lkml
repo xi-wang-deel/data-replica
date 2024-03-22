@@ -1,5 +1,8 @@
 view: dim_dbt_models {
-  sql_table_name: dbt_admin.dim_dbt_models ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.dim_dbt_models
+    -- if prod -- analytics.dbt_admin.dim_dbt_models
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,7 @@
 view: fact_eor_time_offs {
-  sql_table_name: "DBT_EOR"."FACT_EOR_TIME_OFFS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_time_offs
+    -- if prod -- analytics.dbt_eor.fact_eor_time_offs
     ;;
 
   dimension_group: created {

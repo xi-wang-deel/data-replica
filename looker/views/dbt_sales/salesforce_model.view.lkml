@@ -1,5 +1,7 @@
 view: salesforce_model {
-  sql_table_name: "DBT_SALES"."SALESFORCE_MODEL"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.salesforce_model
+    -- if prod -- analytics.dbt_sales.salesforce_model
     ;;
 
   dimension: primary_key {

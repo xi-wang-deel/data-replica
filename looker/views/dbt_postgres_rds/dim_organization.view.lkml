@@ -3,7 +3,10 @@ view: dim_organization {
   derived_table: {
     sql:
         select *
-        from "DBT_POSTGRES_RDS"."DIM_ORGANIZATION"
+        from
+        -- if dev -- dev_analytics.dbt_postgres_rds.dim_organization
+        -- if prod -- analytics.dbt_postgres_rds.dim_organization
+
         where total_contracts_ever > 0 or account_id is not null -- in BI show only organizations with at least 1 contract or SF account
         ;;
   }

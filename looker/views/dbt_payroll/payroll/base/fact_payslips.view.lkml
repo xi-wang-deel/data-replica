@@ -1,5 +1,7 @@
 view: fact_payslips {
-  sql_table_name: "DBT_PAYROLL"."FACT_PAYSLIPS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.fact_payslips
+    -- if prod -- analytics.dbt_payroll.fact_payslips
     ;;
 
   dimension: payslip_id {

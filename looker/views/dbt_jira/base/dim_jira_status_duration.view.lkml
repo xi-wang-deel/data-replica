@@ -1,5 +1,8 @@
 view: dim_jira_status_duration {
-  sql_table_name: dbt_jira.dim_jira_status_duration ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_jira.dim_jira_status_duration
+    -- if prod -- analytics.dbt_jira.dim_jira_status_duration
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,5 +1,7 @@
 view: deel_hr_workflows {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_WORKFLOWS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_workflows
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_workflows
     ;;
 
   dimension_group: created {

@@ -1,5 +1,8 @@
 view: payments_method {
-  sql_table_name: "DBT_PAYMENTS"."PAYMENTS_METHOD" ;;
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.payments_method
+        -- if prod -- analytics.dbt_payments.payments_method
+    ;;
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20

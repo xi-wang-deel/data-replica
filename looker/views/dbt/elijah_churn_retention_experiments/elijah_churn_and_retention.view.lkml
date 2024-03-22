@@ -1,6 +1,9 @@
 view: elijah_churn_and_retention {
   view_label: "Elijah's Test C&R View"
-  sql_table_name: dbt_success.churn_and_retention ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.churn_and_retention
+    -- if prod -- analytics.dbt_success.churn_and_retention
+    ;;
 
 ##################
 #---VIEW ADMIN---#

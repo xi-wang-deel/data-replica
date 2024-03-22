@@ -1,5 +1,8 @@
 view: fact_api_org_monthly_activity {
-  sql_table_name: dbt_deel_api.fact_api_org_monthly_activity ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_api.fact_api_org_monthly_activity
+    -- if prod -- analytics.dbt_deel_api.fact_api_org_monthly_activity
+    ;;
 
 ##################
 #---VIEW ADMIN---#

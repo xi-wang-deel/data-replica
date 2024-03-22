@@ -1,5 +1,8 @@
 view: dim_products_of_interests {
-  sql_table_name: dbt_product.dim_products_of_interests ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.dim_products_of_interests
+    -- if prod -- analytics.dbt_product.dim_products_of_interests
+    ;;
 
 ##################
 #---VIEW ADMIN---#

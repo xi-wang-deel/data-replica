@@ -1,5 +1,7 @@
 view: tax_form_1099 {
-  sql_table_name: "DBT_PRODUCT"."TAX_FORM_1099"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.tax_form_1099
+    -- if prod -- analytics.dbt_product.tax_form_1099
     ;;
   drill_fields: [tax_form_1099_id]
 
