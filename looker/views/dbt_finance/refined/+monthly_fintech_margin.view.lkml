@@ -82,7 +82,7 @@ view: +monthly_fintech_margin {
     type: number
     sql: ${sum_margin_usd} / ${count_transactions} ;;
     description: "sum_margin_usd / count_transactions"
-    value_format_name: currency_value_format
+    value_format: "$0.00"
   }
 
   measure: sum_fx_final_usd_amount {

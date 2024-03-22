@@ -291,7 +291,7 @@ view: +contractor_withdrawals_fintech_margin {
     group_label: "Sum USD"
     label:: "Fintech Margin USD per Payment"
     description: "total_fintech_margin_usd /  count_transactions"
-    value_format_name: currency_value_format
+    value_format: "$0.00"
     sql: ${total_fintech_margin_usd} /  ${count_transactions};;
   }
   #}
@@ -312,7 +312,7 @@ view: +contractor_withdrawals_fintech_margin {
     group_label: "Sum USD - FX"
     label:: "Avg FX Revenue USD"
     description: "total_fx_revenue_usd / count_transactions"
-    value_format_name: currency_value_format
+    value_format: "$0.00"
     sql: ${total_fx_revenue_usd} / ${count_transactions};;
   }
   measure: fx_revenue_per_fx_transaction {
@@ -320,7 +320,7 @@ view: +contractor_withdrawals_fintech_margin {
     group_label: "Sum USD - FX"
     label:: "FX Revenue USD per FX Transaction "
     description: "total_fx_revenue_usd / count_fx_transactions"
-    value_format_name: currency_value_format
+    value_format: "$0.00"
     sql:div0(${total_fx_revenue_usd}, ${count_fx_transactions});;
   }
 
