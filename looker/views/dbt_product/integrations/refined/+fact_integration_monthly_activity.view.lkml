@@ -59,7 +59,7 @@ view: +fact_integration_monthly_activity {
 
   dimension: is_integration_deleted {
     type: yesno
-    sql: iff(${TABLE}.deleted_month is null, true, false) ;;
+    sql: ${TABLE}.deleted_month is not null ;;
     description: "Flag the integration ends up deleted"
   }
 
