@@ -127,6 +127,21 @@ view: fact_payment_requests {
     sql: ${TABLE}."PAYOUT_PACKAGE_ID" ;;
   }
 
+  dimension_group: payout_package_due {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."PAYOUT_PACKAGE_DUE_DATE" ;;
+    description: "Payout package payment due date"
+  }
+
   dimension: payment_reference {
     type: string
     sql: ${TABLE}."PAYMENT_REFERENCE" ;;
@@ -428,6 +443,29 @@ view: fact_payment_requests {
     description: "Timestamp when the debit was confirmed from debit_confirmation_data JSON"
   }
 
+  dimension: is_executed_automatically {
+    hidden: yes
+    type: yesno
+    sql: automation_status = 'SUCCEEDED' and is_package_executed_via_api;;
+    description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
+  }
+
+  dimension: is_on_time {
+    type: yesno
+    sql: ${status}= 'COMPLETED' and ${request_updated_date} <= ${payout_package_due_date};;
+    description: "Boolean field indicates whether the payout package was completed on time. It compares the due date of the payout package against the last updated date of the request when status is COMPLETED. If status is not COMPLETED, it's always No"
+  }
+
+  dimension: is_initiated_on_time {
+    type: yesno
+    sql: not (${manual_psp} is null
+          and ${status} not in ('PENDING', 'CANCELLED')
+          and ${request_created_date} >= '2023-01-01'
+          and ${payout_type} in ('EOR_SALARY', 'GP_SALARY'))
+          or ${request_initiated_date} <= ${execution_date};;
+    description: "Boolean field indicates whether the payout package was initiated before the execution date. It can only be No for applies for EOR and GP SALARY and not manual request parts"
+  }
+
 
   ##### MEASURES #####
 
@@ -541,7 +579,7 @@ view: fact_payment_requests {
     type: count_distinct
     description: "The number of packages that has been successfully executed automatically and via API"
     sql: ${package_id};;
-    filters: [automation_status: "SUCCEEDED", is_package_executed_via_api: "yes"]
+    filters: [is_executed_automatically: "yes"]
   }
 
   measure: percentage_of_packages_executed_automatically {
@@ -549,6 +587,48 @@ view: fact_payment_requests {
     description: "Percentage of packages that has been successfully executed automatically"
     value_format_name: "percent_2"
     sql: DIV0(${count_packages_executed_automatically}, ${count_packages});;
+  }
+
+  measure: count_packages_on_time {
+    type: count_distinct
+    description: "The number of packages that have been completed on time, meaning the due date of the payout package is after the last updated date of the request when status is COMPLETED"
+    sql: ${package_id};;
+    filters: [is_on_time: "yes"]
+  }
+
+  measure: percentage_of_packages_on_time {
+    type: number
+    description: "Percentage of packages that has been completed on time"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_packages_on_time}, ${count_packages});;
+  }
+
+  measure: count_packages_initiated_on_time {
+    type: count_distinct
+    description: "The number of packages that have been initiated before the execution date. It only applies for EOR and GP SALARY and not manual request parts, otherwise it's always Yes"
+    sql: ${package_id};;
+    filters: [is_initiated_on_time: "yes"]
+  }
+
+  measure: percentage_of_packages_initiated_on_time {
+    type: number
+    description: "Percentage of packages that has been initiated on time"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_packages_initiated_on_time}, ${count_packages});;
+  }
+
+  measure: count_perfect_packages {
+    type: count_distinct
+    description: "The number of packages that has been successfully executed automatically and via API, completed and initiated on time"
+    sql: ${package_id};;
+    filters: [is_executed_automatically: "yes", is_on_time: "yes", is_initiated_on_time: "yes"]
+  }
+
+  measure: percentage_of_perfect_packages {
+    type: number
+    description: "Percentage of packages that has been successfully executed automatically and via API, completed and initiated on time"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_perfect_packages}, ${count_packages});;
   }
 
   measure: count_third_party_packages {
