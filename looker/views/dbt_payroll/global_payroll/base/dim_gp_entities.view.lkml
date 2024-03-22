@@ -450,6 +450,50 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_COMPLETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: is_gp_soft_churn {
+    group_label: "Entity Information"
+    description: "Entity that ran at least 1 approved regular payroll cycle with Deel, which has not ran any approved payroll for 1 month since their last approved cycle month"
+    type: yesno
+    sql: ${TABLE}."IS_GP_SOFT_CHURN" ;;
+  }
+
+  dimension: is_gp_hard_churn {
+    group_label: "Entity Information"
+    description: "Entity that ran at least 1 approved regular payroll cycle with Deel, which has not ran any approved payroll for for at least 2 consecutive months since their last approved cycle month"
+    type: yesno
+    sql: ${TABLE}."IS_GP_HARD_CHURN" ;;
+  }
+
+  dimension_group: gp_soft_churn_date {
+    group_label: "Date Fields"
+    description: "Date when a soft churn gp entity's last approved payroll cycle ended"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_SOFT_CHURN_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: gp_hard_churn_date {
+    group_label: "Date Fields"
+    description: "Date when a hard churn gp entity's last approved payroll cycle ended"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_HARD_CHURN_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
