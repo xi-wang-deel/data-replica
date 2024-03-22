@@ -1,0 +1,3798 @@
+TABLE_ID,TABLE_REFERENCE,COLUMNS
+65769429,RAW.DEEL_PUBLIC.EOR_QUOTE_VALIDATION_LOGS,"{
+  ""columns"": [
+    {
+      ""column_id"": 782742769,
+      ""column_name"": ""CLIENT_ORGANIZATION_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 782742773,
+      ""column_name"": ""CREATED_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 782742771,
+      ""column_name"": ""EXPIRES_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 782742768,
+      ""column_name"": ""CLIENT_PROFILE_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 782742762,
+      ""column_name"": ""PUBLIC_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782742775,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 782742772,
+      ""column_name"": ""UPDATED_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 782742766,
+      ""column_name"": ""IS_VALIDATION_PASSED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 782742763,
+      ""column_name"": ""JOB_SCOPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782742767,
+      ""column_name"": ""NAMES"",
+      ""column_type"": ""VARIANT"",
+      ""data_type"": ""VARIANT""
+    },
+    {
+      ""column_id"": 782742765,
+      ""column_name"": ""LOGS"",
+      ""column_type"": ""VARIANT"",
+      ""data_type"": ""VARIANT""
+    },
+    {
+      ""column_id"": 782742774,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 782742770,
+      ""column_name"": ""EOR_CONTRACT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 782742761,
+      ""column_name"": ""ID"",
+      ""column_type"": ""PRIMARY_KEY"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 782742764,
+      ""column_name"": ""JOB_TITLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 65769429
+}"
+65960885,RAW.NETSUITE2.CUSTOMLIST93,"{
+  ""columns"": [
+    {
+      ""column_id"": 785929048,
+      ""column_name"": ""EXTERNALID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785929051,
+      ""column_name"": ""RECORDID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785929049,
+      ""column_name"": ""ISINACTIVE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785929047,
+      ""column_name"": ""ID"",
+      ""column_type"": ""PRIMARY_KEY"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785929053,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 785929054,
+      ""column_name"": ""DATE_DELETED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 785929050,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785929052,
+      ""column_name"": ""SCRIPTID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785929055,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    }
+  ],
+  ""table_id"": 65960885
+}"
+66005063,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__ACCOUNTS,"{
+  ""columns"": [
+    {
+      ""column_id"": 786647663,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647664,
+      ""column_name"": ""ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647665,
+      ""column_name"": ""ACCOUNT_EXTERNAL_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647666,
+      ""column_name"": ""PARENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647667,
+      ""column_name"": ""ACCOUNT_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647668,
+      ""column_name"": ""ACCOUNT_TYPE_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647669,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647670,
+      ""column_name"": ""ACCOUNT_DESCRIPTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647671,
+      ""column_name"": ""DEFERRAL_ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647672,
+      ""column_name"": ""CASH_FLOW_RATE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647673,
+      ""column_name"": ""GENERAL_RATE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647674,
+      ""column_name"": ""CURRENCY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647675,
+      ""column_name"": ""CLASS_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647676,
+      ""column_name"": ""DEPARTMENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647677,
+      ""column_name"": ""LOCATION_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647678,
+      ""column_name"": ""IS_INCLUDING_CHILD_SUBS"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647679,
+      ""column_name"": ""IS_INACTIVE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647680,
+      ""column_name"": ""IS_SUMMARY"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647681,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    }
+  ],
+  ""table_id"": 66005063
+}"
+65896703,RAW.API.SPEEDCURVE_DELTA,"{
+  ""columns"": [
+    {
+      ""column_id"": 785020558,
+      ""column_name"": ""FLASH_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020482,
+      ""column_name"": ""CSS_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020467,
+      ""column_name"": ""IMAGE_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020468,
+      ""column_name"": ""TIMESTAMP"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020489,
+      ""column_name"": ""CUSTOM_METRICS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020542,
+      ""column_name"": ""TOTAL_BLOCKING_TIME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020479,
+      ""column_name"": ""FIRST_MEANINGFUL_PAINT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020559,
+      ""column_name"": ""VIEWPORT_HEIGHT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020519,
+      ""column_name"": ""FIRST_PARTY_CPU"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020492,
+      ""column_name"": ""BYTE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020481,
+      ""column_name"": ""SCRIPT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020501,
+      ""column_name"": ""CPU_SCRIPTING"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020473,
+      ""column_name"": ""THIRD_PARTY_NUM_LONG_TASKS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020490,
+      ""column_name"": ""THIRD_PARTY_LONGEST_TASK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020511,
+      ""column_name"": ""CPU_LAYOUT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020555,
+      ""column_name"": ""LONGEST_TASK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020512,
+      ""column_name"": ""FIRST_PARTY_LONGEST_TASK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020508,
+      ""column_name"": ""CSS_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020478,
+      ""column_name"": ""CPU_RENDER_LAYOUT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020499,
+      ""column_name"": ""DOM_ELEMENTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020554,
+      ""column_name"": ""FONT_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020497,
+      ""column_name"": ""BROWSER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020560,
+      ""column_name"": ""DOM"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020530,
+      ""column_name"": ""BLOCKING_CSS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020509,
+      ""column_name"": ""SITE_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020496,
+      ""column_name"": ""FLASH_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020495,
+      ""column_name"": ""LIGHTHOUSE_PWA"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020516,
+      ""column_name"": ""THIRD_PARTY_LONG_TASKS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020562,
+      ""column_name"": ""LONG_TASKS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020527,
+      ""column_name"": ""BANDWIDTH_UP"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020552,
+      ""column_name"": ""FIRST_PAINTED_HERO"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020537,
+      ""column_name"": ""CPU_PAGELOAD_LAYOUT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020504,
+      ""column_name"": ""CPU_RENDER_PAINTING"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020550,
+      ""column_name"": ""HTML_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020551,
+      ""column_name"": ""FIRST_PARTY_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020484,
+      ""column_name"": ""DOM_CONTENT_LOADED"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020477,
+      ""column_name"": ""LIGHTHOUSE_BEST_PRACTICE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020515,
+      ""column_name"": ""IMAGE_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020549,
+      ""column_name"": ""FIRST_PARTY_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020472,
+      ""column_name"": ""CPU_RENDER_SCRIPTING"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020557,
+      ""column_name"": ""TEXT_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020541,
+      ""column_name"": ""THIRD_PARTY_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020488,
+      ""column_name"": ""THIRD_PARTY_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020553,
+      ""column_name"": ""OTHER_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020567,
+      ""column_name"": ""_AUDIT_CREATED_BY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020469,
+      ""column_name"": ""SPEEDINDEX"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020521,
+      ""column_name"": ""FILMSTRIP"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020514,
+      ""column_name"": ""TIME_TO_INTERACTIVE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020475,
+      ""column_name"": ""RENDER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020533,
+      ""column_name"": ""JS_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020543,
+      ""column_name"": ""LIGHTHOUSE_SEO"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020493,
+      ""column_name"": ""FIRST_INTERACTIVE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020538,
+      ""column_name"": ""CPU_PAGELOAD_PAINTING"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020474,
+      ""column_name"": ""THIRD_PARTY_CPU"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020526,
+      ""column_name"": ""PASSWORD"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020569,
+      ""column_name"": ""VIDEO_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020524,
+      ""column_name"": ""SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020470,
+      ""column_name"": ""NUM_LONG_TASKS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020485,
+      ""column_name"": ""FONT_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020531,
+      ""column_name"": ""LIGHTHOUSE_PERFORMANCE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020503,
+      ""column_name"": ""HTML_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020546,
+      ""column_name"": ""CPU_PAGELOAD_SCRIPTING"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020565,
+      ""column_name"": ""BANDWIDTH_PACKET_LOSS_RATE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020529,
+      ""column_name"": ""DAY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020564,
+      ""column_name"": ""FIRST_CPU_IDLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020494,
+      ""column_name"": ""URL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020520,
+      ""column_name"": ""OTHER_REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020536,
+      ""column_name"": ""TEXT_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020563,
+      ""column_name"": ""URL_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020517,
+      ""column_name"": ""VIEWPORT_WIDTH"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020523,
+      ""column_name"": ""CUMULATIVE_LAYOUT_SHIFT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020483,
+      ""column_name"": ""HERO_METRICS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020547,
+      ""column_name"": ""LABEL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020522,
+      ""column_name"": ""RUN"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020513,
+      ""column_name"": ""TIMEZONE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020540,
+      ""column_name"": ""CPU_RENDER_IDLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020480,
+      ""column_name"": ""PIXEL_RATIO"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020486,
+      ""column_name"": ""LARGEST_CONTENTFUL_PAINT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020548,
+      ""column_name"": ""LAST_PAINTED_HERO"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020539,
+      ""column_name"": ""CPU_PAINTING"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020545,
+      ""column_name"": ""SCREEN"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020535,
+      ""column_name"": ""USERNAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020528,
+      ""column_name"": ""FIRST_PARTY_LONG_TASKS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020525,
+      ""column_name"": ""FIRST_PARTY_NUM_LONG_TASKS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020500,
+      ""column_name"": ""LOADED"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020518,
+      ""column_name"": ""REQUESTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020506,
+      ""column_name"": ""SITE_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020534,
+      ""column_name"": ""VISUALLY_COMPLETE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020498,
+      ""column_name"": ""BANDWIDTH_DOWN"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020502,
+      ""column_name"": ""STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020491,
+      ""column_name"": ""CPU_PAGELOAD_IDLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020471,
+      ""column_name"": ""FIRST_CONTENTFUL_PAINT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020466,
+      ""column_name"": ""BANDWIDTH_LATENCY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020505,
+      ""column_name"": ""HAR"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020532,
+      ""column_name"": ""IMAGE_SAVING"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020568,
+      ""column_name"": ""VIDEO_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020566,
+      ""column_name"": ""_AUDIT_CREATED_DATE"",
+      ""column_type"": ""TIMESTAMP_NTZ"",
+      ""data_type"": ""TIMESTAMP_NTZ""
+    },
+    {
+      ""column_id"": 785020510,
+      ""column_name"": ""JS_SIZE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020556,
+      ""column_name"": ""CPU_IDLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020561,
+      ""column_name"": ""REGION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020507,
+      ""column_name"": ""BLOCKING_SCRIPTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020544,
+      ""column_name"": ""BROWSER_VERSION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020476,
+      ""column_name"": ""LIGHTHOUSE_ACCESSIBILITY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785020487,
+      ""column_name"": ""TEST_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 65896703
+}"
+66004504,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__CURRENCIES,"{
+  ""columns"": [
+    {
+      ""column_id"": 786646761,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786646762,
+      ""column_name"": ""CURRENCY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646763,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646764,
+      ""column_name"": ""SYMBOL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 66004504
+}"
+65856143,RAW.API.DEEL_COMMUNITIES_BULK_DATA_DELTA,"{
+  ""columns"": [
+    {
+      ""column_id"": 784292821,
+      ""column_name"": ""RESULTS_PRESENT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292807,
+      ""column_name"": ""REQUEST_HEADERS_USER_AGENT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292822,
+      ""column_name"": ""SEARCH_ENTITY_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292843,
+      ""column_name"": ""BADGE_IS_RETROACTIVE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292827,
+      ""column_name"": ""SEARCH_LOCATION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292840,
+      ""column_name"": ""LABELS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292799,
+      ""column_name"": ""REQUEST_GEO_COUNTRY_CODE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292824,
+      ""column_name"": ""SEARCH_HAS_RESULTS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292842,
+      ""column_name"": ""BADGE_UID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292833,
+      ""column_name"": ""TARGET_USER_LOGIN"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292825,
+      ""column_name"": ""SEARCH_PAGE_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292849,
+      ""column_name"": ""SURVEY_RESPONSE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292794,
+      ""column_name"": ""VISITOR_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292837,
+      ""column_name"": ""MESSAGE_SUBJECT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292810,
+      ""column_name"": ""USER_COMMUNITY_RANK_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292792,
+      ""column_name"": ""DOCUMENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292804,
+      ""column_name"": ""REQUEST_GEO_LATITUDE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292853,
+      ""column_name"": ""_AUDIT_CREATED_BY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292835,
+      ""column_name"": ""TARGET_USER_COMMUNITY_ROLE_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292832,
+      ""column_name"": ""TARGET_USER_UID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292797,
+      ""column_name"": ""REQUEST_GEO_CITY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292812,
+      ""column_name"": ""CONVERSATION_UID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292826,
+      ""column_name"": ""SEARCH_FILTERS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292803,
+      ""column_name"": ""REQUEST_GEO_TIMEZONE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292823,
+      ""column_name"": ""SEARCH_TERMS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292839,
+      ""column_name"": ""MESSAGE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292814,
+      ""column_name"": ""BOARD_UID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292831,
+      ""column_name"": ""ACTION_WEIGHT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292829,
+      ""column_name"": ""ACTION_DURATION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292845,
+      ""column_name"": ""BADGE_ACTIVATION_DATE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292848,
+      ""column_name"": ""SURVEY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292836,
+      ""column_name"": ""MESSAGE_UID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292800,
+      ""column_name"": ""REQUEST_GEO_GEOHASH"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292819,
+      ""column_name"": ""USER_SSO_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292828,
+      ""column_name"": ""VISIT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292811,
+      ""column_name"": ""ACTION_IS_SOLUTION_VIEW"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292844,
+      ""column_name"": ""ACTION_IS_MODERATOR_ACTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292834,
+      ""column_name"": ""TARGET_USER_COMMUNITY_RANK_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292813,
+      ""column_name"": ""CONVERSATION_TITLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292850,
+      ""column_name"": ""SURVEY_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292796,
+      ""column_name"": ""EVENT_TIME_MS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292798,
+      ""column_name"": ""REQUEST_GEO_COUNTRY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292802,
+      ""column_name"": ""REQUEST_GEO_REGION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292805,
+      ""column_name"": ""REQUEST_GEO_LONGITUDE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292816,
+      ""column_name"": ""REQUEST_HEADERS_REFERRER_URL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292847,
+      ""column_name"": ""REQUEST_HEADERS_REFERRER_HOST"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292852,
+      ""column_name"": ""_AUDIT_CREATED_DATE"",
+      ""column_type"": ""TIMESTAMP_NTZ"",
+      ""data_type"": ""TIMESTAMP_NTZ""
+    },
+    {
+      ""column_id"": 784292801,
+      ""column_name"": ""REQUEST_GEO_POSTAL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292817,
+      ""column_name"": ""USER_UID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292809,
+      ""column_name"": ""REQUEST_DEVICE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292808,
+      ""column_name"": ""NODE_ANCESTOR_PATH"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292820,
+      ""column_name"": ""USER_COMMUNITY_ROLE_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292793,
+      ""column_name"": ""ACTION_KEY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292795,
+      ""column_name"": ""COMMUNITY_APP"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292806,
+      ""column_name"": ""REQUEST_URL_HOST"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292841,
+      ""column_name"": ""TAGS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292851,
+      ""column_name"": ""TARGET_USER_REGISTRATION_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292838,
+      ""column_name"": ""MESSAGE_IS_TOPIC"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292830,
+      ""column_name"": ""ACTION_SPAN_SECONDS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292815,
+      ""column_name"": ""BOARD_TITLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292846,
+      ""column_name"": ""BADGE_TITLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 784292818,
+      ""column_name"": ""USER_LOGIN"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 65856143
+}"
+66004510,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__TRANSACTION_LINES,"{
+  ""columns"": [
+    {
+      ""column_id"": 786646782,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786646783,
+      ""column_name"": ""TRANSACTION_LINE_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646784,
+      ""column_name"": ""TRANSACTION_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646785,
+      ""column_name"": ""TRANSACTION_LINE_NUMBER"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646786,
+      ""column_name"": ""MEMO"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646787,
+      ""column_name"": ""ENTITY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646788,
+      ""column_name"": ""ITEM_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646789,
+      ""column_name"": ""CLASS_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646790,
+      ""column_name"": ""LOCATION_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646791,
+      ""column_name"": ""SUBSIDIARY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646792,
+      ""column_name"": ""DEPARTMENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646793,
+      ""column_name"": ""IS_CLOSED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646794,
+      ""column_name"": ""IS_BILLABLE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646795,
+      ""column_name"": ""IS_COGS"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646796,
+      ""column_name"": ""IS_CLEARED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646797,
+      ""column_name"": ""IS_COMMITMENT_FIRM"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646798,
+      ""column_name"": ""IS_MAIN_LINE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646799,
+      ""column_name"": ""IS_TAX_LINE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    }
+  ],
+  ""table_id"": 66004510
+}"
+65901467,RAW.DATA_OBSERVABILITY.LOOKER_USERS,"{
+  ""columns"": [
+    {
+      ""column_id"": 785076158,
+      ""column_name"": ""PRESUMED_LOOKER_EMPLOYEE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 785076157,
+      ""column_name"": ""HAS_API_CREDENTIALS"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 785076161,
+      ""column_name"": ""GROUP_IDS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076154,
+      ""column_name"": ""CURRENT_SESSION_CREATED_AT"",
+      ""column_type"": ""TIMESTAMP_NTZ"",
+      ""data_type"": ""TIMESTAMP_NTZ""
+    },
+    {
+      ""column_id"": 785076164,
+      ""column_name"": ""TEAM"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076147,
+      ""column_name"": ""ID"",
+      ""column_type"": ""PRIMARY_KEY"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785076149,
+      ""column_name"": ""LAST_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076165,
+      ""column_name"": ""SUBTEAM"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076152,
+      ""column_name"": ""LAST_LOGIN_DATE"",
+      ""column_type"": ""TIMESTAMP_NTZ"",
+      ""data_type"": ""TIMESTAMP_NTZ""
+    },
+    {
+      ""column_id"": 785076151,
+      ""column_name"": ""IS_DISABLED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 785076159,
+      ""column_name"": ""VERIFIED_LOOKER_EMPLOYEE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 785076163,
+      ""column_name"": ""DEPARTMENT"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076167,
+      ""column_name"": ""LAST_UPDATED"",
+      ""column_type"": ""TIMESTAMP_NTZ"",
+      ""data_type"": ""TIMESTAMP_NTZ""
+    },
+    {
+      ""column_id"": 785076162,
+      ""column_name"": ""JOB_TITLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076156,
+      ""column_name"": ""CURRENT_SESSION_LOGIN_METHOD"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076153,
+      ""column_name"": ""LAST_LOGIN_METHOD"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076160,
+      ""column_name"": ""ROLE_IDS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076155,
+      ""column_name"": ""CURRENT_SESSION_EXPIRES_AT"",
+      ""column_type"": ""TIMESTAMP_NTZ"",
+      ""data_type"": ""TIMESTAMP_NTZ""
+    },
+    {
+      ""column_id"": 785076166,
+      ""column_name"": ""IS_MGMT"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 785076150,
+      ""column_name"": ""EMAIL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785076148,
+      ""column_name"": ""FIRST_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 65901467
+}"
+65781588,RAW.LOOKER.INTEGRATION_REQUIRED_FIELD,"{
+  ""columns"": [
+    {
+      ""column_id"": 782944614,
+      ""column_name"": ""INTEGRATION_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782944617,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 782944618,
+      ""column_name"": ""ANY_TAG"",
+      ""column_type"": ""VARIANT"",
+      ""data_type"": ""VARIANT""
+    },
+    {
+      ""column_id"": 782944615,
+      ""column_name"": ""TAGS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782944619,
+      ""column_name"": ""ALL_TAGS"",
+      ""column_type"": ""VARIANT"",
+      ""data_type"": ""VARIANT""
+    },
+    {
+      ""column_id"": 782944616,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    }
+  ],
+  ""table_id"": 65781588
+}"
+66005059,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__ACCOUNTING_PERIOD_FISCAL_CAL,"{
+  ""columns"": [
+    {
+      ""column_id"": 786647643,
+      ""column_name"": ""_FIVETRAN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647644,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647645,
+      ""column_name"": ""ACCOUNTING_PERIOD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647646,
+      ""column_name"": ""FISCAL_CALENDAR_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647647,
+      ""column_name"": ""PARENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    }
+  ],
+  ""table_id"": 66005059
+}"
+66004506,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__LOCATIONS,"{
+  ""columns"": [
+    {
+      ""column_id"": 786646765,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786646766,
+      ""column_name"": ""LOCATION_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646767,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646768,
+      ""column_name"": ""FULL_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646769,
+      ""column_name"": ""MAIN_ADDRESS_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646770,
+      ""column_name"": ""PARENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646771,
+      ""column_name"": ""SUBSIDIARY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 66004506
+}"
+65907649,RAW.BING_ADS.DSA_CATEGORY_PERFORMANCE_HOURLY_REPORT,"{
+  ""columns"": [
+    {
+      ""column_id"": 785143933,
+      ""column_name"": ""AD_GROUP_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143965,
+      ""column_name"": ""DATE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143957,
+      ""column_name"": ""IMPRESSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143932,
+      ""column_name"": ""AD_DISTRIBUTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143946,
+      ""column_name"": ""CAMPAIGN_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143962,
+      ""column_name"": ""TOP_VS_OTHER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143953,
+      ""column_name"": ""CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143943,
+      ""column_name"": ""AVERAGE_CPM"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143955,
+      ""column_name"": ""DEVICE_OS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143942,
+      ""column_name"": ""AVERAGE_CPC"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143964,
+      ""column_name"": ""VIEW_THROUGH_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143961,
+      ""column_name"": ""SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143931,
+      ""column_name"": ""ACCOUNT_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143944,
+      ""column_name"": ""AVERAGE_POSITION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143951,
+      ""column_name"": ""CLICKS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143963,
+      ""column_name"": ""VIEW_THROUGH_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143949,
+      ""column_name"": ""CATEGORY_1"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143935,
+      ""column_name"": ""AD_GROUP_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143954,
+      ""column_name"": ""CTR"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143945,
+      ""column_name"": ""CAMPAIGN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143950,
+      ""column_name"": ""CATEGORY_2"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143937,
+      ""column_name"": ""AD_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143960,
+      ""column_name"": ""REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143938,
+      ""column_name"": ""ALL_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143952,
+      ""column_name"": ""CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143926,
+      ""column_name"": ""_FIVETRAN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143939,
+      ""column_name"": ""ALL_CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143958,
+      ""column_name"": ""LANGUAGE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143927,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 785143941,
+      ""column_name"": ""ASSISTS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143956,
+      ""column_name"": ""DEVICE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143959,
+      ""column_name"": ""NETWORK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143928,
+      ""column_name"": ""ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143930,
+      ""column_name"": ""ACCOUNT_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143948,
+      ""column_name"": ""CATEGORY_0"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143947,
+      ""column_name"": ""CAMPAIGN_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143940,
+      ""column_name"": ""ALL_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143934,
+      ""column_name"": ""AD_GROUP_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143936,
+      ""column_name"": ""AD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143929,
+      ""column_name"": ""ACCOUNT_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 65907649
+}"
+65907643,RAW.BING_ADS.DSA_AUTO_TARGET_PERFORMANCE_HOURLY_REPORT,"{
+  ""columns"": [
+    {
+      ""column_id"": 785143827,
+      ""column_name"": ""_FIVETRAN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143830,
+      ""column_name"": ""ACCOUNT_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143870,
+      ""column_name"": ""REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143857,
+      ""column_name"": ""COST_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143842,
+      ""column_name"": ""ALL_RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143833,
+      ""column_name"": ""AD_DISTRIBUTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143851,
+      ""column_name"": ""CAMPAIGN_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143838,
+      ""column_name"": ""ALL_CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143859,
+      ""column_name"": ""DEVICE_OS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143849,
+      ""column_name"": ""BID_STRATEGY_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143855,
+      ""column_name"": ""CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143843,
+      ""column_name"": ""ALL_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143844,
+      ""column_name"": ""ALL_REVENUE_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143832,
+      ""column_name"": ""ACCOUNT_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143846,
+      ""column_name"": ""AVERAGE_CPC"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143856,
+      ""column_name"": ""CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143839,
+      ""column_name"": ""ALL_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143852,
+      ""column_name"": ""CAMPAIGN_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143831,
+      ""column_name"": ""ACCOUNT_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143829,
+      ""column_name"": ""ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143865,
+      ""column_name"": ""GOAL_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143828,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 785143863,
+      ""column_name"": ""DYNAMIC_AD_TARGET_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143872,
+      ""column_name"": ""SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143835,
+      ""column_name"": ""AD_GROUP_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143854,
+      ""column_name"": ""CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143853,
+      ""column_name"": ""CLICKS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143873,
+      ""column_name"": ""TOP_VS_OTHER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143862,
+      ""column_name"": ""DYNAMIC_AD_TARGET_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143869,
+      ""column_name"": ""RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143875,
+      ""column_name"": ""VIEW_THROUGH_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143866,
+      ""column_name"": ""IMPRESSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143874,
+      ""column_name"": ""VIEW_THROUGH_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143861,
+      ""column_name"": ""DYNAMIC_AD_TARGET"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143850,
+      ""column_name"": ""CAMPAIGN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143840,
+      ""column_name"": ""ALL_CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143864,
+      ""column_name"": ""GOAL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143868,
+      ""column_name"": ""NETWORK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143848,
+      ""column_name"": ""AVERAGE_POSITION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143876,
+      ""column_name"": ""DATE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143837,
+      ""column_name"": ""AD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143834,
+      ""column_name"": ""AD_GROUP_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143858,
+      ""column_name"": ""CTR"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143867,
+      ""column_name"": ""LANGUAGE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143836,
+      ""column_name"": ""AD_GROUP_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143841,
+      ""column_name"": ""ALL_COST_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143871,
+      ""column_name"": ""REVENUE_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143845,
+      ""column_name"": ""ASSISTS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143860,
+      ""column_name"": ""DEVICE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143847,
+      ""column_name"": ""AVERAGE_CPM"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    }
+  ],
+  ""table_id"": 65907643
+}"
+65906627,RAW.BING_ADS.DSA_CATEGORY_PERFORMANCE_DAILY_REPORT,"{
+  ""columns"": [
+    {
+      ""column_id"": 785143734,
+      ""column_name"": ""_FIVETRAN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143749,
+      ""column_name"": ""ALL_CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143764,
+      ""column_name"": ""CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143746,
+      ""column_name"": ""AD_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143767,
+      ""column_name"": ""DEVICE_OS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143763,
+      ""column_name"": ""CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143775,
+      ""column_name"": ""TOP_IMPRESSION_RATE_PERCENT"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143778,
+      ""column_name"": ""VIEW_THROUGH_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143766,
+      ""column_name"": ""CTR"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143736,
+      ""column_name"": ""ABSOLUTE_TOP_IMPRESSION_RATE_PERCENT"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143740,
+      ""column_name"": ""ACCOUNT_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143762,
+      ""column_name"": ""CLICKS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143776,
+      ""column_name"": ""TOP_VS_OTHER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143770,
+      ""column_name"": ""LANGUAGE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143754,
+      ""column_name"": ""AVERAGE_CPM"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143777,
+      ""column_name"": ""VIEW_THROUGH_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143742,
+      ""column_name"": ""AD_GROUP_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143743,
+      ""column_name"": ""AD_GROUP_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143745,
+      ""column_name"": ""AD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143765,
+      ""column_name"": ""CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143758,
+      ""column_name"": ""CAMPAIGN_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143773,
+      ""column_name"": ""REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143738,
+      ""column_name"": ""ACCOUNT_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143751,
+      ""column_name"": ""ALL_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143761,
+      ""column_name"": ""CATEGORY_2"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143741,
+      ""column_name"": ""AD_DISTRIBUTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143755,
+      ""column_name"": ""AVERAGE_POSITION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143768,
+      ""column_name"": ""DEVICE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143753,
+      ""column_name"": ""AVERAGE_CPC"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143739,
+      ""column_name"": ""ACCOUNT_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143769,
+      ""column_name"": ""IMPRESSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143752,
+      ""column_name"": ""ASSISTS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143750,
+      ""column_name"": ""ALL_RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143772,
+      ""column_name"": ""RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143771,
+      ""column_name"": ""NETWORK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143748,
+      ""column_name"": ""ALL_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143760,
+      ""column_name"": ""CATEGORY_1"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143759,
+      ""column_name"": ""CATEGORY_0"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143774,
+      ""column_name"": ""SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143756,
+      ""column_name"": ""CAMPAIGN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143744,
+      ""column_name"": ""AD_GROUP_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143737,
+      ""column_name"": ""ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143747,
+      ""column_name"": ""ALL_CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143735,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 785143779,
+      ""column_name"": ""DATE"",
+      ""column_type"": ""DATE"",
+      ""data_type"": ""DATE""
+    },
+    {
+      ""column_id"": 785143757,
+      ""column_name"": ""CAMPAIGN_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 65906627
+}"
+65906621,RAW.BING_ADS.DSA_SEARCH_QUERY_PERFORMANCE_DAILY_REPORT,"{
+  ""columns"": [
+    {
+      ""column_id"": 785143626,
+      ""column_name"": ""FEED_URL"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 785143621,
+      ""column_name"": ""DESCRIPTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143607,
+      ""column_name"": ""AVERAGE_CPM"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143613,
+      ""column_name"": ""CLICKS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143619,
+      ""column_name"": ""CUSTOMER_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143618,
+      ""column_name"": ""CTR"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143595,
+      ""column_name"": ""AD_GROUP_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143600,
+      ""column_name"": ""ALL_CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143637,
+      ""column_name"": ""REVENUE_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143594,
+      ""column_name"": ""AD_GROUP_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143589,
+      ""column_name"": ""ACCOUNT_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143633,
+      ""column_name"": ""LANGUAGE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143588,
+      ""column_name"": ""ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143596,
+      ""column_name"": ""AD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143635,
+      ""column_name"": ""RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143624,
+      ""column_name"": ""DYNAMIC_AD_TARGET"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143628,
+      ""column_name"": ""GOAL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143591,
+      ""column_name"": ""ACCOUNT_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143586,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 785143634,
+      ""column_name"": ""NETWORK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143638,
+      ""column_name"": ""SEARCH_QUERY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143610,
+      ""column_name"": ""CAMPAIGN_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143608,
+      ""column_name"": ""AVERAGE_POSITION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143641,
+      ""column_name"": ""TOP_VS_OTHER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143620,
+      ""column_name"": ""CUSTOMER_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143609,
+      ""column_name"": ""CAMPAIGN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143590,
+      ""column_name"": ""ACCOUNT_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143601,
+      ""column_name"": ""ALL_COST_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143615,
+      ""column_name"": ""CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143636,
+      ""column_name"": ""REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143597,
+      ""column_name"": ""AD_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143614,
+      ""column_name"": ""CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143627,
+      ""column_name"": ""FINAL_URL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143612,
+      ""column_name"": ""CATEGORY_LIST"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143605,
+      ""column_name"": ""ASSISTS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143603,
+      ""column_name"": ""ALL_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143585,
+      ""column_name"": ""_FIVETRAN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143592,
+      ""column_name"": ""AD_DISTRIBUTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143593,
+      ""column_name"": ""AD_GROUP_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143630,
+      ""column_name"": ""HEADLINE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143623,
+      ""column_name"": ""DEVICE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143617,
+      ""column_name"": ""COST_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143622,
+      ""column_name"": ""DEVICE_OS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143639,
+      ""column_name"": ""SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143606,
+      ""column_name"": ""AVERAGE_CPC"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143640,
+      ""column_name"": ""TOP_IMPRESSION_RATE_PERCENT"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143598,
+      ""column_name"": ""ALL_CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143625,
+      ""column_name"": ""DYNAMIC_AD_TARGET_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143604,
+      ""column_name"": ""ALL_REVENUE_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143642,
+      ""column_name"": ""DATE"",
+      ""column_type"": ""DATE"",
+      ""data_type"": ""DATE""
+    },
+    {
+      ""column_id"": 785143631,
+      ""column_name"": ""IMPRESSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143629,
+      ""column_name"": ""GOAL_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143632,
+      ""column_name"": ""LANDING_PAGE_TITLE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143616,
+      ""column_name"": ""CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143587,
+      ""column_name"": ""ABSOLUTE_TOP_IMPRESSION_RATE_PERCENT"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143611,
+      ""column_name"": ""CAMPAIGN_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143599,
+      ""column_name"": ""ALL_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143602,
+      ""column_name"": ""ALL_RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    }
+  ],
+  ""table_id"": 65906621
+}"
+65906623,RAW.BING_ADS.DSA_AUTO_TARGET_PERFORMANCE_DAILY_REPORT,"{
+  ""columns"": [
+    {
+      ""column_id"": 785143673,
+      ""column_name"": ""CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143665,
+      ""column_name"": ""AVERAGE_CPM"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143676,
+      ""column_name"": ""CTR"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143661,
+      ""column_name"": ""ALL_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143667,
+      ""column_name"": ""BID_STRATEGY_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143688,
+      ""column_name"": ""REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143668,
+      ""column_name"": ""CAMPAIGN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143693,
+      ""column_name"": ""VIEW_THROUGH_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143679,
+      ""column_name"": ""DYNAMIC_AD_TARGET"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143653,
+      ""column_name"": ""AD_GROUP_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143678,
+      ""column_name"": ""DEVICE_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143680,
+      ""column_name"": ""DYNAMIC_AD_TARGET_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143669,
+      ""column_name"": ""CAMPAIGN_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143684,
+      ""column_name"": ""IMPRESSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143652,
+      ""column_name"": ""AD_GROUP_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143647,
+      ""column_name"": ""ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143690,
+      ""column_name"": ""SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143681,
+      ""column_name"": ""DYNAMIC_AD_TARGET_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143670,
+      ""column_name"": ""CAMPAIGN_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143659,
+      ""column_name"": ""ALL_COST_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143666,
+      ""column_name"": ""AVERAGE_POSITION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143677,
+      ""column_name"": ""DEVICE_OS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143692,
+      ""column_name"": ""TOP_VS_OTHER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143658,
+      ""column_name"": ""ALL_CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143694,
+      ""column_name"": ""VIEW_THROUGH_REVENUE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143651,
+      ""column_name"": ""AD_DISTRIBUTION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143650,
+      ""column_name"": ""ACCOUNT_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143672,
+      ""column_name"": ""CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143687,
+      ""column_name"": ""RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143656,
+      ""column_name"": ""ALL_CONVERSION_RATE"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143657,
+      ""column_name"": ""ALL_CONVERSIONS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143671,
+      ""column_name"": ""CLICKS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143674,
+      ""column_name"": ""CONVERSIONS_QUALIFIED"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143682,
+      ""column_name"": ""GOAL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143644,
+      ""column_name"": ""_FIVETRAN_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143662,
+      ""column_name"": ""ALL_REVENUE_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143691,
+      ""column_name"": ""TOP_IMPRESSION_RATE_PERCENT"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143663,
+      ""column_name"": ""ASSISTS"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143646,
+      ""column_name"": ""ABSOLUTE_TOP_IMPRESSION_RATE_PERCENT"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143689,
+      ""column_name"": ""REVENUE_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143649,
+      ""column_name"": ""ACCOUNT_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143654,
+      ""column_name"": ""AD_GROUP_STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143645,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 785143685,
+      ""column_name"": ""LANGUAGE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143683,
+      ""column_name"": ""GOAL_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143664,
+      ""column_name"": ""AVERAGE_CPC"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143655,
+      ""column_name"": ""AD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 785143648,
+      ""column_name"": ""ACCOUNT_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143686,
+      ""column_name"": ""NETWORK"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 785143660,
+      ""column_name"": ""ALL_RETURN_ON_AD_SPEND"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143675,
+      ""column_name"": ""COST_PER_CONVERSION"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 785143695,
+      ""column_name"": ""DATE"",
+      ""column_type"": ""DATE"",
+      ""data_type"": ""DATE""
+    }
+  ],
+  ""table_id"": 65906623
+}"
+65804630,RAW.GOOGLE_SHEETS.HORSEMAN_SUBREGION_SQO_TARGETS,"{
+  ""columns"": [
+    {
+      ""column_id"": 783379718,
+      ""column_name"": ""REGION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 783379714,
+      ""column_name"": ""SUB_REGION"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 783379713,
+      ""column_name"": ""MONTH"",
+      ""column_type"": ""DATE"",
+      ""data_type"": ""DATE""
+    },
+    {
+      ""column_id"": 783379719,
+      ""column_name"": ""TEMP_CHECKBOX_FOR_INDEX_MATCH"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 783379711,
+      ""column_name"": ""_ROW"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 783379716,
+      ""column_name"": ""SQO_TARGET"",
+      ""column_type"": ""FLOAT"",
+      ""data_type"": ""FLOAT""
+    },
+    {
+      ""column_id"": 783379717,
+      ""column_name"": ""HORSEMAN"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 783379715,
+      ""column_name"": ""PLAN_VERSION"",
+      ""column_type"": ""DATE"",
+      ""data_type"": ""DATE""
+    },
+    {
+      ""column_id"": 783379712,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 785699793,
+      ""column_name"": ""CATEGORY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 65804630
+}"
+66005069,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__TRANSACTIONS,"{
+  ""columns"": [
+    {
+      ""column_id"": 786647705,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647706,
+      ""column_name"": ""TRANSACTION_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647707,
+      ""column_name"": ""TRANSACTION_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647708,
+      ""column_name"": ""TRANSACTION_TYPE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647709,
+      ""column_name"": ""MEMO"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647710,
+      ""column_name"": ""TRANSACTION_DATE"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647711,
+      ""column_name"": ""STATUS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647712,
+      ""column_name"": ""CREATED_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647713,
+      ""column_name"": ""DUE_DATE_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647714,
+      ""column_name"": ""CLOSED_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647715,
+      ""column_name"": ""CURRENCY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647716,
+      ""column_name"": ""ENTITY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647717,
+      ""column_name"": ""ACCOUNTING_PERIOD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647718,
+      ""column_name"": ""IS_POSTING"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647719,
+      ""column_name"": ""IS_INTERCOMPANY_ADJUSTMENT"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647720,
+      ""column_name"": ""IS_REVERSAL"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    }
+  ],
+  ""table_id"": 66005069
+}"
+65761575,RAW.LOOKER.USER_ATTRIBUTE_VALUE,"{
+  ""columns"": [
+    {
+      ""column_id"": 782590058,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 782590063,
+      ""column_name"": ""LABEL"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782590059,
+      ""column_name"": ""CAN"",
+      ""column_type"": ""VARIANT"",
+      ""data_type"": ""VARIANT""
+    },
+    {
+      ""column_id"": 782590055,
+      ""column_name"": ""ID"",
+      ""column_type"": ""PRIMARY_KEY"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 782590065,
+      ""column_name"": ""VALUE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782590061,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782590057,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 782590064,
+      ""column_name"": ""SOURCE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782590066,
+      ""column_name"": ""USER_CAN_EDIT"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 782590056,
+      ""column_name"": ""USER_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 782590060,
+      ""column_name"": ""VALUE_IS_HIDDEN"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 782590062,
+      ""column_name"": ""RANK"",
+      ""column_type"": ""NUMBER"",
+      ""data_type"": ""NUMBER""
+    }
+  ],
+  ""table_id"": 65761575
+}"
+65781593,RAW.LOOKER.DIALECT_CONNECTION_TEST,"{
+  ""columns"": [
+    {
+      ""column_id"": 782944646,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 782944645,
+      ""column_name"": ""CONNECTION_TEST"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782944644,
+      ""column_name"": ""CONNECTION_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 782944647,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    }
+  ],
+  ""table_id"": 65781593
+}"
+66004502,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__ACCOUNT_TYPES,"{
+  ""columns"": [
+    {
+      ""column_id"": 786646755,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646756,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786646757,
+      ""column_name"": ""ACCOUNT_TYPE_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646758,
+      ""column_name"": ""IS_BALANCESHEET"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646759,
+      ""column_name"": ""IS_LEFTSIDE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786646760,
+      ""column_name"": ""TYPE_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    }
+  ],
+  ""table_id"": 66004502
+}"
+66004508,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__SUBSIDIARIES,"{
+  ""columns"": [
+    {
+      ""column_id"": 786646772,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786646773,
+      ""column_name"": ""SUBSIDIARY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646774,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646775,
+      ""column_name"": ""FULL_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646776,
+      ""column_name"": ""EMAIL_ADDRESS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646777,
+      ""column_name"": ""MAIN_ADDRESS_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646778,
+      ""column_name"": ""COUNTRY"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646779,
+      ""column_name"": ""STATE"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786646780,
+      ""column_name"": ""FISCAL_CALENDAR_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786646781,
+      ""column_name"": ""PARENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    }
+  ],
+  ""table_id"": 66004508
+}"
+66005067,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__CUSTOMERS,"{
+  ""columns"": [
+    {
+      ""column_id"": 786647690,
+      ""column_name"": ""CUSTOMER_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647691,
+      ""column_name"": ""ENTITY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647692,
+      ""column_name"": ""CUSTOMER_EXTERNAL_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647693,
+      ""column_name"": ""PARENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647694,
+      ""column_name"": ""IS_PERSON"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647695,
+      ""column_name"": ""COMPANY_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647696,
+      ""column_name"": ""FIRST_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647697,
+      ""column_name"": ""LAST_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647698,
+      ""column_name"": ""EMAIL_ADDRESS"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647699,
+      ""column_name"": ""PHONE_NUMBER"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647700,
+      ""column_name"": ""DEFAULT_BILLING_ADDRESS_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647701,
+      ""column_name"": ""DEFAULT_SHIPPING_ADDRESS_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647702,
+      ""column_name"": ""RECEIVABLES_ACCOUNT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647703,
+      ""column_name"": ""CURRENCY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647704,
+      ""column_name"": ""DATE_FIRST_ORDER_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    }
+  ],
+  ""table_id"": 66005067
+}"
+66005066,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__DEPARTMENTS,"{
+  ""columns"": [
+    {
+      ""column_id"": 786647682,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647683,
+      ""column_name"": ""DEPARTMENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647684,
+      ""column_name"": ""PARENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647685,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647686,
+      ""column_name"": ""FULL_NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647687,
+      ""column_name"": ""SUBSIDIARY_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647688,
+      ""column_name"": ""IS_INACTIVE"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647689,
+      ""column_name"": ""_FIVETRAN_DELETED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    }
+  ],
+  ""table_id"": 66005066
+}"
+66005061,RAW.NETSUITE_SANDBOX_NETSUITE_SOURCE.STG_NETSUITE2__ACCOUNTING_PERIODS,"{
+  ""columns"": [
+    {
+      ""column_id"": 786647648,
+      ""column_name"": ""_FIVETRAN_SYNCED"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647649,
+      ""column_name"": ""ACCOUNTING_PERIOD_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647650,
+      ""column_name"": ""PARENT_ID"",
+      ""column_type"": ""ID"",
+      ""data_type"": ""NUMBER""
+    },
+    {
+      ""column_id"": 786647651,
+      ""column_name"": ""NAME"",
+      ""column_type"": ""TEXT"",
+      ""data_type"": ""TEXT""
+    },
+    {
+      ""column_id"": 786647652,
+      ""column_name"": ""STARTING_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647653,
+      ""column_name"": ""ENDING_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647654,
+      ""column_name"": ""CLOSED_AT"",
+      ""column_type"": ""TIMESTAMP_TZ"",
+      ""data_type"": ""TIMESTAMP_TZ""
+    },
+    {
+      ""column_id"": 786647655,
+      ""column_name"": ""IS_QUARTER"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647656,
+      ""column_name"": ""IS_YEAR"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647657,
+      ""column_name"": ""IS_ADJUSTMENT"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647658,
+      ""column_name"": ""IS_POSTING"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647659,
+      ""column_name"": ""IS_CLOSED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647660,
+      ""column_name"": ""IS_ALL_LOCKED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647661,
+      ""column_name"": ""IS_AR_LOCKED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    },
+    {
+      ""column_id"": 786647662,
+      ""column_name"": ""IS_AP_LOCKED"",
+      ""column_type"": ""BOOLEAN"",
+      ""data_type"": ""BOOLEAN""
+    }
+  ],
+  ""table_id"": 66005061
+}"
