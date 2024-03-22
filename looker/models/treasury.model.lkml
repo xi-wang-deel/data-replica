@@ -238,6 +238,13 @@ explore: rpt_false_positive_reconciliations {
   label: "False Positive Reconciliations"
   view_label: "» False Positive Reconciliations"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/rpt_false_positive_reconciliations.md"
+  join: treasury_account {
+    from:  dim_treasury_account
+    view_label: "02. Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${rpt_false_positive_reconciliations.financial_account_id} = ${treasury_account.financial_account_id} ;;
+  }
 }
 
 

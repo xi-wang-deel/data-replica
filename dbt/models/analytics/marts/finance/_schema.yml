@@ -1002,7 +1002,11 @@ models:
 
       - name: count_transactions
         description: |
-          {{ doc("monthly_fintech_margin__count_transactions") }} 
+          {{ doc("monthly_fintech_margin__count_transactions") }}
+
+      - name: is_not_paid_revenue
+        description: |
+          {{ doc("monthly_fintech_margin__is_not_paid_revenue") }}          
 
   - name: fintech_margin_failed_payin
     description:  |
@@ -1144,10 +1148,6 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__withdrawal_id") }}
 
-      - name: tx_id_adj
-        description: |
-          {{ doc("fintech_margin_refund_payin__tx_id_adj") }}
-
       - name: deel_platform_type
         description: |
           {{ doc("treasury_fact_treasury_reconciliations__deel_platform_type") }}     
@@ -1182,7 +1182,15 @@ models:
 
       - name: account_currency
         description: |
-          {{ doc("treasury_dim_treasury_account__currency_code") }}     
+          {{ doc("treasury_dim_treasury_account__currency_code") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
+
+      - name: refund_source
+        description: |
+          {{ doc("fintech_margin_refund_payin__refund_source") }}          
 
       - name: count_reconciliations
         description: |
@@ -1252,13 +1260,29 @@ models:
         description: |
           {{ doc("fintech_margin_refund_payin__total_fees_usd") }}  
 
-      - name: total_cashin
+      - name: tms_cashin
         description: |
-          {{ doc("fintech_margin_refund_payin__total_cashin") }}  
+          {{ doc("fintech_margin_refund_payin__tms_cashin") }}  
 
-      - name: total_cashin_usd
+      - name: tms_cashin_usd
         description: |
-          {{ doc("fintech_margin_refund_payin__total_cashin_usd") }}  
+          {{ doc("fintech_margin_refund_payin__tms_cashin_usd") }}
+
+      - name: tms_cashout
+        description: |
+          {{ doc("fintech_margin_refund_payin__tms_cashout") }}  
+
+      - name: tms_cashout_usd
+        description: |
+          {{ doc("fintech_margin_refund_payin__tms_cashout_usd") }}
+
+      - name: net_tms_cashout
+        description: |
+          {{ doc("fintech_margin_refund_payin__net_tms_cashout") }}  
+
+      - name: net_tms_cashout_usd
+        description: |
+          {{ doc("fintech_margin_refund_payin__net_tms_cashout_usd") }}          
 
       - name: fintech_margin
         description: |
@@ -1294,7 +1318,11 @@ models:
 
       - name: is_deel_internal
         description: |
-          {{ doc("fintech_margin_refund_payin__is_deel_internal") }}          
+          {{ doc("fintech_margin_refund_payin__is_deel_internal") }}
+
+      - name: has_incoming_transaction
+        description: |
+          {{ doc("fintech_margin_refund_payin__has_incoming_transaction") }}          
 
       - name: issued_at
         description: |

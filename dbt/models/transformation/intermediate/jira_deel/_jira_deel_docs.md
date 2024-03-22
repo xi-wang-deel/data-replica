@@ -1575,7 +1575,84 @@ EC Project: Knowledge Team Responsible -
 label: Knowledge Team Responsible - 
 Source: JIRA  - customfield_13984 - 
 Business Owner: tiago@deel.com.
+{% enddocs %}  
+
+{% docs int_jira_deel_issues__ec_bo_responsible %}
+EC Project: Backoffice Operations Responsible - 
+label: Backoffice Operations Team Responsible - 
+Source: JIRA  - customfield_14569 - 
+Business Owner: tiago@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_enablement_responsible %}
+EC Project: Support Enablement Team Responsible - 
+label: Support Enablement Team Responsible - 
+Source: JIRA  - customfield_14568 - 
+Business Owner: samuel.james@deel.com.
 {% enddocs %}   
+
+{% docs int_jira_deel_issues__ec_enablement_success_responsible %}
+EC Project: Enablement & Success Team Responsible - 
+label: Enablement & Success Team Responsible - 
+Source: JIRA  - customfield_14567 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %}  
+ 
+{% docs int_jira_deel_issues__ec_mobility_responsible %}
+EC Project: Mobility Team Responsible - 
+label: Mobility Team Responsible - 
+Source: JIRA  - customfield_14182 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_treasury_responsible %}
+EC Project: Treasury Team Responsible - 
+label: Treasury Team Responsible - 
+Source: JIRA  - customfield_12403 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__list_of_impacted_users %}
+ List of Impacted Users - 
+label: List of Impacted Users - 
+Source: JIRA  - customfield_14410 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__number_of_impacted_users %}
+ Number of Impacted Users - 
+label: Number of Impacted Users -  
+Source: JIRA  - customfield_14482 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_category_multi %}
+EC Project: Compliance Category Multi - 
+label: Compliance Category Multi -  
+Source: JIRA  - customfield_14483 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_category %}
+ EC Project: Compliance Category  - 
+label: Compliance Category  -  
+Source: JIRA  - customfield_14396 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_announcement_date %}
+EC Project: Compliance Annoucnement Date- 
+label: Compliance Annoucnement Date -  
+Source: JIRA  - customfield_14336 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_release_date %}
+ EC Project: Compliance Release Date  - 
+label: Compliance Release Date  -  
+Source: JIRA  - customfield_14335 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
 
 {% docs int_jira_deel_issues__ec_effective_date %}
 EC Project: Effective Date - 

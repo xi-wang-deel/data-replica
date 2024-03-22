@@ -342,6 +342,43 @@ time_tracking as (
     group by 1
 ),
 
+-- getting all eor worker profiles. Profile information is available through the employee contract.
+eor_worker_profiles as (
+    select
+        c.contract_id,
+        c.contract_type_main,
+        profile.*
+    from contracts_with_last_info as c
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eor
+            on c.contract_id = eor.contract_id
+        left join contracts_with_last_info as c2
+            on eor.employee_contract_id = c2.contract_id
+        left join {{ ref('int_worker_profiles') }} as profile
+            on c2.contractor_profile_id = profile.profile_id
+    where c.contract_type_main = 'eor' and profile.worker_profile_type = 'employee'
+),
+
+-- getting all other worker profiles
+other_worker_profiles as (
+    select
+        c.contract_id,
+        c.contract_type_main,
+        profile.*
+    from contracts_with_last_info as c
+        left join {{ ref('int_worker_profiles') }} as profile
+            on c.contractor_profile_id = profile.profile_id
+    where c.contract_type_main != 'eor' and profile.worker_profile_type != 'employee'
+),
+
+-- merging all worker profiles
+all_worker_profiles as (
+    select *
+    from eor_worker_profiles
+    union all
+    select *
+    from other_worker_profiles
+),
+
 final as (
     select
         -- IDs
@@ -518,24 +555,29 @@ final as (
         org.deel_hr_access_status_changed_at,
         org.first_payment_date,
 
-        -- Contractor fields
-        prf_contractor.user_id as contractor_user_id,
-        prf_contractor.profile_type as contractor_profile_type,
-        prf_contractor.name as contractor_name,
-        prf_contractor.job_title as contractor_job_title,
-        prf_contractor.email as contractor_email,
-        prf_contractor.country as contractor_country,
-        prf_contractor.legal_company_name as contractor_legal_company_name,
-        prf_contractor.company_country as contractor_company_country,
-        prf_contractor.domain as contractor_domain,
-        prf_contractor.kyc as contractor_kyc,
-        prf_contractor.created_at as contractor_created_at,
-        prf_contractor.edd1_approval_date as contractor_edd1_approval_date,
-        prf_contractor.email_onboarded_at as contractor_email_onboarded_at,
-        prf_contractor.first_client_invoice_at as contractor_first_client_invoice_at,
-        prf_contractor.last_login as contractor_last_login_at,
-        prf_contractor.last_paid_invoice as contractor_last_paid_invoice_at,
-        prf_contractor.profile_blocked_at as contractor_profile_blocked_at,
+        -- Worker fields (profile of the worker of all contracts types)
+        worker_profiles.profile_id as worker_profile_id,
+        worker_profiles.user_id as worker_user_id,
+        worker_profiles.worker_profile_type as worker_profile_type,
+        worker_profiles.name as worker_name,
+        worker_profiles.first_name as worker_first_name,
+        worker_profiles.last_name as worker_last_name,
+        worker_profiles.email as worker_email,
+        worker_profiles.country as worker_country,
+        worker_profiles.citizen_country as worker_citizen_country,
+        worker_profiles.residential_country as worker_residential_country,
+        worker_profiles.tax_residence_country as worker_tax_residence_country,
+        worker_profiles.legal_company_name as worker_legal_company_name,
+        worker_profiles.company_country as worker_company_country,
+        worker_profiles.domain as worker_domain,
+        worker_profiles.job_title as worker_job_title,
+        worker_profiles.kyc as worker_kyc,
+        worker_profiles.created_at as worker_created_at,
+        worker_profiles.email_onboarded_at as worker_email_onboarded_at,
+        worker_profiles.first_client_invoice_at as worker_first_client_invoice_at,
+        worker_profiles.last_login as worker_last_login_at,
+        worker_profiles.last_paid_invoice as worker_last_paid_invoice_at,
+        worker_profiles.profile_blocked_at as worker_profile_blocked_at,
 
         -- Client fields
         prf_client.user_id as client_user_id,
@@ -696,8 +738,8 @@ final as (
             on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
         left join {{ ref('int_profile') }} as prf_client
             on contracts.client_profile_id = prf_client.profile_id
-        left join {{ ref('int_profile') }} as prf_contractor
-            on contracts.contractor_profile_id = prf_contractor.profile_id
+        left join all_worker_profiles as worker_profiles
+            on contracts.contract_id = worker_profiles.contract_id
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
         left join {{ ref('stg_deel_eor_experience__termination_flows') }} as eor_ct

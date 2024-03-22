@@ -92,6 +92,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: total_amount_eor_overdue_now_invoices_org {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue Now"
     sql: ${TABLE}.total_amount_eor_overdue_now_invoices_org ;;
     description: "Total amount, in USD, of EOR overdue invoice now per organization. Overdue now means the EOR invoice is overdue today. It is the sum of the same metric per entity"
@@ -99,6 +100,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: count_eor_overdue_now_invoices_org {
     type: number
+    value_format_name: decimal_0
     group_label: "Invoice Overdue Now"
     sql: ${TABLE}.count_eor_overdue_now_invoices_org ;;
     description: "Count of EOR overdue invoice now per organization. Overdue now means the EOR invoice is overdue today. It is the sum of the same metric per entity"
@@ -106,6 +108,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: total_amount_eor_overdue_now_invoices_entity {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue Now"
     sql: ${TABLE}.total_amount_eor_overdue_now_invoices_entity ;;
     description: "Total amount, in USD, of EOR overdue invoice now per entity. Overdue now means the EOR invoice is overdue today"
@@ -113,6 +116,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: count_eor_overdue_now_invoices_entity {
     type: number
+    value_format_name: decimal_0
     group_label: "Invoice Overdue Now"
     sql: ${TABLE}.count_eor_overdue_now_invoices_entity ;;
     description: "Count of EOR overdue invoice now per entity. Overdue now means the EOR invoice is overdue today"
@@ -120,6 +124,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: total_amount_eor_overdue_invoices_org {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue"
     sql: ${TABLE}.total_amount_eor_overdue_invoices_org ;;
     description: "Total amount, in US dollars, of overdue EOR invoices per organization. This measure takes into account all invoices that were overdue, meaning that they were paid after the due date. It is the sum of the same metric per entity"
@@ -127,6 +132,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: count_eor_overdue_invoices_org {
     type: number
+    value_format_name: decimal_0
     group_label: "Invoice Overdue"
     sql: ${TABLE}.count_eor_overdue_invoices_org ;;
     description: "Count of overdue EOR invoices per organization. This measure takes into account all invoices that were overdue, meaning that they were paid after the due date. It is the sum of the same metric per entity"
@@ -134,6 +140,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: total_amount_eor_overdue_invoices_entity {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue"
     sql: ${TABLE}.total_amount_eor_overdue_invoices_entity ;;
     description: "Total amount, in US dollars, of overdue EOR invoices per entity. This measure takes into account all invoices that were overdue, meaning that they were paid after the due date"
@@ -141,6 +148,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: count_eor_overdue_invoices_entity {
     type: number
+    value_format_name: decimal_0
     group_label: "Invoice Overdue"
     sql: ${TABLE}.count_eor_overdue_invoices_entity ;;
     description: "Total amount, in US dollars, of overdue EOR invoices per entity. This measure takes into account all invoices that were overdue, meaning that they were paid after the due date"
@@ -148,6 +156,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: sum_deposit_held_usd_entity {
     type: number
+    value_format_name: decimal_2
     group_label: "Deposit Held"
     sql: ${TABLE}.sum_deposit_held_usd_entity ;;
     description: "Deposit held, in USD, per entity"
@@ -155,6 +164,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: sum_deposit_held_usd_org {
     type: number
+    value_format_name: decimal_2
     group_label: "Deposit Held"
     sql: ${TABLE}.sum_deposit_held_usd_org ;;
     description: "Deposit held, in USD, per organization"
@@ -162,6 +172,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: average_days_to_pay_entity {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Days to Pay"
     sql: ${TABLE}.average_days_to_pay_entity ;;
     description: "Average number of days to pay an invoice per entity. The number of days to pay an invoice is number of days between the invoice paid date and the issued date"
@@ -169,6 +180,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: max_days_to_pay_entity {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Days to Pay"
     sql: ${TABLE}.max_days_to_pay_entity ;;
     description: "Maximum number of days to pay an invoice per entity. The number of days to pay an invoice is number of days between the invoice paid date and the issued date"
@@ -176,6 +188,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: average_days_to_pay_org {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Days to Pay"
     sql: ${TABLE}.average_days_to_pay_org ;;
     description: "Average number of days to pay invoice per organization. The number of days to pay an invoice is number of days between the invoice paid date and the issued date"
@@ -183,6 +196,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: max_days_to_pay_org {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Days to Pay"
     sql: ${TABLE}.max_days_to_pay_org ;;
     description: "Maximum number of days to pay invoice per organization. The number of days to pay an invoice is number of days between the invoice paid date and the issued date"
@@ -190,6 +204,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: max_days_eor_overdue_now_invoices_org {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue Now"
     sql: ${TABLE}.max_days_eor_overdue_now_invoices_org ;;
     description: "Maximum number of days EOR invoices are overdue now per organization. Overdue now means the EOR invoice is overdue today."
@@ -197,6 +212,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: max_days_eor_overdue_invoices_org {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue"
     sql: ${TABLE}.max_days_eor_overdue_invoices_org ;;
     description: "Maximum number of days EOR invoices are overdue per organization. The number of EOR invoice days overdue is the number of days after the due date of the invoice to be paid"
@@ -204,6 +220,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: max_days_eor_overdue_now_invoices_entity {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue Now"
     sql: ${TABLE}.max_days_eor_overdue_now_invoices_entity ;;
     description: "Maximum number of days EOR invoices are overdue now per entity. Overdue now means the EOR invoice is overdue today."
@@ -211,6 +228,7 @@ view: rpt_invoice_and_credit_score {
 
   dimension: max_days_eor_overdue_invoices_entity {
     type: number
+    value_format_name: decimal_2
     group_label: "Invoice Overdue"
     sql: ${TABLE}.max_days_eor_overdue_invoices_entity ;;
     description: "Maximum number of days EOR invoices are overdue per entity. The number of EOR invoice days overdue is the number of days after the due date of the invoice to be paid"

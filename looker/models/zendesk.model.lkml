@@ -167,7 +167,7 @@ explore: tickets {
 
   join: organization {
     from: dim_organization
-    view_label: "Requester Organization Postgres DB Details"
+    view_label: "Requester Organization Admin Details"
     type: left_outer
     sql_on: coalesce(${requester.profile_organization_id}, ${tickets.ticket_linked_organization_id}) = ${organization.id} ;;
     relationship: one_to_one
@@ -182,7 +182,7 @@ explore: tickets {
 
   join: enduser_profile {
     from: dim_profile
-    view_label: "Requester Profile Postgres DB Details"
+    view_label: "Requester Profile Admin Details"
     type: left_outer
     sql_on: ${requester.email} = ${enduser_profile.email} ;;
     relationship: one_to_one

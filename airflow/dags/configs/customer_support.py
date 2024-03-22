@@ -16,7 +16,7 @@ TABLES = {
     "api.playvox_scorecards_sections_questions": "scorecard_id, _id, platform_type",
     "api.playvox_scorecards_sections_questions_answers": "scorecard_id, _id, platform_type",
     "api.playvox_assignments": "_id, user_id, platform_type",
-    "api.playvox_assignments_skipped": "assignment_id, interaction_id, platform_type",
+    "api.playvox_assignments_skipped": "assignment_id, interaction_id, platform_type, reason",
     "api.playvox_assignments_interactions": "_id, assignment_id, platform_type",
     "api.zd_jira_links": "id",
     "api.zd_metric_events": "id",

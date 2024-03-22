@@ -1609,6 +1609,50 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__ec_kt_responsible") }}
 
+        - name: ec_bo_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_bo_responsible") }}   
+
+        - name: ec_enablement_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_enablement_responsible") }}   
+
+        - name: ec_enablement_success_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_enablement_success_responsible") }}  
+
+        - name: ec_mobility_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_mobility_responsible") }}  
+
+        - name: ec_treasury_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_treasury_responsible") }}  
+
+        - name: list_of_impacted_users
+          description: |
+            {{ doc("int_jira_deel_issues__list_of_impacted_users") }}  
+
+        - name: number_of_impacted_users
+          description: |
+            {{ doc("int_jira_deel_issues__number_of_impacted_users") }} 
+
+        - name: ec_compliance_category_multi
+          description: |
+            {{ doc("int_jira_deel_issues__ec_compliance_category_multi") }}  
+
+        - name: ec_compliance_category
+          description: |
+            {{ doc("int_jira_deel_issues__ec_compliance_category") }}  
+
+        - name: ec_compliance_announcement_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_compliance_announcement_date") }}  
+
+        - name: ec_compliance_release_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_compliance_release_date") }} 
+
         - name: ec_product_line_affected
           description: |
             {{ doc("int_jira_deel_issues__ec_product_line_affected") }}

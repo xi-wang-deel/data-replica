@@ -274,6 +274,35 @@ view: +cs_activity_monthly {
     description: "The average days from creation until resolved"
   }
 
+  measure: sum_contracts_active_total {
+    group_label: "Contract Measures"
+    type: sum
+    sql: ${TABLE}.contracts_active_total ;;
+    description: "The sum of all contracts that are active in a given month"
+  }
+
+  measure: sum_contracts_active_eor {
+    group_label: "Contract Measures"
+    type: sum
+    sql: ${TABLE}.contracts_active_eor ;;
+    description: "The sum of all eor contracts that are active in a given month"
+  }
+
+  measure: sum_contracts_active_ic {
+    group_label: "Contract Measures"
+    type: sum
+    sql: ${TABLE}.contracts_active_ic ;;
+    description: "The sum of all ic contracts that are active in a given month"
+  }
+
+  measure: sum_contracts_active_shielded {
+    group_label: "Contract Measures"
+    type: sum
+    sql: ${TABLE}.contracts_active_shielded ;;
+    description: "The sum of all shielded ic-contracts that are active in a given month"
+  }
+
+
   measure: sum_terminations_executed {
     group_label: "Termination Measures"
     type: sum
@@ -304,7 +333,7 @@ view: +cs_activity_monthly {
   measure: sum_mrr_expected {
     group_label: "Retention Measures"
     type: sum
-    value_format_name: currency_value_format_2dec
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     filters: [mrr_expected: ">0"]
     sql: ${TABLE}.mrr_expected ;;
     description: "The sum of expected SaaS revenue for an organization in a given month"
@@ -313,7 +342,7 @@ view: +cs_activity_monthly {
   measure: sum_mrr_growth {
     group_label: "Retention Measures"
     type: sum
-    value_format_name: currency_value_format_2dec
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     filters: [mrr_growth: ">0"]
     sql: ${TABLE}.mrr_growth ;;
     description: "The sum of MRR Upsell (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR Upsell represents all SaaS revenue that contracts generate due to an organization bringing on new contract-revenue AFTER their first month of revenue. This is only reported for CSM assignments."
@@ -323,7 +352,7 @@ view: +cs_activity_monthly {
   measure: sum_mrr_contraction {
     group_label: "Retention Measures"
     type: sum
-    value_format_name: currency_value_format_2dec
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     filters: [mrr_contraction: ">0"]
     sql: ${TABLE}.mrr_contraction ;;
     description: "The sum of MRR No Payment (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR No Payment represents all SaaS revenue that contracts loss due to 2-months of not generating revenue. This is only reported for CSM assignments."
@@ -333,11 +362,110 @@ view: +cs_activity_monthly {
   measure: sum_mrr_churned {
     group_label: "Retention Measures"
     type: sum
-    value_format_name: currency_value_format_2dec
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     filters: [mrr_churned: ">0"]
     sql: ${TABLE}.mrr_churned ;;
     description: "The sum of MRR was lost due to cancellations (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. This is only reported for CSM assignments."
     drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
+  }
+
+  measure: sum_mrr_expected {
+    group_label: "Retention Measures"
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    filters: [mrr_expected: ">0"]
+    sql: ${TABLE}.mrr_expected ;;
+    description: "The sum of expected SaaS revenue for an organization in a given month"
+  }
+
+  measure: sum_mrr_retained {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_retained ;;
+    description: ""
+  }
+
+  measure: sum_mrr_upsell {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_upsell ;;
+    description: ""
+  }
+
+  measure: sum_mrr_price_up {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_price_up ;;
+    description: ""
+  }
+
+  measure: sum_mrr_price_down {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_price_down ;;
+    description: ""
+  }
+
+  measure: sum_mrr_flat {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_flat ;;
+    description: ""
+  }
+
+  measure: sum_mrr_at_risk {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_at_risk ;;
+    description: ""
+  }
+
+  measure: sum_mrr_no_payment {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_no_payment ;;
+    description: ""
+  }
+
+  measure: sum_mrr_realized {
+    group_label: "Retention Measures"
+    hidden: yes
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.mrr_realized ;;
+    description: ""
+  }
+
+  measure: net_revenue_retention {
+    group_label: "Retention Measures"
+    type: number
+    value_format_name: percent_1
+    sql:
+    (${sum_mrr_expected} + ${sum_mrr_upsell} + ${sum_mrr_price_up} - ${sum_mrr_price_down} + ${sum_mrr_flat} - ${sum_mrr_no_payment} - ${sum_mrr_at_risk})
+    / nullif(${sum_mrr_expected},0);;
+    description: ""
+  }
+
+  measure: sum_arr_in_usd {
+    group_label: "Retention Measures"
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}.arr_in_usd ;;
+    description: ""
   }
 
   measure: sum_orgs_churned {
@@ -345,15 +473,28 @@ view: +cs_activity_monthly {
     type: sum
     sql: ${TABLE}.orgs_churned ;;
     description: "The count of logos was lost due to cancellations during the month that the CSM was assigned to the account. This is only reported for CSM assignments."
-    drill_fields: [detail*, mrr_growth, mrr_contraction, mrr_churned]
   }
 
-  measure: pct_assigned_logo_churn_rate {
+  measure: sum_orgs_expected {
+    group_label: "Retention Measures"
+    type: sum
+    sql: ${TABLE}.orgs_expected ;;
+    description: ""
+  }
+
+  measure: sum_orgs_retained {
+    group_label: "Retention Measures"
+    type: sum
+    sql: ${TABLE}.orgs_retained ;;
+    description: ""
+  }
+
+  measure: pct_logo_churn_rate {
     group_label: "Retention Measures"
     type: number
     value_format_name: percent_0
-    sql:${sum_orgs_churned} / nullif(${sum_orgs_assigned_csm},0) ;;
-    description: "The number of org churned divided by sum of the number of organizations assigned to a CSM"
+    sql:${sum_orgs_churned} / nullif(${sum_orgs_expected},0) ;;
+    description: ""
   }
 
 #}

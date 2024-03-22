@@ -414,6 +414,14 @@ final as (
         issues.ec_prm_responsible,
         issues.ec_cfm_responsible,
         issues.ec_kt_responsible,
+        issues.ec_bo_responsible,
+        issues.ec_enablement_responsible,
+        issues.ec_enablement_success_responsible,
+        issues.ec_mobility_responsible,
+        issues.ec_treasury_responsible,
+        issues.list_of_impacted_users,
+        issues.ec_compliance_category_multi,
+        issues.ec_compliance_category,
         issues.ec_what_is_the_update,
         issues.ec_what_should_we_do,
         issues.ec_what_is_the_source,
@@ -526,6 +534,7 @@ final as (
         issues.timespent_on_ticket,
         issues.issue_urgency,
         issues.all_countries_multiselect,
+        issues.number_of_impacted_users,
 
         -- Booleans
         issues.was_escalated,
@@ -567,6 +576,8 @@ final as (
         issues.gtm_comms_date_3,
         issues.gtm_comms_date_4,
         issues.gtm_comms_date_5,
+        issues.ec_compliance_announcement_date,
+        issues.ec_compliance_release_date,
 
 
         -- Timestamps

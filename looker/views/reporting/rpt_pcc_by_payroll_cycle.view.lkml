@@ -34,7 +34,8 @@ view: rpt_pcc_by_payroll_cycle {
       days_client_submission_to_upload_g2n,
       days_icp_g2n_to_upload_payslips,
       days_upload_payslips_to_publish_payroll,
-      days_published_payroll_to_pubish_payslip,
+      days_published_package_to_generate_payout,
+      days_generate_payout_to_publish_payslip,
       days_to_process_payroll_cycles
     ]
   }
@@ -135,9 +136,21 @@ view: rpt_pcc_by_payroll_cycle {
     description: "The number of days from PRM published payroll packages to client reviewed payroll packages"
   }
 
-  dimension: days_published_payroll_to_pubish_payslip {
+  dimension: days_published_package_to_generate_payout {
     type: number
-    sql: ${TABLE}.days_published_package_to_pubish_payslip;;
+    sql: ${TABLE}.days_published_package_to_generate_payout ;;
+    description: "The number of days from PRM published payroll packages to PRM generate payout"
+  }
+
+  dimension: days_generate_payout_to_publish_payslip {
+    type: number
+    sql: ${TABLE}.days_generate_payout_to_publish_payslip ;;
+    description: "The number of days from PRM generate payout to publish payslips"
+  }
+
+  dimension: days_published_payroll_to_publish_payslip {
+    type: number
+    sql: ${TABLE}.days_published_package_to_publish_payslip;;
     description: "The number of days from PRM published payroll packages to publish payslips"
   }
 
@@ -247,10 +260,28 @@ view: rpt_pcc_by_payroll_cycle {
     description: "The average number of days from upload payslip to PRM published payroll packages"
   }
 
-  measure: avg_days_published_package_to_pubish_payslip {
+  measure: avg_days_published_package_to_generate_payout {
     type: average
     group_label: "Avg Days to Process Cycle Stages"
-    sql: ${TABLE}.days_published_package_to_pubish_payslip ;;
+    sql: ${TABLE}.days_published_package_to_generate_payout ;;
+    value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
+    description: "The average number of days from PRM published payroll packages to PRM generate payout"
+  }
+
+  measure: avg_days_generate_payout_to_publish_payslip {
+    type: average
+    group_label: "Avg Days to Process Cycle Stages"
+    sql: ${TABLE}.days_generate_payout_to_publish_payslip ;;
+    value_format: "#.00;(#.00)"
+    drill_fields: [detail*]
+    description: "The average number of days from PRM generate payout to publish payslips"
+  }
+
+  measure: avg_days_published_package_to_publish_payslip {
+    type: average
+    group_label: "Avg Days to Process Cycle Stages"
+    sql: ${TABLE}.days_published_package_to_publish_payslip ;;
     value_format: "#.00;(#.00)"
     drill_fields: [detail*]
     description: "The average number of days from PRM published payroll packages to publish payslips"

@@ -512,6 +512,12 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_sow.eor_sow_id} = ${eor_amendment_flows.eor_sow_id} ;;
   }
+  join: eor_amendment_flow_items {
+    from: eor_amendment_flow_items
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_amendment_flows.amendment_id} = ${eor_amendment_flow_items.amendment_flow_id} ;;
+  }
   join: eor_redline_requests {
     from: eor_redline_requests
     type: left_outer

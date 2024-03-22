@@ -436,6 +436,10 @@ models:
         description: |
           Number of active GP contracts
 
+      - name: count_cost_centers
+        description: |
+          Number of all time cost centers created
+
   - name: dim_gp_smoke_test_logs
     description: |
       Data Owner: Elijah Evans, Payroll Analytics
