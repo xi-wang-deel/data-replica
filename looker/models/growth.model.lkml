@@ -223,6 +223,36 @@ explore: salesforce_opportunities {
   }
 }
 
+explore: salesforce_partner_relationship {
+  label: "Partner Relationship"
+  join: salesforce_accounts {
+    view_label: "Accounts"
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_id} = ${salesforce_partner_relationship.account_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    view_label: "Opportunities"
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+
+  join: partner_account_owner {
+    view_label: "Users"
+    from:  salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_partner_relationship.partner_account_owner_id} = ${partner_account_owner.user_id} ;;
+  }
+
+  join: partner_manager_account_owner {
+    view_label: "Users"
+    from:  salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_partner_relationship.partner_account_owner_manager_id} = ${partner_manager_account_owner.user_id} ;;
+  }
+}
+
+
 explore: salesforce_prospects {
   label: "Salesforce Prospects"
   join: prospect_owner {
