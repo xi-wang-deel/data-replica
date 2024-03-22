@@ -160,7 +160,7 @@ signal_7 as (
         listagg(distinct q.contract_oid, ', ') as unit_details
     from amplitude_events as a
         left join organization_profiles as o
-            on a.client_profile_id = o.profile_id
+            on a.client_profile_uuid = o.profile_id
         left join eor_contracts as q
             on o.organization_id = q.organization_id
     where
