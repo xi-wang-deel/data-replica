@@ -1269,7 +1269,6 @@ view: fact_contracts {
     description: " "
   }
 
-<<<<<<< HEAD
   dimension_group: contractor_edd1_approval_date {
     group_label: "Employee/Contractor"
     type: time
@@ -1288,10 +1287,6 @@ view: fact_contracts {
 
   dimension: contractor_email {
     group_label: "Employee/Contractor"
-=======
-  dimension: worker_email {
-    group_label: "Worker"
->>>>>>> master
     type: string
     sql: ${TABLE}.worker_email ;;
     description: "user email address (not being used anymore)"
