@@ -1,7 +1,7 @@
 view: fact_edd1_screenings {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_edd1_screenings
-    -- if prod -- analytics.dbt_postgres_rds.fact_edd1_screenings
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_cdd1_screenings
+    -- if prod -- analytics.dbt_postgres_rds.fact_cdd1_screenings
     ;;
 
   dimension: comment {

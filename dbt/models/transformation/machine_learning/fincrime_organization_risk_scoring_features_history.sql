@@ -4,6 +4,7 @@
     materialized = 'incremental',
     schema = 'machine_learning',
     tags = ['monthly'],
+    on_schema_change='sync_all_columns',
     full_refresh = false,
     post_hook = ['delete from {{this}} where saved_at < dateadd(month, -7, current_date)']
 ) }}
@@ -22,13 +23,13 @@ select
     has_account_owner,
     account_company_size,
     has_salesforce_account,
-    edd1_review_status,
-    edd1_reject_reason,
+    cdd1_review_status,
+    cdd1_reject_reason,
     company_linkedin_url_provided,
     personal_linkedin_url_provided,
     company_website_url_provided,
-    edd2_review_status,
-    edd2_reject_reason,
+    cdd2_review_status,
+    cdd2_reject_reason,
     arr_in_usd,
     total_number_of_contracts,
     number_of_active_contracts,
@@ -40,4 +41,3 @@ select
     current_timestamp(2) as saved_at
 from
     {{ ref('fincrime_organization_risk_scoring_features') }}
-    

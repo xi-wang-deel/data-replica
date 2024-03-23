@@ -192,9 +192,9 @@ dispute_duration_1 as (
     from
         {{ source('deel_public', 'profileevents') }}
     where
-        type in ('kyc.edd1.approved', 'disputes.dispute_raised')
+        type in ('kyc.cdd1.approved', 'disputes.dispute_raised')
     qualify
-        createdat <= max(case when type = 'kyc.edd1.approved' then createdat end) over (partition by profileid)
+        createdat <= max(case when type = 'kyc.cdd1.approved' then createdat end) over (partition by profileid)
         and count(case when type = 'disputes.dispute_raised' then 1 end) over (partition by profileid) >= 1
     order by 1 desc
 ),
@@ -202,9 +202,9 @@ dispute_duration_1 as (
 dispute_duration_2 as (
     select
         profileid,
-        max(case when type = 'kyc.edd1.approved' then createdat end) as edd1_approval_date,
+        max(case when type = 'kyc.cdd1.approved' then createdat end) as cdd1_approval_date,
         max(case when type = 'disputes.dispute_raised' then createdat end) as dispute_raised_date,
-        datediff(hours, dispute_raised_date, edd1_approval_date) / 24 as days_from_dispute_to_edd1_approval
+        datediff(hours, dispute_raised_date, cdd1_approval_date) / 24 as days_from_dispute_to_cdd1_approval
     from dispute_duration_1
     group by 1
     having dispute_raised_date is not null
@@ -363,8 +363,8 @@ select distinct
         and is_opportunity_with_that_domain = false
         and is_first_profile_with_domain = true, true, false
     ) as is_self_signup,
-    dd2.days_from_dispute_to_edd1_approval,
-    dd2.edd1_approval_date,
+    dd2.days_from_dispute_to_cdd1_approval,
+    dd2.cdd1_approval_date,
     fci.first_client_invoice_at,
     cea.last_email_login_at,
     eo.email_onboarded_at, -- for clients and contractors

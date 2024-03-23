@@ -518,7 +518,7 @@ view: dim_profile {
 
   dimension: days_from_dispute_to_edd1_approval {
     type: number
-    sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_EDD1_APPROVAL" ;;
+    sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_CDD1_APPROVAL" ;;
     group_label: "Client dimensions"
   }
 
@@ -532,7 +532,7 @@ view: dim_profile {
       quarter,
       year
     ]
-    sql: ${TABLE}."EDD1_APPROVAL_DATE" ;;
+    sql: ${TABLE}."CDD1_APPROVAL_DATE" ;;
     group_label: "Client dimensions"
   }
 

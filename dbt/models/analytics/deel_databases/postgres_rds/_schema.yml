@@ -2132,23 +2132,23 @@ models:
       - name: unique_profiles_per_user
         description: "Number of unique profiles the user has"
 
-  - name: fact_edd1_screenings
+  - name: fact_cdd1_screenings
     description: |
       Owner: Penko Atanaschev
-      EDD1 is a screening related to Clients KYC. It exist to verify the Entity.
-      There is a EDD2 screening which is more detailed and is done when EDD1 screening has been rejected.
+      CDD1 is a screening related to Clients KYC. It exist to verify the Entity.
+      There is a CDD2 screening which is more detailed and is done when CDD1 screening has been rejected.
     columns:
       - name: screening_id
-        description: "Primary key - unique id of the screening EDD1"
+        description: "Primary key - unique id of the screening CDD1"
         tests:
           - unique
           - not_null
 
       - name: profile_id
-        description: "Profile id to which the EDD1 screening is applied"
+        description: "Profile id to which the CDD1 screening is applied"
 
       - name: status
-        description: "Status of the EDD1 screening"
+        description: "Status of the CDD1 screening"
 
       - name: company_linkedin_url
         description: "URL of the company LinkedIn profile"
@@ -2157,43 +2157,43 @@ models:
         description: "URL of the personal LinkedIn profile"
 
       - name: creator_id
-        description: "Id of the creator of EDD1 screening"
+        description: "Id of the creator of CDD1 screening"
 
       - name: company_website_url
         description: "URL of the company's website"
 
       - name: comment
-        description: "Free text - comments on the EDD1 screening"
+        description: "Free text - comments on the CDD1 screening"
 
       - name: created_at
-        description: "Timestamp - EDD1 screening created at"
+        description: "Timestamp - CDD1 screening created at"
 
       - name: updated_at
-        description: "Timestamp - EDD1 screening data updated at"
+        description: "Timestamp - CDD1 screening data updated at"
 
-  - name: fact_edd2_screenings
+  - name: fact_cdd2_screenings
     description:  |
       Owner: Penko Atanaschev
-      EDD2 is screening related to Clients KYC. EDD1 and EDD2 exist to verify the Entity.
-      EDD2 is required when EDD1 was rejected. EDD2 is a more detailed screening than EDD1.
+      CDD2 is screening related to Clients KYC. CDD1 and CDD2 exist to verify the Entity.
+      CDD2 is required when CDD1 was rejected. CDD2 is a more detailed screening than CDD1.
     columns:
       - name: screening_id
-        description: "Primary key - unique id of the screening EDD2"
+        description: "Primary key - unique id of the screening CDD2"
         tests:
           - unique
           - not_null
 
       - name: profile_id
-        description: "Profile id to which the EDD2 screening is applied"
+        description: "Profile id to which the CDD2 screening is applied"
 
       - name: status
-        description: "Status of the EDD2 screening"
+        description: "Status of the CDD2 screening"
 
       - name: is_active
-        description: "If the EDD2 screening is active or not"
+        description: "If the CDD2 screening is active or not"
 
       - name: full_name
-        description: "Full name of the company to which the EDD2 is applied"
+        description: "Full name of the company to which the CDD2 is applied"
 
       - name: linkedin_url
         description: "LinkedIn URL"
@@ -2208,13 +2208,13 @@ models:
         description: "Where the entity is operating. Current values are individual, entityInUS, entityOutsideUS"
 
       - name: comment
-        description: "Free text - comments on the EDD2 screening"
+        description: "Free text - comments on the CDD2 screening"
 
       - name: created_at
-        description: "Timestamp - EDD2 screening created at"
+        description: "Timestamp - CDD2 screening created at"
 
       - name: updated_at
-        description: "Timestamp - EDD2 screening data updated at"
+        description: "Timestamp - CDD2 screening data updated at"
 
       - name: certificate_of_good_standing_file_id
         description: "ID of the certificate of good standing (if any)"
@@ -2246,7 +2246,7 @@ models:
         Auto - for EORs
     columns:
       - name: screening_id
-        description: "Primary key - unique id of the screening EDD2"
+        description: "Primary key - unique id of the screening CDD2"
         tests:
           - unique
           - not_null

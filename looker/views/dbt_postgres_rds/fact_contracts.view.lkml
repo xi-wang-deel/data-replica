@@ -1077,7 +1077,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.client_edd1_approval_date ;;
+    sql: ${TABLE}.client_cdd1_approval_date ;;
     description: ""
   }
 
@@ -1269,8 +1269,29 @@ view: fact_contracts {
     description: " "
   }
 
+<<<<<<< HEAD
+  dimension_group: contractor_edd1_approval_date {
+    group_label: "Employee/Contractor"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contractor_cdd1_approval_date ;;
+    description: ""
+  }
+
+  dimension: contractor_email {
+    group_label: "Employee/Contractor"
+=======
   dimension: worker_email {
     group_label: "Worker"
+>>>>>>> master
     type: string
     sql: ${TABLE}.worker_email ;;
     description: "user email address (not being used anymore)"
@@ -1500,7 +1521,7 @@ view: fact_contracts {
   dimension: latest_edd1_status {
     group_label: "Edd screenings"
     type: string
-    sql: ${TABLE}.latest_edd1_status ;;
+    sql: ${TABLE}.latest_cdd1_status ;;
     description: "Status of the last edd1 screening"
   }
 
@@ -1516,7 +1537,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd1_created_at ;;
+    sql: ${TABLE}.latest_cdd1_created_at ;;
     description: "Timestamp of creation of the last edd1 screening"
   }
 
@@ -1532,14 +1553,14 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd1_updated_at ;;
+    sql: ${TABLE}.latest_cdd1_updated_at ;;
     description: "Timestamp of update of the last edd1 screening"
   }
 
   dimension: latest_edd2_status {
     group_label: "Edd screenings"
     type: string
-    sql: ${TABLE}.latest_edd2_status ;;
+    sql: ${TABLE}.latest_cdd2_status ;;
     description: "Status of the last edd1 screening"
   }
 
@@ -1555,7 +1576,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd2_created_at ;;
+    sql: ${TABLE}.latest_cdd2_created_at ;;
     description: "Timestamp of creation of the last edd1 screening"
   }
 
@@ -1571,7 +1592,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd2_updated_at ;;
+    sql: ${TABLE}.latest_cdd2_updated_at ;;
     description: "Timestamp of update of the last edd1 screening"
   }
 

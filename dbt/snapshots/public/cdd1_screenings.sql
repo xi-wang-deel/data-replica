@@ -1,4 +1,4 @@
-{% snapshot edd1_screenings_snapshot %}
+{% snapshot cdd1_screenings_snapshot %}
 
 {{ config(
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
@@ -26,6 +26,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_public', 'edd1screenings') }}
+    {{ source('deel_public', 'cdd1screenings') }}
 
 {% endsnapshot %}

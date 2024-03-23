@@ -1,4 +1,4 @@
--- fact_edd2_screenings.sql
+-- fact_cdd2_screenings.sql
 
 {{ config(
     materialized = 'table',
@@ -20,15 +20,9 @@ with final as (
         operation_type,
         comment,
         created_at,
-        updated_at,
-        certificate_of_good_standing_file_id,
-        tinorein_file_id,
-        additional_file_id,
-        bank_account_file_id,
-        incorporation_document_file_id,
-        governmentid_file_id
+        updated_at
     from
-        {{ ref('stg_deel_public__edd2_screenings') }}
+        {{ ref('stg_deel_public__cdd2_screenings') }}
     where is_active = true
 )
 

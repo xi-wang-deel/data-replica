@@ -1,4 +1,4 @@
-{% snapshot edd2_screenings_snapshot %}
+{% snapshot cdd2_screenings_snapshot %} --noqa
 
 {{ config(
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
@@ -22,15 +22,15 @@ select
     comment,
     createdat as created_at,
     updatedat as updated_at,
-    certificateofgoodstandingfileid as certificate_of_good_standing_file_id,
-    tinoreinfileid as tinorein_file_id,
-    additionalfileid as additional_file_id,
-    bankaccountfileid as bank_account_file_id,
-    incorporationdocumentfileid as incorporation_document_file_id,
-    governmentidfileid as governmentid_file_id,
+    -- certificateofgoodstandingfileid as certificate_of_good_standing_file_id,
+    -- tinoreinfileid as tinorein_file_id,
+    -- additionalfileid as additional_file_id,
+    -- bankaccountfileid as bank_account_file_id,
+    -- incorporationdocumentfileid as incorporation_document_file_id,
+    -- governmentidfileid as governmentid_file_id,
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_public', 'edd2screenings') }}
+    {{ source('deel_public', 'cdd2screenings') }}
 
 {% endsnapshot %}

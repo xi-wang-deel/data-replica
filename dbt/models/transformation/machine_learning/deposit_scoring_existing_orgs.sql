@@ -136,13 +136,13 @@ org_risk_scoring as (
         f.has_account_owner,
         f.account_company_size,
         f.has_salesforce_account,
-        f.edd1_review_status,
-        coalesce(f.edd1_reject_reason is not null, false) as edd1_reject_reason_present,
+        f.cdd1_review_status,
+        coalesce(f.cdd1_reject_reason is not null, false) as cdd1_reject_reason_present,
         f.company_linkedin_url_provided,
         f.personal_linkedin_url_provided,
         f.company_website_url_provided,
-        f.edd2_review_status,
-        coalesce(f.edd2_reject_reason is not null, false) as edd2_reject_reason_present
+        f.cdd2_review_status,
+        coalesce(f.cdd2_reject_reason is not null, false) as cdd2_reject_reason_present
     from
         org_monthly_analysis as oma
         inner join org_risk_scoring_timestamp as orst
@@ -592,13 +592,13 @@ select
     ors.has_account_owner,
     ors.account_company_size,
     ors.has_salesforce_account,
-    ors.edd1_review_status,
-    ors.edd1_reject_reason_present,
+    ors.cdd1_review_status,
+    ors.cdd1_reject_reason_present,
     ors.company_linkedin_url_provided,
     ors.personal_linkedin_url_provided,
     ors.company_website_url_provided,
-    ors.edd2_review_status,
-    ors.edd2_reject_reason_present,
+    ors.cdd2_review_status,
+    ors.cdd2_reject_reason_present,
     coalesce(cb.organization_id is not null, false) as churn_before,
     coalesce(months_between(oma.analysed_month, cb.last_churn_month), 0) as churn_months_ago,
     coalesce(ap.total_admin_profiles, 0) as total_admin_profiles,

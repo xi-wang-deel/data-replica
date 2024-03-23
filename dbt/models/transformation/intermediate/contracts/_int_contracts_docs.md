@@ -485,28 +485,28 @@ Status of the last line item
 When the last line item was reported
 {% enddocs %}
 
-{% docs int_contracts__latest_edd1_status %}
-Status of the last edd1 screening
+{% docs int_contracts__latest_cdd1_status %}
+Status of the last cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_edd1_created_at %}
-Timestamp of creation of the last edd1 screening
+{% docs int_contracts__latest_cdd1_created_at %}
+Timestamp of creation of the last cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_edd1_updated_at %}
-Timestamp of update of the last edd1 screening
+{% docs int_contracts__latest_cdd1_updated_at %}
+Timestamp of update of the last cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_edd2_status %}
-Status of the last edd1 screening
+{% docs int_contracts__latest_cdd2_status %}
+Status of the last cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_edd2_created_at %}
-Timestamp of creation of the last edd1 screening
+{% docs int_contracts__latest_cdd2_created_at %}
+Timestamp of creation of the last cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_edd2_updated_at %}
-Timestamp of update of the last edd1 screening
+{% docs int_contracts__latest_cdd2_updated_at %}
+Timestamp of update of the last cdd1 screening
 {% enddocs %}
 
 {% docs int_contracts__has_nda_active %}

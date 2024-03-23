@@ -88,28 +88,28 @@ salseforce_info as (
         organization_id is not null
 ),
 
-edd1_info as (
+cdd1_info as (
     select
         last_organization_id as organization_id,
-        status as edd1_review_status,
-        case when status = 'rejected' then comment end as edd1_reject_reason,
+        status as cdd1_review_status,
+        case when status = 'rejected' then comment end as cdd1_reject_reason,
         coalesce(company_linkedin_url is not null, false) as company_linkedin_url_provided,
         coalesce(personal_linkedin_url is not null, false) as personal_linkedin_url_provided,
         coalesce(company_website_url is not null, false) as company_website_url_provided,
         row_number() over (partition by last_organization_id order by date_of_screening desc) as row_num
     from
-        {{ ref('fact_edd1_screenings') }}
+        {{ ref('fact_cdd1_screenings') }}
     qualify row_num = 1
 ),
 
-edd2_info as (
+cdd2_info as (
     select
         organization_id,
-        status as edd2_review_status,
-        case when status = 'rejected' then comment end as edd2_reject_reason,
+        status as cdd2_review_status,
+        case when status = 'rejected' then comment end as cdd2_reject_reason,
         row_number() over (partition by organization_id order by createdat desc) as row_num
     from
-        {{ source('deel_public', 'edd2screenings') }}
+        {{ source('deel_public', 'cdd2screenings') }}
     qualify row_num = 1
 ),
 
@@ -180,13 +180,13 @@ select
     sf.has_account_owner,
     sf.account_company_size,
     coalesce(sf.has_salesforce_account, false) as has_salesforce_account,
-    edd1.edd1_review_status,
-    edd1.edd1_reject_reason,
-    edd1.company_linkedin_url_provided,
-    edd1.personal_linkedin_url_provided,
-    edd1.company_website_url_provided,
-    edd2.edd2_review_status,
-    edd2.edd2_reject_reason,
+    cdd1.cdd1_review_status,
+    cdd1.cdd1_reject_reason,
+    cdd1.company_linkedin_url_provided,
+    cdd1.personal_linkedin_url_provided,
+    cdd1.company_website_url_provided,
+    cdd2.cdd2_review_status,
+    cdd2.cdd2_reject_reason,
     ri.arr_in_usd,
     coalesce(co.total_number_of_contracts, 0) as total_number_of_contracts,
     coalesce(co.number_of_active_contracts, 0) as number_of_active_contracts,
@@ -205,10 +205,10 @@ from
         on do.organization_id = bc.organization_id
     left join salseforce_info as sf
         on do.organization_id = sf.organization_id
-    left join edd1_info as edd1
-        on do.organization_id = edd1.organization_id
-    left join edd2_info as edd2
-        on do.organization_id = edd2.organization_id
+    left join cdd1_info as cdd1
+        on do.organization_id = cdd1.organization_id
+    left join cdd2_info as cdd2
+        on do.organization_id = cdd2.organization_id
     left join revenue_info as ri
         on do.organization_id = ri.organization_id
     left join contract_info as co

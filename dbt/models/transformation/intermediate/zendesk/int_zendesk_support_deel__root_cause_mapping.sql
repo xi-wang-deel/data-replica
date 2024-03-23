@@ -59,21 +59,21 @@ select
         when ticket_his.value in (
             'verifications__background_check__certn_application_flow',
             'verifications__background_check__request',
-            'verifications__client_edd_verification',
+            'verifications__client_cdd_verification',
             'verifications__i9',
             'verifications__kyc__details_on_existing_manual_verification_request',
             'verifications__kyc__expired_docs',
             'verifications__kyc__rejection_reason',
             'verifications__kyc__technical_issues',
-            'account__client_setup__edd_verification',
-            'account__verifications__client_edd_verification',
+            'account__client_setup__cdd_verification',
+            'account__verifications__client_cdd_verification',
             'account__verifications__contractor_verification__failed_veriff_verification',
             'account__verifications__contractor_verification__general_verification_related_questions',
             'account__verifications__contractor_verification__unable_to_submit_manual_verification',
-            'compliance__edd_2',
+            'compliance__cdd_2',
             'compliance__kyc_approval',
-            'compliance__edd_1',
-            'compliance__client_verification___edd2'
+            'compliance__cdd_1',
+            'compliance__client_verification___cdd2'
         ) then 'Verification'
         when ticket_his.value in (
             'account__contractor_setup__compliance_documents__assistance_to_fill_out_document',
@@ -854,7 +854,7 @@ select
                 then 'EOR Mobility' --#15 in Root Cause Revamp List
             when
                 ticket_his.value in (
-                    'account__client_setup__edd_verification',
+                    'account__client_setup__cdd_verification',
                     'account__contractor_setup__account_verification',
                     'account__contractor_setup__changing_personal_details',
                     'account__contractor_setup__compliance_documents',
@@ -866,9 +866,9 @@ select
                     'account__verifications__contractor_verification__failed_veriff_verification',
                     'account__verifications__contractor_verification__general_verification_related_questions',
                     'account__verifications__contractor_verification__unable_to_submit_manual_verification',
-                    'compliance__client_verification___edd2',
-                    'compliance__edd_1',
-                    'compliance__edd_2',
+                    'compliance__client_verification___cdd2',
+                    'compliance__cdd_1',
+                    'compliance__cdd_2',
                     'compliance__kyc_approval',
                     'contractor_contracts___background_check_request',
                     'eor__setup_stage__employee__access_to_employee_app',
@@ -1286,7 +1286,7 @@ select
                 then 'Deel Time Off'
             when
                 ticket_his.value in (
-                    'account__verifications__client_edd_verification',
+                    'account__verifications__client_cdd_verification',
                     'account__verifications__kyc__details_on_existing_manual_verification_request',
                     'account__verifications__kyc__expired_docs',
                     'account__verifications__kyc__rejection_reason',
@@ -1830,7 +1830,7 @@ select
                 'account__log_in__system_downtime',
                 'account__verifications__background_check__certn_application_flow',
                 'account__verifications__background_check__request',
-                'account__verifications__client_edd_verification',
+                'account__verifications__client_cdd_verification',
                 'account__verifications__kyc__details_on_existing_manual_verification_request',
                 'account__verifications__kyc__expired_docs',
                 'account__verifications__kyc__rejection_reason',

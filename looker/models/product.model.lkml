@@ -1309,28 +1309,28 @@ explore: contract {
     }
 
     join: fact_edd1_screenings {
-      view_label: "VER EDD1 Screenings"
+      view_label: "VER CDD1 Screenings"
       type: left_outer
       sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
       join: fact_edd1_checks {
-        view_label: "VER EDD1 Checks"
+        view_label: "VER CDD1 Checks"
         type: left_outer
         sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
         relationship: one_to_many
       }
 
     join: fact_edd2_screenings {
-      view_label: "VER EDD2 Screenings"
+      view_label: "VER CDD2 Screenings"
       type: left_outer
       sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
       join: fact_edd2_checks {
-        view_label: "VER EDD2 Checks"
+        view_label: "VER CDD2 Checks"
         type: left_outer
         sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
         relationship: one_to_many

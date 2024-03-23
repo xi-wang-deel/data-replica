@@ -727,29 +727,29 @@ models:
         description: |
           {{ doc("int_contracts__latest_hourly_report_reported_at") }}
 
-      - name: latest_edd1_status
+      - name: latest_cdd1_status
         description: |
-          {{ doc("int_contracts__latest_edd1_status") }}
+          {{ doc("int_contracts__latest_cdd1_status") }}
 
-      - name: latest_edd1_created_at
+      - name: latest_cdd1_created_at
         description: |
-          {{ doc("int_contracts__latest_edd1_created_at") }}
+          {{ doc("int_contracts__latest_cdd1_created_at") }}
 
-      - name: latest_edd1_updated_at
+      - name: latest_cdd1_updated_at
         description: |
-          {{ doc("int_contracts__latest_edd1_updated_at") }}
+          {{ doc("int_contracts__latest_cdd1_updated_at") }}
 
-      - name: latest_edd2_status
+      - name: latest_cdd2_status
         description: |
-          {{ doc("int_contracts__latest_edd2_status") }}
+          {{ doc("int_contracts__latest_cdd2_status") }}
 
-      - name: latest_edd2_created_at
+      - name: latest_cdd2_created_at
         description: |
-          {{ doc("int_contracts__latest_edd2_created_at") }}
+          {{ doc("int_contracts__latest_cdd2_created_at") }}
 
-      - name: latest_edd2_updated_at
+      - name: latest_cdd2_updated_at
         description: |
-          {{ doc("int_contracts__latest_edd2_updated_at") }}
+          {{ doc("int_contracts__latest_cdd2_updated_at") }}
 
       - name: has_nda_active
         description: |
