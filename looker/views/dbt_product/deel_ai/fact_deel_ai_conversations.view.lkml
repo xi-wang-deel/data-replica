@@ -155,13 +155,14 @@ view: fact_deel_ai_conversations {
     group_label: "Do not use - use user_category instead"
     type: string
     sql: ${TABLE}."USER_TYPE" ;;
-    description: " User type of who submits question - insufficient to category which user submits questions, use user_category instead"
+    description: " User type of who submits question - insufficient to category which user submits questions alone, use user_category instead"
   }
 
   dimension: profile_type {
+    group_label: "Do not use - use user_category instead"
     type: string
     sql: ${TABLE}.profile_type ;;
-    description: "the profile type of the user who starts the conversations"
+    description: "the profile type of the user who starts the conversations - insufficient to category which user submits questions alone, use user_category instead"
   }
 
   dimension: profile_id {
