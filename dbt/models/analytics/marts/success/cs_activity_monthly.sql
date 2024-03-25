@@ -286,8 +286,11 @@ call_to_action_daily_agg as ( -- aggregate and define KPIs for organization call
             )
         ) as cta_open_at_start,
         coalesce(cta_created, 0) + coalesce(cta_open_at_start, 0) as cta_expected,
-        count(distinct iff(is_due = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due,
-        count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_overdue,
+        count(distinct iff(is_due_month = true, cta_id, null)) as cta_due_eom,
+        count(distinct iff(is_due_month = true and is_closed_month = true and is_overdue = false, cta_id, null)) as cta_closed_eom,
+        count(distinct iff(is_due_month = true and is_closed_month = true and is_overdue = true, cta_id, null)) as cta_overdue_closed_eom,
+        count(distinct iff(is_due_month = true and is_closed_month = false and is_overdue = false, cta_id, null)) as cta_open_eom,
+        count(distinct iff(is_due_month = true and is_closed_month = false and is_overdue = true, cta_id, null)) as cta_overdue_open_eom,
         count(distinct iff(is_closed = true, cta_id, null)) as cta_closed,
         count(distinct iff(is_same_month_created_closed = true, cta_id, null)) as cta_created_closed_same_month,
         avg(days_to_close) as cta_avg_days_to_close
@@ -424,8 +427,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         cta.cta_expected,
         cta.cta_created,
         cta.cta_open,
-        cta.cta_due,
-        cta.cta_overdue,
+        cta.cta_due_eom,
+        cta.cta_closed_eom,
+        cta_overdue_closed_eom,
+        cta_open_eom,
+        cta_overdue_open_eom,
         cta.cta_closed,
         cta.cta_avg_days_to_close,
         cta.cta_created_closed_same_month,
@@ -537,3 +543,4 @@ final as ( -- join all aggregations together and use date spine to represent all
 
 select *
 from final
+
