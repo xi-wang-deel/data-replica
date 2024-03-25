@@ -202,7 +202,11 @@ final as (
         cec.common_cycle_type,
         cec.count_cycles_per_month,
         ptc.ticket_count,
-        ptc.sum_days_to_solve
+        ptc.sum_days_to_solve,
+        --previous month numbers
+        lag(prms_agg.count_prms, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_prms,
+        lag(p.count_gp_payslips, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_gp_payslips,
+        lag(p.count_eor_payslips, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_eor_payslips
     from active_contracts as ac
         left join prms_agg
             on
