@@ -10,7 +10,6 @@
  )
 }}
 
-
    /*
 term_id, -- OK
 contracT_id --OK
@@ -44,6 +43,14 @@ with gp_compensation as (
    group by 1
 ),
 
+eor_compensation as (
+    select
+        c.contract_id,
+        sow.work_hours_per_week
+    from {{ ref('int_eor_sow') }} as sow
+        left join {{ ref('base_eor_contracts') }} as c
+            on sow.eor_contract_id = c.eor_contract_id
+),
 
 contract_terms as ( --GP EOR and PEO
    select
@@ -61,9 +68,15 @@ contract_terms as ( --GP EOR and PEO
 
        -- GROSS SALARY
        case
-           when eor_contract_id is not null --EOR contract
-               then et.rate /
-
+            when eor_contract_id is not null --EOR contract
+                then
+                    when et.scale = 'YEAR' then et.rate
+                    when et.scale = 'HOUR' then et.rate / (52.143 * eorc.work_hours_per_week) -- 1year = 52.143 weeks
+            when gp_contract_id is not null
+                then
+                    when et.scale = 'YEAR' then et.rate
+                    when
+       end as worker_rate,
 
 
 
@@ -101,6 +114,8 @@ contract_terms as ( --GP EOR and PEO
            and et.pay_currency = fx_t.to_currency
        left join gp_compensation as gpc
            on e.gp_contract_id = gpc.contract_id
+        left join eor_compensation as eorc
+            on e.eor_contract_id = eorc.contract_id
    where et.status = 'ACTIVE'
 ),
 
