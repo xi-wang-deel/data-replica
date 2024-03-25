@@ -543,4 +543,3 @@ final as ( -- join all aggregations together and use date spine to represent all
 
 select *
 from final
-

@@ -47,7 +47,7 @@ final as ( -- use spine to build table with a day for every day between when a C
         d.date < cta.closed_date_offset as is_open,
         d.date = cta.due_date and d.date != cta.closed_date_offset as is_due_date,
         date_trunc(month, d.date) = date_trunc(month, cta.due_date) as is_due_month,
-        d.date > cta.due_date as is_overdue, -- if a CTA is closed after due day is overdue
+        d.date > cta.due_date as is_overdue,
         coalesce(d.date = cta.closed_date, false) as is_closed_date,
         coalesce(date_trunc(month, d.date) = date_trunc(month, cta.closed_date), false) as is_closed_month,
         cta.created_date,
@@ -62,4 +62,3 @@ final as ( -- use spine to build table with a day for every day between when a C
 
 select *
 from final
-
