@@ -29,6 +29,8 @@ view: tmp_fact_integrations {
       gp_legal_entity_ids,
       integration_name,
       integration_built_by,
+      integration_managed_by,
+      build_method,
       is_activated,
       is_gp_synced,
       is_invoice_synced_within_first_week_since_created,
@@ -95,6 +97,21 @@ view: tmp_fact_integrations {
     type: string
     sql: ${TABLE}.integration_built_by ;;
     description: "Who built the integration. Can be `deel` or `partner`."
+  }
+
+  dimension: integration_managed_by {
+    type: string
+    sql: ${TABLE}.integration_managed_by ;;
+    description: "The team associated with the integration. Can be one of `api`, `connectors`, `strategic integrations`."
+  }
+
+  dimension: build_method {
+    type: string
+    sql: ${TABLE}.build_method ;;
+    description: "The build method indicating the infrastructure used to build the integration.
+    - `connectors`: using connectors infra
+    - `direct`: the partner's public API
+    - `partner based`: the partner using Deel API"
   }
 
   dimension: is_activated {
