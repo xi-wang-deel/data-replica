@@ -22,7 +22,7 @@ view: fact_deel_ai_conversations {
     fields: [conversation_content_id,
       conversation_id,
       user_id,
-      user_type,
+      user_category,
       question,
       answer,
       feedback,
@@ -152,9 +152,10 @@ view: fact_deel_ai_conversations {
   }
 
   dimension: user_type {
+    group_label: "Do not use - use user_category instead"
     type: string
     sql: ${TABLE}."USER_TYPE" ;;
-    description: " User type of who submits question"
+    description: " User type of who submits question - insufficient to category which user submits questions, use user_category instead"
   }
 
   dimension: profile_type {
