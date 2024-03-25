@@ -60,5 +60,5 @@ final as ( -- use spine to build table with a day for every day between when a C
             on d.date between cta.created_date and coalesce(cta.closed_date, current_date) -- for CTAs incomplete, we need to coalesce
 )
 
-select *Y
+select *
 from final
