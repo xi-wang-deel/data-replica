@@ -51,6 +51,8 @@ final as (
         integrations.integration_name,
         integrations.integration_category,
         integrations.integration_built_by,
+        integrations.integration_managed_by,
+        integrations.build_method,
 
         -- Numerics
 

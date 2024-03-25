@@ -36,6 +36,8 @@ final as (
         integration_activity.integration_name,
         integration_activity.integration_category,
         integration_activity.integration_built_by,
+        integration_activity.integration_managed_by,
+        integration_activity.build_method,
         integration_activity.is_active,
         integration_activity.activity_month,
         integration_activity.first_active_month,

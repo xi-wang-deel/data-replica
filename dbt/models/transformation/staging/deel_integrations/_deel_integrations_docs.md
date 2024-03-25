@@ -199,6 +199,18 @@ Flag whether the integration is activated.
 Timestamp when the integration was connected.
 {% enddocs %}
 
+{% docs stg_deel_integrations__integrations_base__integration_managed_by %}
+The team associated with the integration. Can be one of `api`, `connectors`, `strategic integrations`.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integrations_base__build_method%}
+The build method indicating the infrastructure used to build the integration.
+- `connectors`: using connectors infra
+- `direct`: the partner's public API
+- `partner based`: the partner using Deel API
+{% enddocs %}
+
+
 # stg_deel_integrations__events
 
 {% docs stg_deel_integrations__events__event_id %}

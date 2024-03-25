@@ -28,6 +28,12 @@ models:
       - name: integration_built_by
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
 
+      - name: integration_managed_by
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}'
+
+      - name: build_method
+        description: '{{ doc("stg_deel_integrations__integrations_base__build_method") }}'
+
       - name: is_activated
         description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
 

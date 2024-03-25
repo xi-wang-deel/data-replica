@@ -16,6 +16,8 @@ with integrations as (
         integration_name,
         integration_category,
         integration_built_by,
+        integration_managed_by,
+        build_method,
         date_trunc('month', integration_activated_at)::date as activated_month,
         date_trunc('month', integration_deleted_at)::date as deleted_month
     from {{ ref('int_integrations_base') }}
@@ -75,6 +77,8 @@ spined as (
         integrations.integration_name,
         integrations.integration_category,
         integrations.integration_built_by,
+        integrations.integration_managed_by,
+        integrations.build_method,
         iff(calendar.activity_month = integrations.activated_month, true, null) as is_activated,  -- activated_month considered to be active
         integrations.activated_month,
         integrations.deleted_month
@@ -96,6 +100,8 @@ active_months as (
         spined.integration_name,
         spined.integration_category,
         spined.integration_built_by,
+        spined.integration_managed_by,
+        spined.build_method,
         coalesce(spined.is_activated, syncs.was_active, false) as is_active_filled,
 
         -- rolling 3-month activity is applied to ATS integrations
@@ -130,6 +136,8 @@ final as (
         integration_name,
         integration_category,
         integration_built_by,
+        integration_managed_by,
+        build_method,
         is_active,
         activity_month,
         first_active_month,

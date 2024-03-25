@@ -156,6 +156,14 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
 
+      - name: integration_managed_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}
+
+      - name: build_method
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__build_method") }}
+
       - name: is_active
         description: |
           {{ doc("int_integration_sync_activities__is_active") }}
@@ -207,6 +215,14 @@ models:
       - name: integration_built_by
         description: |
           {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
+
+      - name: integration_managed_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}
+
+      - name: build_method
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__build_method") }}
 
       - name: is_active
         description: |
