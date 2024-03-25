@@ -1,4 +1,4 @@
--- stg_amplitude_events.sql
+-- stg_amplitude__events.sql
 
 {{ config(
     materialized = 'view',
@@ -10,7 +10,6 @@
 with source as (
     select *
     from {{ source('amplitude', 'events_100002313') }}
-    where event_time::date <= current_date
 ),
 
 final as (
