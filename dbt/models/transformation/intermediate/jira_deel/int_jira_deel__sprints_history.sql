@@ -98,7 +98,7 @@ issue_last_status_in_sprint as (
             on sprint_h.issue_id = issues.issue_id
 )
 
-select
+select distinct
     {{ dbt_utils.generate_surrogate_key(['issue_id', 'sprint_name']) }} as sprint_history_pk_id,
     *
 from

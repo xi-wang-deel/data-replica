@@ -1,11 +1,11 @@
 version: 2
 
 snapshots:
-  - name: edd1_checks_snapshot
-    description:  edd1checks snapshot
+  - name: cdd2_screenings_snapshot
+    description:  cdd2screenings snapshot
 
     columns:
-      - name: edd1_check_id
+      - name: screening_id
         description: Technical ID
         tests:
           - unique:

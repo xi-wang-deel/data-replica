@@ -193,7 +193,7 @@ final as (
         contracts.client_domain,
         contracts.client_kyc,
         -- Dates
-        contracts.client_edd1_approval_date,
+        contracts.client_cdd1_approval_date,
         -- Strings
         contracts.client_signed_at,
         contracts.client_invited_at,
@@ -260,12 +260,12 @@ final as (
         contracts.termination_updated_at,
 
         -- Edd screenings
-        contracts.latest_edd1_status,
-        contracts.latest_edd2_status,
-        contracts.latest_edd1_created_at,
-        contracts.latest_edd1_updated_at,
-        contracts.latest_edd2_created_at,
-        contracts.latest_edd2_updated_at,
+        contracts.latest_cdd1_status,
+        contracts.latest_cdd2_status,
+        contracts.latest_cdd1_created_at,
+        contracts.latest_cdd1_updated_at,
+        contracts.latest_cdd2_created_at,
+        contracts.latest_cdd2_updated_at,
 
         -- Contract movements
         movements.contract_id_next,

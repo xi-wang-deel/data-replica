@@ -1,8 +1,8 @@
 version: 2
 
 snapshots:
-  - name: edd1_screenings_snapshot
-    description:  edd1screenings snapshot
+  - name: cdd1_screenings_snapshot
+    description:  cdd1screenings snapshot
 
     columns:
       - name: screening_id

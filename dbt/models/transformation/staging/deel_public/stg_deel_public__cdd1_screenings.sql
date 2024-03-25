@@ -1,4 +1,4 @@
--- stg_deel_public__edd1_screenings.sql
+-- stg_deel_public__cdd1_screenings.sql
 
 {{
   config(
@@ -28,7 +28,7 @@ with final as (
         _fivetran_synced,
         _fivetran_deleted
 
-    from {{ source('deel_public', 'edd1screenings') }}
+    from {{ source('deel_public', 'cdd1screenings') }}
     where _fivetran_deleted = false
 )
 

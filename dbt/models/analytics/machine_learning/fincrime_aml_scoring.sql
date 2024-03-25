@@ -31,8 +31,8 @@
     set client_columns =
     [
         "score_first_invoice_review",
-        "score_edd1_status",
-        "score_edd2_status",
+        "score_cdd1_status",
+        "score_cdd2_status",
         "score_duplicate_ic",
         "score_duplicate_eor",
         "score_number_of_payment_methods",

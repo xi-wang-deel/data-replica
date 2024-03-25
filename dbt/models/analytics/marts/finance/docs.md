@@ -372,16 +372,36 @@ Money requested by the contractor from his available balance
 Money requested by the contractor from his available balance, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__fx_payout_spread_revenue %}
+Revenue stream id 17 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__fx_payout_spread_revenue_usd %}
+Revenue stream id 17 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue %}
+Revenue stream id 23 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue_usd %}
+Revenue stream id 23 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue %}
+Revenue stream id 24 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue_usd %}
+Revenue stream id 24 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__provider_fixed_revenue %}
 Revenue stream id 25 realized by deel
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__provider_fixed_revenue_usd %}
 Revenue stream id 25 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
-{% enddocs %}
-
-{% docs contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue %}
-Revenue stream id 23 realized by deel
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__provider_variable_revenue %}
@@ -392,12 +412,20 @@ Revenue stream id 26 realized by deel
 Revenue stream id 26 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue %}
+Revenue stream id 30 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue_usd %}
+Revenue stream id 30 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__provider_cross_border_revenue %}
 Revenue stream id 77 realized by deel
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd %}
-Revenue stream id77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd %}
@@ -416,12 +444,20 @@ Revenue stream id 24 realized by deel, in USD (converted at the moment the withd
 Exchange variable revenue percentage applied by Deel (deducted from revenue realized)
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__payment_fx_spread_revenue %}
-Revenue stream id 17 realized by deel
+{% docs contractor_withdrawals_fintech_margin__deel_card_fee_revenue %}
+Revenue stream id ('2', '3', '4') realized by deel
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__payment_fx_spread_revenue_usd %}
-Revenue stream id 17 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% docs contractor_withdrawals_fintech_margin__deel_card_fee_revenue_usd %}
+Revenue stream id ('2', '3', '4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__deel_card_fx_revenue %}
+Revenue stream id ('13', '14') realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__deel_card_fx_revenue_usd %}
+Revenue stream id ('13', '14') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__payment_platform_conversion_applied_rate %}

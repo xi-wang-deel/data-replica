@@ -268,23 +268,23 @@ latest_hourly_report as (
     group by 1
 ),
 
-latest_edd1_screenings as (
+latest_cdd1_screenings as (
     select
         profile_id,
-        max(status) as latest_edd1_status,
-        max(created_at) as latest_edd1_created_at,
-        max(updated_at) as latest_edd1_updated_at
-    from {{ ref('stg_deel_public__edd1_screenings') }}
+        max(status) as latest_cdd1_status,
+        max(created_at) as latest_cdd1_created_at,
+        max(updated_at) as latest_cdd1_updated_at
+    from {{ ref('stg_deel_public__cdd1_screenings') }}
     group by 1
 ),
 
-latest_edd2_screenings as (
+latest_cdd2_screenings as (
     select
         profile_id,
-        max(status) as latest_edd2_status,
-        max(created_at) as latest_edd2_created_at,
-        max(updated_at) as latest_edd2_updated_at
-    from {{ ref('stg_deel_public__edd2_screenings') }}
+        max(status) as latest_cdd2_status,
+        max(created_at) as latest_cdd2_created_at,
+        max(updated_at) as latest_cdd2_updated_at
+    from {{ ref('stg_deel_public__cdd2_screenings') }}
     group by 1
 ),
 
@@ -591,7 +591,7 @@ final as (
         prf_client.domain as client_domain,
         prf_client.kyc as client_kyc,
         prf_client.created_at as client_created_at,
-        prf_client.edd1_approval_date as client_edd1_approval_date,
+        prf_client.cdd1_approval_date as client_cdd1_approval_date,
         prf_client.email_onboarded_at as client_email_onboarded_at,
         prf_client.first_client_invoice_at as client_first_client_invoice_at,
         prf_client.last_login as client_last_login_at,
@@ -616,15 +616,15 @@ final as (
         hr.latest_hourly_report_status,
         hr.latest_hourly_report_reported_at,
 
-        -- Edd1 screenings
-        edd1.latest_edd1_status,
-        edd1.latest_edd1_created_at,
-        edd1.latest_edd1_updated_at,
+        -- cdd1 screenings
+        cdd1.latest_cdd1_status,
+        cdd1.latest_cdd1_created_at,
+        cdd1.latest_cdd1_updated_at,
 
-        -- Edd2 screenings
-        edd2.latest_edd2_status,
-        edd2.latest_edd2_created_at,
-        edd2.latest_edd2_updated_at
+        -- cdd2 screenings
+        cdd2.latest_cdd2_status,
+        cdd2.latest_cdd2_created_at,
+        cdd2.latest_cdd2_updated_at
 
     from
         contracts_with_last_info as contracts
@@ -752,10 +752,10 @@ final as (
             on user.manager_id = mgr.user_id and mgr.partition_date = mgr.max_partition_date
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
-        left join latest_edd1_screenings as edd1
-            on contracts.client_profile_id = edd1.profile_id
-        left join latest_edd2_screenings as edd2
-            on contracts.client_profile_id = edd2.profile_id
+        left join latest_cdd1_screenings as cdd1
+            on contracts.client_profile_id = cdd1.profile_id
+        left join latest_cdd2_screenings as cdd2
+            on contracts.client_profile_id = cdd2.profile_id
         left join last_status_change as last_stat_change
             on contracts.contract_id = last_stat_change.contract_id
         left join start_date_buffer as start_date_buffer

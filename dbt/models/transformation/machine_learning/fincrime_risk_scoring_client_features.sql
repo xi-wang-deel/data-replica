@@ -6,29 +6,29 @@
     tags = ['daily']
 ) }}
 
-with edd1_screenings as (
+with cdd1_screenings as (
     select
         profile_id,
         case
             when status = 'approved' then -1
             when status = 'rejected' then 1
             else 0
-        end as score_edd1_status
+        end as score_cdd1_status
     from
-        {{ ref('fact_edd1_screenings') }}
+        {{ ref('fact_cdd1_screenings') }}
     qualify row_number() over (partition by profile_id order by created_at desc) = 1
 ),
 
-edd2_screenings as (
+cdd2_screenings as (
     select
         profile_id,
         case
             when status = 'approved' then -1
             when status = 'rejected' then 1
             else 0
-        end as score_edd2_status
+        end as score_cdd2_status
     from
-        {{ ref('fact_edd2_screenings') }}
+        {{ ref('fact_cdd2_screenings') }}
     qualify row_number() over (partition by profile_id order by created_at desc) = 1
 ),
 
@@ -168,8 +168,8 @@ select
     prs.score_changed_email_last_week,
     prs.score_changed_password_last_week,
     prs.score_changed_name_after_kyc,
-    coalesce(edd1.score_edd1_status, 0) as score_edd1_status,
-    coalesce(edd2.score_edd2_status, 0) as score_edd2_status,
+    coalesce(cdd1.score_cdd1_status, 0) as score_cdd1_status,
+    coalesce(cdd2.score_cdd2_status, 0) as score_cdd2_status,
     coalesce(pi.score_first_invoice_review, 0) as score_first_invoice_review,
     coalesce(ac.number_of_aborted_contracts, 0) as number_of_aborted_contracts,
     coalesce(ac.number_of_active_contracts, 0) as number_of_active_contracts,
@@ -197,8 +197,8 @@ select
     coalesce(mii.average_monthly_successful_payments, 0) as average_monthly_successful_payments
 from
     {{ ref('fincrime_profile_risk_scoring_features') }} as prs
-    left join edd1_screenings as edd1 on prs.profile_id = edd1.profile_id
-    left join edd2_screenings as edd2 on prs.profile_id = edd2.profile_id
+    left join cdd1_screenings as cdd1 on prs.profile_id = cdd1.profile_id
+    left join cdd2_screenings as cdd2 on prs.profile_id = cdd2.profile_id
     left join profile_info as pi on prs.profile_id = pi.profile_id
     left join contracts_info as ac on prs.profile_id = ac.profile_id
     left join payment_methods as pm on prs.profile_id = pm.profile_id

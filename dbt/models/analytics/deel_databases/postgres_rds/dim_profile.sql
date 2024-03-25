@@ -75,8 +75,8 @@ final as (
         i.is_opportunity_with_that_domain,
         i.is_first_profile_with_domain,
         i.is_self_signup,
-        i.days_from_dispute_to_edd1_approval,
-        i.edd1_approval_date,
+        i.days_from_dispute_to_cdd1_approval,
+        i.cdd1_approval_date,
         i.first_client_invoice_at,
         i.last_email_login_at,
         i.email_onboarded_at, -- for clients and contractors

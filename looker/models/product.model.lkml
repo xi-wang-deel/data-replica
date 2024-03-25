@@ -52,6 +52,7 @@ explore: shield_msas {
 }
 
 explore: fact_external_api_logs {
+  hidden: yes
   label: "API Usage"
   join: fact_organization_activity {
     type: full_outer
@@ -140,6 +141,7 @@ explore: data_access_tokens_compliance  {
 }
 
 explore: integrations {
+  hidden: yes
   from: fact_integrations
   join: organization {
     from: dim_organization
@@ -150,6 +152,7 @@ explore: integrations {
 }
 
 explore: integrations_activity {
+  hidden: yes
   from: fact_integrations_activity
   join: organization {
     from: dim_organization
@@ -178,6 +181,7 @@ explore: integrations_activity {
   }
 
 explore: integrations_churn_and_retention{
+  hidden: yes
   from: fact_integrations_churn_and_retention
   join: organization {
     from: dim_organization
@@ -332,6 +336,7 @@ explore: revenues {
 
 # to be depreacted below this line ----------------
 explore: integrations_usage_expense_management {
+  hidden: yes
   from: fact_resources_expense
   join: dim_organization {
     type: left_outer
@@ -341,6 +346,7 @@ explore: integrations_usage_expense_management {
 }
 
 explore: integrations_usage_bookkeeping {
+  hidden: yes
   from: fact_resources_bookkeeping
   join: dim_organization {
     type: left_outer
@@ -350,6 +356,7 @@ explore: integrations_usage_bookkeeping {
 }
 
 explore: integrations_usage_ats {
+  hidden: yes
   from: fact_resources_ats
   join: dim_organization {
     type: left_outer
@@ -359,6 +366,7 @@ explore: integrations_usage_ats {
 }
 
 explore: integrations_usage_hris {
+  hidden: yes
   from: fact_resources_hris
   join: dim_organization {
     type: left_outer
@@ -383,6 +391,7 @@ explore: integrations_hris_time_offs {
 }
 
 explore: fact_integration_sync_attempts {
+  hidden: yes
   view_label: "Integration sync attempts (to deprecate - do not use)"
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
 
@@ -396,6 +405,7 @@ explore: fact_integration_sync_attempts {
 }
 
 explore: fact_gp_integrations_sync_attempts {
+  hidden: yes
   view_label: "Integration (Global Payroll) sync attempts  (to deprecate - do not use)"
   description: "This table returns sync attempts of integrations for global payroll (GP). One row per sync attempt."
 
@@ -1309,28 +1319,28 @@ explore: contract {
     }
 
     join: fact_edd1_screenings {
-      view_label: "VER EDD1 Screenings"
+      view_label: "VER CDD1 Screenings"
       type: left_outer
       sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
       join: fact_edd1_checks {
-        view_label: "VER EDD1 Checks"
+        view_label: "VER CDD1 Checks"
         type: left_outer
         sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
         relationship: one_to_many
       }
 
     join: fact_edd2_screenings {
-      view_label: "VER EDD2 Screenings"
+      view_label: "VER CDD2 Screenings"
       type: left_outer
       sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
       join: fact_edd2_checks {
-        view_label: "VER EDD2 Checks"
+        view_label: "VER CDD2 Checks"
         type: left_outer
         sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
         relationship: one_to_many

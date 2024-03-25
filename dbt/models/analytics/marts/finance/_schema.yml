@@ -319,15 +319,7 @@ models:
 
       - name: provider_variable_revenue_usd
         description:  |
-          {{ doc("fintech_margin_payin__provider_variable_revenue_usd") }}
-
-      - name: provider_cross_border_revenue
-        description:  |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue") }}
-
-      - name: provider_cross_border_revenue_usd
-        description:  |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd") }}          
+          {{ doc("fintech_margin_payin__provider_variable_revenue_usd") }}       
 
       - name: payment_fees_revenue
         description: |
@@ -561,49 +553,81 @@ models:
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__initial_withdrawal_amount_usd") }}
 
+      - name: fx_payout_spread_revenue
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__fx_payout_spread_revenue") }} 
+
+      - name: fx_payout_spread_revenue_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__fx_payout_spread_revenue_usd") }} 
+
+      - name: payout_exchange_fixed_revenue
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue") }} 
+
+      - name: payout_exchange_fixed_revenue_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue_usd") }}
+
+      - name: payout_exchange_variable_revenue
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue") }} 
+
+      - name: payout_exchange_variable_revenue_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue_usd") }}  
+
       - name: provider_fixed_revenue
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__provider_fixed_revenue") }}
+            {{ doc("contractor_withdrawals_fintech_margin__provider_fixed_revenue") }} 
 
       - name: provider_fixed_revenue_usd
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__provider_fixed_revenue_usd") }}
-
-      - name: payment_exchange_fixed_revenue
-        description: |
-            {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue") }}
+            {{ doc("contractor_withdrawals_fintech_margin__provider_fixed_revenue_usd") }} 
 
       - name: provider_variable_revenue
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__provider_variable_revenue") }}
+            {{ doc("contractor_withdrawals_fintech_margin__provider_variable_revenue") }} 
 
       - name: provider_variable_revenue_usd
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__provider_variable_revenue_usd") }}
+            {{ doc("contractor_withdrawals_fintech_margin__provider_variable_revenue_usd") }} 
 
-      - name: payment_exchange_fixed_revenue_usd
+      - name: transfer_wise_fee_revenue
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
+            {{ doc("contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue") }}       
 
-      - name: payment_exchange_variable_revenue
+      - name: transfer_wise_fee_revenue_usd
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_variable_revenue") }}
+            {{ doc("contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue_usd") }}       
 
-      - name: payment_exchange_variable_revenue_usd
+      - name: provider_cross_border_revenue
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_variable_revenue_usd") }}
+            {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue") }}       
+
+      - name: provider_cross_border_revenue_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd") }}                 
 
       - name: calculated_exchanged_variable_pct
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__calculated_exchanged_variable_pct") }}
 
-      - name: payment_fx_spread_revenue
+      - name: deel_card_fee_revenue
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__payment_fx_spread_revenue") }}
+            {{ doc("contractor_withdrawals_fintech_margin__deel_card_fee_revenue") }}
 
-      - name: payment_fx_spread_revenue_usd
+      - name: deel_card_fee_revenue_usd
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__payment_fx_spread_revenue_usd") }}
+            {{ doc("contractor_withdrawals_fintech_margin__deel_card_fee_revenue_usd") }}
+
+      - name: deel_card_fx_revenue_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__deel_card_fx_revenue") }}
+
+      - name: deel_card_fx_revenue_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__deel_card_fx_revenue_usd") }}
 
       - name: payment_platform_conversion_applied_rate
         description: |

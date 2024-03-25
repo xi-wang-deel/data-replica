@@ -126,8 +126,8 @@ sources:
       - name: withdrawal
       - name: withdraw_method
       - name: workstatements
-      - name: edd1screenings
-      - name: edd2screenings
+      - name: cdd1screenings
+      - name: cdd2screenings
       - name: referral_invitations
       - name: paymentmethods
       - name: productreviews
@@ -145,8 +145,8 @@ sources:
       - name: legalentityadditionaldataprofiles
       - name: shieldsows
       - name: shieldmsadata
-      - name: edd1checks
-      - name: edd2checks
+      - name: cdd1checks
+      - name: cdd2checks
       - name: employee_onboarding_steps_durations
       - name: servicereports
       - name: referral_invitation_rewards

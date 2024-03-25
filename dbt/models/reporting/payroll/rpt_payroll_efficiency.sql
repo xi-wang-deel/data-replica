@@ -104,7 +104,12 @@ final as (
         ac.count_gp_active_contracts,
         ac.count_eor_active_contracts,
         p.count_gp_payslips,
-        p.count_eor_payslips
+        p.count_eor_payslips,
+        --previous month numbers    
+        lag(prm_master.count_master_prms, 1) over (order by d.date_month) as prev_count_master_prms,
+        lag(p.count_gp_payslips, 1) over (order by d.date_month) as prev_count_gp_payslips,
+        lag(p.count_eor_payslips, 1) over (order by d.date_month) as prev_count_eor_payslips
+
     from dim_date as d
         left join prm_spine
             on d.date_month = prm_spine.date_month

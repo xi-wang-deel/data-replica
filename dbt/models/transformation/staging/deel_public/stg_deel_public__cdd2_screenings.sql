@@ -1,4 +1,4 @@
--- stg_deel_public__edd2_screenings.sql
+-- stg_deel_public__cdd2_screenings.sql
 
 {{
   config(
@@ -13,12 +13,6 @@ with final as (
         -- Ids
         id as screening_id,
         profileid as profile_id,
-        certificateofgoodstandingfileid as certificate_of_good_standing_file_id,
-        tinoreinfileid as tinorein_file_id,
-        additionalfileid as additional_file_id,
-        bankaccountfileid as bank_account_file_id,
-        incorporationdocumentfileid as incorporation_document_file_id,
-        governmentidfileid as governmentid_file_id,
 
         -- Strings
         status,
@@ -36,10 +30,9 @@ with final as (
         _fivetran_synced,
         _fivetran_deleted
 
-    from {{ source('deel_public', 'edd2screenings') }}
+    from {{ source('deel_public', 'cdd2screenings') }}
     where _fivetran_deleted = false
 )
 
 select *
 from final
-

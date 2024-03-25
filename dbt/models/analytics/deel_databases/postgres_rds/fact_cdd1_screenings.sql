@@ -1,4 +1,4 @@
--- fact_edd1_screenings.sql
+-- fact_cdd1_screenings.sql
 
 {{ config(
     materialized = 'table',
@@ -39,7 +39,7 @@ final as (
         du.email as reviewer_email,
         iff(fincrime_group_members.name is null, 'Other team', fincrime_group_members.name) as reviewer_team_name
     from
-        {{ ref('stg_deel_public__edd1_screenings') }} es
+        {{ ref('stg_deel_public__cdd1_screenings') }} es
         left join {{ ref('dim_profile') }} dp
             on dp.profile_id = es.profile_id
         left join {{ ref('dim_user') }} du

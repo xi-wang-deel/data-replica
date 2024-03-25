@@ -6,9 +6,9 @@
 ) }}
 
 select
-    edd2_check_id,
+    cdd2_check_id,
     created_at,
     screening_id,
     check_type,
     updated_at
-from {{ ref('edd2_checks_snapshot') }}
+from {{ ref('cdd2_checks_snapshot') }}

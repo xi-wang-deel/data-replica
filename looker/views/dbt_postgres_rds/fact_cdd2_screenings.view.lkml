@@ -1,23 +1,8 @@
 view: fact_edd2_screenings {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_edd2_screenings
-    -- if prod -- analytics.dbt_postgres_rds.fact_edd2_screenings
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_cdd2_screenings
+    -- if prod -- analytics.dbt_postgres_rds.fact_cdd2_screenings
     ;;
-
-  dimension: additional_file_id {
-    type: number
-    sql: ${TABLE}."ADDITIONAL_FILE_ID" ;;
-  }
-
-  dimension: bank_account_file_id {
-    type: number
-    sql: ${TABLE}."BANK_ACCOUNT_FILE_ID" ;;
-  }
-
-  dimension: certificate_of_good_standing_file_id {
-    type: number
-    sql: ${TABLE}."CERTIFICATE_OF_GOOD_STANDING_FILE_ID" ;;
-  }
 
   dimension: client_contractor_relationship {
     type: string
@@ -46,16 +31,6 @@ view: fact_edd2_screenings {
   dimension: full_name {
     type: string
     sql: ${TABLE}."FULL_NAME" ;;
-  }
-
-  dimension: governmentid_file_id {
-    type: number
-    sql: ${TABLE}."GOVERNMENTID_FILE_ID" ;;
-  }
-
-  dimension: incorporation_document_file_id {
-    type: number
-    sql: ${TABLE}."INCORPORATION_DOCUMENT_FILE_ID" ;;
   }
 
   dimension: is_active {
@@ -87,11 +62,6 @@ view: fact_edd2_screenings {
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
-  }
-
-  dimension: tinorein_file_id {
-    type: number
-    sql: ${TABLE}."TINOREIN_FILE_ID" ;;
   }
 
   dimension_group: updated {
