@@ -78,4 +78,3 @@ looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @pet
 
 # dim_contracts and int_contracts model changes require AE Contracts group approval
 /dbt/models/transformation/dbt_contracts/int_contracts.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
-/dbt/models/transformation/base/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
