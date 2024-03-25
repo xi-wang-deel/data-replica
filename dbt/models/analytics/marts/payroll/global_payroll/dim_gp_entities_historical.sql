@@ -212,6 +212,7 @@ final as (
         end, 2) as time_to_onboard_entity_days,
         entities.created_at,
         entities.updated_at,
+        settings.created_at as entity_setting_created_at,
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
         frce.first_regular_payroll_cycle_completed_at,
