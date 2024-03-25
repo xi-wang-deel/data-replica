@@ -16,7 +16,7 @@ with payout as (
         round(sum(fintech_revenue_usd), 2) as revenue_usd,
         round(sum(fintech_cost_usd), 2) as cost_usd,
         round(sum(fintech_margin_usd), 2) as margin_usd,
-        round(sum(payment_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(payout_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
         round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
         count(distinct transaction_id) as count_transactions,
         false as is_not_paid_revenue
@@ -34,7 +34,7 @@ payout_cards as (
         round(sum(fintech_revenue_usd), 2) as revenue_usd,
         round(sum(fintech_cost_usd), 2) as cost_usd,
         round(sum(fintech_margin_usd), 2) as margin_usd,
-        round(sum(payment_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(payout_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
         round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
         count(distinct transaction_id) as count_transactions,
         false as is_not_paid_revenue
