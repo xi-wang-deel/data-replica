@@ -68,6 +68,21 @@ view: fact_integration_monthly_activity {
     description: "Who built the integration. Can be `deel` or `partner`."
   }
 
+  dimension: integration_managed_by {
+    type: string
+    sql: ${TABLE}.integration_managed_by ;;
+    description: "The team associated with the integration. Can be one of `api`, `connectors`, `strategic integrations`."
+  }
+
+  dimension: build_method {
+    type: string
+    sql: ${TABLE}.build_method ;;
+    description: "The build method indicating the infrastructure used to build the integration.
+    - `connectors`: using connectors infra
+    - `direct`: the partner's public API
+    - `partner based`: the partner using Deel API"
+  }
+
   dimension: is_active {
     type: yesno
     sql: ${TABLE}.is_active ;;
