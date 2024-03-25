@@ -59,6 +59,18 @@ view: +peo_contracts {
     ]
   }
 
+  set: detail_nps {
+    fields: [
+      first_name,
+      last_name,
+      employee_email,
+      legal_company_name_clean,
+      peo_employee_profile_id,
+      country,
+      peo_start_date
+    ]
+  }
+
 #}
 
 #########################
@@ -91,6 +103,30 @@ view: +peo_contracts {
     description: "Dynamic timeframe allowing date agregation in filters - PEO start date."
   }
 
+  dimension: dynamic_timeframe_peo_contract_activated {
+    type: string
+    group_label: "Contract details"
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' THEN ${activated_at_date}
+        when {% parameter timeframe_picker %} = 'Week' THEN ${activated_at_week}
+        when {% parameter timeframe_picker %} = 'Month' THEN ${activated_at_month}
+      end ;;
+    description: "Dynamic timeframe allowing date agregation in filters - PEO contract activation date."
+  }
+
+  dimension: dynamic_timeframe_peo_contract_deactivated {
+    type: string
+    group_label: "Contract details"
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' THEN ${deactivated_at_date}
+        when {% parameter timeframe_picker %} = 'Week' THEN ${deactivated_at_week}
+        when {% parameter timeframe_picker %} = 'Month' THEN ${deactivated_at_month}
+      end ;;
+    description: "Dynamic timeframe allowing date agregation in filters - PEO contract deactivation date."
+  }
+
   dimension: start_date_in_past_or_future {
     type: string
     group_label: "Contract details"
@@ -117,6 +153,7 @@ view: +peo_contracts {
     label: "Count PEO contracts"
     sql: ${deel_contract_id} ;;
     drill_fields: [detail*]
+    link: {label: "NPS details"  url: "{{ nps_dummy_measure._link }}&sorts=peo_start_date+asc"}
     description: "Count PEO contracts"
   }
 
@@ -135,6 +172,13 @@ view: +peo_contracts {
 #########################################
 
 #{
+
+  measure: nps_dummy_measure {
+    drill_fields: [detail_nps*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
 #}
 
 }

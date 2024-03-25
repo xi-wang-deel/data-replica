@@ -759,7 +759,9 @@ view: peo_contracts {
     group_label: "Activity details"
     timeframes: [
       time,
-      date
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.activated_at ;;
   }
@@ -769,7 +771,9 @@ view: peo_contracts {
     group_label: "Activity details"
     timeframes: [
       time,
-      date
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.deactivated_at ;;
   }
