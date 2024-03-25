@@ -5,7 +5,7 @@
     materialized = 'incremental',
     unique_key = 'session_date_id',
     tags = ['salesforce'],
-    on_schema_change = 'append_new_columns'
+    on_schema_change = 'sync_all_columns'
 ) }}
 
 with events as (
