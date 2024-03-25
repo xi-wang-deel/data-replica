@@ -1,7 +1,7 @@
 view: tmp_fact_integrations {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.tmp_fact_integrations
-    -- if prod -- analytics.dbt_product.tmp_fact_integrations
+    -- if dev -- dev_analytics.dbt_deel_integrations.tmp_fact_integrations
+    -- if prod -- analytics.dbt_deel_integrations.tmp_fact_integrations
     ;;
 ##################
 #---VIEW ADMIN---#

@@ -22,7 +22,8 @@ view: fact_deel_ai_conversations {
     fields: [conversation_content_id,
       conversation_id,
       user_id,
-      user_type,
+      user_category,
+      channel,
       question,
       answer,
       feedback,
@@ -152,15 +153,17 @@ view: fact_deel_ai_conversations {
   }
 
   dimension: user_type {
+    group_label: "Do not use - use user_category instead"
     type: string
     sql: ${TABLE}."USER_TYPE" ;;
-    description: " User type of who submits question"
+    description: " User type of who submits question - insufficient to category which user submits questions alone, use user_category instead"
   }
 
   dimension: profile_type {
+    group_label: "Do not use - use user_category instead"
     type: string
     sql: ${TABLE}.profile_type ;;
-    description: "the profile type of the user who starts the conversations"
+    description: "the profile type of the user who starts the conversations - insufficient to category which user submits questions alone, use user_category instead"
   }
 
   dimension: profile_id {
