@@ -20,12 +20,12 @@ invoices as (
         paid_at,
         root_invoice_id as parent_invoice_id,
         is_parent_invoice,
-        shield_msa_invoice_id,
         type,
         status,
         payment_amount,
         payment_currency,
-        payment_processed_at
+        payment_processed_at,
+        money_received_at
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -81,6 +81,7 @@ shield_deposits as (
         shield_i.amount as invoice_amount,
         shield_i.issued_at,
         shield_i.paid_at as transacted_at,
+        shield_i.money_received_at is null as is_money_received_at_missing,
         shield_c.contract_oid,
         shield_i.payment_amount,
         shield_i.payment_currency,
@@ -240,7 +241,8 @@ unioned as (
         sd.deposit_currency,
         sd.invoice_amount,
         sd.transacted_at,
-        'standard' as deposit_type
+        'standard' as deposit_type,
+        sd.is_money_received_at_missing
     from shield_deposits as sd
 
     union all
@@ -259,7 +261,8 @@ unioned as (
         sdr.deposit_currency,
         sdr.invoice_amount,
         sdr.transacted_at,
-        null as deposit_type
+        null as deposit_type,
+        null as is_money_received_at_missing
     from shield_deposit_refunds as sdr
 
 ),
@@ -284,7 +287,7 @@ final as (
         invoice_amount,
         iff(invoice_amount > 0, 'deposit', 'refund') as transaction_type,
         -- Booleans
-
+        is_money_received_at_missing,
         -- Dates
         to_date(transacted_at) as transacted_date
 
