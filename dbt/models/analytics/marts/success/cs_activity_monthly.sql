@@ -280,18 +280,18 @@ call_to_action_daily_agg as ( -- aggregate and define KPIs for organization call
         count(distinct iff(is_open = true and is_month_last_day_or_now = true, cta_id, null)) as cta_open,
         count(
             distinct iff(
-                (is_open = true or is_closed_date = true)
+                (is_open = true or is_closed = true)
                 and is_created = false
                 and date_part(day, date) = 1, cta_id, null
             )
         ) as cta_open_at_start,
         coalesce(cta_created, 0) + coalesce(cta_open_at_start, 0) as cta_expected,
         count(distinct iff(is_due_month = true, cta_id, null)) as cta_due_eom,
-        count(distinct iff(is_due_month = true and is_closed_month = true and is_overdue = false, cta_id, null)) as cta_closed_eom,
-        count(distinct iff(is_due_month = true and is_closed_month = true and is_overdue = true, cta_id, null)) as cta_overdue_closed_eom,
-        count(distinct iff(is_due_month = true and is_closed_month = false and is_overdue = false, cta_id, null)) as cta_open_eom,
-        count(distinct iff(is_due_month = true and is_closed_month = false and is_overdue = true, cta_id, null)) as cta_overdue_open_eom,
-        count(distinct iff(is_closed_date = true, cta_id, null)) as cta_closed,
+        count(distinct iff(is_due_month = true and is_closed = true and is_overdue = false, cta_id, null)) as cta_closed_eom,
+        count(distinct iff(is_due_month = true and is_closed = true and is_overdue = true, cta_id, null)) as cta_overdue_closed_eom,
+        count(distinct iff(is_due_month = true and is_closed = false and is_month_last_day_or_now = true and is_overdue = false, cta_id, null)) as cta_open_eom,
+        count(distinct iff(is_due_month = true and is_closed = false and is_month_last_day_or_now = true and is_overdue = true, cta_id, null)) as cta_overdue_open_eom,
+        count(distinct iff(is_closed = true, cta_id, null)) as cta_closed,
         count(distinct iff(is_same_month_created_closed = true, cta_id, null)) as cta_created_closed_same_month,
         avg(days_to_close) as cta_avg_days_to_close
     from call_to_action_daily
