@@ -23,6 +23,7 @@ view: fact_deel_ai_conversations {
       conversation_id,
       user_id,
       user_category,
+      channel,
       question,
       answer,
       feedback,
