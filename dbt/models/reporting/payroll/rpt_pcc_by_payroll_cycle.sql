@@ -76,7 +76,7 @@ final as (
         coalesce(a.tasks_completion_rate >= 1, false) as cycle_completed,
         coalesce(f.count_overdue_tasks > 0, false) as cycle_overdue,
         coalesce(a.tasks_completion_ontime_rate >= 1, false) as cycle_completed_ontime,
-        coalesce(date_trunc(day, a.last_payment_released_timestamp) <= payment_released_due_at, false) as payment_released_ontime,
+        coalesce(date_trunc(day, a.last_payment_released_timestamp) <= a.payment_released_due_at, false) as payment_released_ontime,
         coalesce(a.count_client_submission_completed > 0, false) as client_submission_completed,
         coalesce(a.count_publish_package_completed > 0, false) as publish_payroll_package_completed,
         coalesce(a.count_publish_payslip_completed > 0, false) as publish_payslip_completed,
