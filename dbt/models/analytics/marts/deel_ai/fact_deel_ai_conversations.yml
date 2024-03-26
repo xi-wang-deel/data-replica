@@ -119,15 +119,15 @@ models:
 
       - name: feedback_review_started_at
         description: |
-          {{ doc("fact_deel_ai_conversations__feedback_review_started_at") }}
+          {{ doc("deel_wiki_conversation_content__feedback_review_started_at") }}
 
       - name: feedback_review_resolved_at
         description: |
-          {{ doc("fact_deel_ai_conversations__feedback_review_resolved_at") }}
+          {{ doc("deel_wiki_conversation_content__feedback_review_resolved_at") }}
 
       - name: feedback_review_closed_at
         description: |
-          {{ doc("fact_deel_ai_conversations__feedback_review_closed_at") }}
+          {{ doc("deel_wiki_conversation_content__feedback_review_closed_at") }}
 
       - name: created_at
         description: |

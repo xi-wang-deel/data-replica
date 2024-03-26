@@ -45,9 +45,9 @@ select
     -- Dates
     -- Timestamps
     cc.feedback_opened_at,
-    timestampadd(millisecond, cc.feedback_last_response_time, cc.feedback_opened_at) as feedback_review_started_at,
-    timestampadd(millisecond, cc.feedback_total_response_time, cc.feedback_opened_at) as feedback_review_resolved_at,
-    timestampadd(millisecond, cc.feedback_close_time, cc.feedback_opened_at) as feedback_review_closed_at,
+    cc.feedback_review_started_at,
+    cc.feedback_review_resolved_at,
+    cc.feedback_review_closed_at,
     coalesce(cc.created_at, c.created_at) as created_at,
     cc.slack_message_sent_at
 

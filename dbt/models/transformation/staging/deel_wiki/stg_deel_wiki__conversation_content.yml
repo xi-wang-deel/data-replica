@@ -111,6 +111,18 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_opened_at") }}
 
+      - name: feedback_review_started_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_started_at") }}
+
+      - name: feedback_review_resolved_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_resolved_at") }}
+
+      - name: feedback_review_closed_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_closed_at") }}
+
       - name: created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}
