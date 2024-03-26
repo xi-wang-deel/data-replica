@@ -692,7 +692,7 @@ final as (
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
         left join first_child_due_dates as fcdd
-            on i.root_invoice_id = fcdd.root_invoice_id
+            on i.invoice_id = fcdd.root_invoice_id
 
         -- Due dates
         left join parent_invoice_due_dates as pidd
