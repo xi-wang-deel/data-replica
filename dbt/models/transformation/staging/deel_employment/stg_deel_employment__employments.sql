@@ -17,8 +17,7 @@ with final as (
         e.payroll_legal_entity_id,
         e.employee_id,
         e.eor_contract_id,
-        e.gp_contract_id,
-        e.gp_contract_id as peo_contract_id, -- the backend structure to generate peo and gp contract is the same
+        e.gp_contract_id, --PEO and GP contracts are stored with a gp_contract_id in this database
         e.contract_oid,
         e.cost_center_id,
         e.employee_number,
