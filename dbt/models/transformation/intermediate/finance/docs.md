@@ -155,3 +155,7 @@ Null for refunds.
 "standard" for deposits.
 This column is more useful in downstream models.
 {% enddocs %}
+
+{% docs int_shield_deposit_liabilities__is_money_received_at_missing %}
+Whether or not money received at info is null
+{% enddocs %}

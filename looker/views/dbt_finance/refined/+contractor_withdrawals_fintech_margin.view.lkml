@@ -180,44 +180,11 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: currency_value_format
     sql: ${initial_withdrawal_amount_usd} ;;
   }
-  measure: total_provider_fixed_revenue_usd {
-    type: sum
-    group_label: "Sum USD"
-    description: "Sum of provider_fixed_revenue_usd"
-    label: "Total Provider Fixed Revenue USD"
-    value_format_name: currency_value_format
-    sql: ${provider_fixed_revenue_usd} ;;
-  }
-  measure: total_provider_variable_revenue_usd {
-    type: sum
-    group_label: "Sum USD"
-    description: "Sum of provider_variable_revenue_usd"
-    label: "Total Provider Variable Revenue USD"
-    value_format_name: currency_value_format
-    sql: ${provider_variable_revenue_usd} ;;
-  }
-
-  measure: total_payment_exchange_variable_revenue_usd {
-    type: sum
-    group_label: "Sum USD"
-    description: "Sum of payment exchange variable revenue usd"
-    label: "Total payment exchange variable revenue usd"
-    value_format_name: currency_value_format
-    sql: ${payment_exchange_variable_revenue_usd} ;;
-  }
-  measure: total_payment_fx_spread_revenue_usd {
-    type: sum
-    group_label: "Sum USD"
-    description: "Sum of payment fx spread revenue usd"
-    label: "Total payment fx spread revenue usd"
-    value_format_name: currency_value_format
-    sql: ${payment_fx_spread_revenue_usd} ;;
-  }
   measure: total_fintech_revenue_usd {
     type: sum
     group_label: "Sum USD"
     description: "Sum of fintech revenue usd"
-    label: "Total fintech revenue usd"
+    label: "Total Fintech Revenue USD"
     value_format_name: currency_value_format
     sql: ${fintech_revenue_usd} ;;
   }
@@ -225,7 +192,7 @@ view: +contractor_withdrawals_fintech_margin {
     type: sum
     group_label: "Sum USD"
     description: "Sum of fintech cost usd"
-    label: "Total fintech cost usd"
+    label: "Total Fintech Cost USD"
     value_format_name: currency_value_format
     sql: ${fintech_cost_usd} ;;
   }
@@ -233,16 +200,9 @@ view: +contractor_withdrawals_fintech_margin {
     type: sum
     group_label: "Sum USD"
     description: "Sum of fintech margin usd"
-    label: "Total fintech margin usd"
+    label: "Total Fintech Margin USD"
     value_format_name: currency_value_format
     sql: ${fintech_margin_usd} ;;
-  }
-  measure: total_payment_exchange_fixed_revenue {
-    type: sum
-    group_label: "Sum USD"
-    description: "Sum of payment_exchange_fixed_revenue"
-    value_format_name: currency_value_format
-    sql: ${payment_exchange_fixed_revenue} ;;
   }
   measure: total_final_withdrawal_amount_usd {
     type: sum
@@ -257,13 +217,6 @@ view: +contractor_withdrawals_fintech_margin {
     description: "Sum of total_cashout_usd"
     value_format_name: currency_value_format
     sql: ${total_cashout_usd} ;;
-  }
-  measure: total_provider_cross_border_revenue_usd {
-    type: sum
-    group_label: "Sum USD"
-    description: "Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
-    value_format_name: currency_value_format
-    sql: ${provider_cross_border_revenue_usd} ;;
   }
   measure: total_final_cash_gap_reconciliation_usd {
     type: sum
@@ -288,13 +241,105 @@ view: +contractor_withdrawals_fintech_margin {
   }
   measure: fintech_margin_usd_per_payment {
     type: number
-    group_label: "Sum USD"
-    label:: "Fintech Margin USD per Payment"
+    group_label: "Sum USD - Per Payment"
     description: "total_fintech_margin_usd /  count_transactions"
     value_format: "$0.00"
     sql: ${total_fintech_margin_usd} /  ${count_transactions};;
   }
+  measure: fintech_revenue_usd_per_payment {
+    type: number
+    group_label: "Sum USD - Per Payment"
+    label:: "Fintech Revenue USD per Payment"
+    description: "total_fintech_revenue_usd /  count_transactions"
+    value_format: "$0.00"
+    sql: ${total_fintech_revenue_usd} /  ${count_transactions};;
+  }
+  measure: fintech_cost_usd_per_payment {
+    type: number
+    group_label: "Sum USD - Per Payment"
+    label:: "Fintech Cost USD per Payment"
+    description: "total_fintech_cost_usd /  count_transactions"
+    value_format: "$0.00"
+    sql: ${total_fintech_cost_usd} /  ${count_transactions};;
+  }
   #}
+
+  ########################
+  #--- Sum USD - Revenue stream ---#
+  ########################
+
+  measure: total_fx_payout_spread_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id 17 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${fx_payout_spread_revenue_usd} ;;
+  }
+
+  measure: total_payout_exchange_fixed_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id 23 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${payout_exchange_fixed_revenue_usd} ;;
+  }
+
+  measure: total_payout_exchange_variable_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id 24 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${payout_exchange_variable_revenue_usd} ;;
+  }
+
+  measure: total_provider_fixed_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id 25 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${provider_fixed_revenue_usd} ;;
+  }
+
+  measure: total_provider_variable_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id 26 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${provider_variable_revenue_usd} ;;
+  }
+
+  measure: total_transfer_wise_fee_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id 30 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${transfer_wise_fee_revenue_usd} ;;
+  }
+
+  measure: total_provider_cross_border_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${provider_cross_border_revenue_usd} ;;
+  }
+
+
+  measure: total_deel_card_fee_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id ('2', '3', '4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${deel_card_fee_revenue_usd} ;;
+  }
+
+  measure: total_deel_card_fx_revenue_usd {
+    type: sum
+    group_label: "Sum USD - Revenue stream"
+    description: "Revenue stream id ('13', '14') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    value_format_name: currency_value_format
+    sql: ${deel_card_fx_revenue_usd} ;;
+  }
 
   ########################
   #--- Sum USD - Calculated ---#

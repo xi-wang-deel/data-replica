@@ -81,5 +81,40 @@ view: +dim_gp_entities {
     drill_fields: [details*]
   }
 
+  measure: count_cost_centers {
+    group_label: "Count feature metrics"
+    label: "Count Cost Centers"
+    description: "Number of all time cost centers"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_cost_centers ;;
+    drill_fields: [details*]
+  }
+
+  dimension: has_cost_centers {
+    group_label: "Entity Information"
+    description: "Boolean flag to identify if entity has set up cost centers"
+    type: yesno
+    sql: ${TABLE}.count_cost_centers > 0 ;;
+  }
+
+  measure: count_entities_with_cost_centers {
+    group_label: "Count feature metrics"
+    label: "Count Entities with Cost Centers"
+    description: "Number of entities with cost centers"
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_cost_centers: "yes"]
+    drill_fields: [
+      payroll_legal_entity_id,
+      legal_entity_name,
+      organization_id,
+      country_code,
+      count_cost_centers
+      ]
+  }
+
+
 
 }

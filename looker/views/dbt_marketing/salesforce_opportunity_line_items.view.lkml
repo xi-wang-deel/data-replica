@@ -117,4 +117,13 @@ view: salesforce_opportunity_line_items {
     type: count
     drill_fields: [line_item_name, line_item_country_name]
   }
+
+  measure: count_opportunities {
+    hidden: no
+    type: count_distinct
+    sql: ${opportunity_id} ;;
+    description: "Count of total opportunities"
+    drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
+  }
+
 }

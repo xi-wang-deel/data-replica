@@ -6096,6 +6096,34 @@ models:
         description: |
           {{ doc("dim_eor_contracts__first_redline_requested_at") }}
 
+      - name: is_ai_validation_task_1_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_1_passed") }}
+
+      - name: is_ai_validation_task_2_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_2_passed") }}
+
+      - name: is_ai_validation_task_38_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_38_passed") }}
+
+      - name: is_ai_validation_task_3_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_3_passed") }}
+
+      - name: is_ai_validation_task_4_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_4_passed") }}
+
+      - name: is_ai_validation_task_5_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_5_passed") }}
+
+      - name: resubmitted_at
+        description: |
+          {{ doc("deel_public_eor_contracts__resubmitted_at") }}
+
 
 
 

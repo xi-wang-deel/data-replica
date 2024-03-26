@@ -71,7 +71,15 @@ organization_contracts as (
     group by 1
 ),
 
-
+gainsight_projects as (
+    select
+        organization_id,
+        min(created_at) as first_gainsight_project_created_at
+    from {{ ref('gainsight_success_plan') }}
+    where
+        success_plan_type = 'GP'
+    group by all
+),
 
 final as (
     select
@@ -80,6 +88,7 @@ final as (
         sf.closed_won_at,
         msa.gp_msa_uploaded_at,
         sf.first_started_onboarding_at,
+        gain.first_gainsight_project_created_at,
         org.first_entity_created_at,
         org.first_entity_gp_enabled_at,
         con.first_gp_contract_created_at,
@@ -134,6 +143,8 @@ final as (
             on org.organization_id = sf.organization_id
         left join organization_contracts as con
             on org.organization_id = con.organization_id
+        left join gainsight_projects as gain
+            on org.organization_id = gain.organization_id
 )
 
 select *

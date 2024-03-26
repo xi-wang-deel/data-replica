@@ -305,6 +305,9 @@ Timestamp when the invoice first was in processing status
 Timestamp when the invoice first was in pending status, according to frontend platform behaviour (attempting to mimic frontend behaviour)
 {% enddocs %}
 
+{% docs base_invoices__first_child_due_date %}
+Min child invoice due date for the parent invoice
+{% enddocs %}
 
 # base_organization.sql
 

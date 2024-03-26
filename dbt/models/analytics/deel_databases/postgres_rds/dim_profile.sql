@@ -102,7 +102,8 @@ final as (
         i.is_deel_community_user,
         i.is_deel_hr_enabled,
         i.is_global_payroll_enabled,
-        i.is_eligible_for_advance
+        i.is_eligible_for_advance,
+        i.profile_current_admin_tags
     from
         {{ ref('int_profile') }} as i
         left join unsubscribe_info as ui

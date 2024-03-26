@@ -30,6 +30,8 @@ models:
       - name: eor_contract_id
         description: |
           {{ doc("stg_deel_public__eor_quote_validation_logs__eor_contract_id") }}
+        tests:
+          - unique
 
       - name: is_expired
         description: |

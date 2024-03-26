@@ -24,10 +24,12 @@ with final as (
         stage_c as referral_stage,
         products_of_interest_c as products_of_interest,
         signals_c as pql_signal_list,
+        details_c as details,
 
         -- Timestamps
         created_date as referral_created_at
     from {{ source('salesforce', 'referral_c') }}
+    where is_deleted = false
 )
 
 select * from final

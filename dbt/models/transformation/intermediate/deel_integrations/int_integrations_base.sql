@@ -60,6 +60,8 @@ final as (
         integration_name,
         integration_category,
         integration_built_by,
+        integration_managed_by,
+        build_method,
 
         -- Booleans
         is_activated,

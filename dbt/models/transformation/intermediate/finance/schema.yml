@@ -141,7 +141,7 @@ models:
 
       - name: is_money_received_at_missing
         description: |
-          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+          {{ doc("int_gp_deposit_liabilities__is_money_received_at_missing") }}
 
       - name: deposit_type
         description: |
@@ -216,6 +216,10 @@ models:
       - name: payment_amount
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: is_money_received_at_missing
+        description: |
+          {{ doc("int_shield_deposit_liabilities__is_money_received_at_missing") }}
 
       - name: deposit_type
         description: |

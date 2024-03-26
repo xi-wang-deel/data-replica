@@ -156,6 +156,14 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
 
+      - name: integration_managed_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}
+
+      - name: build_method
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__build_method") }}
+
       - name: is_active
         description: |
           {{ doc("int_integration_sync_activities__is_active") }}
@@ -163,14 +171,6 @@ models:
       - name: activity_month
         description: |
           {{ doc("common_fields__activity_month") }}
-
-      - name: first_active_month
-        description: |
-          {{ doc("common_fields__first_active_month") }}
-
-      - name: last_active_month
-        description: |
-          {{ doc("common_fields__last_active_month") }}
 
       - name: deleted_month
         description: |
@@ -208,6 +208,14 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
 
+      - name: integration_managed_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}
+
+      - name: build_method
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__build_method") }}
+
       - name: is_active
         description: |
           {{ doc("int_integration_sync_activities__is_active") }}
@@ -215,14 +223,6 @@ models:
       - name: activity_month
         description: |
           {{ doc("common_fields__activity_month") }}
-
-      - name: first_active_month
-        description: |
-          {{ doc("common_fields__first_active_month") }}
-
-      - name: last_active_month
-        description: |
-          {{ doc("common_fields__last_active_month") }}
 
       - name: deleted_month
         description: |

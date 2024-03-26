@@ -30,6 +30,8 @@ view: +fact_integration_monthly_activity {
       integration_name,
       integration_category,
       integration_built_by,
+      integration_managed_by,
+      build_method,
       is_active,
       activity_month_date,
       first_active_month_date,

@@ -45,6 +45,9 @@ select
     -- Dates
     -- Timestamps
     cc.feedback_opened_at,
+    cc.feedback_review_started_at,
+    cc.feedback_review_resolved_at,
+    cc.feedback_review_closed_at,
     coalesce(cc.created_at, c.created_at) as created_at,
     cc.slack_message_sent_at
 

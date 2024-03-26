@@ -262,46 +262,130 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."IS_PROVIDER_RUNNING_FX_CONVERSION" ;;
   }
 
-  dimension: payment_exchange_fixed_revenue {
+  dimension: fx_payout_spread_revenue {
     type: number
-    group_label: " Local Currency"
-    description: "Revenue stream id 23 realized by deel"
-    sql: ${TABLE}."PAYMENT_EXCHANGE_FIXED_REVENUE" ;;
-  }
-
-  dimension: payment_exchange_fixed_revenue_usd {
-    type: number
-    group_label: " USD"
-    description: "Revenue stream id 23 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
-    sql: ${TABLE}."PAYMENT_EXCHANGE_FIXED_REVENUE_USD" ;;
-  }
-
-  dimension: payment_exchange_variable_revenue {
-    type: number
-    group_label: " Local Currency"
-    description: "Revenue stream id 24 realized by deel"
-    sql: ${TABLE}."PAYMENT_EXCHANGE_VARIABLE_REVENUE" ;;
-  }
-
-  dimension: payment_exchange_variable_revenue_usd {
-    type: number
-    group_label: " USD"
-    description: "Revenue stream id 24 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
-    sql: ${TABLE}."PAYMENT_EXCHANGE_VARIABLE_REVENUE_USD" ;;
-  }
-
-  dimension: payment_fx_spread_revenue {
-    type: number
-    group_label: " Local Currency"
+    group_label: " Local Currency - Revenue stream"
     description: "Revenue stream id 17 realized by deel"
-    sql: ${TABLE}."PAYMENT_FX_SPREAD_REVENUE" ;;
+    sql: ${TABLE}.fx_payout_spread_revenue ;;
   }
 
-  dimension: payment_fx_spread_revenue_usd {
+  dimension: fx_payout_spread_revenue_usd {
     type: number
-    group_label: " USD"
+    group_label: " USD - Revenue stream"
     description: "Revenue stream id 17 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
-    sql: ${TABLE}."PAYMENT_FX_SPREAD_REVENUE_USD" ;;
+    sql: ${TABLE}.fx_payout_spread_revenue_usd ;;
+  }
+
+  dimension: payout_exchange_fixed_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id 23 realized by deel"
+    sql: ${TABLE}.payout_exchange_fixed_revenue ;;
+  }
+
+  dimension: payout_exchange_fixed_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: "Revenue stream id 23 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.payout_exchange_fixed_revenue_usd ;;
+  }
+
+  dimension: payout_exchange_variable_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id 24 realized by deel"
+    sql: ${TABLE}.payout_exchange_variable_revenue ;;
+  }
+
+  dimension: payout_exchange_variable_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: "Revenue stream id 24 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.payout_exchange_variable_revenue_usd ;;
+  }
+
+  dimension: provider_fixed_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id 25 realized by deel"
+    sql: ${TABLE}.provider_fixed_revenue ;;
+  }
+
+  dimension: provider_fixed_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: "Revenue stream id 25 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.provider_fixed_revenue_usd ;;
+  }
+
+  dimension: provider_variable_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id 26 realized by deel"
+    sql: ${TABLE}.provider_variable_revenue ;;
+  }
+
+  dimension: provider_variable_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: "Revenue stream id 26 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.provider_variable_revenue_usd ;;
+  }
+
+  dimension: transfer_wise_fee_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id 30 realized by deel"
+    sql: ${TABLE}.transfer_wise_fee_revenue ;;
+  }
+
+  dimension: transfer_wise_fee_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: ""
+    sql: ${TABLE}.transfer_wise_fee_revenue_usd ;;
+  }
+
+  dimension: provider_cross_border_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id 77 realized by deel"
+    sql: ${TABLE}.provider_cross_border_revenue ;;
+  }
+
+  dimension: provider_cross_border_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: "Revenue stream id77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.provider_cross_border_revenue_usd ;;
+  }
+
+  dimension: deel_card_fee_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id ('2', '3', '4') realized by deel"
+    sql: ${TABLE}.deel_card_fee_revenue ;;
+  }
+
+  dimension: deel_card_fee_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: "Revenue stream id ('2', '3', '4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.deel_card_fee_revenue_usd ;;
+  }
+
+  dimension: deel_card_fx_revenue {
+    type: number
+    group_label: " Local Currency - Revenue stream"
+    description: "Revenue stream id ('13', '14') realized by deel"
+    sql: ${TABLE}.deel_card_fx_revenue ;;
+  }
+
+  dimension: deel_card_fx_revenue_usd {
+    type: number
+    group_label: " USD - Revenue stream"
+    description: "Revenue stream id ('13', '14') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
+    sql: ${TABLE}.deel_card_fx_revenue_usd ;;
   }
 
   dimension: payment_method {
@@ -324,34 +408,6 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."PAYMENT_PLATFORM_CONVERSION_LIVE_RATE" ;;
   }
 
-  dimension: provider_fixed_revenue {
-    type: number
-    group_label: " Local Currency"
-    description: "Revenue stream id 25 realized by deel"
-    sql: ${TABLE}."PROVIDER_FIXED_REVENUE" ;;
-  }
-
-  dimension: provider_fixed_revenue_usd {
-    type: number
-    group_label: " USD"
-    description: "Revenue stream id 25 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
-    sql: ${TABLE}."PROVIDER_FIXED_REVENUE_USD" ;;
-  }
-
-  dimension: provider_cross_border_revenue {
-    type: number
-    group_label: " Local Currency"
-    description: "Revenue stream id 77 realized by deel"
-    sql: ${TABLE}.provider_cross_border_revenue ;;
-  }
-
-  dimension: provider_cross_border_revenue_usd {
-    type: number
-    group_label: " USD"
-    description: "Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
-    sql: ${TABLE}.provider_cross_border_revenue_usd ;;
-  }
-
   dimension: provider_fx_fee_diff_live_rate {
     type: number
     group_label: " Rates"
@@ -364,20 +420,6 @@ view: contractor_withdrawals_fintech_margin {
     group_label: " Local Currency"
     description: "Fx Spread Fee charged by provider, in USD (Applied Provider rate vs. Live Provider rate, if available, or vs. Live TMS rate)"
     sql: ${TABLE}."PROVIDER_FX_SPREAD_FEE" ;;
-  }
-
-  dimension: provider_variable_revenue {
-    type: number
-    group_label: " Local Currency"
-    description: "Revenue stream id 26 realized by deel"
-    sql: ${TABLE}."PROVIDER_VARIABLE_REVENUE" ;;
-  }
-
-  dimension: provider_variable_revenue_usd {
-    type: number
-    group_label: " USD"
-    description: "Revenue stream id 26 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)"
-    sql: ${TABLE}."PROVIDER_VARIABLE_REVENUE_USD" ;;
   }
 
   dimension: tms_conversion_live_rate {

@@ -12,7 +12,7 @@
 with final as (
     select *
     from {{ ref('dim_gp_entities_historical') }}
-    qualify row_number() over (partition by payroll_legal_entity_id order by created_at desc) = 1
+    qualify row_number() over (partition by payroll_legal_entity_id order by entity_setting_created_at desc) = 1
 )
 
 select *

@@ -899,6 +899,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__fx_fees_params") }}
 
+      - name: first_child_due_date
+        description: |
+          {{ doc("base_invoices__first_child_due_date") }}
+
 
   - name: fact_saas_fees
     description: "Fact table of SaaS (software as a service) fees"
@@ -2014,6 +2018,10 @@ models:
       - name: onboarding_status
         description: |
           {{ doc("int_profile__onboarding_status") }}
+
+      - name: profile_current_admin_tags
+        description: |
+          {{ doc("int_profile__profile_current_admin_tags") }}
 
   - name: dim_team
     description: |

@@ -188,3 +188,7 @@ models:
       - name: refunded_off_platform_at
         description: |
           {{ doc("deel_public_eor_contracts__refunded_off_platform_at") }}
+
+      - name: resubmitted_at
+        description: |
+          {{ doc("deel_public_eor_contracts__resubmitted_at") }}

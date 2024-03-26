@@ -110,6 +110,10 @@ Source of the user. Currently the source might be : referral and firstbase
 True if contractor is eligible for deel advance
 {% enddocs %}
 
+{% docs int_profile__profile_current_admin_tags %} 
+Array with all current tags the profile has in admin
+{% enddocs %}
+
 {% docs int_profile__engage_billing_status %}
 status of the billing situation of the engage plugin for a given company
 {% enddocs %}

@@ -47,6 +47,21 @@ final as (
         lower(trim(integrations.name)) as integration_name,
         coalesce(categories.integration_category, 'unknown') as integration_category,
         lower(integrations.built_by) as integration_built_by,
+        case
+            when
+                integration_name in ('calendar', 'carta', 'jira', 'jumpcloud', 'googleworkspace', 'open_id', 'saml2', 'microsoft_teams')
+                then 'connectors'
+            when
+                integration_name not in ('calendar', 'carta', 'jira', 'jumpcloud', 'googleworkspace', 'open_id', 'saml2', 'microsoft_teams')
+                and integration_built_by = 'deel' then 'strategic integrations'
+            when integration_built_by = 'partner' then 'api'
+        end as integration_managed_by,
+        case integration_managed_by
+            when 'connectors' then 'connectors'
+            when 'strategic integrations' then 'direct'
+            when 'api' then 'partner based'
+        end as build_method,
+
 
         -- Booleans
         integrations.activated_at is not null as is_activated,

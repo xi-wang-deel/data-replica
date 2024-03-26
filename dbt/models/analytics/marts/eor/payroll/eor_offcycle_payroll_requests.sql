@@ -36,6 +36,16 @@ payment_request as (
     from {{ ref('int_payment_requests') }}
 ),
 
+termination_end_date as (
+    select
+        eor_contract_id,
+        end_date,
+        status,
+        created_at
+    from {{ ref('stg_deel_eor_experience__termination_flows') }}
+    where status != 'CANCELLED'
+),
+
 final as (
     select
         -- IDs
@@ -79,6 +89,12 @@ final as (
         offcycle_payments.is_active,
         offcycle_payroll_events.state = 'CLOSED' as is_payroll_cycle_closed,
         payment_request.request_completed_at is not null as is_payment_completed,
+        coalesce(
+            date_trunc(day, offcycle_payments.created_at) between date_trunc(day, ted.created_at) and iff(
+                ted.status = 'COMPLETED', date_trunc(day, ted.end_date::timestamp_ntz), null
+            ),
+            false
+        ) as is_ongoing_termination,
 
         -- Dates
         offcycle_payments.estimated_payday,
@@ -90,7 +106,9 @@ final as (
         offcycle_payments.deel_reviewed_at,
         offcycle_payroll_events.cycle_closed_at,
         payment_request.request_created_at as payment_created_at,
-        payment_request.request_completed_at as payment_completed_at
+        payment_request.request_completed_at as payment_completed_at,
+        ted.created_at as termination_requested_at,
+        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz, null) as termination_completed_end_date
 
     from offcycle_payments
         left join offcycle_payroll_events
@@ -103,6 +121,8 @@ final as (
                 offcycle_payments.contract_oid = payment_request.beneficiary_id
                 and offcycle_payroll_events.cycle_start_date = payment_request.payroll_cycle_start
                 and offcycle_payroll_events.cycle_end_date = payment_request.payroll_cycle_end
+        left join termination_end_date as ted
+            on offcycle_payments.eor_contract_id = ted.eor_contract_id
 )
 
 select *

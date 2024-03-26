@@ -296,6 +296,10 @@ models:
         description: |
           {{ doc("int_profile__is_eligible_for_advance") }}
 
+      - name: profile_current_admin_tags
+        description: |
+          {{ doc("int_profile__profile_current_admin_tags") }}
+
       - name: engage_billing_status
         description: |
           {{ doc("int_profile__engage_billing_status") }}

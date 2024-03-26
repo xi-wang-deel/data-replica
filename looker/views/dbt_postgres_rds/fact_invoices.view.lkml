@@ -287,6 +287,23 @@ view: fact_invoices {
     sql: CAST(${TABLE}."DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_child_due {
+    description: "timestamp when invoice is due"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "Due dates"
+    sql: CAST(${TABLE}."FIRST_CHILD_DUE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: fx_rate {
     description: "FX rate used for invoice amount"
     type: number
@@ -816,6 +833,32 @@ view: fact_invoices {
     description: "Days since due for all Invoices Statuses"
   }
 
+  dimension: overdue_limit {
+    group_label: "»Credit Control"
+    type: date
+    sql: case when ${is_net_payment_terms} = true and ${status} = 'processing' then dateadd('day', -15, current_date())
+              when ${status} = 'pending' then dateadd('day', -15, current_date()) end ;;
+    description: "Overdue limit for pending invoices"
+  }
+
+  dimension: is_currently_overdue {
+    group_label: "»Credit Control"
+    type: yesno
+    sql: coalesce(${due_date_date} <= ${overdue_limit}, false);;
+    description: "Checks if due date is before overdue limit (current date - 15 days). For Non-NetX works on the child invoice level, for NetX on the parent invoice level"
+  }
+
+  dimension: days_since_due_date {
+    group_label: "»Credit Control"
+    type: number
+    sql: case when ${payment_method_type} = 'pull' then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${paid_time}, current_timestamp()))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${money_received_time}, current_timestamp()))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, coalesce(${money_received_time}, current_timestamp()), ${due_date_time})
+              else datediff(day, ${due_date_time}, coalesce(${money_received_time}, current_timestamp())) end;; #separate logic for NetX requested in DR-14509
+    description: "Overdue limit for pending invoices"
+  }
+
+
   dimension: early_payout_fee {
     type: number
     group_label: "Early Payout"
@@ -1186,7 +1229,9 @@ view: fact_invoices {
                 * for pull methods —> paid_time
                 * for push methods —> money_received_time"
     type: number
-    sql: iff(${payment_method_type} = 'pull', datediff(day, ${paid_time}, ${first_due_time}),  datediff(day, ${money_received_time}, ${first_due_time})) ;;
+    sql: case when ${payment_method_type} = 'pull' then datediff(day, ${paid_time}, coalesce(${first_child_due_time}, ${first_due_time}))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, ${money_received_time}, coalesce(${first_child_due_time}, ${first_due_time}))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, ${money_received_time}, ${due_date_time}) end;; #separate logic for NetX requested in DR-14509
   }
 
   dimension: days_money_received_after_issue {

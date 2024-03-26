@@ -1005,7 +1005,8 @@ GP are refunded off platform, but we have plans to refund on platform. Thus, thi
 {% enddocs %}
 
 {% docs deposit_liabilities__is_money_received_at_missing %}
-Whether or not money received at info (i.e. transacted_date) is null
+Whether or not money received at info is null.
+Note, for EOR and GP, we use money received at as transacted_date.
 {% enddocs %}
 
 {% docs deposit_liabilities__type %}
