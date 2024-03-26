@@ -639,6 +639,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__fx_fees_params") }}
 
+      - name: first_child_due_date
+        description: |
+          {{ doc("base_invoices__first_child_due_date") }}
+
 
   - name: base_profile_organization_contract_mapping
     description: Profile to org mapping, including contracts

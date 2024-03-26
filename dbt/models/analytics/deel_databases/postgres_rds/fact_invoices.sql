@@ -144,6 +144,7 @@ with final as (
         netx_due_date,
         first_due_date,
         last_due_date,
+        first_child_due_date,
         first_processing_at_status,
 
         -- Semi-structured data

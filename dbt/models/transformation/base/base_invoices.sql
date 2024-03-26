@@ -179,6 +179,15 @@ invoice_root_ids as (
     where i.is_parent_invoice = true
 ),
 
+first_child_due_dates as (
+    select
+        ci.root_invoice_id,
+        min(ci.due_date) as first_child_due_date
+    from invoices as ci
+    where ci.is_parent_invoice = false
+    group by 1
+),
+
 parent_invoice_due_dates as (
     select
         i.parent_invoice_id,
@@ -661,6 +670,7 @@ final as (
         coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
         coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
         i.due_date,
+        fcdd.first_child_due_date,
         eps.updated_at as first_processing_at_status, -- Todo: remove _status suffix
         efps.updated_at as first_frontend_pending_at,
         to_date(sfsr.period_id, 'yyyy-mm') as saas_fee_service_report_period,
@@ -681,6 +691,8 @@ final as (
             on i.invoice_id = iac.invoice_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
+        left join first_child_due_dates as fcdd
+            on i.root_invoice_id = fcdd.root_invoice_id
 
         -- Due dates
         left join parent_invoice_due_dates as pidd
@@ -939,6 +951,7 @@ select
     netx_due_date,
     first_due_date,
     last_due_date,
+    first_child_due_date,
     first_processing_at_status,
     first_frontend_pending_at,
 
