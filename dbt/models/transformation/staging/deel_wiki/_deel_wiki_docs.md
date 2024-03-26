@@ -104,6 +104,18 @@ Timestamp when the conversation is created
 Timestamp when the slack message is sent
 {% enddocs %}
 
+{% docs deel_wiki_conversation_content__feedback_review_resolved_at %}
+timestamp when feedback review is resolved
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_review_started_at %}
+timestamp when feedback review is started
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_review_closed_at %}
+timestamp when feedback review is closed
+{% enddocs %}
+
 # stg_deel_wiki__conversations
 
 {% docs deel_wiki_conversations__conversation_id %}
