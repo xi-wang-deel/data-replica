@@ -276,6 +276,7 @@ sources:
       - name: legal_entity_credit_scores
       - name: g2n_report_items_variance_reasons
       - name: cost_centers
+      - name: fee_balance_transactions
 
 
 
