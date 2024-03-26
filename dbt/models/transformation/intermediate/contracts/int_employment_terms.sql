@@ -15,17 +15,17 @@ with
     CTE to get the most recent gp contract dimensions
  */
 gp_compensation as (
-   select
+    select
         dc.contract_id,
         max(dc.effective_date) as effective_date,
         max(case when dci.name = 'scale' then dci.value end) as scale,
         max(case when dci.name = 'rate' then dci.value end) as rate,
         max(case when dci.name = 'payCurrency' then dci.value end) as pay_currency
-   from {{ ref('stg_deel_public__gp_contract_data_changes') }} as dc
+    from {{ ref('stg_deel_public__gp_contract_data_changes') }} as dc
         left join {{ ref('stg_deel_public__gp_contract_data_change_items') }} as dci
-           on dc.gp_contract_data_changes_id = dci.gp_contract_data_changes_id
-   where dc.scope = 'SALARY'
-   group by 1
+            on dc.gp_contract_data_changes_id = dci.gp_contract_data_changes_id
+    where dc.scope = 'SALARY'
+    group by 1
 ),
 
 /*
@@ -100,7 +100,7 @@ contract_terms as (
         e.employment_state,
         coalesce(gpc.effective_date, et.effective_date) as worker_compensation_effective_date,
 
-       -- GROSS SALARY (rate)
+        -- GROSS SALARY (rate)
         case
             when e.eor_contract_id is not null --EOR contract
                 then
@@ -147,18 +147,18 @@ contract_terms as (
         et.type = 'EMPLOYEE_PT' as is_worker_part_time,
         et.type = 'EMPLOYEE_FT' as is_worker_full_time
 
-   from {{ ref('stg_deel_employment__employments') }} as e
-       left join {{ ref('stg_deel_employment__employment_terms') }} as et
-           on e.employment_id = et.employment_id
-       left join gp_compensation as gpc
-           on e.gp_contract_id = gpc.contract_id
-       left join eor_work_hours as eorwh
-           on e.eor_contract_id = eorwh.eor_contract_id
-       left join peo_contracts as peo
+    from {{ ref('stg_deel_employment__employments') }} as e
+        left join {{ ref('stg_deel_employment__employment_terms') }} as et
+            on e.employment_id = et.employment_id
+        left join gp_compensation as gpc
+            on e.gp_contract_id = gpc.contract_id
+        left join eor_work_hours as eorwh
+            on e.eor_contract_id = eorwh.eor_contract_id
+        left join peo_contracts as peo
             --PEO contracts have a gp contract id in employment tables
             on e.gp_contract_id = peo.deel_contract_id
 
-   where et.status = 'ACTIVE'
+    where et.status = 'ACTIVE'
 ),
 
 salary_usd as (
@@ -174,17 +174,19 @@ salary_usd as (
         round(worker_annual_gross_salary / fx_t.fx_rate, 2) as annual_gross_salary_usd_fx_today
 
     from contract_terms as ct
-    left join {{ ref('int_forex') }} as fx_sd
-           on ct.worker_compensation_effective_date = fx_sd.conversion_date
-           and ct.worker_pay_currency = fx_sd.to_currency
-       left join {{ ref('int_forex') }} as fx_t
-           on current_date() = fx_t.conversion_date
-           and ct.worker_pay_currency = fx_t.to_currency
+        left join {{ ref('int_forex') }} as fx_sd
+            on
+                ct.worker_compensation_effective_date = fx_sd.conversion_date
+                and ct.worker_pay_currency = fx_sd.to_currency
+        left join {{ ref('int_forex') }} as fx_t
+            on
+                current_date() = fx_t.conversion_date
+                and ct.worker_pay_currency = fx_t.to_currency
 ),
 
 final as (
     select
-       -- IDs
+        -- IDs
         ct.employment_id,
         ct.employment_terms_id,
         ct.employee_id,
@@ -192,7 +194,7 @@ final as (
         ct.contract_oid,
         ct.legal_entity_id,
 
-       -- Strings
+        -- Strings
         ct.employment_status,
         ct.employment_term_status,
         ct.job_title,
@@ -202,27 +204,27 @@ final as (
         ct.worker_salary_scale,
         ct.worker_pay_currency,
 
-       -- Numerics
+        -- Numerics
         ct.pto_yearly_allowance,
         ct.worker_gross_salary,
         ct.worker_annual_gross_salary,
 
-            -- Gross Salary in USD
+        -- Gross Salary in USD
         usd.gross_salary_usd_fx_effective_date,
         usd.gross_salary_usd_fx_today,
 
-            -- Annual Gross Salary in USD
+        -- Annual Gross Salary in USD
         usd.annual_gross_salary_usd_fx_effective_date,
         usd.annual_gross_salary_usd_fx_today,
 
-       -- Booleans
+        -- Booleans
         ct.is_hourly_salary,
         ct.is_worker_terminated,
         ct.is_worker_on_leave,
         ct.is_worker_part_time,
         ct.is_worker_full_time,
 
-       -- Dates
+        -- Dates
         ct.worker_start_date,
         ct.worker_end_date,
         ct.worker_deel_payroll_start_date,
@@ -231,7 +233,7 @@ final as (
 
     from contract_terms as ct
         left join salary_usd as usd
-            on ct.employment_id =  usd.employment_id
+            on ct.employment_id = usd.employment_id
 )
 
 select *
