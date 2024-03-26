@@ -9,7 +9,12 @@
  )
 }}
 
-with
+with employment_term as (
+    select *
+    from {{ ref('stg_deel_employment__employment_terms') }}
+    --some employment_id for GPs contracts have more than one status = ACTIVE. Should select the most recent one
+    qualify row_number() over (partition by employment_id order by created_at desc) = 1
+),
 
 /*
     CTE to get the most recent gp contract dimensions
@@ -148,7 +153,7 @@ contract_terms as (
         et.type = 'EMPLOYEE_FT' as is_worker_full_time
 
     from {{ ref('stg_deel_employment__employments') }} as e
-        left join {{ ref('stg_deel_employment__employment_terms') }} as et
+        left join employment_term as et
             on e.employment_id = et.employment_id
         left join gp_compensation as gpc
             on e.gp_contract_id = gpc.contract_id
@@ -157,8 +162,6 @@ contract_terms as (
         left join peo_contracts as peo
             --PEO contracts have a gp contract id in employment tables
             on e.gp_contract_id = peo.deel_contract_id
-
-    where et.status = 'ACTIVE'
 ),
 
 salary_usd as (
