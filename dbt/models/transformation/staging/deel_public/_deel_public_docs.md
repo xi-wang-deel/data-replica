@@ -2628,6 +2628,9 @@ Old termination field
 Timestamp when deposit was refunded off platform
 {% enddocs %}
 
+{% docs deel_public_eor_contracts__resubmitted_at %}
+Timestamp when contract was resubmitted
+{% enddocs %}
 
 # stg_deel_public__abandoned_contracts
 

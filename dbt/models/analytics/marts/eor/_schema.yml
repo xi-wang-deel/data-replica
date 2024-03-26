@@ -6096,6 +6096,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__first_redline_requested_at") }}
 
+      - name: resubmitted_at
+        description: |
+          {{ doc("deel_public_eor_contracts__resubmitted_at") }}
+
 
 
 

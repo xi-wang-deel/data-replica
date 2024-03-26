@@ -360,6 +360,7 @@ final as (
         ec.created_at,
         ec.updated_at as eor_contract_updated_at,
         coalesce(ec.quote_requested_at, ec.created_at, c.created_at) as quote_requested_at_final,
+        ec.resubmitted_at,
 
         -- URLs
         c.admin_dash_link as contract_admin_dash_link,
@@ -1068,6 +1069,7 @@ select
     first_redline_requested_at,
     migrated_to_gp_at,
     amended_start_timezone,
+    resubmitted_at,
 
 
     -- Semi Structured Data
