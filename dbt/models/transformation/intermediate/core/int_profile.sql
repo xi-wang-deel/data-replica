@@ -274,6 +274,16 @@ onboarding_status as (
         profile_id,
         current_step as onboarding_status
     from {{ ref('int_signup_and_onboarding_pivoted') }}
+),
+
+tags as (
+
+    select
+        profile_id,
+        array_agg(tag_name) as profile_current_admin_tags
+    from {{ ref('product_admin_tags') }}
+    where profile_id is not null
+    group by 1
 )
 
 
@@ -396,7 +406,8 @@ select distinct
     dc.profile_id is not null as is_deel_community_user,
     dop.is_deel_hr_enabled,
     dop.is_global_payroll_enabled,
-    ea.contractor_id is not null as is_eligible_for_advance
+    ea.contractor_id is not null as is_eligible_for_advance,
+    tg.profile_current_admin_tags
 from
     {{ ref('stg_deel_public__profile') }} as bp
     -- Clients
@@ -449,3 +460,5 @@ from
         on bp.profile_id = eo.profile_id
     left join onboarding_status as os
         on bp.profile_id = os.profile_id
+    left join tags as tg
+        on bp.profile_id = tg.profile_id

@@ -2019,6 +2019,10 @@ models:
         description: |
           {{ doc("int_profile__onboarding_status") }}
 
+      - name: profile_current_admin_tags
+        description: |
+          {{ doc("int_profile__profile_current_admin_tags") }}
+
   - name: dim_team
     description: |
       Owner: Penko Atanaschev
