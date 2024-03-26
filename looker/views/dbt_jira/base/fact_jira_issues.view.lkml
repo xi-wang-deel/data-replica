@@ -3882,7 +3882,7 @@ dimension_group: sla_start_timer{
     }
 
   dimension: psd_initial_ticket_quality {
-    type: string
+    type: number
     label: "Initial Ticket Quality"
     group_label: "Payroll Service Desk"
     sql: ${TABLE}.psd_initial_ticket_quality ;;
