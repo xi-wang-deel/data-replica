@@ -184,7 +184,7 @@ view: +contractor_withdrawals_fintech_margin {
     type: sum
     group_label: "Sum USD"
     description: "Sum of fintech revenue usd"
-    label: "Total fintech revenue usd"
+    label: "Total Fintech Revenue USD"
     value_format_name: currency_value_format
     sql: ${fintech_revenue_usd} ;;
   }
@@ -192,7 +192,7 @@ view: +contractor_withdrawals_fintech_margin {
     type: sum
     group_label: "Sum USD"
     description: "Sum of fintech cost usd"
-    label: "Total fintech cost usd"
+    label: "Total Fintech Cost USD"
     value_format_name: currency_value_format
     sql: ${fintech_cost_usd} ;;
   }
@@ -200,7 +200,7 @@ view: +contractor_withdrawals_fintech_margin {
     type: sum
     group_label: "Sum USD"
     description: "Sum of fintech margin usd"
-    label: "Total fintech margin usd"
+    label: "Total Fintech Margin USD"
     value_format_name: currency_value_format
     sql: ${fintech_margin_usd} ;;
   }
@@ -241,11 +241,26 @@ view: +contractor_withdrawals_fintech_margin {
   }
   measure: fintech_margin_usd_per_payment {
     type: number
-    group_label: "Sum USD"
-    label:: "Fintech Margin USD per Payment"
+    group_label: "Sum USD - Per Payment"
     description: "total_fintech_margin_usd /  count_transactions"
     value_format: "$0.00"
     sql: ${total_fintech_margin_usd} /  ${count_transactions};;
+  }
+  measure: fintech_revenue_usd_per_payment {
+    type: number
+    group_label: "Sum USD - Per Payment"
+    label:: "Fintech Revenue USD per Payment"
+    description: "total_fintech_revenue_usd /  count_transactions"
+    value_format: "$0.00"
+    sql: ${total_fintech_revenue_usd} /  ${count_transactions};;
+  }
+  measure: fintech_cost_usd_per_payment {
+    type: number
+    group_label: "Sum USD - Per Payment"
+    label:: "Fintech Cost USD per Payment"
+    description: "total_fintech_cost_usd /  count_transactions"
+    value_format: "$0.00"
+    sql: ${total_fintech_cost_usd} /  ${count_transactions};;
   }
   #}
 

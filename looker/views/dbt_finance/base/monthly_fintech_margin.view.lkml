@@ -88,7 +88,7 @@ view: monthly_fintech_margin {
 #{
 
   measure: count {
-    hidden: no
+    hidden: yes
     type: count
     drill_fields: [detail*]
   }
