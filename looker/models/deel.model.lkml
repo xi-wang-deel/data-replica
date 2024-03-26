@@ -663,6 +663,14 @@ explore: parent_invoices {
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
 
+  # join: derived_invoice_payment_transaction_amount {
+  #   view_label: "Invoice Payments Transactions Total"
+  #   from: derived_invoice_payment_transaction_amount
+  #   type: left_outer
+  #   relationship: many_to_one
+  #   sql_on: ${parent_invoices.invoice_id} = ${derived_invoice_payment_transaction_amount.parent_invoice_id} ;;
+  #}
+
   join: sender_legal_entity_details {
     from: dim_legal_entity
     type: left_outer
