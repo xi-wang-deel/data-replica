@@ -137,6 +137,27 @@ view: rpt_payroll_efficiency_detail {
     description: "The total number of days to solve Tickets Escalated to PRMs"
   }
 
+  measure: prev_count_prms{
+    type: sum
+    label: "Previous Month Count PRMs"
+    sql: ${TABLE}.prev_count_prms;;
+    description: "The previous month's number of PRMs on and after Jan 2024 based on [Master] Country Teams V3 google sheets "
+  }
+
+  measure: prev_count_gp_payslips{
+    type: sum
+    label: "Previous Month Count GP Payslips"
+    sql: ${TABLE}.prev_count_gp_payslips;;
+    description: "The previous month's number of GP Payslips"
+  }
+
+  measure: prev_count_eor_payslips{
+    type: sum
+    label: "Previous Month Count EOR Payslips"
+    sql: ${TABLE}.prev_count_eor_payslips;;
+    description: "The previous month's number of EOR Payslips."
+  }
+
 
 #}
 

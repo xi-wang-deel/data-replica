@@ -97,6 +97,27 @@ view: rpt_payroll_efficiency {
     description: "The number of EOR Payslips"
   }
 
+  measure: prev_count_master_prms{
+    type: sum
+    label: "Previous Month Count Master PRMs"
+    sql: ${TABLE}.prev_count_master_prms;;
+    description: "The previous month's number of PRMs on and after Jan 2024 based on [Master] Country Teams V3 google sheets "
+  }
+
+  measure: prev_count_gp_payslips{
+    type: sum
+    label: "Previous Month Count GP Payslips"
+    sql: ${TABLE}.prev_count_gp_payslips;;
+    description: "The previous month's number of GP Payslips"
+  }
+
+  measure: prev_count_eor_payslips{
+    type: sum
+    label: "Previous Month Count EOR Payslips"
+    sql: ${TABLE}.prev_count_eor_payslips;;
+    description: "The previous month's number of EOR Payslips"
+  }
+
 #}
 
 }
