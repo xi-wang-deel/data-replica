@@ -7,7 +7,15 @@
     tags = ["salesforce"]
 ) }}
 
-with final as (
+with product_codes as (
+    select
+        product_code,
+        product_name
+    from {{ ref('stg_salesforce_deel__product_info') }}
+    qualify row_number() over (partition by product_code order by product_last_modified_date desc) = 1
+),
+
+final as (
     select
         -- IDs
         oli.opportunity_id,
@@ -35,7 +43,7 @@ with final as (
 
     from
         {{ ref('stg_salesforce_deel__opportunity_line_items') }} as oli
-        left join {{ ref('stg_salesforce_deel__product_info') }} as pn
+        left join product_codes as pn
             on pn.product_code = oli.product_code
 )
 
