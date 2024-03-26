@@ -1,153 +1,238 @@
 -- int_employment_terms.sql
 
-
 {{
  config(
    materialized = 'table',
-   unique_key = '',
+   unique_key = 'employment_id',
    schema = 'contracts',
    tags = ['hourly']
  )
 }}
 
-   /*
-term_id, -- OK
-contracT_id --OK
-oid, --OK
-contract_type, -- INT_CONTRACTS
-start date --OK
-end date --OK
-salary, --OK
-pay_currency, --OK
-salary_usd, --OK
-annualized_salary_usd,
-adjustments,
-rate = ??
-is_hourly
-employment term status --OK
-contract status
-*/
+with
 
-
-with gp_compensation as (
+/*
+    CTE to get the most recent gp contract dimensions
+ */
+gp_compensation as (
    select
-       dc.contract_id,
-       max(dc.effective_date) as effective_date,
-       max(case when dci.name = 'scale' then dci.value end) as scale,
-       max(case when dci.name = 'rate' then dci.value end) as rate,
-       max(case when dci.name = 'payCurrency' then dci.value end) as pay_currency
+        dc.contract_id,
+        max(dc.effective_date) as effective_date,
+        max(case when dci.name = 'scale' then dci.value end) as scale,
+        max(case when dci.name = 'rate' then dci.value end) as rate,
+        max(case when dci.name = 'payCurrency' then dci.value end) as pay_currency
    from {{ ref('stg_deel_public__gp_contract_data_changes') }} as dc
-       left join {{ ref('stg_deel_public__gp_contract_data_change_items') }} as dci
+        left join {{ ref('stg_deel_public__gp_contract_data_change_items') }} as dci
            on dc.gp_contract_data_changes_id = dci.gp_contract_data_changes_id
    where dc.scope = 'SALARY'
    group by 1
 ),
 
-eor_compensation as (
+/*
+    CTE to get contract ID for EORs and work hours per week
+     for salary calculation
+ */
+eor_work_hours as (
     select
+        sow.eor_contract_id,
         c.contract_id,
         sow.work_hours_per_week
     from {{ ref('int_eor_sow') }} as sow
         left join {{ ref('base_eor_contracts') }} as c
             on sow.eor_contract_id = c.eor_contract_id
+    qualify row_number() over (partition by sow.eor_contract_id order by sow.updated_at desc) = 1 --same eor contract could have one active and 1+ inactive sow
 ),
 
-contract_terms as ( --GP EOR and PEO
-   select
-       et.employment_id,
-       et.employment_terms_id,
-       coalesce(e.eor_contract_id, e.gp_contract_id, e.peo_contract_id) as contract_id,
-       e.contract_oid,
-       et.status as employment_term_status,
-       et.start_date as worker_start_date,
-       et.end_date as worker_end_date,
-       e.deel_payroll_start_date,
-       coalesce(gpc.effective_date, et.effective_date) as worker_compensation_effective_date,
-       e.registered_by_icp_at as registered_by_icp_date,
+/*
+    CTE to define the pay currency for PEO contracts
+     For now PEO is only in US
+ */
+peo_contracts as (
+    select
+        deel_contract_id,
+        iff(country = 'US', 'USD', null) as pay_currency
+    from {{ ref('int_peo_contracts') }}
+),
 
+/*
+    CTE for future work related to HRIS and IC contracts
+ */
+-- hris_sow as (
+--     select
+--     from {{ ref('stg_deel_public__contract') }}
+-- ),
 
-       -- GROSS SALARY
-       case
-            when eor_contract_id is not null --EOR contract
+-- ic_contracts as (
+--     select
+--         contract_id,
+--         contract_oid,
+--         client_legal_entity_id,
+--         job_title_name,
+--         currency,
+--         country,
+--         effective_date,
+--         initial_effective_date
+--     from  {{ ref('stg_deel_public__contract') }}
+--     where contract_type_main = 'ic'
+-- ),
+
+/*
+    CTE with information for EOR, PEO and GP contracts
+ */
+contract_terms as (
+    select
+        et.employment_id,
+        et.employment_terms_id,
+        e.employee_id,
+        coalesce(eorwh.contract_id, e.gp_contract_id) as contract_id,
+        e.contract_oid,
+        e.payroll_legal_entity_id as legal_entity_id,
+        e.employment_status,
+        et.job_title,
+        et.scope,
+        e.pto_yearly_allowance,
+        et.status as employment_term_status,
+        et.start_date as worker_start_date,
+        et.end_date as worker_end_date,
+        e.deel_payroll_start_date as worker_deel_payroll_start_date,
+        e.onboarding_due_date,
+        e.employment_country,
+        e.employment_state,
+        coalesce(gpc.effective_date, et.effective_date) as worker_compensation_effective_date,
+
+       -- GROSS SALARY (rate)
+        case
+            when e.eor_contract_id is not null --EOR contract
                 then
-                    when et.scale = 'YEAR' then et.rate
-                    when et.scale = 'HOUR' then et.rate / (52.143 * eorc.work_hours_per_week) -- 1year = 52.143 weeks
-            when gp_contract_id is not null
+                    case
+                        when et.scale = 'YEAR' then round(et.rate, 2)
+                        --EOR contracts with the HOUR scale record the rate in annual value
+                        when et.scale = 'HOUR' then round(et.rate / (52.143 * eorwh.work_hours_per_week), 2) -- 1year = 52.143 weeks
+                    end
+            when e.gp_contract_id is not null and peo.deel_contract_id is null --GP contracts
                 then
-                    when et.scale = 'YEAR' then et.rate
-                    when
-       end as worker_rate,
+                    case
+                        when et.scale = 'YEAR' then round(et.rate, 2)
+                        when et.scale = 'MONTH' then round(et.rate, 2)
+                        when et.scale = 'TWO_WEEK' or et.scale = 'BI_MONTHLY'
+                            then
+                                case
+                                    --Brazil pays bi-weekly but the rate value is monthly value
+                                    when e.employment_country = 'BR' then round(et.rate / 2, 2)
+                                    else round(et.rate, 2)
+                                end
+                    end
+            --PEO is yearly
+            else round(et.rate, 2)
+        end as worker_gross_salary,
 
+        coalesce(gpc.scale, et.scale) as worker_salary_scale,
 
+        -- ANNUAL GROSS SALARY
+        case
+            --EOR contracts with the HOUR scale record the rate in annual value
+            when worker_salary_scale = 'HOUR' and e.eor_contract_id is not null then round(et.rate, 2)
+            when worker_salary_scale = 'DAY' then round(worker_gross_salary * 252, 2) --1 year = 252 working days
+            --No active employment terms with WEEK scale in Mar 26th, 2024
+            when worker_salary_scale = 'WEEK' then round(worker_gross_salary * 52.143, 2) --1 year = 52.143 weeks
+            when worker_salary_scale = 'TWO_WEEK' or worker_salary_scale = 'BI_MONTHLY' then round(worker_gross_salary * 26.07, 2)--1 year = (52.143 / 2) fortnights
+            when worker_salary_scale = 'MONTH' then round(worker_gross_salary * 12, 2) --1 year = 12 months
+            when worker_salary_scale = 'YEAR' then round(worker_gross_salary, 2)
+        end as worker_annual_gross_salary,
 
-       coalesce(gpc.rate, et.rate) as worker_gross_salary,
-       coalesce(gpc.scale, et.scale) as worker_salary_scale,
-       case
-           when eor_contract_id is not null --EOR contract
-               then
-                   when coalesce(gpc.scale, et.scale) = 'WEEK' then coalesce(gpc.rate, et.rate) * 52.143 --1 year = 52.143 weeks; no active employment terms with WEEK scale
-                   when coalesce(gpc.scale, et.scale) = 'MONTH' then coalesce(gpc.rate, et.rate) * 12 --1 year = 12 months
-   --             when et.scale = 'TWO_WEEK' then et.rate * 12 --BR = rate is monthly; other countries is bw | only 636 of 79.9k rows
-   --             when et.scale = 'BI_MONTHLY' then et.rate * 6 --BR = rate is monthly; other countries is bw | only 62 of 79.9k rows
-                   when coalesce(gpc.scale, et.scale) = 'DAY' then coalesce(gpc.rate, et.rate) * 252 --1 year = 252 working days | only 1 contract (gp)
-                   when et.scale = 'YEAR' then et.rate
-       end as worker_annua_gross_salary,
-       et.scale = 'HOUR' as is_hourly_salary,
-       round(coalesce(gpc.rate, et.rate) / fx_sd.fx_rate, 2) as gross_salary_usd_fx_effective_date,
-       round(worker_annualized_gross_salary / fx_sd.fx_rate, 2) as annual_gross_salary_usd_fx_effective_date,
-       round(coalesce(gpc.rate, et.rate) / fx_t.fx_rate, 2) as gross_salary_usd_fx_today,
-       round(worker_annualized_gross_salary / fx_t.fx_rate, 2) as annual_gross_salary_usd_fx_today,
-       coalesce(gpc.pay_currency, et.pay_currency) as worker_pay_currency,
-       et.type = 'TERMINATED' as is_employment_terminated,
-       et.type = 'ON_LEAVE' as is_employment_on_leave,
-       et.type as employment_type
-
+        worker_salary_scale = 'HOUR' as is_hourly_salary,
+        coalesce(gpc.pay_currency, et.pay_currency, peo.pay_currency) as worker_pay_currency,
+        et.type = 'TERMINATED' as is_worker_terminated,
+        et.type = 'ON_LEAVE' as is_worker_on_leave,
+        et.type = 'EMPLOYEE_PT' as is_worker_part_time,
+        et.type = 'EMPLOYEE_FT' as is_worker_full_time
 
    from {{ ref('stg_deel_employment__employments') }} as e
        left join {{ ref('stg_deel_employment__employment_terms') }} as et
            on e.employment_id = et.employment_id
-       left join {{ ref('int_forex') }} as fx_sd
-           on et.effective_date = fx_sd.conversion_date
-           and et.pay_currency = fx_sd.to_currency
-       left join {{ ref('int_forex') }} as fx_t
-           on current_date() = fx_t.conversion_date
-           and et.pay_currency = fx_t.to_currency
        left join gp_compensation as gpc
            on e.gp_contract_id = gpc.contract_id
-        left join eor_compensation as eorc
-            on e.eor_contract_id = eorc.contract_id
+       left join eor_work_hours as eorwh
+           on e.eor_contract_id = eorwh.eor_contract_id
+       left join peo_contracts as peo
+            --PEO contracts have a gp contract id in employment tables
+            on e.gp_contract_id = peo.deel_contract_id
+
    where et.status = 'ACTIVE'
 ),
 
+salary_usd as (
+    select
+        employment_id,
 
--- contracts as (
---     select
---         contract_oid,
---         contract_type_main
---     from {{ ref('stg_deel_public__contract') }}
--- ),
+        -- Gross Salary in USD
+        round(ct.worker_gross_salary / fx_sd.fx_rate, 2) as gross_salary_usd_fx_effective_date,
+        round(ct.worker_gross_salary / fx_t.fx_rate, 2) as gross_salary_usd_fx_today,
 
+        -- Annual Gross Salary in USD
+        round(worker_annual_gross_salary / fx_sd.fx_rate, 2) as annual_gross_salary_usd_fx_effective_date,
+        round(worker_annual_gross_salary / fx_t.fx_rate, 2) as annual_gross_salary_usd_fx_today
 
-
+    from contract_terms as ct
+    left join {{ ref('int_forex') }} as fx_sd
+           on ct.worker_compensation_effective_date = fx_sd.conversion_date
+           and ct.worker_pay_currency = fx_sd.to_currency
+       left join {{ ref('int_forex') }} as fx_t
+           on current_date() = fx_t.conversion_date
+           and ct.worker_pay_currency = fx_t.to_currency
+),
 
 final as (
-   select *
+    select
        -- IDs
-
+        ct.employment_id,
+        ct.employment_terms_id,
+        ct.employee_id,
+        ct.contract_id,
+        ct.contract_oid,
+        ct.legal_entity_id,
 
        -- Strings
+        ct.employment_status,
+        ct.employment_term_status,
+        ct.job_title,
+        ct.scope,
+        ct.employment_country,
+        ct.employment_state,
+        ct.worker_salary_scale,
+        ct.worker_pay_currency,
 
+       -- Numerics
+        ct.pto_yearly_allowance,
+        ct.worker_gross_salary,
+        ct.worker_annual_gross_salary,
+
+            -- Gross Salary in USD
+        usd.gross_salary_usd_fx_effective_date,
+        usd.gross_salary_usd_fx_today,
+
+            -- Annual Gross Salary in USD
+        usd.annual_gross_salary_usd_fx_effective_date,
+        usd.annual_gross_salary_usd_fx_today,
 
        -- Booleans
-
+        ct.is_hourly_salary,
+        ct.is_worker_terminated,
+        ct.is_worker_on_leave,
+        ct.is_worker_part_time,
+        ct.is_worker_full_time,
 
        -- Dates
+        ct.worker_start_date,
+        ct.worker_end_date,
+        ct.worker_deel_payroll_start_date,
+        ct.worker_compensation_effective_date,
+        ct.onboarding_due_date
 
-
-   from contract_terms
+    from contract_terms as ct
+        left join salary_usd as usd
+            on ct.employment_id =  usd.employment_id
 )
-
 
 select *
 from final
-
