@@ -172,14 +172,6 @@ models:
         description: |
           {{ doc("common_fields__activity_month") }}
 
-      - name: first_active_month
-        description: |
-          {{ doc("common_fields__first_active_month") }}
-
-      - name: last_active_month
-        description: |
-          {{ doc("common_fields__last_active_month") }}
-
       - name: deleted_month
         description: |
           {{ doc("int_integration_sync_activities__deleted_month") }}
@@ -231,14 +223,6 @@ models:
       - name: activity_month
         description: |
           {{ doc("common_fields__activity_month") }}
-
-      - name: first_active_month
-        description: |
-          {{ doc("common_fields__first_active_month") }}
-
-      - name: last_active_month
-        description: |
-          {{ doc("common_fields__last_active_month") }}
 
       - name: deleted_month
         description: |

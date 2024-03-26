@@ -117,7 +117,6 @@ active_months as (
             else is_active_filled
         end as is_active,
         spined.activity_month,
-        spined.activated_month as first_active_month,
         spined.deleted_month
     from spined
         left join syncs
@@ -140,8 +139,6 @@ final as (
         build_method,
         is_active,
         activity_month,
-        first_active_month,
-        max(case when is_active then activity_month end) over (partition by integration_id) as last_active_month,
         deleted_month
     from active_months
 )

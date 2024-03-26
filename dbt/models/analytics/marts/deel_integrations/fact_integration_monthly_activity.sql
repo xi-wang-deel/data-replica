@@ -13,7 +13,7 @@ with active_orgs as (
         organization_id,
         date as activity_month
     from {{ ref('fact_organization_monthly') }}
-    where contracts_active is not null
+    where contracts_active > 0
 
 ),
 
@@ -40,15 +40,21 @@ final as (
         integration_activity.build_method,
         integration_activity.is_active,
         integration_activity.activity_month,
-        integration_activity.first_active_month,
-        integration_activity.last_active_month,
+        min(case when integration_activity.is_active then integration_activity.activity_month end)
+            over (partition by integration_activity.integration_id)
+            as first_active_month,
+        max(case when integration_activity.is_active then integration_activity.activity_month end)
+            over (partition by integration_activity.integration_id)
+            as last_active_month,
         integration_activity.deleted_month
 
     from integration_activity
         inner join active_orgs
-            on
+            on  -- only active orgs of each month are included
                 integration_activity.organization_id = active_orgs.organization_id
                 and integration_activity.activity_month = active_orgs.activity_month
+    -- keeping only rows after first_active_month
+    qualify integration_activity.activity_month >= first_active_month
 
 )
 

@@ -59,8 +59,6 @@ final as (
         integrations.build_method,
         true as is_active,
         calendar.date_month as activity_month,
-        integrations.activated_month as first_active_month,
-        max(date_trunc('month', calendar.date_month)) over (partition by integrations.integration_id) as last_active_month,
         integrations.deleted_month
     from calendar
         inner join integrations
