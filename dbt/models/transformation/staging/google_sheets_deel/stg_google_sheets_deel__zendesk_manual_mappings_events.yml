@@ -72,6 +72,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__requester") }}
 
+      - name: sql_logic
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__sql_logic") }}
+
       - name: sql_key
         description: |
           {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__sql_key") }}

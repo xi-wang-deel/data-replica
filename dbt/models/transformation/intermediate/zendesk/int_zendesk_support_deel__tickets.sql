@@ -11,16 +11,6 @@ with zd_tickets_field_history as (-- noqa: PRS
     from {{ ref('stg_zendesk_support_deel__tickets_field_history') }} -- noqa: PRS
 ),
 
-zd_tickets_tag as (
-    select *
-    from {{ ref('stg_zendesk_support_deel__tickets_tag') }}
-),
-
-zd_tickets_tag_history as (
-    select *
-    from {{ ref('stg_zendesk_support_deel__tickets_tag_history') }}
-),
-
 zd_groups as (
     select *
     from {{ ref('stg_zendesk_support_deel__groups') }}
@@ -31,375 +21,20 @@ zd_users as (
     from {{ ref('stg_zendesk_support_deel__users') }}
 ),
 
-norah_spam_tagged_or_csm as (
-    select
-        tg.ticket_id,
-        sum(case when tg.tag = 'norah' then 1 else 0 end) as tag_norah,
-        sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
-        sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
-        sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(
-            case
-                when
-                    tg.tag in (
-                        'escalate_to_kyc',
-                        'escalate_to_emp_exp',
-                        'sent_to_exp',
-                        'escalated_to_employee_exp',
-                        'escalate_to_employee_experience_l1',
-                        'escalate_to_sales',
-                        'escalate_to_csm',
-                        'sent_to_csm',
-                        'escalated_to_payroll',
-                        'escalated_to_techops',
-                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
-                        'pop_request_dlocal',
-                        'escalated_to_mobility',
-                        'escalated_to_fintech',
-                        'l2_slack_consult',
-                        'l2_escalated_to_payroll',
-                        'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx'
-
-                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
-                    then 1
-                else 0
-            end
-        ) as tag_cx_escalated,
-        sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
-        sum(case when tg.tag = 'escalated_to_fintech' then 1 else 0 end) as tag_cx_escalated_to_fintech,
-        sum(
-            case
-                when
-                    tg.tag in (
-                        'escalate_to_emp_exp',
-                        'sent_to_exp',
-                        'escalated_to_employee_exp',
-                        'escalate_to_employee_experience_l1',
-                        'l2_escalated_to_hrx'
-                    ) or tg.tag like '%escalated_to_l3_hrx'
-                    then 1
-                else 0
-            end
-        ) as tag_cx_escalated_to_ex,
-        sum(
-            case
-                when
-                    (tg.tag in (
-                        'escalate_to_kyc',
-                        'escalate_to_emp_exp',
-                        'sent_to_exp',
-                        'escalated_to_employee_exp',
-                        'escalate_to_employee_experience_l1',
-                        'escalate_to_sales',
-                        'escalate_to_csm',
-                        'sent_to_csm',
-                        'escalated_to_payroll',
-                        'escalated_to_techops',
-                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
-                        'pop_request_dlocal',
-                        'escalated_to_mobility',
-                        'escalated_to_fintech',
-                        'l2_slack_consult',
-                        'l2_escalated_to_payroll',
-                        'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx'
-                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
-                    then 1
-                else 0
-            end
-        ) as tag_cx_escalated_to_external_teams,
-        sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
-        sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
-        sum(case when tg.tag in ('escalated_to_payroll', 'l2_escalated_to_payroll') or tg.tag like '%escalated_to_l3_payroll' then 1 else 0 end)
-            as tag_cx_escalated_to_payroll,
-        sum(case when tg.tag = 'escalated_to_techops' then 1 else 0 end) as tag_cx_escalated_to_techops,
-        sum(case when tg.tag like 'jira_%' then 1 else 0 end) as tag_cx_escalated_to_jira,
-        sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
-        sum(case when tg.tag in ('escalated_to_mobility', 'l2_escalated_to_mobility') or tg.tag like '%escalated_to_l3_mobility' then 1 else 0 end)
-            as tag_cx_escalated_to_mobility,
-        sum(case when tg.tag = 'l2_slack_consult' then 1 else 0 end) as tag_cx_escalated_to_slack_consult,
-        sum(case
-            when
-                tg.tag like 'l2_escalated_to%'
-                then 1
-            else 0
-        end) as tag_l2_escalated_to,
-        sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
-        sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
-        sum(case when tg.tag like 'client_pod_%' or tg.tag like 'client_phone_support_ticket%' then 1 else 0 end) as tag_client_pod,
-        sum(case when tg.tag like 'cx_core_team%' then 1 else 0 end) as tag_core_pod,
-        sum(case when tg.tag like 'cx_country_team%' then 1 else 0 end) as tag_country_pod,
-        sum(case when tg.tag like 'reviews_ticket' then 1 else 0 end) as tag_reviews_pod,
-        sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
-        sum(case when tg.tag = 'reopened_by_jira_update' then 1 else 0 end) as tag_reopened_by_jira_update,
-        sum(case when tg.tag = 'poa_verification' then 1 else 0 end) as tag_poa,
-        sum(case when tg.tag = 'deel_advance' then 1 else 0 end) as tag_advance,
-        sum(case when tg.tag = 'quote_requested' then 1 else 0 end) as tag_eor_quote,
-        sum(case when tg.tag = 'amendment_requested' then 1 else 0 end) as tag_eor_amendment,
-        sum(case when tg.tag in ('quote_requested', 'amendment_requested') then 1 else 0 end) as tag_eor_quote_and_amendment,
-        sum(case when tg.tag in ('account__log_in__2fa_reset') then 1 else 0 end) as tags_to_exclude_for_cx,
-        sum(case when tg.tag in ('other__user_is_non-responsive_from_the_initial_message') then 1 else 0 end) as tags_non_responsive,
-        sum(case when tg.tag in ('escalated_from_support') then 1 else 0 end) as tags_escalated_from_support,
-        sum(case when tg.tag in ('deescalate_to_support', 'l1_incorrect_level_raise') then 1 else 0 end) as tags_deescalate_to_support,
-        sum(case when tg.tag in ('tier_1') then 1 else 0 end) as tags_tier_1,
-        sum(case when tg.tag in ('tier_2') then 1 else 0 end) as tags_tier_2,
-        sum(case when tg.tag in ('strategic') then 1 else 0 end) as tags_strategic,
-        sum(case when tg.tag in ('admin_vip') then 1 else 0 end) as tags_admin_vip,
-        sum(case when tg.tag in ('admin_reduced_trust') then 1 else 0 end) as tags_admin_reduced_trust,
-        sum(case when tg.tag in ('client_profiletype') then 1 else 0 end) as tags_client_profiletype,
-        sum(case when tg.tag in ('employee_profiletype') then 1 else 0 end) as tags_employee_profiletype,
-        sum(case when tg.tag in ('contractor_profiletype') then 1 else 0 end) as tags_contractor_profiletype,
-        sum(case when tg.tag in ('fastlane_approved') then 1 else 0 end) as tags_fastlane_approved,
-        sum(case when tg.tag in ('fastlane_declined') then 1 else 0 end) as tags_fastlane_declined,
-        sum(case when tg.tag in ('l2_misescalated', 'l2_marked_incorrect_level_raise') then 1 else 0 end) as tags_l2_misescalated,
-        sum(case when tg.tag in ('l2_confirmed') then 1 else 0 end) as tags_l2_confirmed,
-        sum(case when tg.tag in ('client_churn_risk') then 1 else 0 end) as tags_client_churn_risk,
-        sum(case when tg.tag in ('csm_to_call_client', 'request_to_call_client') then 1 else 0 end)
-            as tags_csm_to_call_client_or_request_to_call_client,
-        sum(case when tg.tag in ('upset_client') then 1 else 0 end) as tags_upset_client,
-        sum(case when tg.tag in ('reviews_no_response_from_user') then 1 else 0 end) as tags_reviews_no_response_from_user,
-        sum(case when tg.tag in ('dsat_no_involvement') then 1 else 0 end) as tags_dsat_no_involvement,
-        sum(case when tg.tag in ('dsat_remediation') then 1 else 0 end) as tags_dsat_remediation,
-        sum(case when tg.tag in ('phone_support_ticket') then 1 else 0 end) as tags_phone_support_ticket,
-        sum(case when tg.tag like '%_l2_support' and tg.tag != 'escalated_to_l2_support' then 1 else 0 end) as tags_country_l2_escalated,
-        sum(case when tg.tag like 'escalated_to_l2_support' then 1 else 0 end) as tags_l1_escalated_to_l2_support,
-        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__unclear_request' then 1 else 0 end)
-            as tags_coaching_escalation_unclear_request,
-        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__lack_of_investigation' then 1 else 0 end)
-            as tags_coaching_escalation_lack_of_investigation,
-        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__information_available_-_no_escalation_needed' then 1 else 0 end)
-            as tags_coaching_escalation_information_available,
-        sum(case when tg.tag = 'escalation_requests__necessary_escalation__information_available_-_incorrect_l2' then 1 else 0 end)
-            as tags_coaching_escalation_incorrect_l2,
-        sum(case when tg.tag = 'assistance_requests__unnecessary_assistance__unclear_request' then 1 else 0 end)
-            as tags_coaching_assistance_unclear_request,
-        sum(case when tg.tag = 'assistance_requests__unnecessary_assistance__lack_of_investigation' then 1 else 0 end)
-            as tags_coaching_assistance_lack_of_investigation,
-        sum(case when tg.tag = 'assistance_requests__unnecessary_assistance__information_available' then 1 else 0 end)
-            as tags_coaching_assistance_information_available,
-        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__spekit_-_missing/unclear_info' then 1 else 0 end)
-            as tags_enablement_escalation_spekit_missing_unclear_info,
-        sum(case when tg.tag = 'escalation_requests__necessary_escalation__l2_process_not_documented' then 1 else 0 end)
-            as tags_enablement_escalation_l2_process_not_documented,
-        sum(case when tg.tag = 'escalation_requests__necessary_escalation__ckb_-_unclear/missing_information' then 1 else 0 end)
-            as tags_enablement_escalation_ckb_missing_unclear_info,
-        sum(case when tg.tag = 'assistance_requests__necessary_assistance__spekit_-_missing/unclear_info' then 1 else 0 end)
-            as tags_enablement_assistance_spekit_missing_unclear_info,
-        sum(case when tg.tag = 'assistance_requests__necessary_assistance__ckb_-_missing/unclear_info' then 1 else 0 end)
-            as tags_enablement_assistance_cbk_missing_unclear_info,
-        sum(case when tg.tag = 'assistance_requests__necessary_assistance__no_defined_process' then 1 else 0 end)
-            as tags_enablement_assistance_no_defined,
-        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__opendeel_-_missing/unclear_info' then 1 else 0 end)
-            as tags_enablement_escalation_opendeel,
-        sum(case when tg.tag = 'assistance_requests__necessary_assistance__opendeel_-_missing/unclear_info' then 1 else 0 end)
-            as tags_enablement_assistance_opendeel,
-        sum(case when tg.tag in ('deescalate_to_support_incorrect_country', 'l1_incorrect_level_raise_incorrect_country') then 1 else 0 end)
-            as tags_incorrect_level_raise_country,
-        sum(
-            case when tg.tag in ('deescalate_to_support_incorrect_missing_info', 'l1_incorrect_level_raise_incorrect_missing_info') then 1 else 0 end
-        ) as tags_incorrect_level_raise_missing_info,
-        sum(case when tg.tag in ('deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2') then 1 else 0 end)
-            as tags_incorrect_level_raise_incorrect_l2,
-        sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end)
-            as tags_incorrect_level_raise_info_available,
-        sum(case when tg.tag in ('l1_incorrect_level_raise_master_ticket') then 1 else 0 end) as tags_incorrect_level_raise_master_ticket,
-        sum(case when tg.tag in ('l1_incorrect_level_raise_different_team_jira') then 1 else 0 end) as tags_incorrect_level_different_team_jira,
-        sum(case when tg.tag in ('frt_is_breached', 'notify_control_1') then 1 else 0 end) as tags_frt_is_breached,
-        min(iff(tg.tag like 'organization_id_%', right(tg.tag, charindex('_', reverse(tg.tag)) - 1), null)) as ticket_linked_organization_id,
-        sum(case when tg.tag = 'escalated_to_phone_support' then 1 else 0 end) as tags_escalated_to_phone_support,
-        sum(case when tg.tag = '2fa-call-back' then 1 else 0 end) as tags_2fa_call_back,
-        sum(case when tg.tag = 'enterprise' then 1 else 0 end) as tags_enterprise,
-        sum(
-            case
-                when
-                    tg.tag in (
-                        'alicia_auto_closed',
-                        'ex_email_auto_closed',
-                        'email_auto_closed',
-                        'closed_thread_auto_closed',
-                        'non-monitored_notification',
-                        'gabriella_auto_closed'
-                    )
-                    then 1
-                else 0
-            end
-        ) as tags_auto_closed,
-        sum(case when tg.tag = 'smb_-_pooled_scale' then 1 else 0 end) as tags_smb_pooled_scale,
-        sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
-        sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb,
-        sum(case when tg.tag = 'l1_voice_mail' then 1 else 0 end) as tags_l1_voice_mail,
-        sum(case when tg.tag = 'scheduled_call' then 1 else 0 end) as tags_scheduled_call,
-        sum(case when tg.tag like 'cx_transfer_to_%' or tg.tag like 'cx_phone_transfer_to_%' then 1 else 0 end) as tags_cx_transfer_to_another_pod,
-        sum(case when tg.tag = 'sunshine_error1201' then 1 else 0 end) as tags_sunshine_error1201,
-        sum(case when tg.tag = 'fintech_rfi' then 1 else 0 end) as tags_fintech_rfi,
-        sum(case when tg.tag = 'tax_advice_marketplace' then 1 else 0 end) as tags_tax_advice_marketplace,
-        sum(case when tg.tag = 'outbound_ticket' then 1 else 0 end) as tags_outbound_ticket,
-        sum(case when tg.tag = 'auto_comms_termination_client' then 1 else 0 end) as tags_auto_comms_termination_client,
-        sum(case when tg.tag = 'employee_onboarding' then 1 else 0 end) as tags_employee_onboarding,
-        sum(case when tg.tag = 'eor_onboarding_2.0' then 1 else 0 end) as tags_eor_onboarding_2,
-        sum(case when tg.tag = 'inbound_mobility' then 1 else 0 end) as tags_inbound_mobility,
-        sum(case when tg.tag = 'outbound_mobility' then 1 else 0 end) as tags_outbound_mobility,
-        sum(case when tg.tag = 'pay-in_notifications' then 1 else 0 end) as tags_pay_in_notifications,
-        sum(case when tg.tag = 'pay_in_overdue_invoices' then 1 else 0 end) as tags_pay_in_overdue_invoices,
-        sum(case when tg.tag = 'document_dropoff' then 1 else 0 end) as tags_document_dropoff,
-        sum(case when tg.tag = 'multi_country_l1_ticket' then 1 else 0 end) as tags_multi_country_l1_ticket,
-        sum(case when tg.tag = 'ai-sentiment' then 1 else 0 end) as tags_ai_sentiment,
-        sum(case when tg.tag = 'negative_sentiment' then 1 else 0 end) as tags_negative_sentiment,
-        sum(case when tg.tag = 'cx_open_deel_material' then 1 else 0 end) as tags_cx_open_deel_material
-
-    from
-        zd_tickets_tag as tg
-    group by 1
-),
-
 all_tags_aggregated as (
     select
         tg.ticket_id,
         listagg(distinct tg.tag, ', ') within group (order by tg.tag) as all_tags_aggregated
     from
-        zd_tickets_tag as tg
+        {{ ref('stg_zendesk_support_deel__tickets_tag') }} as tg
     group by 1
 ),
 
-tags_inserted_at as (
+mapped_tagged_events as (
     select
-        tg.ticket_id,
-        min(case when tg.tag in ('escalated_to_payroll') then tg.updated end) as tag_cx_handoff_to_payroll_at,
-        min(case when tg.tag in ('escalate_to_kyc') then tg.updated end) as tag_cx_handoff_to_fincrime_at,
-        min(case when tg.tag in ('escalated_to_fintech') then tg.updated end) as tag_cx_handoff_to_fintech_at,
-        min(case when tg.tag in ('escalated_to_mobility') then tg.updated end) as tag_cx_handoff_to_mobility_at,
-        min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then tg.updated end)
-            as tag_cx_handoff_to_ex_at,
-        min(
-            case
-                when
-                    tg.tag in (
-                        'escalate_to_emp_exp',
-                        'escalated_to_employee_exp',
-                        'escalate_to_employee_experience_l1',
-                        'escalated_to_payroll',
-                        'escalate_to_kyc',
-                        'escalated_to_fintech',
-                        'escalated_to_mobility'
-                    )
-                    then tg.updated
-            end
-        ) as tag_last_handoff_at,
-        min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
-        min(case when tg.tag like ('jira_%') then tg.updated end) as tag_jira_escalated_at,
-        min(case when tg.tag in ('l2_slack_consult') then tg.updated end) as tag_slack_consult_escalated_at,
-        min(case when tg.tag in ('escalated_to_l2_support') then tg.updated end) as tag_l1_escalated_to_l2_support_at,
-        max(
-            case
-                when
-                    tg.tag in (
-                        'escalate_to_kyc',
-                        'escalate_to_emp_exp',
-                        'sent_to_exp',
-                        'escalated_to_employee_exp',
-                        'escalate_to_employee_experience_l1',
-                        'escalate_to_sales',
-                        'escalate_to_csm',
-                        'sent_to_csm',
-                        'escalated_to_payroll',
-                        'escalated_to_techops',
-                        'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
-                        'pop_request_dlocal',
-                        'escalated_to_mobility',
-                        'escalated_to_fintech',
-                        'l2_slack_consult',
-                        'l2_escalated_to_payroll',
-                        'l2_escalated_to_mobility',
-                        'l2_escalated_to_hrx'
-                    ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%'
-                    then tg.updated
-            end
-        ) as max_escalated_at,
-        min(case when tg.tag in ('support_handoff_breach') then tg.updated end) as tag_handoff_breach_at,
-        min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
-        min(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
-        min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at,
-        min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at,
-        min(case when tg.tag in ('platform_project') then tg.updated end) as tag_platform_project_at,
-        min(case when tg.tag in ('assigned_to_isaac') then tg.updated end) as tag_assigned_to_isaac_at,
-        min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at,
-        min(case when tg.tag in ('dsat_no_involvement') then tg.updated end) as tag_dsat_no_involvement_at,
-        min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at,
-        min(case when tg.tag in ('deescalate_to_support', 'l1_incorrect_level_raise') then tg.updated end) as tag_l1_incorrect_level_raise_at,
-        min(case when tg.tag = 'escalated_to_phone_support' then tg.updated end) as tag_escalated_to_phone_support_at,
-        min(case when tg.tag = 'l1_zd_incident' then tg.updated end) as tag_l1_incident_at,
-        min(case when tg.tag = 'l1_zd_incident_reviewed' then tg.updated end) as tag_l1_incident_reviewed_at,
-        min(case when tg.tag in ('agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5') then tg.updated end)
-            as tag_agent_csat_at
-
+        {{ dbt_utils.star(from=ref('base__int_zendesk_support_deel__tags_events')) }}
     from
-        zd_tickets_tag_history as tg
-    where
-        (tg.tag in (
-            'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
-            'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'l2_slack_consult', 'escalated_to_techops',
-            'jira_escalated', 'jira_created',
-            'escalated_to_mobility', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx',
-            'support_internal_sla_breach',
-            'escalated_to_l2_support',
-            'support_external_sla_breach',
-            'support_extended_sla_breach',
-            'support_handoff_breach',
-            'l2_confirmed',
-            'platform_project',
-            'deescalate_to_support',
-            'l1_incorrect_level_raise',
-            'assigned_to_isaac',
-            'assigned_to_layla',
-            'sent_to_exp',
-            'escalate_to_sales',
-            'escalate_to_csm',
-            'sent_to_csm',
-            'escalated_from_support',
-            'dsat_no_involvement',
-            'dsat_remediation',
-            'escalated_to_phone_support',
-            'l1_zd_incident',
-            'l1_zd_incident_reviewed',
-            'escalated_to_fintech',
-            'agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5'
-
-        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
-        and tg.is_tagged = true
-        and tg.user_id not in (387334646758, 9673283190289)
-    group by 1
-),
-
-first_escalated_at as (
-    select
-        tg.ticket_id,
-        min(tg.updated) as first_escalated_at
-    from
-        zd_tickets_tag_history as tg
-    where
-        (tg.tag in (
-            'escalate_to_kyc',
-            'escalate_to_emp_exp',
-            'sent_to_exp',
-            'escalated_to_employee_exp',
-            'escalate_to_employee_experience_l1',
-            'escalate_to_sales',
-            'escalate_to_csm',
-            'sent_to_csm',
-            'escalated_to_payroll',
-            'escalated_to_techops',
-            'jira_escalated', 'jira_created', 'jira_solved', 'jira_assignee_updated',
-            'pop_request_dlocal',
-            'escalated_to_mobility',
-            'escalated_to_fintech',
-            'l2_slack_consult',
-            'l2_escalated_to_payroll',
-            'l2_escalated_to_mobility',
-            'l2_escalated_to_hrx'
-        ) or tg.tag like 'l1_escalated_to_%' or tg.tag like 'l2_escalated_to_%')
-        and tg.is_tagged = true
-    group by 1
+        {{ ref('base__int_zendesk_support_deel__tags_events') }}
 ),
 
 first_ever_group as (
@@ -561,14 +196,15 @@ first_ever_solver as (
 first_solved_after_escalated_to_l2_support as (
     select
         tg.ticket_id,
-        tg.tag_l1_escalated_to_l2_support_at,
-        min(case when tfh.updated >= tg.tag_l1_escalated_to_l2_support_at then tfh.updated end) as first_solved_after_escalated_to_l2_support_at
+        tg.is_tagged__escalated_to_l2_support_min_at,
+        min(case when tfh.updated >= tg.is_tagged__escalated_to_l2_support_min_at then tfh.updated end)
+            as first_solved_after_escalated_to_l2_support_at
 
-    from tags_inserted_at as tg
+    from mapped_tagged_events as tg
         left join {{ ref('stg_zendesk_support_deel__tickets_field_history') }} as tfh
             on tg.ticket_id = tfh.ticket_id
     where
-        tg.tag_l1_escalated_to_l2_support_at is not null
+        tg.is_tagged__escalated_to_l2_support_min_at is not null
         and tfh.field_name = 'status' and tfh.value = 'solved'
     group by 1, 2
 )
@@ -604,8 +240,8 @@ select
     t.url,
     case
         when t.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
-        when t.via_channel in ('email', 'api', 'web', 'system') and tg.tags_phone_support_ticket = 0 then 'email'
-        when t.via_channel = 'api' and tg.tags_phone_support_ticket = 1 then 'voice'
+        when t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null then 'email'
+        when t.via_channel = 'api' and tg.is_tagged_escalated_to_phone_support = 1 then 'voice'
         else t.via_channel
     end as via_channel,
     case
@@ -724,172 +360,165 @@ select
 
     --Tickets tagging for different flows
     tags.all_tags_aggregated,
-    tg.tag_norah as is_norah,
-    tg.tag_norah_spam as is_norah_spam,
-    tg.tag_csm_email as is_csm_email,
-    tg.tag_halp as is_slack_norah,
-    tg.tag_cx_escalated as is_cx_escalated,
-    tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
-    tg.tag_cx_escalated_to_fintech as is_cx_escalated_to_fintech,
-    tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
-    tg.tag_cx_escalated_to_external_teams as is_cx_escalated_to_external_teams,
-    tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
-    tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
-    tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
-    tg.tag_cx_escalated_to_techops as is_cx_escalated_to_techops,
-    tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
-    tg.tag_cx_escalated_to_dlocal as is_cx_escalated_to_dlocal,
-    tg.tag_cx_escalated_to_mobility as is_cx_escalated_to_mobility,
-    tg.tag_isaac as is_isaac,
-    tg.tag_layla as is_layla,
-    tg.tag_client_pod as is_client_pod,
-    tg.tag_core_pod as is_core_pod,
-    tg.tag_country_pod as is_country_pod,
-    tg.tag_reviews_pod as is_reviews_pod,
-    tg.tag_long_hold_exit as is_long_hold_exit,
-    tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
-    tg.tags_client_churn_risk as has_tag_client_churn_risk,
-    tg.tags_csm_to_call_client_or_request_to_call_client as has_tag_csm_to_call_client_or_request_to_call_client,
-    tg.tags_upset_client as has_tag_upset_client,
-    tg.tags_reviews_no_response_from_user as has_tag_reviews_no_response_from_user,
-    tg.tags_dsat_no_involvement as has_tag_dsat_no_involvement,
-    tg.tags_dsat_remediation as has_tag_dsat_remediation,
-    tg.tags_phone_support_ticket as has_tag_phone_support_ticket,
-    tg.tags_country_l2_escalated as has_tag_country_l2_escalated,
-    tg.tags_l1_escalated_to_l2_support as has_tag_l1_escalated_to_l2_support,
-    tg.tag_poa,
-    tg.tag_advance,
-    tg.tag_eor_quote,
-    tg.tag_eor_amendment,
-    tg.tag_eor_quote_and_amendment,
-    tg.tags_to_exclude_for_cx,
-    tg.tags_non_responsive,
-    tg.tags_escalated_from_support,
-    tg.tags_deescalate_to_support,
-    tg.tags_tier_1,
-    tg.tags_tier_2,
-    tg.tags_strategic,
-    tg.tags_admin_vip,
-    tg.tags_admin_reduced_trust,
-    tg.tags_client_profiletype,
-    tg.tags_employee_profiletype,
-    tg.tags_contractor_profiletype,
+    tg.is_tagged_norah_pod as is_norah,
+    tg.is_tagged_norah_spam as is_norah_spam,
+    tg.is_tagged_csm_email as is_csm_email,
+    tg.is_tagged_halp as is_slack_norah,
+    tg.is_tagged_cx_escalated_to_external_teams as is_cx_escalated,
+    tg.is_tagged_escalated_to__fincrime as is_cx_escalated_to_fincrime,
+    tg.is_tagged_escalated_to__fintech as is_cx_escalated_to_fintech,
+    tg.is_tagged_escalated_to__hrx as is_cx_escalated_to_ex,
+    tg.is_tagged_cx_escalated_to_external_teams as is_cx_escalated_to_external_teams,
+    tg.is_tagged_escalated_to__sales as is_cx_escalated_to_sales,
+    tg.is_tagged_escalated_to__csm as is_cx_escalated_to_csm,
+    tg.is_tagged_escalated_to__payroll as is_cx_escalated_to_payroll,
+    tg.is_tagged_escalated_to__techops as is_cx_escalated_to_techops,
+    tg.is_tagged_escalated_to__jira as is_cx_escalated_to_jira,
+    tg.is_tagged_escalated_to__dlocal as is_cx_escalated_to_dlocal,
+    tg.is_tagged_escalated_to__mobility as is_cx_escalated_to_mobility,
+    tg.is_tagged_isaac_pod as is_isaac,
+    tg.is_tagged_layla_pod as is_layla,
+    tg.is_tagged_client_pod as is_client_pod,
+    tg.is_tagged_core_pod as is_core_pod,
+    tg.is_tagged_country_pod as is_country_pod,
+    tg.is_tagged_reviews_pod as is_reviews_pod,
+    tg.is_tagged_long_hold_exit as is_long_hold_exit,
+    tg.is_tagged_reopened_by_jira_update as is_reopened_by_jira_update,
+    tg.is_tagged_client_churn_risk as has_tag_client_churn_risk,
+    tg.is_tagged_csm_to_call_client_or_request_to_call_client as has_tag_csm_to_call_client_or_request_to_call_client,
+    tg.is_tagged_upset_client as has_tag_upset_client,
+    tg.is_tagged_reviews_no_response_from_user as has_tag_reviews_no_response_from_user,
+    tg.is_tagged_dsat_no_involvement as has_tag_dsat_no_involvement,
+    tg.is_tagged_dsat_remediation as has_tag_dsat_remediation,
+    tg.is_tagged_phone_support_ticket as has_tag_phone_support_ticket,
+    tg.is_escalated_to_l2_support_escalated as has_tag_country_l2_escalated,
+    tg.is_escalated_to_l2_support_escalated as has_tag_l1_escalated_to_l2_support,
+    tg.is_tagged_poa_verification as tag_poa,
+    tg.is_tagged_deel_advance as tag_advance,
+    tg.is_tagged__eor_quote_requested as tag_eor_quote,
+    tg.is_tagged__eor_ammendment_requested as tag_eor_amendment,
+    tg.is_eor_quote_or_ammendment as tag_eor_quote_and_amendment,
+    tg.is_tagged_to_be_excluded_for_cx as tags_to_exclude_for_cx,
+    tg.is_tagged_non_responsive as tags_non_responsive,
+    tg.is_tagged_escalated_from_support as tags_escalated_from_support,
+    tg.is_tagged_deescalated_to_support as tags_deescalate_to_support,
+    tg.is_tagged_tier_1 as tags_tier_1,
+    tg.is_tagged_tier_2 as tags_tier_2,
+    tg.is_tagged_strategic as tags_strategic,
+    tg.is_tagged_admin_vip as tags_admin_vip,
+    tg.is_tagged_admin_reduced_trust as tags_admin_reduced_trust,
+    tg.is_tagged_client_profile_type as tags_client_profiletype,
+    tg.is_tagged_employee_profile_type as tags_employee_profiletype,
+    tg.is_tagged_contractor_profile_type as tags_contractor_profiletype,
 
     case
         when
-            tg.tag_isaac = 1
-            and tg.tags_client_profiletype = 1
-            and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            tg.is_tagged_isaac_pod = true
+            and tg.is_tagged_contractor_profile_type = true
+            and (
+                tg.is_tagged_tier_1 = true
+                or tg.is_tagged_tier_2 = true
+                or tg.is_tagged_strategic = true
+                or tg.is_tagged_admin_vip = true
+                or tg.is_tagged_admin_reduced_trust = true
+            )
             then 'Payments PC1'
         when
-            tg.tag_layla = 1
-            and tg.tags_client_profiletype = 1
-            and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            tg.is_tagged_layla_pod = true
+            and tg.is_tagged_client_profile_type = true
+            and (
+                tg.is_tagged_tier_1 = true
+                or tg.is_tagged_tier_2 = true
+                or tg.is_tagged_strategic = true
+                or tg.is_tagged_admin_vip = true
+                or tg.is_tagged_admin_reduced_trust = true
+            )
             then 'People PC1'
         when
-            tg.tag_isaac = 0
-            and tg.tag_layla = 0
-            and tg.tags_client_profiletype = 1
-            and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            tg.is_tagged_isaac_pod is null
+            and tg.is_tagged_layla_pod is null
+            and tg.is_tagged_client_profile_type = true
+            and (
+                tg.is_tagged_tier_1 = true
+                or tg.is_tagged_tier_2 = true
+                or tg.is_tagged_strategic = true
+                or tg.is_tagged_admin_vip = true
+                or tg.is_tagged_admin_reduced_trust = true
+            )
             then 'Platform PC1'
         when
-            tg.tag_isaac = 1
-            and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1)
-            and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            tg.is_tagged_isaac_pod = true
+            and (tg.is_tagged_employee_profile_type = true or tg.is_tagged_contractor_profile_type = true)
+            and (
+                tg.is_tagged_tier_1 = true
+                or tg.is_tagged_tier_2 = true
+                or tg.is_tagged_strategic = true
+                or tg.is_tagged_admin_vip = true
+                or tg.is_tagged_admin_reduced_trust = true
+            )
             then 'Payments PC2'
         when
-            tg.tag_layla = 1
-            and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1)
-            and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            tg.is_tagged_layla_pod = true
+            and (tg.is_tagged_employee_profile_type = true or tg.is_tagged_contractor_profile_type = true)
+            and (
+                tg.is_tagged_tier_1 = true
+                or tg.is_tagged_tier_2 = true
+                or tg.is_tagged_strategic = true
+                or tg.is_tagged_admin_vip = true
+                or tg.is_tagged_admin_reduced_trust = true
+            )
             then 'People PC2'
         when
-            tg.tag_isaac = 0
-            and tg.tag_layla = 0
-            and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1)
-            and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            tg.is_tagged_isaac_pod is null
+            and tg.is_tagged_layla_pod is null
+            and (tg.is_tagged_employee_profile_type = true or tg.is_tagged_contractor_profile_type = true)
+            and (
+                tg.is_tagged_tier_1 = true
+                or tg.is_tagged_tier_2 = true
+                or tg.is_tagged_strategic = true
+                or tg.is_tagged_admin_vip = true
+                or tg.is_tagged_admin_reduced_trust = true
+            )
             then 'Platform PC2'
         when
-            tg.tag_isaac = 1
-            and tg.tags_tier_1 = 0
-            and tg.tags_tier_2 = 0
-            and tg.tags_strategic = 0
-            and tg.tags_admin_vip = 0
-            and tg.tags_admin_reduced_trust = 0
+            tg.is_tagged_isaac_pod = true
+            and tg.is_tagged_tier_1 is null
+            and tg.is_tagged_tier_2 is null
+            and tg.is_tagged_strategic is null
+            and tg.is_tagged_admin_vip is null
+            and tg.is_tagged_admin_reduced_trust is null
             then 'Payments PC3'
         when
-            tg.tag_layla = 1
-            and tg.tags_tier_1 = 0
-            and tg.tags_tier_2 = 0
-            and tg.tags_strategic = 0
-            and tg.tags_admin_vip = 0
-            and tg.tags_admin_reduced_trust = 0
+            tg.is_tagged_layla_pod = true
+            and tg.is_tagged_tier_1 is null
+            and tg.is_tagged_tier_2 is null
+            and tg.is_tagged_strategic is null
+            and tg.is_tagged_admin_vip is null
+            and tg.is_tagged_admin_reduced_trust is null
             then 'People PC3'
         when
-            tg.tag_isaac = 0
-            and tg.tag_layla = 0
-            and tg.tags_tier_1 = 0
-            and tg.tags_tier_2 = 0
-            and tg.tags_strategic = 0
-            and tg.tags_admin_vip = 0
-            and tg.tags_admin_reduced_trust = 0
+            tg.is_tagged_isaac_pod is null
+            and tg.is_tagged_layla_pod is null
+            and tg.is_tagged_tier_1 is null
+            and tg.is_tagged_tier_2 is null
+            and tg.is_tagged_strategic is null
+            and tg.is_tagged_admin_vip is null
+            and tg.is_tagged_admin_reduced_trust is null
             then 'Platform PC3'
     end as pod_priority_case,
-    tg.tags_fastlane_approved as is_fastlane_approved,
-    tg.tags_fastlane_declined as is_fastlane_declined,
-    tg.tags_l2_misescalated,
-    tg.tags_l2_confirmed,
-    tg.tags_frt_is_breached,
+    tg.is_tagged_fastlane_approved as is_fastlane_approved,
+    tg.is_tagged_fastlane_declined as is_fastlane_declined,
+    tg.is_tagged_l2_misescalated as tags_l2_misescalated,
+    tg.is_tagged_l2_confirmed as tags_l2_confirmed,
+    tg.is_tagged_frt_is_breached as tags_frt_is_breached,
     try_cast(tg.ticket_linked_organization_id as integer) as ticket_linked_organization_id,
-    tg.tags_escalated_to_phone_support,
-    tg.tags_2fa_call_back,
-    tg.tags_enterprise,
-    case
-        when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
-        when tg.tags_coaching_escalation_lack_of_investigation = 1 then 'Escalation - Lack of investigation'
-        when tg.tags_coaching_escalation_information_available = 1 then 'Escalation - Information available - no escalation needed'
-        when tg.tags_coaching_escalation_incorrect_l2 = 1 then 'Escalation - Information available - incorrect L2'
-        when tg.tags_coaching_assistance_unclear_request = 1 then 'Assistance - Unclear request'
-        when tg.tags_coaching_assistance_lack_of_investigation = 1 then 'Assistance -  Lack of investigation'
-        when tg.tags_coaching_assistance_information_available = 1 then 'Assistance - Information available'
-    end as ih_reason_coaching_opportunity,
-    case
-        when tg.tags_enablement_escalation_spekit_missing_unclear_info = 1 then 'Escalation  - Spekit - missing/unclear info'
-        when tg.tags_enablement_escalation_l2_process_not_documented = 1 then 'Escalation - L2 process not documented'
-        when tg.tags_enablement_escalation_ckb_missing_unclear_info = 1 then 'Escalation - CKB - unclear/missing info'
-        when tg.tags_enablement_assistance_spekit_missing_unclear_info = 1 then 'Assistance - Spekit - missing/unnecessary info'
-        when tg.tags_enablement_assistance_cbk_missing_unclear_info = 1 then 'Assistance - CKB - unclear/missing info'
-        when tg.tags_enablement_assistance_no_defined = 1 then 'Assistance - no defined process '
-        when tg.tags_enablement_escalation_opendeel = 1 then 'Escalation - OpenDeel - unclear/missing info'
-        when tg.tags_enablement_assistance_opendeel = 1 then 'Assistance - OpenDeel - unclear/missing info'
-    end as ih_reason_enablement_opportunity,
-    case
-        when tg.tags_incorrect_level_raise_country >= 1 then 'Country'
-        when tg.tags_incorrect_level_raise_missing_info >= 1 then 'Missing Info'
-        when tg.tags_incorrect_level_raise_incorrect_l2 >= 1 then 'Incorrect L2'
-        when tg.tags_incorrect_level_raise_info_available >= 1 then 'Info Available'
-        when tg.tags_incorrect_level_raise_master_ticket >= 1 then 'Not Linked to Master'
-        when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
-        when tg.tags_cx_open_deel_material >= 1 then 'Answer should be in OD'
-    end as incorrect_level_raise_reason,
-    case
-        when t.group_id = '5788425565329' then 'Credit Control Client Chasers'
-        when t.group_id = '1900001077433' and tg.tags_fintech_rfi >= 1 then 'RFIs'
-        when t.group_id = '19609455137297' then 'Mobility Sales Processes'
-        when t.group_id = '10029852602001' and tg.tags_tax_advice_marketplace >= 1 then 'Tax Advisor Requests'
-        when tg.tags_outbound_ticket >= 1 then 'Outbound'
-        when
-            req.email like '%people20%' or req.email like '%goglobalgeo%' or req.email like '%lemonde-apres%'
-            then 'Partner operation with (GoGlobal,LMA, captal)'
-        when req.email like '%Automation for Jira%' and leg.last_group_category_ever = 'CSM Scale' then 'Terminations - Scale'
-        when tia.tag_jira_escalated_at is not null and leg.last_group_category_ever = 'CSM Scale' then 'Scale - JIRA Escalations'
-        when tg.tags_auto_comms_termination_client >= 1 then 'Terminations'
-        when tg.tags_employee_onboarding >= 1 or tg.tags_eor_onboarding_2 >= 1 then 'Onboarding'
-        when tg.tags_inbound_mobility >= 1 or tg.tags_outbound_mobility >= 1 then 'On Going Visa Comms'
-        when tg.tags_pay_in_notifications >= 1 or tg.tags_pay_in_overdue_invoices >= 1 then 'Client Reconciliations'
-        when tg.tags_document_dropoff >= 1 then 'Document Dropoff'
-        when tg.tags_multi_country_l1_ticket >= 1 then 'Multi Country tickets'
-        when tg.tag_cx_escalated >= 1 then 'Support Escalations'
-    end as long_process_category,
+    tg.is_tagged_escalated_to_phone_support as tags_escalated_to_phone_support,
+    tg.is_tagged_2fa_call_back as tags_2fa_call_back,
+    tg.is_tagged_enterprise as tags_enterprise,
+    tg.ih_reason_coaching_opportunity,
+    tg.ih_reason_enablement_opportunity,
+    tg.incorrect_level_raise_reason,
+    tg.long_process as long_process_category,
     case
         when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
         when long_process_category = 'RFIs' then 'FinCrime Ops'
@@ -910,93 +539,97 @@ select
     iff(
         t.created_at <= '2024-01-15', -- check if the date is before january 15th
         case
-            when is_norah >= 1 and is_client_pod = 0 then 'norah'
-            when is_client_pod >= 1 then 'client'
-            when is_layla >= 1 and is_client_pod = 0 then 'country'
-            when is_country_pod >= 1 then 'country'
-            when is_isaac >= 1 then 'core'
-            when is_core_pod >= 1 then 'core'
-            when is_reviews_pod >= 1 then 'r&c'
+            when is_norah = true and is_client_pod is null then 'norah'
+            when is_client_pod = true then 'client'
+            when is_layla = true and is_client_pod is null then 'country'
+            when is_country_pod = true then 'country'
+            when is_isaac = true then 'core'
+            when is_core_pod = true then 'core'
+            when is_reviews_pod = true then 'r&c'
             else 'core'
         end,
         case
-            when is_norah >= 1 then 'norah'
-            when is_client_pod >= 1 then 'client'
-            when is_country_pod >= 1 then 'country'
-            when is_core_pod >= 1 then 'core'
-            when is_reviews_pod >= 1 then 'r&c'
+            when is_norah = true then 'norah'
+            when is_client_pod = true then 'client'
+            when is_country_pod = true then 'country'
+            when is_core_pod = true then 'core'
+            when is_reviews_pod = true then 'r&c'
             else 'core'
         end
     ) as tagged_pod,
-    iff(tg.tags_auto_closed >= 1, true, false) as has_autoclosed_tag,
-    iff(tg.tags_ai_sentiment >= 1, true, false) as has_ai_sentiment_tag,
-    iff(tg.tags_negative_sentiment >= 1, true, false) as has_negative_sentiment_tag,
-    iff(tg.tag_cx_escalated_to_slack_consult = 0 or tg.tag_cx_escalated_to_slack_consult is null or tg.tag_cx_escalated >= 1, false, true)
+    iff(tg.is_tagged_auto_closed = true, true, false) as has_autoclosed_tag,
+    iff(tg.is_tagged_ai_sentiment = true, true, false) as has_ai_sentiment_tag,
+    iff(tg.is_tagged_negative_sentiment = true, true, false) as has_negative_sentiment_tag,
+    iff(
+        tg.is_tagged_escalated_to_slack_consult is null
+        or tg.is_tagged_escalated_to_slack_consult is null
+        or tg.is_tagged_cx_escalated_to_external_teams = true,
+        false,
+        true
+    )
         as has_tag_l2_slack_consult,
     case
         when
-            tg.tags_auto_closed = 0
+            tg.is_tagged_auto_closed is null
             and inbound_or_outbound = 'inbound'
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever in ('L1 Support', 'L2 Support')
-            and tg.tag_cx_escalated = 0
+            and tg.is_tagged_cx_escalated_to_external_teams is null
             then 'L1'
         when
-            tg.tags_auto_closed = 0
+            tg.is_tagged_auto_closed is null
             and inbound_or_outbound = 'inbound'
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and leg.last_group_category_ever not in ('L1 Support', 'L2 Support')
-            and tg.tags_escalated_from_support >= 1
+            and tg.is_tagged_escalated_from_support = true
             then 'L2'
     end as ticket_absorbed_by,
     leg.last_group_category_ever,
-    iff(tg.tags_smb_pooled_scale >= 1, true, false) as has_smb_pooled_scale_tag,
-    iff(tg.tags_pooled_escale_tx_to_support >= 1, true, false) as has_pooled_scale_tx_to_support_tag,
-    iff(tg.tags_smb >= 1, true, false) as has_smb_tag,
-    iff(tg.tags_l1_voice_mail >= 1, true, false) as has_l1_voice_mail_tag,
-    iff(tg.tags_scheduled_call >= 1, true, false) as has_scheduled_call_tag,
-    iff(tg.tags_cx_transfer_to_another_pod >= 1, true, false) as has_cx_transfer_to_another_pod_tag,
-    tia.max_escalated_at, --This has all Escalations Stamps
-    tia.tag_ticket_claimed_at as claimed_at,
-    tia.tag_jira_escalated_at as jira_escalated_at,
-    tia.tag_slack_consult_escalated_at as slack_consult_escalated_at,
-    tia.tag_l1_escalated_to_l2_support_at as tag_l1_escalated_to_l2_support_at,
+    iff(tg.is_tagged_smb_pooled_scale = true, true, false) as has_smb_pooled_scale_tag,
+    iff(tg.is_tagged_pooled_scale_tx_to_support = true, true, false) as has_pooled_scale_tx_to_support_tag,
+    iff(tg.is_tagged_smb = true, true, false) as has_smb_tag,
+    iff(tg.is_tagged_l1_voice_email = true, true, false) as has_l1_voice_mail_tag,
+    iff(tg.is_tagged_scheduled_call = true, true, false) as has_scheduled_call_tag,
+    iff(tg.is_cx_transfered = true, true, false) as has_cx_transfer_to_another_pod_tag,
+    tg.is_tagged_cx_escalated_to_external_teams_max_at as max_escalated_at, --This has all Escalations Stamps
+    tg.is_tagged_claim_ticket_min_at as claimed_at,
+    tg.is_tagged_escalated_to__jira_min_at as jira_escalated_at,
+    tg.is_tagged_escalated_to_slack_consult_min_at as slack_consult_escalated_at,
+    tg.is_tagged__escalated_to_l2_support_min_at as tag_l1_escalated_to_l2_support_at,
     tia2.first_solved_after_escalated_to_l2_support_at,
-    tia.tag_last_handoff_at as last_handoff_at,   --- For SOP L2 only
-    tia.tag_cx_handoff_to_fintech_at as escalated_to_fintech_at,
-    case
-        when tia.tag_cx_handoff_to_payroll_at = tia.tag_last_handoff_at then 'Payroll'
-        when tia.tag_cx_handoff_to_fincrime_at = tia.tag_last_handoff_at then 'FinCrime'
-        when tia.tag_cx_handoff_to_ex_at = tia.tag_last_handoff_at then 'HRX'
-        when tia.tag_cx_handoff_to_fintech_at = tia.tag_last_handoff_at then 'Fintech'
-        when tia.tag_cx_handoff_to_mobility_at = tia.tag_last_handoff_at then 'Mobility'
-    end as handoff_destination,
-    tia.tag_handoff_breach_at,
-    tia.tag_internal_breach_at,
-    tia.tag_external_breach_at,
-    tia.tag_extended_breach_at,
-    tia.tag_l2_confirmed_at,
-    iff(tia.tag_handoff_breach_at is not null, true, false) as is_handoff_breached,
-    iff(tia.tag_internal_breach_at is not null, true, false) as is_internally_breached,
-    iff(tia.tag_external_breach_at is not null, true, false) as is_externally_breached,
-    iff(tia.tag_extended_breach_at is not null, true, false) as is_extendedly_breached,
-    iff(tia.tag_l2_confirmed_at is not null, true, false) as is_l2_handoff_confirmed,
-    iff(tia.tag_platform_project_at < coalesce(tia.tag_assigned_to_isaac_at, tia.tag_assigned_to_layla_at), true, false)
+    tg.is_tagged_cx_escalated_to_external_teams_max_at as last_handoff_at,   --- For SOP L2 only
+    tg.is_tagged_escalated_to__fintech_min_at as escalated_to_fintech_at,
+    tg.last_escalated_to as handoff_destination, ---dummy
+    tg.is_tagged_support_handoff_breached_min_at as tag_handoff_breach_at,
+    tg.is_tagged_support_internal_sla_breached_min_at as tag_internal_breach_at,
+    tg.is_tagged_support_external_sla_breached_min_at as tag_external_breach_at,
+    tg.is_tagged_support_extended_sla_breached_min_at as tag_extended_breach_at,
+    tg.is_tagged_l2_confirmed_min_at as tag_l2_confirmed_at,
+    iff(tg.is_tagged_support_handoff_breached_min_at is not null, true, false) as is_handoff_breached,
+    iff(tg.is_tagged_support_internal_sla_breached_min_at is not null, true, false) as is_internally_breached,
+    iff(tg.is_tagged_support_external_sla_breached_min_at is not null, true, false) as is_externally_breached,
+    iff(tg.is_tagged_support_extended_sla_breached_min_at is not null, true, false) as is_extendedly_breached,
+    iff(tg.is_tagged_l2_confirmed_min_at is not null, true, false) as is_l2_handoff_confirmed,
+    iff(tg.is_tagged_platform_project_min_at < coalesce(tg.is_tagged_isaac_pod_min_at, tg.is_tagged_layla_pod_min_at), true, false)
         as was_first_assigned_to_platform_and_internally_escalated,
     case
-        when tia.tag_platform_project_at < tia.tag_assigned_to_isaac_at and tia.tag_assigned_to_layla_at is null then 'isaac'
-        when tia.tag_platform_project_at < tia.tag_assigned_to_isaac_at and tia.tag_assigned_to_isaac_at > tia.tag_assigned_to_layla_at then 'isaac'
-        when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_isaac_at is null then 'layla'
-        when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_layla_at > tia.tag_assigned_to_isaac_at then 'layla'
+        when tg.is_tagged_platform_project_min_at < tg.is_tagged_isaac_pod_min_at and tg.is_tagged_layla_pod_min_at is null then 'isaac'
+        when
+            tg.is_tagged_platform_project_min_at < tg.is_tagged_isaac_pod_min_at and tg.is_tagged_isaac_pod_min_at > tg.is_tagged_layla_pod_min_at
+            then 'isaac'
+        when tg.is_tagged_platform_project_min_at < tg.is_tagged_layla_pod_min_at and tg.is_tagged_isaac_pod_min_at is null then 'layla'
+        when
+            tg.is_tagged_platform_project_min_at < tg.is_tagged_layla_pod_min_at and tg.is_tagged_layla_pod_min_at > tg.is_tagged_isaac_pod_min_at
+            then 'layla'
     end as platform_internally_escalated_to,
-    tia.tag_platform_project_at,
-    tia.tag_dsat_no_involvement_at,
-    tia.tag_dsat_remediation_at,
-    tia.tag_l1_incorrect_level_raise_at,
-    tia.tag_escalated_to_phone_support_at,
-    tia.tag_l1_incident_at,
-    tia.tag_l1_incident_reviewed_at,
-    tia.tag_agent_csat_at,
+    tg.is_tagged_platform_project_min_at as tag_platform_project_at,
+    tg.is_tagged_dsat_no_involvement_min_at as tag_dsat_no_involvement_at,
+    tg.is_tagged_dsat_remediation_min_at as tag_dsat_remediation_at,
+    tg.is_tagged_deescalated_to_support_min_at as tag_l1_incorrect_level_raise_at,
+    tg.is_tagged_escalated_to_phone_support_min_at as tag_escalated_to_phone_support_at,
+    tg.is_tagged__1_zd_incident_min_at as tag_l1_incident_at,
+    tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
+    tg.csat_score_min_at as tag_agent_csat_at,
 
     feg.first_group_ever,
     seg.second_group_ever,
@@ -1006,7 +639,7 @@ select
     ewh.hrx_form_sla_breached_explain_what_happened,
     wwb.hrx_form_why_was_sla_breached,
 
-    iff(tg.tag_cx_escalated_to_external_teams > 0, fet.first_escalated_at, null) as first_escalated_at,
+    iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at,
 
     pt.zd_profile_type,
     atg.admin_tag,
@@ -1044,14 +677,10 @@ from
         on t.ticket_id = sft.ticket_id
     left join sf_team_size as sfz
         on t.ticket_id = sfz.ticket_id
-    left join norah_spam_tagged_or_csm as tg
-        on t.ticket_id = tg.ticket_id
-    left join first_escalated_at as fet
-        on t.ticket_id = fet.ticket_id
     left join all_tags_aggregated as tags
         on t.ticket_id = tags.ticket_id
-    left join tags_inserted_at as tia
-        on t.ticket_id = tia.ticket_id
+    left join mapped_tagged_events as tg
+        on t.ticket_id = tg.ticket_id
     left join ticket_form as tf
         on t.ticket_form_id = tf.form_id
     left join first_ever_group as feg
@@ -1074,7 +703,7 @@ from
         on t.ticket_id = fef.ticket_id
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
-where tg.tags_sunshine_error1201 = 0 or tg.tags_sunshine_error1201 is null
+where tg.is_tagged_sunshine_error is null
 
 
 

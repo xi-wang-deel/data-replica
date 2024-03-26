@@ -515,7 +515,7 @@ select
     iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
-    iff(t.tags_deescalate_to_support = 1 or jid.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
+    iff(t.tags_deescalate_to_support = true or jid.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
     iff(t.status = 'hold' and jid.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
     iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false)
         as is_submitted_during_employee_onboarding,
@@ -526,7 +526,7 @@ select
     case
         when
             t.form_name = 'Support Internal requests'
-            and iff(ti.tags_deescalate_to_support = 1 or jid.was_incorrectly_escalated = 'true', true, false)
+            and iff(ti.tags_deescalate_to_support = true or jid.was_incorrectly_escalated = 'true', true, false)
             then true
     end as original_ticket_was_incorrectly_escalated,
     iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,

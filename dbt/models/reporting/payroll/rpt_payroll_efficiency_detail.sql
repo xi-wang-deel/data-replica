@@ -168,7 +168,7 @@ prm_tickets as (
         left join {{ ref('zendesk_support_deel__tickets_history_fact') }} as history
             on tickets.ticket_id = history.ticket_id
     where
-        tickets.tags_escalated_from_support = 1 --has_tags_escalated_from_support is Yes
+        tickets.tags_escalated_from_support = true --has_tags_escalated_from_support is Yes
         and groups.group_category = 'Payroll'
 ),
 

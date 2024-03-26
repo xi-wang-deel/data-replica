@@ -69,7 +69,7 @@ l1_root_tickets as (
         b2.group_category as l2_group_category,
         b2.number_of_cx_distinct_assignees as l2_number_of_cx_distinct_assignees,
         b2.number_of_cx_distinct_groups as l2_number_of_cx_distinct_groups,
-        iff(b2.has_tag_frt_is_breached > 0, true, false) as l2_has_tag_frt_is_breached,
+        iff(b2.has_tag_frt_is_breached = true, true, false) as l2_has_tag_frt_is_breached,
         b2.last_solved_at as l2_last_solved_at,
         b2.pending_status_duration_hours as l2_pending_status_duration_hours,
         b2.first_response_at as l2_first_response_at
