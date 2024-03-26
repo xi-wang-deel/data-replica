@@ -125,6 +125,10 @@ models:
         description: |
           {{ doc("fact_deel_ai_conversations__feedback_review_resolved_at") }}
 
+      - name: feedback_review_closed_at
+        description: |
+          {{ doc("fact_deel_ai_conversations__feedback_review_closed_at") }}
+
       - name: created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}

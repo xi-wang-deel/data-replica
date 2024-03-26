@@ -29,3 +29,7 @@ timestamp when feedback review is resolved
 {% docs fact_deel_ai_conversations__feedback_review_started_at %}
 timestamp when feedback review is started
 {% enddocs %}
+
+{% docs fact_deel_ai_conversations__feedback_review_closed_at %}
+timestamp when feedback review is closed
+{% enddocs %}
