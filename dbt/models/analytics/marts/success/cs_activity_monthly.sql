@@ -291,7 +291,8 @@ call_to_action_daily_agg as ( -- aggregate and define KPIs for organization call
         count(distinct iff(is_due_month = true, cta_id, null)) as cta_due,
         count(distinct iff(is_due_month = true and is_closed_non_overdue = true, cta_id, null)) as cta_due_closed_non_overdue,
         count(distinct iff(is_due_month = true and is_closed_overdue = true, cta_id, null)) as cta_due_closed_overdue,
-        count(distinct iff(is_due_month = true and is_open_non_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due_open_non_overdue,
+        count(distinct iff(is_due_month = true and is_open_non_overdue = true and is_month_last_day_or_now = true, cta_id, null))
+            as cta_due_open_non_overdue,
         count(distinct iff(is_due_month = true and is_open_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due_open_overdue,
         count(distinct iff(is_same_month_created_closed = true, cta_id, null)) as cta_created_closed_same_month,
         avg(days_to_close) as cta_avg_days_to_close
