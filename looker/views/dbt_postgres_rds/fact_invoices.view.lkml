@@ -851,9 +851,10 @@ view: fact_invoices {
   dimension: days_since_due_date {
     group_label: "»Credit Control"
     type: number
-    sql: case when ${payment_method_type} = 'pull' then datediff(day, coalesce(${paid_time}, current_timestamp()), coalesce(${first_child_due_time}, ${first_due_time}))
-              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, coalesce(${money_received_time}, current_timestamp()), coalesce(${first_child_due_time}, ${first_due_time}))
-              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, coalesce(${money_received_time}, current_timestamp()), ${due_date_time}) end;; #separate logic for NetX requested in DR-14509
+    sql: case when ${payment_method_type} = 'pull' then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${paid_time}, current_timestamp()))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${money_received_time}, current_timestamp()))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, coalesce(${money_received_time}, current_timestamp()), ${due_date_time})
+              else datediff(day, ${due_date_time}, coalesce(${money_received_time}, current_timestamp())) end;; #separate logic for NetX requested in DR-14509
     description: "Overdue limit for pending invoices"
   }
 
