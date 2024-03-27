@@ -1250,7 +1250,15 @@ models:
 
       - name: deel_fee_usd
         description: |
-          {{ doc("fintech_margin_refund_payin__deel_fee_usd") }}      
+          {{ doc("fintech_margin_refund_payin__deel_fee_usd") }}    
+
+      - name: fee
+        description: |
+          {{ doc("stg_deel_public__invoice__fee") }}   
+
+      - name: fee_usd
+        description: |
+          {{ doc("fintech_margin_refund_payin__fee_usd") }}              
 
       - name: fx_payin_spread
         description: |
