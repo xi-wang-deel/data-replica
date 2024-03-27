@@ -15,15 +15,15 @@ with task as (
 
 task_deletions as (
     select *
-    from {{ ref('stg_api__gainsight_task_api_data') }}
+    from {{ source('api', 'gainsight_task_api_data') }}
 ),
 
 final as (
     select t.*
     from task as t
         left join task_deletions as td
-            on t.gsid = td.task_id
-    where td.task_id is null -- filter out deletes from API data
+            on t.gsid = td.gsid
+    where td.gsid is null -- filter out deletes from API data
 )
 
 select *

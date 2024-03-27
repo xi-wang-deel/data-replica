@@ -53,3 +53,4 @@ sources:
       - name: gainsight_cta_api_data
       - name: gainsight_task_api_data
       - name: gainsight_successplan_api_data
+      - name: gainsight_activity_api_data

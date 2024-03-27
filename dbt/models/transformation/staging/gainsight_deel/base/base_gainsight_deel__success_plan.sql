@@ -15,15 +15,15 @@ with success_plan as (
 
 success_plan_deletions as (
     select *
-    from {{ ref('stg_api__gainsight_success_plan_api_data') }}
+    from {{ source('api', 'gainsight_successplan_api_data') }}
 ),
 
 final as (
     select sp.*
     from success_plan as sp
         left join success_plan_deletions as spd
-            on sp.gsid = spd.success_plan_id
-    where spd.success_plan_id is null -- filter out deletes from API data
+            on sp.gsid = spd.gsid
+    where spd.gsid is null -- filter out deletes from API data
 )
 
 select *
