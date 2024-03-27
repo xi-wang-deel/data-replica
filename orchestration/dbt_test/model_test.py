@@ -108,6 +108,12 @@ def prep_env() -> None:
     """Prep dbt env"""
     log.info("Prepping dbt environment")
 
+    env_cmd = """
+    #!/usr/bin/env bash
+    set -e
+    cd dbt; dbt parse;
+    """
+    exe_cmd("env.sh", env_cmd)
     # update_dbt_profile("./dbt/profiles.yml", DB_PREFIX) # done in github workflow
     set_db_env_variables(DB_PREFIX)
 
