@@ -13,7 +13,6 @@ Explore the fundamental concepts that shape our usage of dbt. Understand convent
 * `dbt Docs` and Lineage (how to use the UI)
 * Model Configuration and different parameters
 * How to use the dbt Command Line and Flags
-* Macros and Jinja
 
 ## [Project & Model Structure](documents/project_and_model_structure.md)
 Navigate through the structure of our dbt projects. Learn how we organize and manage our analytics codebase, ensuring clarity, collaboration, and maintainability in our data modeling efforts.
@@ -22,6 +21,9 @@ See the above link for information about:
 * Project structure and lineage
 * Details/recommendations about model types 
   * Staging, Intermediate, Marts, etc.
+* Snapshots
+* Seeds
+* Macros
 
 ## [SQL Formatting](documents/sql_formatting.md)
 Gain insights into the general principles and formatting standards adhered to in our dbt projects.
