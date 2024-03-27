@@ -277,12 +277,9 @@ sources:
       - name: g2n_report_items_variance_reasons
       - name: cost_centers
       - name: fee_balance_transactions
-<<<<<<< HEAD
-=======
       - name: g2n_report_items_variances
       - name: g2n_report_items_variance_explanations
 
 
 
 
->>>>>>> master
