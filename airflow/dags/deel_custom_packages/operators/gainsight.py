@@ -40,22 +40,6 @@ class GainsightApiOperator(BaseOperator):
             "accesskey": "",
             "x-gs-host": "GAINSIGHT",
         }
-        self.payload = {
-            "select": columns_list,
-            "pageSize": page_size,
-            "pageNumber": 1,
-            "where": {
-                "conditions": [
-                    {
-                        "fieldName": "ModifiedDate",
-                        "value": [date_from, date_to],
-                        "alias": "A",
-                        "operator": "BTW",
-                    }
-                ],
-                "expression": "A",
-            },
-        }
 
         self.activity_payload = {
             "filter": {
@@ -97,7 +81,6 @@ class GainsightApiOperator(BaseOperator):
             headers=self.headers,
             timeout=self.req_timeout,
         )
-
         return response
 
     def _get_activity_export(self, page: int) -> requests.Response:
@@ -164,6 +147,22 @@ class GainsightApiOperator(BaseOperator):
         Returns:
             Dictionary with headers and rows.
         """
+        self.payload = {
+            "select": self.columns_list,
+            "pageSize": self.page_size,
+            "pageNumber": 1,
+            "where": {
+                "conditions": [
+                    {
+                        "fieldName": "ModifiedDate",
+                        "value": [self.date_from, self.date_to],
+                        "alias": "A",
+                        "operator": "BTW",
+                    }
+                ],
+                "expression": "A",
+            },
+        }
         self.headers["accesskey"] = aws_secret("GAINSIGHT_API_KEY")
         last_page = False
         result_json: List[Dict[str, Any]] = []
