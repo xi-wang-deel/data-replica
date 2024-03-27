@@ -74,7 +74,7 @@ view: +fact_org_integration_lifecycle_events {
   measure: count_organization_retained_integration_activity {
     group_label: "lifecycle metrics"
     type: count_distinct
-    filters: [lifecycle_status: "retained"]
+    filters: [lifecycle_status: "retention"]
     description: "count unique organizations retained their integration activities"
     sql: ${organization_id};;
     drill_fields: [detail*]
@@ -101,7 +101,7 @@ view: +fact_org_integration_lifecycle_events {
   measure: count_organization_with_inactivity {
     group_label: "lifecycle metrics"
     type: count_distinct
-    filters: [lifecycle_status: "inactivity"]
+    filters: [lifecycle_status: "inactive"]
     description: "count unique organizations with inactive integrations"
     sql: ${organization_id};;
     drill_fields: [detail*]
