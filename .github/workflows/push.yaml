@@ -143,3 +143,13 @@ jobs:
         run: |
           cat airflow/dags/dbt/profiles.yml
           cat airflow/dags/dbt/dbt_project.yml
+
+      - name: notify slack
+        id: slack
+        uses: slackapi/slack-github-action@v1.25.0
+        if: ${{ failure() }}
+        env:
+          SLACK_BOT_TOKEN: ${{ env.DATA_PROD_DOPPLER_SLACK_AIRFLOW_TOKEN }} # TODO Create a github action app and use instead of Airflow
+        with:
+          channel-id: 'C04J5S4U6Q7,C042220D28M' #data-infra-team #data_team_pull_requests
+          slack-message: "<!here> GitHub Action data-push workflow failed \n${{ github.event.pull_request.html_url || github.event.head_commit.url }}"
