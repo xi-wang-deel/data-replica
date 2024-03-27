@@ -39,9 +39,13 @@ config(
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['step_histories.hris_workflow_step_history_id', 'histories.hris_workflow_execution_id']) }}
+            as unique_key,
         workflows.hris_workflow_id,
         step_histories.hris_workflow_step_history_id,
         histories.hris_workflow_execution_id,
+        organizations.name,
+        organizations.organization_id,
         step_histories.error_message,
         case
             {% for message, category in error_mapping.items() %}
@@ -51,10 +55,12 @@ with final as (
             else 'unknown error'
         end as error_category
     from {{ ref('stg_deel_public__hris_workflows') }} as workflows
-        left join {{ ref('stg_deel_public__hris_workflow_histories') }} as histories
+        inner join {{ ref('stg_deel_public__organizations') }} as organizations
+            on workflows.organization_id = organizations.organization_id
+        inner join {{ ref('stg_deel_public__hris_workflow_histories') }} as histories
             on workflows.hris_workflow_id = histories.hris_workflow_id
-        left join {{ ref('stg_deel_public__hris_workflow_step_histories') }} as step_histories
-            on histories.hris_workflow_id = step_histories.hris_workflow_step_history_id
+        inner join {{ ref('stg_deel_public__hris_workflow_step_histories') }} as step_histories
+            on histories.hris_workflow_execution_id = step_histories.hris_workflow_history_id
     where step_histories.status = upper('failed')
 )
 

@@ -487,12 +487,15 @@ models:
       This table stores errors that occur during the execution of HRIS workflows, and categorizes them by error category
 
     columns:
-      - name: hris_workflow_execution_id
-        description: |
-          {{ doc("deel_hr_errors__hris_workflow_execution_id") }}
+      - name: unique_key
+        description: "unique key"
         tests:
           - unique
           - not_null
+
+      - name: hris_workflow_execution_id
+        description: |
+          {{ doc("deel_hr_errors__hris_workflow_execution_id") }}
 
       - name: hris_workflow_id
         description: |
