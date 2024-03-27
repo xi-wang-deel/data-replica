@@ -202,7 +202,7 @@ final as (
         coalesce(r.fintech_revenue, 0) - coalesce(total_fees, 0) as fintech_margin,
         coalesce(r.fintech_revenue_usd, 0)
         - coalesce(total_fees, 0) * tms_fx_rate as fintech_margin_usd,
-        round(i.net_payment_amount_usd - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2) as fintech_cost_reconciliation,
+        round(i.net_payment_amount - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2) as fintech_cost_reconciliation,
         round(fintech_cost_reconciliation * tms_fx_rate) as fintech_cost_reconciliation_usd,
 
         -- Booleans
