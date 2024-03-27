@@ -104,7 +104,7 @@ jobs:
         uses: mikefarah/yq@master
         with:
           cmd: |
-            yq eval '.snowflake.outputs.transformation.threads = 8' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
@@ -114,7 +114,7 @@ jobs:
             yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml            
             yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
 
       - name: dbt prep
@@ -181,12 +181,12 @@ jobs:
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
           if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            mkdir $DBT_PROFILES_DIR/prod_manifest
             echo "Starting DBT test..."
             python3 orchestration/dbt_test/model_test.py
           else
             echo "No dbt files changed. Exiting..."
           fi
-          
 
       - name: get-targets
         working-directory: ${{ github.workspace }}/dbt
