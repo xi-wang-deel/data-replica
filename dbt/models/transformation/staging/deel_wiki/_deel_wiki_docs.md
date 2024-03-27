@@ -93,7 +93,7 @@ Whether the question is cached and has been asked before
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_opened_at %}
-Timestamp when feedback is opened
+Timestamp when feedback is given (score or feedback group)
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__created_at %}
