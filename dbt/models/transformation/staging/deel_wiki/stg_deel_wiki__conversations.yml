@@ -4,11 +4,11 @@ models:
   - name: stg_deel_wiki__conversations
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Dev Owner: Aviv Haim | Knowledge Base - Insights Dev Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Description: This table shows overview of conversations in Deel IQ.
 
     columns:

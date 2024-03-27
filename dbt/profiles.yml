@@ -1,9 +1,7 @@
 snowflake:
   target: transformation
   outputs:
-
-    transformation:
-      &snowflake-common
+    transformation: &snowflake-common
       type: snowflake
       account: SNOWFLAKE_ACCOUNT
       user: SNOWFLAKE_DBT_USER

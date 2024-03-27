@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__daily_digest_email_settings
     description: |
       Data Owner: Javier Diez, Platform Data

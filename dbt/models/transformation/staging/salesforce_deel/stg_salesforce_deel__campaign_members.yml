@@ -1,53 +1,52 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__campaign_members
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_salesforce_deel__campaign_members
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Campaign Members from Salesforce. A prospect (lead/contact) becomes a member of a campaign when they are 
-        influenced by it; this can be either by interacting with an ad on an external page or fill out a form on 
-        Deel's website
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: surrogate_campaign_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
-        - name: lead_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__lead_id") }}
-        - name: contact_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__contact_id") }}
-        - name: campaign_id
-          tests:
-            - not_null
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__campaign_id") }}
-        - name: status
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__status") }}
-        - name: utm_source
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
-        - name: utm_medium
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
-        - name: utm_content
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
-        - name: utm_term
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
-        - name: utm_campaign
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
-        - name: created_at
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__created_at") }}
-        - name: last_modified_at
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__last_modified_at") }}
+      Campaign Members from Salesforce. A prospect (lead/contact) becomes a member of a campaign when they are 
+      influenced by it; this can be either by interacting with an ad on an external page or fill out a form on 
+      Deel's website
+
+    columns:
+      - name: surrogate_campaign_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__lead_id") }}
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__contact_id") }}
+      - name: campaign_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__campaign_id") }}
+      - name: status
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__status") }}
+      - name: utm_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
+      - name: utm_medium
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
+      - name: utm_content
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+      - name: created_at
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__created_at") }}
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__last_modified_at") }}

@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: stg_deel_employment__global_ledger_chart_accounts
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        The staging file to prepare the employment.global_ledger_chart_accounts source for downstream models
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      The staging file to prepare the employment.global_ledger_chart_accounts source for downstream models
 
     columns:
       - name: gp_gl_chart_account_id

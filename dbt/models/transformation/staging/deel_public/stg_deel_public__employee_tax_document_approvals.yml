@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__employee_tax_document_approvals
     description: |
       Data Owner: Elijah Evans, Platform Team
@@ -30,4 +29,3 @@ models:
       - name: approved_at
         description: |
           {{ doc("deel_public__employee_tax_document_approvals__approved_at") }}
-

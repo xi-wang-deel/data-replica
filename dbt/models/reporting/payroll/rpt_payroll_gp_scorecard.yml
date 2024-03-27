@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: rpt_payroll_gp_scorecard
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This table is the reporting layer of core business metrics for Global Payroll, consisting of Growth, Experience, Cost & Efficiency metrics.  
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This table is the reporting layer of core business metrics for Global Payroll, consisting of Growth, Experience, Cost & Efficiency metrics.
 
     columns:
       - name: month
@@ -86,7 +85,6 @@ models:
         description: |
           {{ doc("rpt_payroll_gp_scorecard__median_days_to_onboard") }}
 
-
       - name: oshd_tickets
         description: |
           {{ doc("rpt_payroll_gp_scorecard__oshd_tickets") }}
@@ -101,4 +99,4 @@ models:
 
       - name: risks_tickets
         description: |
-          {{ doc("rpt_payroll_gp_scorecard__risks_tickets") }}     
+          {{ doc("rpt_payroll_gp_scorecard__risks_tickets") }}

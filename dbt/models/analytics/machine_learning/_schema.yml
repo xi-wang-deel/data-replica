@@ -17,7 +17,7 @@ models:
   - name: fincrime_risk_scoring_contractor_history
     description: |
       Owner: Panayiotis Kattides
-      
+
       Keeping history of fincrime_risk_scoring_contractor.
     columns:
       - name: profile_id
@@ -28,7 +28,7 @@ models:
   - name: fincrime_risk_scoring_eor
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the EOR risk scoring for Fin-crime operations.
       See signals documentation in fincrime_monitoring_risk_scoring_signals.
     columns:
@@ -41,7 +41,7 @@ models:
   - name: fincrime_risk_scoring_eor_history
     description: |
       Owner: Panayiotis Kattides
-      
+
       Keeping history of fincrime_risk_scoring_eor.
     columns:
       - name: profile_id
@@ -52,7 +52,7 @@ models:
   - name: fincrime_risk_scoring_client
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the Client risk scoring for Fin-crime operations.
       See signals documentation in fincrime_monitoring_risk_scoring_signals.
     columns:
@@ -65,7 +65,7 @@ models:
   - name: fincrime_risk_scoring_client_history
     description: |
       Owner: Panayiotis Kattides
-      
+
       Keeping history of fincrime_risk_scoring_client.
     columns:
       - name: profile_id
@@ -76,7 +76,7 @@ models:
   - name: fincrime_risk_scoring_organization
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the Organization risk scoring for Fin-crime operations.
       See signals documentation in fincrime_monitoring_risk_scoring_signals.
     columns:
@@ -89,7 +89,7 @@ models:
   - name: fincrime_risk_scoring_organization_history
     description: |
       Owner: Panayiotis Kattides
-      
+
       Keeping history of fincrime_risk_scoring_organization.
     columns:
       - name: organization_id
@@ -100,7 +100,7 @@ models:
   - name: fincrime_aml_scoring
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the AML risk scoring for Fin-crime operations.
       Based on combination of contractor and client signals.
     columns:
@@ -116,7 +116,7 @@ models:
   - name: fincrime_account_takeover_scoring
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the Account Takeover risk scoring for Fin-crime operations.
       Based on combination of contractor and client signals.
     columns:
@@ -132,7 +132,7 @@ models:
   - name: fincrime_chargeback_scoring
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the Charge-back risk scoring for Fin-crime operations.
       Based on combination of contractor and client signals.
     columns:

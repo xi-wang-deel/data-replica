@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: int_shield_contracts
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
@@ -84,16 +83,14 @@ models:
         description: |
           {{ doc("int_shield_contracts__ended_at") }}
 
-
-
   - name: int_shield_msa
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Hansel Mendoza, Shield Team
-      
+
       This model is for storing transformed shield msa data.
 
     columns:
@@ -174,7 +171,7 @@ models:
 
       - name: deposit_fee
         description: |
-          {{ doc("deel_public_shield_sow__deposit_fee") }}  
+          {{ doc("deel_public_shield_sow__deposit_fee") }}
 
       - name: platform_fee
         description: |
@@ -201,7 +198,7 @@ models:
           {{ doc("deel_public_shield_sow__sow_effective_at") }}
 
       - name: completed_at
-        description: | 
+        description: |
 
       - name: completion_date
         description: |

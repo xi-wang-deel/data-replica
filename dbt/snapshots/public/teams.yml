@@ -3,7 +3,7 @@ version: 2
 snapshots:
   - name: teams_snapshot
     description: Teams snapshot
-              
+
     columns:
       - name: team_id
         description: Technical ID

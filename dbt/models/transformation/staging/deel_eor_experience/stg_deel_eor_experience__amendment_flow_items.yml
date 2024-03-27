@@ -41,4 +41,3 @@ models:
       - name: amendment_type
         description: |
           {{ doc("deel_eor_experience__amendment_flow_items__amendment_type") }}
-

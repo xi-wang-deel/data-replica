@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__organization_eor_deposit_rules
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
-      
+
       Dev Owner: Everton Matos
-      
+
       This model records EOR Deposit exceptions per country. 
       Every organization has a default number of months required for EOR Deposits valid across all countries. 
       Whenever a country-specific exception is added for an org, the new number of months is recorded in this table.

@@ -1,19 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_airflow_deel__tasks
     description: |
       Data Owner: Analytics Engineering
-      
+
       Slack Channel ID: 
-      
+
       Model Description: This model is for staging the airflow task and dag logs from the airflow source. This model is for light transformations and reformatting of the data.
-      
+
       Within this model, we refine the source data to only track a specified set of DAGs, as well as specific tasks for the dbt build process.
     columns:
       - name: dag_key
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

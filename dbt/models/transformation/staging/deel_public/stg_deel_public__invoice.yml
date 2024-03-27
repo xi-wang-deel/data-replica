@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__invoice
     description: |
       Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
-      
+
       Slack Channel ID: C04SEHYPA85
 
       DEV Owner: 
@@ -213,7 +213,7 @@ models:
 
       - name: fee_credit_applied
         description: |
-          {{ doc("stg_deel_public__invoice__fee_credit_applied") }}          
+          {{ doc("stg_deel_public__invoice__fee_credit_applied") }}
 
       - name: is_parent_invoice
         description: |

@@ -1,12 +1,12 @@
 version: 2
 
 snapshots:
-    - name: automation_rules_snapshot
-      description: AutomationRules snapshot from the Deel app
-              
-      columns:
-        - name: automation_rule_id
-          description: Natural ID
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
+  - name: automation_rules_snapshot
+    description: AutomationRules snapshot from the Deel app
+
+    columns:
+      - name: automation_rule_id
+        description: Natural ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

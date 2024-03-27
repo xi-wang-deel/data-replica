@@ -33,7 +33,7 @@ macros:
       - name: value
         description: "A numeric value for the number of periods in the interval."
       - name: period
-        description: 'The date granularity in the interval.'
+        description: "The date granularity in the interval."
 
   - name: test_warn_if_array_is_empty
     description: "A test that returns a warning if there are no elements in an array."

@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: contractor_document_compliance
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
       Slack Channel ID: C053J8H89K2
-      
+
       Model Description: Table used by onboarding to understand how many contractors are uploading required compliance documents.
-      Allows user to compare document compliance against key steps in onboarding process. 
+      Allows user to compare document compliance against key steps in onboarding process.
 
     columns:
       - name: contractor_profile_id
@@ -23,7 +22,7 @@ models:
       Slack Channel ID: C053J8H89K2
 
       Model Description: Detail table used by onboarding to understand how contractors are uploading required compliance documents.
-      Allows user to compare individual files uploaded by profile and requirement. 
+      Allows user to compare individual files uploaded by profile and requirement.
 
     columns:
       - name: unique_key
@@ -36,7 +35,7 @@ models:
     description: |
       Owner: Javier Diez, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Aggregated table for when is the first time an organization creates a contract for each aggregated contract type
 
     columns:
@@ -65,7 +64,7 @@ models:
     description: |
       Owner: Orest Tokovenko, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This table captures the earliest contract creation date for each contract type, organized by organization id and contract country
 
     columns:
@@ -102,7 +101,6 @@ models:
       - name: ic_first_contract_activated_at
         description: |
           {{ doc("first_contract_type_per_country__ic_first_contract_activated_at") }}
- 
 
   - name: worker_document_requirements
     description: |
@@ -118,12 +116,11 @@ models:
           - unique
           - not_null
 
-
   - name: dim_custom_termination_reasons
     description: |
       Owner: Javier Diez, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This table captures all the created custom termination reasons by clients, part of the offboarding experience.
 
     columns:
@@ -167,12 +164,12 @@ models:
           {{ doc("custom_termination_reasons__hiring_types") }}
 
   - name: manual_screenings_per_active_contractor
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Model Description: This table captures the number of manual screenings per active contractor per month
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Model Description: This table captures the number of manual screenings per active contractor per month
 
     columns:
       - name: month
@@ -192,12 +189,12 @@ models:
           {{ doc("manual_screenings_per_active_contractor__total_screenings") }}
 
   - name: weekly_onboarding_and_activation_metrics
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description: This table captures the number of manual screenings per active contractor per month
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description: This table captures the number of manual screenings per active contractor per month
 
     columns:
       - name: unique_key
@@ -236,12 +233,12 @@ models:
           {{ doc("weekly_onboarding_and_activation_metrics__tier") }}
 
   - name: onboarding_kyc_status
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description: This table captures the onboarding kyc status of each contractor
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description: This table captures the onboarding kyc status of each contractor
 
     columns:
       - name: signup_profile_id

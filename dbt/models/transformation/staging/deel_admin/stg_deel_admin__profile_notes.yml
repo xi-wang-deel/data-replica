@@ -3,9 +3,9 @@ version: 2
 models:
   - name: stg_deel_admin__profile_notes
     description: |
-      
+
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: 
@@ -52,13 +52,9 @@ models:
         description: |
           {{ doc("stg_deel_admin__profile_notes__can_delete") }}
       - name: can_update
-
         description: |
           {{ doc("stg_deel_admin__profile_notes__can_update") }}
 
       - name: profile_note_values
         description: |
           {{ doc("stg_deel_admin__profile_notes__profile_note_values") }}
-
-
-

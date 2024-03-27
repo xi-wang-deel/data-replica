@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_dbt_artifacts__models
     description: |
       Data Owner: Petter Premberg
 
       Staging model for Models in dbt_artifacts, docs: 
-      
+
       https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.models
 
     columns:

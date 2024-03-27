@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: deposit_scoring_existing_orgs
     description: |
       Owner: Katarzyna Dyl
@@ -30,7 +29,7 @@ models:
   - name: fincrime_profile_risk_scoring_features
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the features used to create the signals/rules for the contractor/eor risk scoring.
     columns:
       - name: profile_id
@@ -42,7 +41,7 @@ models:
   - name: fincrime_risk_scoring_client_features
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the features used to create the signals/rules for the client risk scoring.
       fincrime_profile_risk_scoring_features is a subset of this table.
     columns:
@@ -55,7 +54,7 @@ models:
   - name: fincrime_individual_risk_scoring_signals
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which uses the features and creates the signals/rules for individuals (contractors / eor).
     columns:
       - name: profile_id
@@ -67,7 +66,7 @@ models:
   - name: fincrime_organization_risk_scoring_features
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the features used to create the signals/rules for the organization risk scoring.
     columns:
       - name: organization_id
@@ -79,7 +78,7 @@ models:
   - name: fincrime_organization_risk_scoring_features_history
     description: |
       Owner: Panayiotis Kattides
-      
+
       Table which stores the history of the features used to create the signals/rules for the organization risk scoring.
     columns:
       - name: organization_id
@@ -95,7 +94,6 @@ models:
       information about their activity and its evolution.
 
     columns:
-
       - name: id
         description: |
           Unique key representing an organization per month.
@@ -130,13 +128,12 @@ models:
       A fuzzy matching between tickets and organizations through submitters email. This table contains one row per 
       "possible match", so for instance if an email is associated with one client profile and two contractors profiles,
       there will be 3 rows for this ticket.
-      
+
       Please note this is quite fuzzy as a ticket can be mapped to several organizations if the submitter is client 
       or contractor through several contracts. Its usage should only be for highly aggregated indicators, for instance 
       an average ticket sentiment score per org.
 
     columns:
-
       - name: ticket_id
         description: |
           Note that it is NOT UNIQUE in this table by definition.

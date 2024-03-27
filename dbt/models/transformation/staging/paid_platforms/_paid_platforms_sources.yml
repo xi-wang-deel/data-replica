@@ -9,7 +9,7 @@ sources:
       - name: mvfglobal
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }
 
   - name: linkedin_ads
     database: RAW
@@ -36,7 +36,7 @@ sources:
       - name: tiktok
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }
 
   - name: twitter_ads
     database: RAW
@@ -45,7 +45,7 @@ sources:
       - name: line_item_report
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }
 
   - name: google_ads_new_api
     database: RAW
@@ -59,7 +59,7 @@ sources:
       - name: keyword_view
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }
 
   - name: facebook_ads
     database: RAW
@@ -78,7 +78,7 @@ sources:
       - name: ad_country_insights_conversions
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }
 
   - name: bing_ads
     database: RAW
@@ -90,7 +90,7 @@ sources:
       - name: keyword_history
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }
 
   - name: email
     database: RAW
@@ -98,7 +98,7 @@ sources:
       - name: blind_reports
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }
 
   - name: mountain
     database: RAW
@@ -107,4 +107,4 @@ sources:
       - name: campaign_group_info
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }

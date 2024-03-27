@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: fact_speedcurve
     description: |
       Data Owner: Petter Premberg

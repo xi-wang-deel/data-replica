@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__third_parties
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: NA
-        
-        Staging model storing third party definitions based country 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: NA
+
+      Staging model storing third party definitions based country
 
     columns:
       - name: third_party_id

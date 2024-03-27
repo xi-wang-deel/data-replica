@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__contact_handle
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       List the different tools used to handle the contacts.
       Front documentation link: https://dev.frontapp.com/reference/post_contacts-contact-id-handles
 
     columns:
-
       - name: contact_id
         description: |
           {{ doc("stg_front_deel_contact__contact_id") }}
@@ -40,4 +38,3 @@ models:
       - name: fivetran_deleted
         description: |
           {{ doc("stg_front_deel_contact_handle__fivetran_deleted") }}
-

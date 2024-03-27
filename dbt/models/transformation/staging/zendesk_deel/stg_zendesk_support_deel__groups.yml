@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__groups
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       When support requests arrive in Zendesk Support, they can be assigned to a group. Groups serve as the core element of ticket workflow; support agents are organized into groups and tickets can be assigned to a group only, or to an assigned agent within a group. A ticket can never be assigned to an agent without also being assigned to a group.
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/groups/groups/
 
     columns:
-
       - name: group_id
         description: |
           {{ doc("zendesk_support_deel_groups__group_id") }}

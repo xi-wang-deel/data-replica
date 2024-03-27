@@ -4,9 +4,9 @@ models:
   - name: stg_deel_integrations__calendar_usage
     description: |
       Data Owner: Kadir Senkaya, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Connectivity - API
 
       Staging model for the deel_integrations.calendar_usage source.

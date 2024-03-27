@@ -10,7 +10,6 @@ models:
       Table to store all the data to create a client on PrismaHR
 
     columns:
-
       - name: id
         description: |
           {{ doc("deel_peo_clients__id") }}

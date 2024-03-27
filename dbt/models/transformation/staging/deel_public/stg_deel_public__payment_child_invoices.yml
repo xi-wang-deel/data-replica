@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__payment_child_invoices
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
 
       Relates the payment root invoice to the child invoices

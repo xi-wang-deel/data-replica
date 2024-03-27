@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__eor_final_payments
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: 
@@ -13,7 +13,7 @@ models:
 
     columns:
       - name: eor_final_payment_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

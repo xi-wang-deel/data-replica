@@ -82,16 +82,15 @@ models:
       - name: ended_at
         description: |
           {{ doc("int_shield_contracts__ended_at") }}
-          
 
   - name: shield_msas
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Hansel Mendoza, Shield Team
-      
+
       This model is for storing transformed shield msa data.
 
     columns:
@@ -172,7 +171,7 @@ models:
 
       - name: deposit_fee
         description: |
-          {{ doc("deel_public_shield_sow__deposit_fee") }}  
+          {{ doc("deel_public_shield_sow__deposit_fee") }}
 
       - name: platform_fee
         description: |
@@ -219,7 +218,7 @@ models:
   - name: shield_agreement_data
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Hansel Mendoza, Shield Team
@@ -289,7 +288,7 @@ models:
   - name: shield_approvals
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Hansel Mendoza, Shield Team
@@ -359,7 +358,7 @@ models:
   - name: deel_wav_review_requests
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Hansel Mendoza, Shield Team
@@ -447,7 +446,7 @@ models:
 
       - name: assessment_questionnaire_id
         description: |
-         {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
 
       - name: assessment_result
         description: |
@@ -463,7 +462,7 @@ models:
 
       - name: created_at
         description: |
-         {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
 
       - name: updated_at
         description: |
@@ -475,12 +474,12 @@ models:
 
       - name: questionnaire_answers
         description: |
-         {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}
+          {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}
 
   - name: misclassification_signals
     description: |
       Data Owner: Luiza Milene, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Billi Ramirez
@@ -515,4 +514,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
-

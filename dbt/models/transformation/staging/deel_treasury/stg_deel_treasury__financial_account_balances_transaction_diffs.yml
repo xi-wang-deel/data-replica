@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_treasury__financial_account_balances_transaction_diffs
     description: |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-              
-        Description: This model stores all records of raw.deel_treasury.financial_account_balances_transactions_diffs. Only light transformations are performed here such as aliasing.
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+            
+      Description: This model stores all records of raw.deel_treasury.financial_account_balances_transactions_diffs. Only light transformations are performed here such as aliasing.
     columns:
       - name: transaction_diff_id
         description: |

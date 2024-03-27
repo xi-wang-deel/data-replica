@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__shield_deposit_refunds
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Hansel Mendoza
-      
+
       This model is for staging the shield_deposit_refunds source. Light transformations are performed here to make the data ready for further data modeling.
 
     columns:

@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: rpt_pcc_by_payroll_cycle
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This table is the reporting layer for Payroll Control Center activities aggregated by payroll cycle. 
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This table is the reporting layer for Payroll Control Center activities aggregated by payroll cycle.
 
     columns:
       - name: payroll_event_id

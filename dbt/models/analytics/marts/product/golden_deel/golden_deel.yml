@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: golden_deel
-    description:  |
+    description: |
       Data Owner: Maciej Szturo, EOR Team
       Slack Channel ID: C05C6K760TA
       Dev Owner:
@@ -51,7 +51,6 @@ models:
       -Referrals closed
 
     columns:
-
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}

@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__client_payroll_input_file
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Staging model to reflect the table to store client payroll input files per legal entity and payroll event 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Staging model to reflect the table to store client payroll input files per legal entity and payroll event
 
     columns:
       - name: client_payroll_input_file_id

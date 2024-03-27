@@ -4,7 +4,7 @@ models:
   - name: int_salesforce_legalpad_time_tracking_with_salesforce_cases
     description: |
       Owner: Elijah Evans
-      
+
       Table that joins SF time tracking base model to SF base case model.
 
     columns:

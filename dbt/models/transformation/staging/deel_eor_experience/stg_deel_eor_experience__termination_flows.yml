@@ -16,7 +16,7 @@ models:
           {{ doc("stg_deel_eor_experience__termination_flows_termination_id") }}
         tests:
           - unique:
-                where: "status = 'COMPLETED'"
+              where: "status = 'COMPLETED'"
           - not_null
 
       - name: requester_id
@@ -66,7 +66,7 @@ models:
       - name: xstate_template_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_xstate_template_id") }}
-      
+
       - name: request_data
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_data") }}
@@ -82,7 +82,7 @@ models:
       - name: resignation_data
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_resignation_data") }}
-      
+
       - name: end_details_data
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_end_details_data") }}
@@ -102,7 +102,7 @@ models:
       - name: off_cycle_data
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_off_cycle_data") }}
-      
+
       - name: fee_and_adjustments_data
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_fee_and_adjustments_data") }}
@@ -122,7 +122,7 @@ models:
       - name: severance_amount
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_severance_amount") }}
-      
+
       - name: pto_state
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_pto_state") }}
@@ -142,7 +142,7 @@ models:
       - name: type
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_type") }}
-      
+
       - name: status
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_status") }}
@@ -166,7 +166,7 @@ models:
       - name: request_step__time_off_used_in_days
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days") }}
-   
+
       - name: ex_review_step__is_csm_input_required
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_ex_review_step__is_csm_input_required") }}

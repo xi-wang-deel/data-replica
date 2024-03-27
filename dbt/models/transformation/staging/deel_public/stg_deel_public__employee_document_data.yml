@@ -4,9 +4,9 @@ models:
   - name: stg_deel_public__employee_document_data
     description: |
       Data Owner: Charlie Verrell, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
-      
+
       DEV Owner: 
 
       Staging file containing document data submitted by employees during onboarding
@@ -36,4 +36,4 @@ models:
 
       - name: metadata
         description: |
-          {{ doc("stg_deel_public__employee_document_data__metadata") }} 
+          {{ doc("stg_deel_public__employee_document_data__metadata") }}

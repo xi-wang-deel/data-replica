@@ -4,9 +4,9 @@ models:
   - name: stg_deel_cards__users
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
 
       This model is for staging the records from the deel_cards.users source.

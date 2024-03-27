@@ -3,7 +3,7 @@ version: 2
 snapshots:
   - name: card_fees_snapshot
     description: ""
-              
+
     columns:
       - name: fee_id
         description: ""

@@ -4,8 +4,8 @@ models:
   - name: stg_legalpad_product__case
     description: |
       Owner: Elijah Evans
-      
-      Table storing individual questionnaire records from the Legalpad product. 
+
+      Table storing individual questionnaire records from the Legalpad product.
 
     columns:
       - name: questionnaire_id

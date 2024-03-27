@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__zendesk_manual_mappings_core_ops_programs
     description: |
       Data Owner: Maciej Szturo

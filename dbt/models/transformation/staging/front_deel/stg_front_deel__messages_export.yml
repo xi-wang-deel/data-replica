@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__messages_export
     description: |
       Data Owner: Hannah Webb
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       Analytics export of messages sent on Front on a message per inbox granularity (so message ids are not unique). This is triggered and uploaded daily
       Front documentation link: https://dev.frontapp.com/reference/create-analytics-export
 
     columns:
-
       - name: message_inbox_unique_id
         description: |
           {{ doc("stg_front_deel_messages_export__message_inbox_unique_id") }}

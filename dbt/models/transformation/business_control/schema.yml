@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: fact_ongoing_contractor_monthly_checks
     description: |
       Data Owner: Kevyn Borges

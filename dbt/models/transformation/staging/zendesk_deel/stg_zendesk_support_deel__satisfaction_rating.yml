@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__satisfaction_rating
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Tickets ratings table from zendesk support
@@ -15,7 +14,6 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/#satisfaction-rating-events
 
     columns:
-
       - name: score
         description: |
           {{ doc("zendesk_support_deel_satisfaction_rating__score") }}

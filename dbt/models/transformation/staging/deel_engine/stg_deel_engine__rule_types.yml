@@ -4,7 +4,7 @@ models:
   - name: stg_deel_engine__rule_types
     description: |
       Data Owner: Charlie Verrell, EOR Data team
-      
+
       Slack Channel ID: C05C6K760TA      
 
       DEV Owner: Deel Enginer and EOR Contract Management Dev

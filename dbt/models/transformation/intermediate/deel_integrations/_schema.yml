@@ -10,7 +10,7 @@ models:
       DEV Owner: Connectivity - API
 
       This model is an exploded version of `stg_deel_integrations__survey_submissions`.
-      
+
       The grain of this model is 1 row per app submitted.
 
     columns:
@@ -49,8 +49,8 @@ models:
           {{ doc("stg_deel_integrations__survey_submissions__created_at") }}
 
   - name: int_integration_syncs
-    description:  |
-          {{ doc("int_integration_syncs") }}
+    description: |
+      {{ doc("int_integration_syncs") }}
 
     columns:
       - name: sync_id
@@ -102,7 +102,7 @@ models:
 
       - name: error_message
         description: |
-          {{ doc("stg_deel_integrations__events__error_message") }} 
+          {{ doc("stg_deel_integrations__events__error_message") }}
 
       - name: is_synced
         description: |
@@ -125,8 +125,8 @@ models:
           {{ doc("common_fields__created_at") }}
 
   - name: int_integration_sync_activities
-    description:  |
-          {{ doc("int_integration_sync_activities") }}
+    description: |
+      {{ doc("int_integration_sync_activities") }}
 
     columns:
       - name: pk
@@ -177,8 +177,8 @@ models:
           {{ doc("int_integration_sync_activities__deleted_month") }}
 
   - name: int_integration_activities
-    description:  |
-          {{ doc("int_integration_activities") }}
+    description: |
+      {{ doc("int_integration_activities") }}
 
     columns:
       - name: pk

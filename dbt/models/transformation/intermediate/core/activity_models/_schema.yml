@@ -1,20 +1,19 @@
 version: 2
 
 models:
-
   - name: int_contract_addon_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
 
       This model is a daily log of active contract addons at the granularity of date / contract addon id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -62,22 +61,20 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_contract_addon_activation_dates__deactivated_at") }}
-          
-
 
   - name: int_contract_migrations_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
 
       This model aggregates a daily log for a contract migration between products at the granularity of date / contract id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -85,16 +82,16 @@ models:
   - name: int_contract_revenue_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
 
       This model aggregates a daily log of revenue by contract at the granularity of date / contract id / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -102,16 +99,16 @@ models:
   - name: int_contract_active_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
 
       This model aggregates a daily log of active contracts at the granularity of date / contract id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -119,16 +116,16 @@ models:
   - name: int_contract_termination_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model is a daily log of contract (IC & EOR) terminations executed at the granularity of date / termination id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -136,16 +133,16 @@ models:
   - name: int_organization_api_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log for Equities created at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -153,16 +150,16 @@ models:
   - name: int_organization_contracts_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log of Organization level active contract metrics at the granularity of date / org id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -170,16 +167,16 @@ models:
   - name: int_organization_engage_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log for Deel Engage Plugin usage at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -187,16 +184,16 @@ models:
   - name: int_organization_equities_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log for Equities created at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -204,16 +201,16 @@ models:
   - name: int_organization_gmv_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log for GMV at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -221,16 +218,16 @@ models:
   - name: int_organization_invoices_paid_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log of invoices paid by organization at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -238,16 +235,16 @@ models:
   - name: int_organization_payments_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log of payment Product usage by organization at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -255,16 +252,16 @@ models:
   - name: int_organization_revenue_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log of revenue by organization at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -272,16 +269,16 @@ models:
   - name: int_organization_revenue_monthly
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a monthly log of revenue by organization at the granularity of month / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -289,16 +286,16 @@ models:
   - name: int_organization_retention_monthly
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a monthly log of retention records by organization at the granularity of month / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -306,16 +303,16 @@ models:
   - name: int_organization_csat_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log of csat submission by organizations at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -323,16 +320,16 @@ models:
   - name: int_organization_zd_tickets_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model aggregates a daily log of Zendesk ticket creation by organization at the granularity of date / organization id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -340,16 +337,16 @@ models:
   - name: int_zd_ticket_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model is a daily log of Zendesk tickets created at the granularity of date / ticket id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -357,16 +354,16 @@ models:
   - name: int_organization_spine_monthly
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model provides a spine for organization daily activity models. A record will represent an organization, a business unit, and a day.
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -374,16 +371,16 @@ models:
   - name: int_organization_spine_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: None
-  
+
       This model provides a spine for organization monthly activity models. A record will represent an organization, a business unit, and a month.
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
@@ -391,29 +388,29 @@ models:
   - name: int_contract_payable_monthly
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       DEV Owner: 
 
       This model aggregates a daily log for Payable Contracts at the granularity of date / contract id
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null
 
   - name: int_organization_deelhr_daily
-    description:  |
-        Data Owner: Analytics Engineering Team
-        
-        Slack Channel ID: C0514AZSN9Z
-        
-        DEV Owner: None
-        
-        This model aggregates a daily log of Deel HR usage by organization at the granularity of date / organization id
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a daily log of Deel HR usage by organization at the granularity of date / organization id
 
     columns:
       - name: organization_id
@@ -555,7 +552,3 @@ models:
       - name: setup_activation_date
         description: |
           {{ doc("int_organization_deelhr_daily__setup_activation_date") }}
-
-
-
-

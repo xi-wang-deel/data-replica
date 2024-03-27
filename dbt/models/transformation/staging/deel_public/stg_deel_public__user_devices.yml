@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__user_devices
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
 
       DEV Owner: Felipe Secato, Platform Engineering

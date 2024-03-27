@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_api__forex
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       Storing exchange rate data directly from the source on a timestamp-level.
 
     columns:
@@ -20,7 +19,7 @@ models:
           {{ doc("api_forex__from_currency") }}
         tests:
           - accepted_values:
-              values: ['USD']
+              values: ["USD"]
 
       - name: to_currency
         description: |

@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__g2n_report_validations
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Staging model for database with contracts discrepancies between client payroll report and G2N report  
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Staging model for database with contracts discrepancies between client payroll report and G2N report
 
     columns:
       - name: g2n_report_validation_id

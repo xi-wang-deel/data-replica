@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: dim_gp_employments
     description: |
       Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Employment level table storing current state of all gp employments (ie a contract)
 
     columns:
@@ -29,16 +28,13 @@ models:
           {{ doc("deel_employment_employments__gp_contract_id") }}
 
       - name: contractor_profile_id
-        description:
-          Employee`s profile ID
+        description: Employee`s profile ID
 
       - name: contract_status
-        description:
-          Original status in the global_payroll contract
+        description: Original status in the global_payroll contract
 
       - name: actual_contract_status
-        description:
-          Actual contract status depending on payroll events of the employment
+        description: Actual contract status depending on payroll events of the employment
 
       - name: name
         description: |
@@ -46,70 +42,57 @@ models:
 
       - name: employee_number
         description: |
-          {{ doc("deel_employment_employments__employee_number") }} 
+          {{ doc("deel_employment_employments__employee_number") }}
 
       - name: is_payroll_entity_active
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
 
       - name: contract_created_at
-        description:
-           Contract creation date
+        description: Contract creation date
 
       - name: starter_cycle_start_date
-        description:
-          Start date of employee's payroll cycle with starter label
+        description: Start date of employee's payroll cycle with starter label
 
       - name: leaver_cycle_start_date
-        description:
-          Start date of employee's first payroll cycle with leaver label
+        description: Start date of employee's first payroll cycle with leaver label
 
       - name: completion_date
-        description:
-          End date of GP employee's contract
+        description: End date of GP employee's contract
 
       - name: user_created_at
-        description:
-          Timestamp for when GP user account was created
+        description: Timestamp for when GP user account was created
 
       - name: compliance_docs_completed_at
-        description:
-          Timestamp for when compliance document onboarding step was completed
+        description: Timestamp for when compliance document onboarding step was completed
 
       - name: additional_details_completed_at
-        description:
-          Timestamp for when additional details document onboarding step was completed
+        description: Timestamp for when additional details document onboarding step was completed
 
       - name: bank_details_completed_at
-        description:
-          Timestamp for when bank details onboarding step was completed
+        description: Timestamp for when bank details onboarding step was completed
 
       - name: onboarding_method
-        description:
-          Type of onboarding method...integration, mass_upload, manual
+        description: Type of onboarding method...integration, mass_upload, manual
 
       - name: integration_type
-        description:
-          Type of integration used to create employee
+        description: Type of integration used to create employee
 
       - name: was_created_via_integration
-        description:
-          Boolean flag for if employment was created via integration
+        description: Boolean flag for if employment was created via integration
 
       - name: was_created_via_mass_upload
-        description:
-          Boolean flag for if employment was created via the mass upload tool
+        description: Boolean flag for if employment was created via the mass upload tool
 
       - name: is_profiles_first_gp_contract
-        description:
-          Boolean flag for if this is a profiles first GP contract
+        description: Boolean flag for if this is a profiles first GP contract
 
   - name: fact_gp_payroll_cycles
     description: |
       Owner: Joao Ducatti, Payroll Analytics
-      
+
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Payroll event level table storing expected dates and actual dates of each payroll event (cycle)
     columns:
       - name: payroll_event_id
@@ -123,11 +106,11 @@ models:
 
       - name: first_payslip_published_at
         description: |
-          {{ doc("int_payroll_calendar_first_payslip_published_at") }}    
+          {{ doc("int_payroll_calendar_first_payslip_published_at") }}
 
       - name: last_payslip_published_at
         description: |
-          {{ doc("int_payroll_calendar_last_payslip_published_at") }}    
+          {{ doc("int_payroll_calendar_last_payslip_published_at") }}
 
       - name: is_liability_payment_uploaded
         description: |
@@ -159,11 +142,11 @@ models:
 
       - name: expected_payroll_approval_date
         description: |
-          {{ doc("deel_employment_payroll_calendar__payroll_approval_date") }}          
+          {{ doc("deel_employment_payroll_calendar__payroll_approval_date") }}
 
       - name: expected_payroll_funding_date
         description: |
-          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}          
+          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}
 
       - name: expected_payment_receipt_date
         description: |
@@ -191,11 +174,11 @@ models:
 
       - name: first_payroll_published_at
         description: |
-          {{ doc("int_payroll_event_first_payroll_published_at") }}          
+          {{ doc("int_payroll_event_first_payroll_published_at") }}
 
       - name: last_payroll_published_at
         description: |
-          {{ doc("int_payroll_event_last_payroll_published_at") }}          
+          {{ doc("int_payroll_event_last_payroll_published_at") }}
 
       - name: first_payroll_approved_at
         description: |
@@ -203,7 +186,7 @@ models:
 
       - name: last_payroll_approved_at
         description: |
-          {{ doc("int_payroll_event_last_payroll_approved_at") }}      
+          {{ doc("int_payroll_event_last_payroll_approved_at") }}
 
       - name: payroll_submission_status
         description: |
@@ -225,7 +208,7 @@ models:
     description: |
       Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Table storing active global payroll contracts in day granularity.
     columns:
       - name: unique_key
@@ -296,7 +279,6 @@ models:
       - name: employment_payroll_event_id
         description: " Employment payroll event id"
 
-
   - name: dim_gp_expenses
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
@@ -345,11 +327,11 @@ models:
 
       - name: icp_id
         description: |
-            FK for ICP models
-      
+          FK for ICP models
+
       - name: icp_name
         description: |
-            Name of the ICP
+          Name of the ICP
 
       - name: organization_id
         description: |
@@ -357,7 +339,7 @@ models:
 
       - name: cycle_type
         description: |
-          It is the payroll cycle configured for the entity. It can be MONTHLY, BIMONTHLY and BIWEEKLY 
+          It is the payroll cycle configured for the entity. It can be MONTHLY, BIMONTHLY and BIWEEKLY
 
       - name: legal_entity_name
         description: |
@@ -457,12 +439,12 @@ models:
           - unique
 
   - name: dim_gp_client_input_files
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Dim database storing the client payroll input files per legal entity and payroll event 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Dim database storing the client payroll input files per legal entity and payroll event
 
     columns:
       - name: client_payroll_input_file_id
@@ -525,12 +507,12 @@ models:
           {{ doc("dim_gp_client_input_files__updated_at") }}
 
   - name: dim_gp_general_ledger
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: GP experience
-        
-        Dim model with information from general ledger templates created by entities
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: GP experience
+
+      Dim model with information from general ledger templates created by entities
 
     columns:
       - name: unique_key
@@ -600,7 +582,7 @@ models:
     description: |
       Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Fact table for Global Payroll organizations
 
     columns:
@@ -610,14 +592,13 @@ models:
           - unique
           - not_null
 
-
   - name: fact_gp_customer_deliverables
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: Global Payroll EMEA
-        
-        Analytics table with all the payroll customer deliverables documents per country and per entity for GP clients
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: Global Payroll EMEA
+
+      Analytics table with all the payroll customer deliverables documents per country and per entity for GP clients
 
     columns:
       - name: unique_key
@@ -700,12 +681,12 @@ models:
           {{ doc("fact_gp_customer_deliverables__entity_document_updated_at") }}
 
   - name: dim_gp_pricing
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Dim model with gp pricing per entity
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Dim model with gp pricing per entity
 
     columns:
       - name: unique_key

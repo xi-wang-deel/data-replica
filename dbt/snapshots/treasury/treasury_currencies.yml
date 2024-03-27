@@ -13,6 +13,5 @@ snapshots:
       - name: type
         description: "currency type: fiat or crypto"
         tests:
-            - accepted_values:
-                values: [ 'Fiat', 'Crypto' ]
-
+          - accepted_values:
+              values: ["Fiat", "Crypto"]

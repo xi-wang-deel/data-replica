@@ -1,25 +1,24 @@
 version: 2
 
 models:
+  - name: stg_paid_platforms__facebook_video_views_video_p_75_watched_actions
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_paid_platforms__facebook_video_views_video_p_75_watched_actions
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Video view from Facebook Ads, used for paid performance reporting. Source: Fivetran
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: traffic_date
-          description: |
-            {{ doc("stg_paid_platforms__traffic_date") }}
-        - name: ad_id
-          description: |
-            {{ doc("stg_paid_platforms_facebook_ad_country_insights__ad_id") }}
-        - name: platform_action
-          description: |
-            {{ doc("stg_paid_platforms_facebook_ad_country_insights_actions__platform_action") }}
-        - name: platform_action_value
-          description: |
-            {{ doc("stg_paid_platforms_facebook_ad_country_insights_actions__platform_action_value") }}
+      Video view from Facebook Ads, used for paid performance reporting. Source: Fivetran
+
+    columns:
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+      - name: ad_id
+        description: |
+          {{ doc("stg_paid_platforms_facebook_ad_country_insights__ad_id") }}
+      - name: platform_action
+        description: |
+          {{ doc("stg_paid_platforms_facebook_ad_country_insights_actions__platform_action") }}
+      - name: platform_action_value
+        description: |
+          {{ doc("stg_paid_platforms_facebook_ad_country_insights_actions__platform_action_value") }}

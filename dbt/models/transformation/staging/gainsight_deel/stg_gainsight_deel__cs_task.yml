@@ -4,9 +4,9 @@ models:
   - name: stg_gainsight_deel__cs_task
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the gainsight_customer_success.cs_task source.
 
     columns:

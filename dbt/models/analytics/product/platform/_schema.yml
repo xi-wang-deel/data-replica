@@ -6,7 +6,7 @@ models:
       Data Owner: Javier Diez, Platform & HR
       Slack Channel ID: C05B5SLE8CX
       Dev Owner: None
-      
+
       Core table for the Background Checks product from the verifications team
 
     columns:
@@ -74,11 +74,10 @@ models:
         description: |
           {{ doc("fact_background_checks__updated_at") }}
 
-
   - name: dim_background_check_retention
     description: |
       Owner: Javier Diez
-      
+
       Table used by the KYC team to know how many clients return month on month to get a background check 
       after they first requested one
 
@@ -105,12 +104,12 @@ models:
         description: "Percentage of organizations that requested a background check after x months, compared to how many requested a background check on the first month"
 
   - name: fact_combined_background_checks
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        A combination of manual and automated background checks and their respective statuses
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      A combination of manual and automated background checks and their respective statuses
 
     columns:
       - name: background_check_id
@@ -133,65 +132,64 @@ models:
           {{ doc("fact_combined_background_checks__type") }}
 
   - name: fact_user_daily
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This table captures daily historical data for users, tracking their 2FA status, activity based on a 90-day login window, and categorizes their email domain as work or personal
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table captures daily historical data for users, tracking their 2FA status, activity based on a 90-day login window, and categorizes their email domain as work or personal
 
     columns:
       - name: unique_id
         description: |
-            {{ doc("fact_user_daily__unique_id") }}
+          {{ doc("fact_user_daily__unique_id") }}
         tests:
-            - unique
-            - not_null
+          - unique
+          - not_null
 
       - name: user_id
         description: |
-            {{ doc("fact_user_daily__user_id") }}
+          {{ doc("fact_user_daily__user_id") }}
 
       - name: is_2fa_enabled
         description: |
-            {{ doc("fact_user_daily__is_2fa_enabled") }}
+          {{ doc("fact_user_daily__is_2fa_enabled") }}
 
       - name: is_90_day_active_user
         description: |
-            {{ doc("fact_user_daily__is_90_day_active_user") }}
+          {{ doc("fact_user_daily__is_90_day_active_user") }}
 
       - name: is_7_day_trusted_user_device
         description: |
-            {{ doc("fact_user_daily__is_7_day_trusted_user_device") }}
+          {{ doc("fact_user_daily__is_7_day_trusted_user_device") }}
 
       - name: is_personal_email
         description: |
-            {{ doc("fact_user_daily__is_personal_email") }}
+          {{ doc("fact_user_daily__is_personal_email") }}
 
       - name: is_backup_email_verified
         description: |
-            {{ doc("fact_user_daily__is_backup_email_verified") }}
+          {{ doc("fact_user_daily__is_backup_email_verified") }}
 
       - name: backup_updated_date
         description: |
           {{ doc("fact_user_daily__backup_updated_date") }}
-  
+
       - name: is_backup_email_verified
         description: |
           {{ doc("fact_user_daily__is_backup_email_verified") }}
-  
+
       - name: trusted_device_expiry_days
         description: |
           {{ doc("fact_user_daily__trusted_device_expiry_days") }}
-
 
   - name: fact_compliance_documents
     description: |
       Data Owner: Elijah Evans, Analytics Engineering
       Slack Channel ID: C053J8H89K2
-      
+
       Dev Owner: N/A
-      
+
       Analytics model for tracking requirements and submissions of compliance documents on the Deel platform
 
     columns:
@@ -275,12 +273,12 @@ models:
           {{ doc("int_compliance_documents__type") }}
 
   - name: dim_notifications
-    description:  |
-        Data Owner: Javier Diez, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: Givi
-        
-        Table that contains the data for all the notifications that are shown or to be shown to users
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Givi
+
+      Table that contains the data for all the notifications that are shown or to be shown to users
 
     columns:
       - name: hris_profile_id
@@ -347,12 +345,12 @@ models:
           {{ doc("dim_notifications__updated_at") }}
 
   - name: dim_email_notification_settings
-    description:  |
-        Data Owner: Javier Diez, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: Givi
-        
-        Table that contains data on the email preferences chosen by the organizations admins of our clients
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Givi
+
+      Table that contains data on the email preferences chosen by the organizations admins of our clients
 
     columns:
       - name: email_preferences_id
@@ -411,12 +409,12 @@ models:
           {{ doc("dim_email_notification_settings__updated_at") }}
 
   - name: dim_organization_role_classification
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This table classifies organizations based on certain criteria, such as whether they are associated with Deel and whether they have new or old roles
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table classifies organizations based on certain criteria, such as whether they are associated with Deel and whether they have new or old roles
 
     columns:
       - name: organization_id
@@ -436,12 +434,12 @@ models:
           {{ doc("dim_organization_role_classification__is_deel_organization") }}
 
   - name: fact_role_tier_summary
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description 
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
 
     columns:
       - name: cs_customer_tier

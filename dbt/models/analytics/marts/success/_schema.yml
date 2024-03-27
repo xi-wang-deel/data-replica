@@ -1,21 +1,19 @@
 version: 2
 
 models:
-
-#------------------------------
-# CHURN Model
-#------------------------------
+  #------------------------------
+  # CHURN Model
+  #------------------------------
   - name: churn_and_retention
-    description:  |
+    description: |
       Data Owner: CS Analytics Engineering      
             
       This is the production/analytics version of the Churn Model, which is utilized in the Looker Churn and Return explore. 
-      
+
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract_id is present. A row in this table represent a contract per organization per month.
-      
+
       {{ doc("churn_and_retention") }}
     columns:
-
       - name: unique_key
         description: |
           {{ doc("int_churn_and_retention__unique_key") }}
@@ -48,7 +46,7 @@ models:
 
       - name: is_org_jira_client_escalated
         description: |
-          {{ doc("fact_churn_and_retention__is_org_jira_client_escalated") }}           
+          {{ doc("fact_churn_and_retention__is_org_jira_client_escalated") }}
 
       - name: is_org_vitally_churn_noted
         description: |
@@ -56,7 +54,7 @@ models:
 
       - name: is_org_vitally_saas_drop_noted
         description: |
-          {{ doc("churn_and_retention__is_org_vitally_saas_drop_noted") }}          
+          {{ doc("churn_and_retention__is_org_vitally_saas_drop_noted") }}
 
       - name: is_org_wework
         description: |
@@ -95,7 +93,7 @@ models:
           {{ doc("int_churn_and_retention__is_contract_free") }}
 
       - name: was_migrated_to_gp
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__was_migrated_to_gp") }}
 
       - name: is_discount_end
@@ -108,7 +106,7 @@ models:
 
       - name: contract_completed_at
         description: |
-          {{ doc("int_churn_and_retention__contract_completed_at") }}              
+          {{ doc("int_churn_and_retention__contract_completed_at") }}
 
       - name: is_contract_first_month
         description: |
@@ -153,13 +151,13 @@ models:
       - name: note_saas_drop_reason
         description: |
           {{ doc("stg_vitally_deel_notes__note_saas_drop_reason") }}    
-          
+
           Note: These values are only present for contraction, churn, and at risk organization level activity
 
       - name: note_saas_drop_reason_detail
         description: |
           {{ doc("stg_vitally_deel_notes__note_saas_drop_reason_details") }}  
-          
+
           Note: These values are only present for contraction, churn, and at risk organization level activity
 
       - name: revenue_stream
@@ -294,15 +292,15 @@ models:
         description: |
           {{ doc("int_churn_and_retention__orgs_active") }}
 
-#------------------------------
-# CS Leaderboard Model
-#------------------------------
+  #------------------------------
+  # CS Leaderboard Model
+  #------------------------------
   - name: cs_leaderboard
     description: |
       Data Owner: CS Analytics Engineering      
             
       This model is designed to surface the CS leaderboard records for BI consumption. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them.
-      
+
       {{ doc("cs_leaderboard") }}
     columns:
       - name: cs_leaderboard_id
@@ -366,7 +364,7 @@ models:
 
       - name: false_handoff_reason
         description: |
-          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}          
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
 
       - name: onboarding_status
         description: |
@@ -394,7 +392,7 @@ models:
 
       - name: initial_mrr
         description: |
-          {{ doc("stg_vitally_deel_accounts__initial_mrr") }}          
+          {{ doc("stg_vitally_deel_accounts__initial_mrr") }}
 
       - name: has_csm_sent_in_last_30d
         description: |
@@ -402,7 +400,7 @@ models:
 
       - name: has_csm_received_in_last_30d
         description: |
-          {{ doc("stg_vitally_deel_accounts__has_csm_received_in_last_30d") }}        
+          {{ doc("stg_vitally_deel_accounts__has_csm_received_in_last_30d") }}
 
       - name: is_qbr_declined
         description: |
@@ -422,7 +420,7 @@ models:
 
       - name: is_onboarding_abandonment_addressable
         description: |
-          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}          
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}
 
       - name: offboarding_date
         description: |
@@ -471,9 +469,9 @@ models:
   - name: vitally_tasks_api
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for presenting the vitally task data in the analytics database.
 
     columns:
@@ -490,7 +488,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("stg_vitally_deel_accounts__organization_id") }}          
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
 
       - name: account_id
         description: |
@@ -518,7 +516,7 @@ models:
 
       - name: task_category_name
         description: |
-          {{ doc("stg_vitally_deel_category__name") }}          
+          {{ doc("stg_vitally_deel_category__name") }}
 
       - name: task_description
         description: |
@@ -546,7 +544,7 @@ models:
 
       - name: is_task_open
         description: |
-          {{ doc("stg_vitally_deel_tasks__is_task_open") }}           
+          {{ doc("stg_vitally_deel_tasks__is_task_open") }}
 
       - name: task_due_date
         description: |
@@ -567,14 +565,13 @@ models:
       - name: task_tags
         description: |
           {{ doc("stg_vitally_deel_tasks__tags") }}
-          
 
   - name: vitally_notes_api
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for presenting the vitally notes data in the analytics database.
 
     columns:
@@ -587,7 +584,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("stg_vitally_deel_accounts__organization_id") }}          
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
 
       - name: account_id
         description: |
@@ -603,7 +600,7 @@ models:
 
       - name: note_assignee_email
         description: |
-          {{ doc("stg_vitally_deel_admins__email") }}          
+          {{ doc("stg_vitally_deel_admins__email") }}
 
       - name: note_vitally_link
         description: |
@@ -615,7 +612,7 @@ models:
 
       - name: note_category_name
         description: |
-          {{ doc("stg_vitally_deel_category__name") }}                    
+          {{ doc("stg_vitally_deel_category__name") }}
 
       - name: note_description
         description: |
@@ -643,7 +640,7 @@ models:
 
       - name: note_saas_drop_reason_detail
         description: |
-          {{ doc("stg_vitally_deel_notes__note_saas_drop_reason_details") }}        
+          {{ doc("stg_vitally_deel_notes__note_saas_drop_reason_details") }}
 
       - name: note_number_of_eors
         description: |
@@ -673,15 +670,12 @@ models:
         description: |
           {{ doc("stg_vitally_deel_notes__tags") }}
 
-
-
-
   - name: vitally_projects_api
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for presenting the vitally project data in the analytics database.
 
     columns:
@@ -702,7 +696,7 @@ models:
 
       - name: project_entity_id
         description: |
-          {{ doc("stg_vitally_deel_projects__project_entity_id") }}              
+          {{ doc("stg_vitally_deel_projects__project_entity_id") }}
 
       - name: project_org_country_key
         description: |
@@ -741,12 +735,12 @@ models:
           {{ doc("stg_vitally_deel_projects__country") }}
 
       - name: project_country_code
-        description: 'Two digit code representing the country name of a given project.'
+        description: "Two digit code representing the country name of a given project."
 
       - name: project_duration_in_days
         description: |
           {{ doc("stg_vitally_deel_projects__duration_in_days") }}
-          
+
       - name: project_days_to_go_live
         description: |
           {{ doc("vitally_projects_api__project_days_to_go_live") }}
@@ -801,32 +795,29 @@ models:
 
       - name: is_project_actual_go_live_by_planned_go_live
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_by_planned_go_live") }}          
+          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_by_planned_go_live") }}
 
       - name: is_project_abandoned
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_abandoned") }}          
+          {{ doc("stg_vitally_deel_projects__is_project_abandoned") }}
 
       - name: is_project_active
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_active") }}          
+          {{ doc("stg_vitally_deel_projects__is_project_active") }}
 
       - name: project_created_at
         description: |
           {{ doc("stg_vitally_deel_projects__created_at") }}
 
-
-
-
-#------------------------------
-# CSAT Typeform Model
-#------------------------------
+  #------------------------------
+  # CSAT Typeform Model
+  #------------------------------
   - name: csat_typeform
-    description:  |
+    description: |
       Data Owner: CS Analytics Engineering      
             
       This model is for surfacing our typeform response data for BI consumption. A row in this model represents an answer per survey.
-      
+
       {{ doc("csat_typeform") }}
     columns:
       - name: unique_record_id
@@ -862,11 +853,11 @@ models:
 
       - name: endpoint
         description: |
-          {{ doc("stg_typeform_deel_api_data__endpoint") }}  
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}
 
       - name: country_name
         description: |
-          {{ doc("stg_typeform_deel_api_data__country_name") }}              
+          {{ doc("stg_typeform_deel_api_data__country_name") }}
 
       - name: profile_email
         description: |
@@ -948,11 +939,10 @@ models:
         description: |
           {{ doc("stg_typeform_deel_api_data__updated_at") }}
 
-
   - name: gainsight_activity_timeline
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model contains production ready data for Gainsight Activity Timelines.
 
     columns:
@@ -991,59 +981,59 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__type_name") }}
       - name: is_client_visit_request_approval
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_client_visit_request_approval") }}
 
       - name: is_escalation
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_escalation") }}
 
       - name: is_future_expansion_opp
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_future_expansion_opp") }}
 
       - name: is_gp_pitch
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_gp_pitch") }}
 
       - name: is_sent_to_slack
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_sent_to_slack") }}
 
       - name: has_the_issue_been_escalated
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__has_the_issue_been_escalated") }}
 
       - name: is_issue_raised_in_fast_lane
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_issue_raised_in_fast_lane") }}
 
       - name: is_addressable
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_addressable") }}
 
       - name: is_prod_ops_feedback_logged
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_prod_ops_feedback_logged") }}
 
       - name: is_approved
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_approved") }}
 
       - name: is_integration_live
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_integration_live") }}
 
       - name: is_declined_qbr_meeting
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_declined_qbr_meeting") }}
 
       - name: is_submitted_referral
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_submitted_referral") }}
 
       - name: is_decision_maker_attended
-        description : |
+        description: |
           {{ doc("stg_gainsight_deel__activity_timeline__is_decision_maker_attended") }}
 
       - name: activity_date
@@ -1069,7 +1059,7 @@ models:
   - name: gainsight_call_to_action
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model contains the production ready data for Gainsight CTAs.
 
     columns:
@@ -1106,11 +1096,11 @@ models:
 
       - name: cta_status
         description: |
-          {{ doc("gainsight_call_to_action__cta_status") }}                  
+          {{ doc("gainsight_call_to_action__cta_status") }}
 
       - name: cta_url
         description: |
-          {{ doc("gainsight_call_to_action__cta_gsid_url") }}   
+          {{ doc("gainsight_call_to_action__cta_gsid_url") }}
 
       - name: age
         description: |
@@ -1179,8 +1169,8 @@ models:
   - name: gainsight_task
     description: |
       Data Owner: CS Analytics Engineering      
-      
-      This model contains the production ready data for gainsight task objects. 
+
+      This model contains the production ready data for gainsight task objects.
 
     columns:
       - name: task_id
@@ -1220,11 +1210,11 @@ models:
 
       - name: task_status
         description: |
-          {{ doc("gainsight_task__task_status") }}    
+          {{ doc("gainsight_task__task_status") }}
 
       - name: task_name
         description: |
-          {{ doc("stg_gainsight_deel__cs_task__task_name") }}              
+          {{ doc("stg_gainsight_deel__cs_task__task_name") }}
 
       - name: description
         description: |
@@ -1297,7 +1287,7 @@ models:
   - name: gainsight_success_plan
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model contains the production ready data for Gainsight Success Plans.
 
     columns:
@@ -1338,27 +1328,27 @@ models:
 
       - name: prm_1_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__prm_1_email") }}   
+          {{ doc("stg_gainsight_deel__success_plan__prm_1_email") }}
 
       - name: prm_2_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__prm_2_email") }}   
+          {{ doc("stg_gainsight_deel__success_plan__prm_2_email") }}
 
       - name: pim_1_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__pim_1_email") }}   
+          {{ doc("stg_gainsight_deel__success_plan__pim_1_email") }}
 
       - name: pim_2_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__pim_2_email") }}   
+          {{ doc("stg_gainsight_deel__success_plan__pim_2_email") }}
 
       - name: prmpim_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}             
+          {{ doc("stg_gainsight_deel__success_plan__prmpim_email") }}
 
       - name: success_plan_type
         description: |
-          {{ doc("gainsight_success_plan__success_plan_type") }}          
+          {{ doc("gainsight_success_plan__success_plan_type") }}
 
       - name: objective_total
         description: |
@@ -1386,39 +1376,39 @@ models:
 
       - name: employees_onboarded_gp
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_gp") }} 
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_gp") }}
 
       - name: employees_onboarded_eor
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_eor") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_eor") }}
 
       - name: employees_onboarded_hris
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_hris") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_hris") }}
 
       - name: employees_onboarded_ic
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_ic") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_ic") }}
 
       - name: employees_onboarded_shield
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_shield") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_shield") }}
 
       - name: employees_onboarded_peo
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_peo") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_peo") }}
 
       - name: employees_onboarded_usp
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_usp") }}   
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarded_usp") }}
 
       - name: percent_complete
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}   
+          {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
 
       - name: days_onboarding_delay
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_delay") }}   
+          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_delay") }}
 
       - name: is_overdue
         description: |
@@ -1442,7 +1432,7 @@ models:
 
       - name: is_cancelled
         description: |
-          {{ doc("int_gainsight_success_plan__is_cancelled") }}          
+          {{ doc("int_gainsight_success_plan__is_cancelled") }}
 
       - name: is_onboarding_delayed
         description: |
@@ -1470,7 +1460,7 @@ models:
 
       - name: cancelled_date
         description: |
-          {{ doc("int_gainsight_success_plan__cancelled_date") }}          
+          {{ doc("int_gainsight_success_plan__cancelled_date") }}
 
       - name: actual_go_live_date
         description: |
@@ -1491,14 +1481,13 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
-          
 
   - name: cs_activity_monthly
     description: |
       Data Owner: CS Analytics Engineering      
             
       This model is intended to present a record per month | organization | owner (differs across data objects).
-      
+
       The goal of this table is to define KPIs for CS monthly tracking, and aggregate different objects together on a single granularity. This include objects like Gainsight, Revenue, Terminations, JIRA, and more. In order to this, we import various activity models and aggregate to the monthly level per organization and given owner. 
 
       Note: 
@@ -1506,14 +1495,12 @@ models:
       * This table will have iterations/addition in the forseeable future, more documentation to come as we progress through development
     columns:
       - name: unique_key
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null
 
-
 exposures:
-
   - name: churn_and_retention
     type: dashboard
     url: https://deel.cloud.looker.com/explore/success/churn_and_retention
@@ -1541,13 +1528,13 @@ exposures:
     url: https://deel.cloud.looker.com/explore/success/vitally_project
     description: |
       This exposure represents the Vitally Projects explore. This contains data around Vitally Projects from the API connection. 
-      
+
       For this explore, we provide the following capabilities:
       * You can explore Vitally Projects with full access to all data
       * You can access Vitally Tasks that are associated with a Project ID 
       * You can access CSAT data that is from Global Payroll surveys
       * We join to Salesforce User data so you can explore via Project Owner and Task Assignee
-      
+
       Note:
       * The CSAT is joined through a key generated by the organization and country name combinations. In the case that multiple projects exist for a single organization and country combination, we will present duplicated survey results.
     depends_on:

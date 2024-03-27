@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__legal_entity_credit_scores
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Staging model with data from the database public.legal_entity_credit_scores to be consumed downstream
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Staging model with data from the database public.legal_entity_credit_scores to be consumed downstream
 
     columns:
       - name: legal_entity_score_id

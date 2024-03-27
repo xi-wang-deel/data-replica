@@ -63,7 +63,7 @@ snapshots:
       - name: benefit_enrollment_window_ends_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__benefit_enrollment_window_ends_at") }}
-      
+
       - name: first_billing_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__first_billing_at") }}

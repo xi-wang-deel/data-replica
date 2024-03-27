@@ -4,9 +4,9 @@ models:
   - name: stg_deel_public__employee_onboarding_steps
     description: |
       Data Owner: Charlie Verrell, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
-      
+
       DEV Owner: 
 
       Staging file containing employee onboarding data by onboarding step
@@ -37,7 +37,7 @@ models:
 
       - name: is_required_for_payroll
         description: |
-          {{ doc("deel_public__employee_onboarding_steps_is_required_for_payroll") }} 
+          {{ doc("deel_public__employee_onboarding_steps_is_required_for_payroll") }}
 
       - name: is_display_for_employee
         description: |
@@ -57,4 +57,4 @@ models:
 
       - name: deleted_at
         description: |
-          {{ doc("deel_public__employee_onboarding_steps_deleted_at") }} 
+          {{ doc("deel_public__employee_onboarding_steps_deleted_at") }}

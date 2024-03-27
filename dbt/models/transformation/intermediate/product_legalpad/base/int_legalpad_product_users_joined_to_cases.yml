@@ -4,7 +4,7 @@ models:
   - name: int_legalpad_product_users_joined_to_cases
     description: |
       Owner: Elijah Evans
-      
+
       Table that joins Legalpad product users to cases for both beneficiaries and case owners.
 
     columns:

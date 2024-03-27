@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__issue
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -17,120 +16,120 @@ models:
     columns:
       - name: id
         description: |
-            {{ doc("jira_deel_issue__id") }}
+          {{ doc("jira_deel_issue__id") }}
 
       - name: key
         description: |
-            {{ doc("jira_deel_issue__key") }}
+          {{ doc("jira_deel_issue__key") }}
 
       - name: parent_id
         description: |
-            {{ doc("jira_deel_issue__parent_id") }}
+          {{ doc("jira_deel_issue__parent_id") }}
 
       - name: resolution
         description: |
-            {{ doc("jira_deel_issue__resolution") }}
+          {{ doc("jira_deel_issue__resolution") }}
 
       - name: last_viewed
         description: |
-            {{ doc("jira_deel_issue__last_viewed") }}
+          {{ doc("jira_deel_issue__last_viewed") }}
 
       - name: _original_estimate
         description: |
-            {{ doc("jira_deel_issue___original_estimate") }}
+          {{ doc("jira_deel_issue___original_estimate") }}
 
       - name: assignee
         description: |
-            {{ doc("jira_deel_issue__assignee") }}
+          {{ doc("jira_deel_issue__assignee") }}
 
       - name: reporter
         description: |
-            {{ doc("jira_deel_issue__reporter") }}
+          {{ doc("jira_deel_issue__reporter") }}
 
       - name: issue_type
         description: |
-            {{ doc("jira_deel_issue__issue_type") }}
+          {{ doc("jira_deel_issue__issue_type") }}
 
       - name: project
         description: |
-            {{ doc("jira_deel_issue__project") }}
+          {{ doc("jira_deel_issue__project") }}
 
       - name: resolved
         description: |
-            {{ doc("jira_deel_issue__resolved") }}
+          {{ doc("jira_deel_issue__resolved") }}
 
       - name: updated
         description: |
-            {{ doc("jira_deel_issue__updated") }}
+          {{ doc("jira_deel_issue__updated") }}
 
       - name: original_estimate
         description: |
-            {{ doc("jira_deel_issue__original_estimate") }}
+          {{ doc("jira_deel_issue__original_estimate") }}
 
       - name: description
         description: |
-            {{ doc("jira_deel_issue__description") }}
+          {{ doc("jira_deel_issue__description") }}
 
       - name: summary
         description: |
-            {{ doc("jira_deel_issue__summary") }}
+          {{ doc("jira_deel_issue__summary") }}
 
       - name: environment
         description: |
-            {{ doc("jira_deel_issue__environment") }}
+          {{ doc("jira_deel_issue__environment") }}
 
       - name: due_date
         description: |
-            {{ doc("jira_deel_issue__due_date") }}
+          {{ doc("jira_deel_issue__due_date") }}
 
       - name: status_category_changed
         description: |
-            {{ doc("jira_deel_issue__status_category_changed") }}
+          {{ doc("jira_deel_issue__status_category_changed") }}
 
       - name: priority
         description: |
-            {{ doc("jira_deel_issue__priority") }}
+          {{ doc("jira_deel_issue__priority") }}
 
       - name: remaining_estimate
         description: |
-            {{ doc("jira_deel_issue__remaining_estimate") }}
+          {{ doc("jira_deel_issue__remaining_estimate") }}
 
       - name: status
         description: |
-            {{ doc("jira_deel_issue__status") }}
+          {{ doc("jira_deel_issue__status") }}
 
       - name: _remaining_estimate
         description: |
-            {{ doc("jira_deel_issue__remaining_estimate") }}
+          {{ doc("jira_deel_issue__remaining_estimate") }}
 
       - name: creator
         description: |
-            {{ doc("jira_deel_issue__creator") }}
+          {{ doc("jira_deel_issue__creator") }}
 
       - name: time_spent
         description: |
-            {{ doc("jira_deel_issue__time_spent") }}
+          {{ doc("jira_deel_issue__time_spent") }}
 
       - name: _time_spent
         description: |
-            {{ doc("jira_deel_issue__time_spent") }}
+          {{ doc("jira_deel_issue__time_spent") }}
 
       - name: work_ratio
         description: |
-            {{ doc("jira_deel_issue__work_ratio") }}
+          {{ doc("jira_deel_issue__work_ratio") }}
 
       - name: created
         description: |
-            {{ doc("jira_deel_issue__created") }}
+          {{ doc("jira_deel_issue__created") }}
 
       - name: security_level
         description: |
-            {{ doc("jira_deel_issue__security_level") }}
+          {{ doc("jira_deel_issue__security_level") }}
 
       - name: _fivetran_deleted
         description: |
-            {{ doc("jira_deel_issue___fivetran_deleted") }}
+          {{ doc("jira_deel_issue___fivetran_deleted") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_issue___fivetran_synced") }}
+          {{ doc("jira_deel_issue___fivetran_synced") }}

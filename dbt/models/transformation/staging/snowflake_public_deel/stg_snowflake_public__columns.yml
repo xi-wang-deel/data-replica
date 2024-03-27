@@ -1,15 +1,13 @@
 version: 2
 
 models:
-
   - name: stg_snowflake_public__columns
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Union of two tables from two information schema (Transformation, Analytics)
 
     columns:
-
       - name: unique_key
         description: "unique key for each row"
         tests:

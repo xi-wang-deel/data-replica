@@ -4,7 +4,7 @@ models:
   - name: int_salesforce_legalpad_cases
     description: |
       Owner: Elijah Evans
-      
+
       Base view for transformed case data flowing from Salesforce
 
     columns:

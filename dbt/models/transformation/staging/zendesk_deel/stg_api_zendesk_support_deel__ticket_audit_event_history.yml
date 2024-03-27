@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_api_zendesk_support_deel__ticket_audit_event_history
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Audits are a read-only history of all updates to a ticket. When a ticket is updated in Zendesk Support, an audit is stored. Each audit represents a single update to the ticket. An update can consist of one or more events.
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/
 
     columns:
-
       - name: audit_id
         description: |
           {{ doc("api_zendesk_support_deel__ticket_audit__audit_id") }}

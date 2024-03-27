@@ -6,13 +6,13 @@ snapshots:
       Data Owner: CS Analytics Engineering      
             
       Model Description: This model is for transforming Deel product data into CS ready event logs. This data is then modeled into an outbound integration, and ingested into Gainsight. 
-      
+
       The model takes various types or product data, and formats then into a row. Within each record, we store various identifier, as well as a JSON object that contains key values that CS deems important.
 
       Note, this model invalidates hard deletes, meaning events captured at a moment in time will be marked deleted after they no longer can be created.
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         tests:
           - unique:
               where: "dbt_valid_to is null"

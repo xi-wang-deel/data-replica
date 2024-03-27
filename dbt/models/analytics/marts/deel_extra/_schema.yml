@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: wework_activity
-    description:  |
+    description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
       Slack Channel ID: C0609TD9C6N
@@ -154,7 +154,7 @@ models:
   - name: dpa_agreement_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
@@ -199,7 +199,7 @@ models:
   - name: nda_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
@@ -244,7 +244,7 @@ models:
   - name: contractor_file_requirements_and_uploads
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk
@@ -461,7 +461,7 @@ models:
   - name: travel_insurance_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
@@ -543,7 +543,7 @@ models:
 
       - name: client_id
         description: |
-          {{ doc("deel_public_equipments__client_id") }}          
+          {{ doc("deel_public_equipments__client_id") }}
 
       - name: device_id
         description: |
@@ -603,7 +603,7 @@ models:
 
       - name: is_modification
         description: |
-          {{ doc("stg_deel_public__equipment_usages__is_modification") }}          
+          {{ doc("stg_deel_public__equipment_usages__is_modification") }}
 
       - name: equipment_usage_status
         description: |
@@ -628,8 +628,6 @@ models:
       - name: is_provided_equipment_active
         description: |
           {{ doc("int_provided_equipments__is_provided_equipment_active") }}
-
-
 
   - name: hofy_equipments
     description: |
@@ -687,11 +685,11 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hofy_equipment__created_at") }}    
+          {{ doc("deel_public_hofy_equipment__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_hofy_equipment__updated_at") }}          
+          {{ doc("deel_public_hofy_equipment__updated_at") }}
 
       - name: collection_requested_at
         description: |
@@ -757,11 +755,11 @@ models:
   - name: equities
     description: |
       Data Owner: Isin Pesch, Contractors
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Egor Yatsuk, Extra Team
-      
+
       Final model storing main information for equity feature.
 
     columns:
@@ -887,11 +885,11 @@ models:
   - name: equities_with_contracts
     description: |
       Data Owner: Isin Pesch, Contractors
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Egor Yatsuk, Extra Team
-      
+
       Final model storing information for equity feature with its attached contract.
 
     columns:
@@ -968,7 +966,7 @@ models:
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
-      
+
       Final model of organizations agreements for eor equity service.
 
     columns:

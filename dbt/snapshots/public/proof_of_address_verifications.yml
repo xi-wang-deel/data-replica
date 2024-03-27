@@ -2,8 +2,8 @@ version: 2
 
 snapshots:
   - name: proof_of_address_verifications_snapshot
-    description:  ProofOfAddressVerifications snapshot
-              
+    description: ProofOfAddressVerifications snapshot
+
     columns:
       - name: poa_verification_id
         description: Technical ID

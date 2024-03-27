@@ -10,7 +10,7 @@ models:
       DEV Owner: Connectivity - API
 
       This model is a joined version of survey submissions with survey applications data.
-      
+
       The grain of this model is 1 row per app submitted.
 
     columns:
@@ -109,7 +109,7 @@ models:
 
       - name: error_message
         description: |
-          {{ doc("stg_deel_integrations__events__error_message") }} 
+          {{ doc("stg_deel_integrations__events__error_message") }}
 
       - name: is_synced
         description: |

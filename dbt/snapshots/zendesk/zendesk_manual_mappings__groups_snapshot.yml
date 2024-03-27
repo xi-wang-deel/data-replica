@@ -1,7 +1,6 @@
 version: 2
 
 snapshots:
-
   - name: zendesk_manual_mappings__groups_snapshot
     description: |
       Data Owner: Javier Gamboa

@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: int_deel_mobility__application_stage_duration
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table that calculates the hours to complete between each status for the VIA process
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table that calculates the hours to complete between each status for the VIA process
 
     columns:
       - name: id

@@ -1,2918 +1,2914 @@
 version: 2
 
 models:
-    - name: dim_jira_boards
-      description:  |
-        Data Owner: Javier Gamboa
-      
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: "Dim Jira Boards" links boards to issues in a many-to-many relationship. JIRA Boards can aggregate several Projects and their JIRA Issues. Jira Boards play a crucial role in managing projects. They can aggregate tasks from multiple projects and facilitate a many-to-many relationship with issues. While a Jira project contains all the tasks needed for a specific goal, a Jira board is the dynamic tool used to oversee these tasks from creation to completion. Boards are versatile tools, adapting to different team working styles. For instance: Scrum Teams: Use the board to display a prioritized set of issues committed to completing within a sprint. Other issues reside in the backlog. Kanban Teams: Employ the board as their work management tool for all issues, guiding each issue through columns from creation to completion. Large Projects or Multiple Workstreams: Utilize multiple or cross-project boards to effectively track and manage various types of work. These boards come in different types such as Kanban, Scrum, Simple, or null, allowing teams to choose the most suitable approach for their unique workflows.
-
-      columns:
-        - name: board_id
-          description: |
-            {{ doc("jira_deel_board__id") }}
-          tests:
-            - not_null
-
-        - name: board_name
-          description: |
-            {{ doc("jira_deel_board__name") }}
-
-        - name: board_type
-          description: |
-            {{ doc("jira_deel_board__type") }}
-
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-
-    - name: dim_jira_issues_labels
-      description:  |
-        Data Owner: Javier Gamboa
-      
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: The "Dim Jira Issues labels" table is like a neat list that keeps track of labels assigned to different tasks or issues in Jira. Imagine it as a table where each row represents a specific label attached to a Jira issue. This helps you see, at a glance, how many times a particular label has been used across all your tasks. In simpler terms, it's a way to organize and count labels to understand which issues or tasks are associated with certain keywords or themes. This makes it easy to measure the performance or progress of specific topics or tasks by looking at the number of times their corresponding labels appear in the table. It's like a quick summary to see what's going on with different aspects of your Jira issues. Labels in Jira are tags or keywords that you can add to issues to show whether they possess certain characteristics.
-
-      columns:
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-          tests:
-            - not_null
-
-        - name: label_value
-          description: |
-            {{ doc("dim_jira_issue_labels__label_value") }}
-
-    - name: dim_jira_status_duration
-      description: |
-        Data Owner: Javier Gamboa
-      
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: The "Dim Jira Status Duration " table calculates the hours & number of times a ticket spent in each status. Its primary function is to facilitate the easy display of durations for a JIRA issue in a specific status. This includes providing insights into the average or median time an issue remained in a particular status.
-
-      columns:
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-          tests:
-            - unique
-            - not_null
-
-        - name: total_hours_as_new
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_new") }}
-
-        - name: total_hours_as_backlog
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_backlog") }}
-
-        - name: total_hours_as_blocked
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_blocked") }}
-
-        - name: total_hours_as_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_in_progress") }}
-
-        - name: total_hours_as_pending_external
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending_external") }}
-
-        - name: total_hours_as_awaiting_feedback
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_awaiting_feedback") }}
-
-        - name: total_hours_as_pending_internal
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending_internal") }}
-
-        - name: total_hours_as_onhold
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_onhold") }}
-
-        - name: total_hours_as_open
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_open") }}
-
-        - name: total_hours_as_reopened
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_reopened") }}
-
-        - name: total_hours_as_priority_triage
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_priority_triage") }}
-
-        - name: total_hours_as_selected_for_dev
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_selected_for_dev") }}
-
-        - name: total_hours_as_ready_for_dev
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_ready_for_dev") }}
-
-        - name: total_hours_as_pending
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending") }}
-
-        - name: total_hours_as_pending_call
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending_call") }} 
-
-        - name: total_hours_as_pending_requestor
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending_requestor") }}
-
-        - name: total_hours_until_final_solved_without_inbetween_temporary_solved
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_until_final_solved_without_inbetween_temporary_solved") }} 
-
-        - name: total_hours_as_in_review
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_in_review") }}
-
-        - name: total_hours_as_in_testing
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_in_testing") }} 
-
-        - name: total_hours_as_pending_merge
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending_merge") }}
-
-        - name: total_hours_as_ready_to_deploy
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_ready_to_deploy") }} 
-
-        - name: total_hours_as_pending_customer
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending_customer") }}
-
-        - name: total_hours_as_pending_external_party
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_pending_external_party") }}
-  
-        - name: total_hours_as_hrx_to_execute
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_hrx_to_execute") }}
-
-        - name: total_hours_as_escalated
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_escalated") }}
-
-        - name: total_hours_as_approval_required
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_approval_required") }}
-
-        - name: total_hours_as_resolved_on_branch
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_resolved_on_branch") }}
-
-        - name: total_hours_as_resolved
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_resolved") }}
-
-        - name: total_hours_as_qa_blocked
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_qa_blocked") }}
-
-        - name: total_hours_as_not_started
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_not_started") }}
-
-        - name: total_hours_as_in_discovery
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_in_discovery") }}
-
-        - name: total_hours_as_in_design
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_in_design") }}
-
-        - name: total_hours_as_parked
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_parked") }}
-
-        - name: total_hours_as_archive
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_archive") }}
-
-        - name: total_hours_as_clarification_needed
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_clarification_needed") }}
-
-        - name: total_hours_as_doc_check_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_doc_check_in_progress") }}
-
-        - name: total_hours_as_sent_to_vensure
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_sent_to_vensure") }}
-
-        - name: total_hours_as_rebranding_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_rebranding_in_progress") }}
-
-        - name: total_hours_as_getting_info_from_reporter
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_getting_info_from_reporter") }}
-
-        - name: total_business_hours_as_new
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
-
-        - name: total_business_hours_as_backlog
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_backlog") }}
-
-        - name: total_business_hours_as_blocked
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_blocked") }}
-
-        - name: total_business_hours_as_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_in_progress") }}
-
-        - name: total_business_hours_as_pending_external
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending_external") }}
-
-        - name: total_business_hours_as_awaiting_feedback
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_awaiting_feedback") }}
-
-        - name: total_business_hours_as_pending_internal
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending_internal") }}
-
-        - name: total_business_hours_as_onhold
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_onhold") }}
-
-        - name: total_business_hours_as_open
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_open") }}
-
-        - name: total_business_hours_as_reopened
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_reopened") }}
-
-        - name: total_business_hours_as_priority_triage
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_priority_triage") }}
-
-        - name: total_business_hours_as_selected_for_dev
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_selected_for_dev") }}
-
-        - name: total_business_hours_as_ready_for_dev
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_ready_for_dev") }}
-
-        - name: total_business_hours_as_pending
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending") }}
-
-        - name: total_business_hours_as_pending_call
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending_call") }}
-  
-        - name: total_business_hours_as_pending_requestor
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending_requestor") }}
-
-        - name: total_business_hours_until_final_solved_without_inbetween_temporary_solved
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_until_final_solved_without_inbetween_temporary_solved") }}
-
-        - name: total_business_hours_as_in_review
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_in_review") }}
-
-        - name: total_business_hours_as_in_testing
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_in_testing") }}
-
-        - name: total_business_hours_as_pending_merge
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending_merge") }}
-
-        - name: total_business_hours_as_ready_to_deploy
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_ready_to_deploy") }}
-
-        - name: total_business_hours_as_pending_customer
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending_customer") }}
-
-        - name: total_business_hours_as_pending_external_party
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_pending_external_party") }}
-
-        - name: total_business_hours_as_hrx_to_execute
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_hrx_to_execute") }}
-
-        - name: total_business_hours_as_escalated
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_escalated") }}
-
-        - name: total_business_hours_as_approval_required
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_approval_required") }}
-
-        - name: total_business_hours_as_resolved_on_branch
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_resolved_on_branch") }}
-
-        - name: total_business_hours_as_resolved
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_resolved") }}
-
-        - name: total_business_hours_as_qa_blocked
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_qa_blocked") }}
-
-        - name: total_business_hours_as_not_started
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_not_started") }}  
-
-        - name: total_business_hours_as_not_started
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_not_started") }}
-
-        - name: total_business_hours_as_in_discovery
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_in_discovery") }}
-
-        - name: total_business_hours_as_in_design
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_in_design") }}  
-
-        - name: total_business_hours_as_parked
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_parked") }}
-
-        - name: total_business_hours_as_archive
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_archive") }}
-
-        - name: total_business_hours_as_clarification_needed
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_clarification_needed") }}
-
-        - name: total_business_hours_as_doc_check_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_doc_check_in_progress") }}
-
-        - name: total_business_hours_as_sent_to_vensure
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_sent_to_vensure") }}
-
-        - name: total_business_hours_as_rebranding_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_rebranding_in_progress") }}
-
-        - name: total_business_hours_as_getting_info_from_reporter
-          description: |
-            {{ doc("dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter") }}
-
-        - name: total_hours_as_new_in_sprint
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_new_in_sprint") }}  
-
-        - name: total_hours_as_backlog_in_sprint
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_backlog_in_sprint") }}
-
-        - name: total_hours_as_blocked_in_sprint
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_blocked_in_sprint") }}
-
-        - name: total_hours_as_in_progress_in_sprint
-          description: |
-            {{ doc("dim_jira_status_duration__total_hours_as_in_progress_in_sprint") }}  
-
-        - name: total_times_as_new
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_new") }}
-
-        - name: total_times_as_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_in_progress") }}
-
-        - name: total_times_as_pending_requestor
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_pending_requestor") }} 
-
-        - name: total_times_as_pending_customer
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_pending_customer") }}
-
-        - name: total_times_as_open
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_open") }}           
-
-        - name: total_times_as_reopened
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_reopened") }}     
-
-        - name: total_times_as_cancel
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_cancel") }} 
-
-        - name: total_times_as_clarification_needed
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_clarification_needed") }} 
-
-        - name: total_times_as_doc_check_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_doc_check_in_progress") }}
-
-        - name: total_times_as_sent_to_vensure
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_sent_to_vensure") }}
-
-        - name: total_times_as_rebranding_in_progress
-          description: |
-            {{ doc("dim_jira_status_duration__total_times_as_rebranding_in_progress") }}
-
-    - name: fact_jira_agg_daily_backlog
-      description:  |
-        Data Owner: Javier Gamboa
-      
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
-
-      columns:
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-
-        - name: assignee_id
-          description: |
-            {{ doc("jira_deel_user__id") }}
-
-        - name: status
-          description: |
-            {{ doc("fact_jira_agg_daily_backlog__status") }}
-
-        - name: status_category
-          description: |
-            {{ doc("fact_jira_agg_daily_backlog__status_category") }}
-
-        - name: team_assigned
-          description: |
-            {{ doc("fact_jira_agg_daily_backlog__team_assigned") }}
-
-        - name: ops_sd_subcategory
-          description: |
-            {{ doc("fact_jira_agg_daily_backlog__ops_sd_subcategory") }}
-
-        - name: assignee
-          description: |
-            {{ doc("fact_jira_agg_daily_backlog__assignee") }}
-
-        - name: assignee_email
-          description: |
-            {{ doc("fact_jira_agg_daily_backlog__assignee_email") }}
-
-        - name: d_day_number
-          description: "Month Day number"
-
-        - name: days_since_created
-          description: |
-            {{ doc("int_jira_deel_issues__days_open") }}   
-
-        - name: is_tpt_sla_breached
-          description: |
-            {{ doc("fact_jira_agg_daily_backlog__is_tpt_sla_breached") }}
-
-        - name: d_date
-          description: "Calendar Date"
-
-
-
-    - name: fact_jira_issue_links
-      description: |
-        Data Owner: Javier Gamboa
-        
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: This model stores the relationship between different JIRA ISSUES. Issues can be linked through several type of relationships (i.e; blocks , relates to, is cloned by, split from, must be completed after, clones, is implemented by, must be completed with, implements, reviews). Linked Issues can belong to different Projects or Boards.
-
-      columns:
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-
-        - name: related_issue_id
-          description: |
-            {{ doc("jira_deel_issue_link__related_issue_id") }}
-
-        - name: relationship
-          description: |
-            {{ doc("jira_deel_issue_link__relationship") }}
-
-        - name: related_issue_key
-          description: |
-            {{ doc("fact_jira_issue_links__related_issue_key") }}
-
-        - name: related_issue_summary
-          description: |
-            {{ doc("fact_jira_issue_links__related_issue_summary") }}
-
-        - name: related_issue_project_key
-          description: |
-            {{ doc("fact_jira_issue_links__related_issue_project_key") }}
-
-    - name: fact_jira_issues
-      description: |
-        Data Owner: Javier Gamboa
-  
-        Slack Channel ID:
-  
-        DEV Owner: N/A
-  
-        Model Description: Table stores all JIRA issues current details. Only Requested Projects are synced in Looker - If you need to sync a new project reach out through #deel-data. Deleted Issues are filtered out and wont be visible in this table.
-
-      columns:
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-          tests:
-            - unique
-            - not_null
-
-        - name: created_at
-          description: |
-            {{ doc("jira_deel_issue__created") }}
-
-        - name: issue_key
-          description: |
-            {{ doc("jira_deel_issue__key") }}
-
-        - name: issue_summary
-          description: |
-            {{ doc("jira_deel_issue__summary") }}
-
-        - name: issue_description
-          description: |
-            {{ doc("jira_deel_issue__description") }}
-
-        - name: resolution
-          description: |
-            {{ doc("jira_deel_issue__resolution") }}
-
-        - name: resolved_at
-          description: |
-            {{ doc("jira_deel_issue__resolved") }}
-
-        - name: due_date
-          description: |
-            {{ doc("jira_deel_issue__due_date") }}
-
-        - name: project_key
-          description: |
-            {{ doc("jira_deel_project__key") }}
-
-        - name: project_name
-          description: |
-            {{ doc("jira_deel_project__name") }}
-
-        - name: project_category
-          description: |
-            {{ doc("jira_deel_project_category__name") }}
-
-        - name: assignee_name
-          description: |
-            {{ doc("jira_deel_user__username") }}
-
-        - name: assignee_email
-          description: |
-            {{ doc("jira_deel_user__email") }}
-
-        - name: lead_name
-          description: |
-            {{ doc("jira_deel_user__username") }}
-
-        - name: reporter_id
-          description: |
-            {{ doc("jira_deel_user__id") }}
-
-        - name: reporter_name
-          description: |
-            {{ doc("jira_deel_user__username") }}
-
-        - name: reporter_email
-          description: |
-            {{ doc("jira_deel_user__email") }}
-
-        - name: user_group_dev
-          description: |
-            {{ doc("int_jira_deel_issues__user_group_dev") }}
-
-        - name: priority
-          description: |
-            {{ doc("jira_deel_issue__priority") }}
-
-        - name: priority_order
-          description: |
-            {{ doc("jira_deel_priority__priority_order") }}
-
-        - name: status_category
-          description: |
-            {{ doc("jira_deel_status__status_category_id") }}
-
-        - name: status_name
-          description: |
-            {{ doc("jira_deel_status__name") }}
-
-        - name: issue_type
-          description: |
-            {{ doc("jira_deel_issue__issue_type") }}
-
-        - name: reporter_groups
-          description: |
-            {{ doc("jira_deel_user_group__group_name") }}
-
-        - name: form_name
-          description: |
-            {{ doc("jira_deel_request_type__name") }}
-
-        - name: is_reporter_employee_experience
-          description: |
-            {{ doc("int_jira_deel_issues__is_reporter_employee_experience") }}
-
-        - name: created_date_category
-          description: |
-            {{ doc("int_jira_deel_issues__created_date_category") }}
-
-        - name: days_open
-          description: |
-            {{ doc("int_jira_deel_issues__days_open") }}
-
-        - name: hours_to_resolution
-          description: |
-            {{ doc("int_jira_deel_issues__hours_to_resolution") }}
-
-        - name: oshd_subcategory
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_subcategory") }}
-
-        - name: oshd_subcategory_2
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_subcategory_2") }}
-
-        - name: issue_domain
-          description: |
-            {{ doc("int_jira_deel_issues__issue_domain") }}
-
-        - name: l2_and_l3_main_or_sub_category
-          description: |
-            {{ doc("int_jira_deel_issues__l2_and_l3_main_or_sub_category") }}
-
-        - name: first_release_date
-          description: |
-            {{ doc("int_jira_deel_issues__first_release_date") }}
-
-        - name: current_release_date
-          description: |
-            {{ doc("int_jira_deel_issues__current_release_date") }}
-
-        - name: release_status
-          description: |
-            { doc("int_jira_deel_issues__release_status") }
-
-        - name: release_pm
-          description: |
-            { doc("int_jira_deel_issues__release_pm") }
-
-        - name: product_ops
-          description: |
-            { doc("int_jira_deel_issues__product_ops") }
-
-        - name: release_tier
-          description: |
-            { doc("int_jira_deel_issues__release_tier") }
-
-        - name: gtm_item
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_item") }}
-
-        - name: financial_implications
-          description: |
-            {{ doc("int_jira_deel_issues__financial_implications") }}
-
-        - name: gtm_product_vertical
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_vertical") }}
-
-        - name: release_type
-          description: |
-            {{ doc("int_jira_deel_issues__release_type") }}
-
-        - name: stakeholders
-          description: |
-            {{ doc("int_jira_deel_issues__stakeholders") }}
-
-        - name: flag_if_any_of_the_following_apply_to_your_release
-          description: |
-            {{ doc("int_jira_deel_issues__flag_if_any_of_the_following_apply_to_your_release") }}
-
-        - name: gtm_product_sla_compliance
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_sla_compliance") }}
-
-        - name: gtm_product_governance_compliance
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_governance_compliance") }}
-
-        - name: gtm_product_governance_epic_delays
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_governance_epic_delays") }}
-
-        - name: gtm_product_governance_closed_tickets
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_governance_closed_tickets") }}
-
-        - name: gtm_stakeholder_governance_closed_tickets
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_stakeholder_governance_closed_tickets") }}
-
-        - name: gtm_successful_compliance
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_successful_compliance") }}
-
-        - name: gtm_ticket_type
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_ticket_type") }}
-
-        - name: gtm_stakeholder_ticket_type
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_stakeholder_ticket_type") }}
-
-        - name: gtm_stakeholder_governance_team_level_compliance
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_stakeholder_governance_team_level_compliance") }}
-
-        - name: gtm_product_team
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_team") }}
-
-        - name: gtm_release_type
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_release_type") }}
-
-        - name: gtm_rollout_plan
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_rollout_plan") }}
-
-        - name: gtm_product_director
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_director") }}
-
-        - name: gtm_product_ops_manager
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_product_ops_manager") }}
-
-        - name: gtm_success_metric
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_success_metric") }}
-
-        - name: gtm_looker_metric
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_looker_metric") }}
-
-        - name: gtm_success_status
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_success_status") }}
-
-        - name: gtm_who_is_impacted
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_who_is_impacted") }}
-
-        - name: gtm_who_is_impacted_additional_details
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_who_is_impacted_additional_details") }}      
-
-        - name: gtm_who_is_not_impacted
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_who_is_not_impacted") }}
-
-        - name: gtm_rollout_plan_details
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_rollout_plan_details") }}
-
-        - name: gtm_confirm_if_any_implications_associated
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_confirm_if_any_implications_associated") }}
-
-        - name: gtm_release_friendly_name
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_release_friendly_name") }}
-
-        - name: gtm_comms_date_1
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_comms_date_1") }}
-
-        - name: gtm_comms_date_2
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_comms_date_2") }}
-
-        - name: gtm_comms_date_3
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_comms_date_3") }}
-
-        - name: gtm_comms_date_4
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_comms_date_4") }}
-
-        - name: gtm_comms_date_5
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_comms_date_5") }}
-
-        - name: gtm_release_require_comms_to_be_sent
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_release_require_comms_to_be_sent") }}
-
-        - name: gtm_comms_notes
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_comms_notes") }}
-
-        - name: gtm_release_caused_by_compliance_reason
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_release_caused_by_compliance_reason") }}
-
-        - name: gtm_compliance_related_details
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_compliance_related_details") }}
-
-        - name: gtm_release_impact_scale
-          description: |
-            {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
-
-        - name: gm_contract_id
-          description: |
-            {{ doc("int_jira_deel_issues__gm_contract_id") }}
-
-        - name: gm_country
-          description: |
-            {{ doc("int_jira_deel_issues__gm_country") }}
-
-        - name: gm_internal_visa
-          description: |
-            {{ doc("int_jira_deel_issues__gm_internal_visa") }}
-
-        - name: gm_visa_issuance_date
-          description: |
-            {{ doc("int_jira_deel_issues__gm_visa_issuance_date") }}
-
-        - name: gm_visa_expiration_date
-          description: |
-            {{ doc("int_jira_deel_issues__gm_visa_expiration_date") }}
-
-        - name: gm_pa_fee_invoice_issued_date
-          description: |
-            {{ doc("int_jira_deel_issues__gm_pa_fee_invoice_issued_date") }}
-
-        - name: gm_dep_fee_invoice_issued_date
-          description: |
-            {{ doc("int_jira_deel_issues__gm_dep_fee_invoice_issued_date") }}
-
-        - name: gm_doc_fee_invoice_issued_date
-          description: |
-            { doc("int_jira_deel_issues__gm_doc_fee_invoice_issued_date") }
-
-        - name: gm_cancellation_fee_invoice_issued_date
-          description: |
-            {{ doc("int_jira_deel_issues__gm_cancellation_fee_invoice_issued_date") }}
-
-        - name: gm_visa_type_array
-          description: |
-            {{ doc("int_jira_deel_issues__gm_visa_type_array") }}
-
-        - name: gm_request_type
-          description: |
-            {{ doc("int_jira_deel_issues__gm_request_type") }}
-
-        - name: gm_request_subtype
-          description: |
-            {{ doc("int_jira_deel_issues__gm_request_subtype") }}
-
-        - name: rr_department
-          description: |
-            {{ doc("int_jira_deel_issues__rr_department") }}
-
-        - name: rr_what_kind_of_op_risk
-          description: |
-            {{ doc("int_jira_deel_issues__rr_what_kind_of_op_risk") }}
-
-        - name: rr_data_breach_has_occured
-          description: |
-            {{ doc("int_jira_deel_issues__rr_data_breach_has_occured") }}
-
-        - name: rr_kind_of_third_party_risk
-          description: |
-            {{ doc("int_jira_deel_issues__rr_kind_of_third_party_risk") }}
-
-        - name: rr_kind_of_tech_risk
-          description: |
-            {{ doc("int_jira_deel_issues__rr_kind_of_tech_risk") }}
-
-        - name: rr_kind_of_data_risk
-          description: |
-            {{ doc("int_jira_deel_issues__rr_kind_of_data_risk") }}
-
-        - name: rr_kind_of_regulotaroy_risk
-          description: |
-            {{ doc("int_jira_deel_issues__rr_kind_of_regulotaroy_risk") }}
-
-        - name: rr_kind_of_data_breach
-          description: |
-            {{ doc("int_jira_deel_issues__rr_kind_of_data_breach") }}
-
-        - name: rr_description_of_impact
-          description: |
-            {{ doc("int_jira_deel_issues__rr_description_of_impact") }}
-
-        - name: rr_usd_amount_financial_impact
-          description: |
-            {{ doc("int_jira_deel_issues__rr_usd_amount_financial_impact") }}
-
-        - name: rr_number_of_users_affected
-          description: |
-            {{ doc("int_jira_deel_issues__rr_number_of_users_affected") }}
-
-        - name: rr_impact_type
-          description: |
-            {{ doc("int_jira_deel_issues__rr_impact_type") }}
-
-        - name: rr_risk_severity
-          description: |
-            {{ doc("int_jira_deel_issues__rr_risk_severity") }}
-
-        - name: rr_risk_probability
-          description: |
-            {{ doc("int_jira_deel_issues__rr_risk_probability") }}
-
-        - name: rr_actions_taken_to_remedy
-          description: |
-            {{ doc("int_jira_deel_issues__rr_actions_taken_to_remedy") }}
-
-        - name: rr_describe_actions_taken
-          description: |
-            {{ doc("int_jira_deel_issues__rr_describe_actions_taken") }}
-
-        - name: rr_describe_planned_actions
-          description: |
-            {{ doc("int_jira_deel_issues__rr_describe_planned_actions") }}
-
-        - name: rr_final_risk_event_score
-          description: |
-            {{ doc("int_jira_deel_issues__rr_final_risk_event_score") }}
-
-        - name: rr_risk_manager_name
-          description: |
-            {{ doc("int_jira_deel_issues__rr_risk_manager_name") }}
-
-        - name: rr_risk_owner_name
-          description: |
-            {{ doc("int_jira_deel_issues__rr_risk_owner_name") }}
-
-        - name: rr_mass_terminations
-          description: |
-            {{ doc("int_jira_deel_issues__rr_mass_terminations") }}
-
-        - name: rr_risk_type
-          description: |
-            {{ doc("int_jira_deel_issues__rr_risk_type") }}
-
-        - name: rr_product_area
-          description: |
-            {{ doc("int_jira_deel_issues__rr_product_area") }}
-
-        - name: rr_team
-          description: |
-            {{ doc("int_jira_deel_issues__rr_team") }}
-
-        - name: rr_slack_channel
-          description: |
-            {{ doc("int_jira_deel_issues__rr_slack_channel") }}
-
-        - name: rr_due_date
-          description: |
-            {{ doc("int_jira_deel_issues__rr_due_date") }}
-
-        - name: rr_number_of_due_date_extensions
-          description: |
-            {{ doc("int_jira_deel_issues__rr_number_of_due_date_extensions") }}
-
-        - name: rr_score_accuracy
-          description: |
-            {{ doc("int_jira_deel_issues__rr_score_accuracy") }}
-
-        - name: rr_quality_of_context
-          description: |
-            {{ doc("int_jira_deel_issues__rr_quality_of_context") }}
-
-        - name: cxaa_request_type
-          description: |
-            {{ doc("int_jira_deel_issues__cxaa_request_type") }}
-
-        - name: cxaa_root_cause
-          description: |
-            {{ doc("int_jira_deel_issues__cxaa_root_cause") }}
-
-        - name: cxaa_root_cause_comment
-          description: |
-            {{ doc("int_jira_deel_issues__cxaa_root_cause_comment") }}
-
-        - name: cxaa_system
-          description: |
-            {{ doc("int_jira_deel_issues__cxaa_system") }}
-
-        - name: cxaa_system_subcategory
-          description: |
-            {{ doc("int_jira_deel_issues__cxaa_system_subcategory") }}
-
-        - name: pf_client
-          description: |
-            {{ doc("int_jira_deel_issues__pf_client") }}
-
-        - name: pf_client_admin_link
-          description: |
-            {{ doc("int_jira_deel_issues__pf_client_admin_link") }}
-
-        - name: pf_client_tier
-          description: |
-            {{ doc("int_jira_deel_issues__pf_client_tier") }}
-
-        - name: pf_client_arr
-          description: |
-            {{ doc("int_jira_deel_issues__pf_client_arr") }}
-
-        - name: pf_churn_risk_score
-          description: |
-            {{ doc("int_jira_deel_issues__pf_churn_risk_score") }}
-
-        - name: pf_churn_risk_justification
-          description: |
-            {{ doc("int_jira_deel_issues__pf_churn_risk_justification") }}
-
-        - name: pf_description
-          description: |
-           {{ doc("int_jira_deel_issues__pf_description") }}
-
-        - name: pf_desired_solution
-          description: |
-            {{ doc("int_jira_deel_issues__pf_desired_solution") }}
-
-        - name: pf_csm_priority_score
-          description: |
-            {{ doc("int_jira_deel_issues__pf_csm_priority_score") }}
-
-        - name: pf_csm_priority_justification
-          description: |
-            {{ doc("int_jira_deel_issues__pf_csm_priority_justification") }}
-
-        - name: pf_product_vertical
-          description: |
-            {{ doc("int_jira_deel_issues__pf_product_vertical") }}
-
-        - name: pf_business_unit
-          description: |
-            {{ doc("int_jira_deel_issues__pf_business_unit") }}
-
-        - name: pf_feature_location
-          description: |
-            {{ doc("int_jira_deel_issues__pf_feature_location") }}
-
-        - name: pf_possible_disadvantages
-          description: |
-            {{ doc("int_jira_deel_issues__pf_possible_disadvantages") }}
-
-        - name: pf_jira_zd_link
-          description: |
-            {{ doc("int_jira_deel_issues__pf_jira_zd_link") }}
-
-        - name: pf_growth_opp
-          description: |
-            {{ doc("int_jira_deel_issues__pf_growth_opp") }}
-
-        - name: pf_due_date
-          description: |
-            {{ doc("int_jira_deel_issues__pf_due_date") }}
-
-        - name: pf_timestamp
-          description: |
-            {{ doc("int_jira_deel_issues__pf_timestamp") }}
-
-        - name: pf_reporter_team
-          description: |
-            {{ doc("int_jira_deel_issues__pf_reporter_team") }}
-
-        - name: pf_product_team
-          description: |
-            {{ doc("int_jira_deel_issues__pf_product_team") }}
-
-        - name: pf_product_roadmap_candidate_for
-          description: |
-            {{ doc("int_jira_deel_issues__pf_product_roadmap_candidate_for") }}
-
-        - name: pf_product_category
-          description: |
-            {{ doc("int_jira_deel_issues__pf_product_category") }}
-
-        - name: pf_product_category_per_pm
-          description: |
-            {{ doc("int_jira_deel_issues__pf_product_category_per_pm") }}
-
-        - name: pf_product_subcategory_per_pm
-          description: |
-            {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
-
-        - name: pf_times_duedate_updated
-          description: |
-            {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }} 
-
-        - name: pci_interview_type
-          description: |
-            {{ doc("int_jira_deel_issues__pci_interview_type") }}
-
-        - name: pci_product_vertical
-          description: |
-            {{ doc("int_jira_deel_issues__pci_product_vertical") }}
-
-        - name: pci_product_team_list
-          description: |
-            {{ doc("int_jira_deel_issues__pci_product_team_list") }}
-
-        - name: pci_interview_insights
-          description: |
-            {{ doc("int_jira_deel_issues__pci_interview_insights") }}
-
-        - name: pci_interview_date
-          description: |
-            {{ doc("int_jira_deel_issues__pci_interview_date") }}
-
-        - name: pci_interview_recording_link
-          description: |
-            {{ doc("int_jira_deel_issues__pci_interview_recording_link") }}
-
-        - name: pci_interview_outcome
-          description: |
-            {{ doc("int_jira_deel_issues__pci_interview_outcome") }}
-
-        - name: pci_client_name
-          description: |
-            {{ doc("int_jira_deel_issues__pci_client_name") }}
-
-        - name: pci_worker_id
-          description: |
-            {{ doc("int_jira_deel_issues__pci_worker_id") }}
-
-        - name: pci_worker_name
-          description: |
-            {{ doc("int_jira_deel_issues__pci_worker_name") }}
-
-        - name: pci_comment1
-          description: |
-            {{ doc("int_jira_deel_issues__pci_comment1") }}
-
-        - name: pci_comment2
-          description: |
-            {{ doc("int_jira_deel_issues__pci_comment2") }}
-
-        - name: pci_comment3
-          description: |
-            {{ doc("int_jira_deel_issues__pci_comment3") }}
-
-        - name: pci_comment4
-          description: |
-            {{ doc("int_jira_deel_issues__pci_comment4") }}   
-
-        - name: pci_comment5
-          description: |
-            {{ doc("int_jira_deel_issues__pci_comment5") }}
-
-        - name: pci_url1
-          description: |
-            {{ doc("int_jira_deel_issues__pci_url1") }}
-
-        - name: pci_url2
-          description: |
-            {{ doc("int_jira_deel_issues__pci_url2") }}
-
-        - name: pci_url3
-          description: |
-            {{ doc("int_jira_deel_issues__pci_url3") }}
-
-        - name: pci_url4
-          description: |
-            {{ doc("int_jira_deel_issues__pci_url4") }}
-
-        - name: pci_url5
-          description: |
-            {{ doc("int_jira_deel_issues__pci_url5") }}
-
-        - name: opsf_business_unit
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_business_unit") }}
-
-        - name: opsf_churn_risk_score
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_churn_risk_score") }}
-
-        - name: opsf_type_of_issue
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_type_of_issue") }}
-
-        - name: opsf_issue_manager
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_issue_manager") }}
-
-        - name: opsf_issue_owner
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_issue_owner") }}
-
-        - name: opsf_program
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_program") }}
-
-        - name: opsf_client_name
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_client_name") }}
-
-        - name: opsf_customer_email
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_customer_email") }}
-
-        - name: opsf_client_segment
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_client_segment") }}
-
-        - name: opsf_issue_category
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_issue_category") }}
-
-        - name: opsf_arr
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_arr") }}
-
-        - name: opsf_org_id
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_org_id") }}
-
-        - name: opsf_admin_org_link
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_admin_org_link") }}
-
-        - name: opsf_account_owner_manager
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_account_owner_manager") }}
-
-        - name: opsf_vitally_note_link
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_vitally_note_link") }}
-
-        - name: opsf_escalation_outcome
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_escalation_outcome") }}
-
-        - name: opsf_employee_full_name
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_employee_full_name") }}
-
-        - name: opsf_simplesat_id
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_simplesat_id") }}
-
-        - name: opsf_has_deel_credits_applied
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_has_deel_credits_applied") }}
-
-        - name: opsf_deel_credits_amount
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_deel_credits_amount") }}
-
-        - name: opsf_nps_issue_type
-          description: |
-            {{doc("int_jira_deel_issues__opsf_nps_issue_type") }}
-
-        - name: opsf_nps_score
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_score") }}
-
-        - name: opsf_nps_status
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_status") }}
-
-        - name: opsf_nps_user_comment
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_user_comment") }}
-
-        - name: opsf_nps_user_turned_promoter
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_user_turned_promoter") }}
-
-        - name: is_opsf_nps_ai_response_related_to_phone_support
-          description: |
-            {{ doc("int_jira_deel_issues__is_opsf_nps_ai_response_related_to_phone_support") }}
-
-        - name: opsf_nps_first_call_result
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_first_call_result") }}
-
-        - name: opsf_nps_first_email_result
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_first_email_result") }}
-
-        - name: opsf_nps_second_call_result
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_nps_second_call_result") }}
-
-        - name: opsf_support_fast_lane_type
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_type") }}
-
-        - name: opsf_support_fast_lane_reason
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_reason") }}        
-
-        - name: opsf_support_fast_lane_request_type
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_request_type") }}      
-
-        - name: opsf_support_fast_lane_link
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_link") }}   
-
-        - name: opsf_support_fast_lane_customer_email
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_customer_email") }}   
-
-        - name: opsf_support_fast_lane_awaiting_action_from
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_awaiting_action_from") }}   
-
-        - name: opsf_support_fast_lane_decline_reason
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}  
-
-        - name: opsf_case_summary
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_case_summary") }}   
-
-        - name: opsf_support_fast_lane_what_went_wrong
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_went_wrong") }} 
-
-        - name: opsf_support_fast_lane_rc_contributor
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_support_fast_lane_rc_contributor") }} 
-
-        - name: opsf_gtm_fast_lane_customer_type
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_customer_type") }} 
-
-        - name: opsf_gtm_fast_lane_question_topic
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_question_topic") }} 
-
-        - name: opsf_gtm_fast_lane_salesforce_stage
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_salesforce_stage") }} 
-
-        - name: opsf_company_trust_status_category
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_company_trust_status_category") }} 
-
-        - name: opsf_company_trust_customer_joined_date
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_company_trust_customer_joined_date") }} 
-
-        - name: opsf_company_trust_escalation_topic
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_company_trust_escalation_topic") }} 
-
-        - name: opsf_company_trust_severity
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_company_trust_severity") }} 
-
-        - name: opsf_company_trust_rating
-          description: |
-            {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }} 
-
-        - name: psd_payroll_root_cause
-          description: |
-            {{ doc("int_jira_deel_issues__psd_payroll_root_cause") }}
-
-        - name: psd_initial_ticket_quality
-          description: |
-            {{ doc("int_jira_deel_issues__psd_initial_ticket_quality") }}
-
-        - name: payroll_product_area
-          description: |
-            {{ doc("int_jira_deel_issues__payroll_product_area") }}
-
-        - name: global_payroll_area
-          description: |
-            {{ doc("int_jira_deel_issues__global_payroll_area") }}
-
-        - name: main_category_global_payroll
-          description: |
-            {{ doc("int_jira_deel_issues__main_category_global_payroll") }}
-
-        - name: does_the_fix_require_deployment
-          description: |
-            {{ doc("int_jira_deel_issues__does_the_fix_require_deployment") }}
-
-        - name: payroll_month
-          description: |
-            {{ doc("int_jira_deel_issues__payroll_month") }}
-
-        - name: payroll_year
-          description: |
-            {{ doc("int_jira_deel_issues__payroll_year") }}
-
-        - name: gsc_okr_type
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_okr_type") }}
-
-        - name: gsc_weekly_score
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_weekly_score") }}
-
-        - name: gsc_weekly_score_week
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_weekly_score_week") }}
-
-        - name: gsc_expense_decision
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_expense_decision") }}
-
-        - name: gsc_raised_by
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_raised_by") }}
-
-        - name: gsc_country
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_country") }}
-
-        - name: gsc_channel_raised
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_channel_raised") }}
-
-        - name: gsc_link_to_slack
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_link_to_slack") }}
-
-        - name: gsc_root_cause
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_root_cause") }}
-
-        - name: gsc_team_to_action
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_team_to_action") }}
-
-        - name: gsc_status_of_the_request
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_status_of_the_request") }}
-
-        - name: gsc_request_is_related_to
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_request_is_related_to") }}
-
-        - name: gsc_volumes_to_be_processed
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_volumes_to_be_processed") }}
-
-        - name: gsc_contract_id
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_contract_id") }}
-
-        - name: gsc_peo_request_type
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_peo_request_type") }}
-
-        - name: gsc_peo_case_chosen
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_peo_case_chosen") }}
-
-        - name: gsc_peo_preferred_go_live_date
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
-
-        - name: gsc_peo_prospect_confirmation_date
-          description: |
-            {{ doc("int_jira_deel_issues__gsc_peo_prospect_confirmation_date") }}
-
-        - name: goisd_additional_score_1
-          description: |
-            {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}
-
-        - name: goisd_additional_score_2
-          description: |
-            {{ doc("int_jira_deel_issues__goisd_additional_score_2") }}
-
-        - name: goisd_pto_start_date
-          description: |
-            {{ doc("int_jira_deel_issues__goisd_pto_start_date") }}
-
-        - name: goisd_pto_end_date
-          description: |
-            {{ doc("int_jira_deel_issues__goisd_pto_end_date") }}
-
-        - name: goisd_pto_days_requested
-          description: |
-            {{ doc("int_jira_deel_issues__goisd_pto_days_requested") }}
-
-        - name: goisd_pto_category
-          description: |
-            {{ doc("int_jira_deel_issues__goisd_pto_category") }}
-
-        - name: ec_legal_watch_team
-          description: |
-            {{ doc("int_jira_deel_issues__ec_legal_watch_team") }}
-
-        - name: ec_kt_due_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_kt_due_date") }}
-
-        - name: ec_cfm_due_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_cfm_due_date") }}
-
-        - name: ec_prm_due_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_prm_due_date") }}
-
-        - name: ec_legal_due_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_legal_due_date") }}
-
-        - name: ec_hrx_due_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_hrx_due_date") }}
-
-        - name: ec_effective_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_effective_date") }}
-
-        - name: ec_what_is_the_update
-          description: |
-            {{ doc("int_jira_deel_issues__ec_what_is_the_update") }}
-
-        - name: ec_what_should_we_do
-          description: |
-            {{ doc("int_jira_deel_issues__ec_what_should_we_do") }}
-
-        - name: ec_what_is_the_source
-          description: |
-            {{ doc("int_jira_deel_issues__ec_what_is_the_source") }}
-
-        - name: ec_checklist
-          description: |
-            {{ doc("int_jira_deel_issues__ec_checklist") }}
-
-        - name: ec_legal_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_legal_responsible") }}
-
-        - name: ec_hrx_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_hrx_responsible") }} 
-
-        - name: ec_prm_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_prm_responsible") }}
-
-        - name: ec_cfm_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_cfm_responsible") }}   
-
-        - name: ec_kt_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_kt_responsible") }}
-
-        - name: ec_bo_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_bo_responsible") }}   
-
-        - name: ec_enablement_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_enablement_responsible") }}   
-
-        - name: ec_enablement_success_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_enablement_success_responsible") }}  
-
-        - name: ec_mobility_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_mobility_responsible") }}  
-
-        - name: ec_treasury_responsible
-          description: |
-            {{ doc("int_jira_deel_issues__ec_treasury_responsible") }}  
-
-        - name: list_of_impacted_users
-          description: |
-            {{ doc("int_jira_deel_issues__list_of_impacted_users") }}  
-
-        - name: number_of_impacted_users
-          description: |
-            {{ doc("int_jira_deel_issues__number_of_impacted_users") }} 
-
-        - name: ec_compliance_category_multi
-          description: |
-            {{ doc("int_jira_deel_issues__ec_compliance_category_multi") }}  
-
-        - name: ec_compliance_category
-          description: |
-            {{ doc("int_jira_deel_issues__ec_compliance_category") }}  
-
-        - name: ec_compliance_announcement_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_compliance_announcement_date") }}  
-
-        - name: ec_compliance_release_date
-          description: |
-            {{ doc("int_jira_deel_issues__ec_compliance_release_date") }} 
-
-        - name: ec_product_line_affected
-          description: |
-            {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
-
-        - name: is_platform_generated
-          description: |
-            {{ doc("int_jira_deel_issues__is_platform_generated") }}
-
-        - name: oshd_zendesk_root_cause
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_zendesk_root_cause") }}
-
-        - name: cohd_region
-          description: |
-            {{ doc("int_jira_deel_issues__cohd_region") }}
-
-        - name: psd_quality_label_reason
-          description: |
-            {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
-
-        - name: bug_discovered_on
-          description: |
-            {{ doc("int_jira_deel_issues__bug_discovered_on") }}
-
-        - name: manual_redlines_ea_change_required
-          description: |
-            {{ doc("int_jira_deel_issues__manual_redlines_ea_change_required") }}
-
-        - name: assigned_region_legal
-          description: |
-            {{ doc("int_jira_deel_issues__assigned_region_legal") }}
-
-        - name: all_countries
-          description: |
-            {{ doc("int_jira_deel_issues__all_countries") }}
-
-        - name: is_customer_request
-          description: |
-            {{ doc("int_jira_deel_issues__is_customer_request") }}
-
-        - name: ea_redlines
-          description: |
-            {{ doc("int_jira_deel_issues__ea_redlines") }}
-
-        - name: has_code_changes
-          description: |
-            {{ doc("int_jira_deel_issues__has_code_changes") }}
-
-        - name: oshd_tier
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_tier") }}
-
-        - name: product_team_owning_oshd_issue
-          description: |
-            {{ doc("int_jira_deel_issues__product_team_owning_oshd_issue") }}
-
-        - name: oshd_cause
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_cause") }}
-
-        - name: oshd_issue_sub_category
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_issue_sub_category") }}
-
-        - name: oshd_notes
-          description: |
-           {{ doc("int_jira_deel_issues__oshd_notes") }}
-
-        - name: sop_team
-          description: |
-            {{ doc("int_jira_deel_issues__sop_team") }}
-
-        - name: sop_escalate_to
-          description: |
-            {{ doc("int_jira_deel_issues__sop_escalate_to") }}
-
-        - name: is_this_for_eor_or_gp
-          description: |
-            {{ doc("int_jira_deel_issues__is_this_for_eor_or_gp") }}
-
-        - name: oshd_team_handling
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_team_handling") }}
-
-        - name: client_name_requester
-          description: |
-            {{ doc("int_jira_deel_issues__client_name_requester") }}
-
-        - name: ticket_start_date
-          description: |
-            {{ doc("int_jira_deel_issues__ticket_start_date") }}
-
-        - name: impact_field
-          description: |
-            {{ doc("int_jira_deel_issues__impact_field") }}
-
-        - name: target_kpi
-          description: |
-            {{ doc("int_jira_deel_issues__target_kpi") }}
-
-        - name: ticket_size
-          description: |
-            {{ doc("int_jira_deel_issues__ticket_size") }}
-
-        - name: is_msa_negotiated_in_ms_word_required
-          description: |
-            {{ doc("int_jira_deel_issues__is_msa_negotiated_in_ms_word_required") }}
-
-        - name: legal_request_type
-          description: |
-            {{ doc("int_jira_deel_issues__legal_request_type") }}
-
-        - name: incorrectly_requested
-          description: |
-            {{ doc("int_jira_deel_issues__incorrectly_requested") }}
-
-        - name: corresponding_type_of_this_request
-          description: |
-            {{ doc("int_jira_deel_issues__corresponding_type_of_this_request") }}
-
-        - name: oshd_gap_type
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_gap_type") }}
-
-        - name: oshd_is_bug
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_is_bug") }}
-
-        - name: team_owning_the_request
-          description: |
-            {{ doc("int_jira_deel_issues__team_owning_the_request") }}
-
-        - name: deel_user_profile_id
-          description: |
-            {{ doc("int_jira_deel_issues__deel_user_profile_id") }}
-
-        - name: admin_link_to_the_profile
-          description: |
-            {{ doc("int_jira_deel_issues__admin_link_to_the_profile") }}
-
-        - name: oshd_request_type2
-          description: |
-            { doc("int_jira_deel_issues__oshd_request_type2") }}
-
-        - name: withdrawal_currency
-          description: |
-            {{doc("int_jira_deel_issues__withdrawal_currency") }}
-
-        - name: eor_main_category
-          description: |
-            { doc("int_jira_deel_issues__eor_main_category") }}
-
-        - name: what_is_lacking_escalation_reason
-          description: |
-            {{ doc("int_jira_deel_issues__what_is_lacking_escalation_reason") }}
-
-        - name: what_is_lacking_author_name
-          description: |
-            {{ doc("int_jira_deel_issues__what_is_lacking_author_name") }}
-
-        - name: what_type_of_access_is_required
-          description: |
-            {{ doc("int_jira_deel_issues__what_type_of_access_is_required") }}
-
-        - name: what_type_of_access_is_required_author_name
-          description: |
-            {{ doc("int_jira_deel_issues__hat_type_of_access_is_required_author_name") }}
-
-        - name: reasons_for_handover
-          description: |
-            {{ doc("int_jira_deel_issues__reasons_for_handover") }}
-
-        - name: reasons_for_handover_author_name
-          description: |
-            {{ doc("int_jira_deel_issues__reasons_for_handover_author_name") }}
-
-        - name: contractor_name
-          description: |
-            {{ doc("int_jira_deel_issues__contractor_name") }}
-
-        - name: amount_to_be_refunded
-          description: |
-            {{ doc("int_jira_deel_issues__amount_to_be_refunded") }}
-
-        - name: contract_oid
-          description: |
-           {{ doc("int_jira_deel_issues__contract_oid") }}
-
-        - name: admin_contract_link
-          description: |
-            {{ doc("int_jira_deel_issues__admin_contract_link") }}
-
-        - name: customer_tier
-          description: |
-            {{ doc("int_jira_deel_issues__customer_tier") }}
-
-        - name: product_line_assignment
-          description: |
-            {{ doc("int_jira_deel_issues__product_line_assignment") }}
-
-        - name: was_this_false_alarm
-          description: |
-            {{ doc("int_jira_deel_issues__was_this_false_alarm") }}
-
-        - name: components_health
-          description: |
-            {{ doc("int_jira_deel_issues__components_health") }}
-
-        - name: des_figma_status
-          description: |
-            {{ doc("int_jira_deel_issues__des_figma_status") }}
-
-        - name: des_deel_ui_status
-          description: |
-            {{ doc("int_jira_deel_issues__des_deel_ui_status") }}
-
-        - name: des_documentation_status
-          description: |
-            {{ doc("int_jira_deel_issues__des_documentation_status") }}
-
-        - name: escalation_onhold_on_other_team
-          description: |
-            {{ doc("int_jira_deel_issues__escalation_onhold_on_other_team") }}
-
-        - name: onhold_on_other_team
-          description: |
-            {{ doc("int_jira_deel_issues__onhold_on_other_team") }}
-
-        - name: story_points
-          description: |
-            {{ doc("int_jira_deel_issues__story_points") }}
-
-        - name: issue_category
-          description: |
-           {{ doc("int_jira_deel_issues__issue_category") }}
-
-        - name: contractor_email
-          description: |
-            { doc("int_jira_deel_issues__contractor_email") }}
-
-        - name: withdrawal_provider
-          description: |
-            {{doc("int_jira_deel_issues__withdrawal_provider") }}
-
-        - name: zd_escalator
-          description: |
-            {{ doc("int_jira_deel_issues__zd_escalator") }}
-
-        - name: zd_escalator_team
-          description: |
-            {{ doc("int_jira_deel_issues__zd_escalator_team") }}
-
-        - name: zd_escalator_pod
-          description: |
-            {{ doc("int_jira_deel_issues__zd_escalator_pod") }}
-
-        - name: zd_escalator_age
-          description: |
-            {{ doc("int_jira_deel_issues__zd_escalator_age") }}
-
-        - name: sla_target_end
-          description: |
-           {{ doc("int_jira_deel_issues__sla_target_end") }}
-
-        - name: fincrime_type_of_review_requested
-          description: |
-            {{ doc("int_jira_deel_issues__fincrime_type_of_review_requested") }}
-
-        - name: fincrime_type_of_fraud_incident
-          description: |
-            {{ doc("int_jira_deel_issues__fincrime_type_of_fraud_incident") }}
-
-        - name: fincrime_accounts_count
-          description: |
-            {{ doc("int_jira_deel_issues__fincrime_accounts_count") }}
-
-        - name: decline_reason
-          description: |
-           {{ doc("int_jira_deel_issues__decline_reason") }}
-
-        - name: employment_country
-          description: |
-            {{ doc("int_jira_deel_issues__employment_country") }}
-
-        - name: oshd_country
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_country") }}
-
-        - name: customer_size
-          description: |
-            {{ doc("int_jira_deel_issues__customer_size") }}
-
-        - name: ec_team
-          description: |
-            {{ doc("int_jira_deel_issues__ec_team") }}
-
-        - name: is_oshd_request_related_to_zd_ticket
-          description: |
-            {{ doc("int_jira_deel_issues__is_oshd_request_related_to_zd_ticket") }}
-
-        - name: is_oshd_related_to_gp_onboarding_hris
-          description: |
-            {{ doc("int_jira_deel_issues__is_oshd_related_to_gp_onboarding_hris") }}
-
-        - name: oshd_select_type_of_ticket
-          description: |
-            {{ doc("int_jira_deel_issues__oshd_select_type_of_ticket") }}
-
-        - name: global_mobility_quarter
-          description: |
-            {{ doc("int_jira_deel_issues__global_mobility_quarter") }}
-
-        - name: global_mobility_work_type
-          description: |
-            {{ doc("int_jira_deel_issues__global_mobility_work_type") }}
-
-        - name: global_mobility_work_reason
-          description: |
-            {{ doc("int_jira_deel_issues__global_mobility_work_reason") }}
-
-        - name: global_mobility_ticket_category
-          description: |
-            {{ doc("int_jira_deel_issues__global_mobility_ticket_category") }}
-
-        - name: global_mobility_team
-          description: |
-            {{ doc("int_jira_deel_issues__global_mobility_team") }}
-
-        - name: global_mobility_environment
-          description: |
-            {{ doc("int_jira_deel_issues__global_mobility_environment") }}
-
-        - name: first_assigned_at
-          description: |
-            {{ doc("int_jira_deel_issues__first_assigned_at") }}
-
-        - name: was_ever_onhold_on_3rd_party
-          description: |
-            {{ doc("int_jira_deel_issues__was_ever_onhold_on_3rd_party") }}
-
-        - name: was_escalated
-          description: |
-            {{ doc("int_jira_deel_issues__was_escalated") }}
-
-        - name: was_escalated_at
-          description: |
-            {{ doc("int_jira_deel_issues__was_escalated_at") }}
-
-        - name: times_reopened
-          description: |
-           {{ doc("int_jira_deel_issues__times_reopened") }}
-
-        - name: was_ever_on_3rd_party_enquiry_status
-          description: |
-            {{ doc("int_jira_deel_issues__was_ever_on_3rd_party_enquiry_status") }}
-
-        - name: last_field_update_date
-          description: |
-            {{ doc("int_jira_deel_issues__last_field_update_date") }}
-
-        - name: number_of_assignees
-          description: |
-            {{doc("int_jira_deel_issues__number_of_assignees") }}
-
-        - name: team_handling
-          description: |
-            {{ doc("int_jira_deel_issues__team_handling") }}
-
-        - name: high_value
-          description: |
-            {{ doc("int_jira_deel_issues__high_value") }}
-
-        - name: escalated_to
-          description: |
-            {{ doc("int_jira_deel_issues__escalated_to") }}
-
-        - name: first_status_update_at
-          description: |
-            {{ doc("int_jira_deel_issues__first_status_update_at") }}
-
-        - name: first_status_update
-          description: |
-            {{doc("int_jira_deel_issues__first_status_update") }}
-
-        - name: first_status_updated_by_user
-          description: |
-            {{ doc("int_jira_deel_issues__first_status_updated_by_user") }}
-
-        - name: last_status_updated_by_user
-          description: |
-            {{ doc("int_jira_deel_issues__last_status_updated_by_user") }}
-
-        - name: first_sprint_added_time
-          description: |
-            {{ doc("int_jira_deel_issues__first_sprint_added_time") }}
-
-        - name: labels_array
-          description: |
-            {{ doc("int_jira_deel_issues__labels_array") }}
-
-        - name: is_l3_escalated
-          description: |
-            {{ doc("int_jira_deel_issues__is_l3_escalated") }}
-
-        - name: label_was_escalated_to_engineering
-          description: |
-            {{ doc("int_jira_deel_issues__label_was_escalated_to_engineering") }}
-
-        - name: label_was_escalated_to_fintechops
-          description: |
-            {{ doc("int_jira_deel_issues__label_was_escalated_to_fintechops") }}
-
-        - name: label_was_escalated_to_techops
-          description: |
-            {{ doc("int_jira_deel_issues__label_was_escalated_to_techops") }}
-
-        - name: label_was_declined
-          description: |
-            { doc("int_jira_deel_issues__label_was_declined") }}
-
-        - name: label_was_reopened
-          description: |
-            { doc("int_jira_deel_issues__label_was_reopened") }}
-
-        - name: caused_by_issue_financial_implications
-          description: |
-            {{ doc("int_jira_deel_issues__caused_by_issue_financial_implications") }}
-
-        - name: caused_by_issue_ids
-          description: |
-            {{doc("int_jira_deel_issues__caused_by_issue_ids") }}
-
-        - name: caused_by_issue_keys
-          description: |
-            {{ doc("int_jira_deel_issues__caused_by_issue_keys") }}
-
-        - name: caused_by_issue_statuses
-          description: |
-            {{ doc("int_jira_deel_issues__caused_by_issue_statuses") }}
-
-        - name: count_linked_hoesd_issues
-          description: |
-            {{ doc("int_jira_deel_issues__count_linked_hoesd_issues") }}
-
-        - name: has_linked_hoesd_issues
-          description: |
-            {{ doc("int_jira_deel_issues__has_linked_hoesd_issues") }}
-
-        - name: ct_child_issues
-          description: |
-            {{ doc("int_jira_deel_issues__ct_child_issues") }}
-
-        - name: ct_closed_child_issues
-          description: |
-            {{ doc("int_jira_deel_issues__ct_closed_child_issues") }}
-
-        - name: epic_child_earliest_start_date
-          description: |
-            {{ doc("int_jira_deel_issues__epic_child_earliest_start_date") }}
-
-        - name: epic_child_latest_end_date
-          description: |
-            {{ doc("int_jira_deel_issues__epic_child_latest_end_date") }}
-
-        - name: sla_starting_timer
-          description: |
-            {{ doc("int_jira_deel_issues__sla_starting_timer") }}
-
-        - name: sla_starting_timer_category
-          description: |
-            {{ doc("int_jira_deel_issues__sla_starting_timer_category") }}
-
-        - name: first_response_time
-          description: |
-            {{doc("int_jira_deel_issues__first_response_time") }}
-
-        - name: number_of_comments
-          description: |
-            {{ doc("int_jira_deel_issues__number_of_comments") }}
-
-        - name: last_comment_date
-          description: |
-            {{ doc("int_jira_deel_issues__last_comment_date") }}
-
-        - name: tpt_breached_at
-          description: |
-            {{ doc("int_jira_deel_issues__tpt_breached_at") }}
-
-        - name: pending_requestor_breached_at
-          description: |
-            {{ doc("int_jira_deel_issues__pending_requestor_breached_at") }}
-
-        - name: l3_breached_at
-          description: |
-           {{ doc("int_jira_deel_issues__l3_breached_at") }}
-
-        - name: epic_name
-          description: |
-            {{ doc("int_jira_deel_issues__epic_name") }}
-
-        - name: epic_issue_id
-          description: |
-            {{ doc("int_jira_deel_issues__epic_issue_id") }}
-
-        - name: epic_key
-          description: |
-            {{ doc("int_jira_deel_issues__epic_key") }}
-
-        - name: top_epic_name
-          description: |
-            {{ doc("int_jira_deel_issues__top_epic_name") }}
-
-        - name: top_epic_issue_id
-          description: |
-            {{ doc("int_jira_deel_issues__top_epic_issue_id") }}
-
-        - name: top_epic_key
-          description: |
-            {{ doc("int_jira_deel_issues__top_epic_key") }}
-
-        - name: product_bug_type
-          description: |
-            {{ doc("int_jira_deel_issues__product_bug_type") }}
-
-        - name: production_bug
-          description: |
-           {{ doc("int_jira_deel_issues__production_bug") }}
-
-        - name: ops_service_help_desk_subgroup
-          description: |
-            {{ doc("int_jira_deel_issues__ops_service_help_desk_subgroup") }}
-
-        - name: redlining_type
-          description: |
-           {{ doc("int_jira_deel_issues__redlining_type") }}
-
-        - name: off_platform_redlining_level
-          description: |
-            {{ doc("int_jira_deel_issues__off_platform_redlining_level") }}
-
-        - name: ea_redlining_organization_id
-          description: |
-            {{ doc("int_jira_deel_issues__ea_redlining_organization_id") }}
-
-        - name: ea_redlining_contract_oid
-          description: |
-            {{ doc("int_jira_deel_issues__ea_redlining_contract_oid") }}
-
-        - name: manual_long_process_category
-          description: |
-            {{ doc("int_jira_deel_issues__manual_long_process_category") }}
-
-        - name: long_process_category
-          description: |
-            {{ doc("int_jira_deel_issues__long_process_category") }}
-
-        - name: long_process_team
-          description: |
-            {{ doc("int_jira_deel_issues__long_process_team") }}
-
-        - name: data_action_taken
-          description: |
-            {{ doc("int_jira_deel_issues__data_action_taken") }}
-
-        - name: data_stakeholder_team
-          description: |
-            {{ doc("int_jira_deel_issues__data_stakeholder_team") }}
-
-        - name: timespent_on_ticket
-          description: |
-            {{ doc("int_jira_deel_issues__timespent_on_ticket") }}
-
-        - name: issue_urgency
-          description: |
-            {{ doc("int_jira_deel_issues__issue_urgency") }}
-
-        - name: all_countries_multiselect
-          description: |
-            {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
-
-        - name: has_linked_dr_issues
-          description: |
-            {{ doc("int_jira_deel_issues__has_linked_dr_issues") }}
-
-        - name: fintech_and_connectivity_team
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team") }}
-
-        - name: fintech_and_connectivity_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_oshd_tier") }}
-
-        - name: payin_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__payin_oshd_tier") }}
-
-        - name: payin_oshd_tier_3
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__payin_oshd_tier_3") }}
-
-        - name: payouts_contractors_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__payouts_contractors_oshd_tier") }}
-
-        - name: payouts_eor_gp_payouts_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__payouts_eor_gp_payouts_oshd_tier") }}
-
-        - name: payout_oshd_tier_3
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__payout_oshd_tier_3") }}
-
-        - name: deel_advance_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier") }}
-
-        - name: deel_card_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier") }}
-
-        - name: deel_advance_oshd_tier_3
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier_3") }}
-
-        - name: deel_card_oshd_tier_3
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier_3") }}
-
-        - name: deel_undefined_card_and_advance_oshd_tier_3
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__deel_undefined_card_and_advance_oshd_tier_3") }}
-
-        - name: onboarding_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__onboarding_oshd_tier") }}
-
-        - name: platform_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__platform_oshd_tier") }}
-
-        - name: contracts_core_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__contracts_core_oshd_tier") }}
-
-        - name: extra_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__extra_oshd_tier") }}
-
-        - name: shield_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__shield_oshd_tier") }}
-
-        - name: integrations_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__integrations_oshd_tier") }}
-
-        - name: api_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__api_oshd_tier") }}
-
-        - name: eor_oshd_tier
-          description: |
-            {{ doc("int_jira_deel_oshd_tier_mapping__eor_oshd_tier") }}
-
-        - name: assignee_department
-          description: |
-            {{ doc("fact_jira_issues__assignee_department") }}
-
-        - name: assignee_direct_manager_email
-          description: |
-            {{ doc("fact_jira_issues__assignee_direct_manager_email") }}
-
-        - name: assignee_direct_manager_name
-          description: |
-            {{ doc("fact_jira_issues__assignee_direct_manager_name") }} 
-
-        - name: reporter_department
-          description: |
-            {{ doc("fact_jira_issues__reporter_department") }}
-
-        - name: reporter_direct_manager_email
-          description: |
-            {{ doc("fact_jira_issues__reporter_direct_manager_emaill") }}
-
-        - name: reporter_direct_manager_name
-          description: |
-            {{ doc("fact_jira_issues__reporter_direct_manager_name") }} 
-
-        - name: assignees
-          description: |
-            {{ doc("fact_jira_issues__assignees") }} 
-
-        - name: ops_service_help_desk_subgroup
-          description: |
-            {{ doc("fact_jira_issues__ops_service_help_desk_subgroup") }} 
-
-        - name: oshd_main_or_escalated
-          description: |
-            {{ doc("fact_jira_issues__oshd_main_or_escalated") }}
-
-        - name: oshd_number_of_escalated_tickets
-          description: |
-            {{ doc("fact_jira_issues__oshd_number_of_escalated_tickets") }}
-
-        - name: oshd_duration_min_of_escalated_tickets
-          description: |
-            {{ doc("fact_jira_issues__oshd_duration_min_of_escalated_tickets") }}
-
-        - name: is_coreops_sla_response_breached
-          description: |
-            {{ doc("fact_jira_issues__is_coreops_sla_response_breached") }}
-
-        - name: is_coreops_sla_resolution_breached
-          description: |
-            {{ doc("fact_jira_issues__is_coreops_sla_resolution_breached") }}
-
-        - name: is_any_coreops_sla_breached
-          description: |
-            {{ doc("fact_jira_issues__is_any_coreops_sla_breached") }}   
-
-        - name: documents_oshd_tier
-          description: |
-            {{ doc("fact_jira_issues__documents_oshd_tier") }}   
-
-        - name: verification_oshd_tier
-          description: |
-            {{ doc("fact_jira_issues__verification_oshd_tier") }}   
-
-
-
-    - name: fact_jira_issues_sprint_changelog
-      description:  |
-        Data Owner: Elijah Evans, Platform Team
-        Slack Channel ID: C05B5SLE8CX
-        
-        Model Description: Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
-                           And it only shows records where there was a field change within a sprint. 
-
-      columns:
-        - name: jira_issues_changelog_id
-          description: Unique identifier for each record
-          tests:
-            - not_null
-            - unique
-
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-
-        - name: sprint_id
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_id") }}
-
-        - name: field_name
-          description: |
-            {{ doc("jira_deel_field__name") }}
-
-        - name: new_field_value
-          description: |
-            {{ doc("jira_deel_issue_field_history__value") }}
-
-        - name: field_option_name
-          description: |
-            {{ doc("jira_deel_field_option__name") }}
-
-        - name: field_option_name
-          description: |
-            {{ doc("int_jira_deel_changelogs__field_misc_name") }}
-
-        - name: status_update
-          description: |
-            {{ doc("jira_deel_status__name") }}
-
-        - name: update_is_active
-          description: |
-            {{ doc("jira_deel_issue_field_history__is_active") }}
-
-        - name: field_changed_by
-          description: |
-            {{ doc("jira_deel_user__name") }}
-
-        - name: was_change_in_sprint
-          description: |
-            {{ doc("fact_jira_issues_sprint_changelog__was_change_in_sprint") }}
-
-        - name: field_updated_at
-          description: |
-            {{ doc("jira_deel_issue_field_history__field_updated_at") }}
-
-    - name: fact_jira_slas
-      description: |
-        Data Owner: Javier Gamboa
-        
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: This model stores all SLAs(service level agreements) with their most important metrics (i.e: breached time, remaining time, goal, etc). Teams can track how well they're meeting the level of service expected by their customers. Project admins can create SLA goals that specify the types of requests you want to track and the time it should take to resolve them. Only Service Desk Project SLAs are displayed in this table, team projects SLAs are not synced into Looker..
-
-      columns:
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-          tests:
-            - not_null
-
-        - name: sla_name
-          description: |
-            {{ doc("int_jira_deel_slas__sla_name") }}
-
-        - name: sla_start_time
-          description: |
-            {{ doc("int_jira_deel_slas__sla_start_time") }}
-
-        - name: sla_stop_time
-          description: |
-            {{ doc("int_jira_deel_slas__sla_stop_time") }}
-
-        - name: is_sla_breached
-          description: |
-            {{ doc("int_jira_deel_slas__is_sla_breached") }}
-
-        - name: sla_goal_duration_hs
-          description: |
-            {{ doc("int_jira_deel_slas__sla_goal_duration_hs") }}
-
-        - name: sla_remaining_time_hs
-          description: |
-            {{ doc("int_jira_deel_slas__sla_remaining_time_hs") }}
-
-        - name: elapsed_time_business_hs_open
-          description: |
-            {{ doc("int_jira_deel_slas__elapsed_time_business_hs_open") }}
-
-        - name: elapsed_time_calendar_hs_open
-          description: |
-            {{ doc("int_jira_deel_slas__elapsed_time_calendar_hs_open") }}
-
-        - name: is_sla_paused
-          description: |
-            {{ doc("int_jira_deel_slas__is_sla_paused") }}
-
-        - name: sla_breached_at
-          description: |
-            {{ doc("int_jira_deel_slas__sla_breached_at") }}
-
-        - name: first_status_update_after_breach_at
-          description: |
-            {{ doc("int_jira_deel_slas__first_status_update_after_breach_at") }}
-
-        - name: first_comment_after_breach_at
-          description: |
-            {{ doc("int_jira_deel_slas__first_comment_after_breach_at") }}
-
-        - name: sla_interaction_order_asc
-          description: |
-            {{ doc("int_jira_deel_slas__sla_interaction_order_asc") }}
-
-        - name: is_sla_to_be_filtered
-          description: |
-            {{ doc("int_jira_deel_slas__is_sla_to_be_filtered") }}
-
-    - name: fact_jira_sprint_issue_status_history
-      description:  |
-        Data Owner: Elijah Evans, Platform Team
-        Slack Channel ID: C05B5SLE8CX
-        
-        Model Description: Table showing status updates for each issue and sprint combination by calendar date. The table only shows records since 2022-12-01.
-
-      columns:
-        - name: jira_sprint_issue_status_history_id
-          description: "Unique identifier for each record"
-          tests:
-            - not_null
-            - unique
-
-        - name: date
-          description: "Calendar Date"
-
-        - name: sprint_id
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_id") }}
-
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-
-        - name: status_beginning_day
-          description: |
-            {{ doc("fact_jira_sprint_issue_status_history__status_beginning_day") }}
-
-        - name: status_end_day
-          description: |
-            {{ doc("fact_jira_sprint_issue_status_history__status_end_day") }}
-
-        - name: sprint_start_date
-          description: |
-            {{ doc("fact_jira_sprint_issue_status_history__sprint_start_date") }}
-
-        - name: sprint_end_date
-          description: |
-            {{ doc("fact_jira_sprint_issue_status_history__sprint_end_datey") }}
-
-    - name: fact_jira_sprints_history
-      description:  |
-        Data Owner: Javier Gamboa
-        
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: This model stores all Sprints History with the issues assigned to them with their respective statuses. Table built for Engineering to monitor team performance and burn rate by sprint.
-
-      columns:
-        - name: sprint_history_pk_id
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_history_pk_id") }}
-          tests:
-            - not_null
-
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-
-        - name: sprint_id
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_id") }}
-
-        - name: sprint_start_date
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_start_date") }}
-
-        - name: sprint_end_date
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_end_date") }}
-
-        - name: sprint_name
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_name") }}
-
-        - name: sprint_name_or_current
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_name_or_current") }}
-
-        - name: sprint_goal
-          description: |
-            {{ doc("int_jira_deel_sprints_history__sprint_goal") }}
-
-        - name: max_sprint
-          description: |
-            {{ doc("int_jira_deel_sprints_history__max_sprint") }}
-
-        - name: is_last_sprint
-          description: |
-            {{ doc("int_jira_deel_sprints_history__is_last_sprint") }}
-
-        - name: diff_to_newest_sprint
-          description: |
-            {{ doc("int_jira_deel_sprints_history__diff_to_newest_sprint") }}
-
-        - name: created_at
-          description: |
-            {{ doc("jira_deel_issue__created") }}
-
-        - name: resolved_at
-          description: |
-            {{ doc("jira_deel_issue__resolved") }}
-
-        - name: issue_type
-          description: |
-            {{ doc("jira_deel_issue__issue_type") }}
-
-        - name: parent_id
-          description: |
-            {{ doc("jira_deel_issue__parent_id") }}
-
-        - name: priority
-          description: |
-            {{ doc("jira_deel_issue__priority") }}
-
-        - name: project_name
-          description: |
-            {{ doc("jira_deel_project__name") }}
-
-        - name: issue_key
-          description: |
-            {{ doc("jira_deel_issue__key") }}
-
-        - name: issue_sprint_status_closed
-          description: |
-            {{ doc("int_jira_deel_sprints_history__issue_sprint_status_closed") }}
-
-        - name: issue_sprint_status_open
-          description: |
-            {{ doc("int_jira_deel_sprints_history__issue_sprint_status_open") }}
-
-        - name: issue_sprint_status_created
-          description: |
-            {{ doc("int_jira_deel_sprints_history__issue_sprint_status_created") }}
-
-        - name: first_sprint_added_time
-          description: |
-            {{ doc("int_jira_deel_sprints_history__first_sprint_added_time") }}
-
-        - name: issue_added_during_sprint
-          description: |
-            {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
-
-        - name: status_beginning_sprint
-          description: |
-            {{ doc("fact_jira_sprints_history__status_beginning_sprint") }}
-
-        - name: status_end_sprint
-          description: |
-            {{ doc("fact_jira_sprints_history__status_end_sprint") }}
-
-    - name: jira_roadmap
-      description:  |
-        Data Owner: Elijah Evans, Platform Team
-        Slack Channel ID: C05B5SLE8CX
-        
-        Model Description: Custom Table for Product team showing JIRA Issues containing a Product Roadmap label (i.e: q4_2023) with their EPICs. The table only shows records since 2022-12-01.
-
-      columns:
-        - name: issue_id
-          description: |
-            {{ doc("jira_deel_issue__id") }}
-
-        - name: created_at
-          description: |
-            {{ doc("jira_deel_issue__created") }}
-
-        - name: issue_key
-          description: |
-            {{ doc("jira_deel_issue__key") }}
-
-        - name: issue_summary
-          description: |
-            {{ doc("jira_deel_issue__summary") }}
-
-        - name: issue_description
-          description: |
-            {{ doc("jira_deel_issue__description") }}
-
-        - name: resolution
-          description: |
-            {{ doc("jira_deel_issue__resolution") }}
-
-        - name: resolved_at
-          description: |
-            {{ doc("jira_deel_issue__resolved") }}
-
-        - name: due_date
-          description: |
-            {{ doc("jira_deel_issue__due_date") }}
-
-        - name: project_key
-          description: |
-            {{ doc("jira_deel_project__key") }}
-
-        - name: project_name
-          description: |
-            {{ doc("jira_deel_project__name") }}
-
-        - name: project_category
-          description: |
-            {{ doc("jira_deel_project_category__name") }}
-
-        - name: assignee_name
-          description: |
-            {{ doc("jira_deel_user__username") }}
-
-        - name: lead_name
-          description: |
-            {{ doc("jira_deel_user__username") }}
-
-        - name: user_group_dev
-          description: |
-            {{ doc("int_jira_deel_issues__user_group_dev") }}
-
-        - name: priority
-          description: |
-            {{ doc("jira_deel_issue__priority") }}
-
-        - name: status_category
-          description: |
-            {{ doc("jira_deel_status__status_category_id") }}
-
-        - name: label_tag
-          description: |
-            {{ doc("int_jira_deel_issues__labels_array") }}
-
-        - name: status_name
-          description: |
-            {{ doc("jira_deel_status__name") }}
-
-        - name: issue_type
-          description: |
-            {{ doc("jira_deel_issue__issue_type") }}
-
-        - name: created_date_category
-          description: |
-            {{ doc("int_jira_deel_issues__created_date_category") }}
-
-        - name: bug_discovered_on
-          description: |
-            {{ doc("int_jira_deel_issues__bug_discovered_on") }}
-
-        - name: epic_name
-          description: |
-            {{ doc("int_jira_deel_issues__epic_name") }}
-
-        - name: epic_issue_id
-          description: |
-            {{ doc("int_jira_deel_issues__epic_issue_id") }}
-
-        - name: has_code_changes
-          description: |
-            {{ doc("int_jira_deel_issues__has_code_changes") }}
-
-        - name: issue_category
-          description: |
-           {{ doc("int_jira_deel_issues__issue_category") }}
-
-        - name: team_handling
-          description: |
-            {{ doc("int_jira_deel_issues__team_handling") }}
-
-        - name: story_points
-          description: |
-            {{ doc("int_jira_deel_issues__story_points") }}
-
-        - name: times_reopened
-          description: |
-           {{ doc("int_jira_deel_issues__times_reopened") }}
-
-        - name: ticket_start_date
-          description: |
-            {{ doc("int_jira_deel_issues__ticket_start_date") }}
-
-        - name: target_kpi
-          description: |
-            {{ doc("int_jira_deel_issues__target_kpi") }}
-
-        - name: ticket_size
-          description: |
-            {{ doc("int_jira_deel_issues__ticket_size") }}
-
-        - name: impact_field
-          description: |
-            {{ doc("int_jira_deel_issues__impact_field") }}
-
-        - name: first_assigned_at
-          description: |
-            {{ doc("int_jira_deel_issues__first_assigned_at") }}
-
-        - name: hours_to_resolution
-          description: |
-            {{ doc("int_jira_deel_issues__hours_to_resolution") }}
-
-        - name: product_bug_type
-          description: |
-            {{ doc("int_jira_deel_issues__product_bug_type") }}
-
-        - name: production_bug
-          description: |
-           {{ doc("int_jira_deel_issues__production_bug") }}
-
-        - name: client_name_requester
-          description: |
-            {{ doc("int_jira_deel_issues__client_name_requester") }}
-
-        - name: legal_request_type
-          description: |
-            {{ doc("int_jira_deel_issues__legal_request_type") }}
-
-        - name: assigned_region_legal
-          description: |
-            {{ doc("int_jira_deel_issues__assigned_region_legal") }}
-
-        - name: days_open
-          description: |
-            {{ doc("int_jira_deel_issues__days_open") }}
-
-        - name: issue_link
-          description: |
-            {{ doc("jira_roadmap__issue_link") }}
-
-        - name: epic_summary
-          description: |
-            {{ doc("jira_deel_issue__summary") }}
-
-        - name: epic_name_needed
-          description: |
-            {{ doc("int_jira_deel_issues__epic_name") }}
-
-        - name: epic_start_date
-          description: |
-            {{ doc("int_jira_deel_issues__ticket_start_date") }}
-
-        - name: epic_due_date
-          description: |
-            {{ doc("jira_deel_issue__due_date") }}
-
-        - name: epic_project_name
-          description: |
-            {{ doc("jira_deel_project__name") }}
-
-        - name: epic_link
-          description: |
-            {{ doc("jira_roadmap__issue_link") }}
-
-        - name: epic_priority
-          description: |
-            {{ doc("jira_deel_issue__priority") }}
-
-        - name: epic_status
-          description: |
-            {{ doc("jira_deel_status__name") }}
-
-        - name: epic_label_tag
-          description: |
-            {{ doc("int_jira_deel_issues__labels_array") }}
-
-        - name: epic_impact_field
-          description: |
-            {{ doc("int_jira_deel_issues__impact_field") }}
-
-        - name: epic_ticket_size
-          description: |
-            {{ doc("int_jira_deel_issues__ticket_size") }}
-
-        - name: epic_target_kpi
-          description: |
-            {{ doc("int_jira_deel_issues__target_kpi") }}
-
-        - name: epic_are_issues_closed
-          description: |
-            {{ doc("jira_roadmap__epic_are_issues_closed") }}
-
-        - name: epic_label
-          description: |
-            {{ doc("int_jira_deel_issues__labels_array") }}
-
-        - name: issues_label
-          description: |
-            {{ doc("int_jira_deel_issues__labels_array") }}
-
-        - name: components_health
-          description: |
-            {{ doc("int_jira_deel_issues__components_health") }}
-
-        - name: des_figma_status
-          description: |
-            {{ doc("int_jira_deel_issues__des_figma_status") }}
-
-        - name: des_deel_ui_status
-          description: |
-            {{ doc("int_jira_deel_issues__des_deel_ui_status") }}
-
-        - name: des_documentation_status
-          description: |
-            {{ doc("int_jira_deel_issues__des_documentation_status") }}
+  - name: dim_jira_boards
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: "Dim Jira Boards" links boards to issues in a many-to-many relationship. JIRA Boards can aggregate several Projects and their JIRA Issues. Jira Boards play a crucial role in managing projects. They can aggregate tasks from multiple projects and facilitate a many-to-many relationship with issues. While a Jira project contains all the tasks needed for a specific goal, a Jira board is the dynamic tool used to oversee these tasks from creation to completion. Boards are versatile tools, adapting to different team working styles. For instance: Scrum Teams: Use the board to display a prioritized set of issues committed to completing within a sprint. Other issues reside in the backlog. Kanban Teams: Employ the board as their work management tool for all issues, guiding each issue through columns from creation to completion. Large Projects or Multiple Workstreams: Utilize multiple or cross-project boards to effectively track and manage various types of work. These boards come in different types such as Kanban, Scrum, Simple, or null, allowing teams to choose the most suitable approach for their unique workflows.
+
+    columns:
+      - name: board_id
+        description: |
+          {{ doc("jira_deel_board__id") }}
+        tests:
+          - not_null
+
+      - name: board_name
+        description: |
+          {{ doc("jira_deel_board__name") }}
+
+      - name: board_type
+        description: |
+          {{ doc("jira_deel_board__type") }}
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+  - name: dim_jira_issues_labels
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: The "Dim Jira Issues labels" table is like a neat list that keeps track of labels assigned to different tasks or issues in Jira. Imagine it as a table where each row represents a specific label attached to a Jira issue. This helps you see, at a glance, how many times a particular label has been used across all your tasks. In simpler terms, it's a way to organize and count labels to understand which issues or tasks are associated with certain keywords or themes. This makes it easy to measure the performance or progress of specific topics or tasks by looking at the number of times their corresponding labels appear in the table. It's like a quick summary to see what's going on with different aspects of your Jira issues. Labels in Jira are tags or keywords that you can add to issues to show whether they possess certain characteristics.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - not_null
+
+      - name: label_value
+        description: |
+          {{ doc("dim_jira_issue_labels__label_value") }}
+
+  - name: dim_jira_status_duration
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: The "Dim Jira Status Duration " table calculates the hours & number of times a ticket spent in each status. Its primary function is to facilitate the easy display of durations for a JIRA issue in a specific status. This includes providing insights into the average or median time an issue remained in a particular status.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: total_hours_as_new
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_new") }}
+
+      - name: total_hours_as_backlog
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_backlog") }}
+
+      - name: total_hours_as_blocked
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_blocked") }}
+
+      - name: total_hours_as_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_in_progress") }}
+
+      - name: total_hours_as_pending_external
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_external") }}
+
+      - name: total_hours_as_awaiting_feedback
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_awaiting_feedback") }}
+
+      - name: total_hours_as_pending_internal
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_internal") }}
+
+      - name: total_hours_as_onhold
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_onhold") }}
+
+      - name: total_hours_as_open
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_open") }}
+
+      - name: total_hours_as_reopened
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_reopened") }}
+
+      - name: total_hours_as_priority_triage
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_priority_triage") }}
+
+      - name: total_hours_as_selected_for_dev
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_selected_for_dev") }}
+
+      - name: total_hours_as_ready_for_dev
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_ready_for_dev") }}
+
+      - name: total_hours_as_pending
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending") }}
+
+      - name: total_hours_as_pending_call
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_call") }}
+
+      - name: total_hours_as_pending_requestor
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_requestor") }}
+
+      - name: total_hours_until_final_solved_without_inbetween_temporary_solved
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_until_final_solved_without_inbetween_temporary_solved") }}
+
+      - name: total_hours_as_in_review
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_in_review") }}
+
+      - name: total_hours_as_in_testing
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_in_testing") }}
+
+      - name: total_hours_as_pending_merge
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_merge") }}
+
+      - name: total_hours_as_ready_to_deploy
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_ready_to_deploy") }}
+
+      - name: total_hours_as_pending_customer
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_customer") }}
+
+      - name: total_hours_as_pending_external_party
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_external_party") }}
+
+      - name: total_hours_as_hrx_to_execute
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_hrx_to_execute") }}
+
+      - name: total_hours_as_escalated
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_escalated") }}
+
+      - name: total_hours_as_approval_required
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_approval_required") }}
+
+      - name: total_hours_as_resolved_on_branch
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_resolved_on_branch") }}
+
+      - name: total_hours_as_resolved
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_resolved") }}
+
+      - name: total_hours_as_qa_blocked
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_qa_blocked") }}
+
+      - name: total_hours_as_not_started
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_not_started") }}
+
+      - name: total_hours_as_in_discovery
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_in_discovery") }}
+
+      - name: total_hours_as_in_design
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_in_design") }}
+
+      - name: total_hours_as_parked
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_parked") }}
+
+      - name: total_hours_as_archive
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_archive") }}
+
+      - name: total_hours_as_clarification_needed
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_clarification_needed") }}
+
+      - name: total_hours_as_doc_check_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_doc_check_in_progress") }}
+
+      - name: total_hours_as_sent_to_vensure
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_sent_to_vensure") }}
+
+      - name: total_hours_as_rebranding_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_rebranding_in_progress") }}
+
+      - name: total_hours_as_getting_info_from_reporter
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_getting_info_from_reporter") }}
+
+      - name: total_business_hours_as_new
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
+
+      - name: total_business_hours_as_backlog
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_backlog") }}
+
+      - name: total_business_hours_as_blocked
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_blocked") }}
+
+      - name: total_business_hours_as_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_in_progress") }}
+
+      - name: total_business_hours_as_pending_external
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_external") }}
+
+      - name: total_business_hours_as_awaiting_feedback
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_awaiting_feedback") }}
+
+      - name: total_business_hours_as_pending_internal
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_internal") }}
+
+      - name: total_business_hours_as_onhold
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_onhold") }}
+
+      - name: total_business_hours_as_open
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_open") }}
+
+      - name: total_business_hours_as_reopened
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_reopened") }}
+
+      - name: total_business_hours_as_priority_triage
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_priority_triage") }}
+
+      - name: total_business_hours_as_selected_for_dev
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_selected_for_dev") }}
+
+      - name: total_business_hours_as_ready_for_dev
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_ready_for_dev") }}
+
+      - name: total_business_hours_as_pending
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending") }}
+
+      - name: total_business_hours_as_pending_call
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_call") }}
+
+      - name: total_business_hours_as_pending_requestor
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_requestor") }}
+
+      - name: total_business_hours_until_final_solved_without_inbetween_temporary_solved
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_until_final_solved_without_inbetween_temporary_solved") }}
+
+      - name: total_business_hours_as_in_review
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_in_review") }}
+
+      - name: total_business_hours_as_in_testing
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_in_testing") }}
+
+      - name: total_business_hours_as_pending_merge
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_merge") }}
+
+      - name: total_business_hours_as_ready_to_deploy
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_ready_to_deploy") }}
+
+      - name: total_business_hours_as_pending_customer
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_customer") }}
+
+      - name: total_business_hours_as_pending_external_party
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_external_party") }}
+
+      - name: total_business_hours_as_hrx_to_execute
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_hrx_to_execute") }}
+
+      - name: total_business_hours_as_escalated
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_escalated") }}
+
+      - name: total_business_hours_as_approval_required
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_approval_required") }}
+
+      - name: total_business_hours_as_resolved_on_branch
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_resolved_on_branch") }}
+
+      - name: total_business_hours_as_resolved
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_resolved") }}
+
+      - name: total_business_hours_as_qa_blocked
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_qa_blocked") }}
+
+      - name: total_business_hours_as_not_started
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_not_started") }}
+
+      - name: total_business_hours_as_not_started
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_not_started") }}
+
+      - name: total_business_hours_as_in_discovery
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_in_discovery") }}
+
+      - name: total_business_hours_as_in_design
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_in_design") }}
+
+      - name: total_business_hours_as_parked
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_parked") }}
+
+      - name: total_business_hours_as_archive
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_archive") }}
+
+      - name: total_business_hours_as_clarification_needed
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_clarification_needed") }}
+
+      - name: total_business_hours_as_doc_check_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_doc_check_in_progress") }}
+
+      - name: total_business_hours_as_sent_to_vensure
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_sent_to_vensure") }}
+
+      - name: total_business_hours_as_rebranding_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_rebranding_in_progress") }}
+
+      - name: total_business_hours_as_getting_info_from_reporter
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter") }}
+
+      - name: total_hours_as_new_in_sprint
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_new_in_sprint") }}
+
+      - name: total_hours_as_backlog_in_sprint
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_backlog_in_sprint") }}
+
+      - name: total_hours_as_blocked_in_sprint
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_blocked_in_sprint") }}
+
+      - name: total_hours_as_in_progress_in_sprint
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_in_progress_in_sprint") }}
+
+      - name: total_times_as_new
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_new") }}
+
+      - name: total_times_as_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_in_progress") }}
+
+      - name: total_times_as_pending_requestor
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_pending_requestor") }}
+
+      - name: total_times_as_pending_customer
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_pending_customer") }}
+
+      - name: total_times_as_open
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_open") }}
+
+      - name: total_times_as_reopened
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_reopened") }}
+
+      - name: total_times_as_cancel
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_cancel") }}
+
+      - name: total_times_as_clarification_needed
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_clarification_needed") }}
+
+      - name: total_times_as_doc_check_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_doc_check_in_progress") }}
+
+      - name: total_times_as_sent_to_vensure
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_sent_to_vensure") }}
+
+      - name: total_times_as_rebranding_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_times_as_rebranding_in_progress") }}
+
+  - name: fact_jira_agg_daily_backlog
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__status") }}
+
+      - name: status_category
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__status_category") }}
+
+      - name: team_assigned
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__team_assigned") }}
+
+      - name: ops_sd_subcategory
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__ops_sd_subcategory") }}
+
+      - name: assignee
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__assignee") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__assignee_email") }}
+
+      - name: d_day_number
+        description: "Month Day number"
+
+      - name: days_since_created
+        description: |
+          {{ doc("int_jira_deel_issues__days_open") }}
+
+      - name: is_tpt_sla_breached
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__is_tpt_sla_breached") }}
+
+      - name: d_date
+        description: "Calendar Date"
+
+  - name: fact_jira_issue_links
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: This model stores the relationship between different JIRA ISSUES. Issues can be linked through several type of relationships (i.e; blocks , relates to, is cloned by, split from, must be completed after, clones, is implemented by, must be completed with, implements, reviews). Linked Issues can belong to different Projects or Boards.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: related_issue_id
+        description: |
+          {{ doc("jira_deel_issue_link__related_issue_id") }}
+
+      - name: relationship
+        description: |
+          {{ doc("jira_deel_issue_link__relationship") }}
+
+      - name: related_issue_key
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_key") }}
+
+      - name: related_issue_summary
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_summary") }}
+
+      - name: related_issue_project_key
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_project_key") }}
+
+  - name: fact_jira_issues
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID:
+
+      DEV Owner: N/A
+
+      Model Description: Table stores all JIRA issues current details. Only Requested Projects are synced in Looker - If you need to sync a new project reach out through #deel-data. Deleted Issues are filtered out and wont be visible in this table.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("jira_deel_issue__created") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: issue_description
+        description: |
+          {{ doc("jira_deel_issue__description") }}
+
+      - name: resolution
+        description: |
+          {{ doc("jira_deel_issue__resolution") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("jira_deel_issue__resolved") }}
+
+      - name: due_date
+        description: |
+          {{ doc("jira_deel_issue__due_date") }}
+
+      - name: project_key
+        description: |
+          {{ doc("jira_deel_project__key") }}
+
+      - name: project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: project_category
+        description: |
+          {{ doc("jira_deel_project_category__name") }}
+
+      - name: assignee_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("jira_deel_user__email") }}
+
+      - name: lead_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: reporter_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: reporter_email
+        description: |
+          {{ doc("jira_deel_user__email") }}
+
+      - name: user_group_dev
+        description: |
+          {{ doc("int_jira_deel_issues__user_group_dev") }}
+
+      - name: priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: priority_order
+        description: |
+          {{ doc("jira_deel_priority__priority_order") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status__status_category_id") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: reporter_groups
+        description: |
+          {{ doc("jira_deel_user_group__group_name") }}
+
+      - name: form_name
+        description: |
+          {{ doc("jira_deel_request_type__name") }}
+
+      - name: is_reporter_employee_experience
+        description: |
+          {{ doc("int_jira_deel_issues__is_reporter_employee_experience") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("int_jira_deel_issues__created_date_category") }}
+
+      - name: days_open
+        description: |
+          {{ doc("int_jira_deel_issues__days_open") }}
+
+      - name: hours_to_resolution
+        description: |
+          {{ doc("int_jira_deel_issues__hours_to_resolution") }}
+
+      - name: oshd_subcategory
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_subcategory") }}
+
+      - name: oshd_subcategory_2
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_subcategory_2") }}
+
+      - name: issue_domain
+        description: |
+          {{ doc("int_jira_deel_issues__issue_domain") }}
+
+      - name: l2_and_l3_main_or_sub_category
+        description: |
+          {{ doc("int_jira_deel_issues__l2_and_l3_main_or_sub_category") }}
+
+      - name: first_release_date
+        description: |
+          {{ doc("int_jira_deel_issues__first_release_date") }}
+
+      - name: current_release_date
+        description: |
+          {{ doc("int_jira_deel_issues__current_release_date") }}
+
+      - name: release_status
+        description: |
+          { doc("int_jira_deel_issues__release_status") }
+
+      - name: release_pm
+        description: |
+          { doc("int_jira_deel_issues__release_pm") }
+
+      - name: product_ops
+        description: |
+          { doc("int_jira_deel_issues__product_ops") }
+
+      - name: release_tier
+        description: |
+          { doc("int_jira_deel_issues__release_tier") }
+
+      - name: gtm_item
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_item") }}
+
+      - name: financial_implications
+        description: |
+          {{ doc("int_jira_deel_issues__financial_implications") }}
+
+      - name: gtm_product_vertical
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_vertical") }}
+
+      - name: release_type
+        description: |
+          {{ doc("int_jira_deel_issues__release_type") }}
+
+      - name: stakeholders
+        description: |
+          {{ doc("int_jira_deel_issues__stakeholders") }}
+
+      - name: flag_if_any_of_the_following_apply_to_your_release
+        description: |
+          {{ doc("int_jira_deel_issues__flag_if_any_of_the_following_apply_to_your_release") }}
+
+      - name: gtm_product_sla_compliance
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_sla_compliance") }}
+
+      - name: gtm_product_governance_compliance
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_governance_compliance") }}
+
+      - name: gtm_product_governance_epic_delays
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_governance_epic_delays") }}
+
+      - name: gtm_product_governance_closed_tickets
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_governance_closed_tickets") }}
+
+      - name: gtm_stakeholder_governance_closed_tickets
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_stakeholder_governance_closed_tickets") }}
+
+      - name: gtm_successful_compliance
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_successful_compliance") }}
+
+      - name: gtm_ticket_type
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_ticket_type") }}
+
+      - name: gtm_stakeholder_ticket_type
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_stakeholder_ticket_type") }}
+
+      - name: gtm_stakeholder_governance_team_level_compliance
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_stakeholder_governance_team_level_compliance") }}
+
+      - name: gtm_product_team
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_team") }}
+
+      - name: gtm_release_type
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_type") }}
+
+      - name: gtm_rollout_plan
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_rollout_plan") }}
+
+      - name: gtm_product_director
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_director") }}
+
+      - name: gtm_product_ops_manager
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_ops_manager") }}
+
+      - name: gtm_success_metric
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_success_metric") }}
+
+      - name: gtm_looker_metric
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_looker_metric") }}
+
+      - name: gtm_success_status
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_success_status") }}
+
+      - name: gtm_who_is_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_who_is_impacted") }}
+
+      - name: gtm_who_is_impacted_additional_details
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_who_is_impacted_additional_details") }}
+
+      - name: gtm_who_is_not_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_who_is_not_impacted") }}
+
+      - name: gtm_rollout_plan_details
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_rollout_plan_details") }}
+
+      - name: gtm_confirm_if_any_implications_associated
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_confirm_if_any_implications_associated") }}
+
+      - name: gtm_release_friendly_name
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_friendly_name") }}
+
+      - name: gtm_comms_date_1
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_1") }}
+
+      - name: gtm_comms_date_2
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_2") }}
+
+      - name: gtm_comms_date_3
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_3") }}
+
+      - name: gtm_comms_date_4
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_4") }}
+
+      - name: gtm_comms_date_5
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_date_5") }}
+
+      - name: gtm_release_require_comms_to_be_sent
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_require_comms_to_be_sent") }}
+
+      - name: gtm_comms_notes
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_comms_notes") }}
+
+      - name: gtm_release_caused_by_compliance_reason
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_caused_by_compliance_reason") }}
+
+      - name: gtm_compliance_related_details
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_compliance_related_details") }}
+
+      - name: gtm_release_impact_scale
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
+
+      - name: gm_contract_id
+        description: |
+          {{ doc("int_jira_deel_issues__gm_contract_id") }}
+
+      - name: gm_country
+        description: |
+          {{ doc("int_jira_deel_issues__gm_country") }}
+
+      - name: gm_internal_visa
+        description: |
+          {{ doc("int_jira_deel_issues__gm_internal_visa") }}
+
+      - name: gm_visa_issuance_date
+        description: |
+          {{ doc("int_jira_deel_issues__gm_visa_issuance_date") }}
+
+      - name: gm_visa_expiration_date
+        description: |
+          {{ doc("int_jira_deel_issues__gm_visa_expiration_date") }}
+
+      - name: gm_pa_fee_invoice_issued_date
+        description: |
+          {{ doc("int_jira_deel_issues__gm_pa_fee_invoice_issued_date") }}
+
+      - name: gm_dep_fee_invoice_issued_date
+        description: |
+          {{ doc("int_jira_deel_issues__gm_dep_fee_invoice_issued_date") }}
+
+      - name: gm_doc_fee_invoice_issued_date
+        description: |
+          { doc("int_jira_deel_issues__gm_doc_fee_invoice_issued_date") }
+
+      - name: gm_cancellation_fee_invoice_issued_date
+        description: |
+          {{ doc("int_jira_deel_issues__gm_cancellation_fee_invoice_issued_date") }}
+
+      - name: gm_visa_type_array
+        description: |
+          {{ doc("int_jira_deel_issues__gm_visa_type_array") }}
+
+      - name: gm_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__gm_request_type") }}
+
+      - name: gm_request_subtype
+        description: |
+          {{ doc("int_jira_deel_issues__gm_request_subtype") }}
+
+      - name: rr_department
+        description: |
+          {{ doc("int_jira_deel_issues__rr_department") }}
+
+      - name: rr_what_kind_of_op_risk
+        description: |
+          {{ doc("int_jira_deel_issues__rr_what_kind_of_op_risk") }}
+
+      - name: rr_data_breach_has_occured
+        description: |
+          {{ doc("int_jira_deel_issues__rr_data_breach_has_occured") }}
+
+      - name: rr_kind_of_third_party_risk
+        description: |
+          {{ doc("int_jira_deel_issues__rr_kind_of_third_party_risk") }}
+
+      - name: rr_kind_of_tech_risk
+        description: |
+          {{ doc("int_jira_deel_issues__rr_kind_of_tech_risk") }}
+
+      - name: rr_kind_of_data_risk
+        description: |
+          {{ doc("int_jira_deel_issues__rr_kind_of_data_risk") }}
+
+      - name: rr_kind_of_regulotaroy_risk
+        description: |
+          {{ doc("int_jira_deel_issues__rr_kind_of_regulotaroy_risk") }}
+
+      - name: rr_kind_of_data_breach
+        description: |
+          {{ doc("int_jira_deel_issues__rr_kind_of_data_breach") }}
+
+      - name: rr_description_of_impact
+        description: |
+          {{ doc("int_jira_deel_issues__rr_description_of_impact") }}
+
+      - name: rr_usd_amount_financial_impact
+        description: |
+          {{ doc("int_jira_deel_issues__rr_usd_amount_financial_impact") }}
+
+      - name: rr_number_of_users_affected
+        description: |
+          {{ doc("int_jira_deel_issues__rr_number_of_users_affected") }}
+
+      - name: rr_impact_type
+        description: |
+          {{ doc("int_jira_deel_issues__rr_impact_type") }}
+
+      - name: rr_risk_severity
+        description: |
+          {{ doc("int_jira_deel_issues__rr_risk_severity") }}
+
+      - name: rr_risk_probability
+        description: |
+          {{ doc("int_jira_deel_issues__rr_risk_probability") }}
+
+      - name: rr_actions_taken_to_remedy
+        description: |
+          {{ doc("int_jira_deel_issues__rr_actions_taken_to_remedy") }}
+
+      - name: rr_describe_actions_taken
+        description: |
+          {{ doc("int_jira_deel_issues__rr_describe_actions_taken") }}
+
+      - name: rr_describe_planned_actions
+        description: |
+          {{ doc("int_jira_deel_issues__rr_describe_planned_actions") }}
+
+      - name: rr_final_risk_event_score
+        description: |
+          {{ doc("int_jira_deel_issues__rr_final_risk_event_score") }}
+
+      - name: rr_risk_manager_name
+        description: |
+          {{ doc("int_jira_deel_issues__rr_risk_manager_name") }}
+
+      - name: rr_risk_owner_name
+        description: |
+          {{ doc("int_jira_deel_issues__rr_risk_owner_name") }}
+
+      - name: rr_mass_terminations
+        description: |
+          {{ doc("int_jira_deel_issues__rr_mass_terminations") }}
+
+      - name: rr_risk_type
+        description: |
+          {{ doc("int_jira_deel_issues__rr_risk_type") }}
+
+      - name: rr_product_area
+        description: |
+          {{ doc("int_jira_deel_issues__rr_product_area") }}
+
+      - name: rr_team
+        description: |
+          {{ doc("int_jira_deel_issues__rr_team") }}
+
+      - name: rr_slack_channel
+        description: |
+          {{ doc("int_jira_deel_issues__rr_slack_channel") }}
+
+      - name: rr_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__rr_due_date") }}
+
+      - name: rr_number_of_due_date_extensions
+        description: |
+          {{ doc("int_jira_deel_issues__rr_number_of_due_date_extensions") }}
+
+      - name: rr_score_accuracy
+        description: |
+          {{ doc("int_jira_deel_issues__rr_score_accuracy") }}
+
+      - name: rr_quality_of_context
+        description: |
+          {{ doc("int_jira_deel_issues__rr_quality_of_context") }}
+
+      - name: cxaa_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__cxaa_request_type") }}
+
+      - name: cxaa_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__cxaa_root_cause") }}
+
+      - name: cxaa_root_cause_comment
+        description: |
+          {{ doc("int_jira_deel_issues__cxaa_root_cause_comment") }}
+
+      - name: cxaa_system
+        description: |
+          {{ doc("int_jira_deel_issues__cxaa_system") }}
+
+      - name: cxaa_system_subcategory
+        description: |
+          {{ doc("int_jira_deel_issues__cxaa_system_subcategory") }}
+
+      - name: pf_client
+        description: |
+          {{ doc("int_jira_deel_issues__pf_client") }}
+
+      - name: pf_client_admin_link
+        description: |
+          {{ doc("int_jira_deel_issues__pf_client_admin_link") }}
+
+      - name: pf_client_tier
+        description: |
+          {{ doc("int_jira_deel_issues__pf_client_tier") }}
+
+      - name: pf_client_arr
+        description: |
+          {{ doc("int_jira_deel_issues__pf_client_arr") }}
+
+      - name: pf_churn_risk_score
+        description: |
+          {{ doc("int_jira_deel_issues__pf_churn_risk_score") }}
+
+      - name: pf_churn_risk_justification
+        description: |
+          {{ doc("int_jira_deel_issues__pf_churn_risk_justification") }}
+
+      - name: pf_description
+        description: |
+          {{ doc("int_jira_deel_issues__pf_description") }}
+
+      - name: pf_desired_solution
+        description: |
+          {{ doc("int_jira_deel_issues__pf_desired_solution") }}
+
+      - name: pf_csm_priority_score
+        description: |
+          {{ doc("int_jira_deel_issues__pf_csm_priority_score") }}
+
+      - name: pf_csm_priority_justification
+        description: |
+          {{ doc("int_jira_deel_issues__pf_csm_priority_justification") }}
+
+      - name: pf_product_vertical
+        description: |
+          {{ doc("int_jira_deel_issues__pf_product_vertical") }}
+
+      - name: pf_business_unit
+        description: |
+          {{ doc("int_jira_deel_issues__pf_business_unit") }}
+
+      - name: pf_feature_location
+        description: |
+          {{ doc("int_jira_deel_issues__pf_feature_location") }}
+
+      - name: pf_possible_disadvantages
+        description: |
+          {{ doc("int_jira_deel_issues__pf_possible_disadvantages") }}
+
+      - name: pf_jira_zd_link
+        description: |
+          {{ doc("int_jira_deel_issues__pf_jira_zd_link") }}
+
+      - name: pf_growth_opp
+        description: |
+          {{ doc("int_jira_deel_issues__pf_growth_opp") }}
+
+      - name: pf_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__pf_due_date") }}
+
+      - name: pf_timestamp
+        description: |
+          {{ doc("int_jira_deel_issues__pf_timestamp") }}
+
+      - name: pf_reporter_team
+        description: |
+          {{ doc("int_jira_deel_issues__pf_reporter_team") }}
+
+      - name: pf_product_team
+        description: |
+          {{ doc("int_jira_deel_issues__pf_product_team") }}
+
+      - name: pf_product_roadmap_candidate_for
+        description: |
+          {{ doc("int_jira_deel_issues__pf_product_roadmap_candidate_for") }}
+
+      - name: pf_product_category
+        description: |
+          {{ doc("int_jira_deel_issues__pf_product_category") }}
+
+      - name: pf_product_category_per_pm
+        description: |
+          {{ doc("int_jira_deel_issues__pf_product_category_per_pm") }}
+
+      - name: pf_product_subcategory_per_pm
+        description: |
+          {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
+
+      - name: pf_times_duedate_updated
+        description: |
+          {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}
+
+      - name: pci_interview_type
+        description: |
+          {{ doc("int_jira_deel_issues__pci_interview_type") }}
+
+      - name: pci_product_vertical
+        description: |
+          {{ doc("int_jira_deel_issues__pci_product_vertical") }}
+
+      - name: pci_product_team_list
+        description: |
+          {{ doc("int_jira_deel_issues__pci_product_team_list") }}
+
+      - name: pci_interview_insights
+        description: |
+          {{ doc("int_jira_deel_issues__pci_interview_insights") }}
+
+      - name: pci_interview_date
+        description: |
+          {{ doc("int_jira_deel_issues__pci_interview_date") }}
+
+      - name: pci_interview_recording_link
+        description: |
+          {{ doc("int_jira_deel_issues__pci_interview_recording_link") }}
+
+      - name: pci_interview_outcome
+        description: |
+          {{ doc("int_jira_deel_issues__pci_interview_outcome") }}
+
+      - name: pci_client_name
+        description: |
+          {{ doc("int_jira_deel_issues__pci_client_name") }}
+
+      - name: pci_worker_id
+        description: |
+          {{ doc("int_jira_deel_issues__pci_worker_id") }}
+
+      - name: pci_worker_name
+        description: |
+          {{ doc("int_jira_deel_issues__pci_worker_name") }}
+
+      - name: pci_comment1
+        description: |
+          {{ doc("int_jira_deel_issues__pci_comment1") }}
+
+      - name: pci_comment2
+        description: |
+          {{ doc("int_jira_deel_issues__pci_comment2") }}
+
+      - name: pci_comment3
+        description: |
+          {{ doc("int_jira_deel_issues__pci_comment3") }}
+
+      - name: pci_comment4
+        description: |
+          {{ doc("int_jira_deel_issues__pci_comment4") }}
+
+      - name: pci_comment5
+        description: |
+          {{ doc("int_jira_deel_issues__pci_comment5") }}
+
+      - name: pci_url1
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url1") }}
+
+      - name: pci_url2
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url2") }}
+
+      - name: pci_url3
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url3") }}
+
+      - name: pci_url4
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url4") }}
+
+      - name: pci_url5
+        description: |
+          {{ doc("int_jira_deel_issues__pci_url5") }}
+
+      - name: opsf_business_unit
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_business_unit") }}
+
+      - name: opsf_churn_risk_score
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_churn_risk_score") }}
+
+      - name: opsf_type_of_issue
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_type_of_issue") }}
+
+      - name: opsf_issue_manager
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_issue_manager") }}
+
+      - name: opsf_issue_owner
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_issue_owner") }}
+
+      - name: opsf_program
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_program") }}
+
+      - name: opsf_client_name
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_client_name") }}
+
+      - name: opsf_customer_email
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_customer_email") }}
+
+      - name: opsf_client_segment
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_client_segment") }}
+
+      - name: opsf_issue_category
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_issue_category") }}
+
+      - name: opsf_arr
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_arr") }}
+
+      - name: opsf_org_id
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_org_id") }}
+
+      - name: opsf_admin_org_link
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_admin_org_link") }}
+
+      - name: opsf_account_owner_manager
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_account_owner_manager") }}
+
+      - name: opsf_vitally_note_link
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_vitally_note_link") }}
+
+      - name: opsf_escalation_outcome
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_escalation_outcome") }}
+
+      - name: opsf_employee_full_name
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_employee_full_name") }}
+
+      - name: opsf_simplesat_id
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_simplesat_id") }}
+
+      - name: opsf_has_deel_credits_applied
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_has_deel_credits_applied") }}
+
+      - name: opsf_deel_credits_amount
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_deel_credits_amount") }}
+
+      - name: opsf_nps_issue_type
+        description: |
+          {{doc("int_jira_deel_issues__opsf_nps_issue_type") }}
+
+      - name: opsf_nps_score
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_score") }}
+
+      - name: opsf_nps_status
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_status") }}
+
+      - name: opsf_nps_user_comment
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_user_comment") }}
+
+      - name: opsf_nps_user_turned_promoter
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_user_turned_promoter") }}
+
+      - name: is_opsf_nps_ai_response_related_to_phone_support
+        description: |
+          {{ doc("int_jira_deel_issues__is_opsf_nps_ai_response_related_to_phone_support") }}
+
+      - name: opsf_nps_first_call_result
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_first_call_result") }}
+
+      - name: opsf_nps_first_email_result
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_first_email_result") }}
+
+      - name: opsf_nps_second_call_result
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_nps_second_call_result") }}
+
+      - name: opsf_support_fast_lane_type
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_type") }}
+
+      - name: opsf_support_fast_lane_reason
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_reason") }}
+
+      - name: opsf_support_fast_lane_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_request_type") }}
+
+      - name: opsf_support_fast_lane_link
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_link") }}
+
+      - name: opsf_support_fast_lane_customer_email
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_customer_email") }}
+
+      - name: opsf_support_fast_lane_awaiting_action_from
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_awaiting_action_from") }}
+
+      - name: opsf_support_fast_lane_decline_reason
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}
+
+      - name: opsf_case_summary
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_case_summary") }}
+
+      - name: opsf_support_fast_lane_what_went_wrong
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_went_wrong") }}
+
+      - name: opsf_support_fast_lane_rc_contributor
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_rc_contributor") }}
+
+      - name: opsf_gtm_fast_lane_customer_type
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_customer_type") }}
+
+      - name: opsf_gtm_fast_lane_question_topic
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_question_topic") }}
+
+      - name: opsf_gtm_fast_lane_salesforce_stage
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_salesforce_stage") }}
+
+      - name: opsf_company_trust_status_category
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_company_trust_status_category") }}
+
+      - name: opsf_company_trust_customer_joined_date
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_company_trust_customer_joined_date") }}
+
+      - name: opsf_company_trust_escalation_topic
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_company_trust_escalation_topic") }}
+
+      - name: opsf_company_trust_severity
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_company_trust_severity") }}
+
+      - name: opsf_company_trust_rating
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }}
+
+      - name: psd_payroll_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__psd_payroll_root_cause") }}
+
+      - name: psd_initial_ticket_quality
+        description: |
+          {{ doc("int_jira_deel_issues__psd_initial_ticket_quality") }}
+
+      - name: payroll_product_area
+        description: |
+          {{ doc("int_jira_deel_issues__payroll_product_area") }}
+
+      - name: global_payroll_area
+        description: |
+          {{ doc("int_jira_deel_issues__global_payroll_area") }}
+
+      - name: main_category_global_payroll
+        description: |
+          {{ doc("int_jira_deel_issues__main_category_global_payroll") }}
+
+      - name: does_the_fix_require_deployment
+        description: |
+          {{ doc("int_jira_deel_issues__does_the_fix_require_deployment") }}
+
+      - name: payroll_month
+        description: |
+          {{ doc("int_jira_deel_issues__payroll_month") }}
+
+      - name: payroll_year
+        description: |
+          {{ doc("int_jira_deel_issues__payroll_year") }}
+
+      - name: gsc_okr_type
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_okr_type") }}
+
+      - name: gsc_weekly_score
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_weekly_score") }}
+
+      - name: gsc_weekly_score_week
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_weekly_score_week") }}
+
+      - name: gsc_expense_decision
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_expense_decision") }}
+
+      - name: gsc_raised_by
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_raised_by") }}
+
+      - name: gsc_country
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_country") }}
+
+      - name: gsc_channel_raised
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_channel_raised") }}
+
+      - name: gsc_link_to_slack
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_link_to_slack") }}
+
+      - name: gsc_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_root_cause") }}
+
+      - name: gsc_team_to_action
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_team_to_action") }}
+
+      - name: gsc_status_of_the_request
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_status_of_the_request") }}
+
+      - name: gsc_request_is_related_to
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_request_is_related_to") }}
+
+      - name: gsc_volumes_to_be_processed
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_volumes_to_be_processed") }}
+
+      - name: gsc_contract_id
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_contract_id") }}
+
+      - name: gsc_peo_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_peo_request_type") }}
+
+      - name: gsc_peo_case_chosen
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_peo_case_chosen") }}
+
+      - name: gsc_peo_preferred_go_live_date
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
+
+      - name: gsc_peo_prospect_confirmation_date
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_peo_prospect_confirmation_date") }}
+
+      - name: goisd_additional_score_1
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}
+
+      - name: goisd_additional_score_2
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_additional_score_2") }}
+
+      - name: goisd_pto_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_start_date") }}
+
+      - name: goisd_pto_end_date
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_end_date") }}
+
+      - name: goisd_pto_days_requested
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_days_requested") }}
+
+      - name: goisd_pto_category
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_category") }}
+
+      - name: ec_legal_watch_team
+        description: |
+          {{ doc("int_jira_deel_issues__ec_legal_watch_team") }}
+
+      - name: ec_kt_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_kt_due_date") }}
+
+      - name: ec_cfm_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_cfm_due_date") }}
+
+      - name: ec_prm_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_prm_due_date") }}
+
+      - name: ec_legal_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_legal_due_date") }}
+
+      - name: ec_hrx_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_hrx_due_date") }}
+
+      - name: ec_effective_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_effective_date") }}
+
+      - name: ec_what_is_the_update
+        description: |
+          {{ doc("int_jira_deel_issues__ec_what_is_the_update") }}
+
+      - name: ec_what_should_we_do
+        description: |
+          {{ doc("int_jira_deel_issues__ec_what_should_we_do") }}
+
+      - name: ec_what_is_the_source
+        description: |
+          {{ doc("int_jira_deel_issues__ec_what_is_the_source") }}
+
+      - name: ec_checklist
+        description: |
+          {{ doc("int_jira_deel_issues__ec_checklist") }}
+
+      - name: ec_legal_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_legal_responsible") }}
+
+      - name: ec_hrx_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_hrx_responsible") }}
+
+      - name: ec_prm_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_prm_responsible") }}
+
+      - name: ec_cfm_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_cfm_responsible") }}
+
+      - name: ec_kt_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_kt_responsible") }}
+
+      - name: ec_bo_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_bo_responsible") }}
+
+      - name: ec_enablement_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_enablement_responsible") }}
+
+      - name: ec_enablement_success_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_enablement_success_responsible") }}
+
+      - name: ec_mobility_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_mobility_responsible") }}
+
+      - name: ec_treasury_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_treasury_responsible") }}
+
+      - name: list_of_impacted_users
+        description: |
+          {{ doc("int_jira_deel_issues__list_of_impacted_users") }}
+
+      - name: number_of_impacted_users
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_impacted_users") }}
+
+      - name: ec_compliance_category_multi
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_category_multi") }}
+
+      - name: ec_compliance_category
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_category") }}
+
+      - name: ec_compliance_announcement_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_announcement_date") }}
+
+      - name: ec_compliance_release_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_release_date") }}
+
+      - name: ec_product_line_affected
+        description: |
+          {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
+
+      - name: is_platform_generated
+        description: |
+          {{ doc("int_jira_deel_issues__is_platform_generated") }}
+
+      - name: oshd_zendesk_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_zendesk_root_cause") }}
+
+      - name: cohd_region
+        description: |
+          {{ doc("int_jira_deel_issues__cohd_region") }}
+
+      - name: psd_quality_label_reason
+        description: |
+          {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
+
+      - name: bug_discovered_on
+        description: |
+          {{ doc("int_jira_deel_issues__bug_discovered_on") }}
+
+      - name: manual_redlines_ea_change_required
+        description: |
+          {{ doc("int_jira_deel_issues__manual_redlines_ea_change_required") }}
+
+      - name: assigned_region_legal
+        description: |
+          {{ doc("int_jira_deel_issues__assigned_region_legal") }}
+
+      - name: all_countries
+        description: |
+          {{ doc("int_jira_deel_issues__all_countries") }}
+
+      - name: is_customer_request
+        description: |
+          {{ doc("int_jira_deel_issues__is_customer_request") }}
+
+      - name: ea_redlines
+        description: |
+          {{ doc("int_jira_deel_issues__ea_redlines") }}
+
+      - name: has_code_changes
+        description: |
+          {{ doc("int_jira_deel_issues__has_code_changes") }}
+
+      - name: oshd_tier
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_tier") }}
+
+      - name: product_team_owning_oshd_issue
+        description: |
+          {{ doc("int_jira_deel_issues__product_team_owning_oshd_issue") }}
+
+      - name: oshd_cause
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_cause") }}
+
+      - name: oshd_issue_sub_category
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_issue_sub_category") }}
+
+      - name: oshd_notes
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_notes") }}
+
+      - name: sop_team
+        description: |
+          {{ doc("int_jira_deel_issues__sop_team") }}
+
+      - name: sop_escalate_to
+        description: |
+          {{ doc("int_jira_deel_issues__sop_escalate_to") }}
+
+      - name: is_this_for_eor_or_gp
+        description: |
+          {{ doc("int_jira_deel_issues__is_this_for_eor_or_gp") }}
+
+      - name: oshd_team_handling
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_team_handling") }}
+
+      - name: client_name_requester
+        description: |
+          {{ doc("int_jira_deel_issues__client_name_requester") }}
+
+      - name: ticket_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_start_date") }}
+
+      - name: impact_field
+        description: |
+          {{ doc("int_jira_deel_issues__impact_field") }}
+
+      - name: target_kpi
+        description: |
+          {{ doc("int_jira_deel_issues__target_kpi") }}
+
+      - name: ticket_size
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_size") }}
+
+      - name: is_msa_negotiated_in_ms_word_required
+        description: |
+          {{ doc("int_jira_deel_issues__is_msa_negotiated_in_ms_word_required") }}
+
+      - name: legal_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__legal_request_type") }}
+
+      - name: incorrectly_requested
+        description: |
+          {{ doc("int_jira_deel_issues__incorrectly_requested") }}
+
+      - name: corresponding_type_of_this_request
+        description: |
+          {{ doc("int_jira_deel_issues__corresponding_type_of_this_request") }}
+
+      - name: oshd_gap_type
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_gap_type") }}
+
+      - name: oshd_is_bug
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_is_bug") }}
+
+      - name: team_owning_the_request
+        description: |
+          {{ doc("int_jira_deel_issues__team_owning_the_request") }}
+
+      - name: deel_user_profile_id
+        description: |
+          {{ doc("int_jira_deel_issues__deel_user_profile_id") }}
+
+      - name: admin_link_to_the_profile
+        description: |
+          {{ doc("int_jira_deel_issues__admin_link_to_the_profile") }}
+
+      - name: oshd_request_type2
+        description: |
+          { doc("int_jira_deel_issues__oshd_request_type2") }}
+
+      - name: withdrawal_currency
+        description: |
+          {{doc("int_jira_deel_issues__withdrawal_currency") }}
+
+      - name: eor_main_category
+        description: |
+          { doc("int_jira_deel_issues__eor_main_category") }}
+
+      - name: what_is_lacking_escalation_reason
+        description: |
+          {{ doc("int_jira_deel_issues__what_is_lacking_escalation_reason") }}
+
+      - name: what_is_lacking_author_name
+        description: |
+          {{ doc("int_jira_deel_issues__what_is_lacking_author_name") }}
+
+      - name: what_type_of_access_is_required
+        description: |
+          {{ doc("int_jira_deel_issues__what_type_of_access_is_required") }}
+
+      - name: what_type_of_access_is_required_author_name
+        description: |
+          {{ doc("int_jira_deel_issues__hat_type_of_access_is_required_author_name") }}
+
+      - name: reasons_for_handover
+        description: |
+          {{ doc("int_jira_deel_issues__reasons_for_handover") }}
+
+      - name: reasons_for_handover_author_name
+        description: |
+          {{ doc("int_jira_deel_issues__reasons_for_handover_author_name") }}
+
+      - name: contractor_name
+        description: |
+          {{ doc("int_jira_deel_issues__contractor_name") }}
+
+      - name: amount_to_be_refunded
+        description: |
+          {{ doc("int_jira_deel_issues__amount_to_be_refunded") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_jira_deel_issues__contract_oid") }}
+
+      - name: admin_contract_link
+        description: |
+          {{ doc("int_jira_deel_issues__admin_contract_link") }}
+
+      - name: customer_tier
+        description: |
+          {{ doc("int_jira_deel_issues__customer_tier") }}
+
+      - name: product_line_assignment
+        description: |
+          {{ doc("int_jira_deel_issues__product_line_assignment") }}
+
+      - name: was_this_false_alarm
+        description: |
+          {{ doc("int_jira_deel_issues__was_this_false_alarm") }}
+
+      - name: components_health
+        description: |
+          {{ doc("int_jira_deel_issues__components_health") }}
+
+      - name: des_figma_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_figma_status") }}
+
+      - name: des_deel_ui_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_deel_ui_status") }}
+
+      - name: des_documentation_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_documentation_status") }}
+
+      - name: escalation_onhold_on_other_team
+        description: |
+          {{ doc("int_jira_deel_issues__escalation_onhold_on_other_team") }}
+
+      - name: onhold_on_other_team
+        description: |
+          {{ doc("int_jira_deel_issues__onhold_on_other_team") }}
+
+      - name: story_points
+        description: |
+          {{ doc("int_jira_deel_issues__story_points") }}
+
+      - name: issue_category
+        description: |
+          {{ doc("int_jira_deel_issues__issue_category") }}
+
+      - name: contractor_email
+        description: |
+          { doc("int_jira_deel_issues__contractor_email") }}
+
+      - name: withdrawal_provider
+        description: |
+          {{doc("int_jira_deel_issues__withdrawal_provider") }}
+
+      - name: zd_escalator
+        description: |
+          {{ doc("int_jira_deel_issues__zd_escalator") }}
+
+      - name: zd_escalator_team
+        description: |
+          {{ doc("int_jira_deel_issues__zd_escalator_team") }}
+
+      - name: zd_escalator_pod
+        description: |
+          {{ doc("int_jira_deel_issues__zd_escalator_pod") }}
+
+      - name: zd_escalator_age
+        description: |
+          {{ doc("int_jira_deel_issues__zd_escalator_age") }}
+
+      - name: sla_target_end
+        description: |
+          {{ doc("int_jira_deel_issues__sla_target_end") }}
+
+      - name: fincrime_type_of_review_requested
+        description: |
+          {{ doc("int_jira_deel_issues__fincrime_type_of_review_requested") }}
+
+      - name: fincrime_type_of_fraud_incident
+        description: |
+          {{ doc("int_jira_deel_issues__fincrime_type_of_fraud_incident") }}
+
+      - name: fincrime_accounts_count
+        description: |
+          {{ doc("int_jira_deel_issues__fincrime_accounts_count") }}
+
+      - name: decline_reason
+        description: |
+          {{ doc("int_jira_deel_issues__decline_reason") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("int_jira_deel_issues__employment_country") }}
+
+      - name: oshd_country
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_country") }}
+
+      - name: customer_size
+        description: |
+          {{ doc("int_jira_deel_issues__customer_size") }}
+
+      - name: ec_team
+        description: |
+          {{ doc("int_jira_deel_issues__ec_team") }}
+
+      - name: is_oshd_request_related_to_zd_ticket
+        description: |
+          {{ doc("int_jira_deel_issues__is_oshd_request_related_to_zd_ticket") }}
+
+      - name: is_oshd_related_to_gp_onboarding_hris
+        description: |
+          {{ doc("int_jira_deel_issues__is_oshd_related_to_gp_onboarding_hris") }}
+
+      - name: oshd_select_type_of_ticket
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_select_type_of_ticket") }}
+
+      - name: global_mobility_quarter
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_quarter") }}
+
+      - name: global_mobility_work_type
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_work_type") }}
+
+      - name: global_mobility_work_reason
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_work_reason") }}
+
+      - name: global_mobility_ticket_category
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_ticket_category") }}
+
+      - name: global_mobility_team
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_team") }}
+
+      - name: global_mobility_environment
+        description: |
+          {{ doc("int_jira_deel_issues__global_mobility_environment") }}
+
+      - name: first_assigned_at
+        description: |
+          {{ doc("int_jira_deel_issues__first_assigned_at") }}
+
+      - name: was_ever_onhold_on_3rd_party
+        description: |
+          {{ doc("int_jira_deel_issues__was_ever_onhold_on_3rd_party") }}
+
+      - name: was_escalated
+        description: |
+          {{ doc("int_jira_deel_issues__was_escalated") }}
+
+      - name: was_escalated_at
+        description: |
+          {{ doc("int_jira_deel_issues__was_escalated_at") }}
+
+      - name: times_reopened
+        description: |
+          {{ doc("int_jira_deel_issues__times_reopened") }}
+
+      - name: was_ever_on_3rd_party_enquiry_status
+        description: |
+          {{ doc("int_jira_deel_issues__was_ever_on_3rd_party_enquiry_status") }}
+
+      - name: last_field_update_date
+        description: |
+          {{ doc("int_jira_deel_issues__last_field_update_date") }}
+
+      - name: number_of_assignees
+        description: |
+          {{doc("int_jira_deel_issues__number_of_assignees") }}
+
+      - name: team_handling
+        description: |
+          {{ doc("int_jira_deel_issues__team_handling") }}
+
+      - name: high_value
+        description: |
+          {{ doc("int_jira_deel_issues__high_value") }}
+
+      - name: escalated_to
+        description: |
+          {{ doc("int_jira_deel_issues__escalated_to") }}
+
+      - name: first_status_update_at
+        description: |
+          {{ doc("int_jira_deel_issues__first_status_update_at") }}
+
+      - name: first_status_update
+        description: |
+          {{doc("int_jira_deel_issues__first_status_update") }}
+
+      - name: first_status_updated_by_user
+        description: |
+          {{ doc("int_jira_deel_issues__first_status_updated_by_user") }}
+
+      - name: last_status_updated_by_user
+        description: |
+          {{ doc("int_jira_deel_issues__last_status_updated_by_user") }}
+
+      - name: first_sprint_added_time
+        description: |
+          {{ doc("int_jira_deel_issues__first_sprint_added_time") }}
+
+      - name: labels_array
+        description: |
+          {{ doc("int_jira_deel_issues__labels_array") }}
+
+      - name: is_l3_escalated
+        description: |
+          {{ doc("int_jira_deel_issues__is_l3_escalated") }}
+
+      - name: label_was_escalated_to_engineering
+        description: |
+          {{ doc("int_jira_deel_issues__label_was_escalated_to_engineering") }}
+
+      - name: label_was_escalated_to_fintechops
+        description: |
+          {{ doc("int_jira_deel_issues__label_was_escalated_to_fintechops") }}
+
+      - name: label_was_escalated_to_techops
+        description: |
+          {{ doc("int_jira_deel_issues__label_was_escalated_to_techops") }}
+
+      - name: label_was_declined
+        description: |
+          { doc("int_jira_deel_issues__label_was_declined") }}
+
+      - name: label_was_reopened
+        description: |
+          { doc("int_jira_deel_issues__label_was_reopened") }}
+
+      - name: caused_by_issue_financial_implications
+        description: |
+          {{ doc("int_jira_deel_issues__caused_by_issue_financial_implications") }}
+
+      - name: caused_by_issue_ids
+        description: |
+          {{doc("int_jira_deel_issues__caused_by_issue_ids") }}
+
+      - name: caused_by_issue_keys
+        description: |
+          {{ doc("int_jira_deel_issues__caused_by_issue_keys") }}
+
+      - name: caused_by_issue_statuses
+        description: |
+          {{ doc("int_jira_deel_issues__caused_by_issue_statuses") }}
+
+      - name: count_linked_hoesd_issues
+        description: |
+          {{ doc("int_jira_deel_issues__count_linked_hoesd_issues") }}
+
+      - name: has_linked_hoesd_issues
+        description: |
+          {{ doc("int_jira_deel_issues__has_linked_hoesd_issues") }}
+
+      - name: ct_child_issues
+        description: |
+          {{ doc("int_jira_deel_issues__ct_child_issues") }}
+
+      - name: ct_closed_child_issues
+        description: |
+          {{ doc("int_jira_deel_issues__ct_closed_child_issues") }}
+
+      - name: epic_child_earliest_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__epic_child_earliest_start_date") }}
+
+      - name: epic_child_latest_end_date
+        description: |
+          {{ doc("int_jira_deel_issues__epic_child_latest_end_date") }}
+
+      - name: sla_starting_timer
+        description: |
+          {{ doc("int_jira_deel_issues__sla_starting_timer") }}
+
+      - name: sla_starting_timer_category
+        description: |
+          {{ doc("int_jira_deel_issues__sla_starting_timer_category") }}
+
+      - name: first_response_time
+        description: |
+          {{doc("int_jira_deel_issues__first_response_time") }}
+
+      - name: number_of_comments
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_comments") }}
+
+      - name: last_comment_date
+        description: |
+          {{ doc("int_jira_deel_issues__last_comment_date") }}
+
+      - name: tpt_breached_at
+        description: |
+          {{ doc("int_jira_deel_issues__tpt_breached_at") }}
+
+      - name: pending_requestor_breached_at
+        description: |
+          {{ doc("int_jira_deel_issues__pending_requestor_breached_at") }}
+
+      - name: l3_breached_at
+        description: |
+          {{ doc("int_jira_deel_issues__l3_breached_at") }}
+
+      - name: epic_name
+        description: |
+          {{ doc("int_jira_deel_issues__epic_name") }}
+
+      - name: epic_issue_id
+        description: |
+          {{ doc("int_jira_deel_issues__epic_issue_id") }}
+
+      - name: epic_key
+        description: |
+          {{ doc("int_jira_deel_issues__epic_key") }}
+
+      - name: top_epic_name
+        description: |
+          {{ doc("int_jira_deel_issues__top_epic_name") }}
+
+      - name: top_epic_issue_id
+        description: |
+          {{ doc("int_jira_deel_issues__top_epic_issue_id") }}
+
+      - name: top_epic_key
+        description: |
+          {{ doc("int_jira_deel_issues__top_epic_key") }}
+
+      - name: product_bug_type
+        description: |
+          {{ doc("int_jira_deel_issues__product_bug_type") }}
+
+      - name: production_bug
+        description: |
+          {{ doc("int_jira_deel_issues__production_bug") }}
+
+      - name: ops_service_help_desk_subgroup
+        description: |
+          {{ doc("int_jira_deel_issues__ops_service_help_desk_subgroup") }}
+
+      - name: redlining_type
+        description: |
+          {{ doc("int_jira_deel_issues__redlining_type") }}
+
+      - name: off_platform_redlining_level
+        description: |
+          {{ doc("int_jira_deel_issues__off_platform_redlining_level") }}
+
+      - name: ea_redlining_organization_id
+        description: |
+          {{ doc("int_jira_deel_issues__ea_redlining_organization_id") }}
+
+      - name: ea_redlining_contract_oid
+        description: |
+          {{ doc("int_jira_deel_issues__ea_redlining_contract_oid") }}
+
+      - name: manual_long_process_category
+        description: |
+          {{ doc("int_jira_deel_issues__manual_long_process_category") }}
+
+      - name: long_process_category
+        description: |
+          {{ doc("int_jira_deel_issues__long_process_category") }}
+
+      - name: long_process_team
+        description: |
+          {{ doc("int_jira_deel_issues__long_process_team") }}
+
+      - name: data_action_taken
+        description: |
+          {{ doc("int_jira_deel_issues__data_action_taken") }}
+
+      - name: data_stakeholder_team
+        description: |
+          {{ doc("int_jira_deel_issues__data_stakeholder_team") }}
+
+      - name: timespent_on_ticket
+        description: |
+          {{ doc("int_jira_deel_issues__timespent_on_ticket") }}
+
+      - name: issue_urgency
+        description: |
+          {{ doc("int_jira_deel_issues__issue_urgency") }}
+
+      - name: all_countries_multiselect
+        description: |
+          {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
+
+      - name: has_linked_dr_issues
+        description: |
+          {{ doc("int_jira_deel_issues__has_linked_dr_issues") }}
+
+      - name: fintech_and_connectivity_team
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team") }}
+
+      - name: fintech_and_connectivity_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_oshd_tier") }}
+
+      - name: payin_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payin_oshd_tier") }}
+
+      - name: payin_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payin_oshd_tier_3") }}
+
+      - name: payouts_contractors_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payouts_contractors_oshd_tier") }}
+
+      - name: payouts_eor_gp_payouts_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payouts_eor_gp_payouts_oshd_tier") }}
+
+      - name: payout_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payout_oshd_tier_3") }}
+
+      - name: deel_advance_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier") }}
+
+      - name: deel_card_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier") }}
+
+      - name: deel_advance_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier_3") }}
+
+      - name: deel_card_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier_3") }}
+
+      - name: deel_undefined_card_and_advance_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_undefined_card_and_advance_oshd_tier_3") }}
+
+      - name: onboarding_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__onboarding_oshd_tier") }}
+
+      - name: platform_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__platform_oshd_tier") }}
+
+      - name: contracts_core_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__contracts_core_oshd_tier") }}
+
+      - name: extra_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__extra_oshd_tier") }}
+
+      - name: shield_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__shield_oshd_tier") }}
+
+      - name: integrations_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__integrations_oshd_tier") }}
+
+      - name: api_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__api_oshd_tier") }}
+
+      - name: eor_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__eor_oshd_tier") }}
+
+      - name: assignee_department
+        description: |
+          {{ doc("fact_jira_issues__assignee_department") }}
+
+      - name: assignee_direct_manager_email
+        description: |
+          {{ doc("fact_jira_issues__assignee_direct_manager_email") }}
+
+      - name: assignee_direct_manager_name
+        description: |
+          {{ doc("fact_jira_issues__assignee_direct_manager_name") }}
+
+      - name: reporter_department
+        description: |
+          {{ doc("fact_jira_issues__reporter_department") }}
+
+      - name: reporter_direct_manager_email
+        description: |
+          {{ doc("fact_jira_issues__reporter_direct_manager_emaill") }}
+
+      - name: reporter_direct_manager_name
+        description: |
+          {{ doc("fact_jira_issues__reporter_direct_manager_name") }}
+
+      - name: assignees
+        description: |
+          {{ doc("fact_jira_issues__assignees") }}
+
+      - name: ops_service_help_desk_subgroup
+        description: |
+          {{ doc("fact_jira_issues__ops_service_help_desk_subgroup") }}
+
+      - name: oshd_main_or_escalated
+        description: |
+          {{ doc("fact_jira_issues__oshd_main_or_escalated") }}
+
+      - name: oshd_number_of_escalated_tickets
+        description: |
+          {{ doc("fact_jira_issues__oshd_number_of_escalated_tickets") }}
+
+      - name: oshd_duration_min_of_escalated_tickets
+        description: |
+          {{ doc("fact_jira_issues__oshd_duration_min_of_escalated_tickets") }}
+
+      - name: is_coreops_sla_response_breached
+        description: |
+          {{ doc("fact_jira_issues__is_coreops_sla_response_breached") }}
+
+      - name: is_coreops_sla_resolution_breached
+        description: |
+          {{ doc("fact_jira_issues__is_coreops_sla_resolution_breached") }}
+
+      - name: is_any_coreops_sla_breached
+        description: |
+          {{ doc("fact_jira_issues__is_any_coreops_sla_breached") }}
+
+      - name: documents_oshd_tier
+        description: |
+          {{ doc("fact_jira_issues__documents_oshd_tier") }}
+
+      - name: verification_oshd_tier
+        description: |
+          {{ doc("fact_jira_issues__verification_oshd_tier") }}
+
+  - name: fact_jira_issues_sprint_changelog
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      Model Description: Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
+                         And it only shows records where there was a field change within a sprint.
+
+    columns:
+      - name: jira_issues_changelog_id
+        description: Unique identifier for each record
+        tests:
+          - not_null
+          - unique
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: sprint_id
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
+
+      - name: field_name
+        description: |
+          {{ doc("jira_deel_field__name") }}
+
+      - name: new_field_value
+        description: |
+          {{ doc("jira_deel_issue_field_history__value") }}
+
+      - name: field_option_name
+        description: |
+          {{ doc("jira_deel_field_option__name") }}
+
+      - name: field_option_name
+        description: |
+          {{ doc("int_jira_deel_changelogs__field_misc_name") }}
+
+      - name: status_update
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: update_is_active
+        description: |
+          {{ doc("jira_deel_issue_field_history__is_active") }}
+
+      - name: field_changed_by
+        description: |
+          {{ doc("jira_deel_user__name") }}
+
+      - name: was_change_in_sprint
+        description: |
+          {{ doc("fact_jira_issues_sprint_changelog__was_change_in_sprint") }}
+
+      - name: field_updated_at
+        description: |
+          {{ doc("jira_deel_issue_field_history__field_updated_at") }}
+
+  - name: fact_jira_slas
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: This model stores all SLAs(service level agreements) with their most important metrics (i.e: breached time, remaining time, goal, etc). Teams can track how well they're meeting the level of service expected by their customers. Project admins can create SLA goals that specify the types of requests you want to track and the time it should take to resolve them. Only Service Desk Project SLAs are displayed in this table, team projects SLAs are not synced into Looker..
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - not_null
+
+      - name: sla_name
+        description: |
+          {{ doc("int_jira_deel_slas__sla_name") }}
+
+      - name: sla_start_time
+        description: |
+          {{ doc("int_jira_deel_slas__sla_start_time") }}
+
+      - name: sla_stop_time
+        description: |
+          {{ doc("int_jira_deel_slas__sla_stop_time") }}
+
+      - name: is_sla_breached
+        description: |
+          {{ doc("int_jira_deel_slas__is_sla_breached") }}
+
+      - name: sla_goal_duration_hs
+        description: |
+          {{ doc("int_jira_deel_slas__sla_goal_duration_hs") }}
+
+      - name: sla_remaining_time_hs
+        description: |
+          {{ doc("int_jira_deel_slas__sla_remaining_time_hs") }}
+
+      - name: elapsed_time_business_hs_open
+        description: |
+          {{ doc("int_jira_deel_slas__elapsed_time_business_hs_open") }}
+
+      - name: elapsed_time_calendar_hs_open
+        description: |
+          {{ doc("int_jira_deel_slas__elapsed_time_calendar_hs_open") }}
+
+      - name: is_sla_paused
+        description: |
+          {{ doc("int_jira_deel_slas__is_sla_paused") }}
+
+      - name: sla_breached_at
+        description: |
+          {{ doc("int_jira_deel_slas__sla_breached_at") }}
+
+      - name: first_status_update_after_breach_at
+        description: |
+          {{ doc("int_jira_deel_slas__first_status_update_after_breach_at") }}
+
+      - name: first_comment_after_breach_at
+        description: |
+          {{ doc("int_jira_deel_slas__first_comment_after_breach_at") }}
+
+      - name: sla_interaction_order_asc
+        description: |
+          {{ doc("int_jira_deel_slas__sla_interaction_order_asc") }}
+
+      - name: is_sla_to_be_filtered
+        description: |
+          {{ doc("int_jira_deel_slas__is_sla_to_be_filtered") }}
+
+  - name: fact_jira_sprint_issue_status_history
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      Model Description: Table showing status updates for each issue and sprint combination by calendar date. The table only shows records since 2022-12-01.
+
+    columns:
+      - name: jira_sprint_issue_status_history_id
+        description: "Unique identifier for each record"
+        tests:
+          - not_null
+          - unique
+
+      - name: date
+        description: "Calendar Date"
+
+      - name: sprint_id
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: status_beginning_day
+        description: |
+          {{ doc("fact_jira_sprint_issue_status_history__status_beginning_day") }}
+
+      - name: status_end_day
+        description: |
+          {{ doc("fact_jira_sprint_issue_status_history__status_end_day") }}
+
+      - name: sprint_start_date
+        description: |
+          {{ doc("fact_jira_sprint_issue_status_history__sprint_start_date") }}
+
+      - name: sprint_end_date
+        description: |
+          {{ doc("fact_jira_sprint_issue_status_history__sprint_end_datey") }}
+
+  - name: fact_jira_sprints_history
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: This model stores all Sprints History with the issues assigned to them with their respective statuses. Table built for Engineering to monitor team performance and burn rate by sprint.
+
+    columns:
+      - name: sprint_history_pk_id
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_history_pk_id") }}
+        tests:
+          - not_null
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: sprint_id
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
+
+      - name: sprint_start_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_start_date") }}
+
+      - name: sprint_end_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_end_date") }}
+
+      - name: sprint_name
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_name") }}
+
+      - name: sprint_name_or_current
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_name_or_current") }}
+
+      - name: sprint_goal
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_goal") }}
+
+      - name: max_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__max_sprint") }}
+
+      - name: is_last_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__is_last_sprint") }}
+
+      - name: diff_to_newest_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__diff_to_newest_sprint") }}
+
+      - name: created_at
+        description: |
+          {{ doc("jira_deel_issue__created") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("jira_deel_issue__resolved") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: parent_id
+        description: |
+          {{ doc("jira_deel_issue__parent_id") }}
+
+      - name: priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
+      - name: issue_sprint_status_closed
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_sprint_status_closed") }}
+
+      - name: issue_sprint_status_open
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_sprint_status_open") }}
+
+      - name: issue_sprint_status_created
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_sprint_status_created") }}
+
+      - name: first_sprint_added_time
+        description: |
+          {{ doc("int_jira_deel_sprints_history__first_sprint_added_time") }}
+
+      - name: issue_added_during_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
+
+      - name: status_beginning_sprint
+        description: |
+          {{ doc("fact_jira_sprints_history__status_beginning_sprint") }}
+
+      - name: status_end_sprint
+        description: |
+          {{ doc("fact_jira_sprints_history__status_end_sprint") }}
+
+  - name: jira_roadmap
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      Model Description: Custom Table for Product team showing JIRA Issues containing a Product Roadmap label (i.e: q4_2023) with their EPICs. The table only shows records since 2022-12-01.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("jira_deel_issue__created") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: issue_description
+        description: |
+          {{ doc("jira_deel_issue__description") }}
+
+      - name: resolution
+        description: |
+          {{ doc("jira_deel_issue__resolution") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("jira_deel_issue__resolved") }}
+
+      - name: due_date
+        description: |
+          {{ doc("jira_deel_issue__due_date") }}
+
+      - name: project_key
+        description: |
+          {{ doc("jira_deel_project__key") }}
+
+      - name: project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: project_category
+        description: |
+          {{ doc("jira_deel_project_category__name") }}
+
+      - name: assignee_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: lead_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: user_group_dev
+        description: |
+          {{ doc("int_jira_deel_issues__user_group_dev") }}
+
+      - name: priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status__status_category_id") }}
+
+      - name: label_tag
+        description: |
+          {{ doc("int_jira_deel_issues__labels_array") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("int_jira_deel_issues__created_date_category") }}
+
+      - name: bug_discovered_on
+        description: |
+          {{ doc("int_jira_deel_issues__bug_discovered_on") }}
+
+      - name: epic_name
+        description: |
+          {{ doc("int_jira_deel_issues__epic_name") }}
+
+      - name: epic_issue_id
+        description: |
+          {{ doc("int_jira_deel_issues__epic_issue_id") }}
+
+      - name: has_code_changes
+        description: |
+          {{ doc("int_jira_deel_issues__has_code_changes") }}
+
+      - name: issue_category
+        description: |
+          {{ doc("int_jira_deel_issues__issue_category") }}
+
+      - name: team_handling
+        description: |
+          {{ doc("int_jira_deel_issues__team_handling") }}
+
+      - name: story_points
+        description: |
+          {{ doc("int_jira_deel_issues__story_points") }}
+
+      - name: times_reopened
+        description: |
+          {{ doc("int_jira_deel_issues__times_reopened") }}
+
+      - name: ticket_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_start_date") }}
+
+      - name: target_kpi
+        description: |
+          {{ doc("int_jira_deel_issues__target_kpi") }}
+
+      - name: ticket_size
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_size") }}
+
+      - name: impact_field
+        description: |
+          {{ doc("int_jira_deel_issues__impact_field") }}
+
+      - name: first_assigned_at
+        description: |
+          {{ doc("int_jira_deel_issues__first_assigned_at") }}
+
+      - name: hours_to_resolution
+        description: |
+          {{ doc("int_jira_deel_issues__hours_to_resolution") }}
+
+      - name: product_bug_type
+        description: |
+          {{ doc("int_jira_deel_issues__product_bug_type") }}
+
+      - name: production_bug
+        description: |
+          {{ doc("int_jira_deel_issues__production_bug") }}
+
+      - name: client_name_requester
+        description: |
+          {{ doc("int_jira_deel_issues__client_name_requester") }}
+
+      - name: legal_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__legal_request_type") }}
+
+      - name: assigned_region_legal
+        description: |
+          {{ doc("int_jira_deel_issues__assigned_region_legal") }}
+
+      - name: days_open
+        description: |
+          {{ doc("int_jira_deel_issues__days_open") }}
+
+      - name: issue_link
+        description: |
+          {{ doc("jira_roadmap__issue_link") }}
+
+      - name: epic_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: epic_name_needed
+        description: |
+          {{ doc("int_jira_deel_issues__epic_name") }}
+
+      - name: epic_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_start_date") }}
+
+      - name: epic_due_date
+        description: |
+          {{ doc("jira_deel_issue__due_date") }}
+
+      - name: epic_project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: epic_link
+        description: |
+          {{ doc("jira_roadmap__issue_link") }}
+
+      - name: epic_priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: epic_status
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: epic_label_tag
+        description: |
+          {{ doc("int_jira_deel_issues__labels_array") }}
+
+      - name: epic_impact_field
+        description: |
+          {{ doc("int_jira_deel_issues__impact_field") }}
+
+      - name: epic_ticket_size
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_size") }}
+
+      - name: epic_target_kpi
+        description: |
+          {{ doc("int_jira_deel_issues__target_kpi") }}
+
+      - name: epic_are_issues_closed
+        description: |
+          {{ doc("jira_roadmap__epic_are_issues_closed") }}
+
+      - name: epic_label
+        description: |
+          {{ doc("int_jira_deel_issues__labels_array") }}
+
+      - name: issues_label
+        description: |
+          {{ doc("int_jira_deel_issues__labels_array") }}
+
+      - name: components_health
+        description: |
+          {{ doc("int_jira_deel_issues__components_health") }}
+
+      - name: des_figma_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_figma_status") }}
+
+      - name: des_deel_ui_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_deel_ui_status") }}
+
+      - name: des_documentation_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_documentation_status") }}

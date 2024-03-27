@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: auto_billing_configurations
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -151,17 +150,16 @@ models:
         description: |
           {{ doc("stg_deel_public__share_authorizations__revoked_at") }}
 
-
   - name: fact_fee_balance_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
 
       This model is for surfacing the fee balance transactions data in the Analytics database. 
-      
+
       This table stores each transaction of related with the fee balance of a client. 
       The transaction should be related with an invoice and to calculate the balance of the client we should sum all the transactions of the client. 
       These transactions will be used with prepaid billing feature.
@@ -201,7 +199,6 @@ models:
       - name: canceled_at
         description: |
           {{ doc("stg_deel_public__fee_balance_transactions__canceled_at") }}
-
 
   - name: withdrawals
     description: |
@@ -252,7 +249,7 @@ models:
 
       - name: payments_method_uuid
         description: |
-           {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
+          {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
 
       - name: status
         description: |
@@ -288,7 +285,7 @@ models:
 
       - name: currency
         description: |
-          {{ doc("stg_deel_public__withdrawal__currency") }}  
+          {{ doc("stg_deel_public__withdrawal__currency") }}
 
       - name: conversion_rate
         description: |
@@ -368,20 +365,19 @@ models:
 
       - name: created_at
         description: |
-           {{ doc("stg_deel_public__withdrawal__created_at") }}
+          {{ doc("stg_deel_public__withdrawal__created_at") }}
 
       - name: updated_at
         description: |
-           {{ doc("stg_deel_public__withdrawal__updated_at") }}
+          {{ doc("stg_deel_public__withdrawal__updated_at") }}
 
       - name: first_ever_failed_cancelled_at
         description: |
-           {{ doc("fact_withdrawals__first_ever_failed_cancelled_at") }}
+          {{ doc("fact_withdrawals__first_ever_failed_cancelled_at") }}
 
       - name: first_ever_paid_at
         description: |
-           {{ doc("fact_withdrawals__first_ever_paid_at") }}
-
+          {{ doc("fact_withdrawals__first_ever_paid_at") }}
 
   - name: withdrawal_notifications
     description: |
@@ -419,7 +415,15 @@ models:
           {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
         tests:
           - accepted_values:
-              values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
+              values:
+                [
+                  "UPDATE",
+                  "RFI",
+                  "STATUS_UPDATE",
+                  "ETA_UPDATE",
+                  "FAILURE",
+                  "PROVIDER_DELAY",
+                ]
               config:
                 severity: warn
 
@@ -428,7 +432,7 @@ models:
           {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
         tests:
           - accepted_values:
-              values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
+              values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
               config:
                 severity: warn
 
@@ -504,7 +508,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__data") }}
 
-
   - name: payments
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -560,7 +563,7 @@ models:
           {{ doc("stg_deel_payments__payment__status") }}
         tests:
           - accepted_values:
-              values: [ 'NEW','PENDING','PROCESSING','FAILED','SUCCEEDED' ]
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
               config:
                 severity: warn
 
@@ -692,7 +695,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__updated_at") }}
 
-
   - name: payout_packages
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -735,9 +737,9 @@ models:
   - name: automation_approval_results
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
 
       This model is for surfacing the auto-pay automation approval results data in the Analytics database.
@@ -822,11 +824,10 @@ models:
         description: |
           {{ doc("stg_deel_public__automation_approval_results__updated_at") }}
 
-
   - name: client_balance_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in
@@ -932,7 +933,7 @@ models:
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__status") }}
         tests:
           - accepted_values:
-              values: ['ACTIVE', 'NOT_STARTED', 'CANCELLED', 'COMPLETED']
+              values: ["ACTIVE", "NOT_STARTED", "CANCELLED", "COMPLETED"]
 
       - name: prepaid_amount_total
         description: |
@@ -965,7 +966,7 @@ models:
   - name: payments_method
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
@@ -1060,15 +1061,14 @@ models:
         description: |
           {{ doc("stg_deel_payments_method__deleted_at") }}
 
-
   - name: payments_method_validations
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
-      
+
       Table for storing the payment method validation outcomes.
 
     columns:
@@ -1107,16 +1107,15 @@ models:
         description: |
           {{ doc("stg_deel_payments__method_validations__validated_at") }}
 
-
   - name: invoice_event_log
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in
 
-      This table creates an invoice event log for changes to a subset of fields on an invoice. 
+      This table creates an invoice event log for changes to a subset of fields on an invoice.
 
     columns:
       - name: unique_key
@@ -1170,15 +1169,14 @@ models:
         description: |
           {{ doc("invoice_event_log__snapshot_at") }}
 
-
   - name: fact_bts_payment_requests
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
-      
+
       Table for payment requests to the BTS (Bank transfer service), which is a separate schema to payments.
 
     columns:
@@ -1217,15 +1215,14 @@ models:
         description: |
           {{ doc("stg_deel_bts__payment_requests__bts_request_updated_at") }}
 
-
   - name: fact_payment_requests
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       Table for payment requests from payments schema.
 
     columns:
@@ -1488,16 +1485,14 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__is_debit_confirmed") }}
 
-
-
   - name: fact_payment_rfis
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       Table for RFIs (Request for informations) loaded from google sheets https://docs.google.com/spreadsheets/d/1P8ZqEci9veva1ut0w7spK7xwo-uGkB9oEXKZHOQ-Ucw/edit#gid=0.
 
     columns:
@@ -1544,15 +1539,14 @@ models:
         description: |
           {{ doc("fact_payment_rfis__rfi_subject") }}
 
-
   - name: fact_payment_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
-      
+
       Model Description:
       Table of payment transactions which makes up all Deel payments for transactions between client and Deel accounts (and vise versa)
 
@@ -1648,15 +1642,14 @@ models:
         description: |
           {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_pending_timestamp") }}
 
-
   - name: fact_pro_rata_payments
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       Table of all pro rated payments, commonly first and last payments of a contract.
 
     columns:
@@ -1731,7 +1724,6 @@ models:
         description: |
           {{ doc("stg_deel_public__pro_rata_payments__updated_at") }}
 
-
   - name: payment_classifier_automation_rate
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -1746,8 +1738,8 @@ models:
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-          - month
-          - payment_type
+            - month
+            - payment_type
 
     columns:
       - name: payment_type
@@ -1775,7 +1767,6 @@ models:
           {{ doc("payment_classifier_automation_rate__month") }}
         tests:
           - not_null
-
 
   - name: payment_requests_joined
     description: |
@@ -1855,7 +1846,6 @@ models:
         description: |
           {{ doc("stg_deel_bts__payment_requests__bts_request_updated_at") }}
 
-
   - name: fact_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -1863,11 +1853,11 @@ models:
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: TBD
-      
+
       Model Description:
       Table of all Deel transactions, both incoming and outgoing.
       These are transactions within Deel, e.g. pay in to client balance, pay in to contractor balance, pay out to contract balance, etc.
-      
+
       Note, these client transactions mentioned above are internal to Deel, and so are not shown to the client. 
       The client balance shown to the client lives in public.client_balance_transactions.
 
@@ -1955,15 +1945,14 @@ models:
         description: |
           {{ doc("stg_deel_public__transactions__updated_at") }}
 
-
   - name: fact_payment_cycle
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       Table of payment cycles when each payment is due which are based on the contract terms.
       Most common are monthly and bimonthly (2 weekly) payment cycles.
 
@@ -2015,15 +2004,14 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_cycle__created_at") }}
 
-
   - name: dim_provider_settings
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay Out
-      
+
       Table of payment provider settings, such as SLAs, Cut-Offs, etc.
 
     columns:
@@ -2070,15 +2058,14 @@ models:
         description: |
           {{ doc("stg_deel_payments__provider_settings__updated_at") }}
 
-
   - name: fact_payment_methods
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       Table of all payment methods added by a client.
 
     columns:
@@ -2134,7 +2121,6 @@ models:
           {{ doc("stg_deel_public__payment_methods__updated_at") }}
 
 exposures:
-
   - name: share_authorizations
     type: dashboard
     url: https://deel.cloud.looker.com/explore/deel/share_authorizations

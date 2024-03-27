@@ -10,7 +10,6 @@ models:
       Table to store PEO Agreements from Profile
 
     columns:
-
       - name: peo_agreement_id
         description: |
           {{ doc("deel_peo_agreements__peo_agreement_id") }}
@@ -45,4 +44,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_peo_agreements__updated_at") }}
-      

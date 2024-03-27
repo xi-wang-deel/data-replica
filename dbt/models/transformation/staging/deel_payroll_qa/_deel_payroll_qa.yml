@@ -5,4 +5,4 @@ sources:
     schema: deel_payroll_qa
     database: RAW
     tables:
-        - name: flags
+      - name: flags

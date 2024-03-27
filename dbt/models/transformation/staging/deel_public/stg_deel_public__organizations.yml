@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__organizations
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: Platform Engineering      
-      
+
       This model is for staging the records from the deel_public.organizations source.
 
     columns:
@@ -61,7 +61,7 @@ models:
 
       - name: count_eor_overdue_invoices
         description: |
-          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}   
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
 
       - name: total_eor_overdue_invoices_amount
         description: |
@@ -117,15 +117,15 @@ models:
 
       - name: max_eor_overdue_invoice_due_at
         description: |
-          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}   
+          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}
 
       - name: min_eor_overdue_invoice_due_at
         description: |
-          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}           
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}
 
       - name: eor_early_invoice_enabled_at
         description: |
-          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}   
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
 
       - name: insights_enabled_at
         description: |

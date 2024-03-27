@@ -4,11 +4,11 @@ models:
   - name: stg_deel_ops_workbench__ops_users
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-  
+
       Slack Channel ID: C05BE04PLTF
-  
+
       DEV Owner:
-  
+
       This model is for storing data about ops workbench users from the ops_workbench.ops_users source.
 
     columns:
@@ -34,9 +34,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_ops_workbench__ops_users___fivetran_synced") }}
-
-
-
-
-
-

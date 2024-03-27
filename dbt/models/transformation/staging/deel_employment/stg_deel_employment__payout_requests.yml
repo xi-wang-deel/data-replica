@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__payout_requests
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This staging file is for preparing the payout_requests data for downstream data modeling
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This staging file is for preparing the payout_requests data for downstream data modeling
 
     columns:
       - name: payout_request_id

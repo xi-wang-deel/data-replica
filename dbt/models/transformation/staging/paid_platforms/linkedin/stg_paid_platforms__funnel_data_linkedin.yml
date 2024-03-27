@@ -1,43 +1,42 @@
 version: 2
 
 models:
+  - name: stg_paid_platforms__funnel_data_linkedin
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_paid_platforms__funnel_data_linkedin
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Platform data from LinkedIn Ads, used for paid performance reporting. Source: Funnel.io
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: traffic_date
-          description: |
-            {{ doc("stg_paid_platforms__traffic_date") }}
-        - name: ad_id
-          description: |
-            {{ doc("stg_paid_platforms_funnel_data_linkedin__ad_id") }}
-        - name: ad_name
-          description: |
-            {{ doc("stg_paid_platforms_funnel_data_linkedin__ad_name") }}
-        - name: campaign_id
-          description: |
-            {{ doc("stg_paid_platforms_funnel_data_linkedin__campaign_id") }}
-        - name: campaign_name
-          description: |
-            {{ doc("stg_paid_platforms_funnel_data_linkedin__campaign_name") }}
-        - name: num_clicks
-          description: |
-            {{ doc("stg_paid_platforms__num_clicks") }}
-        - name: num_impressions
-          description: |
-            {{ doc("stg_paid_platforms__num_impressions") }}
-        - name: cost
-          description: |
-            {{ doc("stg_paid_platforms__cost") }}
-        - name: num_platform_engagements
-          description: |
-            {{ doc("stg_paid_platforms__num_platform_engagements") }}
-        - name: num_platform_form_submissions
-          description: |
-            {{ doc("stg_paid_platforms__num_platform_form_submissions") }}
+      Platform data from LinkedIn Ads, used for paid performance reporting. Source: Funnel.io
+
+    columns:
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+      - name: ad_id
+        description: |
+          {{ doc("stg_paid_platforms_funnel_data_linkedin__ad_id") }}
+      - name: ad_name
+        description: |
+          {{ doc("stg_paid_platforms_funnel_data_linkedin__ad_name") }}
+      - name: campaign_id
+        description: |
+          {{ doc("stg_paid_platforms_funnel_data_linkedin__campaign_id") }}
+      - name: campaign_name
+        description: |
+          {{ doc("stg_paid_platforms_funnel_data_linkedin__campaign_name") }}
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__num_impressions") }}
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}
+      - name: num_platform_engagements
+        description: |
+          {{ doc("stg_paid_platforms__num_platform_engagements") }}
+      - name: num_platform_form_submissions
+        description: |
+          {{ doc("stg_paid_platforms__num_platform_form_submissions") }}

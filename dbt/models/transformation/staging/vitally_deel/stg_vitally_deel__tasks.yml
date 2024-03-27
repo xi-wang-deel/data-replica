@@ -1,14 +1,12 @@
-
 version: 2
 
 models:
-
   - name: stg_vitally_deel__tasks
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the data from the Vitally API table for Tasks.
 
     columns:
@@ -73,7 +71,7 @@ models:
 
       - name: is_task_open
         description: |
-          {{ doc("stg_vitally_deel_tasks__is_task_open") }}                  
+          {{ doc("stg_vitally_deel_tasks__is_task_open") }}
 
       - name: task_due_date
         description: |
@@ -116,4 +114,4 @@ models:
           {{ doc("stg_vitally_deel_tasks__projects") }}
 
       - name: is_current_date_weekday
-        description: 'Boolean field utilized for warn_if_timestamp_prior_to_value test. Will warn if no updates are seen in last # of hours. Only alerts on weekdays.'
+        description: "Boolean field utilized for warn_if_timestamp_prior_to_value test. Will warn if no updates are seen in last # of hours. Only alerts on weekdays."

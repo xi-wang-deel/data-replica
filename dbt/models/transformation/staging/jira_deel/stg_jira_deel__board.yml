@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__board
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A

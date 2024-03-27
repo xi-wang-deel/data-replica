@@ -5,7 +5,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
-      
+
       Dev Owner: Mikita Manichau, Mobility Engineering Team
 
       This is for tracking the most recent version of data from deel_mobility.visa_applicant_documents data source in PostgreSQL.

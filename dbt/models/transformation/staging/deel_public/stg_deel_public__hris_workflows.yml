@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hris_workflows
     description: |
       Data Owner: Elijah Evans, Platform Team

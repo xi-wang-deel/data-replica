@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hris_termination_requests_prms
     description: |
       Data Owner: Elijah Evans
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Gadi Maizler
 
       This model is for staging our deel_public.hris_termination_requests_prms data source in PostgreSQL.

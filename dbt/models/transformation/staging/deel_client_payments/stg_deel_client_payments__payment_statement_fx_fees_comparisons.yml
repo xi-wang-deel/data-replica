@@ -4,9 +4,9 @@ models:
   - name: stg_deel_client_payments__payment_statement_fx_fees_comparisons
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Alejo Acevedo, Pay Ins Team
 
       Model Description: Staging model for the deel_client_payments.payment_statement_fx_fees_comparisons source.

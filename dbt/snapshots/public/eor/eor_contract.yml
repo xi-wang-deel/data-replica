@@ -25,7 +25,7 @@ snapshots:
 
       - name: health_plan_id
         description: Link to healthplan table
-      
+
       - name: refund_method_id
         description: ""
 
@@ -42,7 +42,7 @@ snapshots:
         description: Start date of the eor contracts
 
       - name: exclusivity_end
-        description: End date of exclusivity with deel (1 free employee for a year), if applicable 
+        description: End date of exclusivity with deel (1 free employee for a year), if applicable
 
       - name: employment_country
         description: Country of employment
@@ -70,7 +70,7 @@ snapshots:
 
       - name: created_at
         description: Date of transaction
-        
+
       - name: updated_at
         description: Date transaction row was last updated
 

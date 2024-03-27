@@ -1,24 +1,23 @@
 version: 2
 
 models:
+  - name: stg_paid_platforms__google_keyword_view
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_paid_platforms__google_keyword_view
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        View for cost per date and keyword text for Google ads. Source: Fivetran
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: traffic_date
-          description: |
-            {{ doc("stg_paid_platforms__traffic_date") }}
+      View for cost per date and keyword text for Google ads. Source: Fivetran
 
-        - name: keyword
-          description: |
-            {{ doc("stg_paid_platforms__keyword") }}            
+    columns:
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
 
-        - name: cost
-          description: |
-            {{ doc("stg_paid_platforms__cost") }}
+      - name: keyword
+        description: |
+          {{ doc("stg_paid_platforms__keyword") }}
+
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}

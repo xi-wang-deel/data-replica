@@ -1,25 +1,24 @@
 version: 2
 
 models:
+  - name: stg_paid_platforms__mvfglobal
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_paid_platforms__mvfglobal
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Platform data from MVF Global, coming in via email from the platform itself
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: traffic_date
-          description: |
-            {{ doc("stg_paid_platforms__traffic_date") }}
-        - name: campaign_name
-          description: |
-            {{ doc("stg_paid_platforms__campaign_name") }}
-        - name: num_clicks
-          description: |
-            {{ doc("stg_paid_platforms__num_clicks") }}
-        - name: cost
-          description: |
-            {{ doc("stg_paid_platforms__cost") }}
+      Platform data from MVF Global, coming in via email from the platform itself
+
+    columns:
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+      - name: campaign_name
+        description: |
+          {{ doc("stg_paid_platforms__campaign_name") }}
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}

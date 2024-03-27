@@ -9,7 +9,7 @@ models:
 
       DEV Owner: Herman Havrysh, Contractor Team
 
-      Staging file of the work statements snapshot. 
+      Staging file of the work statements snapshot.
 
     columns:
       - name: work_statement_id
@@ -133,19 +133,19 @@ models:
 
       - name: currency
         description: |
-          {{ doc("deel_public__work_statements__currency") }}         
+          {{ doc("deel_public__work_statements__currency") }}
 
       - name: attachment
         description: |
-          {{ doc("deel_public__work_statements__attachment") }}      
+          {{ doc("deel_public__work_statements__attachment") }}
 
       - name: special_clause
         description: |
-          {{ doc("deel_public__work_statements__specialclause") }}          
+          {{ doc("deel_public__work_statements__specialclause") }}
 
       - name: custom_name
         description: |
-          {{ doc("deel_public__work_statements__customname") }}          
+          {{ doc("deel_public__work_statements__customname") }}
 
       - name: termination_notice_days
         description: |
@@ -245,7 +245,7 @@ models:
 
       - name: createdat
         description: |
-          {{ doc("deel_public__work_statements__createdat") }}    
+          {{ doc("deel_public__work_statements__createdat") }}
 
       - name: updatedat
         description: |

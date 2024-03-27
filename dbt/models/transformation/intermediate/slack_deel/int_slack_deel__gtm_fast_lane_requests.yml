@@ -1,21 +1,19 @@
 version: 2
 
 models:
-
   - name: int_slack_deel__gtm_fast_lane_requests
     description: |
       Data Owner: Javier Gamboa, Ops Data
-      
+
       Slack Channel ID: C048CGP569Y
-      
+
       OPS Owner: Jaafar Al Tell (jaafar.altell@deel.com)
-      
+
       Dev Owner: Piotr Goral (piotr.goral@deel.com)
 
       Table with all messages sent to GTM fast lane slack channel, daily used by operations to manage tasks that require fast action.
 
     columns:
-
       - name: channel_message_id
         description: |
           {{ doc("stg_slack_deel__channel_messages__channel_message_id") }}

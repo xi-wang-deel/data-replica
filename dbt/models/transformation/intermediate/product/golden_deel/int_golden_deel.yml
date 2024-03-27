@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: int_golden_deel
-    description:  |
+    description: |
       Data Owner: Maciej Szturo, EOR Team
       Slack Channel ID: C05C6K760TA
       Dev Owner:
@@ -54,7 +54,6 @@ models:
       -Stakeholder seniority level - HR
 
     columns:
-
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
@@ -617,7 +616,7 @@ models:
       - name: is_deel_engage_enabled
         description: |
           {{ doc("int_golden_deel__is_deel_engage_enabled") }}
-          
+
       - name: stakeholder_seniority_level_finance_usage_level
         description: |
           {{ doc("int_golden_deel__stakeholder_seniority_level_finance_usage_level") }}

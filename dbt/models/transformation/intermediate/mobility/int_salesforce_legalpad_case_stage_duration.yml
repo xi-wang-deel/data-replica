@@ -4,7 +4,7 @@ models:
   - name: int_salesforce_legalpad_case_stage_duration
     description: |
       Owner: Elijah Evans
-      
+
       Table that joins the base salesforce case model to the salesforce case field history staging model.
 
     columns:

@@ -1,10 +1,9 @@
 version: 2
 
 models:
- 
   - name: stg_deel_hr__resources
-    description:  |
-          {{ doc("stg_deel_hr__resources") }}
+    description: |
+      {{ doc("stg_deel_hr__resources") }}
 
     columns:
       - name: resource_id

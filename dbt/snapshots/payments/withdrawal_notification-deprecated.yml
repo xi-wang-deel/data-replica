@@ -33,7 +33,15 @@ snapshots:
           * RFI - Payment provider is requesting additional documents from the recipient to execute the payout.
         tests:
           - accepted_values:
-              values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
+              values:
+                [
+                  "UPDATE",
+                  "RFI",
+                  "STATUS_UPDATE",
+                  "ETA_UPDATE",
+                  "FAILURE",
+                  "PROVIDER_DELAY",
+                ]
               config:
                 severity: warn
 
@@ -46,7 +54,7 @@ snapshots:
           * SKIPPED - The notification was skipped by fintech ops
         tests:
           - accepted_values:
-              values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
+              values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
               config:
                 severity: warn
 

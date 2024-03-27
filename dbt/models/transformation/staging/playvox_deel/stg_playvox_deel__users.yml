@@ -1,208 +1,206 @@
 version: 2
 
 models:
-
   - name: stg_playvox_deel__users
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from Playvox API request with users.
 
     columns:
-
       - name: user_id
         description: |
-                {{ doc("stg_playvox_deel_users__user_id") }}
+          {{ doc("stg_playvox_deel_users__user_id") }}
 
       - name: ent_id
         description: |
-                {{ doc("stg_playvox_deel_users__ent_id") }}
+          {{ doc("stg_playvox_deel_users__ent_id") }}
 
       - name: site_id
         description: |
-                {{ doc("stg_playvox_deel_users__site_id") }}
+          {{ doc("stg_playvox_deel_users__site_id") }}
 
       - name: saml_id
         description: |
-                {{ doc("stg_playvox_deel_users__saml_id") }}
+          {{ doc("stg_playvox_deel_users__saml_id") }}
 
       - name: google_id
         description: |
-                {{ doc("stg_playvox_deel_users__google_id") }}
+          {{ doc("stg_playvox_deel_users__google_id") }}
 
       - name: created_by
         description: |
-                {{ doc("stg_playvox_deel_users__created_by") }}
+          {{ doc("stg_playvox_deel_users__created_by") }}
 
       - name: username
         description: |
-                {{ doc("stg_playvox_deel_users__username") }}
+          {{ doc("stg_playvox_deel_users__username") }}
 
       - name: name
         description: |
-                {{ doc("stg_playvox_deel_users__name") }}
+          {{ doc("stg_playvox_deel_users__name") }}
 
       - name: last_name
         description: |
-                {{ doc("stg_playvox_deel_users__last_name") }}
+          {{ doc("stg_playvox_deel_users__last_name") }}
 
       - name: full_name
         description: |
-                {{ doc("stg_playvox_deel_users__full_name") }}
+          {{ doc("stg_playvox_deel_users__full_name") }}
 
       - name: email
         description: |
-                {{ doc("stg_playvox_deel_users__email") }}
+          {{ doc("stg_playvox_deel_users__email") }}
 
       - name: avatar
         description: |
-                {{ doc("stg_playvox_deel_users__avatar") }}
+          {{ doc("stg_playvox_deel_users__avatar") }}
 
       - name: type
         description: |
-                {{ doc("stg_playvox_deel_users__type") }}
+          {{ doc("stg_playvox_deel_users__type") }}
 
       - name: status
         description: |
-                {{ doc("stg_playvox_deel_users__status") }}
+          {{ doc("stg_playvox_deel_users__status") }}
 
       - name: is_light
         description: |
-                {{ doc("stg_playvox_deel_users__is_light") }}
+          {{ doc("stg_playvox_deel_users__is_light") }}
 
       - name: roles
         description: |
-                {{ doc("stg_playvox_deel_users__roles") }}
+          {{ doc("stg_playvox_deel_users__roles") }}
 
       - name: is_onboarding_completed
         description: |
-                {{ doc("stg_playvox_deel_users__is_onboarding_completed") }}
+          {{ doc("stg_playvox_deel_users__is_onboarding_completed") }}
 
       - name: integrations
         description: |
-                {{ doc("stg_playvox_deel_users__integrations") }}
+          {{ doc("stg_playvox_deel_users__integrations") }}
 
       - name: profile
         description: |
-                {{ doc("stg_playvox_deel_users__profile") }}
+          {{ doc("stg_playvox_deel_users__profile") }}
 
       - name: external_profile
         description: |
-                {{ doc("stg_playvox_deel_users__external_profile") }}
+          {{ doc("stg_playvox_deel_users__external_profile") }}
 
       - name: is_founder
         description: |
-                {{ doc("stg_playvox_deel_users__is_founder") }}
+          {{ doc("stg_playvox_deel_users__is_founder") }}
 
       - name: is_invisible
         description: |
-                {{ doc("stg_playvox_deel_users__is_invisible") }}
+          {{ doc("stg_playvox_deel_users__is_invisible") }}
 
       - name: lang
         description: |
-                {{ doc("stg_playvox_deel_users__lang") }}
+          {{ doc("stg_playvox_deel_users__lang") }}
 
       - name: tz
         description: |
-                {{ doc("stg_playvox_deel_users__tz") }}
+          {{ doc("stg_playvox_deel_users__tz") }}
 
       - name: times_assigned_reward
         description: |
-                {{ doc("stg_playvox_deel_users__times_assigned_reward") }}
+          {{ doc("stg_playvox_deel_users__times_assigned_reward") }}
 
       - name: total_invitations_sent
         description: |
-                {{ doc("stg_playvox_deel_users__total_invitations_sent") }}
+          {{ doc("stg_playvox_deel_users__total_invitations_sent") }}
 
       - name: ignore_notifications
         description: |
-                {{ doc("stg_playvox_deel_users__ignore_notifications") }}
+          {{ doc("stg_playvox_deel_users__ignore_notifications") }}
 
       - name: stats
         description: |
-                {{ doc("stg_playvox_deel_users__stats") }}
+          {{ doc("stg_playvox_deel_users__stats") }}
 
       - name: current_ui
         description: |
-                {{ doc("stg_playvox_deel_users__current_ui") }}
+          {{ doc("stg_playvox_deel_users__current_ui") }}
 
       - name: status_log
         description: |
-                {{ doc("stg_playvox_deel_users__status_log") }}
+          {{ doc("stg_playvox_deel_users__status_log") }}
 
       - name: provisioning
         description: |
-                {{ doc("stg_playvox_deel_users__provisioning") }}
+          {{ doc("stg_playvox_deel_users__provisioning") }}
 
       - name: first_login_date
         description: |
-                {{ doc("stg_playvox_deel_users__first_login_date") }}
+          {{ doc("stg_playvox_deel_users__first_login_date") }}
 
       - name: last_login_date
         description: |
-                {{ doc("stg_playvox_deel_users__last_login_date") }}
+          {{ doc("stg_playvox_deel_users__last_login_date") }}
 
       - name: last_password_change
         description: |
-                {{ doc("stg_playvox_deel_users__last_password_change") }}
+          {{ doc("stg_playvox_deel_users__last_password_change") }}
 
       - name: created_at_readable
         description: |
-                {{ doc("stg_playvox_deel_users__created_at_readable") }}
+          {{ doc("stg_playvox_deel_users__created_at_readable") }}
 
       - name: updated_at_readable
         description: |
-                {{ doc("stg_playvox_deel_users__updated_at_readable") }}
+          {{ doc("stg_playvox_deel_users__updated_at_readable") }}
 
       - name: change_password
         description: |
-                {{ doc("stg_playvox_deel_users__change_password") }}
+          {{ doc("stg_playvox_deel_users__change_password") }}
 
       - name: last_feed_view
         description: |
-                {{ doc("stg_playvox_deel_users__last_feed_view") }}
+          {{ doc("stg_playvox_deel_users__last_feed_view") }}
 
       - name: auth_overwrite
         description: |
-                {{ doc("stg_playvox_deel_users__auth_overwrite") }}
+          {{ doc("stg_playvox_deel_users__auth_overwrite") }}
 
       - name: custom_fields
         description: |
-                {{ doc("stg_playvox_deel_users__custom_fields") }}
+          {{ doc("stg_playvox_deel_users__custom_fields") }}
 
       - name: interactions
         description: |
-                {{ doc("stg_playvox_deel_users__interactions") }}
+          {{ doc("stg_playvox_deel_users__interactions") }}
 
       - name: assigned_last_date_reward
         description: |
-                {{ doc("stg_playvox_deel_users__assigned_last_date_reward") }}
+          {{ doc("stg_playvox_deel_users__assigned_last_date_reward") }}
 
       - name: last_notifications_view
         description: |
-                {{ doc("stg_playvox_deel_users__last_notifications_view") }}
+          {{ doc("stg_playvox_deel_users__last_notifications_view") }}
 
       - name: karma
         description: |
-                {{ doc("stg_playvox_deel_users__karma") }}
+          {{ doc("stg_playvox_deel_users__karma") }}
 
       - name: deactivation
         description: |
-                {{ doc("stg_playvox_deel_users__deactivation") }}
+          {{ doc("stg_playvox_deel_users__deactivation") }}
 
       - name: auth_hash
         description: |
-                {{ doc("stg_playvox_deel_users__auth_hash") }}
+          {{ doc("stg_playvox_deel_users__auth_hash") }}
 
       - name: created_at
         description: |
-                {{ doc("stg_playvox_deel_users__created_at") }}
+          {{ doc("stg_playvox_deel_users__created_at") }}
 
       - name: updated_at
         description: |
-                {{ doc("stg_playvox_deel_users__updated_at") }}
+          {{ doc("stg_playvox_deel_users__updated_at") }}
 
       - name: db_updated_at
         description: |

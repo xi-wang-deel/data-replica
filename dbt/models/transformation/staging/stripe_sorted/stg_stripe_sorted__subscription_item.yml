@@ -4,9 +4,9 @@ models:
   - name: stg_stripe_sorted__subscription_item
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Table storing sorted subscription item records from Stripe.
 
     columns:
@@ -40,5 +40,3 @@ models:
       - name: created_at
         description: |
           {{ doc("stripe_sorted__subscription_item_created_at") }}
-
-        

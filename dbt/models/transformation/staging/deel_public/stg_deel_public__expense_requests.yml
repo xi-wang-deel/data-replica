@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__expense_requests
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: Payroll     
-      
+
       This model is for staging the records from the deel_public.expense_requests source.
 
     columns:

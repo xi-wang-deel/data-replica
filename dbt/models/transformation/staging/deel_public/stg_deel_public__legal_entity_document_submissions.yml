@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__legal_entity_document_submissions
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for staging the records from the deel_public.legal_entity_document_submissions source.
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging the records from the deel_public.legal_entity_document_submissions source.
 
     columns:
       - name: legal_entity_document_submissions_id
@@ -73,4 +72,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__legal_entity_document_submissions__fivetran_synced") }}
-

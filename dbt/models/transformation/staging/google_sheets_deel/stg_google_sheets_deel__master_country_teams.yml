@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__master_country_teams
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Ingestion of this sheet, owned by elijah.evans@deel.com : 
       https://docs.google.com/spreadsheets/d/1dHyK27O00j3x7PDtr4aVYgJ2gGRRvRl_IYgAek2PWvc/edit#gid=0
 
     columns:
-
       - name: row_id
         description: |
           {{ doc("google_sheets_deel_master_country_teams__row_id") }}

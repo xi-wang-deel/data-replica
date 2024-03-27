@@ -4,7 +4,7 @@ snapshots:
   - name: deel_public__invoice_snapshot
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C05B5SLE8CX
 
       DEV Owner: Kai
@@ -13,7 +13,7 @@ snapshots:
 
     columns:
       - name: invoice_id
-        description: ''
+        description: ""
         tests:
           - unique:
               where: "dbt_valid_to is null"

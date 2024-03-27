@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: rpt_net_revenue_retention_agg
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model is in development.
-      
-      The purpose of this reporting model is to provide different aggregate perspectives for net revenue retention. A record represents a given month of MRR activity for a given organization.      
+
+      The purpose of this reporting model is to provide different aggregate perspectives for net revenue retention. A record represents a given month of MRR activity for a given organization.
 
     columns:
       - name: unique_key
@@ -18,32 +17,32 @@ models:
           - not_null
 
       - name: analysed_month
-        description: 'Month of revenue activity, using revenue date from the revenues table'
+        description: "Month of revenue activity, using revenue date from the revenues table"
 
       - name: organization_id
-        description: 'Unique identifier on Deel Admin'
+        description: "Unique identifier on Deel Admin"
 
       - name: mrr_in_usd
-        description: 'Revenues realized from revenue streams labeled as Monthly Recurring Revenue'
+        description: "Revenues realized from revenue streams labeled as Monthly Recurring Revenue"
 
       - name: mrr_expected_quarter
-        description: 'Total from multiplying the MRR realized 2 months prior by 3'
+        description: "Total from multiplying the MRR realized 2 months prior by 3"
 
       - name: mrr_expected_year
-        description: 'Total from multiplying the MRR realized 11 months prior by 12'
+        description: "Total from multiplying the MRR realized 11 months prior by 12"
 
       - name: mrr_realized_quarter
-        description: 'Total MRR realized in the rolling 3 months, presented for every month of activity'
+        description: "Total MRR realized in the rolling 3 months, presented for every month of activity"
 
       - name: mrr_realized_year
-        description: 'Total MRR realized in the rolling 12 months, presented for every month of activity'
+        description: "Total MRR realized in the rolling 12 months, presented for every month of activity"
 
   - name: rpt_vitally_task_activity_rolling_30days
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model is for providing an activity view into Vitally Tasks. We will provide a view into task activity over the last 30 days. Specifically, this model is designed to provide insights into task and overdue task rates over time.
-      
+
       A row in this model represents a day per task.
 
     columns:
@@ -54,7 +53,7 @@ models:
           - not_null
 
       - name: date
-        description: 'Date of task activity.'
+        description: "Date of task activity."
 
       - name: task_id
         description: |
@@ -62,7 +61,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("stg_vitally_deel_accounts__organization_id") }}          
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
 
       - name: task_category_id
         description: |
@@ -78,25 +77,25 @@ models:
 
       - name: task_category_name
         description: |
-          {{ doc("stg_vitally_deel_category__name") }}      
+          {{ doc("stg_vitally_deel_category__name") }}
 
       - name: backlog_status
-        description: 'Status field for whether a vitally task is completed, overdue, or open. An incomplete task that is not overdue is considered open.'
+        description: "Status field for whether a vitally task is completed, overdue, or open. An incomplete task that is not overdue is considered open."
 
       - name: was_task_overdue
-        description: 'This field is for Vitally activity. We check if, on a given date, an incomplete task had a due date in the past.'
+        description: "This field is for Vitally activity. We check if, on a given date, an incomplete task had a due date in the past."
 
       - name: was_task_complete
-        description: 'This field is for Vitally activity. We check if, on a given date, a task was completed.'
+        description: "This field is for Vitally activity. We check if, on a given date, a task was completed."
 
       - name: was_task_open
-        description: 'This field is for Vitally activity. We check if, on a given date, an incomplete task was NOT overdue, meaning the due date was the given date or in the future.'
+        description: "This field is for Vitally activity. We check if, on a given date, an incomplete task was NOT overdue, meaning the due date was the given date or in the future."
 
       - name: was_task_missing_due_date
-        description: 'This field will update based on whether a task currently has a due date value missing. This is intended for tracking purposes of the backlog.'
+        description: "This field will update based on whether a task currently has a due date value missing. This is intended for tracking purposes of the backlog."
 
       - name: task_created_date
-        description: 'Date that the task was created in Vitally.'
+        description: "Date that the task was created in Vitally."
 
       - name: task_due_date
         description: |
@@ -109,10 +108,10 @@ models:
   - name: rpt_eor_termination_fact_jira
     description: |
       Data Owner: Dennis Luo, Revenue & Growth
-      
-      
+
+
       This model is for providing eor termination and associated jira ticket data. Specifically, this model is designed to provide a daily report in looker on eor termination to the customer success team.
-      
+
       A row in this model represents a eor contract and the jira ticket columns per row represent the eor's organization level jira tickets.
 
     columns:
@@ -137,13 +136,13 @@ models:
         description: "Country of the employment where registered"
 
       - name: actual_start_at
-        description: 'Actual start date of a contract - either late start date if applicable or start date'
+        description: "Actual start date of a contract - either late start date if applicable or start date"
 
       - name: desired_end_at
-        description: 'Requested termination date of contract'
+        description: "Requested termination date of contract"
 
       - name: end_at
-        description: 'End date of a contract derived from the last active SOW.'
+        description: "End date of a contract derived from the last active SOW."
 
       - name: salary
         description: "Annual salary in contract's currency."
@@ -193,20 +192,18 @@ models:
       - name: latest_saas_change
         description: "Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited."
 
-
   - name: rpt_ic_eor_offboardings
     description: |
       Data Owner: Dennis Luo, Revenue & Growth
-      
-      
+
+
       This model is for providing eor/ic terminations and associated revenue,jira,vitally and csm org data. Specifically, this model is designed to provide a monthly report in looker on ic & eor terminations to the customer success team for the board slide deck.
-      
+
       A row in this model represents an ic or eor contract data + revenue data. The vitally and jira columns per row represent the contract's organization level jira tickets/vitally notes.
       This report is ingested into looker as an explore
       Example output of table shown here: https://docs.google.com/spreadsheets/d/1obgXY7xejbkVUFF6pWmC8ZBXNmqbh66RjAU4CmeWhQY/edit?pli=1#gid=1864960187
 
     columns:
-
       - name: completion_month_date
         description: "End month of contract i.e. completion month"
 
@@ -218,7 +215,7 @@ models:
           {{ doc("deel_public_contract_terminations__id") }}
 
       - name: is_terminated
-        description: 'Boolean to see if contract has been terminated - True | False'
+        description: "Boolean to see if contract has been terminated - True | False"
 
       - name: contract_id
         description: |
@@ -239,11 +236,11 @@ models:
 
       - name: is_addressable
         description: |
-          {{ doc("deel_public_termination_reasons__is_addressable") }} 
+          {{ doc("deel_public_termination_reasons__is_addressable") }}
 
       - name: is_shielded
-        description: |    
-          {{ doc("int_all_contracts_activity__is_shielded") }} 
+        description: |
+          {{ doc("int_all_contracts_activity__is_shielded") }}
 
       - name: termination_created_date
         description: "Date that the IC or EOR termination was created"
@@ -289,13 +286,12 @@ models:
       - name: count_6_month_jira_feedback
         description: "The number of Jira feedback tickets raised by that organisation in the past 6 completed months"
 
-
   - name: rpt_big_dot_gtm_pipeline
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model is for providing reporting data for BigDOT course completion, gong call tracking, and salesforce oppurtuntiy actiivty.
-      
+
       A row in this model represents a class enrollment for a user, as well as the aggregated call stats and oppurtunity stats tied to that training/keyword
 
     columns:
@@ -355,31 +351,31 @@ models:
           {{ doc("stg_google_sheets_deel___big_dot_course__training_material_time") }}
 
       - name: count_calls
-        description: 'Number of calls started AFTER the course enrollment date'
+        description: "Number of calls started AFTER the course enrollment date"
 
       - name: count_calls_with_call_tracker
-        description: 'Count of call tracker word usage (all phrases)'
+        description: "Count of call tracker word usage (all phrases)"
 
       - name: count_call_tracker
-        description: 'Count of call tracker word usage'
+        description: "Count of call tracker word usage"
 
       - name: count_opportunities_total
-        description: 'Count of opportunities associated with the call records'
+        description: "Count of opportunities associated with the call records"
 
       - name: count_opportunities_won
-        description: 'Count of WON opportunities associated with the call record'
+        description: "Count of WON opportunities associated with the call record"
 
       - name: count_opportunities_total_with_call_tracker
-        description: 'Count of total opportunities associated with a call that has a call tracker count above 0'
+        description: "Count of total opportunities associated with a call that has a call tracker count above 0"
 
       - name: count_opportunities_won_with_call_tracker
-        description: 'Count of WON opportunities associated with a call record that has a call tracker count above 0'
+        description: "Count of WON opportunities associated with a call record that has a call tracker count above 0"
 
       - name: count_opportunities_with_product_match
-        description: 'Count of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item'
+        description: "Count of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
 
       - name: count_opportunities_won_with_product_match
-        description: 'Count of WON opportunities associated with a BigDOT course Product Code - pulled from the opp line item'
+        description: "Count of WON opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
 
       - name: is_course_required
         description: |

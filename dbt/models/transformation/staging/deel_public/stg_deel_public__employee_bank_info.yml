@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__employee_bank_info
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C05B5SLE8CX      
 
       DEV Owner: 
@@ -42,5 +42,3 @@ models:
       - name: payload
         description: |
           {{ doc("deel_public__employee_bank_info_payload") }}
-
-

@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__misclassification_signals
     description: |
       Data Owner: Luiza Milene, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Billi Ramirez
@@ -39,5 +39,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
-
-     

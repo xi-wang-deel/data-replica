@@ -1,6 +1,5 @@
 version: 2
 
-
 models:
   - name: aml_rule_monitoring
     description: |
@@ -33,7 +32,6 @@ models:
 
       - name: monitoring_key
         description: "Custom primary key"
-
 
   - name: aml_rules
     description: |

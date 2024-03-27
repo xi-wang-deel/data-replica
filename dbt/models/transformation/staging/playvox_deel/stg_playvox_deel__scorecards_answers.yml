@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_playvox_deel__scorecards_answers
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from Playvox API request with scorecards answers.
 
     columns:
-
       - name: answer_id
         description: |
           {{ doc("stg_playvox_deel_evaluations_answers__answer_id") }}

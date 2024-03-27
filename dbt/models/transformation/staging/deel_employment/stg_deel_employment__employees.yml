@@ -4,7 +4,7 @@ models:
   - name: stg_deel_employment__employees
     description: |
       Data Owner: Joao Ducatti, Payroll Team Slack 
-      
+
       Channel ID: C05BGTUMZ9Q
 
       DEV Owner:

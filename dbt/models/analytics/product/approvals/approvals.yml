@@ -1,50 +1,50 @@
 version: 2
 
 models:
-    - name: approvals
-      description: All information regarding approvals in the product
-      columns:
-        - name: hourly_report_id
-          description: ""
-        - name: contract_id
-          description: ""
-        - name: invoice_id
-          description: ""
-        - name: payment_cycle_id
-          description: ""
-        - name: reviewer_profile_id
-          description: ""
-        - name: current_status_name
-          description: ""
-        - name: previous_status_name
-          description: ""
-        - name: created_at
-          description: ""
-        - name: reviewed_at
-          description: ""
-        - name: dbt_valid_to
-          description: ""
-        - name: current_status_at
-          description: ""
-        - name: previous_status_at
-          description: ""
-        - name: daydiff_pending_to_approved
-          description: ""
-        - name: daydiff_pending_to_declined
-          description: ""
-        - name: count_overdue_invoices
-          description: ""
-        - name: count_clients
-          description: ""
-        - name: count_approved_items
-          description: ""
-        - name: count_declined_items
-          description: ""
-        - name: count_pending_items
-          description: ""
-        - name: count_processing_items
-          description: ""
-        - name: count_paid_items
-          description: ""
-        - name: count_not_payable_items
-          description: ""
+  - name: approvals
+    description: All information regarding approvals in the product
+    columns:
+      - name: hourly_report_id
+        description: ""
+      - name: contract_id
+        description: ""
+      - name: invoice_id
+        description: ""
+      - name: payment_cycle_id
+        description: ""
+      - name: reviewer_profile_id
+        description: ""
+      - name: current_status_name
+        description: ""
+      - name: previous_status_name
+        description: ""
+      - name: created_at
+        description: ""
+      - name: reviewed_at
+        description: ""
+      - name: dbt_valid_to
+        description: ""
+      - name: current_status_at
+        description: ""
+      - name: previous_status_at
+        description: ""
+      - name: daydiff_pending_to_approved
+        description: ""
+      - name: daydiff_pending_to_declined
+        description: ""
+      - name: count_overdue_invoices
+        description: ""
+      - name: count_clients
+        description: ""
+      - name: count_approved_items
+        description: ""
+      - name: count_declined_items
+        description: ""
+      - name: count_pending_items
+        description: ""
+      - name: count_processing_items
+        description: ""
+      - name: count_paid_items
+        description: ""
+      - name: count_not_payable_items
+        description: ""

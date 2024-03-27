@@ -4,9 +4,9 @@ models:
   - name: stg_deel_eor_experience__contract_redline_request_item
     description: |
       Data Owner: Charles Verrell, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
-      
+
       DEV Owner: EOR
 
       This staging file is for preparing eor contract redline request data for downstream data modeling.
@@ -18,7 +18,7 @@ models:
         tests:
           - unique
           - not_null
-      
+
       - name: contract_redline_request_id
         description: |
           {{ doc("deel_eor_experience__contract_redline_request_item__contract_redline_request_id") }}
@@ -34,7 +34,7 @@ models:
       - name: redline_request_reason_type
         description: |
           {{ doc("deel_eor_experience__contract_redline_request_item__redline_request_reason_type") }}
-      
+
       - name: custom_redline_request_reason_type
         description: |
           {{ doc("deel_eor_experience__contract_redline_request_item__custom_redline_request_reason_type") }}

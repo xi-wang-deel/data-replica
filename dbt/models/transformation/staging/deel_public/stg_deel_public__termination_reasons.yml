@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__termination_reasons
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: 
 
       This model is for staging the deel_public.termination_reasons table.
@@ -30,8 +29,8 @@ models:
 
       - name: frequency
         description: |
-          {{ doc("deel_public_termination_reasons__frequency") }}                
+          {{ doc("deel_public_termination_reasons__frequency") }}
 
       - name: is_addressable
         description: |
-          {{ doc("deel_public_termination_reasons__is_addressable") }}                
+          {{ doc("deel_public_termination_reasons__is_addressable") }}

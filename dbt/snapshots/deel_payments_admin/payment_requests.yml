@@ -4,16 +4,16 @@ snapshots:
   - name: deel_payments_admin__payment_requests_snapshot
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: ...
 
       This snapshot is for tracking historical logs from our deel_payments_admin.paymentrequests data source in PostgreSQL.
-      
+
       Currently, there is a business case to track payment requests data to fill a product gap where we don't track, in 
       the product, when a payment request was cancelled, failed, approved, or completed. This snapshot helps fill that gap.
-      
+
       In addition, we should track changes for columns that are mutable, e.g. amount, status, max arrival time, deleted at.
 
     columns:

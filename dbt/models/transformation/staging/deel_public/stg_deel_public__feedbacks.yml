@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__feedbacks
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        A table which gathers all the feedback from the platform
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      A table which gathers all the feedback from the platform
 
     columns:
       - name: feedback_id

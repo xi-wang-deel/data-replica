@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: playvox_deel__evaluations
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from with Playvox evaluations aggregated table.
 
     columns:
-
       - name: evaluation_id
         description: |
           {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
@@ -42,7 +40,7 @@ models:
 
       - name: team_leader
         description: |
-          {{ doc("zendesk_support_deel_users__name") }}              
+          {{ doc("zendesk_support_deel_users__name") }}
 
       - name: team_name
         description: |
@@ -50,7 +48,7 @@ models:
 
       - name: evaluator
         description: |
-          {{ doc("zendesk_support_deel_users__name") }} 
+          {{ doc("zendesk_support_deel_users__name") }}
 
       - name: platform
         description: |
@@ -82,7 +80,7 @@ models:
 
       - name: points
         description: |
-          {{ doc("stg_playvox_deel_evaluations__score") }} 
+          {{ doc("stg_playvox_deel_evaluations__score") }}
 
       - name: qa_score
         description: |
@@ -90,15 +88,15 @@ models:
 
       - name: scorecard_goal
         description: |
-          {{ doc("stg_playvox_deel_scorecards__target") }} 
+          {{ doc("stg_playvox_deel_scorecards__target") }}
 
       - name: total_errors
         description: |
-          {{ doc("stg_playvox_deel_evaluations__total_errors") }} 
+          {{ doc("stg_playvox_deel_evaluations__total_errors") }}
 
       - name: is_goal_achieved
         description: |
-          {{ doc("stg_playvox_deel_scorecards__target") }} 
+          {{ doc("stg_playvox_deel_scorecards__target") }}
 
       - name: is_evaluation_signed
         description: |
@@ -118,7 +116,7 @@ models:
 
       - name: agent_cohort_flag
         description: |
-          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}          
+          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
 
       - name: evaluation_time
         description: |

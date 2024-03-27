@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_dbt_artifacts__tests
     description: |
       Data Owner: Petter Premberg
 
       Staging model for Tests in dbt_artifacts, docs: 
-      
+
       https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.tests
 
     columns:

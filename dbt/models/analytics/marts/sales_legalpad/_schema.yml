@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: legalpad_salesforce_model
     description: |
       Data Owner: Elijah Evans
-      
+
       DEV Owner: Elijah Evans
-      
-      This model is for storing Legalpad Sales Salesforce model going from leads to opportunities + accounts. 
+
+      This model is for storing Legalpad Sales Salesforce model going from leads to opportunities + accounts.
 
     columns:
       - name: sf_model_surrogate_key
@@ -21,10 +20,10 @@ models:
   - name: legalpad_sales_calls
     description: |
       Data Owner: Elijah Evans
-      
+
       DEV Owner: Elijah Evans
-      
-      This model is for storing Legalpad Sales call data from Chilipiper which lives in Salesforce. 
+
+      This model is for storing Legalpad Sales call data from Chilipiper which lives in Salesforce.
 
     columns:
       - name: event_id
@@ -37,10 +36,10 @@ models:
   - name: legalpad_opportunities_with_product_line_items
     description: |
       Data Owner: Elijah Evans
-      
+
       DEV Owner: Elijah Evans
-      
-      This model is for storing Legalpad Sales opportunity with product line item data from Salesforce. 
+
+      This model is for storing Legalpad Sales opportunity with product line item data from Salesforce.
 
     columns:
       - name: opportunity_line_item_id
@@ -53,10 +52,10 @@ models:
   - name: legalpad_salesforce_pricebook
     description: |
       Data Owner: Elijah Evans
-      
+
       DEV Owner: Elijah Evans
-      
-      This model is for storing Legalpad Sales product and price data from Salesforce. 
+
+      This model is for storing Legalpad Sales product and price data from Salesforce.
 
     columns:
       - name: product_id
@@ -69,10 +68,10 @@ models:
   - name: legalpad_salesforce_contacts
     description: |
       Data Owner: Elijah Evans
-      
+
       DEV Owner: Elijah Evans
-      
-      This model is for storing Legalpad Sales contact data from Salesforce. 
+
+      This model is for storing Legalpad Sales contact data from Salesforce.
 
     columns:
       - name: contact_id
@@ -85,10 +84,10 @@ models:
   - name: legalpad_salesforce_opportunity_contact_roles
     description: |
       Data Owner: Elijah Evans
-      
+
       DEV Owner: Elijah Evans
-      
-      This model is for storing Legalpad Sales opportunity contact role data from Salesforce. 
+
+      This model is for storing Legalpad Sales opportunity contact role data from Salesforce.
 
     columns:
       - name: opportunity_contact_role_id

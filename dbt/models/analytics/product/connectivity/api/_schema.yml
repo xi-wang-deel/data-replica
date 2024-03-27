@@ -4,11 +4,11 @@ models:
   - name: fact_external_api_org_activity
     description: |
       Data Owner: Elia Ficapal, Connectivity & Fintech
-  
+
       Slack Channel ID: C05BE04PLTF
-  
+
       DEV Owner: API Team
-  
+
       DEPRECATED: DO NOT USE!
 
     columns:

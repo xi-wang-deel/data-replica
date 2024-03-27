@@ -1,12 +1,12 @@
 version: 2
 
 snapshots:
-    - name: advances_snapshot
-      description: Advances snapshot from the Deel app
-              
-      columns:
-        - name: advance_id
-          description: Natural ID
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
+  - name: advances_snapshot
+    description: Advances snapshot from the Deel app
+
+    columns:
+      - name: advance_id
+        description: Natural ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

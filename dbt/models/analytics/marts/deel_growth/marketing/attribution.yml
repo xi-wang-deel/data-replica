@@ -9,7 +9,7 @@ models:
       Fact table to be used for attribution analysis. The grain here is Touchpoint; an event triggered by a user 
       interacting with one of our advertising elements (ads/on-site content). We assign a weight (multiplier) to each 
       touchpoint given the strength of each campaign's influence according to a position decay attribution model: 
-      
+
       https://support.innertrends.com/article/53-position-decay-attribution-model
 
       This table also includes conversion metrics (repeated for all touchpoints under each prospect) that can be 
@@ -86,11 +86,11 @@ models:
 
       - name: country_name
         description: |
-          {{ doc("stg_salesforce_deel_contacts__country_name") }}  
+          {{ doc("stg_salesforce_deel_contacts__country_name") }}
 
       - name: company_size
         description: |
-          {{ doc("stg_salesforce_deel_contacts__company_size") }}         
+          {{ doc("stg_salesforce_deel_contacts__company_size") }}
 
       - name: touchpoint_source
         description: |

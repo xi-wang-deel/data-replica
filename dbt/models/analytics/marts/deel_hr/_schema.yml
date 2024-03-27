@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: deel_hr_custom_field_usage
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Table used by Deel HR product team to measure the adoption and understand client usage of 
       custom fields for Deel HR
 
@@ -27,31 +26,30 @@ models:
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Table used by Deel HR product team to understand the signup funnel for Deel HR product.
 
   - name: deel_hr_signup_funnel_days
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Table used by Deel HR product team to understand when specific organizations completed each step of funnel.
 
   - name: deel_hr_usage
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
-      Table used by Deel HR product team to understand usage of Deel HR by each organization.
 
+      Table used by Deel HR product team to understand usage of Deel HR by each organization.
 
   - name: deel_hr_hris_workflow_executions
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Table used by Deel HR product team to understand usage of Deel HR workflow automation feature. This includes a row for each workflow execution.
-      
+
     columns:
       - name: hris_workflow_execution_id
         description: "Unique identifier of each row"
@@ -63,7 +61,7 @@ models:
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Table used by Deel HR product team to understand Deel HR workflow automation feature. This includes a row for each workflow.
 
     columns:
@@ -72,7 +70,6 @@ models:
         tests:
           - unique
           - not_null
-
 
   - name: deel_hr_mass_edit_usage
     description: |
@@ -109,9 +106,9 @@ models:
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
       Slack Channel ID: C05B5SLE8CX
-      
+
       DEV Owner: Nick Papirniy | Contracts
-      
+
       Table storing data for hris change requests.
 
     columns:
@@ -180,20 +177,19 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hris_change_request_fields__created_at") }}          
+          {{ doc("deel_public_hris_change_request_fields__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_hris_change_request_fields__updated_at") }}          
-                    
+          {{ doc("deel_public_hris_change_request_fields__updated_at") }}
 
   - name: deel_hr_hris_workflow_action_types
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        N/A
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      N/A
 
     columns:
       - name: workflow_action_types_id
@@ -224,18 +220,18 @@ models:
         description: ""
 
   - name: deel_hr_hris_triggers
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        N/A
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      N/A
 
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-          - hris_trigger_type_id
-          - hris_triggers_id
+            - hris_trigger_type_id
+            - hris_triggers_id
 
     columns:
       - name: hris_trigger_type_id
@@ -272,18 +268,18 @@ models:
         description: ""
 
   - name: deel_hr_hris_workflow_actions
-    description:  |
-        Data Owner: First Last, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description 
+    description: |
+      Data Owner: First Last, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
 
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-          - hris_workflow_id
-          - workflow_action_id
+            - hris_workflow_id
+            - workflow_action_id
 
     columns:
       - name: hris_workflow_id
@@ -317,12 +313,12 @@ models:
         description: ""
 
   - name: deel_hr_hris_trigger_types
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        N/A
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      N/A
 
     columns:
       - name: trigger_type_id
@@ -364,11 +360,10 @@ models:
       - name: _fivetran_synced
         description: ""
 
-
   - name: deel_hr_hris_profiles
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
-      
+
       Slack Channel ID: C05B5SLE8CX
 
       DEV Owner: 
@@ -482,14 +477,14 @@ models:
       - name: has_equity_from_carta
         description: |
           {{ doc("int_deel_hr_hris_profiles__has_equity_from_carta") }}
-  
+
   - name: deel_hr_errors
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This table stores errors that occur during the execution of HRIS workflows, and categorizes them by error category
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table stores errors that occur during the execution of HRIS workflows, and categorizes them by error category
 
     columns:
       - name: hris_workflow_execution_id

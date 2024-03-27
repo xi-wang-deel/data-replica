@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: dim_internal_employees
     description: |
       Data Owner: Joao Ducatti, Payroll Team
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Dev Owner: GP & EOR
 
       Description: This model captures all deel employees under each contract type namely our major EOR + GP groups.

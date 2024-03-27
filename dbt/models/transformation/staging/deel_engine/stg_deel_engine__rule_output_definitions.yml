@@ -2,17 +2,17 @@ version: 2
 
 models:
   - name: stg_deel_engine__rule_output_definitions
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Contains output definitions, metadata 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Contains output definitions, metadata
 
     columns:
       - name: rule_output_definition_id
         description: |
-            {{ doc("stg_deel_engine__rule_output_definitions__rule_output_definition_id") }}
+          {{ doc("stg_deel_engine__rule_output_definitions__rule_output_definition_id") }}
         tests:
           - not_null
           - unique

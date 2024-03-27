@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__paid_channels_targets
     description: |
       Data Owner: Ramazan Basaran, Revenue & Growth
-      
+
       Slack Channel ID: C04SEHYPA85
 
       Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
@@ -14,12 +13,11 @@ models:
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-          - target_month
-          - region_tier
-          - channel
+            - target_month
+            - region_tier
+            - channel
 
     columns:
-
       - name: target_month
         description: |
           {{ doc("google_sheets_deel_paid_channels_targets__target_month") }}

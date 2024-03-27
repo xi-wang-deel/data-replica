@@ -4,11 +4,11 @@ models:
   - name: int_sorted_public_tax_service_billing
     description: |
       Dev Owner: Victor Lombardi
-      
+
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Table storing the Sorted tax service billings.
 
     columns:

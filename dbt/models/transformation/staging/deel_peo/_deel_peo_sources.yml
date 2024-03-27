@@ -5,9 +5,8 @@ sources:
     schema: deel_peo
     database: RAW
     tables:
-        - name: peo_contracts
-        - name: peo_clients
-        - name: peo_employee_profiles
-        - name: peo_agreements
-        - name: peo_file_submissions
-
+      - name: peo_contracts
+      - name: peo_clients
+      - name: peo_employee_profiles
+      - name: peo_agreements
+      - name: peo_file_submissions

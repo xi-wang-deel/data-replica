@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__contract_action_events
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Herman Havrysh (Contracts Team)
-      
+
       This model is for storing all records from the raw.deel_public.contract_action_events table, which contains the events of the contract creation flow.
       The model includes only light transformations (e.g. aliasing).
 
@@ -23,40 +22,40 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_contract_action_events__created_at") }}    
+          {{ doc("deel_public_contract_action_events__created_at") }}
 
       - name: event_type
         description: |
-          {{ doc("deel_public_contract_action_events__event_type") }}  
+          {{ doc("deel_public_contract_action_events__event_type") }}
 
       - name: event_action
         description: |
-          {{ doc("deel_public_contract_action_events__event_action") }} 
+          {{ doc("deel_public_contract_action_events__event_action") }}
 
       - name: ip
         description: |
-          {{ doc("deel_public_contract_action_events__ip") }} 
+          {{ doc("deel_public_contract_action_events__ip") }}
 
       - name: profile_name
         description: |
-          {{ doc("deel_public_contract_action_events__profile_name") }} 
+          {{ doc("deel_public_contract_action_events__profile_name") }}
 
       - name: invited_contractor_email
         description: |
-          {{ doc("deel_public_contract_action_events__invited_contractor_email") }} 
+          {{ doc("deel_public_contract_action_events__invited_contractor_email") }}
 
       - name: invited_client_email
         description: |
-          {{ doc("deel_public_contract_action_events__invited_client_email") }} 
+          {{ doc("deel_public_contract_action_events__invited_client_email") }}
 
       - name: initiated_by_profile_id
         description: |
-          {{ doc("deel_public_contract_action_events__initiated_by_profile_id") }} 
+          {{ doc("deel_public_contract_action_events__initiated_by_profile_id") }}
 
       - name: contract_id
         description: |
-          {{ doc("deel_public_contract_action_events__contract_id") }} 
+          {{ doc("deel_public_contract_action_events__contract_id") }}
 
       - name: team_id
         description: |
-          {{ doc("deel_public_contract_action_events__team_id") }} 
+          {{ doc("deel_public_contract_action_events__team_id") }}

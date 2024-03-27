@@ -1,30 +1,29 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__opportunity_team_members
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_salesforce_deel__opportunity_team_members
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Staging model for Opportunity Team Members from Salesforce. We use this to express which team members belong to an 
-        account, and what role they have for that opportunity specifically
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: opportunity_id
-          tests:
-            - not_null
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
-        - name: opportunity_team_member_id
-          tests:
-            - not_null
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_team_members__opportunity_team_member_id") }}
-        - name: team_member_role
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_team_members__team_member_role") }}
-        - name: team_member_role
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_team_members__opportunity_team_member_created_at") }}
+      Staging model for Opportunity Team Members from Salesforce. We use this to express which team members belong to an 
+      account, and what role they have for that opportunity specifically
+
+    columns:
+      - name: opportunity_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+      - name: opportunity_team_member_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_team_members__opportunity_team_member_id") }}
+      - name: team_member_role
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_team_members__team_member_role") }}
+      - name: team_member_role
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_team_members__opportunity_team_member_created_at") }}

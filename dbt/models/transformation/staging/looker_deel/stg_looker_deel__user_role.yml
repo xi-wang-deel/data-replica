@@ -1,18 +1,17 @@
 version: 2
 
 models:
-
   - name: stg_looker_deel__user_role
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       Table for staging looker user data from the looker.user_role source.
 
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

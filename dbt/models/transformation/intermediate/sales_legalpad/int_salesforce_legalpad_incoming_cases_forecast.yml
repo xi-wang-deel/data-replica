@@ -4,7 +4,7 @@ models:
   - name: int_salesforce_legalpad_incoming_cases_forecast
     description: |
       Owner: Elijah Evans
-      
+
       Int view for sales forecast table with data flowing from Salesforce
 
     columns:

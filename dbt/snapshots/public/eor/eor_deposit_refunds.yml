@@ -1,42 +1,42 @@
 version: 2
 
 snapshots:
-    - name: eor_deposit_refunds_snapshot
-      description: EOR deposit refunds snapshot
+  - name: eor_deposit_refunds_snapshot
+    description: EOR deposit refunds snapshot
 
-      columns:
-        - name: deposit_refund_id
-          description: Technical ID
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
+    columns:
+      - name: deposit_refund_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
 
-        - name: eor_contract_id
-          description: Link to eor_contracts table
+      - name: eor_contract_id
+        description: Link to eor_contracts table
 
-        - name: deposit_id
-          description: Link to deposits table
+      - name: deposit_id
+        description: Link to deposits table
 
-        - name: deposit_accrual_id
-          description: Link to depositacrruals table
+      - name: deposit_accrual_id
+        description: Link to depositacrruals table
 
-        - name: hourly_report_id # TODO: Remove when removed in PG
-          description: Link to hourly_reports table
+      - name: hourly_report_id # TODO: Remove when removed in PG
+        description: Link to hourly_reports table
 
-        - name: created_at
-          description: Date of transaction
+      - name: created_at
+        description: Date of transaction
 
-        - name: updated_at
-          description: Date transaction row was last updated
+      - name: updated_at
+        description: Date transaction row was last updated
 
-        - name: refunded_at
-          description: Date of refund
+      - name: refunded_at
+        description: Date of refund
 
-        - name: months_accrued
-          description: Months of deposit accrual
+      - name: months_accrued
+        description: Months of deposit accrual
 
-        - name: months_refunded
-          description: Months total refunded
+      - name: months_refunded
+        description: Months total refunded
 
-        - name: amount_refunded
-          description: Total amount refunded
+      - name: amount_refunded
+        description: Total amount refunded

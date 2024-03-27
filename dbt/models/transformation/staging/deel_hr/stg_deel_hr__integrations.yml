@@ -4,11 +4,11 @@ models:
   - name: stg_deel_hr__integrations
     description: |
       Data Owner: Kadir Senkaya, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Integrations
-      
+
       Model description: This table returns HR integrations. One row per integration.
 
     columns:

@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__conversation
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A conversation is a unique thread of messages. It can appear in one or more inboxes (eg: if you receive an email on contact@ where support@ is CC'd).Even if a conversation's messages has multiple recipients, the conversation resource will always have only one. The main recipient of a conversation can change over the time depending on each message received. It will generally be the sender of the last incoming message.
       Front documentation link: https://dev.frontapp.com/reference/conversations
 
     columns:
-
       - name: conversation_id
         description: |
           {{ doc("stg_front_deel_conversation__conversation_id") }}
@@ -56,4 +54,3 @@ models:
       - name: fivetran_deleted
         description: |
           {{ doc("stg_front_deel_conversation__fivetran_deleted") }}
-

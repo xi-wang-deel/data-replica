@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__organization_payment_terms
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in

@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: int_golden_deel_history
-    description:  |
+    description: |
       Data Owner: Mikael Alafriz, EOR Team
       Slack Channel ID: C05C6K760TA
       Dev Owner:
@@ -12,7 +12,6 @@ models:
       Do not configure a unique key, so as to avoid usage of a merge strategy, which would be more computationally demanding.
 
     columns:
-
       - name: golden_deel_history_id
         description: |
           {{ doc("int_golden_deel__golden_deel_history_id") }}

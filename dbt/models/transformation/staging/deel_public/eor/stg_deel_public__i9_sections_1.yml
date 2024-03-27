@@ -128,5 +128,3 @@ models:
 
       - name: _fivetran_synced
         description: "Timestamp when record was synced."
-
-

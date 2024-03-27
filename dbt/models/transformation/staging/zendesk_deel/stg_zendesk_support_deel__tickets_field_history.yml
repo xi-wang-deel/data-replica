@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__tickets_field_history
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Ticket Field History table shows all changelogs for each ticket
@@ -15,7 +14,6 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/#list-ticket-field-options
 
     columns:
-
       - name: field_name
         description: |
           {{ doc("zendesk_support_deel_tickets_field_history__field_name") }}

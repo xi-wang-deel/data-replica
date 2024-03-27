@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__pricing
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: 
-        
-        Staging file storing the pricing of the products of the platform
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: 
+
+      Staging file storing the pricing of the products of the platform
 
     columns:
       - name: pricing_id

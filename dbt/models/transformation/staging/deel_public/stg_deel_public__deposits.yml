@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__deposits
     description: |
       Data Owner: Charles Verrell, EOR Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       This model is for staging the records of the Deposits source.
@@ -26,7 +26,7 @@ models:
           {{ doc("deel_public__deposits_invoice_id") }}
 
       - name: due_date
-        description: | 
+        description: |
           {{ doc("deel_public__deposits_due_date") }}
 
       - name: created_at
@@ -38,5 +38,5 @@ models:
           {{ doc("deel_public__deposits_updated_at") }}
 
       - name: deleted_at
-        description: | 
+        description: |
           {{ doc("deel_public__deposits_deleted_at") }}

@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__admin_role_requests
     description: |
       Data Owner: Penko Atanaschev, Platform Vertical, Internal Tools team
-      
+
       Slack Channel ID: C034Z0KT8BB
 
       DEV Owner: Internal tools team - Konstantin Mikhaliukovich 

@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_payments__withdrawal_notification
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
 
       This staging table is for surfacing the data from the deel_payments.withdrawalnotification source.
@@ -37,7 +36,15 @@ models:
           {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
         tests:
           - accepted_values:
-              values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
+              values:
+                [
+                  "UPDATE",
+                  "RFI",
+                  "STATUS_UPDATE",
+                  "ETA_UPDATE",
+                  "FAILURE",
+                  "PROVIDER_DELAY",
+                ]
               config:
                 severity: warn
 
@@ -46,7 +53,7 @@ models:
           {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
         tests:
           - accepted_values:
-              values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
+              values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
               config:
                 severity: warn
 

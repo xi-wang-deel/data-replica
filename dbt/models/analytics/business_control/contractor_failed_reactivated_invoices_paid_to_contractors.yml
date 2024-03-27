@@ -64,7 +64,7 @@ models:
 
       - name: child_invoices_invoice_id
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__child_invoices_invoice_id") }}     
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__child_invoices_invoice_id") }}
 
       - name: child_contractor_name
         description: |
@@ -76,7 +76,7 @@ models:
 
       - name: child_invoices_status
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__child_invoices_status") }}     
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__child_invoices_status") }}
 
       - name: child_invoices_currency
         description: |
@@ -88,7 +88,7 @@ models:
 
       - name: child_invoices_amount_usd
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__child_invoices_amount_usd") }} 
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__child_invoices_amount_usd") }}
 
       - name: child_invoices_contractor_profile_id
         description: |
@@ -96,7 +96,7 @@ models:
 
       - name: automation_rules_name
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__automation_rules_name") }} 
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__automation_rules_name") }}
 
       - name: invoice_iteration_count
         description: |
@@ -104,7 +104,7 @@ models:
 
       - name: reactivated_status_l1
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__reactivated_status_l1") }} 
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__reactivated_status_l1") }}
 
       - name: reactivated_status_l2
         description: |
@@ -112,7 +112,7 @@ models:
 
       - name: reactivated_status_l3
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__reactivated_status_l3") }}   
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__reactivated_status_l3") }}
 
       - name: reactivated_status_l4
         description: |
@@ -120,7 +120,7 @@ models:
 
       - name: reactivated_status_l5
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__reactivated_status_l5") }}   
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__reactivated_status_l5") }}
 
       - name: final_amount_usd
         description: |
@@ -128,7 +128,7 @@ models:
 
       - name: final_invoice_id
         description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__final_invoice_id") }}   
+          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__final_invoice_id") }}
 
       - name: final_status
         description: |

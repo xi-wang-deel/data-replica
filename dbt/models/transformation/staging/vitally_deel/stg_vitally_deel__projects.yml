@@ -1,14 +1,12 @@
-
 version: 2
 
 models:
-
   - name: stg_vitally_deel__projects
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the data from the Vitally API table for Projects.
 
     columns:
@@ -29,7 +27,7 @@ models:
 
       - name: project_entity_id
         description: |
-          {{ doc("stg_vitally_deel_projects__project_entity_id") }}          
+          {{ doc("stg_vitally_deel_projects__project_entity_id") }}
 
       - name: project_category_id
         description: |
@@ -90,7 +88,7 @@ models:
       - name: project_actual_go_live_date
         description: |
           {{ doc("stg_vitally_deel_projects__actual_go_live_date") }}
-          
+
       - name: is_project_planned_go_live_set
         description: |
           {{ doc("stg_vitally_deel_projects__is_project_planned_go_live_set") }}
@@ -105,15 +103,15 @@ models:
 
       - name: is_project_actual_go_live_by_planned_go_live
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_by_planned_go_live") }}          
+          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_by_planned_go_live") }}
 
       - name: is_project_abandoned
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_abandoned") }}          
+          {{ doc("stg_vitally_deel_projects__is_project_abandoned") }}
 
       - name: is_project_active
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_active") }}          
+          {{ doc("stg_vitally_deel_projects__is_project_active") }}
 
       - name: project_created_at
         description: |
@@ -124,4 +122,4 @@ models:
           {{ doc("stg_vitally_deel_projects__updated_at") }}
 
       - name: is_current_date_weekday
-        description: 'Boolean field utilized for warn_if_timestamp_prior_to_value test. Will warn if no updates are seen in last # of hours. Only alerts on weekdays.'
+        description: "Boolean field utilized for warn_if_timestamp_prior_to_value test. Will warn if no updates are seen in last # of hours. Only alerts on weekdays."

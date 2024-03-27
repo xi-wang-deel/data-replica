@@ -4,11 +4,11 @@ models:
   - name: fact_advances
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
-      
+
       Table which stores all Deel Advance requests and their current status.
 
     columns:
@@ -247,11 +247,10 @@ models:
         description: |
           {{ doc("stg_deel_public__advances__exchange_rate") }}
 
-
   - name: fact_advance_eligibility_intervals
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Elia Cogodi, Back-End Engineer

@@ -65,4 +65,3 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_roots_engage__company_billing_info__created_at") }}
-

@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_payments__provider_settings
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
 
       This staging table is for surfacing the data from the deel_payments.provider_settings source.

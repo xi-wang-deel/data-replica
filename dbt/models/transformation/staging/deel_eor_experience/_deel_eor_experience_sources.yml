@@ -30,4 +30,3 @@ sources:
       - name: termination_flows
       - name: termination_statuses
       - name: termination_transition_logs
-

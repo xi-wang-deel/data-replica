@@ -1,22 +1,20 @@
 version: 2
 
 models:
-
   - name: rpt_contract_add_on_activity
     description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
 
   - name: rpt_platform_product_adoption
-    description:  |
-        Data Owner: Javier Diez, Platform & HR
-        Slack Channel ID: C053J8H89K2
-        Dev Owner: None
-        
-        This model is for storing the number of platform products activated over time for active organizations. 
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C053J8H89K2
+      Dev Owner: None
+
+      This model is for storing the number of platform products activated over time for active organizations.
 
     columns:
-
       - name: unique_key
         description: |
           {{ doc("rpt_platform_product_adoption__unique_key") }}

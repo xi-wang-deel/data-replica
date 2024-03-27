@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__paid_platforms_campaign_name_mapping
     description: |
       Data Owner: Ramazan Basaran, Revenue & Growth
-      
+
       Slack Channel ID: C04SEHYPA85
 
       Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
@@ -14,13 +13,12 @@ models:
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-          - utm_medium
-          - utm_source
-          - listicle_name
-          - campaign_name
+            - utm_medium
+            - utm_source
+            - listicle_name
+            - campaign_name
 
     columns:
-
       - name: utm_medium
         description: |
           {{ doc("google_sheets_deel__paid_platforms_campaign_name_mapping__utm_medium") }}

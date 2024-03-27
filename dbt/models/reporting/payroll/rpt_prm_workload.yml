@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: rpt_prm_workload
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
       Slack Channel ID: C05BE04PLTF
-      
+
       Description: Requested by Dan, this model is a generalised overview on the workload of our payroll managers from month to month. It will power the prm_workload dashboard (link to be added)
 
     columns:

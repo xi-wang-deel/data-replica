@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: fact_emails
-    description:  |      
+    description: |
       Owner: Analytics Engineering Team
       Some emails before 7th July 2022 have no corresponding email events, therefore, there is no other event type is present for them, just "Send".
       For these events a different template ID is used (i.e. Sendgrid)
@@ -15,7 +15,7 @@ models:
           - unique
 
   - name: fact_email_templates
-    description:  |      
+    description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
 
     columns:

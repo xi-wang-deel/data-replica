@@ -4,12 +4,12 @@ models:
   - name: stg_deel_public__worker_document_acknowledgements
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Egor Yatsuk
 
-      This model is for staging the records from the deel_public.worker_document_acknowledgements source which stores the acknowledgements of documents by worker. 
+      This model is for staging the records from the deel_public.worker_document_acknowledgements source which stores the acknowledgements of documents by worker.
 
     columns:
       - name: worker_document_acknowledgement_id

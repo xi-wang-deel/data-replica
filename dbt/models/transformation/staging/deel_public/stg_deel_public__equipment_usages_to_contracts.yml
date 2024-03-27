@@ -8,7 +8,7 @@ models:
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Miguel Saraiva, Extra Team
-      
+
       Staging model for provided the link equipment between usage and equipment contract tables. These are provided equipments by client that are not hofy.
 
     columns:

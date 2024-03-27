@@ -1,18 +1,17 @@
 version: 2
 
 models:
-
   - name: stg_gong_data_cloud__conversation_contexts
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
 
       This model is for staging the data from the gong_data_cloud.conversation_contexts source.
 
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

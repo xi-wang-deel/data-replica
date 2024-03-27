@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__user
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual user records from Salesforce.
 
     columns:

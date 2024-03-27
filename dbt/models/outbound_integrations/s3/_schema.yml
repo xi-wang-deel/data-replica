@@ -1,43 +1,42 @@
 version: 2
 
 models:
-
   - name: amplitude_personalization_delta
     description: |
       Data Owner: Elijah Evans, Platform Data Team
-      
+
       Slack Channel ID: C05B5SLE8CX
 
       DEV Owner: GTM Tracking
-      
+
       This model is for dumping Amplitude front end event data from yesterday to S3 for the Personalization engine in app to consume.
 
   - name: fincrime_duplicate_profiles_delta
     description: |
       Data Owner: Leonardo Henriques, Data Engineering
-      
+
       Slack Channel ID: C04SEHYPA85
-      
+
       This model holds the delta extraction (yesterday's data) of the table ANALYTICS.DBT_MACHINE_LEARNING.FINCRIME_DUPLICATE_PROFILES. 
-      
+
       The data is then unloaded into s3://looker_exports/fincrime/fincrime_duplicate_profiles into a CSV file.
 
   - name: fincrime_monitoring_risk_scoring_signals_full
     description: |
       Data Owner: Leonardo Henriques, Data Engineering
-      
+
       Slack Channel ID: C04SEHYPA85
-      
+
       This model holds data all data from fincrime_monitoring_risk_scoring_signals. 
-      
+
       The data is then unloaded into s3://deel-data/looker_exports/external_data/fincrime/fincrime_risk_scores/ into a CSV file.
-  
+
   - name: client_scoring_monthly
     description: |
       Data Owner: Leonardo Henriques, Data Engineering
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       Monthly extraction of the client scoring 
-      
+
       The data is then unloaded into s3://deel-data/looker_exports/external_data/creditscore/orgs_credit_scores/ into a CSV file.

@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__attachment
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       Attachments added to a message. When a message has attached files, the attachments array will contain the information needed to retrieve those files. If the attachment is inline (ie: an image in the body of an email), the property metadata.cid will help you retrieve the HTML tag corresponding to the attachmens in the body of the message.
       Front documentation link: https://dev.frontapp.com/reference/attachments
 
     columns:
-
       - name: message_id
         description: |
           {{ doc("stg_front_deel_attachment__message_id") }}
@@ -44,7 +42,7 @@ models:
       - name: is_attachment_in_line
         description: |
           {{ doc("stg_front_deel_attachment__is_attachment_in_line") }}
-          
+
       - name: fivetran_synced
         description: |
           {{ doc("stg_front_deel_attachment__fivetran_synced") }}

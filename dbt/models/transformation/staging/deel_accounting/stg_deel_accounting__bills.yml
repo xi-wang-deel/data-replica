@@ -1,10 +1,9 @@
 version: 2
 
 models:
-
   - name: stg_deel_accounting__bills
-    description:  |
-          {{ doc("stg_deel_accounting__bills") }}
+    description: |
+      {{ doc("stg_deel_accounting__bills") }}
 
     columns:
       - name: bill_sync_attempt_id

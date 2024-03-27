@@ -1,19 +1,17 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__tickets_field_profile_type
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Returns a list of fields for the custom drop-down profile_type.
 
     columns:
-
       - name: profile_type_id
         description: |
           {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__profile_type_id") }}

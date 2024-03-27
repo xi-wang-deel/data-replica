@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: int_deel_employment_enriched
     description: |
       Data Owner: Joao Ducatti, Payroll Team
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Dev Owner: GP & EOR
 
       This model is for storing transformed GP and EOR employments data that has the first/last cycle info for each employment.
@@ -44,7 +43,7 @@ models:
 
       - name: icp_id
         description: |
-          {{ doc("deel_employment_employments__icp_id") }}    
+          {{ doc("deel_employment_employments__icp_id") }}
 
       - name: employee_number
         description: |
@@ -54,7 +53,7 @@ models:
 
       - name: payroll_event_type
         description: |
-          The type of payroll. The present values are HISTORICAL, PARALLEL, REGULAR, OFFCYCLE and null. 
+          The type of payroll. The present values are HISTORICAL, PARALLEL, REGULAR, OFFCYCLE and null.
 
       - name: actual_contract_status
         description: |
@@ -89,9 +88,9 @@ models:
     description: |
       Data Owner: Joao Ducatti, Payroll Team
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Dev Owner: GP & EOR
-      
+
       This model is for storing transformed employment payroll events data that joins employments, employment_payroll_events and payroll_events.
 
     columns:
@@ -208,12 +207,12 @@ models:
           {{ doc("deel_employment__payroll_events__created_at") }}
 
   - name: int_payroll_events
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Intermediate model with transformation at payroll event ID granularity. This table contains information about the payroll cycle events 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Intermediate model with transformation at payroll event ID granularity. This table contains information about the payroll cycle events
 
     columns:
       - name: payroll_event_id
@@ -305,14 +304,14 @@ models:
 
       - name: has_gl_generation_error
         description: |
-          {{ doc("int_payroll_events__has_gl_generation_error") }}          
+          {{ doc("int_payroll_events__has_gl_generation_error") }}
 
   - name: int_payroll_package_enriched
     description: |
       Data Owner: Joao Ducatti, Payroll
       Slack Channel ID: C05BGTUMZ9Q
       Dev Owner: None
-      
+
       Intermediate model at package_id level for transforming and joining payroll package data from different databases
 
     columns:
@@ -444,13 +443,13 @@ models:
           {{ doc("stg_deel_public__payroll_packages__customer_deliverable_id") }}
 
   - name: int_prm_cfm_countries
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None 
-        
-        Intermediate model with historical data for countries assigned to PRMs, backup PRMs and CFMs
-        Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None 
+
+      Intermediate model with historical data for countries assigned to PRMs, backup PRMs and CFMs
+      Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
 
     columns:
       - name: unique_key
@@ -505,12 +504,12 @@ models:
           {{ doc("int_prm_cfm_countries__is_current_data") }}
 
   - name: int_g2n_reports
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Intermediate model with g2n report data 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Intermediate model with g2n report data
 
     columns:
       - name: g2n_report_id
@@ -597,12 +596,12 @@ models:
           {{ doc("int_g2n_reports__g2n_updated_at") }}
 
   - name: int_third_parties
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Intermediate model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Intermediate model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
 
     columns:
       - name: unique_key
@@ -634,7 +633,7 @@ models:
 
       - name: remittance_cadence_description
         description: |
-          {{ doc("int_third_parties__remittance_cadence_description") }}          
+          {{ doc("int_third_parties__remittance_cadence_description") }}
 
       - name: third_party_country
         description: |

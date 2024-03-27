@@ -4,12 +4,12 @@ models:
   - name: stg_deel_time_tracking__time_sheets
     description: |
       Data Owner: Luiza Milene, EOR Data team
-      
+
       Slack Channel ID: C05C6K760TA      
 
       DEV Owner: EOR Engineering
 
-      This model holds all the information of a daily time-sheet 
+      This model holds all the information of a daily time-sheet
 
     columns:
       - name: time_sheet_internal_id

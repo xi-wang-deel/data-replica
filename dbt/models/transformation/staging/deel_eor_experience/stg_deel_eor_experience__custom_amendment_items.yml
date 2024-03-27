@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_eor_experience__custom_amendment_items
-    description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
-        Dev Owner: EOR
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: EOR
 
-        Table description
+      Table description
 
     columns:
       - name: amendment_flow_id

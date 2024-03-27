@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__opportunitylineitem
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual opportunity line item records from Salesforce.
 
     columns:

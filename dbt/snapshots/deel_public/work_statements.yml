@@ -4,12 +4,12 @@ snapshots:
   - name: deel_public__work_statements_snapshot
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Herman Havrysh, Contractor Team
 
-      Snapshot of the work statements table to keep a record of the slowly changing variables in the table (e.g. status) 
+      Snapshot of the work statements table to keep a record of the slowly changing variables in the table (e.g. status)
 
     columns:
       - name: id
@@ -138,19 +138,19 @@ snapshots:
 
       - name: currency
         description: |
-          {{ doc("deel_public__work_statements__currency") }}         
+          {{ doc("deel_public__work_statements__currency") }}
 
       - name: attachment
         description: |
-          {{ doc("deel_public__work_statements__attachment") }}      
+          {{ doc("deel_public__work_statements__attachment") }}
 
       - name: specialclause
         description: |
-          {{ doc("deel_public__work_statements__specialclause") }}          
+          {{ doc("deel_public__work_statements__specialclause") }}
 
       - name: customname
         description: |
-          {{ doc("deel_public__work_statements__customname") }}          
+          {{ doc("deel_public__work_statements__customname") }}
 
       - name: terminationnoticedays
         description: |
@@ -246,7 +246,7 @@ snapshots:
 
       - name: createdat
         description: |
-          {{ doc("deel_public__work_statements__createdat") }}    
+          {{ doc("deel_public__work_statements__createdat") }}
 
       - name: updatedat
         description: |

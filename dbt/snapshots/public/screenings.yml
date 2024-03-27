@@ -2,8 +2,8 @@ version: 2
 
 snapshots:
   - name: screenings_snapshot
-    description:  Screenings snapshot
-              
+    description: Screenings snapshot
+
     columns:
       - name: screening_id
         description: Technical ID

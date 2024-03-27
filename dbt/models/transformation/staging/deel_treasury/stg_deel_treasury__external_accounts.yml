@@ -4,7 +4,7 @@ models:
   - name: stg_deel_treasury__external_accounts
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      
+
       Slack Channel ID: C05BE04PLTF  
 
       DEV Owner: Felix Weizman, R&D - Engineering 

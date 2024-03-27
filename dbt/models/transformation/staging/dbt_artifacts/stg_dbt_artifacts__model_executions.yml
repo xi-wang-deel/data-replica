@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_dbt_artifacts__model_executions
     description: |
       Data Owner: Petter Premberg
 
       Staging model for Model Executions in dbt_artifacts, docs: 
-      
+
       https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.model_executions
 
     columns:

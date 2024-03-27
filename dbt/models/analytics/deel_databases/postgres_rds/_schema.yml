@@ -21,7 +21,6 @@ models:
       - name: is_active
         description: "True/False"
 
-
   - name: dim_client_method
     description: |
       Owner: Anthony Li
@@ -187,7 +186,6 @@ models:
             - client_id
             - organization_id
 
-
   - name: fact_contractor_activity
     description: "Contractor activity table, each row is the contract activity (count of active contractor, etc. contracts) on a given day for a given contractor."
     columns:
@@ -315,7 +313,6 @@ models:
             - contractor_id
             - organization_id
 
-
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"
     Owner: Guillermo Garcia
@@ -353,21 +350,21 @@ models:
   - name: fact_invoices
     description: |
       Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
-      
+
       Slack Channel ID: C04SEHYPA85
 
       DEV Owner: 
-      
+
       Model description:
       Main invoices table, contains both child and parent invoices.
 
       - [parent_invoice_id=false] Child invoices have contract id != -200 or -223 or -218
 
       - [parent_invoice_id=true] Parent invoices have contract id = -200 or -223 or -218
-      
+
       Engineering's definition of a parent invoice is an invoice with contract id = -200 or -223.
       For analytics, we expand this definition and also label invoices with contract id = -218 (refund statements) as parent invoices.
-      
+
       Note, child credit note invoices don't need to have a refund statement parent invoice. 
       If the original invoice being credited wasn't paid (i.e. was in pending status when credit note was issued to cancel the original invoice) then there is no refund involved.
 
@@ -903,7 +900,6 @@ models:
         description: |
           {{ doc("base_invoices__first_child_due_date") }}
 
-
   - name: fact_saas_fees
     description: "Fact table of SaaS (software as a service) fees"
     Owner: Guillermo Garcia
@@ -956,7 +952,6 @@ models:
       - name: deleted_at
         description: "Saas fee record deletion date"
 
-
   - name: fact_profile_events
     description: |
       Owner: Anthony Li
@@ -988,11 +983,6 @@ models:
 
       - name: deletion_type
         description: "this tracks how profiles delete their accounts using one of two ways: admin or self-serve"
-
-
-
-
-
 
   - name: dim_custom_data_reports
     description: |
@@ -1053,10 +1043,10 @@ models:
         description: "The legal type of the entity. Accepted values currently are individual and company"
         tests:
           - accepted_values:
-              values: [ 'individual', 'company' ]
+              values: ["individual", "company"]
 
       - name: entity_type
-        description: 'The type of entity. String value pulled directly from the entity source'
+        description: "The type of entity. String value pulled directly from the entity source"
 
       - name: registration_number
         description: "Registration number of the entity, if any"
@@ -1070,16 +1060,16 @@ models:
       - name: is_missing_information
         description: |
           Whether or not the entity has "missing info" as indicated in admin.
-          
+
           This check consists of: legal entity vat_id, legal entity registration number,
           or organization industry being null or not.
-          
+
           Note, this is not a completely accurate check, since the "missing info" label in admin
           requires from frontend logic we are not able to reproduce. 
-          
+
           Namely, there is a check for valid legal entity registration number in the frontend. Here,
           we simply just check if the registration number is null or not.
-          
+
           For reference, link to frontend logic: https://github.com/letsdeel/admin/blob/eccd94bd4337b59eba95f8c39089c4260a567d2b/src/stores/OrganizationStore.ts,
           `hasMissingDetailsLabel` function.
 
@@ -1126,10 +1116,10 @@ models:
         description: "This is the number we will use to identify the client for insurance purposes"
 
   - name: dim_organization
-    description:  |
+    description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
       Slack Channel ID: C053J8H89K2
-      
+
       Table with dimensions for the Deel organizations. Organizations can have multiple entities.
     columns:
       - name: organization_id
@@ -1168,7 +1158,7 @@ models:
           {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
 
       - name: organization_payment_terms_id
-        description: ''
+        description: ""
 
       - name: name
         description: |
@@ -1191,10 +1181,10 @@ models:
           {{ doc("deel_public_organization__type") }}
 
       - name: organization_admin_emails
-        description: ''
+        description: ""
 
       - name: team_manager_emails
-        description: ''
+        description: ""
 
       - name: account_name
         description: |
@@ -1235,7 +1225,14 @@ models:
         description: "Company FTE size. Data coming from Salesforce"
         tests:
           - accepted_values:
-              values: [ '1. Lower SMB: 1-50', '2. Upper SMB: 51-200', '3. MM: 201-2000', '4. Ent: 2000+', 'No SF Data' ]
+              values:
+                [
+                  "1. Lower SMB: 1-50",
+                  "2. Upper SMB: 51-200",
+                  "3. MM: 201-2000",
+                  "4. Ent: 2000+",
+                  "No SF Data",
+                ]
               config:
                 severity: warn
 
@@ -1273,25 +1270,25 @@ models:
         description: "Name of the Alliance manager"
 
       - name: financial_poc_full_name
-        description: 'Name of the financial point of contact for the organization, pulled from admin / deel_public.organizations table'
+        description: "Name of the financial point of contact for the organization, pulled from admin / deel_public.organizations table"
 
       - name: financial_poc_email
-        description: 'Email of the financial point of contact for the organization, pulled from admin / deel_public.organizations table'
+        description: "Email of the financial point of contact for the organization, pulled from admin / deel_public.organizations table"
 
       - name: poc_first_name
-        description: ''
+        description: ""
 
       - name: poc_last_name
-        description: ''
+        description: ""
 
       - name: poc_email
-        description: ''
+        description: ""
 
       - name: poc_phone_number
-        description: ''
+        description: ""
 
       - name: credit_control_email
-        description: ''
+        description: ""
 
       - name: cs_customer_tier
         description: "Current tier value entered on salesforce"
@@ -1300,7 +1297,7 @@ models:
         description: "Territory for main point of contact at organization"
 
       - name: sf_onboarding_status
-        description: ''
+        description: ""
 
       - name: is_trading_company
         description: |
@@ -1311,10 +1308,10 @@ models:
           {{ doc("dim_organization__is_daily_digest_active") }}
 
       - name: engage_billing_status
-        description: 'billing status for the deel engage app - new, trial, free, activate or inactive'
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
 
       - name: sf_stage
-        description: ''
+        description: ""
 
       - name: netx_description
         description: |
@@ -1356,11 +1353,11 @@ models:
 
       - name: count_eor_overdue_invoices
         description: |
-          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}   
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
 
       - name: total_eor_overdue_invoices_amount
         description: |
-          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}   
+          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}
 
       - name: org_age_in_months
         description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
@@ -1399,7 +1396,7 @@ models:
 
       - name: count_countries_three_eor
         description: |
-          {{ doc("dim_organization__count_countries_three_eor") }}                
+          {{ doc("dim_organization__count_countries_three_eor") }}
 
       - name: ever_had_integration
         description: "True if organization has ever 1+ integrations, but it could be deleted."
@@ -1438,7 +1435,7 @@ models:
           {{ doc("dim_organization__count_hris_contracts_active") }}
 
       - name: count_total_contracts_active_w_work_visa
-        description: ''
+        description: ""
 
       - name: count_total_contracts_active_w_premium
         description: |
@@ -1451,16 +1448,16 @@ models:
         description: "Total number of non EOR contracts for the organization - every contract which is not EOR or employee"
 
       - name: total_contracts_ever
-        description: ''
+        description: ""
 
       - name: total_eor_contracts_ever
-        description: ''
+        description: ""
 
       - name: total_contracts_ever_w_work_visa
-        description: ''
+        description: ""
 
       - name: total_contracts_ever_w_bgc
-        description: ''
+        description: ""
 
       - name: sum_expected_contractors
         description: "Expected contractors based on Salesforce data for opportunities for this organization"
@@ -1488,13 +1485,13 @@ models:
           {{ doc("dim_organization__mrr_eor") }}
 
       - name: sum_milestone_mrr
-        description: ''
+        description: ""
 
       - name: sum_fixed_mrr
-        description: ''
+        description: ""
 
       - name: sum_payg_mrr
-        description: ''
+        description: ""
 
       - name: sum_other_mrr
         description: |
@@ -1509,10 +1506,10 @@ models:
           {{ doc("dim_organization__latest_revenue_saas_change") }}
 
       - name: saas_revenue_in_usd
-        description: ''
+        description: ""
 
       - name: latest_revenue_saas_diff
-        description: ''
+        description: ""
 
       - name: latest_revenue_change
         description: |
@@ -1528,7 +1525,7 @@ models:
 
       - name: last_month_revenue_peo
         description: |
-          {{ doc("dim_organization__last_month_revenue_peo") }}          
+          {{ doc("dim_organization__last_month_revenue_peo") }}
 
       - name: last_month_revenue_saas
         description: |
@@ -1539,7 +1536,7 @@ models:
           {{ doc("dim_organization__last_month_revenue_non_saas") }}
 
       - name: saas_revenue_latest_6months
-        description: 'Total saas revenue in past 6 completed months for this organization'
+        description: "Total saas revenue in past 6 completed months for this organization"
 
       - name: total_revenue
         description: |
@@ -1594,20 +1591,20 @@ models:
           {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
 
       - name: is_ea_redlining_allowed
-        description: ''
+        description: ""
 
       - name: is_ea_review_allowed
-        description: ''
+        description: ""
 
       - name: ea_review_default_value
-        description: ''
+        description: ""
 
       - name: is_offboarding_fee_waived
         description: |
-          {{ doc("deel_public_organization__offboarding_fee_waived") }}        
+          {{ doc("deel_public_organization__offboarding_fee_waived") }}
 
       - name: is_auto_billing_enabled
-        description: ''
+        description: ""
 
       - name: has_insights_enabled
         description: |
@@ -1686,7 +1683,7 @@ models:
           {{ doc("base_organization__is_churn") }}
 
       - name: was_eor_healthcare_ever_offered
-        description: ''
+        description: ""
 
       - name: is_tfour_release
         description: |
@@ -1725,7 +1722,7 @@ models:
           {{ doc("dim_organization__max_discount_ic_end_at") }}
 
       - name: crediting_window_start_dt
-        description: ''
+        description: ""
 
       - name: min_integration_date
         description: 'The minimum activated_at for any integration per organisation. Activated_at uses the updated_at when an integration status is "ready". Note, historical data started collection on Nov 21st 2022.'
@@ -1739,7 +1736,7 @@ models:
           {{ doc("base_organization__max_churn_month") }}
 
       - name: deel_hr_access_status_changed_at
-        description: ''
+        description: ""
 
       - name: first_due_date
         description: |
@@ -1809,7 +1806,7 @@ models:
 
       - name: max_eor_overdue_invoice_due_at
         description: |
-          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}   
+          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}
 
       - name: min_eor_overdue_invoice_due_at
         description: |
@@ -1842,8 +1839,9 @@ models:
         description: "Id of the user to which the profile belongs to"
 
       - name: team_id
-        description: "Id of the team to which the profile belongs to. Teams are collection of people in a company
-         e.g. a department or smaller - a team within a department. Up to managers to decide how they want to divide up their people"
+        description:
+          "Id of the team to which the profile belongs to. Teams are collection of people in a company
+          e.g. a department or smaller - a team within a department. Up to managers to decide how they want to divide up their people"
 
       - name: profile_type
         description: "The type of the profile - currently we have client, contractor, direct_employee, icp. EORs are define by column is_employee"
@@ -1864,7 +1862,7 @@ models:
         description: "Is the domain professional of private."
         tests:
           - accepted_values:
-              values: [ 'private_domain', 'professional_domain' ]
+              values: ["private_domain", "professional_domain"]
 
       - name: name
         description: "Name of the profile - personal name or company name"
@@ -1933,13 +1931,13 @@ models:
         description: "The status of the team belonging. Accepted values are team_member, no_team, team_owner (manager)"
         tests:
           - accepted_values:
-              values: [ 'team_member', 'no_team', 'team_owner' ]
+              values: ["team_member", "no_team", "team_owner"]
 
       - name: org_status
         description: "The status of the organization belonging. Accepted values are org_member, org_owner, no_org"
         tests:
           - accepted_values:
-              values: [ 'org_member', 'org_owner', 'no_org' ]
+              values: ["org_member", "org_owner", "no_org"]
 
       - name: team_role_latest
         description: |
@@ -1983,7 +1981,7 @@ models:
         description: "Type of the advance usage. Accepted values are : no advances, repeat (when multiple advances), one-time (got advance only once)"
         tests:
           - accepted_values:
-              values: [ 'no advances', 'repeat', 'one-time' ]
+              values: ["no advances", "repeat", "one-time"]
 
       - name: preferred_withdrawal_method
         description: "The preferred method of withdrawal. Only for contractors"
@@ -1998,7 +1996,7 @@ models:
         description: "Source of the user. Currently the source might be : referral and firstbase"
         tests:
           - accepted_values:
-              values: [ 'referral', 'firstbase' ]
+              values: ["referral", "firstbase"]
 
       - name: is_eligible_for_advance
         description: "True if contractor is eligible for deel advance"
@@ -2091,10 +2089,8 @@ models:
       - name: updated_at
         description: "Timestamp - when the team data was last updated"
 
-
-
   - name: dim_user
-    description:  |
+    description: |
       Owner: Penko Atanaschev
       Table with dimensions for Deel Users.
       Users carry individual information. One user can have multiple profiles.
@@ -2180,7 +2176,7 @@ models:
         description: "Timestamp - CDD1 screening data updated at"
 
   - name: fact_cdd2_screenings
-    description:  |
+    description: |
       Owner: Penko Atanaschev
       CDD2 is screening related to Clients KYC. CDD1 and CDD2 exist to verify the Entity.
       CDD2 is required when CDD1 was rejected. CDD2 is a more detailed screening than CDD1.
@@ -2300,7 +2296,6 @@ models:
 
       - name: screening_date_category
         description: "Column for back-office cleanliness dashboard"
-          
 
   - name: fact_work_statements
     description: |
@@ -2310,7 +2305,7 @@ models:
 
       DEV Owner: Herman Havrysh, Contractor Team
 
-      Final model for storing work statements. 
+      Final model for storing work statements.
 
     columns:
       - name: work_statement_id
@@ -2434,19 +2429,19 @@ models:
 
       - name: currency
         description: |
-          {{ doc("deel_public__work_statements__currency") }}         
+          {{ doc("deel_public__work_statements__currency") }}
 
       - name: attachment
         description: |
-          {{ doc("deel_public__work_statements__attachment") }}      
+          {{ doc("deel_public__work_statements__attachment") }}
 
       - name: special_clause
         description: |
-          {{ doc("deel_public__work_statements__specialclause") }}          
+          {{ doc("deel_public__work_statements__specialclause") }}
 
       - name: custom_name
         description: |
-          {{ doc("deel_public__work_statements__customname") }}          
+          {{ doc("deel_public__work_statements__customname") }}
 
       - name: termination_notice_days
         description: |
@@ -2550,7 +2545,7 @@ models:
 
       - name: createdat
         description: |
-          {{ doc("deel_public__work_statements__createdat") }}    
+          {{ doc("deel_public__work_statements__createdat") }}
 
       - name: updatedat
         description: |
@@ -2594,7 +2589,6 @@ models:
       - name: running_30d_insights_enabled_active_clients
         description: '{{ doc("running_active_clients__running_30d_insights_enabled_active_clients") }}'
 
-
   - name: running_30d_active_contractors
     description: |
       Running number of active contractors (last 30 days) measure for specific OKR-related data models.
@@ -2602,47 +2596,46 @@ models:
     columns:
       - name: running_30d_active_contractors
         description: "The number of unique active contractors in the last 30 days"
-  
 
   - name: dim_shareholders
-    description:  |
-        Data Owner: Javier Diez, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        
-        Table that stores shareholders verification data
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+
+      Table that stores shareholders verification data
 
     columns:
-        - name: shareholder_id
-          description: |
-            {{ doc("dim_shareholders_shareholder_id") }}
-          tests:
-            - unique
-            - not_null
+      - name: shareholder_id
+        description: |
+          {{ doc("dim_shareholders_shareholder_id") }}
+        tests:
+          - unique
+          - not_null
 
-        - name: identity_profile_id
-          description: |
-            {{ doc("dim_shareholders_identity_profile_id") }}
+      - name: identity_profile_id
+        description: |
+          {{ doc("dim_shareholders_identity_profile_id") }}
 
-        - name: type
-          description: |
-            {{ doc("dim_shareholders_type") }}
+      - name: type
+        description: |
+          {{ doc("dim_shareholders_type") }}
 
-        - name: kyc_status
-          description: |
-            {{ doc("dim_shareholders_kyc_status") }}
+      - name: kyc_status
+        description: |
+          {{ doc("dim_shareholders_kyc_status") }}
 
-        - name: is_verified
-          description: |
-            {{ doc("dim_shareholders_is_verified") }}
+      - name: is_verified
+        description: |
+          {{ doc("dim_shareholders_is_verified") }}
 
-        - name: is_blocked
-          description: |
-            {{ doc("dim_shareholders_is_blocked") }}
+      - name: is_blocked
+        description: |
+          {{ doc("dim_shareholders_is_blocked") }}
 
-        - name: profile_created_at
-          description: |
-            {{ doc("dim_shareholders_profile_created_at") }}
-            
+      - name: profile_created_at
+        description: |
+          {{ doc("dim_shareholders_profile_created_at") }}
+
   - name: fact_admin_role_requests
 
     description: |
@@ -2724,7 +2717,7 @@ models:
 
       DEV Owner: Platform Engineering
 
-      Model Description: This model saves the results of proof of address verification process.    
+      Model Description: This model saves the results of proof of address verification process.
 
     columns:
       - name: poa_verification_id
@@ -2789,12 +2782,12 @@ models:
           {{ doc("fact_poa_verifications__created_date_category") }}
 
   - name: dim_organization_settings
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
 
-        This table stores settings for the organization
+      This table stores settings for the organization
 
     columns:
       - name: organization_settings_id

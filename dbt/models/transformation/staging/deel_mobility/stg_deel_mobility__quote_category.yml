@@ -5,9 +5,9 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Dev Owner: Mikita Manichau, Mobility Engineering Team
-      
+
       Table storing Deel Mobility flexible quote category data
 
     columns:

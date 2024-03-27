@@ -4,13 +4,13 @@ models:
   - name: stg_deel_integrations__survey_submissions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Connectivity - API
 
       Staging model for the deel_integrations.survey_submissions source.
-      
+
       Note, at the current time, this source data is meant for the applications survey only, and not all survey submissions (current and future).
 
     columns:

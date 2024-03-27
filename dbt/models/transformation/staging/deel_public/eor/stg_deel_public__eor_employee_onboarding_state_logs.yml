@@ -13,7 +13,7 @@ models:
 
     columns:
       - name: id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

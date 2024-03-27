@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__project
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -15,40 +14,40 @@ models:
     columns:
       - name: id
         description: |
-            {{ doc("jira_deel_project__id") }}
+          {{ doc("jira_deel_project__id") }}
 
       - name: key
         description: |
-            {{ doc("jira_deel_project__key") }}
+          {{ doc("jira_deel_project__key") }}
 
       - name: name
         description: |
-            {{ doc("jira_deel_project__name") }}
+          {{ doc("jira_deel_project__name") }}
 
       - name: project_type_key
         description: |
-            {{ doc("jira_deel_project__project_type_key") }}
+          {{ doc("jira_deel_project__project_type_key") }}
 
       - name: description
         description: |
-            {{ doc("jira_deel_project__description") }}
+          {{ doc("jira_deel_project__description") }}
 
       - name: project_category_id
         description: |
-            {{ doc("jira_deel_project__project_category_id") }}
+          {{ doc("jira_deel_project__project_category_id") }}
 
       - name: lead_id
         description: |
-            {{ doc("jira_deel_project__lead_id") }}
+          {{ doc("jira_deel_project__lead_id") }}
 
       - name: permission_scheme_id
         description: |
-            {{ doc("jira_deel_project__permission_scheme_id") }}
+          {{ doc("jira_deel_project__permission_scheme_id") }}
 
       - name: _fivetran_deleted
         description: |
-            {{ doc("jira_deel_project___fivetran_deleted") }}
+          {{ doc("jira_deel_project___fivetran_deleted") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_project___fivetran_synced") }}
+          {{ doc("jira_deel_project___fivetran_synced") }}

@@ -4,7 +4,7 @@ models:
   - name: stg_deel_eor_experience__fixed_adjustments
     description: |
       Data Owner: Charlie Verrell, EOR Analytics
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR Onboarding & Contract Managment

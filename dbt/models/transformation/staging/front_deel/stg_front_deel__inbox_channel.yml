@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__inbox_channel
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       Table linking Inboxes with their channels they are associated with.
       Front documentation link: https://dev.frontapp.com/reference/inboxes
 
     columns:
-
       - name: inbox_id
         description: |
           {{ doc("stg_front_deel_inbox__inbox_id") }}
@@ -32,4 +30,3 @@ models:
       - name: fivetran_deleted
         description: |
           {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
-

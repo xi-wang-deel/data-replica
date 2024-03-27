@@ -4,9 +4,9 @@ models:
   - name: stg_deel_gp_integration__synced_entities
     description: |
       Data Owner: Joao Ducatti, Payroll Data Team
-      
+
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Staging model of synced entities in the schema gp_integration. Identify the contracts OIDs onboarded via integration
 
     columns:

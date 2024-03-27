@@ -1,12 +1,12 @@
 version: 2
 
 snapshots:
-    - name: hr_employee_mappings_snapshot
-      description: "Clean hr.EmployeeMappings table on transformation DB"
+  - name: hr_employee_mappings_snapshot
+    description: "Clean hr.EmployeeMappings table on transformation DB"
 
-      columns:
-        - name: employee_mapping_id
-          description: Technical id for the employee mapping
-          tests:
+    columns:
+      - name: employee_mapping_id
+        description: Technical id for the employee mapping
+        tests:
           - unique:
               where: "dbt_valid_to is null"

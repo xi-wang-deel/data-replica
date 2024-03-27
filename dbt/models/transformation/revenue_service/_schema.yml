@@ -4,13 +4,13 @@ models:
   - name: int_revenue_service_parallel_check
     description: |
       Data Owner: Kevyn Borges, GTM Analytics Team
-      
+
       Slack Channel ID: C04SEHYPA85
 
       Parallel model created to compare the results between fact revenues and revenue service using revenue date, invoice_id and revenue_stream_id
     columns:
       - name: revenue_unique_key
-        description: | 
+        description: |
           {{ doc('int_revenue_service_parallel_check__revenue_unique_key') }}
         tests:
           - unique
@@ -27,7 +27,7 @@ models:
           {{ doc('int_revenue_service_parallel_check__invoice_id') }}
 
       - name: revenue_date
-        description: | 
+        description: |
           {{ doc('int_revenue_service_parallel_check__revenue_date') }}
 
       - name: source

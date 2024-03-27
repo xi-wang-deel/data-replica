@@ -1,55 +1,55 @@
 version: 2
 
 snapshots:
-    - name: google_sheets_deel__master_country_teams_snapshot
-      description: |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Snapshot model to register historical data for PRMs, backup PRMs and CFM per country.
-        Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0 
+  - name: google_sheets_deel__master_country_teams_snapshot
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
 
-      columns:
-        - name: country_code
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__country_code") }}
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
+      Snapshot model to register historical data for PRMs, backup PRMs and CFM per country.
+      Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
 
-        - name: dbt_scd_id
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_scd_id") }}
+    columns:
+      - name: country_code
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__country_code") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
 
-        - name: cfm
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__cfm") }}
+      - name: dbt_scd_id
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_scd_id") }}
 
-        - name: country_name
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__country_name") }}
+      - name: cfm
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__cfm") }}
 
-        - name: dbt_valid_from
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_valid_from") }}
+      - name: country_name
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__country_name") }}
 
-        - name: dbt_valid_to
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_valid_to") }}
+      - name: dbt_valid_from
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_valid_from") }}
 
-        - name: prm
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__prm") }}
+      - name: dbt_valid_to
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_valid_to") }}
 
-        - name: prm_back_up
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__prm_back_up") }}
+      - name: prm
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__prm") }}
 
-        - name: data_ingested_at
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__data_ingested_at") }}
+      - name: prm_back_up
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__prm_back_up") }}
 
-        - name: dbt_updated_at
-          description: |
-            {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_updated_at") }}
+      - name: data_ingested_at
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__data_ingested_at") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("google_sheets_deel__master_country_teams_snapshot__dbt_updated_at") }}

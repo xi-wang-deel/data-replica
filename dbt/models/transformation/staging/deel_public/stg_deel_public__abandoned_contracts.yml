@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__abandoned_contracts
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Kiril Chasnakou, Contracts Team
@@ -42,5 +42,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_abandoned_contracts__updated_at") }}
-
-
