@@ -4445,6 +4445,10 @@ Determines whether this organization have enabled access to insights (deel IQ)
 Whether the organization has early invoices enabled for its EOR employees
 {% enddocs %}
 
+{% docs deel_public_organization__is_early_invoice_in_contract_currency %}
+Organization-level flag. If true, early invoices will be created in contract currency
+{% enddocs %}
+
 {% docs deel_public_organization__count_eor_overdue_invoices %}
 Total number of overdue invoices for EOR contracts
 {% enddocs %}

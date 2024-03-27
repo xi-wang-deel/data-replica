@@ -107,6 +107,10 @@ models:
         description: |
           {{ doc("deel_public_organization__has_insights_enabled") }}
 
+      - name: is_early_invoice_in_contract_currency
+        description: |
+          {{ doc("deel_public_organization__is_early_invoice_in_contract_currency") }}
+
       - name: is_eor_early_invoice_enabled
         description: |
           {{ doc("deel_public_organization__is_eor_early_invoice_enabled") }}

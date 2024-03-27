@@ -370,6 +370,7 @@ final as (
         org.name as organization_name,
         org.eor_early_invoice_currency,
         org.eor_early_invoice_enabled_at,
+        org.is_early_invoice_in_contract_currency,
 
         -- Country Data
         ec.employment_country,
@@ -1009,6 +1010,7 @@ select
     is_i9_section_2_approved,
     is_onboarding_solved,
     was_job_title_or_scope_edited_by_deel_employee,
+    is_early_invoice_in_contract_currency,
 
     -- Dates
     contract_effective_date,
