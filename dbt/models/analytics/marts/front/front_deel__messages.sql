@@ -77,6 +77,8 @@ final as (
         -- Numerics
         m.attachment_count,
         m.handle_time_secs,
+        {{ datediff_hours_excluding_weekends('m.previous_incoming_message_at', 'm.message_created_at') }}
+            as business_hours_since_previous_incoming_message,
 
         -- Booleans
         iff(m.message_conversation_index = 1, true, false) as first_message_in_conversation,
