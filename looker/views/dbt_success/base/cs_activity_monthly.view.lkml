@@ -240,6 +240,39 @@ view: cs_activity_monthly {
     }
   }
 
+  dimension: cta_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_overdue ;;
+    description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+      &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+      &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+      &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+      &f[gainsight_call_to_action.due_date]= before {{ cs_activity_monthly.last_date_of_month._value }}
+      &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
+      "
+    }
+  }
+
+  dimension: cta_closed {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_closed ;;
+    description: ""
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
+      &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+      &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
+      "
+    }
+  }
+
   dimension: cta_due {
     group_label: "GS CTA Dimensions"
     type: number
@@ -257,37 +290,32 @@ view: cs_activity_monthly {
     }
   }
 
-  dimension: cta_overdue {
+  dimension: cta_due_closed_non_overdue {
     group_label: "GS CTA Dimensions"
     type: number
-    sql: ${TABLE}.cta_overdue ;;
+    sql: ${TABLE}.cta_due_closed_non_overdue ;;
     description: ""
-    link: {
-      label: "View Call to Action Details"
-      url: "https://deel.cloud.looker.com/looks/6253?
-        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
-        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
-        &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
-        &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
-        &f[gainsight_call_to_action.due_date]= before {{ cs_activity_monthly.last_date_of_month._value }}
-        &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
-        "
-    }
   }
 
-  dimension: cta_closed {
+  dimension: cta_due_closed_overdue {
     group_label: "GS CTA Dimensions"
     type: number
-    sql: ${TABLE}.cta_closed ;;
+    sql: ${TABLE}.cta_due_closed_overdue ;;
     description: ""
-    link: {
-      label: "View Call to Action Details"
-      url: "https://deel.cloud.looker.com/looks/6253?
-        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
-        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
-        &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
-        "
-    }
+  }
+
+  dimension: cta_due_open_non_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due_open_non_overdue ;;
+    description: ""
+  }
+
+  dimension: cta_due_open_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due_open_overdue ;;
+    description: ""
   }
 
   dimension: cta_created_closed_same_month {
