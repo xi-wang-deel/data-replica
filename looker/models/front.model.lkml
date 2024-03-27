@@ -26,4 +26,11 @@ explore: front_deel__messages {
     sql_on: ${front_deel__teammates.teammate_id} = ${front_deel__messages.author_id} ;;
     relationship: many_to_one
   }
+  join: conversation_assignee {
+    from: front_deel__teammates
+    view_label: "Conversation Team Member"
+    type: left_outer
+    sql_on: ${front_deel__teammates.teammate_id} = coalesce(${front_deel__conversations.teammate_id}, ${front_deel__conversations.most_frequent_message_author_id}) ;;
+    relationship: many_to_one
+  }
 }

@@ -209,7 +209,11 @@ explore: deel_hr_hris_profiles{
       fact_contracts.status,
       fact_contracts.country,
       fact_contracts.client_profile_id,
-      fact_contracts.admin_dash_link]
+      fact_contracts.admin_dash_link,
+      fact_contracts.is_contract_terminated,
+      fact_contracts.completed_at_date,
+      fact_contracts.contract_oid
+      ]
   }
 
   join: equities_count_per_hris_profile{
