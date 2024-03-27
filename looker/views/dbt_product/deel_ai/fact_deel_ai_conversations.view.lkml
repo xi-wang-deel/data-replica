@@ -310,6 +310,13 @@ view: fact_deel_ai_conversations {
     description: "timestamp when feedback review is closed"
   }
 
+  dimension: is_feedback_resolved_within_24h {
+    type: yesno
+    group_label: "feedback review timestamps"
+    sql: ${TABLE}.feedback_total_response_time < 24*60*60*1000 ;;
+    description: "Whether the feedback is resolved within 24 hours"
+  }
+
 
 #################
 #--- MEASURES ---#
@@ -487,4 +494,12 @@ view: fact_deel_ai_conversations {
     drill_fields: [detail*]
   }
 
+  measure: count_feedback_resolved_within_24h {
+    group_label: "Feedback Metrics"
+    type: count_distinct
+    filters: [is_feedback_resolved_within_24h: "yes"]
+    sql: ${conversation_content_id} ;;
+    description: "Count feedback review resolved within 24h"
+    drill_fields: [detail*]
+  }
 }
