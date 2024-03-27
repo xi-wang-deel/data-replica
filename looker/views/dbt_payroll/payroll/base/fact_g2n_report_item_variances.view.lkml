@@ -1,0 +1,231 @@
+view: fact_g2n_report_item_variances {
+  label: "payroll"
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_payroll.fact_g2n_report_item_variances
+   -- if prod -- analytics.dbt_payroll.fact_g2n_report_item_variances
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Lam Dinh ;;
+## Created date:03/27/2024;;
+## Updated date:03/27/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "PK of the table"
+  }
+
+  dimension: g2n_report_item_variance_id {
+    type: string
+    sql: ${TABLE}.g2n_report_item_variance_id ;;
+    description: "The ID of the variance"
+  }
+
+  dimension: payroll_report_column_id {
+    type: string
+    sql: ${TABLE}.payroll_report_column_id ;;
+    description: "Payroll report column id"
+  }
+
+  dimension: payroll_event_id {
+    type: string
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Payroll event id"
+  }
+
+  dimension: g2n_report_item_id {
+    type: number
+    sql: ${TABLE}.g2n_report_item_id ;;
+    description: "G2n report item id of the variance"
+  }
+
+  dimension: last_g2n_report_item_id {
+    type: number
+    sql: ${TABLE}.last_g2n_report_item_id ;;
+    description: "Last g2n report item id"
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}.contract_id ;;
+    description: "Contract ID of the g2n report items variance"
+  }
+
+  dimension: variance_label {
+    type: string
+    sql: ${TABLE}.variance_label ;;
+    description: "Variance's label"
+  }
+
+  dimension: variance_category {
+    type: string
+    sql: ${TABLE}.variance_category ;;
+    description: "Variance's category"
+  }
+
+  dimension: variance_subcategory {
+    type: string
+    sql: ${TABLE}.variance_subcategory ;;
+    description: "Subcategory of the variance"
+  }
+
+  dimension: variance_status {
+    type: string
+    sql: ${TABLE}.variance_status ;;
+    description: "Status of the variance"
+  }
+
+  dimension: variance_value {
+    type: number
+    sql: ${TABLE}.variance_value ;;
+    description: "Value of the variance"
+  }
+
+  dimension: last_variance_value {
+    type: number
+    sql: ${TABLE}.last_variance_value ;;
+    description: "Last variance value"
+  }
+
+  dimension: variance_difference {
+    type: number
+    sql: ${TABLE}.variance_difference ;;
+    description: "Variance difference in value between original and last value"
+  }
+
+  dimension: variance_percentual_difference {
+    type: string
+    sql: ${TABLE}.variance_percentual_difference ;;
+    description: "Variance purcentual difference"
+  }
+
+  dimension_group: variance_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.variance_created_at ;;
+    description: "Variance created at timestamp"
+  }
+
+  dimension_group: variance_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.variance_updated_at ;;
+    description: "Variance's updated at timestamp"
+  }
+
+  dimension: g2n_report_item_variance_reason_id {
+    type: string
+    sql: ${TABLE}.g2n_report_item_variance_reason_id ;;
+    description: "Id of the variance reason"
+  }
+
+  dimension: variance_reason_title {
+    type: string
+    sql: ${TABLE}.variance_reason_title ;;
+    description: "Title of the variance's reason"
+  }
+
+  dimension: variance_reason_default_note {
+    type: string
+    sql: ${TABLE}.variance_reason_default_note ;;
+    description: "Variance reason default note"
+  }
+
+  dimension: is_variance_reason_active {
+    type: yesno
+    sql: ${TABLE}.is_variance_reason_active ;;
+    description: ""
+  }
+
+  dimension: has_custom_note {
+    type: yesno
+    sql: ${TABLE}.has_custom_note ;;
+    description: "Boolean indicates whether the variance has custom note"
+  }
+
+  dimension_group: variance_reason_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.variance_reason_created_at ;;
+    description: "Variance's reason created at timestamp"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count_variances {
+    hidden: no
+    type: count_distinct
+    sql: ${g2n_report_item_variance_id} ;;
+    description: "Number of g2n report item variances"
+    drill_fields: [detail*]
+  }
+
+  measure: count_variance_reasons {
+    hidden: no
+    type: count_distinct
+    sql: ${g2n_report_item_variance_reason_id} ;;
+    description: "Number of g2n report item variance reasons"
+    drill_fields: [detail*]
+  }
+
+#}
+
+}
