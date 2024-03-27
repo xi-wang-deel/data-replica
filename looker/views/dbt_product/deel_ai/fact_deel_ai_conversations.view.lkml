@@ -489,7 +489,7 @@ view: fact_deel_ai_conversations {
   measure: count_feedback_review_resolved {
     group_label: "Feedback Metrics"
     type: count_distinct
-    sql: case when ${feedback_review_resolved_at_raw} is not null then ${conversation_content_id} end ;;
+    sql: case when ${feedback_review_started_at_raw} is not null then ${conversation_content_id} end ;;
     description: "Count feedback review resolved"
     drill_fields: [detail*]
   }

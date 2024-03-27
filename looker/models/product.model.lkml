@@ -494,6 +494,28 @@ Active months span from when the integration was first activated until it is del
   }
 }
 
+explore: fact_org_integration_lifecycle_events {
+  label: "Integration lifecycle events"
+  description: "This table returns active months of integrations, with one row per integration per month.
+For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).
+Active months span from when the integration was first activated until it is deleted or the current month."
+
+  from: fact_org_integration_lifecycle_events
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_org_integration_lifecycle_events.organization_id};;
+  }
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_org_integration_lifecycle_events.activity_month} = ${fact_organization_monthly.date_month}
+      and ${fact_org_integration_lifecycle_events.organization_id} = ${fact_organization_monthly.organization_id};;
+  }
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   join: dim_profile {

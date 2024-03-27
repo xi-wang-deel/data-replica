@@ -32,6 +32,7 @@ view: fact_org_integration_lifecycle_events {
 
   dimension: pk {
     primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.pk ;;
     description: "The primary key of the table, uniquely identifying each row."
@@ -94,7 +95,7 @@ view: fact_org_integration_lifecycle_events {
 #{
 
   measure: count {
-    hidden: no
+    hidden: yes
     type: count
   }
 
