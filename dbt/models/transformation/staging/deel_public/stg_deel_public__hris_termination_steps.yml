@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hris_termination_steps
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
 
       Slack Channel ID: C05B5SLE8CX
-      
+
       DEV Owner: Gadi Maizler
 
       This model is for staging our deel_public.hris_termination_steps data source in PostgreSQL.
-      
 
     columns:
       - name: termination_step_id

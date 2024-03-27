@@ -42,9 +42,9 @@ jobs:
           secret-ids: |
             arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ
           parse-json-secrets: true
-      - name: sync
-        run: |
-          aws s3 sync scripts_etl_glue  s3://deel-data/deel-dataetl/scripts --exclude "*.sql" --exclude "*.ipynb"
+      # - name: sync
+      #   run: |
+      #     aws s3 sync scripts_etl_glue  s3://deel-data/deel-dataetl/scripts --exclude "*.sql" --exclude "*.ipynb"
 
       - name: pre dbt config
         id: pre_dbt_config
@@ -121,6 +121,8 @@ jobs:
           aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "requirements.txt"
           aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup_requirements.txt"
           aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup.sh"
+          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "requirements_2_8.txt"
+          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup_2_8.sh"
       - name: zip plugins
         run: |
           cd airflow/plugins
@@ -143,3 +145,13 @@ jobs:
         run: |
           cat airflow/dags/dbt/profiles.yml
           cat airflow/dags/dbt/dbt_project.yml
+
+      - name: notify slack
+        id: slack
+        uses: slackapi/slack-github-action@v1.25.0
+        if: ${{ failure() }}
+        env:
+          SLACK_BOT_TOKEN: ${{ env.DATA_PROD_DOPPLER_SLACK_AIRFLOW_TOKEN }} # TODO Create a github action app and use instead of Airflow
+        with:
+          channel-id: 'C04J5S4U6Q7,C042220D28M' #data-infra-team #data_team_pull_requests
+          slack-message: "<!here> GitHub Action data-push workflow failed \n${{ github.event.pull_request.html_url || github.event.head_commit.url }}"

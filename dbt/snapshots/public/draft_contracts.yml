@@ -1,12 +1,12 @@
 version: 2
 
 snapshots:
-    - name: draft_contracts_snapshot
-      description: Draft Contract from the Deel app
-              
-      columns:
-        - name: draft_contract_id
-          description: Natural ID
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
+  - name: draft_contracts_snapshot
+    description: Draft Contract from the Deel app
+
+    columns:
+      - name: draft_contract_id
+        description: Natural ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

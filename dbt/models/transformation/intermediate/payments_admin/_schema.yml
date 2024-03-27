@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: int_payment_requests
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: ...

@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__scopes
     description: |
       Data Owner: Isin Pesch, Contractors
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Georgiana Calancea, Framework Team
-      
+
       Staging model storing contents of scopes table. This is the main table for the scope of work feature.
 
     columns:
@@ -50,4 +50,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__scopes__updated_at") }}
-

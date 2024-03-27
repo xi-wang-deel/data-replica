@@ -38,6 +38,7 @@ view: fact_gp_organization {
   dimension_group: first_started_onboarding_at {
     type: time
     group_label: "GP Payroll Dimensions"
+    label: "Salesforce onboarding"
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."FIRST_STARTED_ONBOARDING_AT" AS TIMESTAMP_NTZ) ;;
   }
@@ -48,6 +49,14 @@ view: fact_gp_organization {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."CLOSED_WON_AT" AS TIMESTAMP_NTZ);;
+  }
+
+  dimension_group: first_gainsight_project_created_at{
+    group_label: "GP Payroll Dimensions"
+    description: "Date first gp gainsight project was created"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."FIRST_GAINSIGHT_PROJECT_CREATED_AT" AS TIMESTAMP_NTZ);;
   }
 
   dimension_group: first_entity_created_at {
@@ -130,6 +139,16 @@ view: fact_gp_organization {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_REGULAR_PAYROLL_SUBMITTED_AT" ;;
+  }
+
+  dimension_group: first_regular_payroll_approved_at {
+    type: time
+    group_label: "GP Payroll Dimensions"
+    description: "Date first regular payroll approval was made"
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_REGULAR_PAYROLL_APPROVED_AT" ;;
   }
 
   dimension: is_gp_soft_churn {
@@ -215,11 +234,14 @@ view: fact_gp_organization {
       organization_id,
       dim_organization.company_name,
       dim_organization.admin_org_link,
+      first_started_onboarding_at_date,
+      first_gainsight_project_created_at_date,
       first_entity_created_at_date,
       first_entity_gp_enabled_at_date,
       first_parallel_payroll_submitted_at_date,
       first_parallel_payroll_approved_at_date,
       first_regular_payroll_submitted_at_date,
+      first_regular_payroll_approved_at_date,
       first_regular_payroll_cycle_completed_at_date,
       time_to_onboard_client_days]
   }

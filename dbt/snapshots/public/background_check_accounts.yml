@@ -1,16 +1,17 @@
 version: 2
 
 snapshots:
-    - name: background_check_accounts_snapshot
-      description: lient must be registered at Certn to be able to perform checks - it's not Deel doing the request 
-        (although all client accounts created this way are linked to Deel master account)
-        This table stores all the data for client accounts, that are used by clients to request checks on their contractors
-        Certn can deny a client a request to create an acc and perform checks, and this table would hold a record that this client cannot request BG checks
-        One row per account!
+  - name: background_check_accounts_snapshot
+    description:
+      lient must be registered at Certn to be able to perform checks - it's not Deel doing the request
+      (although all client accounts created this way are linked to Deel master account)
+      This table stores all the data for client accounts, that are used by clients to request checks on their contractors
+      Certn can deny a client a request to create an acc and perform checks, and this table would hold a record that this client cannot request BG checks
+      One row per account!
 
-      columns:
-        - name: background_check_account_id
-          description: Natural ID
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
+    columns:
+      - name: background_check_account_id
+        description: Natural ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

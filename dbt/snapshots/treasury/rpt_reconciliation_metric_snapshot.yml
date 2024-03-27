@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: rpt_reconciliation_metric_snapshot
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
       Slack Channel ID: C05BE04PLTF
       Dev Owner: None
-      
+
       Table description : This reporting model captures four metrics which assesses our ability to reconcile financial transactions correctly over time.
 
     columns:

@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: fact_demo_profiles
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description 
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
 
     columns:
       - name: demo_profile_id

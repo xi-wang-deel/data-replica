@@ -4,7 +4,7 @@ models:
   - name: stg_deel_treasury__forecasts
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      
+
       Slack Channel ID: C05BE04PLTF  
 
       DEV Owner: Felix Weizman, R&D - Engineering 
@@ -42,7 +42,7 @@ models:
       - name: forecast_date
         description: |
           {{ doc("deel_treasury__forecasts__forecast_date") }}
-      
+
       - name: _fivetran_synced
         description: |
           {{ doc("deel_treasury__forecasts___fivetran_synced") }}

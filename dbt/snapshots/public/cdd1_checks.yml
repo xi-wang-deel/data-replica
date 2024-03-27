@@ -2,7 +2,7 @@ version: 2
 
 snapshots:
   - name: cdd1_checks_snapshot
-    description:  cdd1checks snapshot
+    description: cdd1checks snapshot
 
     columns:
       - name: cdd1_check_id

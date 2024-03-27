@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__issue_type
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -15,20 +14,20 @@ models:
     columns:
       - name: id
         description: |
-            {{ doc("jira_deel_issue_type__id") }}
+          {{ doc("jira_deel_issue_type__id") }}
 
       - name: name
         description: |
-            {{ doc("jira_deel_issue_type__name") }}
+          {{ doc("jira_deel_issue_type__name") }}
 
       - name: description
         description: |
-            {{ doc("jira_deel_issue_type__description") }}
+          {{ doc("jira_deel_issue_type__description") }}
 
       - name: subtask
         description: |
-            {{ doc("jira_deel_issue_type__subtask") }}
+          {{ doc("jira_deel_issue_type__subtask") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_issue_type___fivetran_synced") }}
+          {{ doc("jira_deel_issue_type___fivetran_synced") }}

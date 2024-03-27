@@ -4,7 +4,7 @@ models:
   - name: stg_financial_account_locks
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      
+
       Slack Channel ID: C05BE04PLTF  
 
       DEV Owner: Felix Weizman, R&D - Engineering 
@@ -73,4 +73,3 @@ models:
       - name: _fivetran_deleted
         description: |
           {{ doc("deel_treasury__financial_account_locks__fivetran_deleted") }}
-

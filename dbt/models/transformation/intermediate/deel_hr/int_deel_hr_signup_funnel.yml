@@ -4,9 +4,9 @@ models:
   - name: int_deel_hr_signup_funnel
     description: |
       Data Owner: Guillermo Garcia, Deel HR Team
-      
+
       Dev Owner: TBD
-      
+
       Table storing Deel HR signup funnel data.
 
     columns:

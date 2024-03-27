@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__zendesk_manual_mappings_events
     description: |
       Data Owner: Javier Gamboa
@@ -71,6 +70,10 @@ models:
       - name: requester
         description: |
           {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__requester") }}
+
+      - name: sql_logic
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__sql_logic") }}
 
       - name: sql_key
         description: |

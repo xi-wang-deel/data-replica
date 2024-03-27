@@ -4,15 +4,15 @@ models:
   - name: stg_deel_accounting__integrations
     description: |
       Data Owner: Connectivity Data Team
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: TBD
 
       Table storing current snapshots of deel_accounting.integrations
     columns:
       - name: integration_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

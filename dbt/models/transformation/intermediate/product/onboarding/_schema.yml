@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: int_contractor_document_requirement_spine
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
@@ -19,12 +18,12 @@ models:
           - not_null
 
   - name: int_signup_and_onboarding
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Intermediate model which unifies profiles and profile events
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Intermediate model which unifies profiles and profile events
 
     columns:
       - name: profile_step_id
@@ -51,12 +50,12 @@ models:
           {{ doc("int_signup_and_onboarding__profile_type") }}
 
   - name: int_signup_and_onboarding_invoices
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for storing a contractor invoices for every profile type
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing a contractor invoices for every profile type
 
     columns:
       - name: profile_id
@@ -75,12 +74,12 @@ models:
           {{ doc("int_signup_and_onboarding_invoices__first_invoice_paid_at") }}
 
   - name: int_signup_and_onboarding_contracts
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for storing a contractor contracts for every profile type
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing a contractor contracts for every profile type
 
     columns:
       - name: profile_id
@@ -118,14 +117,13 @@ models:
         description: |
           {{ doc("int_signup_and_onboarding_contracts__updated_at") }}
 
-
   - name: int_signup_and_onboarding_pivoted
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description 
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
 
     columns:
       - name: profile_id

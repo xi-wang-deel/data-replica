@@ -31,24 +31,23 @@ models:
         description: |
           {{ doc("int_deel_advances_repaid_by_failed_invoices__failed_invoice_ids") }}
 
-
   - name: int_deel_advances
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
 
       DEV Owner: Deel Advance
-      
+
       This table stores Deel Advances transactional data decorated with supplementary information from other models.
-      
+
       In the source advances platform data a profile/contractor can have at most 1 "new" advance. 
       Whenever a profile calculates a new "new" advance, the "new" record is upserted 
       with a new primary key id. Fivetran detects this is a row deletion for the old 
       "new" record and so we get ingest data into the data warehouse for all old "new"
       advances and they are marked as _fivetran_deleted = true.
-      
+
       In this model, we include all advances with status != new and are not deleted via Fivetran,
       in addition to all advances with status = new (that are or are not deleted via Fivetran).
-      
+
       We keep "deleted" advances with status = new to track awareness of contractors calculating advances.
 
     columns:

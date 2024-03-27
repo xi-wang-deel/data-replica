@@ -2,14 +2,14 @@ version: 2
 
 models:
   - name: stg_deel_integrations__integration_schemas
-    description:  |
-        Data Owner: Kadir Senkaya, Connectivity & Fintech
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
 
-        Slack Channel ID: C05BE04PLTF
+      Slack Channel ID: C05BE04PLTF
 
-        Dev Owner: Integrations
+      Dev Owner: Integrations
 
-        This table returns one row for each integrated app (e.g. Slack, Microsoft Teams etc).
+      This table returns one row for each integrated app (e.g. Slack, Microsoft Teams etc).
 
     columns:
       - name: integration_schema_id

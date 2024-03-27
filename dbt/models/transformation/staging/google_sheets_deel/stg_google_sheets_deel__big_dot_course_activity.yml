@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__big_dot_course_activity
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
 
       Ingestion of this sheet, owned by alexandru.gheorghiu@deel.com: 
@@ -13,7 +12,7 @@ models:
 
     columns:
       - name: unique_course_id
-        description: 'Unique row identifier in BigDOT google sheet'
+        description: "Unique row identifier in BigDOT google sheet"
         tests:
           - unique
           - not_null

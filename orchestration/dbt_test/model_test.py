@@ -1,7 +1,8 @@
+import os
 import json
 import logging
-
-from snowflake_utils import snowflake_connection, clone_db_for_pull_request
+import boto3
+from snowflake_utils import snowflake_connection, create_empty_dbs
 from dbt_utils import set_db_env_variables
 from utils import get_pr_files, exe_cmd
 from secrets import PR_NUMBER, PROD_DBS
@@ -23,7 +24,7 @@ def main():
     dbt_models, dbt_snapshots, dbt_deleted, seed_files, adhoc = new_files
 
     if not adhoc:
-        clone_db_for_pull_request()
+        create_empty_dbs()
 
     drop_deleted_models(dbt_deleted)
     prep_env()
@@ -41,16 +42,22 @@ def main():
     set -e
     cd dbt;
     """
+    prod_manifest = f"{os.getenv('DBT_PROFILES_DIR')}/prod_manifest"
+    log.info("Downloading Prod Manifest...")
+    download_s3_file(
+        s3_key="airflow/dags/dbt/target/manifest.json",
+        file_path=f"{prod_manifest}/manifest.json",
+    )
 
     if seed_files:
         seed_str = " ".join(seed_files)
         dbt_cmd += f"dbt seed --full-refresh -s {seed_str};\n"
 
     if models_str or snapshots_str:
-        dbt_cmd += f"dbt build -s {snapshots_str} {models_str};\n"
+        dbt_cmd += f"dbt build -s {snapshots_str} {models_str}  --defer --state {prod_manifest};\n"
 
     log.info("Testing dbt changes")
-    log.info('dbt command : ' + dbt_cmd)
+    log.info("dbt command : " + dbt_cmd)
     exe_cmd("dbt_test", dbt_cmd)
 
     return
@@ -101,15 +108,14 @@ def prep_env() -> None:
     """Prep dbt env"""
     log.info("Prepping dbt environment")
 
-    # update_dbt_profile("./dbt/profiles.yml", DB_PREFIX) # done in github workflow
-    set_db_env_variables(DB_PREFIX)
-
     env_cmd = """
     #!/usr/bin/env bash
     set -e
-    cd dbt; dbt compile;
+    cd dbt; dbt parse;
     """
     exe_cmd("env.sh", env_cmd)
+    # update_dbt_profile("./dbt/profiles.yml", DB_PREFIX) # done in github workflow
+    set_db_env_variables(DB_PREFIX)
 
     return
 
@@ -181,6 +187,17 @@ def drop_deleted_models(dbt_deleted):
     con.close()
 
     return
+
+
+def download_s3_file(s3_key, file_path, s3_bucket="deel-data", s3_file_version=None):
+    """Downloads s3 bucket"""
+    extra_args = None
+    if s3_file_version:
+        extra_args = {"VersionId": s3_file_version}
+    s3 = boto3.resource("s3")
+    s3.meta.client.download_file(
+        Bucket=s3_bucket, Key=s3_key, Filename=file_path, ExtraArgs=extra_args
+    )
 
 
 if __name__ == "__main__":

@@ -1,16 +1,14 @@
 version: 2
 
 models:
-
   - name: master_country_teams
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Mart table with ops vertical owners by country and region
 
     columns:
-
       - name: row_id
         description: |
           {{ doc("google_sheets_deel_master_country_teams__row_id") }}
@@ -39,11 +37,10 @@ models:
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Mart table that reads from the countries.csv seed file with each country and corresponding information
 
     columns:
-
       - name: alpha_2
         description: |
           {{ doc("dim_country__alpha_2") }}
@@ -91,11 +88,10 @@ models:
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Mart table that shows Deel Company manager <> direct report relationships
 
     columns:
-
       - name: engage_org_profile_id
         description: "Unique Key"
         tests:
@@ -106,14 +102,13 @@ models:
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Mart table containing Snowflake query history at granularity of table, user, and day.
       Data available from 2023-11-22 onwards as this is when Looker query history is available. 
       Further history without Looker data available upon request.
       Do not configure a unique_key, in order to keep incremental strategy to append only. The key is dbt tested instead.
 
     columns:
-
       - name: unique_key
         description: "Unique Key"
         tests:
@@ -121,65 +116,64 @@ models:
           - not_null
 
       - name: query_id
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_id") }}
 
       - name: user_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_name") }}
 
       - name: user_name_raw
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_name_raw") }}
 
       - name: user_email
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_email") }}
 
       - name: query_start_time
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_start_time") }}
 
       - name: reference
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__reference") }}
 
       - name: db
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__db") }}
 
       - name: table_schema
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_schema") }}
 
       - name: table_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_name") }}
 
       - name: column_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__column_name") }}
 
       - name: is_looker_query
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__is_looker_query") }}
 
       - name: is_sensitive
-        description: | 
+        description: |
           {{ doc("snowflake_table_usage__is_sensitive") }}
 
   - name: snowflake_column_usage
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Mart table containing Snowflake query history at granularity of column, table, user, and day.
       Data available from 2023-11-22 onwards as this is when Looker query history is available. 
       Further history without Looker data available upon request.
       Do not configure a unique_key, in order to keep incremental strategy to append only. The key is dbt tested instead.
 
     columns:
-
       - name: unique_key
         description: "Unique Key"
         tests:
@@ -187,68 +181,66 @@ models:
           - not_null
 
       - name: query_id
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_id") }}
 
       - name: user_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_name") }}
 
       - name: user_name_raw
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_name_raw") }}
 
       - name: user_email
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_email") }}
 
       - name: query_start_time
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_start_time") }}
 
       - name: reference
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__reference") }}
 
       - name: db
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__db") }}
 
       - name: table_schema
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_schema") }}
 
       - name: table_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_name") }}
 
       - name: column_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__column_name") }}
 
       - name: is_looker_query
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__is_looker_query") }}
 
       - name: is_sensitive
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__is_sensitive") }}
 
       - name: is_explicit_select
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__is_explicit_select") }}
-
 
   - name: snowflake_sensitive_table_usage
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Mart table containing Snowflake query history at granularity of table, user, and day. Only includes tables labeled sensitive.
       Tables are labeled sensitive when at least one of their columns is labeled sensitive at the Postgres layer.
 
     columns:
-
       - name: unique_key
         description: "Unique Key"
         tests:
@@ -256,44 +248,42 @@ models:
           - not_null
 
       - name: query_id
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_id") }}
 
       - name: user_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_name") }}
 
       - name: query_start_time
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_start_time") }}
 
       - name: reference
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__reference") }}
 
       - name: db
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__db") }}
 
       - name: table_schema
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_schema") }}
 
       - name: table_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_name") }}
-          
 
   - name: snowflake_sensitive_column_usage
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Mart table containing Snowflake query history at granularity of column, table, user, and day.
       Only includes columns labeled sensitive at the Postgres layer.
 
     columns:
-
       - name: unique_key
         description: "Unique Key"
         tests:
@@ -301,48 +291,45 @@ models:
           - not_null
 
       - name: query_id
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_id") }}
 
       - name: user_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__user_name") }}
 
       - name: query_start_time
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__query_start_time") }}
 
       - name: reference
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__reference") }}
 
       - name: db
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__db") }}
 
       - name: table_schema
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_schema") }}
 
       - name: table_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__table_name") }}
 
       - name: column_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_usage__column_name") }}
-          
-          
 
   - name: snowflake_column_lineage_edgelist
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Table containing column lineages in the form of an edgelist. Each source column is a dependency of the target column.
 
     columns:
-
       - name: unique_key
         description: "Unique Key"
         tests:
@@ -350,43 +337,41 @@ models:
           - not_null
 
       - name: source
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__source") }}
 
       - name: target
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__target") }}
 
       - name: source_table_reference
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__source_table_reference") }}
 
       - name: source_column
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__source_column") }}
 
       - name: target_table_reference
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__target_table_reference") }}
 
       - name: target_column
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__target_column") }}
 
       - name: is_sensitive
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__is_sensitive") }}
-
 
   - name: snowflake_column_lineage_paths
     description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
-      
+
       Table containing column lineages in the form of an edgelist. Each source column is a dependency of the target column.
 
     columns:
-
       - name: node
         description: |
           {{ doc("snowflake_column_lineage_paths__node") }}
@@ -395,28 +380,27 @@ models:
           - not_null
 
       - name: table_reference
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_paths__table_reference") }}
 
       - name: column_name
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_paths__column_name") }}
 
       - name: paths
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_paths__paths") }}
 
       - name: source_nodes
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_paths__source_nodes") }}
 
       - name: is_sensitive
-        description: | 
+        description: |
           {{ doc("snowflake_column_lineage_edgelist__is_sensitive") }}
 
-
   - name: dbt_project_evaluator_warnings
-    description:  |
+    description: |
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
         
@@ -432,7 +416,7 @@ models:
         description: |
           {{ doc("dbt_project_evaluator_warnings__warning_count") }}
   - name: fact_dbt_model_executions
-    description:  |
+    description: |
       Owner: Petter Premberg
       Mash-up of dbt_artifacts for query performance data on specific dbt models and dbt_snowflake_monitoring for
       cost / and detailed compute information on Snowflake query level. Individual fields are described here:
@@ -531,7 +515,7 @@ models:
         description: |
           {{ doc("fact_dbt_model_executions__query_completed_at") }}
   - name: dbt_monitoring_alerts
-    description:  |
+    description: |
       Owner: Petter Premberg
       This model generates daily alerts when the runtime of a model is more than 5 standard
       deviations higher than the mean of the last 14 days. This can be used to send alerts via
@@ -563,12 +547,12 @@ models:
   - name: database_model_details
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
       This model is for storing model description details from postgres DBs. This table unions records from the sorted, deel, netsuite, and wiki DB.
     columns:
       - name: unique_key
-        description: 'Unique key created from table_id and table_db'
+        description: "Unique key created from table_id and table_db"
         tests:
           - unique
           - not_null
@@ -597,10 +581,10 @@ models:
   - name: dim_looker_users
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
       This model is designed to output a row per use in our Looker. 
-      
+
       Transformations are performed to include the highest priced role for each user. In addition, we source user metadata from the Deel Org Chart dataset.
     columns:
       - name: user_id
@@ -614,19 +598,19 @@ models:
         description: |
           {{ doc("stg_looker_deel_users__email") }}
       - name: user_name
-        description: 'Name for the Looker user - pulled from internal Deel Org Chart dataset'
+        description: "Name for the Looker user - pulled from internal Deel Org Chart dataset"
 
       - name: user_job_title
-        description: 'Job title for the Looker user - pulled from internal Deel Org Chart dataset'
+        description: "Job title for the Looker user - pulled from internal Deel Org Chart dataset"
 
       - name: user_department
-        description: 'Deel department for the Looker user - pulled from internal Deel Org Chart dataset'
+        description: "Deel department for the Looker user - pulled from internal Deel Org Chart dataset"
 
       - name: manager_email
-        description: 'Manager email for the Looker user - pulled from internal Deel Org Chart dataset'
+        description: "Manager email for the Looker user - pulled from internal Deel Org Chart dataset"
 
       - name: manager_name
-        description: 'Manager name for the Looker user - pulled from internal Deel Org Chart dataset'
+        description: "Manager name for the Looker user - pulled from internal Deel Org Chart dataset"
 
       - name: highest_value_role_name
         description: |
@@ -651,25 +635,25 @@ models:
           {{ doc("stg_looker_deel_users__max_login_at") }}
 
   - name: fact_airflow_runs
-    description:  |
+    description: |
       Data Owner: Analytics Engineering Team
               
       Model Description: This model will output a row per dag run and error message. We can utilize this table to role up daily metrics per dag run.
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         test:
           - unique
           - not_null
 
   - name: airflow_runs_daily
-    description:  |
+    description: |
       Data Owner: Analytics Engineering Team
               
       Model Description: This model aggregates our airflow run data to show counts by DAG by day. For each day we will provide the summary report for DAG runs and their performance.
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         test:
           - unique
           - not_null
@@ -677,7 +661,7 @@ models:
   - name: snowflake_account_usage_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       This model is designed to output a row per day.
       The columns show remaining credit balance, daily credit usage, and daily spend across various categories.
     columns:
@@ -690,7 +674,7 @@ models:
   - name: snowflake_warehouse_usage_daily
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       This model is designed to output a row per day per warehouse.
       The columns show credit usage and computed spend across warehouses.
     columns:
@@ -739,12 +723,12 @@ models:
           - not_null
 
   - name: looker_query_history
-    description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
-        Dev Owner: None
-        
-        Looker query history including Snowflake query ID's and query text.
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+
+      Looker query history including Snowflake query ID's and query text.
 
     columns:
       - name: looker_dashboard_id
@@ -818,4 +802,3 @@ models:
       - name: looker_history_created_date
         description: |
           {{ doc("looker_query_history__looker_history_created_date") }}
-

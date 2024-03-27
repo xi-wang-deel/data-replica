@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_stripe_deel__disputes
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner:
-      
+
       Model Description:
       Table of stripe transaction disputes pulled from the Stripe API.
 

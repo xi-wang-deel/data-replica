@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_demo__profile
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This table represents demo accounts that are created for the sales team
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table represents demo accounts that are created for the sales team
 
     columns:
       - name: demo_profile_id

@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__contract_variable_compensations
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Georgiana Calancea, Framework Team

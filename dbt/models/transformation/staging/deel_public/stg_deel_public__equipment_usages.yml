@@ -8,9 +8,8 @@ models:
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Miguel Saraiva, Extra Team
-      
-      Staging model for provided equipment usage. These are provided equipments by client that are not hofy.
 
+      Staging model for provided equipment usage. These are provided equipments by client that are not hofy.
 
     columns:
       - name: equipment_usage_id

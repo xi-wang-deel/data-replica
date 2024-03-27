@@ -28,4 +28,4 @@ snapshots:
 
       - name: frequency
         description: |
-          {{ doc("deel_public_termination_reasons__frequency") }}                
+          {{ doc("deel_public_termination_reasons__frequency") }}

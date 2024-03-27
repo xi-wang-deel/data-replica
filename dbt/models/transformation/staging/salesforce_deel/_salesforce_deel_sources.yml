@@ -24,4 +24,4 @@ sources:
       - name: partner_relationship_c
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }

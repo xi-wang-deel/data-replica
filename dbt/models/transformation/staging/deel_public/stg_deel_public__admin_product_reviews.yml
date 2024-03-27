@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__admin_product_reviews
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for staging the records from the deel_public.admin_product_review source
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging the records from the deel_public.admin_product_review source
 
     columns:
       - name: admin_product_review_id

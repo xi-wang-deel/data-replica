@@ -1,17 +1,16 @@
 version: 2
 
 models:
-
   - name: stg_airflow_deel__dbt_log_parser
     description: |
       Data Owner: Analytics Engineering
-      
+
       Slack Channel ID: 
-      
+
       Model Description: This staging files pulls in dbt error logs from the airflow source. We utilize this table to alias and lightly transform the data for modeling with other aiflow sources.
     columns:
       - name: error_key
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

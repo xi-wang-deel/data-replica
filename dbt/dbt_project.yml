@@ -1,13 +1,12 @@
-
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
-name: 'snowflake'
-version: '1.0.0'
+name: "snowflake"
+version: "1.0.0"
 config-version: 2
 
 # This setting configures which "profile" dbt uses for this project.
-profile: 'snowflake'
+profile: "snowflake"
 
 # These configurations specify where dbt should look for different types of files.
 # The `source-paths` config, for example, states that models in this project can be
@@ -20,14 +19,13 @@ macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 packages-install-path: "packages"
 
-target-path: "target"  # directory which will store compiled SQL files
+target-path: "target" # directory which will store compiled SQL files
 log-path: "/tmp/dbt_logs"
 
-clean-targets:                  # directories to be removed by `dbt clean`
+clean-targets: # directories to be removed by `dbt clean`
   - "/tmp/dbt_target"
   - "target"
   - "packages"
-
 
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
@@ -43,16 +41,15 @@ models:
 
       # Applies to all files under models/analytics/
       analytics:
-          materialized: view
-          support_ticket_alerting:
-              +schema: alerting_system
-              +enabled: false # This flag will disable all models in models/analytics/support_ticket_alerting/
+        materialized: view
+        support_ticket_alerting:
+          +schema: alerting_system
+          +enabled: false # This flag will disable all models in models/analytics/support_ticket_alerting/
 
   dbt_snowflake_monitoring:
     +schema: snowflake_monitoring # the dbt default macro adds the dbt_ prefix to the schema of all models in the models folder
     staging:
       +schema: dbt_snowflake_monitoring
-
 
   dbt_artifacts:
     +database: ANALYTICS # optional, default is your target database
@@ -64,9 +61,6 @@ models:
       +database: RAW # optional, default is your target database
       +schema: artifacts # optional, default is your target schema
 
-
-
-
 # for dbt_snowflake_monitoring
 dispatch:
   - macro_namespace: dbt
@@ -76,7 +70,7 @@ dispatch:
       - dbt
 
 query-comment:
-  comment: '{{ dbt_snowflake_monitoring.get_query_comment(node) }}'
+  comment: "{{ dbt_snowflake_monitoring.get_query_comment(node) }}"
   append: true # Snowflake removes prefixed comments.
 
 vars:
@@ -85,13 +79,14 @@ vars:
   netsuite_looker_threshold: 0.01 # Threshold used in Looker <> Netsuite revenue comparison. $0.01 change is acceptable
   legalpad_test_users: ('Grigor Gevorgyan', 'Michelle Shum', 'Grigor Gevorgyan Grigor Gevorgyan', 'Georgi Test', 'Mariam Zatikyan', 'Mer Meri', 'Elina Arzumanyan', 'Elin Arz', 'ElinELIN Arz', 'Elin arz', 'Elin El changed')
   legalpad_active_sales_team: ('Ahmed Mousa','Alix Cayce','Elisabeth Hoots','Anastasia Pocotilo','Ekaterina Gorbachyova','Josh Blay','Giovanni Henao' )
-  general_lead_source: ('SDR Prospecting', 'Referral', 'Organic Traffic', 'Calendly', 'LinkedIn', 'Accelerator / Perk','Techstars', 'EB-2.com' , 'Unknown', 'Deel Customer', 'Email Marketing', 'Website', 'Apollo',
-                'Earned Traffic', 'Word of mouth', 'AE Prospecting', 'O-1 Paid Campaign', 'Outbound Email', null, 'Parachutelist', 'Cyberleads-Winrose')
+  general_lead_source:
+    ('SDR Prospecting', 'Referral', 'Organic Traffic', 'Calendly', 'LinkedIn', 'Accelerator / Perk','Techstars', 'EB-2.com' , 'Unknown', 'Deel Customer', 'Email Marketing', 'Website', 'Apollo',
+    'Earned Traffic', 'Word of mouth', 'AE Prospecting', 'O-1 Paid Campaign', 'Outbound Email', null, 'Parachutelist', 'Cyberleads-Winrose')
   # The `enable_invoice_snapshot_backfill` variable control the filtering for refreshing historical records
   enable_historical_records_for_invoice_snapshot: false
-  start_date: '2000-01-01' # Date variable for Airflow Amplitude model
-  end_date: '2000-01-01' # Date variable for Airflow Amplitude model
+  start_date: "2000-01-01" # Date variable for Airflow Amplitude model
+  end_date: "2000-01-01" # Date variable for Airflow Amplitude model
   model_execution: false # Variable used to apply conditional filtering
 
-on-run-start: '{{create_udfs()}}'
+on-run-start: "{{create_udfs()}}"
 on-run-end: "{% if target.database in ('TRANSFORMATION', 'ANALYTICS') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"

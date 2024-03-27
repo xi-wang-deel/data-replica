@@ -1,20 +1,19 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__sales_attainment_quotas
-    description:  |
-        Data Owner: Petter Premberg, Growth & Revenue
-        Slack Channel ID: C04SEHYPA85
-        Dev Owner: None
-        
-        This table contains three categories of information based on this spreadsheet:
-          https://docs.google.com/spreadsheets/d/1PXKv8CxZYeuSywXGM0_CzuIGqtleHFehEpGtLa8nTCQ/edit#gid=0
-        
-        1. User information over time, which has been updated with corrected values where Salesforce's User object has 
-          been outdated
-        2. Sales targets for opportunities and attainment
-        3. Sales attainment based on internal processes, which can be compared to actual revenue data to assess accuracy
+    description: |
+      Data Owner: Petter Premberg, Growth & Revenue
+      Slack Channel ID: C04SEHYPA85
+      Dev Owner: None
+
+      This table contains three categories of information based on this spreadsheet:
+        https://docs.google.com/spreadsheets/d/1PXKv8CxZYeuSywXGM0_CzuIGqtleHFehEpGtLa8nTCQ/edit#gid=0
+
+      1. User information over time, which has been updated with corrected values where Salesforce's User object has 
+        been outdated
+      2. Sales targets for opportunities and attainment
+      3. Sales attainment based on internal processes, which can be compared to actual revenue data to assess accuracy
 
     columns:
       - name: user_id

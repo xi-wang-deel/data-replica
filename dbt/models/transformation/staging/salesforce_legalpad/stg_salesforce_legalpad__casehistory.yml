@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__casehistory
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual case field history records from Salesforce.
 
     columns:

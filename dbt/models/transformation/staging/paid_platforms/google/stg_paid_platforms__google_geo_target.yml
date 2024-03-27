@@ -1,19 +1,18 @@
 version: 2
 
 models:
+  - name: stg_paid_platforms__google_geo_target
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_paid_platforms__google_geo_target
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Mapping table from ID to country code, used for Google ads reporting. Source: Fivetran
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: iso_country_code_2
-          description: |
-            {{ doc("stg_paid_platforms__iso_country_code_2") }}
-        - name: country_criterion_id
-          description: |
-            {{ doc("stg_paid_platforms_google_geo_target__country_criterion_id") }}            
+      Mapping table from ID to country code, used for Google ads reporting. Source: Fivetran
+
+    columns:
+      - name: iso_country_code_2
+        description: |
+          {{ doc("stg_paid_platforms__iso_country_code_2") }}
+      - name: country_criterion_id
+        description: |
+          {{ doc("stg_paid_platforms_google_geo_target__country_criterion_id") }}

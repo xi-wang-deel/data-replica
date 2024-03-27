@@ -820,7 +820,7 @@ date timestamp of transaction payout
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__refund_source %}
-client_balance or direct_refund
+client_balance, direct_refund or direct_refund_no_withdrawal
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__settlement_amount_usd %}
@@ -833,6 +833,10 @@ Count of reconciliations for each invoice_id
 
 {% docs fintech_margin_refund_payin__deel_fee_usd %}
 deel fee in usd
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__fee_usd %}
+fee in usd
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__fx_payin_spread %}

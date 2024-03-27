@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__hris_change_request_fields
     description: |
       Data Owner: Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Nick Papirniy | Contracts
-      
+
       Table storing source data of hris change requests.
 
     columns:
@@ -77,11 +77,8 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hris_change_request_fields__created_at") }}          
+          {{ doc("deel_public_hris_change_request_fields__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_hris_change_request_fields__updated_at") }}          
-                    
-          
-
+          {{ doc("deel_public_hris_change_request_fields__updated_at") }}

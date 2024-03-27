@@ -109,21 +109,3 @@ The model configuration is a section at the top of dbt models where we can speci
   * `model_name+[n]` selects the model and all downstream models of `model_name` until the nth generation. 
 * To read more about the syntax, read the [official docs](https://docs.getdbt.com/reference/node-selection/syntax).
 </details>
-
-## Macros
-Macros are reusable pieces of logic that we can define in our project and call within different objects. These are similar to functions in that arguments can be inserted to transform a given column, model, etc.
-
-<details>
-<summary> Example </summary>
-
-Below is an example from the dbt documentation - displaying how a column can be an input to perform some calculation, in this case converting dollars to cents.
-```
-{% macro convert_cents_to_dollars(column_name, precision=2) %}
-  ({{ column_name }} / 100)::numeric(16, {{ precision }})
-{% endmacro %}
-```
-</details>
-
-## Jinja
-See dbt documentation for [Jinja](https://docs.getdbt.com/guides/using-jinja?step=1). \
-See further documentation for [Jinja](https://jinja.palletsprojects.com/en/3.1.x/templates/).

@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__sla
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -15,60 +14,60 @@ models:
     columns:
       - name: issue_id
         description: |
-            {{ doc("jira_deel_sla__issue_id") }}
+          {{ doc("jira_deel_sla__issue_id") }}
 
       - name: sla_id
         description: |
-            {{ doc("jira_deel_sla__sla_id") }}
+          {{ doc("jira_deel_sla__sla_id") }}
 
       - name: goal_duration
         description: |
-            {{ doc("jira_deel_sla__goal_duration") }}
+          {{ doc("jira_deel_sla__goal_duration") }}
 
       - name: elapsed_time
         description: |
-            {{ doc("jira_deel_sla__elapsed_time") }}
+          {{ doc("jira_deel_sla__elapsed_time") }}
 
       - name: sla_goal_duration_hs
         description: |
-            {{ doc("jira_deel_sla__sla_goal_duration_hs") }}
+          {{ doc("jira_deel_sla__sla_goal_duration_hs") }}
 
       - name: sla_remaining_time_hs
         description: |
-            {{ doc("jira_deel_sla__sla_remaining_time_hs") }}
+          {{ doc("jira_deel_sla__sla_remaining_time_hs") }}
 
       - name: elapsed_time_business_hs_open
         description: |
-            {{ doc("jira_deel_sla__elapsed_time_business_hs_open") }}
+          {{ doc("jira_deel_sla__elapsed_time_business_hs_open") }}
 
       - name: elapsed_time_calendar_hs_open
         description: |
-            {{ doc("jira_deel_sla__elapsed_time_calendar_hs_open") }}
+          {{ doc("jira_deel_sla__elapsed_time_calendar_hs_open") }}
 
       - name: is_breached
         description: |
-            {{ doc("jira_deel_sla__is_sla_breached") }}
+          {{ doc("jira_deel_sla__is_sla_breached") }}
 
       - name: is_paused
         description: |
-            {{ doc("jira_deel_sla__is_sla_paused") }}
+          {{ doc("jira_deel_sla__is_sla_paused") }}
 
       - name: is_within_calendar_hours
         description: |
-            {{ doc("jira_deel_sla__is_within_calendar_hours") }}
+          {{ doc("jira_deel_sla__is_within_calendar_hours") }}
 
       - name: is_ongoing_cycle
         description: |
-            {{ doc("jira_deel_sla__is_ongoing_cycle") }}
+          {{ doc("jira_deel_sla__is_ongoing_cycle") }}
 
       - name: sla_start_time
         description: |
-            {{ doc("jira_deel_sla__sla_start_time") }}
+          {{ doc("jira_deel_sla__sla_start_time") }}
 
       - name: sla_stop_time
         description: |
-            {{ doc("jira_deel_sla__sla_stop_time") }}
+          {{ doc("jira_deel_sla__sla_stop_time") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_sla___fivetran_synced") }}
+          {{ doc("jira_deel_sla___fivetran_synced") }}

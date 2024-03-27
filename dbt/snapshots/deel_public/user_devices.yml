@@ -4,7 +4,7 @@ snapshots:
   - name: deel_public__user_devices_snapshot
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
 
       DEV Owner: Felipe Secato, Platform Engineering
@@ -20,7 +20,6 @@ snapshots:
           - unique:
               where: "dbt_valid_to is null"
           - not_null
-
 
       - name: country
         description: |

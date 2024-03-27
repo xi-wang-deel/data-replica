@@ -2,13 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__payroll_event_versions
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Table description: This staging model captured all versions of each payroll cycle and their status
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
 
+      Table description: This staging model captured all versions of each payroll cycle and their status
 
     columns:
       - name: unique_key
@@ -21,7 +20,6 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("stg_deel_employment__payroll_event_versions__payroll_event_id") }}
-      
 
       - name: approved_by
         description: |

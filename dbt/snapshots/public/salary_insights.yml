@@ -2,8 +2,8 @@ version: 2
 
 snapshots:
   - name: salary_insights_snapshot
-    description:  Salary Insights snapshot
-              
+    description: Salary Insights snapshot
+
     columns:
       - name: salary_insight_id
         description: Technical ID

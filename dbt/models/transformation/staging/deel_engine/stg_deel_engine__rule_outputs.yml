@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_engine__rule_outputs
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Staging model for the database with the deel engine rule outputs
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Staging model for the database with the deel engine rule outputs
 
     columns:
       - name: definition_id

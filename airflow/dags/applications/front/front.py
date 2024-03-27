@@ -23,7 +23,7 @@ default_args = {
         "wait_time_seconds": 30,
         "max_api_retry": 5,
     },
-    "max_active_tasks": 1,
+    "concurrency": 1,
 }
 
 columns_dict = {
@@ -146,7 +146,7 @@ dag = DAG(
     tags=["front", "api", "dbt"],
     default_args=default_args,
     max_active_runs=1,
-    max_active_tasks=1,
+    concurrency=1,
     description="Fetch Front data and create data models",
     catchup=False,
 )

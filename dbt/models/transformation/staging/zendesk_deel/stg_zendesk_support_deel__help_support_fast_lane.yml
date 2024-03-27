@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__help_support_fast_lane
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
@@ -14,7 +13,6 @@ models:
       Fivretran documentation link: https://docs.google.com/spreadsheets/d/1E-ENuW3BGnb6GDamPJyXvJP1jGA1XBNDmVaFYDdOlSU/edit#gid=1494063400
 
     columns:
-
       - name: id_row
         description: |
           {{ doc("gsheet_deel_help_support_fast_lane__id_row") }}

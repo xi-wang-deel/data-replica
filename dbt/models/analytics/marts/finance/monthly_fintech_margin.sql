@@ -22,8 +22,74 @@ with payout as (
         false as is_not_paid_revenue
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where not is_deel_card
+    where
+        not is_deel_card
+        and tms_provider_name != 'coinbase'
     group by 1, 2
+),
+
+coinbase_withdrawal_amounts as (
+    select
+        date_trunc('month', withdrawal_paid_at) as month,
+        tms_provider_name as provider,
+        round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
+        round(sum(fintech_revenue_usd), 2) as revenue_usd,
+        round(sum(payout_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct transaction_id) as count_transactions,
+        sum(iff(cashout_currency != 'USDC', initial_withdrawal_amount_usd, 0)) as sum_final_withdrawal_amount_usd
+    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    where
+        not is_deel_card
+        and tms_provider_name = 'coinbase'
+    group by 1, 2
+),
+
+coinbase_costs as (
+    select
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        10000 * 0.006 as fee_10000,
+        fee_10000 + (50000 - 10000) * 0.004 as fee_50000,
+        fee_50000 + (100000 - 50000) * 0.0025 as fee_100000,
+        fee_100000 + (1000000 - 100000) * 0.0020 as fee_1000000,
+        fee_1000000 + (15000000 - 1000000) * 0.0018 as fee_15000000,
+        fee_15000000 + (75000000 - 15000000) * 0.0016 as fee_75000000,
+        fee_75000000 + (250000000 - 75000000) * 0.0012 as fee_250000000,
+        fee_250000000 + (4000000000 - 250000000) * 0.0008 as fee_400000000,
+        case
+            when sum_final_withdrawal_amount_usd <= 10000 then sum_final_withdrawal_amount_usd * 0.006
+            when sum_final_withdrawal_amount_usd <= 50000 then fee_10000 + (sum_final_withdrawal_amount_usd - 10000) * 0.004
+            when sum_final_withdrawal_amount_usd <= 100000 then fee_50000 + (sum_final_withdrawal_amount_usd - 50000) * 0.0025
+            when sum_final_withdrawal_amount_usd <= 1000000 then fee_100000 + (sum_final_withdrawal_amount_usd - 100000) * 0.0020
+            when sum_final_withdrawal_amount_usd <= 15000000 then fee_1000000 + (sum_final_withdrawal_amount_usd - 1000000) * 0.0018
+            when sum_final_withdrawal_amount_usd <= 75000000 then fee_15000000 + (sum_final_withdrawal_amount_usd - 15000000) * 0.0016
+            when sum_final_withdrawal_amount_usd <= 250000000 then fee_75000000 + (sum_final_withdrawal_amount_usd - 75000000) * 0.0012
+            when sum_final_withdrawal_amount_usd <= 400000000 then fee_250000000 + (sum_final_withdrawal_amount_usd - 250000000) * 0.0008
+            else fee_400000000 + (sum_final_withdrawal_amount_usd - 400000000) * 0.0005
+        end as fee
+    from coinbase_withdrawal_amounts
+),
+
+payout_coinbase as (
+    select
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        round(fee, 2) as cost_usd,
+        round(coalesce(revenue_usd, 0) - coalesce(fee, 0), 2) as margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        false as is_not_paid_revenue
+
+    from coinbase_costs
 ),
 
 payout_cards as (
@@ -140,6 +206,24 @@ unioned as (
 
     union all
 
+    select
+        'payout_margin' as type,
+        'contractor_withdrawals_margin' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from payout_coinbase
+    where month is not null
+
+    union all
     select
         'payout_margin' as type,
         'cards_margin' as sub_type,

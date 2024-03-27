@@ -1,12 +1,12 @@
 version: 2
 
 snapshots:
-    - name: background_checks_snapshot
-      description: Background checks enables companies to request a soft background check on new or existing contractors or employees.
+  - name: background_checks_snapshot
+    description: Background checks enables companies to request a soft background check on new or existing contractors or employees.
 
-      columns:
-        - name: background_check_id
-          description: Natural ID
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
+    columns:
+      - name: background_check_id
+        description: Natural ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

@@ -1,48 +1,47 @@
 version: 2
 
 models:
-    - name: paid_channels_targets
-      description: |
-        Data Owner: Ramazan Basaran, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-  
-        Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
-        https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?pli=1#gid=0
+  - name: paid_channels_targets
+    description: |
+      Data Owner: Ramazan Basaran, Revenue & Growth
 
-      columns:
+      Slack Channel ID: C04SEHYPA85
 
-        - name: channel_month_id
-          description: |
-            {{ doc("marketing_deel_paid_channels_targets__channel_month_id") }}
-          tests:
-            - unique
-            - not_null
+      Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
+      https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?pli=1#gid=0
 
-        - name: target_month
-          description: |
-            {{ doc("google_sheets_deel_paid_channels_targets__target_month") }}
+    columns:
+      - name: channel_month_id
+        description: |
+          {{ doc("marketing_deel_paid_channels_targets__channel_month_id") }}
+        tests:
+          - unique
+          - not_null
 
-        - name: region_tier
-          description: |
-            {{ doc("google_sheets_deel_paid_channels_targets__region_tier") }}
+      - name: target_month
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__target_month") }}
 
-        - name: channel
-          description: |
-            {{ doc("google_sheets_deel_paid_channels_targets__channel") }}
+      - name: region_tier
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__region_tier") }}
 
-        - name: spend_budget
-          description: |
-            {{ doc("google_sheets_deel_paid_channels_targets__spend_budget") }}
+      - name: channel
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__channel") }}
 
-        - name: demo_occurred_target
-          description: |
-            {{ doc("google_sheets_deel_paid_channels_targets__demo_occurred_target") }}
+      - name: spend_budget
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__spend_budget") }}
 
-        - name: download_target
-          description: |
-            {{ doc("google_sheets_deel_paid_channels_targets__download_target") }}
+      - name: demo_occurred_target
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__demo_occurred_target") }}
 
-        - name: sqo_target
-          description: |
-            {{ doc("google_sheets_deel_paid_channels_targets__sqo_target") }}
+      - name: download_target
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__download_target") }}
+
+      - name: sqo_target
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__sqo_target") }}

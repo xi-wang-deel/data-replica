@@ -4,7 +4,7 @@ models:
   - name: int_salesforce_legalpad_submissions
     description: |
       Owner: Elijah Evans
-      
+
       Base view for transformed submission data flowing from Salesforce
 
     columns:

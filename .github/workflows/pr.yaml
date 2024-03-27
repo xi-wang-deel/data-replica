@@ -24,6 +24,7 @@ jobs:
       - uses: actions/setup-python@v4
         with:
           python-version: 3.8
+
       - name: Install aws-cli
         id: install-aws-cli
         uses: unfor19/install-aws-cli-action@v1
@@ -35,7 +36,7 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::221581667315:role/github-action-data
           aws-region: eu-west-1
-          mask-aws-account-id: 'false'
+          mask-aws-account-id: "false"
 
       - name: get-secrets
         uses: aws-actions/aws-secretsmanager-get-secrets@v1
@@ -58,10 +59,10 @@ jobs:
         id: changed-files
         uses: tj-actions/changed-files@v40
 
-      - name: Get changed sql files 
+      - name: Get changed sql files
         id: changed-sql-files
         uses: tj-actions/changed-files@v40
-        with: 
+        with:
           files: |
             **.sql
 
@@ -104,7 +105,7 @@ jobs:
         uses: mikefarah/yq@master
         with:
           cmd: |
-            yq eval '.snowflake.outputs.transformation.threads = 8' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
@@ -114,7 +115,7 @@ jobs:
             yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml            
             yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
 
       - name: dbt prep
@@ -141,7 +142,7 @@ jobs:
       - name: python lint
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-        run: |               
+        run: |
           bash orchestration/python_lint/python_lint.sh
 
       - name: get commit message
@@ -181,12 +182,12 @@ jobs:
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
           if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            mkdir $DBT_PROFILES_DIR/prod_manifest
             echo "Starting DBT test..."
             python3 orchestration/dbt_test/model_test.py
           else
             echo "No dbt files changed. Exiting..."
           fi
-          
 
       - name: get-targets
         working-directory: ${{ github.workspace }}/dbt
@@ -194,13 +195,13 @@ jobs:
           CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
         run: |
           result_array=()
-      
+
           phrases_and_keywords=(
               "/dim_contracts.sql:contract"
               "/fact_revenues.sql:revenue"
               "/attribution.sql:marketing"
           )
-      
+
           for file in ${CHANGED_FILES[@]}; do
               for phrase_keyword_pair in "${phrases_and_keywords[@]}"; do
                   IFS=':' read -r phrase keyword <<< "$phrase_keyword_pair"
@@ -209,7 +210,7 @@ jobs:
                   fi
               done
           done        
-      
+
           echo "targets=${result_array[@]}" >> $GITHUB_ENV
           echo ${result_array[@]}
 
@@ -220,7 +221,7 @@ jobs:
           GITHUB_PULL_REQUEST: ${{ github.event.number }}
           CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
           TARGETS: ${{ env.targets }}
-        run: |      
+        run: |
           echo "Result Array: ${TARGETS}"                    
 
           for target in ${TARGETS[@]}; do          

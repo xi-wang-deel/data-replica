@@ -4,7 +4,6 @@ snapshots:
   - name: eor_off_cycles_snapshot
     description: EOR off cycles snapshot
 
-            
     columns:
       - name: eor_off_cycle_id
         description: Technical ID

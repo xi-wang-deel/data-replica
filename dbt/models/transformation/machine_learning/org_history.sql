@@ -783,7 +783,7 @@ tickets_with_fastlane as (
             on t.internal_request_original_ticket_id = st.ticket_id
     where
         t.status != 'deleted'
-        and t.is_fastlane_approved = 1
+        and t.is_fastlane_approved = true
         and st.ticket_id is not null
 ),
 

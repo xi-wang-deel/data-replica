@@ -5,7 +5,7 @@ models:
     description: |
       Data Owner: Petter Premberg
 
-      Staging model for Hubspot email events (sends, opens, bounces etc); one row per email event. 
+      Staging model for Hubspot email events (sends, opens, bounces etc); one row per email event.
 
     columns:
       - name: email_event_id

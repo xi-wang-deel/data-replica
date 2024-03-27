@@ -4,13 +4,12 @@ models:
   - name: int_contract_addon_activation_dates
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: TBD
-      
+
       This model is a log of activation dates of contract addons.
-    
 
     columns:
       - name: organization_id
@@ -98,7 +97,7 @@ models:
           {{ doc("stg_deel_public__profile__domain_type") }}
         tests:
           - accepted_values:
-              values: [ 'private_domain', 'professional_domain' ]
+              values: ["private_domain", "professional_domain"]
 
       - name: name
         description: |
@@ -201,14 +200,14 @@ models:
           {{ doc("int_profile__team_status") }}
         tests:
           - accepted_values:
-              values: [ 'team_member', 'no_team', 'team_owner' ]
+              values: ["team_member", "no_team", "team_owner"]
 
       - name: org_status
         description: |
           {{ doc("int_profile__org_status") }}
         tests:
           - accepted_values:
-              values: [ 'org_member', 'org_owner', 'no_org' ]
+              values: ["org_member", "org_owner", "no_org"]
 
       - name: onboarding_status
         description: |
@@ -260,7 +259,7 @@ models:
 
       - name: is_global_payroll_enabled
         description: |
-          {{ doc("base_organization__is_global_payroll_enabled") }}   
+          {{ doc("base_organization__is_global_payroll_enabled") }}
 
       - name: total_advances
         description: |
@@ -271,7 +270,7 @@ models:
           {{ doc("int_profile__advance_user_type") }}
         tests:
           - accepted_values:
-              values: [ 'no advances', 'repeat', 'one-time' ]
+              values: ["no advances", "repeat", "one-time"]
 
       - name: preferred_withdrawal_method
         description: |
@@ -290,7 +289,7 @@ models:
           {{ doc("int_profile__user_source_type") }}
         tests:
           - accepted_values:
-              values: [ 'referral', 'firstbase' ]
+              values: ["referral", "firstbase"]
 
       - name: is_eligible_for_advance
         description: |
@@ -377,7 +376,7 @@ models:
           {{ doc("stg_deel_public__profile__domain_type") }}
         tests:
           - accepted_values:
-              values: [ 'private_domain', 'professional_domain' ]
+              values: ["private_domain", "professional_domain"]
 
       - name: name
         description: |
@@ -480,14 +479,14 @@ models:
           {{ doc("int_profile__team_status") }}
         tests:
           - accepted_values:
-              values: [ 'team_member', 'no_team', 'team_owner' ]
+              values: ["team_member", "no_team", "team_owner"]
 
       - name: org_status
         description: |
           {{ doc("int_profile__org_status") }}
         tests:
           - accepted_values:
-              values: [ 'org_member', 'org_owner', 'no_org' ]
+              values: ["org_member", "org_owner", "no_org"]
 
       - name: onboarding_status
         description: |
@@ -539,7 +538,7 @@ models:
 
       - name: is_global_payroll_enabled
         description: |
-          {{ doc("base_organization__is_global_payroll_enabled") }}   
+          {{ doc("base_organization__is_global_payroll_enabled") }}
 
       - name: total_advances
         description: |
@@ -550,7 +549,7 @@ models:
           {{ doc("int_profile__advance_user_type") }}
         tests:
           - accepted_values:
-              values: [ 'no advances', 'repeat', 'one-time' ]
+              values: ["no advances", "repeat", "one-time"]
 
       - name: preferred_withdrawal_method
         description: |
@@ -569,7 +568,7 @@ models:
           {{ doc("int_profile__user_source_type") }}
         tests:
           - accepted_values:
-              values: [ 'referral', 'firstbase' ]
+              values: ["referral", "firstbase"]
 
       - name: is_eligible_for_advance
         description: |
@@ -594,7 +593,6 @@ models:
       - name: onboarding_status
         description: |
           {{ doc("int_profile__onboarding_status") }}
-
 
   - name: int_team_profiles
     description: |

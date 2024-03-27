@@ -4,7 +4,7 @@ snapshots:
   - name: export__gainsight_profiles_snapshot
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       Model Description: This model is for transforming profile level data into a single record per Profile and organization combination. This data is then modeled into an outbound integration, and ingested into Gainsight. 
 
       This model will attribute key dimensions to the Profile object, as well as bringing in product data specific to the Profile, or Profile and Organization combination.
@@ -12,7 +12,7 @@ snapshots:
       Note, this model invalidates hard deletes, meaning events captured at a moment in time will be marked deleted after they no longer can be created.
     columns:
       - name: profile_key
-        description: ''
+        description: ""
         tests:
           - unique:
               where: "dbt_valid_to is null"

@@ -2,7 +2,7 @@ version: 2
 
 snapshots:
   - name: cdd2_screenings_snapshot
-    description:  cdd2screenings snapshot
+    description: cdd2screenings snapshot
 
     columns:
       - name: screening_id

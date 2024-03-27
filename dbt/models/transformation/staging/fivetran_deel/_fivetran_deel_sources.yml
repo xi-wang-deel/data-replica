@@ -14,7 +14,6 @@ sources:
       - name: resource_membership
       - name: usage_cost
 
-
   - name: fivetran_log_fivetran_platform
     database: RAW
     tables:

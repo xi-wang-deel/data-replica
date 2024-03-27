@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_machine_learning_analytics_deel__zd_sentiment
     description: |
       Owner: Julien Denes
@@ -9,7 +8,6 @@ models:
       This model is for storing tickets sentiment inferred by a Python ML model by AI/ML team.
 
     columns:
-
       - name: ticket_id
         description: |
           {{ doc("machine_learning_analytics_deel__ticket_id") }}

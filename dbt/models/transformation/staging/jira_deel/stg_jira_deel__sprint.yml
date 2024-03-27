@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__sprint
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -15,40 +14,40 @@ models:
     columns:
       - name: sprint_id
         description: |
-            {{ doc("jira_deel_sprint__sprint_id") }}
+          {{ doc("jira_deel_sprint__sprint_id") }}
 
       - name: name
         description: |
-            {{ doc("jira_deel_sprint__name") }}
+          {{ doc("jira_deel_sprint__name") }}
 
       - name: start_date
         description: |
-            {{ doc("jira_deel_sprint__start_date") }}
+          {{ doc("jira_deel_sprint__start_date") }}
 
       - name: end_date
         description: |
-            {{ doc("jira_deel_sprint__end_date") }}
+          {{ doc("jira_deel_sprint__end_date") }}
 
       - name: complete_date
         description: |
-            {{ doc("jira_deel_sprint__complete_date") }}
+          {{ doc("jira_deel_sprint__complete_date") }}
 
       - name: board_id")
         description: |
-            {{ doc("jira_deel_sprint__board_id") }}
+          {{ doc("jira_deel_sprint__board_id") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_sprint___fivetran_synced") }}
+          {{ doc("jira_deel_sprint___fivetran_synced") }}
 
       - name: goal
         description: |
-            {{ doc("jira_deel_sprint__goal") }}
+          {{ doc("jira_deel_sprint__goal") }}
 
       - name: _fivetran_deleted
         description: |
-            {{ doc("jira_deel_sprint___fivetran_deleted") }}
+          {{ doc("jira_deel_sprint___fivetran_deleted") }}
 
       - name: state
         description: |
-            {{ doc("jira_deel_sprint__state") }}
+          {{ doc("jira_deel_sprint__state") }}

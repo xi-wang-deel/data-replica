@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: int_eor_deposit_liabilities
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: Otavio Bonder, EOR Active Contracts & Terminations
-        
-        Captures both deposits and refunds for EOR
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: Otavio Bonder, EOR Active Contracts & Terminations
+
+      Captures both deposits and refunds for EOR
 
     columns:
       - name: invoice_id
@@ -79,12 +79,12 @@ models:
           {{ doc("int_eor_deposit_liabilities__deposit_type") }}
 
   - name: int_gp_deposit_liabilities
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: Sefi Litmanovich, Global Payroll EMEA 
-        
-        Captures both deposits and refunds for global payroll
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: Sefi Litmanovich, Global Payroll EMEA 
+
+      Captures both deposits and refunds for global payroll
 
     columns:
       - name: contract_id
@@ -148,17 +148,17 @@ models:
           {{ doc("int_gp_deposit_liabilities__deposit_type") }}
 
   - name: int_shield_deposit_liabilities
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: Hansel Abraham Mendoza Garcia, Shield
-        
-        Captures both deposits and refunds for shield
-      
-        The logic largely consists of:
-          - connecting Shield MSA invoices with shielded contractor contract deposit invoices via MSA invoice hourly report data
-          - filtering based on combinations of the MSA and deposit invoice status (for manual refunds) and information we might have in 
-            the `public.shield_deposit_refunds` table (e.g. refunded on or off platform)
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: Hansel Abraham Mendoza Garcia, Shield
+
+      Captures both deposits and refunds for shield
+
+      The logic largely consists of:
+        - connecting Shield MSA invoices with shielded contractor contract deposit invoices via MSA invoice hourly report data
+        - filtering based on combinations of the MSA and deposit invoice status (for manual refunds) and information we might have in 
+          the `public.shield_deposit_refunds` table (e.g. refunded on or off platform)
 
     columns:
       - name: contract_id

@@ -613,6 +613,14 @@ explore: eor_contracts_expected_to_start_aggregated {
 explore: eor_quote_validation_logs {
   from: eor_quote_validation_logs
   label: "EOR Quote Validation logs"
+
+  join: eor_quote_validation_logs_cte {
+    view_label: "Eor Quote Validation Logs"
+    from: eor_quote_validation_logs_cte
+    type: left_outer
+    sql_on: ${eor_quote_validation_logs.concat} = ${eor_quote_validation_logs_cte.concat} ;;
+    relationship: one_to_one
+  }
 }
 
 explore: eor_incorrect_quote_validation_reports {

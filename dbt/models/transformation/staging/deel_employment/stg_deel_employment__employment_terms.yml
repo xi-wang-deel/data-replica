@@ -12,7 +12,7 @@ models:
 
     columns:
       - name: employment_terms_id
-        description: 'Unique key for each row'
+        description: "Unique key for each row"
         tests:
           - unique
           - not_null

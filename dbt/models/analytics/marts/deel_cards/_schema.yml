@@ -4,7 +4,7 @@ models:
   - name: deel_card_deliveries
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Deel Cards
@@ -67,11 +67,10 @@ models:
         description: |
           {{ doc("stg_deel_cards__deliveries__deleted_at") }}
 
-
   - name: deel_card_replacement_cards
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Deel Cards
@@ -114,15 +113,14 @@ models:
         description: |
           {{ doc("stg_deel_cards__replacement_cards__deleted_at") }}
 
-
   - name: dim_card
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Deel Cards
-      
+
       Deel Cards.
 
     columns:
@@ -169,13 +167,12 @@ models:
         description: |
           {{ doc("stg_deel_cards__cards__created_at") }}
 
-
   - name: dim_card_addresses
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
 
       Deel Card addresses
@@ -212,13 +209,12 @@ models:
         description: |
           {{ doc("stg_deel_cards__addresses__state") }}
 
-
   - name: dim_card_user
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
 
       Deel Card users
@@ -299,13 +295,12 @@ models:
         description: |
           {{ doc("stg_deel_cards__users__updated_at") }}
 
-
   - name: fact_cards
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
 
       Table which stores all Deel card transactions.
@@ -410,17 +405,16 @@ models:
         description: |
           {{ doc("stg_deel_cards__transactions__transaction_at") }}
 
-
   - name: fact_cards_balances
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
-      
+
       Running total of all card balances.
-      
+
       As of November 21, 2023:
       The data in this table is not reliable. The logic in the platform for this table is years old.
       ENGINEERING RECOMMENDS TO NOT BUILD ANYTHING MEANINGFUL ON TOP OF THIS DATA.
@@ -449,15 +443,14 @@ models:
         description: |
           {{ doc("stg_deel_cards__balances__created_at") }}
 
-
   - name: fact_cards_rfis
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
-      
+
       Table storing Deel Card Request for Informations (RFIs) which are required by payment providers on some transactions.
 
     columns:
@@ -508,15 +501,14 @@ models:
         description: |
           {{ doc("stg_deel_cards__request_for_informations__updated_at") }}
 
-
   - name: monthly_cards_costs
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
-      
+
       Table storing monthly card costs, as they are invoiced to Deel we can pull them from the invoice table.
       The grain of this table is 1 row per month per contractor id
 

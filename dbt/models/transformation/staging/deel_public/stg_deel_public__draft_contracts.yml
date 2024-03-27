@@ -4,9 +4,9 @@ models:
   - name: stg_deel_public__draft_contracts
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Herman Havrysh (Contracts Team)
 
       Staging model for deel_public.draft_contracts.

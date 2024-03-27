@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: rpt_payslip_quality
-    description:  |
-        Data Owner: First Last, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This table provides payslip-level quality metrics, with each row representing a single payslip. 
+    description: |
+      Data Owner: First Last, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This table provides payslip-level quality metrics, with each row representing a single payslip.
 
     columns:
       - name: payslip_id

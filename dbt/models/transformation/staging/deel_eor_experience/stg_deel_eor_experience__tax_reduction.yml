@@ -92,4 +92,3 @@ models:
       - name: employee_status
         description: |
           {{ doc("stg_deel_eor_experience_tax_reduction__employee_status") }}
-

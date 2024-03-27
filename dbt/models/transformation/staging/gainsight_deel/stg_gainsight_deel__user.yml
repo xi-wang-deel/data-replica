@@ -4,9 +4,9 @@ models:
   - name: stg_gainsight_deel__user
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the gainsight_customer_success.user source.
 
     columns:

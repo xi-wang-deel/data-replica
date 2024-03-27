@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__message
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A message is a resource which can be either received or sent via an inbox. Messages are grouped by conversations. A message can be either inbound (received) or outbound (sent). You can know if a message has been received or sent thanks to the boolean is_inbound. 
       Front documentation link: https://dev.frontapp.com/reference/messages
 
     columns:
-
       - name: message_id
         description: |
           {{ doc("stg_front_deel_message__message_id") }}
@@ -52,4 +50,3 @@ models:
       - name: fivetran_synced
         description: |
           {{ doc("stg_front_deel_inbox__fivetran_synced") }}
-

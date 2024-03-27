@@ -4,13 +4,13 @@ models:
   - name: stg_deel_public__fee_balance_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
 
       Staging model for public.fee_balance_transactions source.
-      
+
       This table stores each transaction of related with the fee balance of a client. 
       The transaction should be related with an invoice and to calculate the balance of the client we should sum all the transactions of the client. 
       These transactions will be used with prepaid billing feature.

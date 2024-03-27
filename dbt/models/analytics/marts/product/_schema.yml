@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: fact_user_activity
-    description:  |
+    description: |
       Data Owner: Elijah Evans, Platform Data Team
 
       Slack Channel ID: C053J8H89K2
@@ -21,7 +21,7 @@ models:
   - name: webhooks
     description: |
       Data Owner: Kadir Senkaya, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
@@ -87,11 +87,11 @@ models:
   - name: data_access_tokens_compliance
     description: |
       Data Owner: Kadir Senkaya, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
-      
+
       This model is for storing information about access tokens compliance.
 
     columns:
@@ -133,11 +133,11 @@ models:
   - name: data_clients_compliance
     description: |
       Data Owner: Kadir Senkaya, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
-      
+
       This model is for storing information about clients compliance.
 
     columns:
@@ -173,12 +173,12 @@ models:
           {{ doc("deel_oauth2__data_clients_compliance__updated_at") }}
 
   - name: dim_organization_document_status
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description 
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
 
     columns:
       - name: dim_organization_document_status_id
@@ -337,7 +337,7 @@ models:
           {{ doc("dim_organization_document_status__legal_entity_document_submission_created_at") }}
 
   - name: dim_profile_document_submissions
-    description:  |
+    description: |
       Data Owner: Orest Tokovenko, Platform & HR
 
       Slack Channel ID: C05B5SLE8CX

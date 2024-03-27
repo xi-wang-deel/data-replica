@@ -4,16 +4,16 @@ models:
   - name: stg_deel_public__saas_fees
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: Platform Engineering   
 
       Staging file containing source data from deel_public.saasfees
 
     columns:
       - name: saasfees_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

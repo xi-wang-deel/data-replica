@@ -1,21 +1,19 @@
 version: 2
 
 models:
-
   - name: int_slack_deel__onboarding_fast_lane_requests
     description: |
       Data Owner: Javier Gamboa, Ops Data
-      
+
       Slack Channel ID: C03EHCA0GM6
-      
+
       OPS Owner: Jaafar Al Tell (jaafar.altell@deel.com)
-      
+
       Dev Owner: Piotr Goral (piotr.goral@deel.com)
 
       Table with all messages sent to Onboarding fast lane slack channel, daily used by operations to manage tasks that require fast action.
 
     columns:
-
       - name: channel_message_id
         description: |
           {{ doc("stg_slack_deel__channel_messages__channel_message_id") }}
@@ -27,27 +25,27 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_slack_deel__channel_messages__updated_at") }}
-          
+
       - name: customer_name
         description: |
           {{ doc("int_slack_deel__onboarding_fast_lane_requests__customer_name") }}
-          
+
       - name: corresponding_business_unit
         description: |
           {{ doc("int_slack_deel__onboarding_fast_lane_requests__corresponding_business_unit") }}
-          
+
       - name: type
         description: |
           {{ doc("int_slack_deel__onboarding_fast_lane_requests__type") }}
-          
+
       - name: what_problem_are_you_experiencing
         description: |
           {{ doc("int_slack_deel__onboarding_fast_lane__what_problem_are_you_experiencing") }}
-          
+
       - name: link
         description: |
           {{ doc("int_slack_deel__onboarding_fast_lane__link") }}
-          
+
       - name: emoji_reactions
         description: |
           {{ doc("int_slack_deel__onboarding_fast_lane__emoji_reactions") }}

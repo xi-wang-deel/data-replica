@@ -8,12 +8,13 @@ macros:
         description: "Any date or timestamp"
 
   - name: datediff_hours_excluding_weekends
-    description: "A macro returns duration in hours between two dates or timestamps (start and end), ignoring weekends. There are couple of scenarios we need to take into consideration:
-            1) Start and end are in the same week, Monday - Friday
-            2) Start is during weekend, end is Monday - Friday
-            3) Start is Monday - Friday, end is during weekend
-            4) Start and end are during the same weekend (result will be 0)
-            5) Start and end are during different weekends"
+    description:
+      "A macro returns duration in hours between two dates or timestamps (start and end), ignoring weekends. There are couple of scenarios we need to take into consideration:
+      1) Start and end are in the same week, Monday - Friday
+      2) Start is during weekend, end is Monday - Friday
+      3) Start is Monday - Friday, end is during weekend
+      4) Start and end are during the same weekend (result will be 0)
+      5) Start and end are during different weekends"
     arguments:
       - name: start_date
         description: "Any start date or timestamp from which we want to calculate duration."

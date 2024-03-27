@@ -4445,6 +4445,10 @@ Determines whether this organization have enabled access to insights (deel IQ)
 Whether the organization has early invoices enabled for its EOR employees
 {% enddocs %}
 
+{% docs deel_public_organization__is_early_invoice_in_contract_currency %}
+Organization-level flag. If true, early invoices will be created in contract currency
+{% enddocs %}
+
 {% docs deel_public_organization__count_eor_overdue_invoices %}
 Total number of overdue invoices for EOR contracts
 {% enddocs %}
@@ -8285,4 +8289,96 @@ Variance reason's created at timestamp
 
 {% docs stg_deel_public__g2n_report_items_variance_reasons__updated_at %}
 Variance reason's updated at timestamp
+{% enddocs %}
+
+# stg_deel_public__g2n_report_items_variances
+
+{% docs stg_deel_public__g2n_report_items_variances__contract_id %}
+Contract ID of the g2n report items variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__g2n_report_item_id %}
+G2n report item id of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__g2n_report_item_variance_id %}
+The ID of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__last_g2n_report_item_id %}
+Last g2n report item id
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__payroll_event_id %}
+Payroll event id
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__payroll_report_column_id %}
+Payroll report column id
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__category %}
+Category of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__difference %}
+The amount difference of value vs last value
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__label %}
+Label of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__last_value %}
+The last value of the g2n report item
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__percentual_difference %}
+The difference amount devided by last value
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__status %}
+The status of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__subcategory %}
+Subcategory of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__value %}
+Original value of the g2n report item
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__created_at %}
+Variance created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__updated_at %}
+Variance updated at timestamp
+{% enddocs %}
+
+# stg_deel_public__g2n_report_items_variance_explanations
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__reason_id %}
+The reason id of the variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__g2n_item_variance_explanation_id %}
+The id of the variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__variance_id %}
+The id of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__note %}
+The note of variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__created_at %}
+Variance explanation created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__updated_at %}
+Variance explanation updated at timestamp
 {% enddocs %}

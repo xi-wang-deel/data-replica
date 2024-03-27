@@ -8,7 +8,7 @@ models:
     columns:
       - name: month
         description: "Month to check, primary key"
-        tests: 
+        tests:
           - unique
           - not_null
 
@@ -212,7 +212,7 @@ models:
       This model is responsible for concentrating the activation/deactivation of revenue contributors
     columns:
       - name: revenue_activation_key
-        description: | 
+        description: |
           {{ doc("fact_activation_revenue_contributors__revenue_activation_key") }}
         tests:
           - unique

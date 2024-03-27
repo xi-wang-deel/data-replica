@@ -279,6 +279,8 @@ sources:
       - name: gp_contract_data_changes
       - name: gp_contract_data_change_items
       - name: fee_balance_transactions
+      - name: g2n_report_items_variances
+      - name: g2n_report_items_variance_explanations
 
 
 

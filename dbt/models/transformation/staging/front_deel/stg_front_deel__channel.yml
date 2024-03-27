@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__channel
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A channel is a resource which can send and receive messages.
       Front documentation link: https://dev.frontapp.com/reference/channels
 
     columns:
-
       - name: channel_id
         description: |
           {{ doc("stg_front_deel_channel__channel_id") }}
@@ -44,4 +42,3 @@ models:
       - name: channel_settings
         description: |
           {{ doc("stg_front_deel_channel__channel_settings") }}
-

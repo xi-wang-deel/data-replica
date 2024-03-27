@@ -4,11 +4,11 @@ models:
   - name: stg_deel_payments__method
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
-      
+
       Table for storing the actual money movement out of deel - given country, currency and the chosen method.
 
     columns:
@@ -65,19 +65,19 @@ models:
 
       - name: address_line_2
         description: |
-          {{ doc("stg_deel_payments_method__address_line_2") }}  
+          {{ doc("stg_deel_payments_method__address_line_2") }}
 
       - name: city
         description: |
-          {{ doc("stg_deel_payments_method__city") }} 
+          {{ doc("stg_deel_payments_method__city") }}
 
       - name: postal_code
         description: |
-          {{ doc("stg_deel_payments_method__postal_code") }}         
+          {{ doc("stg_deel_payments_method__postal_code") }}
 
       - name: province_state
         description: |
-          {{ doc("stg_deel_payments_method__province_state") }}         
+          {{ doc("stg_deel_payments_method__province_state") }}
 
       - name: country_code
         description: |

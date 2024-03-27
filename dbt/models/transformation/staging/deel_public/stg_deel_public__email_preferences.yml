@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_public__email_preferences
-    description:  |
-        Data Owner: Javier Diez, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: Givi Chopikashvili
-        
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Givi Chopikashvili
 
     columns:
       - name: email_preferences_id

@@ -6096,6 +6096,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__first_redline_requested_at") }}
 
+      - name: is_early_invoice_in_contract_currency
+        description: |
+          {{ doc("deel_public_organization__is_early_invoice_in_contract_currency") }}
+
       - name: is_ai_validation_task_1_passed
         description: |
           {{ doc("eor_quote_validation_logs__is_ai_validation_task_1_passed") }}
@@ -6123,7 +6127,6 @@ models:
       - name: resubmitted_at
         description: |
           {{ doc("deel_public_eor_contracts__resubmitted_at") }}
-
 
 
 

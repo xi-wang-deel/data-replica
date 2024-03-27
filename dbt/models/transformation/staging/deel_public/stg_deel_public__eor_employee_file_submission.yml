@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__eor_employee_file_submission
     description: |
       Data Owner: Charlie Verrell 
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: 
@@ -36,11 +36,11 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public__eor_employee_file_submission__created_at") }} 
+          {{ doc("deel_public__eor_employee_file_submission__created_at") }}
 
       - name: document_type
         description: |
-          {{ doc("deel_public__eor_employee_file_submission__document_type") }} 
+          {{ doc("deel_public__eor_employee_file_submission__document_type") }}
 
       - name: filenames
         description: |
@@ -52,11 +52,11 @@ models:
 
       - name: rejection_reason
         description: |
-          {{ doc("deel_public__eor_employee_file_submission__rejection_reason") }} 
+          {{ doc("deel_public__eor_employee_file_submission__rejection_reason") }}
 
       - name: status
         description: |
-          {{ doc("deel_public__eor_employee_file_submission__status") }} 
+          {{ doc("deel_public__eor_employee_file_submission__status") }}
 
       - name: update_notes
         description: |

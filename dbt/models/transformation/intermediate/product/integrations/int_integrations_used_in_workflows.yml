@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: int_integrations_used_in_workflows
-    description:  |
-        Data Owner: Kadir Senkaya, Connectivity & Fintech
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: tba
-        
-        This table returns orgs that are using HR workflow actions as an integration (for Slack and Jira).
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: tba
+
+      This table returns orgs that are using HR workflow actions as an integration (for Slack and Jira).
 
     tests:
       - dbt_utils.unique_combination_of_columns:

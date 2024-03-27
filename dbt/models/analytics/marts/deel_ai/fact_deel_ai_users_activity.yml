@@ -41,4 +41,3 @@ models:
 
       - name: is_active_l30_days
         description: '{{ doc("fact_deel_ai_users_activity__is_active_l30_days") }}'
-

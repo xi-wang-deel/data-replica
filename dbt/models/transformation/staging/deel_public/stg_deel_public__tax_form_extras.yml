@@ -4,15 +4,15 @@ models:
   - name: stg_deel_public__tax_form_extras
     description: |
       Data Owner: Elijah Evans, Platform and Deel HR Team
-      
+
       Slack Channel ID: C05B5SLE8CX
-      
+
       DEV Owner: Idan Elgar, Platform Team
-      
+
       Stg file for the tax_form_extras table.
     columns:
       - name: tax_form_extras_id
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null

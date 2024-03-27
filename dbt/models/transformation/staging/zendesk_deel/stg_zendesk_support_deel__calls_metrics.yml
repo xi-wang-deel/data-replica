@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__calls_metrics
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk calls details. Light transformations are performed here to make the user data ready for further data modeling.
@@ -34,13 +33,13 @@ models:
           {{ doc("zendesk_support_deel_calls_metrics__direction") }}
 
       - name: completion_status
-        description: ''
+        description: ""
 
       - name: call_recording_consent
-        description: ''
+        description: ""
 
       - name: duration
-        description: ''
+        description: ""
 
       - name: wait_time
         description: |

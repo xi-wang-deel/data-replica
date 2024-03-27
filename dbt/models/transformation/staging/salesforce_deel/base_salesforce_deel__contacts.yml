@@ -1,168 +1,167 @@
 version: 2
 
 models:
+  - name: base_salesforce_deel__contacts
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: base_salesforce_deel__contacts
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Base table on top of stg_salesforce_deel__contacts, with the addition of frontier_score which comes from the 
-        Salesforce account the contact belongs to
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: contact_id
-          tests:
-            - unique
-            - not_null
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+      Base table on top of stg_salesforce_deel__contacts, with the addition of frontier_score which comes from the 
+      Salesforce account the contact belongs to
 
-        - name: account_id
-          description: | 
-            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+    columns:
+      - name: contact_id
+        tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
 
-        - name: hubspot_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
-        - name: owner_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__owner_id") }}
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}
 
-        - name: amplitude_session_id
-          description: |
-            {{ doc("stg_salesforce_deel_contacts__amplitude_session_id") }}
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__owner_id") }}
 
-        - name: amplitude_device_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__amplitude_device_id") }}
+      - name: amplitude_session_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__amplitude_session_id") }}
 
-        - name: heap_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__heap_id") }}
+      - name: amplitude_device_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__amplitude_device_id") }}
 
-        - name: name
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__name") }}
+      - name: heap_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__heap_id") }}
 
-        - name: email
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__email") }}
+      - name: name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__name") }}
 
-        - name: title
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__title") }}
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__email") }}
 
-        - name: country_name
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__country_name") }}
+      - name: title
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__title") }}
 
-        - name: phone
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__phone") }}
+      - name: country_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__country_name") }}
 
-        - name: status
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__status") }}
+      - name: phone
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__phone") }}
 
-        - name: lead_source_category
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
+      - name: status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__status") }}
 
-        - name: lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source") }}
+      - name: lead_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
 
-        - name: lead_source_details
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source_details") }}
+      - name: lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source") }}
 
-        - name: lead_source_assets
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source_assets") }}
+      - name: lead_source_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_details") }}
 
-        - name: organic_lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__organic_lead_source") }}
+      - name: lead_source_assets
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_assets") }}
 
-        - name: partner_lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
+      - name: organic_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__organic_lead_source") }}
 
-        - name: inbound_product_interest
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
 
-        - name: frontier_score
-          description: | 
-            {{ doc("base_salesforce_deel_contacts__frontier_score") }}
+      - name: inbound_product_interest
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
 
-        - name: sub_status
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__sub_status") }}
+      - name: frontier_score
+        description: |
+          {{ doc("base_salesforce_deel_contacts__frontier_score") }}
 
-        - name: status_details
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__status_details") }}
+      - name: sub_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sub_status") }}
 
-        - name: contact_company_size
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__contact_company_size") }}
+      - name: status_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__status_details") }}
 
-        - name: contact_company_size_segment
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__contact_company_size_segment") }}
+      - name: contact_company_size
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_company_size") }}
 
-        - name: num_scheduled_demos
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__num_scheduled_demos") }}
+      - name: contact_company_size_segment
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_company_size_segment") }}
 
-        - name: num_completed_demos
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__num_completed_demos") }}
+      - name: num_scheduled_demos
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__num_scheduled_demos") }}
 
-        - name: is_no_show
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__is_no_show") }}
+      - name: num_completed_demos
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__num_completed_demos") }}
 
-        - name: is_do_not_contact
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__is_do_not_contact") }}
+      - name: is_no_show
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__is_no_show") }}
 
-        - name: has_opted_out_of_email
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__has_opted_out_of_email") }}
+      - name: is_do_not_contact
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__is_do_not_contact") }}
 
-        - name: contact_created_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
+      - name: has_opted_out_of_email
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__has_opted_out_of_email") }}
 
-        - name: marketing_engaged_date
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__marketing_engaged_date") }}
+      - name: contact_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
 
-        - name: marketing_qualified_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
+      - name: marketing_engaged_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_engaged_date") }}
 
-        - name: sales_working_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__sales_working_at") }}
+      - name: marketing_qualified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
 
-        - name: first_demo_date
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__first_demo_date") }}
+      - name: sales_working_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_working_at") }}
 
-        - name: first_demo_occurred_date
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__first_demo_occurred_date") }}            
+      - name: first_demo_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_demo_date") }}
 
-        - name: nurtured_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__nurtured_at") }}
+      - name: first_demo_occurred_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_demo_occurred_date") }}
 
-        - name: frontier_score
-          description: | 
-            {{ doc("base_salesforce_deel_contacts__frontier_score") }}
+      - name: nurtured_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__nurtured_at") }}
+
+      - name: frontier_score
+        description: |
+          {{ doc("base_salesforce_deel_contacts__frontier_score") }}

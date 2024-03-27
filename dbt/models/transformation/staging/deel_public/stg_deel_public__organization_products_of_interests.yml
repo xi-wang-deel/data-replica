@@ -6,7 +6,7 @@ models:
       Data Owner: Orest Tokovenko, Platform & HR
       Slack Channel ID: C05B5SLE8CX
       Dev Owner: None
-    
+
       This model is for staging the records from the deel_public.organization_products_of_interests source
 
     columns:

@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__comment_mention
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       List the teammates mentioned in a comment.
       Front documentation link: https://dev.frontapp.com/reference/get_comments-comment-id-mentions
 
     columns:
-
       - name: comment_id
         description: |
           {{ doc("stg_front_deel_comment_mention__comment_id") }}
@@ -28,4 +26,3 @@ models:
       - name: fivetran_synced
         description: |
           {{ doc("stg_front_deel_comment_mention__fivetran_synced") }}
-

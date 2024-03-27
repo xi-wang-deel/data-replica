@@ -15,15 +15,15 @@ with call_to_action as (
 
 call_to_action_deletions as (
     select *
-    from {{ ref('stg_api__gainsight_cta_api_data') }}
+    from {{ source('api', 'gainsight_cta_api_data') }}
 ),
 
 final as (
     select cta.*
     from call_to_action as cta
         left join call_to_action_deletions as ctad
-            on cta.gsid = ctad.cta_id
-    where ctad.cta_id is null -- filter out deletes from API data
+            on cta.gsid = ctad.gsid
+    where ctad.gsid is null -- filter out deletes from API data
 )
 
 select *

@@ -9,5 +9,5 @@ snapshots:
         description: The primary key of the table
         tests:
           - unique:
-                where: "dbt_valid_to is null"
+              where: "dbt_valid_to is null"
           - not_null

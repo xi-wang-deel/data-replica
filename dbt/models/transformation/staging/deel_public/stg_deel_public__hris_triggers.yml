@@ -1,20 +1,19 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hris_triggers
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for staging our deel_public.hris_triggers data source 
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging our deel_public.hris_triggers data source
 
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-          - hris_triggers_id
-          - hris_workflow_id
+            - hris_triggers_id
+            - hris_workflow_id
 
     columns:
       - name: hris_triggers_id
@@ -46,4 +45,3 @@ models:
 
       - name: _fivetran_synced
         description: ""
-

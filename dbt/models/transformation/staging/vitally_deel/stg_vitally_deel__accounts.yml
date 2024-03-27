@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_vitally_deel__accounts
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the current data from the Vitally API table for Accounts.
 
     columns:
@@ -162,7 +161,7 @@ models:
 
       - name: is_onboarding_abandonment_addressable
         description: |
-          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}          
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}
 
       - name: trial_end_date
         description: |
@@ -245,4 +244,4 @@ models:
           {{ doc("stg_vitally_deel_accounts__segments") }}
 
       - name: is_current_date_weekday
-        description: 'Boolean field utilized for warn_if_timestamp_prior_to_value test. Will warn if no updates are seen in last # of hours. Only alerts on weekdays.'
+        description: "Boolean field utilized for warn_if_timestamp_prior_to_value test. Will warn if no updates are seen in last # of hours. Only alerts on weekdays."

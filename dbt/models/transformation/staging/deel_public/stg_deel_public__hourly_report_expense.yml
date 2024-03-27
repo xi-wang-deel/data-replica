@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hourly_report_expense
     description: |
       Data Owner: Yujun Liu, Embedded Payroll & Global Payroll
-      
+
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: 

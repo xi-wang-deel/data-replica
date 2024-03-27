@@ -12,7 +12,7 @@ seeds:
   - name: inc_versions_golden_deel_history
     config:
       enabled: true
-      persist_docs: {'relation': true, 'columns': true}
+      persist_docs: { "relation": true, "columns": true }
       column_types:
         version_id: varchar(25)
         description: varchar(16777216)
@@ -44,12 +44,12 @@ seeds:
           {{ doc("dbt_seed__inc_versions__version_date") }}
 
   - name: integration_categories
-    description:  |
-        Data Owner: Kadir Senkaya, Connectivity & Fintech
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
 
-        Slack Channel ID: C05BE04PLTF
+      Slack Channel ID: C05BE04PLTF
 
-        This seed maps integration names to integration categories.
+      This seed maps integration names to integration categories.
 
     columns:
       - name: integration_category
@@ -61,7 +61,7 @@ seeds:
   - name: bad_entities_data
     config:
       enabled: true
-      persist_docs: {'relation': true, 'columns': true}
+      persist_docs: { "relation": true, "columns": true }
       column_types:
         entity_id: varchar(25)
         reason: varchar(16777216)

@@ -39,71 +39,71 @@ models:
       - name: deel_public_eor_employee_post_onboardings__medical_check_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__medical_check_status") }}
-            
+
       - name: mandatory_trainings_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__mandatory_trainings_status") }}
-            
+
       - name: health_benefit_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__health_benefit_status") }}
-            
+
       - name: pension_benefit_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__pension_benefit_status") }}
-            
+
       - name: e_verify_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__e_verify_status") }}
-            
+
       - name: i9_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__i9_status") }}
-            
+
       - name: pit_registration_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__pit_registration_status") }}
-            
+
       - name: tax_ruling_30_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__tax_ruling_30_status") }}
-            
+
       - name: bank_details_check_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__bank_details_check_status") }}
-            
+
       - name: jd_translation__status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__jd_translation__status") }}
-            
+
       - name: ea_category_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__ea_category_status") }}
-            
+
       - name: mom_pep_notification_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__mom_pep_notification_status") }}
-            
+
       - name: t2_card_registration_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__t2_card_registration_status") }}
-            
+
       - name: cor_code_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__cor_code_status") }}
-            
+
       - name: visa_application_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__visa_application_status") }}
-            
+
       - name: education_level_and_title_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__education_level_and_title_status") }}
-            
+
       - name: service_book_enrollment_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__service_book_enrollment_status") }}
-            
+
       - name: edf_form_status
         description: |
           {{ doc("deel_public_eor_employee_post_onboardings__edf_form_status") }}

@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__contract_custom_fields
     description: |
       Data Owner: Elijah Evans, Platform Team
@@ -14,10 +13,10 @@ models:
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-          - contract_id
-          - custom_field_id
-          - old_custom_field_id
-          - deleted_at
+            - contract_id
+            - custom_field_id
+            - old_custom_field_id
+            - deleted_at
 
     columns:
       - name: contract_id

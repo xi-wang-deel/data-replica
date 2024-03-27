@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_hr__mass_edit_requests
     description: |
       Data Owner: Guillermo Garcia, Deel HR Data Team
-      
+
       DEV Owner: Gadi Maizler
       This model is for staging our deel_public.mass_edit_requests data source in PostgreSQL.
 

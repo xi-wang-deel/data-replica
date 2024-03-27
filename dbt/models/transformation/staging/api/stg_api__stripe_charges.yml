@@ -1,21 +1,20 @@
 version: 2
 
 models:
-
   - name: stg_api__stripe_charges
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
 
       Model Description:
       Staging model for api.stripe_charges_api_data source.
       This model is meant to augment stripe data in the psps schema. 
       More work needs to be on this model to map fields 1:1 with the psps schema charges model.
-      
-      Link to stripe API docs: https://stripe.com/docs/api/charges/object 
+
+      Link to stripe API docs: https://stripe.com/docs/api/charges/object
 
     columns:
       - name: stripe_charge_id

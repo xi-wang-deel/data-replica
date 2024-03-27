@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_playvox_deel__assignment_skipped
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from Playvox API request with specific workload assignments skipped.
 
     columns:
-
       - name: interaction_id
         description: |
           {{ doc("stg_playvox_deel_assignment_interactions__interaction_id") }}

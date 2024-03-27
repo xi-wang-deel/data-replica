@@ -4,8 +4,8 @@ models:
   - name: stg_legalpad_product__customeranswer
     description: |
       Owner: Elijah Evans
-      
-      Table storing individual answer records for individual questions on legalpad product questionnaires. 
+
+      Table storing individual answer records for individual questions on legalpad product questionnaires.
 
     columns:
       - name: answer_id

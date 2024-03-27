@@ -2,13 +2,13 @@ version: 2
 
 models:
   - name: stg_deel_payroll_control_center__tracking_task_actions
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Table descriptio: This table stores unique successful task action from Payroll Control Center.
-        When the PRM completed a task, it fired an confirmed action for the task completion event.
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Table descriptio: This table stores unique successful task action from Payroll Control Center.
+      When the PRM completed a task, it fired an confirmed action for the task completion event.
 
     columns:
       - name: task_action_id

@@ -4,7 +4,7 @@ models:
   - name: base_invoices
     description: |
       Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
-      
+
       Slack Channel ID: C04SEHYPA85
 
       DEV Owner: 
@@ -643,7 +643,6 @@ models:
         description: |
           {{ doc("base_invoices__first_child_due_date") }}
 
-
   - name: base_profile_organization_contract_mapping
     description: Profile to org mapping, including contracts
     tests:
@@ -672,16 +671,15 @@ models:
             - team_id
             - profile_type
 
-
   - name: base_organization
-    description:  |
-        Data Owner: Analytics Engineering Team
-        
-        Slack Channel ID: C0609TD9C6N
-        
-        Dev Owner: None
-        
-        Base table for organizations
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Dev Owner: None
+
+      Base table for organizations
 
     columns:
       - name: organization_id
@@ -1057,11 +1055,11 @@ models:
 
       - name: count_eor_overdue_invoices
         description: |
-          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}   
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
 
       - name: total_eor_overdue_invoices_amount
         description: |
-          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}          
+          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}
 
       - name: payment_settings_late_payment_fee
         description: |
@@ -1141,11 +1139,11 @@ models:
 
       - name: max_eor_overdue_invoice_due_at
         description: |
-          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}   
+          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}
 
       - name: min_eor_overdue_invoice_due_at
         description: |
-          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}            
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}
 
       - name: insights_enabled_at
         description: |

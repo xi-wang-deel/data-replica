@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__spreadsheet_import_jobs
     description: |
       Data Owner: Elijah Evans, Platform Data Team
-      
+
       Slack Channel ID: C05B5SLE8CX
 
       DEV Owner: TBD
-      
+
       This model is for staging the records from the deel_public.spreadsheet_imported_rows source. 
       Light transformations are performed here to make the data ready for further data modeling.
 

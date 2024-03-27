@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__platform_fees
     description: |
       Data Owner: Kevyn Borges, GTM Analytics Team 
-      
+
       Slack Channel ID: C04SEHYPA85
-      
+
       Dev Owner: Otavio Bonder, EOR Active Contracts & Terminations Team
-      
+
       This model is able to show the items inside of a merged revenue service fee.
 
     columns:

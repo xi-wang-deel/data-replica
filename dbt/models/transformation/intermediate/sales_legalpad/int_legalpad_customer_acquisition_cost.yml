@@ -4,7 +4,7 @@ models:
   - name: int_legalpad_customer_acquisition_cost
     description: |
       Owner: Elijah Evans
-      
+
       Int view for Legalpad customer acquisition cost transformation.
 
     columns:

@@ -1,589 +1,586 @@
 version: 2
 
 models:
-    - name: int_salesforce_prospects
-      description: |
-        Data Owner: Petter Premberg
-
-        This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the 
-        contact object if there is one, from lead if not. Some additional info:
-        
-        https://docs.google.com/presentation/d/1O7gRghLeyB3IkRf9eRIeOMD2b5QP85S7K1RdYboHiAw/
-        
-        Note: Opportunity owner and SDR owner fields are based on the creation time of the opportunity. Those fields
-        are described by the names, not documented specifically here
-
-      columns:
-        - name: prospect_id
-          description: | 
-            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
-
-        - name: lead_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_id") }}
-
-        - name: contact_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__contact_id") }}
-
-        - name: account_id
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__account_id") }}
-
-        - name: organization_id
-          description: |
-            {{ doc("stg_salesforce_deel_accounts__organization_id") }}
-
-        - name: hubspot_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}
-
-        - name: owner_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__owner_id") }}
-
-        - name: prospect_sdr_owner_id
-          description: |
-            {{ doc("stg_salesforce_deel_contacts__contact_sdr_owner_id") }}
-
-        - name: email
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__email") }}
-
-        - name: name
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__name") }}
-
-        - name: title
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__title") }}
-
-        - name: phone
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__phone") }}
-
-        - name: lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source") }}
-
-        - name: lead_source_details
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source_details") }}
-
-        - name: lead_source_assets
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__lead_source_assets") }}
-
-        - name: partner_lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
-
-        - name: forecasting_category
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }} 
-
-        - name: inbound_product_interest
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
-
-        - name: prospect_frontier_score
-          description: | 
-            {{ doc("base_salesforce_deel_contacts__frontier_score") }}
-
-        - name: status
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__status") }}
-
-        - name: sub_status
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__sub_status") }}
-
-        - name: status_details
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__status_details") }}
-
-        - name: is_no_show
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__is_no_show") }}
+  - name: int_salesforce_prospects
+    description: |
+      Data Owner: Petter Premberg
 
-        - name: opportunity_type
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+      This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the 
+      contact object if there is one, from lead if not. Some additional info:
 
-        - name: is_won
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+      https://docs.google.com/presentation/d/1O7gRghLeyB3IkRf9eRIeOMD2b5QP85S7K1RdYboHiAw/
 
-        - name: lost_reason
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+      Note: Opportunity owner and SDR owner fields are based on the creation time of the opportunity. Those fields
+      are described by the names, not documented specifically here
 
-        - name: lost_sub_reason
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }} 
+    columns:
+      - name: prospect_id
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
 
-        - name: num_expected_ic
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }} 
-
-        - name: num_expected_eor
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }} 
-
-        - name: expected_mrr
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }} 
-
-        - name: lead_created_at
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
-
-        - name: contact_created_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
-
-        - name: marketing_engaged_date
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__marketing_engaged_date") }}
-
-        - name: marketing_qualified_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
-
-        - name: sales_working_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__sales_working_at") }}
-
-        - name: first_demo_date
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__first_demo_date") }}
-
-        - name: nurtured_at
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__nurtured_at") }}
-
-        - name: num_scheduled_demos
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__num_scheduled_demos") }}
-
-        - name: num_completed_demos
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__num_completed_demos") }}
-
-        - name: industry
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__industry") }}
-
-        - name: country_name
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__country_name") }}
-
-        - name: company
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__company") }}
-
-        - name: website
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__website") }}
-
-        - name: company_size
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__company_size") }}
-
-        - name: prospect_created_at
-          description: |
-            {{ doc("deel_marketing_int_salesforce_prospects__prospect_created_at") }}
-          tests:
-            - not_null
-
-        - name: opportunity_created_at
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
-
-        - name: sales_qualified_date
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
-
-        - name: closed_won_date
-          description: |
-            {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
-
-        - name: lead_source_category
-          description: |
-            {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
-            
-
-    - name: int_salesforce_opportunities
-      description: |
-        Data Owner: Petter Premberg
-
-        This model holds info about opportunities created in Salesforce. Note: Opportunity owner and SDR owner fields 
-        are based on the creation time of the opportunity. Those fields are described by the names,
-        not documented specifically here
-
-      columns:
-        - name: opportunity_id
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
-
-        - name: opportunity_owner_id
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
-
-        - name: account_id
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__account_id") }}
-
-        - name: opportunity_close_date
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
-
-        - name: opportunity_is_won
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__is_won") }}
-
-        - name: opportunity_name
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
-
-        - name: opportunity_type
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
-
-        - name: stage_name
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
-
-        - name: lost_reason
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
-
-        - name: lost_sub_reason
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
-
-        - name: opportunity_lead_source
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
-
-        - name: main_value
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__main_value") }}
-
-        - name: main_challenge
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__main_challenge") }}
-
-        - name: num_expected_ic
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
-
-        - name: num_expected_eor
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
-
-        - name: revenue_usd
-          description: |
-            {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}            
-
-        - name: pipeline_arr_generated
-          description: |
-            {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_generated") }}            
-
-        - name: pipeline_arr_open
-          description: |
-            {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_open") }}            
-
-        - name: realized_revenue
-          description: |
-            {{ doc("int_salesforce_opportunity_revenue__realized_revenue") }}
-
-        - name: estimated_sqo_arr_forecast
-          description: |
-            {{ doc("int_salesforce_opportunities__estimated_sqo_arr_forecast") }}
-
-        - name: opportunity_created_at
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
-
-        - name: first_demo_date
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
-
-        - name: closed_won_date
-          description: |
-            {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
-
-        - name: sales_qualified_date
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
-
-    - name: int_salesforce_prospects_attribution
-      description: |
-        Data Owner: Petter Premberg
-
-        This model stores marketing touch-points on prospect level. A touch-point in our case is either interaction
-        with an add, generating a website session, or a form fill on our website. We collect all touch-points up until
-        the prospect reaches the Marketing Qualified stage, and apply a few different possible attribution multipliers
-        based on number of touch-points and order for each prospect.
-
-      columns:
-        - name: touchpoint_id
-          description: |
-              {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
-
-        - name: lead_id
-          description: | 
-            {{ doc("stg_salesforce_deel_campaign_members__lead_id") }}
-
-        - name: opportunity_owner_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
-
-        - name: utm_source
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
-
-        - name: utm_medium
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
-
-        - name: utm_content
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
-
-        - name: utm_term
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
-
-        - name: utm_campaign
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
-
-        - name: touchpoint_source
-          description: |
-            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}   
-
-        - name: prospect_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
-
-        - name: marketing_qualified
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
-
-        - name: demo_booked
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__demo_booked") }}
-
-        - name: sales_working
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
-
-        - name: downloads
-          description: |
-            {{ doc("deel_marketing_int_attribution_touchpoints__downloads") }}
-
-        - name: prospect_created_at
-          description: |
-            {{ doc("stg_salesforce_deel_contacts__contact_created_at") }} if not null, otherwise
-            {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
-
-        - name: marketing_qualified_at
-          description: |
-            {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
-
-        - name: touched_at
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__created_at") }}
-
-    - name: int_salesforce_opportunities_attribution
-      description: |
-        Data Owner: Petter Premberg
-
-        This model stores marketing touch-points on opportunity level. A touch-point in our case is either interaction
-        with an ad generating a website session, or a form fill on our website. We collect all touch-points up until
-        the opportunity is closed, and apply a few different possible attribution multipliers
-        based on number of touch-points and order for each opportunity. 
-
-      columns:
-        - name: touchpoint_id
-          description: |
-            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
-
-        - name: prospect_id
-          description: | 
-            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
-
-        - name: surrogate_campaign_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
-
-        - name: touchpoint_source
-          description: |
-            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
-
-        - name: prospect_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
-
-        - name: sales_qualified
-          description: |
-            {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }} 
-
-        - name: closed_won
-          description: |
-            {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }} 
-            1 if the opportunity was closed won, 0 if lost or still open
-
-        - name: opportunity_close_date
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
-
-    - name: int_attribution_touchpoints
-      description: |
-        Data Owner: Petter Premberg
-
-        This model stores raw marketing touch-points, that can be rolled up to opportunity or prospect level. A 
-        touch-point in our case is either interaction with an ad generating a website session, or a form fill 
-        on our website. 
-
-      columns:
-        - name: touchpoint_id
-          description: |
-            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
-
-        - name: surrogate_campaign_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
-
-        - name: prospect_id
-          description: | 
-            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
-
-        - name: contact_id
-          description: |
-            {{ doc("stg_salesforce_deel_contacts__contact_id") }}
-
-        - name: touchpoint_source
-          description: |
-            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
-
-        - name: touched_at
-          description: |
-            {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
-
-    - name: int_email_events
-      description: |
-        Data Owner: Petter Premberg
-
-        This model stores email events from Hubspot / Sendgrid; one row per event
-
-      columns:
-        - name: source
-          description: |
-            {{ doc("int_email_events__source") }}
-
-        - name: email_event_id
-          description: |
-            {{ doc("stg_deel_email_hubspot_email_events__email_event_id") }}
-            / {{ doc("stg_deel_email_sendgrid_email_events__email_event_id") }}
-
-        - name: email_campaign_id
-          description: |
-            {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
-            / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
-
-        - name: email_chain_id
-          description: |
-            {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
-            / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
-
-        - name: recipient_email_address
-          description: |
-            {{ doc("stg_deel_email_hubspot_email_events__recipient_email_address") }}
-            / {{ doc("stg_deel_email_sendgrid_email_events__recipient_email_address") }}
-
-        - name: email_event
-          description: |
-            {{ doc("int_email_events__event") }}
-
-        - name: created_at
-          description: |
-            {{ doc("stg_deel_email_hubspot_email_events__created_at") }}
-            / {{ doc("stg_deel_email_sendgrid_email_events__created_at") }}
-
-    - name: int_amplitude_sessions
-      description: |
-        Data Owner: Petter Premberg
-
-        This model stores session data from Amplitude. Note: we don't currently have a valid session identifier; we use 
-        what Amplitude calls session_id but that's not actually unique; it's just a timestamp. TODO: Fix session
-        settings in Amplitude, or find other property to use for UTM Mapping.
-
-      columns:
-        - name: session_id
-          description: |
-            {{ doc("stg_amplitude_events__session_id") }}
-        - name: utm_source
-          description: |
-            {{ doc("stg_amplitude_events__utm_source") }}
-        - name: utm_medium
-          description: |
-            {{ doc("stg_amplitude_events__utm_medium") }}
-        - name: utm_campaign
-          description: |
-            {{ doc("stg_amplitude_events__utm_campaign") }}
-        - name: utm_content
-          description: |
-            {{ doc("stg_amplitude_events__utm_content") }}
-        - name: utm_term
-          description: |
-            {{ doc("stg_amplitude_events__utm_term") }}
-        - name: session_date
-          description: |
-            {{ doc("int_amplitude_sessions__session_date") }}
-        - name: session_started_at
-          description: |
-            {{ doc("int_amplitude_sessions__session_started_at") }}
-        - name: session_completed_at
-          description: |
-            {{ doc("int_amplitude_sessions__session_completed_at") }}
-
-    - name: int_salesforce_accounts_daily
-      description: |
-        Data Owner: Petter Premberg
-
-        This model picks out columns needed from the full daily Salesforce Account snapshot on staging, and adds the 
-        first owner, necessary for some use cases
-
-      columns:
-        - name: account_date_id
-          description: |
-            {{ doc("int_salesforce_accounts_daily__account_date_id") }}
-          tests:
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__owner_id") }}
+
+      - name: prospect_sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_sdr_owner_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__email") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__name") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__title") }}
+
+      - name: phone
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__phone") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source") }}
+
+      - name: lead_source_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_details") }}
+
+      - name: lead_source_assets
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_assets") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
+
+      - name: forecasting_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }}
+
+      - name: inbound_product_interest
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
+
+      - name: prospect_frontier_score
+        description: |
+          {{ doc("base_salesforce_deel_contacts__frontier_score") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__status") }}
+
+      - name: sub_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sub_status") }}
+
+      - name: status_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__status_details") }}
+
+      - name: is_no_show
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__is_no_show") }}
+
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
+      - name: is_won
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+      - name: lost_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+      - name: lost_sub_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+      - name: num_expected_ic
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
+
+      - name: num_expected_eor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }}
+
+      - name: lead_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+
+      - name: contact_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
+
+      - name: marketing_engaged_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_engaged_date") }}
+
+      - name: marketing_qualified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
+
+      - name: sales_working_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_working_at") }}
+
+      - name: first_demo_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_demo_date") }}
+
+      - name: nurtured_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__nurtured_at") }}
+
+      - name: num_scheduled_demos
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__num_scheduled_demos") }}
+
+      - name: num_completed_demos
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__num_completed_demos") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_leads__industry") }}
+
+      - name: country_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__country_name") }}
+
+      - name: company
+        description: |
+          {{ doc("stg_salesforce_deel_leads__company") }}
+
+      - name: website
+        description: |
+          {{ doc("stg_salesforce_deel_leads__website") }}
+
+      - name: company_size
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__company_size") }}
+
+      - name: prospect_created_at
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_created_at") }}
+        tests:
+          - not_null
+
+      - name: opportunity_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: closed_won_date
+        description: |
+          {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
+
+      - name: lead_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
+
+  - name: int_salesforce_opportunities
+    description: |
+      Data Owner: Petter Premberg
+
+      This model holds info about opportunities created in Salesforce. Note: Opportunity owner and SDR owner fields 
+      are based on the creation time of the opportunity. Those fields are described by the names,
+      not documented specifically here
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+
+      - name: opportunity_is_won
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
+      - name: stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+      - name: lost_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+      - name: lost_sub_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+      - name: opportunity_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+      - name: main_value
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__main_value") }}
+
+      - name: main_challenge
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__main_challenge") }}
+
+      - name: num_expected_ic
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
+
+      - name: num_expected_eor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}
+
+      - name: pipeline_arr_generated
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_generated") }}
+
+      - name: pipeline_arr_open
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_open") }}
+
+      - name: realized_revenue
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__realized_revenue") }}
+
+      - name: estimated_sqo_arr_forecast
+        description: |
+          {{ doc("int_salesforce_opportunities__estimated_sqo_arr_forecast") }}
+
+      - name: opportunity_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
+
+      - name: first_demo_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
+
+      - name: closed_won_date
+        description: |
+          {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+  - name: int_salesforce_prospects_attribution
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores marketing touch-points on prospect level. A touch-point in our case is either interaction
+      with an add, generating a website session, or a form fill on our website. We collect all touch-points up until
+      the prospect reaches the Marketing Qualified stage, and apply a few different possible attribution multipliers
+      based on number of touch-points and order for each prospect.
+
+    columns:
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__lead_id") }}
+
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+
+      - name: touchpoint_source
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
+
+      - name: prospect_multiplier
+        description: |
+          {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
+
+      - name: marketing_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
+
+      - name: demo_booked
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__demo_booked") }}
+
+      - name: sales_working
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+
+      - name: downloads
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__downloads") }}
+
+      - name: prospect_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_created_at") }} if not null, otherwise
+          {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+
+      - name: marketing_qualified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
+
+      - name: touched_at
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__created_at") }}
+
+  - name: int_salesforce_opportunities_attribution
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores marketing touch-points on opportunity level. A touch-point in our case is either interaction
+      with an ad generating a website session, or a form fill on our website. We collect all touch-points up until
+      the opportunity is closed, and apply a few different possible attribution multipliers
+      based on number of touch-points and order for each opportunity.
+
+    columns:
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: prospect_id
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+
+      - name: surrogate_campaign_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
+
+      - name: touchpoint_source
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
+
+      - name: prospect_multiplier
+        description: |
+          {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
+
+      - name: sales_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
+
+      - name: closed_won
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }} 
+          1 if the opportunity was closed won, 0 if lost or still open
+
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+
+  - name: int_attribution_touchpoints
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores raw marketing touch-points, that can be rolled up to opportunity or prospect level. A 
+      touch-point in our case is either interaction with an ad generating a website session, or a form fill 
+      on our website.
+
+    columns:
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: surrogate_campaign_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
+
+      - name: prospect_id
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: touchpoint_source
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
+
+      - name: touched_at
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
+
+  - name: int_email_events
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores email events from Hubspot / Sendgrid; one row per event
+
+    columns:
+      - name: source
+        description: |
+          {{ doc("int_email_events__source") }}
+
+      - name: email_event_id
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_events__email_event_id") }}
+          / {{ doc("stg_deel_email_sendgrid_email_events__email_event_id") }}
+
+      - name: email_campaign_id
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
+          / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
+
+      - name: email_chain_id
+        description: |
+          {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
+          / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
+
+      - name: recipient_email_address
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_events__recipient_email_address") }}
+          / {{ doc("stg_deel_email_sendgrid_email_events__recipient_email_address") }}
+
+      - name: email_event
+        description: |
+          {{ doc("int_email_events__event") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_events__created_at") }}
+          / {{ doc("stg_deel_email_sendgrid_email_events__created_at") }}
+
+  - name: int_amplitude_sessions
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores session data from Amplitude. Note: we don't currently have a valid session identifier; we use 
+      what Amplitude calls session_id but that's not actually unique; it's just a timestamp. TODO: Fix session
+      settings in Amplitude, or find other property to use for UTM Mapping.
+
+    columns:
+      - name: session_id
+        description: |
+          {{ doc("stg_amplitude_events__session_id") }}
+      - name: utm_source
+        description: |
+          {{ doc("stg_amplitude_events__utm_source") }}
+      - name: utm_medium
+        description: |
+          {{ doc("stg_amplitude_events__utm_medium") }}
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_amplitude_events__utm_campaign") }}
+      - name: utm_content
+        description: |
+          {{ doc("stg_amplitude_events__utm_content") }}
+      - name: utm_term
+        description: |
+          {{ doc("stg_amplitude_events__utm_term") }}
+      - name: session_date
+        description: |
+          {{ doc("int_amplitude_sessions__session_date") }}
+      - name: session_started_at
+        description: |
+          {{ doc("int_amplitude_sessions__session_started_at") }}
+      - name: session_completed_at
+        description: |
+          {{ doc("int_amplitude_sessions__session_completed_at") }}
+
+  - name: int_salesforce_accounts_daily
+    description: |
+      Data Owner: Petter Premberg
+
+      This model picks out columns needed from the full daily Salesforce Account snapshot on staging, and adds the 
+      first owner, necessary for some use cases
+
+    columns:
+      - name: account_date_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_date_id") }}
+        tests:
           - unique
           - not_null
-        - name: partition_date
-          description: |
-            {{ doc("int_partition_date") }}
-        - name: account_id
-          description: |
-            {{ doc("int_salesforce_accounts_daily__account_id") }}
-        - name: account_owner_id
-          description: |
-            {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
-        - name: account_onboarding_manager_id
-          description: |
-            {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
-        - name: organization_id
-          description: |
-            {{ doc("int_salesforce_accounts_daily__organization_id") }}
-        - name: stage
-          description: |
-            {{ doc("int_salesforce_accounts_daily__stage") }}
-        - name: first_account_owner_id
-          description: |
-            {{ doc("int_salesforce_accounts_daily__first_account_owner_id") }}   
-
-
+      - name: partition_date
+        description: |
+          {{ doc("int_partition_date") }}
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+      - name: account_owner_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+      - name: account_onboarding_manager_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+      - name: stage
+        description: |
+          {{ doc("int_salesforce_accounts_daily__stage") }}
+      - name: first_account_owner_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__first_account_owner_id") }}

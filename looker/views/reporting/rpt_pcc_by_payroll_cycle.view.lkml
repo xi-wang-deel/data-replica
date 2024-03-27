@@ -156,7 +156,59 @@ view: rpt_pcc_by_payroll_cycle {
     description: "The number of days from PRM published payroll packages to publish payslips"
   }
 
+  dimension: count_tasks_completed_filtered {
+    type: number
+    sql: ${TABLE}.count_tasks_completed_filtered ;;
+    description: "Count completed tasks of the payroll cycle with a filter applied (filtered tasks: 1, 2, 3, 4, 11, 20, 31, 32, 33, 34, 35, 36)"
+  }
 
+  dimension: count_total_tasks_filtered {
+    type: number
+    sql: ${TABLE}.count_total_tasks_filtered ;;
+    description: "Count total tasks of the payroll cycle with a filter applied (filtered tasks: 1, 2, 3, 4, 11, 20, 31, 32, 33, 34, 35, 36)"
+  }
+
+  dimension: task_completion_filtered {
+    type: number
+    sql: ${TABLE}.task_completion_filtered ;;
+    description: "The rate of tasks completion for that cycle, filtering out tasks: 1, 2, 3, 4, 11, 20, 31, 32, 33, 34, 35, 36."
+  }
+
+  dimension: cycle_completed_filtered {
+    type: yesno
+    sql: ${TABLE}.cycle_completed_filtered ;;
+    description: "Boolean indicates whether this cycle was completed - only considering a set of tasks (filtered tasks: 1, 2, 3, 4, 11, 20, 31, 32, 33, 34, 35, 36)"
+  }
+
+  dimension: cycle_overdue {
+    type: yesno
+    sql: ${TABLE}.cycle_overdue ;;
+    description: "Boolean indicates whether the cycle is overdue"
+  }
+
+  dimension: client_submission_completed {
+    type: yesno
+    sql: ${TABLE}.client_submission_completed ;;
+    description: "Boolean field indicates whether the milestone task 5 - client submission was completed"
+  }
+
+  dimension: publish_payroll_package_completed {
+    type: yesno
+    sql: ${TABLE}.publish_payroll_package_completed ;;
+    description: "Boolean field indicates whether the milestone task 19 - publish payroll package for client review was completed"
+  }
+
+  dimension: publish_payslip_completed {
+    type: yesno
+    sql: ${TABLE}.publish_payslip_completed ;;
+    description: "Boolean field indicates whether the milestone task 27 - publish payslips to employees was completed"
+  }
+
+  dimension: review_payroll_package_completed {
+    type: yesno
+    sql: ${TABLE}.review_payroll_package_completed ;;
+    description: "Boolean field indicates whether the milestone task 29 - client review payroll package was completed"
+  }
 
 
 #}

@@ -120,6 +120,11 @@ view: eor_offcycle_payroll_requests {
     sql: ${TABLE}."IS_PAYROLL_CYCLE_CLOSED" ;;
   }
 
+  dimension: is_ongoing_termination {
+    type: yesno
+    sql: ${TABLE}.is_ongoing_termination ;;
+  }
+
   dimension: one_off_payment_id {
     type: number
     primary_key: yes

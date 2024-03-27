@@ -5,9 +5,9 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
-      
+
       Dev Owner: Mikita Manichau, Mobility Engineering Team
-      
+
       Table storing Deel Mobility company data
 
     columns:
@@ -20,17 +20,17 @@ models:
 
       - name: organization_id
         description: |
-           {{ doc("deel_mobility_companies_organization_id") }}
+          {{ doc("deel_mobility_companies_organization_id") }}
         tests:
           - not_null
 
       - name: company_name
         description: |
-           {{ doc("deel_mobility_companies_company_name") }}
+          {{ doc("deel_mobility_companies_company_name") }}
 
       - name: created_at
         description: |
-           {{ doc("deel_mobility_companies_created_at") }}  
+          {{ doc("deel_mobility_companies_created_at") }}
 
       - name: updated_at
         description: |

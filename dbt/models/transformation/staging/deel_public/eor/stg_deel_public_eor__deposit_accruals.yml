@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public_eor__deposit_accruals
     description: |
       Data Owner: Elijah Evans, Platform Team

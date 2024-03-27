@@ -413,7 +413,7 @@ Logic used in the manual mapping to capture the tags names that belong to each m
 {% enddocs %}
 
 {% docs stg_google_sheets_deel_zendesk_manual_mappings_channels__sql_key %}
-SQL Logic used in the manual mapping for each row.
+SQL key used in the manual mapping for each row.
 {% enddocs %}
 
 # stg_google_sheets_deel__zendesk_manual_mappings__events
@@ -478,8 +478,12 @@ Logic used in the manual mapping to capture the requesters that belong to each m
 Logic used in the manual mapping to capture the requester emails that belong to each mapped row: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
 {% enddocs %}
 
-{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__sql_key %}
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__sql_logic %}
 SQL Logic used in the manual mapping for each row.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__sql_key %}
+SQL key used in the manual mapping for each row.
 {% enddocs %}
 
 # stg_google_sheets_deel__zendesk_manual_mappings__core_ops_programs

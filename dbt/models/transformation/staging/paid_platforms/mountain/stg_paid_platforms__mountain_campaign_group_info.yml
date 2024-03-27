@@ -1,19 +1,18 @@
 version: 2
 
 models:
+  - name: stg_paid_platforms__mountain_campaign_group_info
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_paid_platforms__mountain_campaign_group_info
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Mapping table from campaign ID > name for Mountain, source: Fivetran
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: campaign_id
-          description: |
-            {{ doc("stg_paid_platforms_mountain_campaign_group__campaign_id") }}
-        - name: campaign_name
-          description: |
-            {{ doc("stg_paid_platforms_mountain_campaign_group_info__campaign_name") }}
+      Mapping table from campaign ID > name for Mountain, source: Fivetran
+
+    columns:
+      - name: campaign_id
+        description: |
+          {{ doc("stg_paid_platforms_mountain_campaign_group__campaign_id") }}
+      - name: campaign_name
+        description: |
+          {{ doc("stg_paid_platforms_mountain_campaign_group_info__campaign_name") }}

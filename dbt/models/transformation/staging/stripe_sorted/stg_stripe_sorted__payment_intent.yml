@@ -4,9 +4,9 @@ models:
   - name: stg_stripe_sorted__payment_intent
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Table storing sorted payment intents records from Stripe.
 
     columns:
@@ -75,7 +75,7 @@ models:
 
       - name: last_payment_error_param
         description: |
-          {{ doc("stripe_sorted__payment_intent_last_payment_error_param") }}  
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_param") }}
 
       - name: amount
         description: |
@@ -115,15 +115,15 @@ models:
 
       - name: statement_descriptor
         description: |
-          {{ doc("stripe_sorted__payment_intent_statement_descriptor") }}         
+          {{ doc("stripe_sorted__payment_intent_statement_descriptor") }}
 
       - name: status
         description: |
-          {{ doc("stripe_sorted__payment_intent_status") }} 
+          {{ doc("stripe_sorted__payment_intent_status") }}
 
       - name: transfer_data_destination
         description: |
-          {{ doc("stripe_sorted__payment_intent_transfer_data_destination") }} 
+          {{ doc("stripe_sorted__payment_intent_transfer_data_destination") }}
 
       - name: transfer_group
         description: |
@@ -140,12 +140,3 @@ models:
       - name: created_at
         description: |
           {{ doc("stripe_sorted__payment_intent_created_at") }}
-          
-          
-          
-          
-          
-          
-          
-          
-          

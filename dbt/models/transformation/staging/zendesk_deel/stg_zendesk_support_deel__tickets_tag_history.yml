@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__tickets_tag_history
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk tickets tag history to check the moment Tags were added or removed
@@ -15,7 +14,6 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/#audit-events
 
     columns:
-
       - name: tag
         description: |
           {{ doc("zendesk_support_deel_tickets_tag__tag") }}

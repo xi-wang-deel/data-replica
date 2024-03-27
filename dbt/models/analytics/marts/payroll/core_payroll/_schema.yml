@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: employee_tax_documents
     description: |
       Data Owner: Joao Ducatti, Payroll Data
-      
+
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll

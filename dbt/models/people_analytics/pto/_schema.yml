@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: deel_pto_logs
     description: |
       Data Owner: People Data Team

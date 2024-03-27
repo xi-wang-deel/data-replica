@@ -5,7 +5,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
-      
+
       Dev Owner: Mikita Manichau, Mobility Engineering Team
 
       Table storing an source data from Deel Mobility visa application table in Postgres

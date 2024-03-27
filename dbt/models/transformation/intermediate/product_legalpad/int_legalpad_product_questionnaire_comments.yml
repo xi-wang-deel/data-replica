@@ -4,7 +4,7 @@ models:
   - name: int_legalpad_product_questionnaire_comments
     description: |
       Owner: Elijah Evans
-      
+
       Table that joins Legalpad product users to cases and comments.
 
     columns:

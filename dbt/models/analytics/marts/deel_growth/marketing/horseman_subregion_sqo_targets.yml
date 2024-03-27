@@ -1,40 +1,39 @@
 version: 2
 
 models:
-    - name: horseman_subregion_sqo_targets
-      description: |
-        Data Owner: Ramazan Basaran and Petter Premberg, Revenue & Growth
-      
-        Slack Channel ID: C04SEHYPA85
+  - name: horseman_subregion_sqo_targets
+    description: |
+      Data Owner: Ramazan Basaran and Petter Premberg, Revenue & Growth
 
-        Ingestion of this sheet, owned by mario.benitez@deel.com : 
-        https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit#gid=0
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
+      Ingestion of this sheet, owned by mario.benitez@deel.com : 
+      https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit#gid=0
 
-        - name: horseman_subregion_month_id
-          description: |
-            {{ doc("horseman_subregion_sqo_targets__horseman_subregion_month_id") }}
-          tests:
-            - unique
-            - not_null
+    columns:
+      - name: horseman_subregion_month_id
+        description: |
+          {{ doc("horseman_subregion_sqo_targets__horseman_subregion_month_id") }}
+        tests:
+          - unique
+          - not_null
 
-        - name: target_month
-          description: |
-            {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__target_month") }}
+      - name: target_month
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__target_month") }}
 
-        - name: region
-          description: |
-            {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__region") }}
+      - name: region
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__region") }}
 
-        - name: subregion
-          description: |
-            {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
+      - name: subregion
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
 
-        - name: horseman
-          description: |
-            {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__horseman") }}
+      - name: horseman
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__horseman") }}
 
-        - name: sqo_target
-          description: |
-            {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}
+      - name: sqo_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}

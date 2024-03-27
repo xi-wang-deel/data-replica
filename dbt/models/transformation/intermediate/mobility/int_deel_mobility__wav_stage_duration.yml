@@ -4,7 +4,7 @@ models:
   - name: int_deel_mobility__wav_stage_duration
     description: |
       Owner: Elijah Evans
-      
+
       Table that calculates the hours to complete between each status for the WAV process
 
     columns:
@@ -21,8 +21,22 @@ models:
           - accepted_values:
               config:
                 severity: warn
-              values: ['BACKLOG', 'WAITING_ASSIGNMENT', 'WAITING_LEGAL', 'WAITING_EMPLOYEE_INFO', 'WAITING_EMPLOYEE_DOCUMENT', 'WAITING_PARTNER',
-                      'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED', 'CANCELLED', 'WAITING_SUBMISSION', 'REOPENED']
+              values:
+                [
+                  "BACKLOG",
+                  "WAITING_ASSIGNMENT",
+                  "WAITING_LEGAL",
+                  "WAITING_EMPLOYEE_INFO",
+                  "WAITING_EMPLOYEE_DOCUMENT",
+                  "WAITING_PARTNER",
+                  "EMPLOYEE_UPDATE",
+                  "IN_PROGRESS",
+                  "REJECTED",
+                  "APPROVED",
+                  "CANCELLED",
+                  "WAITING_SUBMISSION",
+                  "REOPENED",
+                ]
 
       - name: valid_from
         description: |
@@ -41,4 +55,4 @@ models:
           {{ doc("int_deel_mobility_wav_stage_duration__is_last_stage") }}
         tests:
           - accepted_values:
-              values: ['TRUE', 'FALSE']
+              values: ["TRUE", "FALSE"]

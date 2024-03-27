@@ -9,7 +9,7 @@ snapshots:
 
       DEV Owner: Egor Yatsuk, Contracts Extra Team
 
-      Snapshot of the service reports table to keep a record of the slowly changing variables in the table (e.g. status) 
+      Snapshot of the service reports table to keep a record of the slowly changing variables in the table (e.g. status)
 
     columns:
       - name: id

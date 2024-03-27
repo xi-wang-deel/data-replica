@@ -34,7 +34,7 @@ models:
 
       - name: assessment_questionnaire_id
         description: |
-         {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
 
       - name: assessment_result
         description: |
@@ -50,7 +50,7 @@ models:
 
       - name: created_at
         description: |
-         {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
 
       - name: updated_at
         description: |
@@ -62,5 +62,4 @@ models:
 
       - name: questionnaire_answers
         description: |
-         {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}
-
+          {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}

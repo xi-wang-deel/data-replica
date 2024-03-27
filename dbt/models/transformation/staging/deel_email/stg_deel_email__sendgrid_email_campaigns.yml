@@ -6,7 +6,7 @@ models:
       Data Owner: Petter Premberg
 
       Staging model for Sendgrid email campaigns. One row per campaign, can be joined to 
-      stg_deel_email__sendgrid_email_events by email_campaign_id (not always populated on the fact table) 
+      stg_deel_email__sendgrid_email_events by email_campaign_id (not always populated on the fact table)
 
     columns:
       - name: email_campaign_id

@@ -32,7 +32,6 @@ models:
         description: |
           {{ doc("stg_deel_public__invoicing_service_invoices__is_issued_via_interface") }}
 
-
   - name: fact_hourly_report
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -180,15 +179,14 @@ models:
         description: |
           {{ doc("stg_deel_public__hourly_report__deleted_at") }}
 
-
   - name: fact_invoice_payments_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       Table which links invoice to payment transaction in a many-to-many relationship and therefore has no primary key.
       Used to determine invoice associated payments.
 
@@ -210,15 +208,14 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice_payments_transactions__payments_transaction_id") }}
 
-
   - name: fact_invoices_payment_cycles
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       Table which links invoices to payment cylces in a many-to-many relationship and therefore has no primary key.
       Used to determine which payment cycles belong to an invoice.
 
@@ -237,7 +234,6 @@ models:
       - name: payment_cycle_id
         description: |
           {{ doc("stg_deel_public__invoices_payment_cycles__payment_cycle_id") }}
-
 
   - name: fact_paygroup_invoices
 
@@ -299,7 +295,7 @@ models:
 
       - name: tax_amount
         description: |
-          {{ doc("fact_paygroup_invoices__tax_amount") }}  
+          {{ doc("fact_paygroup_invoices__tax_amount") }}
 
       - name: issued_at
         description: |
@@ -308,7 +304,6 @@ models:
       - name: due_date
         description: |
           {{ doc("fact_paygroup_invoices__due_date") }}
-
 
   - name: fact_invoice_sanity_checks
     description: |

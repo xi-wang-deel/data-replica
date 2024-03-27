@@ -4,9 +4,9 @@ models:
   - name: stg_gainsight_deel__call_to_action
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the gainsight_customer_success.call_to_action source.
 
     columns:

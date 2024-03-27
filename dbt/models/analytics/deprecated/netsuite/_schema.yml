@@ -7,2069 +7,2069 @@ sources:
       Tables containing all Netuiste Transactions & BI Checks to compare Admin vs Migration done by the Integrations Team.
 
 models:
-    - name: ns_revenues
-      description: |
-        Owner: Javier Gamboa
-        Table with all Netsuite transactions that are impacting Revenue Accounts.
-        Table which links entities to admin events in a many-to-many relationship and therefore has no primary key.
-
-      columns:
-        - name: journal_entry_key
-          description: Unique Surrogate identifier of each JE
-          tests:
-            - not_null
-
-        - name: je_event_type
-          description: |
-            JE Events are classified as:
-            1. CARD_FOREIGN_TRANSACTION
-            2. CARD_FUNDS_ADDED
-            3. CARD_ORDERED
-            4. CARD_WITHDRAWAL_TO_ACCOUNT
-            5. CLIENT_PAYMENT
-            6. CONTRACTOR_ADVANCE_REPAYMENT
-            7. CONTRACTOR_WITHDRAWAL
-            8. CONTRACTOR_WITHDRAWAL_VOID
-            9. EOR_FEES_RECOGNIZED
-            10. INVOICE_PAID_TO_CONTRACTOR
+  - name: ns_revenues
+    description: |
+      Owner: Javier Gamboa
+      Table with all Netsuite transactions that are impacting Revenue Accounts.
+      Table which links entities to admin events in a many-to-many relationship and therefore has no primary key.
+
+    columns:
+      - name: journal_entry_key
+        description: Unique Surrogate identifier of each JE
+        tests:
+          - not_null
+
+      - name: je_event_type
+        description: |
+          JE Events are classified as:
+          1. CARD_FOREIGN_TRANSACTION
+          2. CARD_FUNDS_ADDED
+          3. CARD_ORDERED
+          4. CARD_WITHDRAWAL_TO_ACCOUNT
+          5. CLIENT_PAYMENT
+          6. CONTRACTOR_ADVANCE_REPAYMENT
+          7. CONTRACTOR_WITHDRAWAL
+          8. CONTRACTOR_WITHDRAWAL_VOID
+          9. EOR_FEES_RECOGNIZED
+          10. INVOICE_PAID_TO_CONTRACTOR
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: entity_name
-          description: |
-            Entities are classified as:
-            1.card
-            2.invoice
-            3.repayment
-            4.transaction
-            5.withdrawal
+      - name: entity_name
+        description: |
+          Entities are classified as:
+          1.card
+          2.invoice
+          3.repayment
+          4.transaction
+          5.withdrawal
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: transaction_memo
-          description: Describes the transaction
+      - name: transaction_memo
+        description: Describes the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: deel_platform_legal_entity_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_legal_entity_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: currency_name
-          description: States the transaction currency
+      - name: currency_name
+        description: States the transaction currency
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in Local Currency
+      - name: transaction_amount_foreign
+        description: States the transaction amount in Local Currency
 
-        - name: exchange_rate
-          description: States the transaction fx
+      - name: exchange_rate
+        description: States the transaction fx
 
-        - name: revenue_stream_id
-          description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
+      - name: revenue_stream_id
+        description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
 
-        - name: updated_at
-          description: Timestamp indicating the transaction last update
+      - name: updated_at
+        description: Timestamp indicating the transaction last update
 
-    - name: ns_revenue_check
-      description:  |
-        Owner: Javier Gamboa
-        Table to compare Admin Revenues vs Data Revenue Model.
-        Table which links entities to admin events in a many-to-many relationship and therefore has no primary key.
+  - name: ns_revenue_check
+    description: |
+      Owner: Javier Gamboa
+      Table to compare Admin Revenues vs Data Revenue Model.
+      Table which links entities to admin events in a many-to-many relationship and therefore has no primary key.
 
-      columns:
-        - name: journal_entry_key
-          description: Unique Surrogate identifier of each JE
-          tests:
-            - not_null
+    columns:
+      - name: journal_entry_key
+        description: Unique Surrogate identifier of each JE
+        tests:
+          - not_null
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: transaction_memo
-          description: Describes the transaction
+      - name: transaction_memo
+        description: Describes the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: deel_platform_legal_entity_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_legal_entity_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: currency_name
-          description: States the transaction currency
+      - name: currency_name
+        description: States the transaction currency
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in Local Currency
+      - name: transaction_amount_foreign
+        description: States the transaction amount in Local Currency
 
-        - name: exchange_rate
-          description: States the transaction fx
+      - name: exchange_rate
+        description: States the transaction fx
 
-        - name: revenue_stream_id
-          description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
+      - name: revenue_stream_id
+        description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
 
-        - name: updated_at
-          description: Timestamp indicating the transaction last update
+      - name: updated_at
+        description: Timestamp indicating the transaction last update
 
-        - name: repayment_advance_id
-          description: Advance unique identifier to join to Admin Advances
+      - name: repayment_advance_id
+        description: Advance unique identifier to join to Admin Advances
 
-        - name: profile_id
-          description: Profile unique identifier to join to Admin profiles
+      - name: profile_id
+        description: Profile unique identifier to join to Admin profiles
 
-        - name: revenue_date
-          description: Date for revenue recognition assigned in Data Revenue Model
+      - name: revenue_date
+        description: Date for revenue recognition assigned in Data Revenue Model
 
-        - name: currency
-          description: Currency for transaction in Data Revenue Model
+      - name: currency
+        description: Currency for transaction in Data Revenue Model
 
-        - name: fx_rate
-          description: Fx for transaction in Data Revenue Model
+      - name: fx_rate
+        description: Fx for transaction in Data Revenue Model
 
-        - name: revenue_local_currency
-          description: Revenue in Local currency for transaction in Data Revenue Model
+      - name: revenue_local_currency
+        description: Revenue in Local currency for transaction in Data Revenue Model
 
-        - name: revenue_usd
-          description: Revenue in USD for transaction in Data Revenue Model
+      - name: revenue_usd
+        description: Revenue in USD for transaction in Data Revenue Model
 
-        - name: amount_lc_check
-          description: BI check comparing revenue in LC for transaction between Data Revenue Model & Netsuite Migration
+      - name: amount_lc_check
+        description: BI check comparing revenue in LC for transaction between Data Revenue Model & Netsuite Migration
 
-        - name: amount_usd_check
-          description: BI check comparing revenue in USD for transaction between Data Revenue Model & Netsuite Migration
+      - name: amount_usd_check
+        description: BI check comparing revenue in USD for transaction between Data Revenue Model & Netsuite Migration
 
-        - name: fx_check
-          description: BI check comparing revenue in Fx for transaction between Data Revenue Model & Netsuite Migration
+      - name: fx_check
+        description: BI check comparing revenue in Fx for transaction between Data Revenue Model & Netsuite Migration
 
-        - name: date_check
-          description: BI check comparing revenue recognition date for transaction between Data Revenue Model & Netsuite Migration
+      - name: date_check
+        description: BI check comparing revenue recognition date for transaction between Data Revenue Model & Netsuite Migration
 
-        - name: currency_check
-          description: BI check comparing currency for transaction between Data Revenue Model & Netsuite Migration
+      - name: currency_check
+        description: BI check comparing currency for transaction between Data Revenue Model & Netsuite Migration
 
-        - name: customer_check
-          description: BI check comparing profile impacted for transaction between Data Revenue Model & Netsuite Migration
+      - name: customer_check
+        description: BI check comparing profile impacted for transaction between Data Revenue Model & Netsuite Migration
 
-    - name: ns_revenue_check_stream_1
-      description: |
-        Owner: Javier Gamboa
-        Table to compare Admin Revenues vs Data Revenue Model for revenue stream 1.
-        Table which links entities to admin events in a many-to-many relationship and therefore has no primary key. This and all streams check have no PK.
+  - name: ns_revenue_check_stream_1
+    description: |
+      Owner: Javier Gamboa
+      Table to compare Admin Revenues vs Data Revenue Model for revenue stream 1.
+      Table which links entities to admin events in a many-to-many relationship and therefore has no primary key. This and all streams check have no PK.
 
-      columns:
-        - name: advance_id
-          description: Unique identifier of each Advance
+    columns:
+      - name: advance_id
+        description: Unique identifier of each Advance
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description:  |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_2
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 2"
-      columns:
-        - name: card_transaction_id
-          description: Unique identifier of each Advance
+  - name: ns_revenue_check_stream_2
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 2"
+    columns:
+      - name: card_transaction_id
+        description: Unique identifier of each Advance
 
-        - name: card_id
-          description: Unique identifier of each card
+      - name: card_id
+        description: Unique identifier of each card
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_4
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 4"
-      columns:
-        - name: card_transaction_id
-          description: Unique identifier of each card transaction
+  - name: ns_revenue_check_stream_4
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 4"
+    columns:
+      - name: card_transaction_id
+        description: Unique identifier of each card transaction
 
-        - name: card_id
-          description: Unique identifier of each card
+      - name: card_id
+        description: Unique identifier of each card
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_5
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 5"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each Invoice
+  - name: ns_revenue_check_stream_5
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 5"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each Invoice
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_7
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 7"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each Invoice
+  - name: ns_revenue_check_stream_7
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 7"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each Invoice
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_8
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 8"
-      columns:
-        - name: invoice_id
-          description: Unique identifier of each Invoice
+  - name: ns_revenue_check_stream_8
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 8"
+    columns:
+      - name: invoice_id
+        description: Unique identifier of each Invoice
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_9
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 9"
-      columns:
-        - name: invoice_id
-          description: Unique identifier of each Invoice
+  - name: ns_revenue_check_stream_9
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 9"
+    columns:
+      - name: invoice_id
+        description: Unique identifier of each Invoice
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_10
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 10"
-      columns:
-        - name: invoice_id
-          description: Unique identifier of each Invoice
+  - name: ns_revenue_check_stream_10
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 10"
+    columns:
+      - name: invoice_id
+        description: Unique identifier of each Invoice
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
 
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
 
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_11
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 11"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each Invoice
+  - name: ns_revenue_check_stream_11
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 11"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each Invoice
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_revenue_check_stream_13
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 13"
-      columns:
-        - name: card_transaction_id
-          description: Unique identifier of each card transaction
+  - name: ns_revenue_check_stream_13
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 13"
+    columns:
+      - name: card_transaction_id
+        description: Unique identifier of each card transaction
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_14
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 14"
-      columns:
-        - name: card_transaction_id
-          description: Unique identifier of each card transaction
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_14
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 14"
+    columns:
+      - name: card_transaction_id
+        description: Unique identifier of each card transaction
 
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_16
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 16"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_17
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 17"
-      columns:
-        - name: withdrawal_id
-          description: Unique identifier of each withdrawal
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_18
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 18"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_19
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 19"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_20
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 20"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_23
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 23"
-      columns:
-        - name: withdrawal_id
-          description: Unique identifier of each withdrawal
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_24
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 24"
-      columns:
-        - name: withdrawal_id
-          description: Unique identifier of each withdrawal
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_25
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 25"
-      columns:
-        - name: withdrawal_id
-          description: Unique identifier of each withdrawal
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_26
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 26"
-      columns:
-        - name: withdrawal_id
-          description: Unique identifier of each withdrawal
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_28
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 28"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_29
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 29"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_32
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 32"
-      columns:
-        - name: invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_34
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 34"
-      columns:
-        - name: invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
-
-    - name: ns_revenue_check_stream_37
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 37"
-      columns:
-        - name: parent_invoice_id
-          description: Unique identifier of each invoice
-
-        - name: revenue_stream_id
-          description: Unique identifier of each revenue stream
-
-        - name: journal_entry_id
-          description: Unique identifier of each JE
-
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
-
-        - name: comparison_outcome
-          description: |
-            Outcome comparison between Revenue Records are classified as:
-            1.Match
-            2.Looker revenue > NS revenue
-            3.Looker revenue < NS revenue
-            4.Nothing in Looker, exists in Netsuite
-            5.Nothing in NS, exists in Looker
-
-        - name: looker_revenue
-          description: Amount of revenue in USD recognized in Data Revenue Model
-
-        - name: ns_revenue
-          description: Amount of revenue in USD recognized in Netsuite Revenue Model
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_16
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 16"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_17
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 17"
+    columns:
+      - name: withdrawal_id
+        description: Unique identifier of each withdrawal
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_18
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 18"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_19
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 19"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_20
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 20"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_23
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 23"
+    columns:
+      - name: withdrawal_id
+        description: Unique identifier of each withdrawal
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_24
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 24"
+    columns:
+      - name: withdrawal_id
+        description: Unique identifier of each withdrawal
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_25
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 25"
+    columns:
+      - name: withdrawal_id
+        description: Unique identifier of each withdrawal
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_26
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 26"
+    columns:
+      - name: withdrawal_id
+        description: Unique identifier of each withdrawal
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_28
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 28"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_29
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 29"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_32
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 32"
+    columns:
+      - name: invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_34
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 34"
+    columns:
+      - name: invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
+
+  - name: ns_revenue_check_stream_37
+    description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 37"
+    columns:
+      - name: parent_invoice_id
+        description: Unique identifier of each invoice
+
+      - name: revenue_stream_id
+        description: Unique identifier of each revenue stream
+
+      - name: journal_entry_id
+        description: Unique identifier of each JE
+
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
+
+      - name: comparison_outcome
+        description: |
+          Outcome comparison between Revenue Records are classified as:
+          1.Match
+          2.Looker revenue > NS revenue
+          3.Looker revenue < NS revenue
+          4.Nothing in Looker, exists in Netsuite
+          5.Nothing in NS, exists in Looker
+
+      - name: looker_revenue
+        description: Amount of revenue in USD recognized in Data Revenue Model
+
+      - name: ns_revenue
+        description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
-    - name: ns_contractor_advances_payment_request_check
-      description: |
-        Table to compare Admin Contractor Advances Payments vs NS Migration
-        Table links many-to-many transactions & line items and therefore has no primary key. The same applies to all BI Checks.
-
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_advances_payment_request_check
+    description: |
+      Table to compare Admin Contractor Advances Payments vs NS Migration
+      Table links many-to-many transactions & line items and therefore has no primary key. The same applies to all BI Checks.
+
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_contractor_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_contractor_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in Local Currency
+      - name: transaction_amount_foreign
+        description: States the transaction amount in Local Currency
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the Advance in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the Advance in Admin
 
-        - name: admin_updated_at
-          description: Indicates the timestamp update for the Advance in Admin
+      - name: admin_updated_at
+        description: Indicates the timestamp update for the Advance in Admin
 
-        - name: admin_status
-          description: Indicates the status for the Advance in Admin
+      - name: admin_status
+        description: Indicates the status for the Advance in Admin
 
-        - name: admin_amount_usd
-          description: Indicates the amount in USD for the Advance in Admin
+      - name: admin_amount_usd
+        description: Indicates the amount in USD for the Advance in Admin
 
-        - name: admin_contractor_id
-          description: Indicates the contractor profile id for the Advance in Admin
+      - name: admin_contractor_id
+        description: Indicates the contractor profile id for the Advance in Admin
 
-        - name: amount_advance_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_advance_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: contractor_id_check
-          description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: contractor_id_check
+        description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_contractor_advances_repayment_check
-      description: "Table to compare Admin Contractor Advances Repayments vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_advances_repayment_check
+    description: "Table to compare Admin Contractor Advances Repayments vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: transaction_memo
-          description: String describing the transaction
+      - name: transaction_memo
+        description: String describing the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_contractor_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_contractor_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in Local Currency
+      - name: transaction_amount_foreign
+        description: States the transaction amount in Local Currency
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the Advance in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the Advance in Admin
 
-        - name: admin_updated_at
-          description: Indicates the timestamp update for the Advance in Admin
+      - name: admin_updated_at
+        description: Indicates the timestamp update for the Advance in Admin
 
-        - name: admin_status
-          description: Indicates the status for the Advance in Admin
+      - name: admin_status
+        description: Indicates the status for the Advance in Admin
 
-        - name: admin_amount_usd
-          description: Indicates the amount in USD for the Advance in Admin
+      - name: admin_amount_usd
+        description: Indicates the amount in USD for the Advance in Admin
 
-        - name: admin_contractor_id
-          description: Indicates the contractor profile id for the Advance in Admin
+      - name: admin_contractor_id
+        description: Indicates the contractor profile id for the Advance in Admin
 
-        - name: admin_advance_id
-          description: Indicates the unique id for the Advance in Admin
+      - name: admin_advance_id
+        description: Indicates the unique id for the Advance in Admin
 
-        - name: amount_advance_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_advance_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: contractor_id_check
-          description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: contractor_id_check
+        description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_contractor_card_funding
-      description: "Table to compare Admin Contractor Card Funding vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_card_funding
+    description: "Table to compare Admin Contractor Card Funding vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: transaction_memo
-          description: String describing the transaction
+      - name: transaction_memo
+        description: String describing the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_contractor_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_contractor_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: exchange_rate
-          description: States the transaction fx
+      - name: exchange_rate
+        description: States the transaction fx
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in Local Currency
+      - name: transaction_amount_foreign
+        description: States the transaction amount in Local Currency
 
-        - name: revenue_stream_id
-          description: States the revenue stream the account is linked to to map to Data Revenue Model
+      - name: revenue_stream_id
+        description: States the revenue stream the account is linked to to map to Data Revenue Model
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: admin_client_id
-          description: Indicates the client profile id for the transaction in Admin
+      - name: admin_client_id
+        description: Indicates the client profile id for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: card_transaction_id
-          description: Indicates the unique id for the Card transaction in Admin
+      - name: card_transaction_id
+        description: Indicates the unique id for the Card transaction in Admin
 
-        - name: revenue_local_currency
-          description: Indicates the revenue in LC for the Card transaction in Admin
+      - name: revenue_local_currency
+        description: Indicates the revenue in LC for the Card transaction in Admin
 
-        - name: revenue_usd
-          description: Indicates the revenue in USD for the Card transaction in Admin
+      - name: revenue_usd
+        description: Indicates the revenue in USD for the Card transaction in Admin
 
-        - name: reconciliation_id
-          description: Indicates the unique id for the Card transaction reconciliation in TMS
+      - name: reconciliation_id
+        description: Indicates the unique id for the Card transaction reconciliation in TMS
 
-        - name: is_reconciled
-          description: Flags if the transaction is reconciled in TMS (True/False)
+      - name: is_reconciled
+        description: Flags if the transaction is reconciled in TMS (True/False)
 
-        - name: amount_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: contractor_id_check
-          description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: contractor_id_check
+        description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_contractor_card_withdraw_funds
-      description: "Table to compare Admin Contractor Card Withdrawing Funds vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_card_withdraw_funds
+    description: "Table to compare Admin Contractor Card Withdrawing Funds vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: transaction_memo
-          description: String describing the transaction
+      - name: transaction_memo
+        description: String describing the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_contractor_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_contractor_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: exchange_rate
-          description: States the transaction fx
+      - name: exchange_rate
+        description: States the transaction fx
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in Local Currency
+      - name: transaction_amount_foreign
+        description: States the transaction amount in Local Currency
 
-        - name: revenue_stream_id
-          description: States the revenue stream the account is linked to to map to Data Revenue Model
+      - name: revenue_stream_id
+        description: States the revenue stream the account is linked to to map to Data Revenue Model
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: admin_client_id
-          description: Indicates the client profile id for the transaction in Admin
+      - name: admin_client_id
+        description: Indicates the client profile id for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: revenue_local_currency
-          description: Indicates the revenue in LC for the Card transaction in Admin
+      - name: revenue_local_currency
+        description: Indicates the revenue in LC for the Card transaction in Admin
 
-        - name: revenue_usd
-          description: Indicates the revenue in USD for the Card transaction in Admin
+      - name: revenue_usd
+        description: Indicates the revenue in USD for the Card transaction in Admin
 
-        - name: amount_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: contractor_id_check
-          description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: contractor_id_check
+        description: Flags if the contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_contractor_client_payment_check
-      description: "Table to compare Admin Client Payment vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_client_payment_check
+    description: "Table to compare Admin Client Payment vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: transaction_memo
-          description: String describing the transaction
+      - name: transaction_memo
+        description: String describing the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_client_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_client_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: exchange_rate
-          description: States the transaction fx
+      - name: exchange_rate
+        description: States the transaction fx
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in Local Currency
+      - name: transaction_amount_foreign
+        description: States the transaction amount in Local Currency
 
-        - name: revenue_stream_id
-          description: States the revenue stream the account is linked to to map to Data Revenue Model
+      - name: revenue_stream_id
+        description: States the revenue stream the account is linked to to map to Data Revenue Model
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_paid_at
-          description: Indicates the timestamp for paid_at for the transaction in Admin
+      - name: admin_paid_at
+        description: Indicates the timestamp for paid_at for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: admin_client_id
-          description: Indicates the client profile id for the transaction in Admin
+      - name: admin_client_id
+        description: Indicates the client profile id for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: admin_payment_amount_foreign
-          description: Indicates the amount for the payment amount transaction in Admin
+      - name: admin_payment_amount_foreign
+        description: Indicates the amount for the payment amount transaction in Admin
 
-        - name: revenue_local_currency
-          description: Indicates the revenue in LC for the transaction in Admin
+      - name: revenue_local_currency
+        description: Indicates the revenue in LC for the transaction in Admin
 
-        - name: revenue_usd
-          description: Indicates the revenue in USD for the transaction in Admin
+      - name: revenue_usd
+        description: Indicates the revenue in USD for the transaction in Admin
 
-        - name: grouped_revenue_local_currency
-          description: Indicates the revenue in LC grouped at parent level for the transaction in Admin
+      - name: grouped_revenue_local_currency
+        description: Indicates the revenue in LC grouped at parent level for the transaction in Admin
 
-        - name: grouped_revenue_usd
-          description: Indicates the revenue in USD grouped at parent level for the transaction in Admin
+      - name: grouped_revenue_usd
+        description: Indicates the revenue in USD grouped at parent level for the transaction in Admin
 
-        - name: amount_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: client_or_le_id_check
-          description: Flags if the client or LE profile is the same or not between Netsuite & Admin (True/False)
+      - name: client_or_le_id_check
+        description: Flags if the client or LE profile is the same or not between Netsuite & Admin (True/False)
 
-        - name: reconciliation_id
-          description: Indicates the unique id for the Card transaction reconciliation in TMS
+      - name: reconciliation_id
+        description: Indicates the unique id for the Card transaction reconciliation in TMS
 
-        - name: is_reconciled
-          description: Flags if the transaction is reconciled in TMS (True/False)
+      - name: is_reconciled
+        description: Flags if the transaction is reconciled in TMS (True/False)
 
-    - name: ns_contractor_invoice_creation_check
-      description: "Table to compare Admin Contractor Invoice Creation vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_invoice_creation_check
+    description: "Table to compare Admin Contractor Invoice Creation vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_legal_entity_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_legal_entity_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in LC
+      - name: transaction_amount_foreign
+        description: States the transaction amount in LC
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_updated_at
-          description: Indicates the timestamp for updated_at for the transaction in Admin
+      - name: admin_updated_at
+        description: Indicates the timestamp for updated_at for the transaction in Admin
 
-        - name: admin_issued_at
-          description: Indicates the timestamp for issued_at for the transaction in Admin
+      - name: admin_issued_at
+        description: Indicates the timestamp for issued_at for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_type
-          description: Indicates the invoice type for the transaction in Admin
+      - name: admin_type
+        description: Indicates the invoice type for the transaction in Admin
 
-        - name: admin_payment_method
-          description: Indicates the payment method type for the transaction in Admin
+      - name: admin_payment_method
+        description: Indicates the payment method type for the transaction in Admin
 
-        - name: admin_legal_entity_name
-          description: Indicates the LE name for the transaction in Admin
+      - name: admin_legal_entity_name
+        description: Indicates the LE name for the transaction in Admin
 
-        - name: admin_organization_id
-          description: Indicates the organization id for the transaction in Admin
+      - name: admin_organization_id
+        description: Indicates the organization id for the transaction in Admin
 
-        - name: admin_organization_name
-          description: Indicates the Organization name for the transaction in Admin
+      - name: admin_organization_name
+        description: Indicates the Organization name for the transaction in Admin
 
-        - name: admin_amount_usd
-          description: Indicates the amount in USD for the transaction in Admin
+      - name: admin_amount_usd
+        description: Indicates the amount in USD for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: amount_invoice_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_invoice_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: customer_check
-          description: Flags if the client or LE profile is the same or not between Netsuite & Admin (True/False)
+      - name: customer_check
+        description: Flags if the client or LE profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_contractor_payment_check
-      description: "Table to compare Admin Contractor Invoice Payment vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_payment_check
+    description: "Table to compare Admin Contractor Invoice Payment vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_contractor_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_contractor_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in LC
+      - name: transaction_amount_foreign
+        description: States the transaction amount in LC
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_updated_at
-          description: Indicates the timestamp for updated_at for the transaction in Admin
+      - name: admin_updated_at
+        description: Indicates the timestamp for updated_at for the transaction in Admin
 
-        - name: admin_paid_at
-          description: Indicates the timestamp for paid_at for the transaction in Admin
+      - name: admin_paid_at
+        description: Indicates the timestamp for paid_at for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: early_payout_fee
-          description: Indicates the early payout fee amount for the transaction in Admin
+      - name: early_payout_fee
+        description: Indicates the early payout fee amount for the transaction in Admin
 
-        - name: admin_contractor_id
-          description: Indicates the contractor profile id for the transaction in Admin
+      - name: admin_contractor_id
+        description: Indicates the contractor profile id for the transaction in Admin
 
-        - name: admin_le_id
-          description: Indicates the le id for the transaction in Admin
+      - name: admin_le_id
+        description: Indicates the le id for the transaction in Admin
 
-        - name: amount_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: client_or_contractor_id_check
-          description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: client_or_contractor_id_check
+        description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_contractor_withdrawal
-      description: "Table to compare Admin Contractor Withdrawal vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_withdrawal
+    description: "Table to compare Admin Contractor Withdrawal vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: transaction_memo
-          description: String describing the transaction
+      - name: transaction_memo
+        description: String describing the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_contractor_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_contractor_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: exchange_rate
-          description: States the transaction Fx in Netsuite
+      - name: exchange_rate
+        description: States the transaction Fx in Netsuite
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in LC
+      - name: transaction_amount_foreign
+        description: States the transaction amount in LC
 
-        - name: revenue_stream_id
-          description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
+      - name: revenue_stream_id
+        description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: admin_contractor_id
-          description: Indicates the contractor profile id for the transaction in Admin
+      - name: admin_contractor_id
+        description: Indicates the contractor profile id for the transaction in Admin
 
-        - name: revenue_local_currency
-          description: Revenue in Local currency for transaction in Data Revenue Model
+      - name: revenue_local_currency
+        description: Revenue in Local currency for transaction in Data Revenue Model
 
-        - name: revenue_usd
-          description: Revenue in USD for transaction in Data Revenue Model
+      - name: revenue_usd
+        description: Revenue in USD for transaction in Data Revenue Model
 
-        - name: reconciliation_id
-          description: Indicates the unique id for the Card transaction reconciliation in TMS
+      - name: reconciliation_id
+        description: Indicates the unique id for the Card transaction reconciliation in TMS
 
-        - name: is_reconciled
-          description: Flags if the transaction is reconciled in TMS (True/False)
+      - name: is_reconciled
+        description: Flags if the transaction is reconciled in TMS (True/False)
 
-        - name: amount_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: contractor_id_check
-          description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: contractor_id_check
+        description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_contractor_withdrawal_negative
-      description: "Table to compare Admin Contractor Withdrawal Refunds/Cancellations/etc vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_contractor_withdrawal_negative
+    description: "Table to compare Admin Contractor Withdrawal Refunds/Cancellations/etc vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: transaction_memo
-          description: String describing the transaction
+      - name: transaction_memo
+        description: String describing the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_contractor_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_contractor_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: exchange_rate
-          description: States the transaction Fx in Netsuite
+      - name: exchange_rate
+        description: States the transaction Fx in Netsuite
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in LC
+      - name: transaction_amount_foreign
+        description: States the transaction amount in LC
 
-        - name: revenue_stream_id
-          description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
+      - name: revenue_stream_id
+        description: States the revenue stream id the transation is linked to, so that it can be linked to the Data Revenue Model
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: admin_contractor_id
-          description: Indicates the contractor profile id for the transaction in Admin
+      - name: admin_contractor_id
+        description: Indicates the contractor profile id for the transaction in Admin
 
-        - name: revenue_local_currency
-          description: Revenue in Local currency for transaction in Data Revenue Model
+      - name: revenue_local_currency
+        description: Revenue in Local currency for transaction in Data Revenue Model
 
-        - name: revenue_usd
-          description: Revenue in USD for transaction in Data Revenue Model
+      - name: revenue_usd
+        description: Revenue in USD for transaction in Data Revenue Model
 
-        - name: reconciliation_id
-          description: Indicates the unique id for the Card transaction reconciliation in TMS
+      - name: reconciliation_id
+        description: Indicates the unique id for the Card transaction reconciliation in TMS
 
-        - name: is_reconciled
-          description: Flags if the transaction is reconciled in TMS (True/False)
+      - name: is_reconciled
+        description: Flags if the transaction is reconciled in TMS (True/False)
 
-        - name: amount_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: contractor_id_check
-          description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: contractor_id_check
+        description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_eor_invoice_creation_check
-      description: "Table to compare Admin EOR Invoice Creation vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_eor_invoice_creation_check
+    description: "Table to compare Admin EOR Invoice Creation vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_legal_entity_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_legal_entity_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in LC
+      - name: transaction_amount_foreign
+        description: States the transaction amount in LC
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_updated_at
-          description: Indicates the timestamp updated_at for the transaction in Admin
+      - name: admin_updated_at
+        description: Indicates the timestamp updated_at for the transaction in Admin
 
-        - name: admin_issued_at
-          description: Indicates the timestamp issued_at for the transaction in Admin
+      - name: admin_issued_at
+        description: Indicates the timestamp issued_at for the transaction in Admin
 
-        - name: admin_type
-          description: Indicates the type category for the transaction in Admin
+      - name: admin_type
+        description: Indicates the type category for the transaction in Admin
 
-        - name: admin_payment_method
-          description: Indicates the payment method category for the transaction in Admin
+      - name: admin_payment_method
+        description: Indicates the payment method category for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_legal_entity_name
-          description: Indicates the LE name for the transaction in Admin
+      - name: admin_legal_entity_name
+        description: Indicates the LE name for the transaction in Admin
 
-        - name: admin_organization_id
-          description: Indicates the organization id for the transaction in Admin
+      - name: admin_organization_id
+        description: Indicates the organization id for the transaction in Admin
 
-        - name: admin_organization_name
-          description: Indicates the Organization name for the transaction in Admin
+      - name: admin_organization_name
+        description: Indicates the Organization name for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: admin_amount_usd
-          description: Indicates the amount in usd for the transaction in Admin
+      - name: admin_amount_usd
+        description: Indicates the amount in usd for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: amount_invoice_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_invoice_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: customer_check
-          description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: customer_check
+        description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
 
-    - name: ns_eor_revenue_recognition_check
-      description: "Table to compare Admin EOR Revenues vs NS Migration"
-      columns:
-        - name: je_event_type
-          description: String to identify the vent type
+  - name: ns_eor_revenue_recognition_check
+    description: "Table to compare Admin EOR Revenues vs NS Migration"
+    columns:
+      - name: je_event_type
+        description: String to identify the vent type
 
-        - name: transaction_id
-          description: Netstuite transaction Unique Identifier
+      - name: transaction_id
+        description: Netstuite transaction Unique Identifier
 
-        - name: entity_id
-          description: Unique identifier of each event into an specific JE event type
+      - name: entity_id
+        description: Unique identifier of each event into an specific JE event type
 
-        - name: journal_entry_id
-          description: Unique identifier of each JE
+      - name: journal_entry_id
+        description: Unique identifier of each JE
 
-        - name: journal_type_id
-          description: JE type id number
+      - name: journal_type_id
+        description: JE type id number
 
-        - name: invoice_type
-          description: String describing the type of invoice
+      - name: invoice_type
+        description: String describing the type of invoice
 
-        - name: transaction_memo
-          description: Describes the transaction
+      - name: transaction_memo
+        description: Describes the transaction
 
-        - name: account_name
-          description: States the account name the transactions is immpacting
+      - name: account_name
+        description: States the account name the transactions is immpacting
 
-        - name: account_type_name
-          description: States the account type the transactions is immpacting
+      - name: account_type_name
+        description: States the account type the transactions is immpacting
 
-        - name: account_id
-          description: Account unique identifier
+      - name: account_id
+        description: Account unique identifier
 
-        - name: account_number
-          description: States the account number the transactions is immpacting
+      - name: account_number
+        description: States the account number the transactions is immpacting
 
-        - name: transaction_date
-          description: Timestamp indicating the transaction creation
+      - name: transaction_date
+        description: Timestamp indicating the transaction creation
 
-        - name: deel_platform_legal_entity_id
-          description: States the contractor, client or legal entity id the transactions is immpacting
+      - name: deel_platform_legal_entity_id
+        description: States the contractor, client or legal entity id the transactions is immpacting
 
-        - name: customer_id
-          description: States the Netsuite Customer id the transactions is immpacting
+      - name: customer_id
+        description: States the Netsuite Customer id the transactions is immpacting
 
-        - name: customer_name
-          description: States the Netsuite Customer Name the transactions is immpacting
+      - name: customer_name
+        description: States the Netsuite Customer Name the transactions is immpacting
 
-        - name: customer_country
-          description: States the Netsuite Customer Country the transactions is immpacting
+      - name: customer_country
+        description: States the Netsuite Customer Country the transactions is immpacting
 
-        - name: subsidiary_name
-          description: States the Netsuite Subsiadiry name the transactions is immpacting
+      - name: subsidiary_name
+        description: States the Netsuite Subsiadiry name the transactions is immpacting
 
-        - name: currency_name
-          description: States the currency of the transactions
+      - name: currency_name
+        description: States the currency of the transactions
 
-        - name: transaction_amount_foreign
-          description: States the transaction amount in LC
+      - name: transaction_amount_foreign
+        description: States the transaction amount in LC
 
-        - name: transaction_amount
-          description: States the transaction amount in USD
+      - name: transaction_amount
+        description: States the transaction amount in USD
 
-        - name: admin_created_at
-          description: Indicates the timestamp creation for the transaction in Admin
+      - name: admin_created_at
+        description: Indicates the timestamp creation for the transaction in Admin
 
-        - name: admin_updated_at
-          description: Indicates the timestamp updated_at for the transaction in Admin
+      - name: admin_updated_at
+        description: Indicates the timestamp updated_at for the transaction in Admin
 
-        - name: admin_issued_at
-          description: Indicates the timestamp issued_at for the transaction in Admin
+      - name: admin_issued_at
+        description: Indicates the timestamp issued_at for the transaction in Admin
 
-        - name: admin_type
-          description: Indicates the type category for the transaction in Admin
+      - name: admin_type
+        description: Indicates the type category for the transaction in Admin
 
-        - name: admin_payment_method
-          description: Indicates the payment method category for the transaction in Admin
+      - name: admin_payment_method
+        description: Indicates the payment method category for the transaction in Admin
 
-        - name: admin_status
-          description: Indicates the status for the transaction in Admin
+      - name: admin_status
+        description: Indicates the status for the transaction in Admin
 
-        - name: admin_legal_entity_name
-          description: Indicates the LE name for the transaction in Admin
+      - name: admin_legal_entity_name
+        description: Indicates the LE name for the transaction in Admin
 
-        - name: admin_organization_id
-          description: Indicates the organization id for the transaction in Admin
+      - name: admin_organization_id
+        description: Indicates the organization id for the transaction in Admin
 
-        - name: admin_organization_name
-          description: Indicates the Organization name for the transaction in Admin
+      - name: admin_organization_name
+        description: Indicates the Organization name for the transaction in Admin
 
-        - name: admin_currency
-          description: Indicates the currency for the transaction in Admin
+      - name: admin_currency
+        description: Indicates the currency for the transaction in Admin
 
-        - name: admin_amount_usd
-          description: Indicates the amount in usd for the transaction in Admin
+      - name: admin_amount_usd
+        description: Indicates the amount in usd for the transaction in Admin
 
-        - name: admin_amount_foreign
-          description: Indicates the amount in LC for the transaction in Admin
+      - name: admin_amount_foreign
+        description: Indicates the amount in LC for the transaction in Admin
 
-        - name: employer_cost
-          description: Indicates the amount for employer cost for the transaction in Admin
+      - name: employer_cost
+        description: Indicates the amount for employer cost for the transaction in Admin
 
-        - name: work
-          description: Indicates the amount for work cost for the transaction in Admin
+      - name: work
+        description: Indicates the amount for work cost for the transaction in Admin
 
-        - name: revenue_local_currency
-          description: Revenue in Local currency for transaction in Data Revenue Model
+      - name: revenue_local_currency
+        description: Revenue in Local currency for transaction in Data Revenue Model
 
-        - name: revenue_usd
-          description: Revenue in USD for transaction in Data Revenue Model
+      - name: revenue_usd
+        description: Revenue in USD for transaction in Data Revenue Model
 
-        - name: amount_invoice_check
-          description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
+      - name: amount_invoice_check
+        description: Flags if the amount is the same or not between Netsuite & Admin (True/False)
 
-        - name: date_check
-          description: Flags if the date is the same or not between Netsuite & Admin (True/False)
+      - name: date_check
+        description: Flags if the date is the same or not between Netsuite & Admin (True/False)
 
-        - name: currency_check
-          description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
+      - name: currency_check
+        description: Flags if the currency is the same or not between Netsuite & Admin (True/False)
 
-        - name: customer_check
-          description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)
+      - name: customer_check
+        description: Flags if the client or contractor profile is the same or not between Netsuite & Admin (True/False)

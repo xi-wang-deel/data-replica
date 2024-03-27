@@ -8,7 +8,7 @@ models:
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Miguel Saraiva, Extra Team
-      
+
       Staging model for details of the provided equipment by the client. These are equipments that are not hofy.
 
     columns:
@@ -29,7 +29,7 @@ models:
 
       - name: client_id
         description: |
-          {{ doc("deel_public_equipments__client_id") }}          
+          {{ doc("deel_public_equipments__client_id") }}
 
       - name: device_id
         description: |

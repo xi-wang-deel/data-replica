@@ -5,8 +5,8 @@ sources:
     schema: stripe_sorted
     database: RAW
     tables:
-        - name: subscription_history
-        - name: payment_intent
-        - name: invoice
-        - name: subscription_item
-        - name: plan
+      - name: subscription_history
+      - name: payment_intent
+      - name: invoice
+      - name: subscription_item
+      - name: plan

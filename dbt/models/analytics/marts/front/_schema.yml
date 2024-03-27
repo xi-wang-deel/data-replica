@@ -1,248 +1,248 @@
 version: 2
 
 models:
-    - name: front_deel__teammates
-      description:  |
-        Data Owner: Hannah Webb
-      
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: "Dim Front Teammates" creates a profile for each Deel/Legalpad user of Front. It can be used to drill down into actions on Fact Conversations and Fact Messages.
+  - name: front_deel__teammates
+    description: |
+      Data Owner: Hannah Webb
 
-      columns:
-        - name: teammate_id
-          description: |
-            {{ doc("stg_front_deel_teammate__teammate_id") }}
-          tests:
-            - not_null
-            - unique
+      Slack Channel ID: 
 
-        - name: teammate_email
-          description: |
-            {{ doc("stg_front_deel_teammate__teammate_email") }}
+      DEV Owner: N/A
 
-        - name: teammate_username
-          description: |
-            {{ doc("stg_front_deel_teammate__teammate_username") }}
+      Model Description: "Dim Front Teammates" creates a profile for each Deel/Legalpad user of Front. It can be used to drill down into actions on Fact Conversations and Fact Messages.
 
-        - name: teammate_first_name
-          description: |
-            {{ doc("stg_front_deel_teammate__teammate_first_name") }}
+    columns:
+      - name: teammate_id
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_id") }}
+        tests:
+          - not_null
+          - unique
 
-        - name: teammate_last_name
-          description: |
-            {{ doc("stg_front_deel_teammate__teammate_last_name") }}
+      - name: teammate_email
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_email") }}
 
-        - name: team_name
-          description: |
-            {{ doc("stg_front_deel_team__team_name") }}
+      - name: teammate_username
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_username") }}
 
-        - name: is_teammate_admin
-          description: |
-            {{ doc("stg_front_deel_teammate__is_teammate_admin") }}
+      - name: teammate_first_name
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_first_name") }}
 
-        - name: is_teammate_available
-          description: |
-            {{ doc("stg_front_deel_teammate__is_teammate_available") }}
+      - name: teammate_last_name
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_last_name") }}
 
-    - name: front_deel__conversations
-      description:  |
-        Data Owner: Hannah Webb
-      
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: "Fact Front Conversations" is on a conversation level.
+      - name: team_name
+        description: |
+          {{ doc("stg_front_deel_team__team_name") }}
 
-      columns:
-        - name: conversation_id
-          description: |
-            {{ doc("stg_front_deel_conversation__conversation_id") }}
-          tests:
-            - not_null
-            - unique
+      - name: is_teammate_admin
+        description: |
+          {{ doc("stg_front_deel_teammate__is_teammate_admin") }}
 
-        - name: teammate_id
-          description: |
-            {{ doc("stg_front_deel_conversation__teammate_id") }}
+      - name: is_teammate_available
+        description: |
+          {{ doc("stg_front_deel_teammate__is_teammate_available") }}
 
-        - name: most_frequent_message_author_id
-          description: |
-            {{ doc("front_conversations__most_frequent_message_author_id") }}
+  - name: front_deel__conversations
+    description: |
+      Data Owner: Hannah Webb
 
-        - name: conversation_recipient
-          description: |
-            {{ doc("stg_front_deel_conversation__conversation_recipient") }}
+      Slack Channel ID: 
 
-        - name: conversation_status
-          description: |
-            {{ doc("stg_front_deel_conversation__conversation_status") }}
+      DEV Owner: N/A
 
-        - name: conversation_subject
-          description: |
-            {{ doc("stg_front_deel_conversation__conversation_subject") }}
+      Model Description: "Fact Front Conversations" is on a conversation level.
 
-        - name: conversation_created_at
-          description: |
-            {{ doc("stg_front_deel_conversation__conversation_created_at") }}
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_id") }}
+        tests:
+          - not_null
+          - unique
 
-        - name: conversation_inbox_names
-          description: |
-            {{ doc("int_front_deel_conversation__conversation_inbox_names") }}
+      - name: teammate_id
+        description: |
+          {{ doc("stg_front_deel_conversation__teammate_id") }}
 
-        - name: conversation_inbox_sender_accounts
-          description: |
-            {{ doc("int_front_deel_conversation__conversation_inbox_sender_accounts") }}
+      - name: most_frequent_message_author_id
+        description: |
+          {{ doc("front_conversations__most_frequent_message_author_id") }}
 
-        - name: conversation_tag_names
-          description: |
-            {{ doc("int_front_deel_conversation__conversation_tag_names") }}
+      - name: conversation_recipient
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_recipient") }}
 
-        - name: message_type
-          description: |
-            {{ doc("stg_front_deel_message__message_type") }}
+      - name: conversation_status
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_status") }}
 
-        - name: inbox_type
-          description: |
-            {{ doc("stg_front_deel_inbox__inbox_type") }}
+      - name: conversation_subject
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_subject") }}
 
-        - name: inbound_message_count
-          description: |
-            {{ doc("front_conversations__inbound_message_count") }}
+      - name: conversation_created_at
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_created_at") }}
 
-        - name: outbound_message_count
-          description: |
-            {{ doc("front_conversations__outbound_message_count") }}
+      - name: conversation_inbox_names
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_inbox_names") }}
 
-        - name: sla_breach_tag_count
-          description: |
-            {{ doc("front_conversations__sla_breach_tag_count") }}
+      - name: conversation_inbox_sender_accounts
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_inbox_sender_accounts") }}
 
-        - name: sla_warning_tag_count
-          description: |
-            {{ doc("front_conversations__sla_warning_tag_count") }}
+      - name: conversation_tag_names
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_tag_names") }}
 
-        - name: sla_applies_tag_count
-          description: |
-            {{ doc("front_conversations__sla_applies_tag_count") }}
+      - name: message_type
+        description: |
+          {{ doc("stg_front_deel_message__message_type") }}
 
-        - name: has_sla_breach_tag
-          description: |
-            {{ doc("front_conversations__has_sla_breach_tag") }}
+      - name: inbox_type
+        description: |
+          {{ doc("stg_front_deel_inbox__inbox_type") }}
 
-        - name: has_sla_warning_tag
-          description: |
-            {{ doc("front_conversations__has_sla_warning_tag") }}
+      - name: inbound_message_count
+        description: |
+          {{ doc("front_conversations__inbound_message_count") }}
 
-        - name: has_sla_applies_tag
-          description: |
-            {{ doc("front_conversations__has_sla_applies_tag") }}
+      - name: outbound_message_count
+        description: |
+          {{ doc("front_conversations__outbound_message_count") }}
 
-        - name: conversation_initiation_direction
-          description: |
-            {{ doc("front_conversations__conversation_initiation_direction") }}
+      - name: sla_breach_tag_count
+        description: |
+          {{ doc("front_conversations__sla_breach_tag_count") }}
 
-        - name: last_message_direction
-          description: |
-            {{ doc("front_conversations__last_message_direction") }}
+      - name: sla_warning_tag_count
+        description: |
+          {{ doc("front_conversations__sla_warning_tag_count") }}
 
-        - name: first_sla_breach_tag_at
-          description: |
-            {{ doc("front_conversations__first_sla_breach_tag_at") }}
+      - name: sla_applies_tag_count
+        description: |
+          {{ doc("front_conversations__sla_applies_tag_count") }}
 
-        - name: first_sla_warning_tag_at
-          description: |
-            {{ doc("front_conversations__first_sla_warning_tag_at") }}
+      - name: has_sla_breach_tag
+        description: |
+          {{ doc("front_conversations__has_sla_breach_tag") }}
 
-        - name: last_message_in_conversation_created_at
-          description: |
-            {{ doc("front_conversations__last_message_in_conversation_created_at") }}
+      - name: has_sla_warning_tag
+        description: |
+          {{ doc("front_conversations__has_sla_warning_tag") }}
 
-    - name: front_deel__messages
-      description:  |
-        Data Owner: Hannah Webb
-      
-        Slack Channel ID: 
-  
-        DEV Owner: N/A
-  
-        Model Description: "Front Deel Messages" is on a message level.
+      - name: has_sla_applies_tag
+        description: |
+          {{ doc("front_conversations__has_sla_applies_tag") }}
 
-      columns:
-        - name: message_id
-          description: |
-            {{ doc("stg_front_deel_message__message_id") }}
-          tests:
-            - not_null
-            - unique
+      - name: conversation_initiation_direction
+        description: |
+          {{ doc("front_conversations__conversation_initiation_direction") }}
 
-        - name: conversation_id
-          description: |
-            {{ doc("stg_front_deel_message__conversation_id") }}
+      - name: last_message_direction
+        description: |
+          {{ doc("front_conversations__last_message_direction") }}
 
-        - name: message_created_at
-          description: |
-            {{ doc("stg_front_deel_message__message_created_at") }}
+      - name: first_sla_breach_tag_at
+        description: |
+          {{ doc("front_conversations__first_sla_breach_tag_at") }}
 
-        - name: author_id
-          description: |
-            {{ doc("stg_front_deel_message__author_id") }}
+      - name: first_sla_warning_tag_at
+        description: |
+          {{ doc("front_conversations__first_sla_warning_tag_at") }}
 
-        - name: last_assigned_teammate_id
-          description: |
-            {{ doc("front_messages__last_assigned_teammate_id") }}
+      - name: last_message_in_conversation_created_at
+        description: |
+          {{ doc("front_conversations__last_message_in_conversation_created_at") }}
 
-        - name: portal_message_id
-          description: |
-            {{ doc("stg_front_deel_events_export__portal_message_id") }}
+  - name: front_deel__messages
+    description: |
+      Data Owner: Hannah Webb
 
-        - name: message_type
-          description: |
-            {{ doc("stg_front_deel_message__message_type") }}
+      Slack Channel ID: 
 
-        - name: message_blurb
-          description: |
-            {{ doc("stg_front_deel_message__message_blurb") }}
+      DEV Owner: N/A
 
-        - name: message_direction
-          description: |
-            {{ doc("int_front_deel_messages__message_direction") }}
+      Model Description: "Front Deel Messages" is on a message level.
 
-        - name: attachment_count
-          description: |
-            {{ doc("int_front_deel_messages__attachment_count") }}
+    columns:
+      - name: message_id
+        description: |
+          {{ doc("stg_front_deel_message__message_id") }}
+        tests:
+          - not_null
+          - unique
 
-        - name: handle_time_secs
-          description: |
-            {{ doc("stg_front_deel_events_export__handle_time_secs") }}
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_message__conversation_id") }}
 
-        - name: next_replied_at
-          description: |
-            {{ doc("int_front_deel_messages__next_replied_at") }}
+      - name: message_created_at
+        description: |
+          {{ doc("stg_front_deel_message__message_created_at") }}
 
-        - name: previous_incoming_message_at
-          description: |
-            {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+      - name: author_id
+        description: |
+          {{ doc("stg_front_deel_message__author_id") }}
 
-        - name: last_assigned_at
-          description: |
-            {{ doc("front_messages__last_assigned_at") }}
+      - name: last_assigned_teammate_id
+        description: |
+          {{ doc("front_messages__last_assigned_teammate_id") }}
 
-        - name: first_message_in_conversation
-          description: |
-            {{ doc("front_messages__first_message_in_conversation") }}
+      - name: portal_message_id
+        description: |
+          {{ doc("stg_front_deel_events_export__portal_message_id") }}
 
-        - name: first_inbound_message_in_conversation
-          description: |
-            {{ doc("front_messages__first_inbound_message_in_conversation") }}
+      - name: message_type
+        description: |
+          {{ doc("stg_front_deel_message__message_type") }}
 
-        - name: first_outbound_message_in_conversation
-          description: |
-            {{ doc("front_messages__first_outbound_message_in_conversation") }}
+      - name: message_blurb
+        description: |
+          {{ doc("stg_front_deel_message__message_blurb") }}
 
-        - name: follow_up_message_without_response
-          description: |
-            {{ doc("front_messages__follow_up_message_without_response") }}
+      - name: message_direction
+        description: |
+          {{ doc("int_front_deel_messages__message_direction") }}
+
+      - name: attachment_count
+        description: |
+          {{ doc("int_front_deel_messages__attachment_count") }}
+
+      - name: handle_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__handle_time_secs") }}
+
+      - name: next_replied_at
+        description: |
+          {{ doc("int_front_deel_messages__next_replied_at") }}
+
+      - name: previous_incoming_message_at
+        description: |
+          {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+
+      - name: last_assigned_at
+        description: |
+          {{ doc("front_messages__last_assigned_at") }}
+
+      - name: first_message_in_conversation
+        description: |
+          {{ doc("front_messages__first_message_in_conversation") }}
+
+      - name: first_inbound_message_in_conversation
+        description: |
+          {{ doc("front_messages__first_inbound_message_in_conversation") }}
+
+      - name: first_outbound_message_in_conversation
+        description: |
+          {{ doc("front_messages__first_outbound_message_in_conversation") }}
+
+      - name: follow_up_message_without_response
+        description: |
+          {{ doc("front_messages__follow_up_message_without_response") }}

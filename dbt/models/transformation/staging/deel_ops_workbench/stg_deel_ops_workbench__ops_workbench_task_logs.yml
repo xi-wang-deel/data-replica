@@ -4,7 +4,7 @@ models:
   - name: stg_deel_ops_workbench__ops_workbench_task_logs
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
@@ -50,5 +50,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_task_logs___fivetran_synced") }}
-
-

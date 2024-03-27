@@ -978,14 +978,14 @@ view: +tickets {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: ${TABLE}.is_csm_email = 1 and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation');;
+    sql: ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation');;
   }
 
   dimension: bool_csm_client{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: ${TABLE}.is_csm_email = 1 and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null);;
+    sql: ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null);;
   }
 
   dimension: bool_csm_owned{
@@ -1027,7 +1027,7 @@ view: +tickets {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: ${bool_csm_client} = TRUE and ${TABLE}.is_norah = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') ;;
+    sql: ${bool_csm_client} = TRUE and ${TABLE}.is_norah = true and ${groups.name} in ('Norah','Support L1', 'Support L2') ;;
   }
 
   dimension: is_csm_inbox{
@@ -1070,8 +1070,8 @@ view: +tickets {
     group_label: "CS Ops dimensions"
     type:  string
     sql: case
-          when ${TABLE}.is_csm_email = 1 and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then 'internal'
-          when ${TABLE}.is_csm_email = 1 and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null) then 'client' end;;
+          when ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then 'internal'
+          when ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null) then 'client' end;;
   }
 
   dimension: cs_kpi_links {

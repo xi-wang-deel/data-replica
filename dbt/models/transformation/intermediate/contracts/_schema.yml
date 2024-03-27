@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: int_contracts
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: 
 
       This model is for storing transformed contract data.
@@ -325,11 +324,11 @@ models:
 
       - name: has_pending_ws
         description: |
-           {{ doc("int_contracts__has_pending_ws") }}
+          {{ doc("int_contracts__has_pending_ws") }}
 
       - name: is_eligible_for_advance
         description: |
-            {{ doc("int_contracts__is_eligible_for_advance") }}
+          {{ doc("int_contracts__is_eligible_for_advance") }}
 
       - name: has_work_submitted_payg
         description: |
@@ -337,15 +336,15 @@ models:
 
       - name: is_salary_insight_match
         description: |
-            {{ doc("int_contracts__is_salary_insight_match") }}
+          {{ doc("int_contracts__is_salary_insight_match") }}
 
       - name: is_w9_tax_form_required
         description: |
-            {{ doc("int_contracts__is_w9_tax_form_required") }}
+          {{ doc("int_contracts__is_w9_tax_form_required") }}
 
       - name: has_w9_tax_form_uploaded
         description: |
-            {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
+          {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
 
       - name: has_start_date_on_creation
         description: |
@@ -357,19 +356,19 @@ models:
 
       - name: is_only_missing_country
         description: |
-            {{ doc("int_contracts__is_only_missing_country") }}
+          {{ doc("int_contracts__is_only_missing_country") }}
 
       - name: is_only_missing_seniority
         description: |
-            {{ doc("int_contracts__is_only_missing_seniority") }}
+          {{ doc("int_contracts__is_only_missing_seniority") }}
 
       - name: is_only_missing_jobtitle
         description: |
-            {{ doc("int_contracts__is_only_missing_jobtitle") }}
+          {{ doc("int_contracts__is_only_missing_jobtitle") }}
 
       - name: has_misclassification_signal
         description: |
-            {{ doc("int_contracts__has_misclassification_signal") }}
+          {{ doc("int_contracts__has_misclassification_signal") }}
 
       - name: country_specific_check_items_done
         description: |
@@ -377,7 +376,7 @@ models:
 
       - name: contractor_signed_at_updated_date
         description: |
-          {{ doc("int_contracts__contractor_signed_at_updated_date") }} 
+          {{ doc("int_contracts__contractor_signed_at_updated_date") }}
 
       - name: signed_completion_date
         description: |
@@ -481,15 +480,15 @@ models:
 
       - name: legal_company_name_clean
         description: |
-          {{ doc("int_golden_deel__legal_company_name_clean") }}          
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
 
       - name: company_size_segment
         description: |
-          {{ doc("int_golden_deel__company_size_segment") }}          
+          {{ doc("int_golden_deel__company_size_segment") }}
 
       - name: company_segment
         description: |
-          {{ doc("int_golden_deel__company_segment") }}  
+          {{ doc("int_golden_deel__company_segment") }}
 
       - name: industry
         description: |
@@ -497,7 +496,7 @@ models:
 
       - name: legal_entity_country_code
         description: |
-          {{ doc("base_organization__legal_entity_country_code") }}          
+          {{ doc("base_organization__legal_entity_country_code") }}
 
       - name: account_id
         description: |
@@ -509,11 +508,11 @@ models:
 
       - name: account_owner
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}          
+          {{ doc("int_salesforce_users_daily__name") }}
 
       - name: account_csm_segment
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}          
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
         description: |
@@ -521,19 +520,19 @@ models:
 
       - name: csm_email
         description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}          
+          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
 
       - name: cs_customer_tier
         description: |
-          {{ doc("base_organization__cs_customer_tier") }}          
+          {{ doc("base_organization__cs_customer_tier") }}
 
       - name: deel_hr_access_status_changed_at
         description: |
-          {{ doc("base_organization__deel_hr_access_status_changed_at") }}          
+          {{ doc("base_organization__deel_hr_access_status_changed_at") }}
 
       - name: first_payment_date
         description: |
-          {{ doc("base_organization__first_payment_date") }}          
+          {{ doc("base_organization__first_payment_date") }}
 
       - name: worker_user_id
         description: |
@@ -558,18 +557,18 @@ models:
       - name: worker_last_name
         description: |
           {{ doc("stg_deel_public__profile__last_name") }}
-          
+
       - name: worker_job_title
         description: |
-          {{ doc("stg_deel_public__profile__job_title") }}          
-          
+          {{ doc("stg_deel_public__profile__job_title") }}
+
       - name: worker_email
         description: |
-          {{ doc("stg_deel_public__profile__email") }}          
-          
+          {{ doc("stg_deel_public__profile__email") }}
+
       - name: worker_country
         description: |
-          {{ doc("stg_deel_public__profile__country") }}          
+          {{ doc("stg_deel_public__profile__country") }}
 
       - name: worker_citizen_country
         description: |
@@ -593,19 +592,19 @@ models:
 
       - name: worker_domain
         description: |
-          {{ doc("stg_deel_public__profile__domain") }} 
+          {{ doc("stg_deel_public__profile__domain") }}
 
       - name: worker_kyc
         description: |
-          {{ doc("stg_deel_public__profile__kyc") }} 
+          {{ doc("stg_deel_public__profile__kyc") }}
 
       - name: worker_created_at
         description: |
-          {{ doc("stg_deel_public__profile__created_at") }} 
+          {{ doc("stg_deel_public__profile__created_at") }}
 
       - name: contractor_last_login
         description: |
-          {{ doc("stg_deel_public__profile__last_login") }} 
+          {{ doc("stg_deel_public__profile__last_login") }}
 
       - name: worker_email_onboarded_at
         description: |
@@ -637,15 +636,15 @@ models:
 
       - name: client_job_title
         description: |
-          {{ doc("stg_deel_public__profile__job_title") }}          
+          {{ doc("stg_deel_public__profile__job_title") }}
 
       - name: client_email
         description: |
-          {{ doc("stg_deel_public__profile__email") }}          
+          {{ doc("stg_deel_public__profile__email") }}
 
       - name: client_country
         description: |
-          {{ doc("stg_deel_public__profile__country") }}          
+          {{ doc("stg_deel_public__profile__country") }}
 
       - name: client_legal_company_name
         description: |
@@ -657,19 +656,19 @@ models:
 
       - name: client_domain
         description: |
-          {{ doc("stg_deel_public__profile__domain") }} 
+          {{ doc("stg_deel_public__profile__domain") }}
 
       - name: client_kyc
         description: |
-          {{ doc("stg_deel_public__profile__kyc") }} 
+          {{ doc("stg_deel_public__profile__kyc") }}
 
       - name: client_created_at
         description: |
-          {{ doc("stg_deel_public__profile__created_at") }} 
+          {{ doc("stg_deel_public__profile__created_at") }}
 
       - name: client_last_login
         description: |
-          {{ doc("stg_deel_public__profile__last_login") }} 
+          {{ doc("stg_deel_public__profile__last_login") }}
 
       - name: client_email_onboarded_at
         description: |
@@ -685,7 +684,7 @@ models:
 
       - name: client_profile_blocked_at
         description: |
-          {{ doc("contractor_balances__profile_blocked_at") }} 
+          {{ doc("contractor_balances__profile_blocked_at") }}
 
       - name: is_contract_terminated
         description: |
@@ -701,19 +700,19 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_contract_terminations__created_at") }} 
+          {{ doc("deel_public_contract_terminations__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_contract_terminations__updated_at") }} 
+          {{ doc("deel_public_contract_terminations__updated_at") }}
 
       - name: account_owner_user_name
-        description: | 
+        description: |
           {{ doc("int_salesforce_users_daily__name") }}
 
       - name: account_owner_manager_name
-        description: | 
-          {{ doc("int_salesforce_users_daily__name") }} 
+        description: |
+          {{ doc("int_salesforce_users_daily__name") }}
 
       - name: latest_hourly_report_type
         description: |
@@ -782,7 +781,6 @@ models:
       - name: is_paid_outside_of_deel
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
-
 
   - name: int_contract_terminations
     description: |
@@ -891,14 +889,13 @@ models:
       - name: updated_at
         description: |
           {{ doc("int_contract_terminations__updated_at") }}
-  
 
   - name: int_contract_action_events
     description: |
       DEV Owner: Herman Havrysh (Contracts Team)
 
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       This model is for storing incremental contract action events.
@@ -948,7 +945,7 @@ models:
 
       DEV Owner: Herman Havrysh, Contractor Team
 
-      Intermediate mdodel of the staging work statements file. 
+      Intermediate mdodel of the staging work statements file.
 
     columns:
       - name: work_statement_id
@@ -1072,19 +1069,19 @@ models:
 
       - name: currency
         description: |
-          {{ doc("deel_public__work_statements__currency") }}         
+          {{ doc("deel_public__work_statements__currency") }}
 
       - name: attachment
         description: |
-          {{ doc("deel_public__work_statements__attachment") }}      
+          {{ doc("deel_public__work_statements__attachment") }}
 
       - name: special_clause
         description: |
-          {{ doc("deel_public__work_statements__specialclause") }}          
+          {{ doc("deel_public__work_statements__specialclause") }}
 
       - name: custom_name
         description: |
-          {{ doc("deel_public__work_statements__customname") }}          
+          {{ doc("deel_public__work_statements__customname") }}
 
       - name: termination_notice_days
         description: |
@@ -1188,7 +1185,7 @@ models:
 
       - name: createdat
         description: |
-          {{ doc("deel_public__work_statements__createdat") }}    
+          {{ doc("deel_public__work_statements__createdat") }}
 
       - name: updatedat
         description: |
@@ -1202,11 +1199,10 @@ models:
         description: |
           {{ doc("int_work_statements__next_or_current_effective_date") }}
 
-
   - name: int_variable_compensation_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Georgiana Calancea, Framework Team
@@ -1268,7 +1264,6 @@ models:
         description: |
           {{ doc("int_variable_compensation_activity__deactivated_at") }}
 
-
   - name: int_hris_termination_step_duration
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
@@ -1320,18 +1315,18 @@ models:
       DEV Owner: Herman Havrysh, Contractor Team
 
       Intermediate model to calculate the activation and deactivation dates of all contract types.
-      
+
       Activity rules for contract types (agreed with product teams):
       (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
-      
+
       1. IC Contracts ( Fixed term contract, Pay as you go, Milestone, Shield)
         Activity start criteria: Signed by both the client and the contractor
         Activity end criteria: The contract has a completed date
-      
+
       2. EOR Contracts
         Activity start criteria: Contract is both signed by the client and the employee.
         Activity end criteria: Contract is terminated or ended
-      
+
       3. Direct Employee Contracts
         a. Global Payroll
           Activity start criteria: start date of employee’s first payroll cycle at deel
@@ -1339,7 +1334,7 @@ models:
         b. HRIS
           Activity start criteria: Contract is onboarded to the deel HR platform.
           Activity end criteria: Contract is ended or terminated
-      
+
       4. PEO
           Activation and deactivation dates are directly read from peo_contracts table.
 
@@ -1353,7 +1348,7 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_id") }}    
+          {{ doc("int_all_contracts_activation_dates__contract_id") }}
 
       - name: contract_type_group
         description: |
@@ -1391,7 +1386,7 @@ models:
       - name: contract_id
         description: |
           {{ doc("int_ba_benefits_change_report__contract_id") }}
-      
+
       - name: created_at
         description: |
           {{ doc("int_ba_benefits_change_report__created_at") }}
@@ -1494,11 +1489,11 @@ models:
 
       - name: salary
         description: |
-          {{ doc("int_ba_benefits_change_report__salary") }} 
+          {{ doc("int_ba_benefits_change_report__salary") }}
 
       - name: salary_currency
         description: |
-          {{ doc("int_ba_benefits_change_report__salary_currency") }} 
+          {{ doc("int_ba_benefits_change_report__salary_currency") }}
 
       - name: enrollment_status
         description: |
@@ -1605,18 +1600,18 @@ models:
       DEV Owner: Herman Havrysh, Contractor Team
 
       Unified activity model for all contract types activity table. Each row is: day + id of the contract that was active on that day.
-      
+
       Activity rules for contract types (agreed with product teams):
       (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
-      
+
       1. IC Contracts ( Fixed term contract, Pay as you go, Milestone, Shield)
         Activity start criteria: Signed by both the client and the contractor
         Activity end criteria: The contract has a completed date
-      
+
       2. EOR Contracts
         Activity start criteria: Contract is both signed by the client and the employee.
         Activity end criteria: Contract is terminated or ended
-      
+
       3. Direct Employee Contracts
         a. Global Payroll
           Activity start criteria: start date of employee’s first payroll cycle at deel
@@ -1624,7 +1619,7 @@ models:
         b. HRIS
           Activity start criteria: Contract is onboarded to the deel HR platform.
           Activity end criteria: Contract is ended or terminated
-      
+
       4. PEO Contracts
         Activation and deactivation dates are directly read from peo_contracts table.
 
@@ -1688,21 +1683,21 @@ models:
 
       - name: activation_date
         description: |
-           {{ doc("int_all_contracts_activation_dates__activated_at") }}
+          {{ doc("int_all_contracts_activation_dates__activated_at") }}
 
       - name: deactivation_date
         description: |
-           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
 
   - name: int_contract_movements
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: 
 
-      This model is for tracking contract movements (eg. ic -> eor) and ordering the contracts that are started by same hris profile id. 
+      This model is for tracking contract movements (eg. ic -> eor) and ordering the contracts that are started by same hris profile id.
 
     columns:
       - name: unique_key

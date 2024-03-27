@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__addresses
     description: |
       Data Owner: Charles Verrell, EOR
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR

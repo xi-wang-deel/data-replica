@@ -6,9 +6,9 @@ models:
       Data Owner: Isin Pesch, Contractor Data Team
 
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Fabio Percivaldi
-      
+
       Staging model to store the signatures of documents by the employees
 
     columns:

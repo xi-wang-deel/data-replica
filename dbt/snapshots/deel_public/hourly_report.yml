@@ -8,11 +8,11 @@ snapshots:
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Invoicing
-      
+
       Model Description:
       This snapshot is for tracking historical logs from our deel_public.hourly_report data source in PostgreSQL.
       These records are line items for invoices
-      
+
       There is a business case to track changes to hourly report data since the product team is testing and monitoring invoice immutability.
       Therefore, we track pretty much all hourly report columns.
 

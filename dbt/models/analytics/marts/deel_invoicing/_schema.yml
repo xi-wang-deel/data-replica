@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: deel_invoicing_invoice
     description: |
       Data Owner: Isin Pesch | Contractor Data Team
 
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Victor Lombardi | Contractor Sorted Team
 
       This final model is for storing external invoices and information about external clients
@@ -155,14 +154,13 @@ models:
       - name: has_marketing_interaction_but_not_deel_client
         description: |
           {{ doc("_int_deel_invoicing_docs__has_marketing_interaction_but_not_deel_client") }}
-  
 
   - name: deel_invoicing_line_item
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       This model is for storing the line items of the external invoices.
 
     columns:

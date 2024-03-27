@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: base_deel_payments__payment
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
 
       This table is for joining data from the deel_payments.payment source with deel_payments.method.
@@ -56,7 +55,7 @@ models:
           {{ doc("stg_deel_payments__payment__status") }}
         tests:
           - accepted_values:
-              values: [ 'NEW','PENDING','PROCESSING','FAILED','SUCCEEDED' ]
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
               config:
                 severity: warn
 
@@ -82,7 +81,7 @@ models:
 
       - name: bank_data_currency
         description: |
-          {{ doc("stg_deel_payments__payment__bank_data_currency") }}          
+          {{ doc("stg_deel_payments__payment__bank_data_currency") }}
 
       - name: country
         description: |

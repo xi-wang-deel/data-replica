@@ -1,14 +1,13 @@
 version: 2
 
 snapshots:
-    - name: deel_public__tax_form_summaries_snapshot
-      description: Tax Form Summary snapshot
+  - name: deel_public__tax_form_summaries_snapshot
+    description: Tax Form Summary snapshot
 
-      columns:
-        - name: id
-          description: Natural ID
-          tests:
-            - unique:
-                where: "dbt_valid_to is null"
-            - not_null
-
+    columns:
+      - name: id
+        description: Natural ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null

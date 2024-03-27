@@ -4,12 +4,12 @@ models:
   - name: stg_data_team__hr_integrations_map
     description: |
       Data Owner: Elia Ficapal, Connectivity & Fintech
-  
+
       Slack Channel ID: C05BE04PLTF
-  
+
       DEV Owner:
-  
-      This table stores only old and and new integration_id's that were changed (data type from number to string) in the source table.  
+
+      This table stores only old and and new integration_id's that were changed (data type from number to string) in the source table.
 
     columns:
       - name: integration_id

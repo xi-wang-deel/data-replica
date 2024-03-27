@@ -4,7 +4,7 @@ models:
   - name: int_google_sheets_h1b_companies_by_year
     description: |
       Owner: Elijah Evans
-      
+
       Unioned H1B company data by year
 
     columns:

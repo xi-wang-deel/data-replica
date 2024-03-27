@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__third_parties_settings
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Staging model storing entity ids with exception of third parties
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Staging model storing entity ids with exception of third parties
 
     columns:
       - name: third_party_setting_id

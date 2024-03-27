@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__issue_multiselect_history
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -16,32 +15,32 @@ models:
     columns:
       - name: field_id
         description: |
-            {{ doc("jira_deel_issue_multiselect_history__field_id") }}
+          {{ doc("jira_deel_issue_multiselect_history__field_id") }}
 
       - name: issue_id
         description: |
-            {{ doc("jira_deel_issue_multiselect_history__issue_id") }}
+          {{ doc("jira_deel_issue_multiselect_history__issue_id") }}
 
       - name: time
         description: |
-            {{ doc("jira_deel_issue_multiselect_history__time") }}
+          {{ doc("jira_deel_issue_multiselect_history__time") }}
 
       - name: _fivetran_id
         description: |
-            {{ doc("jira_deel_issue_multiselect_history___fivetran_id") }}
+          {{ doc("jira_deel_issue_multiselect_history___fivetran_id") }}
 
       - name: value
         description: |
-            {{ doc("jira_deel_issue_multiselect_history__value") }}
+          {{ doc("jira_deel_issue_multiselect_history__value") }}
 
       - name: is_active
         description: |
-            {{ doc("jira_deel_issue_multiselect_history__is_active") }}
+          {{ doc("jira_deel_issue_multiselect_history__is_active") }}
 
       - name: author_id
         description: |
-            {{ doc("jira_deel_issue_multiselect_history__author_id") }}
+          {{ doc("jira_deel_issue_multiselect_history__author_id") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_issue_multiselect_history___fivetran_synced") }}
+          {{ doc("jira_deel_issue_multiselect_history___fivetran_synced") }}

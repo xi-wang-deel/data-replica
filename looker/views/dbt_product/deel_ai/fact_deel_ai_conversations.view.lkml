@@ -248,6 +248,78 @@ view: fact_deel_ai_conversations {
     description: "Timestamp when the slack message is sent"
   }
 
+  dimension_group: feedback_opened_at {
+    group_label: "feedback review timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.feedback_opened_at ;;
+    description: "Timestamp when feedback is given (score or feedback group)"
+  }
+
+
+  dimension_group: feedback_review_started_at {
+    group_label: "feedback review timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.feedback_review_started_at ;;
+    description: "timestamp when feedback review is started"
+  }
+
+  dimension_group: feedback_review_resolved_at {
+    group_label: "feedback review timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.feedback_review_resolved_at ;;
+    description: "timestamp when feedback review is resolved"
+  }
+
+  dimension_group: feedback_review_closed_at {
+    group_label: "feedback review timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.feedback_review_closed_at ;;
+    description: "timestamp when feedback review is closed"
+  }
+
+  dimension: is_feedback_resolved_within_24h {
+    type: yesno
+    group_label: "feedback review timestamps"
+    sql: ${TABLE}.feedback_total_response_time < 24*60*60*1000 ;;
+    description: "Whether the feedback is resolved within 24 hours"
+  }
+
 
 #################
 #--- MEASURES ---#
@@ -380,6 +452,57 @@ view: fact_deel_ai_conversations {
     value_format: "$0.000"
     sql: ${answer_generation_cost} ;;
     description: "Sum Answer Generation Cost per Query in USD"
+    drill_fields: [detail*]
+  }
+
+  measure: count_answers_with_feedback_received {
+    group_label: "Feedback Metrics"
+    type: count_distinct
+    sql: case when ${feedback_opened_at_raw} is not null then ${conversation_content_id} end ;;
+    description: "Count feedback received, score or text feedback"
+    drill_fields: [detail*]
+  }
+
+  measure: count_answers_with_feedback_score {
+    group_label: "Feedback Metrics"
+    type: count_distinct
+    filters: [has_feedback_score: "yes"]
+    sql: ${conversation_content_id} ;;
+    description: "Count feedback score received"
+    drill_fields: [detail*]
+  }
+
+  measure: count_answers_with_feedback_group {
+    group_label: "Feedback Metrics"
+    type: count_distinct
+    filters: [has_feedback_group: "yes"]
+    sql: ${conversation_content_id} ;;
+    description: "Count feedback group received"
+    drill_fields: [detail*]
+  }
+
+  measure: count_feedback_review_started {
+    group_label: "Feedback Metrics"
+    type: count_distinct
+    sql: case when ${TABLE}.feedback_review_started_at is not null then ${conversation_content_id} end ;;
+    description: "Count feedback review started"
+    drill_fields: [detail*]
+  }
+
+  measure: count_feedback_review_resolved {
+    group_label: "Feedback Metrics"
+    type: count_distinct
+    sql: case when ${TABLE}.feedback_review_resolved_at is not null then ${conversation_content_id} end ;;
+    description: "Count feedback review resolved"
+    drill_fields: [detail*]
+  }
+
+  measure: count_feedback_resolved_within_24h {
+    group_label: "Feedback Metrics"
+    type: count_distinct
+    filters: [is_feedback_resolved_within_24h: "yes"]
+    sql: ${conversation_content_id} ;;
+    description: "Count feedback review resolved within 24h"
     drill_fields: [detail*]
   }
 }

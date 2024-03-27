@@ -1,16 +1,15 @@
 version: 2
 
 models:
-
   - name: deel_billing_credits
-    description:  |
-        Data Owner: Dennis Luo & Matt Chequers, Connectivity & Fintech
-      
-        Slack Channel ID: C05BE04PLTF
-      
-        Dev Owner: Dennis Luo & Matt Chequers
-        
-        Marts model used in looker to show deel billing credit stats. Billing credits are currently only issued by CSMs
+    description: |
+      Data Owner: Dennis Luo & Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      Dev Owner: Dennis Luo & Matt Chequers
+
+      Marts model used in looker to show deel billing credit stats. Billing credits are currently only issued by CSMs
 
     columns:
       - name: actor_id
@@ -62,5 +61,3 @@ models:
       - name: created_at
         description: |
           {{ doc("int_deel_billing_credits_in__created_at") }}
-
-

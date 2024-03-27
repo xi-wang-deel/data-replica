@@ -104,4 +104,4 @@ snapshots:
 
       - name: payments_method_uuid
         description: |
-           {{ doc("deel_public_withdrawal__payments_method_uuid") }}
+          {{ doc("deel_public_withdrawal__payments_method_uuid") }}

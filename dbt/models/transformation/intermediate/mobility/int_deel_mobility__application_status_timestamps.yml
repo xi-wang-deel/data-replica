@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: int_deel_mobility__application_status_timestamps
-    description:  |
-        Data Owner: First Last, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description 
+    description: |
+      Data Owner: First Last, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
 
     columns:
       - name: ticket_id

@@ -4,7 +4,7 @@ snapshots:
   - name: deel_invoicing__invoice_snapshot
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Victor Lombardi, Sorted Team

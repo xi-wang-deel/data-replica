@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: dim_organization_syncari
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: Rev-Ops
-      
+
       This model is for surfacing the latest dim_organization records with a timestamp of last update. This is intended for use within the Syncari tool.
 
   - name: revops_monthly_product_metrics_syncari
@@ -91,16 +90,15 @@ models:
       - name: child_external_id
         description: |
           {{ doc("revops_monthly_product_metrics__child_external_id") }}
-          
 
   - name: sales_product_signals_syncari
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model takes the most recently created product signals at the organization level, and ingests them into Salesforce through Syncari.
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
@@ -114,22 +112,22 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
 
       - name: sf_main_poc_id
-        description: ''
+        description: ""
 
       - name: organization_id
-        description: ''
+        description: ""
 
       - name: organization_name
-        description: ''
+        description: ""
 
       - name: referral_name
-        description: 'Concatenated value using the first 70 Characters of the organization name, in addition to the created quarter and year'
+        description: "Concatenated value using the first 70 Characters of the organization name, in addition to the created quarter and year"
 
       - name: signal_names
-        description: 'List aggregation of all available signal names'
+        description: "List aggregation of all available signal names"
 
       - name: unit_details
-        description: 'List aggregation of the unit details per signal. If the length of this value is >10000, we alter to read # of units impacted'
+        description: "List aggregation of the unit details per signal. If the length of this value is >10000, we alter to read # of units impacted"
 
       - name: recommended_product
         description: |
@@ -137,7 +135,7 @@ models:
 
       - name: created_quarter
         description: |
-          {{ doc("sales_product_signals__created_quarter") }}          
+          {{ doc("sales_product_signals__created_quarter") }}
 
       - name: created_at
         description: |
@@ -146,7 +144,6 @@ models:
       - name: updated_at
         description: |
           {{ doc("sales_product_signals__updated_at") }}
-          
 
   - name: eor_product_signals_syncari
     description: |
@@ -154,11 +151,10 @@ models:
       Model Description: This model takes the most recently created EOR signals at the organization level, and ingests them into Salesforce through Syncari.
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
-
 
   - name: upsell_referrals_syncari
     description: |
@@ -166,14 +162,12 @@ models:
       Model Description: This model takes the Upsell order forms that are filled through the product, and ingests them into Salesforce through Syncari to create a lead.
     columns:
       - name: unique_key
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
 
-
 exposures:
-
   - name: syncari
     type: application
     url: TBD

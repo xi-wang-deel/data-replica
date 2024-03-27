@@ -24,4 +24,4 @@ sources:
       - name: combo_web_app_combo_chatbot_export
       - name: users
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }

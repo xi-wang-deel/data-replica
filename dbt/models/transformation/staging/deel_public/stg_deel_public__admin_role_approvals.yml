@@ -1,18 +1,16 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__admin_role_approvals
     description: |
       Data Owner: Penko Atanaschev, Platform Vertical, Internal Tools team
-      
+
       Slack Channel ID: C034Z0KT8BB
 
       DEV Owner: Internal tools team - Konstantin Mikhaliukovich 
 
       This model represents gets all the approvals for requests for access for our Admin tool. 
       Each row is a new approval. This table is linked to the admin_role_requests table.
-      
 
     columns:
       - name: admin_role_approval_id

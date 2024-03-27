@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: int_worker_document_requirements_templates
     description: |
       Data Owner: Orest Tokovenko, Platform & HR

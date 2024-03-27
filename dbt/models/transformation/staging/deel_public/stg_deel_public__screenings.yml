@@ -4,16 +4,16 @@ models:
   - name: stg_deel_public__screenings
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
 
       DEV Owner: Platform Engineering      
-      
+
       This model is for staging the records from the deel_public.screenings source.
 
     columns:
       - name: screening_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

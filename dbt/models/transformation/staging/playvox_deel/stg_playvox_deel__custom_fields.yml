@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_playvox_deel__custom_fields
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from Playvox API request with specific customfields.
 
     columns:
-
       - name: custom_field_id
         description: |
           {{ doc("stg_playvox_deel_custom_fields__custom_field_id") }}
@@ -42,11 +40,11 @@ models:
 
       - name: is_required
         description: |
-          {{ doc("stg_playvox_deel_custom_fields__is_required") }}          
+          {{ doc("stg_playvox_deel_custom_fields__is_required") }}
 
       - name: label
         description: |
-          {{ doc("stg_playvox_deel_custom_fields__label") }}              
+          {{ doc("stg_playvox_deel_custom_fields__label") }}
 
       - name: db_updated_at
         description: |

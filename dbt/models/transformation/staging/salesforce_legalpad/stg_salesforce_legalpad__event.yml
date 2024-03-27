@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__event
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual event records from Salesforce.
 
     columns:

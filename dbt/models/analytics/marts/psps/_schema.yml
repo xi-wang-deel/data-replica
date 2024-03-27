@@ -1,15 +1,14 @@
 version: 2
 
-
 models:
   - name: fact_stripe_charges
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner:
-      
+
       Model Description:
       Table of stripe charges pulled from the Stripe API.
 
@@ -269,15 +268,14 @@ models:
         description: |
           {{ doc("stg_stripe_deel__charges__created_at") }}
 
-
   - name: fact_stripe_disputes
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner:
-      
+
       Model Description:
       Table of stripe transaction disputes pulled from the Stripe API.
 
@@ -453,15 +451,14 @@ models:
         description: |
           {{ doc("stg_stripe_deel__disputes__created_at") }}
 
-
   - name: fact_stripe_payment_methods
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner:
-      
+
       Model Description:
       Table of stripe charges pulled from the Stripe API.
 

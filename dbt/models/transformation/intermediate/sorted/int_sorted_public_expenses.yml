@@ -6,9 +6,9 @@ models:
       Data Owner: Isin Pesch, Contractor Data Team
 
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Victor Lombardi, Contractor Sorted team
-      
+
       This table stores expenses that are imported/inserted into the platform by the user and the transformation for exchange rates.
 
     columns:

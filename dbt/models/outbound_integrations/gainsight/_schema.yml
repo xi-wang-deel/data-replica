@@ -1,17 +1,16 @@
 version: 2
 
 models:
-
   - name: gainsight_profiles
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       Model Description: This model is for presenting Profile level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Person data. 
-      
+
       This model will present a record per profile and organization combination. The transformations for Gainsight Profiles are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric.
-      
+
       Note that this model will only output profiles with profile_type as 'client'.
-      
+
       See below for column descriptions of each field.
     columns:
       - name: profile_key
@@ -73,11 +72,11 @@ models:
 
       - name: organization_role_list
         description: |
-          {{ doc("export_gainsight_profiles__organization_role_list") }}   
+          {{ doc("export_gainsight_profiles__organization_role_list") }}
 
       - name: is_organization_admin
         description: |
-          {{ doc("export_gainsight_profiles__is_organization_admin") }}             
+          {{ doc("export_gainsight_profiles__is_organization_admin") }}
 
       - name: created_at
         description: |
@@ -98,17 +97,15 @@ models:
       - name: deleted_at
         description: |
           {{ doc("export_gainsight_profiles__deleted_at") }}
-         
-          
 
   - name: gainsight_organizations
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       Model Description: This model is for presenting organization level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Company data. 
-      
+
       This model will present a record per organization. The transformations for Gainsight Organizations are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric. 
-      
+
       See below for column descriptions of each field.
     columns:
       - name: organization_id
@@ -198,11 +195,11 @@ models:
 
       - name: count_contracts_active_peo
         description: |
-          {{ doc("dim_organization__count_peo_contracts_active") }}          
+          {{ doc("dim_organization__count_peo_contracts_active") }}
 
       - name: count_contracts_active_hris
         description: |
-          {{ doc("dim_organization__count_hris_contracts_active") }}          
+          {{ doc("dim_organization__count_hris_contracts_active") }}
 
       - name: count_contracts_active_created_last6m
         description: |
@@ -238,7 +235,7 @@ models:
 
       - name: count_countries_three_eor
         description: |
-          {{ doc("dim_organization__count_countries_three_eor") }}                
+          {{ doc("dim_organization__count_countries_three_eor") }}
 
       - name: last_month_revenue
         description: |
@@ -411,17 +408,15 @@ models:
       - name: deleted_at
         description: |
           {{ doc("export_gainsight_organizations__deleted_at") }}
-          
-           
 
   - name: gainsight_events
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       Model Description: This model is for presenting Event records for Gainsight consumption.
-      
+
       This model will present a record per event record. The transformations for Gainsight Events are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric. 
-      
+
       See below for column descriptions of each field.
     columns:
       - name: unique_key
@@ -453,7 +448,7 @@ models:
 
       - name: admin_link
         description: |
-          {{ doc("gainsight_events__admin_link") }}          
+          {{ doc("gainsight_events__admin_link") }}
 
       - name: meta_data
         description: |

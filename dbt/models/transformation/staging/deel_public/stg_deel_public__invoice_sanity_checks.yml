@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__invoice_sanity_checks
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Maksim Kobozev, Invoices Team

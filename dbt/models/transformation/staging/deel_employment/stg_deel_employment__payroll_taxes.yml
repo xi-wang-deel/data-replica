@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__payroll_taxes
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: Sebastian Blasetti
-        
-        This table displays tax information for each employee across different payroll cycles.
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: Sebastian Blasetti
+
+      This table displays tax information for each employee across different payroll cycles.
 
     columns:
       - name: payroll_tax_id

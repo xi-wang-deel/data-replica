@@ -5,10 +5,10 @@ models:
     description: |
       Owner: Elijah Evans
       Slack Channel ID: C05B5SLE8CX
-      
+
       Table used by the Growth Product team to understand the last 365 days of an organization's tenure at Deel,
       filtered to just organizations with more than 1 year of tenure at Deel. This aggregates the monthly values 
-      by month and customer tier. 
+      by month and customer tier.
 
     columns:
       - name: organization_monthly_growth_revenue_id

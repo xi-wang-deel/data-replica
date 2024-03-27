@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: int_playvox_deel__evaluations
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from with Playvox evaluations intermediate table.
 
     columns:
-
       - name: zendesk_ticket_id
         description: |
           {{ doc("stg_playvox_deel_evaluations__zendesk_ticket_id") }}
@@ -54,15 +52,15 @@ models:
 
       - name: agent_cohort_flag
         description: |
-          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}          
+          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
 
       - name: team_leader_id
         description: |
-          {{ doc("stg_playvox_deel_evaluations__team_leader_id") }}              
+          {{ doc("stg_playvox_deel_evaluations__team_leader_id") }}
 
       - name: team_leader
         description: |
-          {{ doc("zendesk_support_deel_users__name") }}              
+          {{ doc("zendesk_support_deel_users__name") }}
 
       - name: team_name
         description: |
@@ -74,7 +72,7 @@ models:
 
       - name: evaluator
         description: |
-          {{ doc("zendesk_support_deel_users__name") }}  
+          {{ doc("zendesk_support_deel_users__name") }}
 
       - name: workload_id
         description: |
@@ -94,7 +92,7 @@ models:
 
       - name: points
         description: |
-          {{ doc("stg_playvox_deel_evaluations__score") }} 
+          {{ doc("stg_playvox_deel_evaluations__score") }}
 
       - name: qa_score
         description: |
@@ -102,11 +100,11 @@ models:
 
       - name: scorecard_goal
         description: |
-          {{ doc("stg_playvox_deel_scorecards__target") }} 
+          {{ doc("stg_playvox_deel_scorecards__target") }}
 
       - name: is_goal_achieved
         description: |
-          {{ doc("stg_playvox_deel_scorecards__target") }} 
+          {{ doc("stg_playvox_deel_scorecards__target") }}
 
       - name: evaluation_date
         description: |

@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: fact_organization_daily
     description: |
       Data Owner: Elijah Evans, Analytics Engineering
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: None
@@ -18,21 +17,21 @@ models:
         tests:
           - unique
           - not_null
-      
+
       - name: date
-        description: 'Day that the activity occurred for a given organization'
-      
+        description: "Day that the activity occurred for a given organization"
+
       - name: is_week_last_day_or_now
-        description: 'Returns TRUE if a given day is the last day of a week or the current day'
+        description: "Returns TRUE if a given day is the last day of a week or the current day"
 
       - name: is_month_last_day_or_now
-        description: 'Returns TRUE if a given day is the last day of a month or the current day'
+        description: "Returns TRUE if a given day is the last day of a month or the current day"
 
       - name: is_quarter_last_day_or_now
-        description: 'Returns TRUE if a given day is the last day of a quarter or the current day'
+        description: "Returns TRUE if a given day is the last day of a quarter or the current day"
 
       - name: is_year_last_day_or_now
-        description: 'Returns TRUE if a given day is the last day of a year or the current day'
+        description: "Returns TRUE if a given day is the last day of a year or the current day"
 
       - name: organization_id
         description: |
@@ -41,12 +40,12 @@ models:
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
-      
+
       - name: account_owner_id
-        description: ''
+        description: ""
 
       - name: business_unit
-        description: 'Business unit derived from custom mapping'
+        description: "Business unit derived from custom mapping"
 
       - name: organization_custom_new_status
         description: |
@@ -62,14 +61,14 @@ models:
       - name: terminations_executed
         description: |
           {{ doc("int_organization_contracts_daily__terminations_executed") }}
-      
+
       - name: terminations_addressable_executed
         description: |
           {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
 
       - name: eor_contracts_gp_migrated
         description: |
-          {{ doc("int_organization_contracts_daily__eor_contracts_gp_migrated") }}          
+          {{ doc("int_organization_contracts_daily__eor_contracts_gp_migrated") }}
 
       - name: addons_active
         description: |
@@ -98,23 +97,23 @@ models:
       - name: zd_tickets_created
         description: |
           {{ doc("int_organization_zd_tickets_daily__tickets_created") }}
-      
+
       - name: reviews_submitted
         description: |
           {{ doc("int_organization_csat_daily__reviews_submitted") }}
-      
+
       - name: good_reviews_submitted
         description: |
           {{ doc("int_organization_csat_daily__good_reviews_submitted") }}
-      
+
       - name: bad_reviews_submitted
         description: |
           {{ doc("int_organization_csat_daily__bad_reviews_submitted") }}
-      
+
       - name: neutral_reviews_submitted
         description: |
           {{ doc("int_organization_csat_daily__neutral_reviews_submitted") }}
-      
+
       - name: invoices_paid
         description: |
           {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
@@ -146,17 +145,17 @@ models:
       - name: revenue_usd
         description: |
           {{ doc("int_organization_revenue_daily__revenue_usd") }}
-      
+
       - name: mrr_usd
         description: |
           {{ doc("int_organization_revenue_daily__mrr_usd") }}
-      
+
       - name: arr_usd
         description: |
           {{ doc("int_organization_revenue_daily__arr_usd") }}
 
       - name: is_organization_active
-        description: 'Returns TRUE if an organization has either revenue above 0 or contracts active above 0 in a given day'
+        description: "Returns TRUE if an organization has either revenue above 0 or contracts active above 0 in a given day"
 
       - name: count_custom_data_reports
         description: |
@@ -282,11 +281,10 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__setup_activation_date") }}
 
-
   - name: fact_organization_monthly
     description: |
       Data Owner: Analytics Engineering
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: None
@@ -301,14 +299,14 @@ models:
           - not_null
 
       - name: date
-        description: 'Month that the activity occurred for a given organization'
+        description: "Month that the activity occurred for a given organization"
 
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
 
       - name: business_unit
-        description: 'Business unit derived from custom mapping'
+        description: "Business unit derived from custom mapping"
 
       - name: organization_custom_new_status
         description: |
@@ -331,7 +329,7 @@ models:
 
       - name: eor_contracts_gp_migrated
         description: |
-          {{ doc("int_organization_contracts_daily__eor_contracts_gp_migrated") }}          
+          {{ doc("int_organization_contracts_daily__eor_contracts_gp_migrated") }}
 
       - name: addons_active
         description: |
@@ -438,7 +436,7 @@ models:
           {{ doc("int_organization_revenue_monthly__mrr_usd_prev_12m") }}
 
       - name: is_organization_active
-        description: 'Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month'
+        description: "Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month"
 
       - name: is_organization_revenue_contributing
-        description: 'Returns TRUE if an organization had at least one contract contributing revenue in a given month'
+        description: "Returns TRUE if an organization had at least one contract contributing revenue in a given month"

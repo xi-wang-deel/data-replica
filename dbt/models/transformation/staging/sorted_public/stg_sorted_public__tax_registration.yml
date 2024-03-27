@@ -2,13 +2,13 @@ version: 2
 
 models:
   - name: stg_sorted_public__tax_registration
-    description: |      
+    description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Victor Lombardi      
-      
+
       Table storing the Sorted tax registration forms.
 
     columns:

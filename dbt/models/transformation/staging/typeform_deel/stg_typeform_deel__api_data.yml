@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_typeform_deel__api_data
-    description:  |
+    description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
 
       This model is for staging the CS typeform data for further downstream transformations.
 
     columns:
-
       - name: unique_record_id
         description: |
           {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
@@ -41,15 +39,15 @@ models:
 
       - name: endpoint
         description: |
-          {{ doc("stg_typeform_deel_api_data__endpoint") }}    
-          
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}
+
       - name: country_answer
         description: |
-          {{ doc("stg_typeform_deel_api_data__country_answer") }}    
+          {{ doc("stg_typeform_deel_api_data__country_answer") }}
 
       - name: country_name
         description: |
-          {{ doc("stg_typeform_deel_api_data__country_name") }}    
+          {{ doc("stg_typeform_deel_api_data__country_name") }}
 
       - name: answer_type
         description: |
@@ -64,7 +62,14 @@ models:
           {{ doc("stg_typeform_deel_api_data__survey_type") }}
         tests:
           - accepted_values:
-              values: ['CSM CSAT', 'OBM CSAT', 'Scale CSAT', 'OBM CSAT 4th Phase - GP', 'OBM CSAT 6th Phase - GP']
+              values:
+                [
+                  "CSM CSAT",
+                  "OBM CSAT",
+                  "Scale CSAT",
+                  "OBM CSAT 4th Phase - GP",
+                  "OBM CSAT 6th Phase - GP",
+                ]
               config:
                 severity: warn
 

@@ -4,9 +4,9 @@ models:
   - name: fact_admin_payment_transaction_info
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
 
       Analytics model for payment transaction info from the deel_admin schema.

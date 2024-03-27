@@ -2,6 +2,13 @@ include: "/looker/views/dbt_payroll/global_payroll/base/dim_gp_entities.view.lkm
 view: +dim_gp_entities {
 
 
+  dimension: is_deactivated_entity {
+    group_label: "Entity Information"
+    description: "Boolean flag from payroll settings table if an entity has a deactivated at timestamp"
+    type: yesno
+    sql:${TABLE}."GP_ENABLED_AT" is not null and not ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
+  }
+
   measure: count_organizations {
     group_label: "Count metrics"
     type: count_distinct

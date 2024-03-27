@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: int_gp_employment_payroll_events_joined
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       DEV Owner: GP
 
       This model is for storing transformed employment payroll events data that joins employments, employment_payroll_events and payroll_events.
@@ -54,7 +53,7 @@ models:
 
       - name: employee_number
         description: |
-          {{ doc("deel_employment_employments__employee_number") }} 
+          {{ doc("deel_employment_employments__employee_number") }}
 
       - name: cycle_start_date
         description: |
@@ -68,7 +67,7 @@ models:
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       DEV Owner: GP
 
       This model is for storing transformed gp employments data that has the first/last cycle info for each employment.
@@ -95,41 +94,35 @@ models:
 
       - name: employee_number
         description: |
-          {{ doc("deel_employment_employments__employee_number") }} 
+          {{ doc("deel_employment_employments__employee_number") }}
 
       - name: is_payroll_entity_active
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
 
       - name: starter_cycle_start_date
-        description:
-          Start date of employee's payroll cycle with starter label
+        description: Start date of employee's payroll cycle with starter label
 
       - name: leaver_cycle_start_date
-        description:
-          Start date of employee's first payroll cycle with leaver label
+        description: Start date of employee's first payroll cycle with leaver label
 
       - name: first_cycle_generated_start_date
-        description:
-          Start date of employee's first payroll cycle at deel
+        description: Start date of employee's first payroll cycle at deel
 
       - name: last_cycle_generated_start_date
-        description:
-          Start date of employee's last generated payroll cycle at deel, including one-off payments
+        description: Start date of employee's last generated payroll cycle at deel, including one-off payments
 
       - name: activity_start_month
-        description:
-          Month of employee's first payroll cycle at deel
+        description: Month of employee's first payroll cycle at deel
 
       - name: activity_end_month
-        description:
-          Month of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle
+        description: Month of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle
 
   - name: int_payroll_event_steps_mapped
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       DEV Owner: GP
 
       This model is for storing transformed payroll event steps data that's on payroll event level and dimensionalizes steps mapped to payroll calendar.
@@ -161,11 +154,11 @@ models:
 
       - name: first_payslip_published_at
         description: |
-          {{ doc("int_payroll_calendar_first_payslip_published_at") }}    
+          {{ doc("int_payroll_calendar_first_payslip_published_at") }}
 
       - name: last_payslip_published_at
         description: |
-          {{ doc("int_payroll_calendar_last_payslip_published_at") }}    
+          {{ doc("int_payroll_calendar_last_payslip_published_at") }}
 
       - name: is_liability_payment_uploaded
         description: |
@@ -197,11 +190,11 @@ models:
 
       - name: expected_payroll_approval_date
         description: |
-          {{ doc("deel_employment_payroll_calendar__payroll_approval_date") }}          
+          {{ doc("deel_employment_payroll_calendar__payroll_approval_date") }}
 
       - name: expected_payroll_funding_date
         description: |
-          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}          
+          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}
 
       - name: expected_payment_receipt_date
         description: |
@@ -229,11 +222,11 @@ models:
 
       - name: first_payroll_published_at
         description: |
-          {{ doc("int_payroll_event_first_payroll_published_at") }}          
+          {{ doc("int_payroll_event_first_payroll_published_at") }}
 
       - name: last_payroll_published_at
         description: |
-          {{ doc("int_payroll_event_last_payroll_published_at") }}          
+          {{ doc("int_payroll_event_last_payroll_published_at") }}
 
       - name: first_payroll_approved_at
         description: |
@@ -244,12 +237,12 @@ models:
           {{ doc("int_payroll_event_last_payroll_approved_at") }}
 
   - name: int_gp_customer_deliverables
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: Global Payroll EMEA
-        
-        Intermediate table that joins the payroll customer deliverables data sources to identify which entities have used the feature 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: Global Payroll EMEA
+
+      Intermediate table that joins the payroll customer deliverables data sources to identify which entities have used the feature
 
     columns:
       - name: unique_key
@@ -332,12 +325,12 @@ models:
           {{ doc("int_gp_customer_deliverables__entity_document_updated_at") }}
 
   - name: int_gp_pricing
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Intermediate model with gp pricing per entity 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Intermediate model with gp pricing per entity
 
     columns:
       - name: unique_key

@@ -4,16 +4,16 @@ models:
   - name: stg_deel_public__referral_invitation_rewards
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: Platform Engineering      
 
       Staging file containing source data from deel_public.referral_invitation_rewards
 
     columns:
       - name: referral_reward_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

@@ -8,8 +8,8 @@ snapshots:
       - name: eor_sow_id
         description: Technical ID
         tests:
-        - unique:
-            where: "dbt_valid_to is null"
+          - unique:
+              where: "dbt_valid_to is null"
 
       - name: eor_contract_id
         description: Link to eor_contracts table
@@ -19,8 +19,21 @@ snapshots:
 
         tests:
           - accepted_values:
-              values: ['rejected', 'under_review', 'outdated', 'waiting_for_eor_sign', 'waiting_for_employee_sign', 'cancelled', 'void', 
-                        'waiting_for_client_sign', 'active', 'upcoming', 'waiting_for_employee_contract', 'preparing_custom']
+              values:
+                [
+                  "rejected",
+                  "under_review",
+                  "outdated",
+                  "waiting_for_eor_sign",
+                  "waiting_for_employee_sign",
+                  "cancelled",
+                  "void",
+                  "waiting_for_client_sign",
+                  "active",
+                  "upcoming",
+                  "waiting_for_employee_contract",
+                  "preparing_custom",
+                ]
 
       - name: sent_to_client_at
         description: Date contract sent to client
@@ -73,15 +86,15 @@ snapshots:
       - name: employment_type
         description: Part or full time
 
-        tests: 
+        tests:
           - accepted_values:
-              values: ['part time', 'full time']
+              values: ["part time", "full time"]
 
       - name: employee_qualification
         description: employee or manager
-        tests: 
+        tests:
           - accepted_values:
-              values: ['employee', 'manager']
+              values: ["employee", "manager"]
 
       - name: scope
         description: Contract scope

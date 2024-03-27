@@ -4,7 +4,7 @@ models:
   - name: stg_deel_cards__replacement_cards
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       Staging model for the deel_cards.replacement_cards source.

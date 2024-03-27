@@ -5,9 +5,9 @@ models:
     description: |
       Data Owner: Luiza Milene, EOR
       Slack Channel ID: C05C6K760TA
-      
+
       Dev Owner: EOR Engineering
-      
+
       Table storing transformed Deel Time Tracking Data.
 
     columns:
@@ -154,5 +154,4 @@ models:
 
       - name: weekdays_in_cycle
         description: |
-          {{ doc("int_deel_time_tracking__weekdays_in_cycle") }}    
-
+          {{ doc("int_deel_time_tracking__weekdays_in_cycle") }}

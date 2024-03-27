@@ -1,13 +1,13 @@
 version: 2
 
-models:  
+models:
   - name: stg_deel_public__g2n_report_items_variance_reasons
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: Albert Llebaria Fabriàs
-        
-        This table contains records of all variance reasons for G2N report items. 
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: Albert Llebaria Fabriàs
+
+      This table contains records of all variance reasons for G2N report items.
 
     columns:
       - name: g2n_report_item_variance_reason_id

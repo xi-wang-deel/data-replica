@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: stg_api__notional_interest_rates
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C03Q130KANL
-        Dev Owner: Felix Weizman, Treasury R&D
-        
-        This model captures daily interest rates on JP Morgan cash accounts we use for Notional Pooling. Due to the size of money we hold in these accounts, we want to use these interest rates to calculate the revenue we are generating.
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C03Q130KANL
+      Dev Owner: Felix Weizman, Treasury R&D
+
+      This model captures daily interest rates on JP Morgan cash accounts we use for Notional Pooling. Due to the size of money we hold in these accounts, we want to use these interest rates to calculate the revenue we are generating.
 
     columns:
       - name: credit_base_rate

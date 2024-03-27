@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__eor_contract_job_scope_update_overview
-    description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
-        Dev Owner: None
-        
-        This table contains instances of job title/description changes to EOR contracts by internal Deel employees
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+
+      This table contains instances of job title/description changes to EOR contracts by internal Deel employees
 
     columns:
-
       - name: job_scope_update_id
         description: |
           {{ doc("stg_deel_public__eor_contract_job_scope_update_overview__job_scope_update_id") }}

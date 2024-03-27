@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hris_profile_static
     description: |
       Data Owner: Orest Tokovenko, Platform Team

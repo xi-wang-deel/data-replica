@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__pro_rata_payments
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
-      
+
       This model is for staging the records from the deel_public.pro_rata_payments source.
       Commonly first and last payments of a contract
 

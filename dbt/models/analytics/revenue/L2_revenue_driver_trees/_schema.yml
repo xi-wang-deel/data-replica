@@ -24,8 +24,7 @@ models:
           - 3) The same
         tests:
           - accepted_values:
-              values: [ '1) Negative','2) Positive','3) The same' ]
-
+              values: ["1) Negative", "2) Positive", "3) The same"]
 
       - name: level_2
         description: |
@@ -58,7 +57,6 @@ models:
       - name: revenue_impact
         description: "Total impact of a given bucket. Calculated as: (avg_revenue - avg_previous_revenue) * count_number_of_contracts)"
 
-
   - name: eor_driver_tree
     description: |
       Owner: Kevyn Borges
@@ -83,8 +81,7 @@ models:
           - 3) The same
         tests:
           - accepted_values:
-              values: [ '1) Negative','2) Positive','3) The same' ]
-
+              values: ["1) Negative", "2) Positive", "3) The same"]
 
       - name: level_2
         description: |
@@ -141,8 +138,7 @@ models:
           - 3) The same
         tests:
           - accepted_values:
-              values: [ '1) Negative','2) Positive','3) The same' ]
-
+              values: ["1) Negative", "2) Positive", "3) The same"]
 
       - name: level_2
         description: |
@@ -226,7 +222,7 @@ models:
           - 3) The same
         tests:
           - accepted_values:
-              values: [ '1) Negative','2) Positive','3) The same' ]
+              values: ["1) Negative", "2) Positive", "3) The same"]
 
       - name: level_2
         description: |
@@ -245,7 +241,7 @@ models:
           - 2.6) FX rate up
           - 3) The same
           - Unknown
-          
+
           Different from EOR, SAAS and Shield driver trees, we don't have contracts for Fintech so we are working with organization and profile
           and for Fintech we have more fields to consider to analyse a increase/decrease at Revenue like FX Rate, number of FX Invoices, 
           amount per fx invoice, fx transactions and etc.

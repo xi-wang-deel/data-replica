@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__field_option
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -15,16 +14,16 @@ models:
     columns:
       - name: id
         description: |
-            {{ doc("jira_deel_field_option__id") }}
+          {{ doc("jira_deel_field_option__id") }}
 
       - name: parent_id
         description: |
-            {{ doc("jira_deel_field_option__parent_id") }}
+          {{ doc("jira_deel_field_option__parent_id") }}
 
       - name: name
         description: |
-            {{ doc("jira_deel_field_option__name") }}
+          {{ doc("jira_deel_field_option__name") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_field_option___fivetran_synced") }}
+          {{ doc("jira_deel_field_option___fivetran_synced") }}

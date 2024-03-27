@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: int_deel_hr__hris_profiles
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
-      
+
       Slack Channel ID: C05B5SLE8CX
 
       DEV Owner: 

@@ -4,12 +4,11 @@ models:
   - name: stg_api__raw_datadog_logs
     description: |
       Data Owner: Analytics Engineering
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       Storing deel public api logs from the data dog on a timestamp-level.
       Data starts from 2022-12-22.
-
 
     columns:
       - name: request_id
@@ -59,7 +58,7 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ['delete', 'get', 'patch', 'post', 'put']
+              values: ["delete", "get", "patch", "post", "put"]
 
       - name: resource
         description: |

@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: legalpad_visa_beneficiaries
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: 
-      
-      This model is for storing transformed visa beneficiary data from Legalpad Salesforce. 
+
+      This model is for storing transformed visa beneficiary data from Legalpad Salesforce.
 
     columns:
       - name: beneficiary_id
@@ -23,10 +22,10 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: 
-      
-      This model is for storing transformed visa case data from Legalpad Salesforce. 
+
+      This model is for storing transformed visa case data from Legalpad Salesforce.
 
     columns:
       - name: sf_case_id
@@ -40,10 +39,10 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: 
-      
-      This model is for storing transformed visa submission data from Legalpad Salesforce. 
+
+      This model is for storing transformed visa submission data from Legalpad Salesforce.
 
     columns:
       - name: submission_id
@@ -57,10 +56,10 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: 
-      
-      This model is for storing transformed data from Legalpad Salesforce that includes two records for each case. One record for 75% case completion, and one record for case final decision. 
+
+      This model is for storing transformed data from Legalpad Salesforce that includes two records for each case. One record for 75% case completion, and one record for case final decision.
 
     columns:
       - name: case_rev_surrogate_key
@@ -74,9 +73,9 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: 
-      
+
       This model is for storing transformed visa case history data from Legalpad Salesforce.
 
     columns:
@@ -91,7 +90,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing enriched visa immigration assessment information from the Mobility product database.
 
     columns:
@@ -142,7 +141,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing Mobility Support Requests information from the Mobility product database.
 
     columns:
@@ -201,7 +200,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing Mobility Visa Applicant information from the Mobility product database.
 
     columns:
@@ -216,7 +215,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing enriched Mobility Visa application information from the Mobility product database.
 
     columns:
@@ -263,7 +262,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2     
-      
+
       This model is for storing Mobility Visa information from the Mobility product database.
 
     columns:
@@ -305,7 +304,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing Mobility Visa quote information from the Mobility product database.
 
     columns:
@@ -386,7 +385,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing enriched Mobility Work Authorization Verification information from the Mobility product database.
 
     columns:
@@ -401,7 +400,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing Mobility VIA additional questions from the Mobility product database.
 
     columns:
@@ -412,18 +411,17 @@ models:
           - unique
           - not_null
 
-
   - name: deel_mobility_wav_stage_duration
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing the time in status for every WAV ticket from the Mobility product database.
 
     columns:
       - name: unique_key
         description: |
-            {{ doc("int_deel_mobility_wav_stage_duration__unique_key") }}
+          {{ doc("int_deel_mobility_wav_stage_duration__unique_key") }}
         tests:
           - unique
           - not_null
@@ -438,13 +436,13 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing the time in status for every VIA ticket from the Mobility product database.
 
     columns:
       - name: unique_key
         description: |
-            {{ doc("int_deel_mobility_via_stage_duration__unique_key") }}
+          {{ doc("int_deel_mobility_via_stage_duration__unique_key") }}
         tests:
           - unique
           - not_null
@@ -459,29 +457,28 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing the visa wait list data from the Mobility product database.
 
     columns:
       - name: visa_wait_list_request_id
         description: |
-            {{ doc("deel_mobility_visa_wait_list_requests__id") }}
+          {{ doc("deel_mobility_visa_wait_list_requests__id") }}
         tests:
           - unique
           - not_null
-
 
   - name: deel_mobility_quotes
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing the flexible quote information from the Mobility product database.
 
     columns:
       - name: quote_id
         description: |
-            {{ doc("deel_mobility_quote__quote_id") }}
+          {{ doc("deel_mobility_quote__quote_id") }}
         tests:
           - unique
           - not_null
@@ -547,13 +544,13 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       This model is for storing the flexible quote line item information from the Mobility product database.
 
     columns:
       - name: quote_item_id
         description: |
-            {{ doc("deel_mobility_quote_item__quote_item_id") }}
+          {{ doc("deel_mobility_quote_item__quote_item_id") }}
         tests:
           - unique:
               config:
@@ -606,7 +603,6 @@ models:
       - name: updated_at
         description: "date the subscription was last updated"
 
-
   - name: deel_mobility_retention
     description: |
       Data Owner: Javier Diez, Platform Team
@@ -647,7 +643,6 @@ models:
       - name: active_percentage
         description: |
           {{ doc("active_percentage") }}
-          
 
   - name: deel_mobility_visa_types
     description: |
@@ -747,12 +742,12 @@ models:
           {{ doc("education_level_required") }}
 
   - name: deel_mobility_application_stage_duration
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for storing the time in status for every application ticket from the Mobility product database.
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing the time in status for every application ticket from the Mobility product database.
 
     columns:
       - name: unique_key

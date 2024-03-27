@@ -54,4 +54,3 @@ models:
       - name: is_off_platform
         description: |
           {{ doc("stg_deel_public__eor_sow_qes__is_off_platform") }}
-

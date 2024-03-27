@@ -5,7 +5,7 @@ models:
     description: |
       Data Owner: Yujun Liu, Payroll Data Team
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       DEV Owner: Core Payroll EMEA
 
       This staging file is for preparing the payroll_verification_details data for downstream data modeling.

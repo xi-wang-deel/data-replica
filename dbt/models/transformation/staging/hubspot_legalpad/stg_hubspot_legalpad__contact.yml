@@ -4,7 +4,7 @@ models:
   - name: stg_hubspot_legalpad__contact
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual contact records from Hubspot and the information about each contact.
 
     columns:

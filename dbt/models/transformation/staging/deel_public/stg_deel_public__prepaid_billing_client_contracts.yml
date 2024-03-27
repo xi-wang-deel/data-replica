@@ -42,7 +42,7 @@ models:
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__status") }}
         tests:
           - accepted_values:
-              values: ['ACTIVE', 'NOT_STARTED', 'CANCELLED', 'COMPLETED']
+              values: ["ACTIVE", "NOT_STARTED", "CANCELLED", "COMPLETED"]
 
       - name: prepaid_amount_total
         description: |

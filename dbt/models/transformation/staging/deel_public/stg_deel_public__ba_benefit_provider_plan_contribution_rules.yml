@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__ba_benefit_provider_plan_contribution_rules
     description: |
       Data Owner: Charles Verrell, EOR
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
@@ -27,7 +26,7 @@ models:
       - name: coverage_group
         description: |
           {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__coverage_group") }}
-      
+
       - name: employee_contribution_type
         description: |
           {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_type") }}

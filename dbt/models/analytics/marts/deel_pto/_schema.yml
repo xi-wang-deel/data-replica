@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: deel_pto_employee_status
     description: |
       Data Owner: Elijah Evans, Platform Data Team
-      
+
       Slack Channel ID: C05B5SLE8CX
 
       DEV Owner: N/A
