@@ -43,7 +43,7 @@ eor_work_hours as (
         c.contract_id,
         sow.work_hours_per_week
     from {{ ref('int_eor_sow') }} as sow
-        left join {{ ref('base_eor_contracts') }} as c
+        left join {{ ref('stg_deel_public__eor_contracts') }} as c
             on sow.eor_contract_id = c.eor_contract_id
     qualify row_number() over (partition by sow.eor_contract_id order by sow.updated_at desc) = 1 --same eor contract could have one active and 1+ inactive sow
 ),
@@ -169,18 +169,18 @@ salary_usd as (
         ct.employment_id,
 
         -- Gross Salary in USD
-        round(ct.worker_gross_salary / fx_sd.fx_rate, 2) as gross_salary_usd_fx_effective_date,
+--         round(ct.worker_gross_salary / fx_sd.fx_rate, 2) as gross_salary_usd_fx_effective_date,
         round(ct.worker_gross_salary / fx_t.fx_rate, 2) as gross_salary_usd_fx_today,
 
         -- Annual Gross Salary in USD
-        round(ct.worker_annual_gross_salary / fx_sd.fx_rate, 2) as annual_gross_salary_usd_fx_effective_date,
+--         round(ct.worker_annual_gross_salary / fx_sd.fx_rate, 2) as annual_gross_salary_usd_fx_effective_date,
         round(ct.worker_annual_gross_salary / fx_t.fx_rate, 2) as annual_gross_salary_usd_fx_today
 
     from contract_terms as ct
-        left join {{ ref('int_forex') }} as fx_sd
-            on
-                ct.worker_compensation_effective_date = fx_sd.conversion_date
-                and ct.worker_pay_currency = fx_sd.to_currency
+--         left join {{ ref('int_forex') }} as fx_sd
+--             on
+--                 ct.worker_compensation_effective_date = fx_sd.conversion_date
+--                 and ct.worker_pay_currency = fx_sd.to_currency
         left join {{ ref('int_forex') }} as fx_t
             on
                 current_date() = fx_t.conversion_date
@@ -213,11 +213,11 @@ final as (
         ct.worker_annual_gross_salary,
 
         -- Gross Salary in USD
-        usd.gross_salary_usd_fx_effective_date,
+--         usd.gross_salary_usd_fx_effective_date,
         usd.gross_salary_usd_fx_today,
 
         -- Annual Gross Salary in USD
-        usd.annual_gross_salary_usd_fx_effective_date,
+--         usd.annual_gross_salary_usd_fx_effective_date,
         usd.annual_gross_salary_usd_fx_today,
 
         -- Booleans
