@@ -34,6 +34,7 @@ with DAG(
     max_active_runs=1,
     catchup=False,
     schedule_interval="@daily",
+    concurrency=2,
 ) as dag:
     create_schema = SnowflakeOperator(
         task_id="create_schema",

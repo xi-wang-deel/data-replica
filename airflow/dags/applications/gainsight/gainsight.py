@@ -20,10 +20,11 @@ default_args = {
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
     "params": {
-        "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
+        "date_from": pendulum.today(tz="UTC").subtract(days=3).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
+        "page_size": 1000,
     },
-    "max_active_tasks": 1,
+    "concurrency": 1,
 }
 
 columns_dict = {
@@ -45,7 +46,7 @@ with DAG(
     tags=["gainsight", "api", "dbt"],
     default_args=default_args,
     max_active_runs=1,
-    max_active_tasks=1,
+    concurrency=1,
     description="Fetch gainsight data and create data models",
     catchup=False,
 ) as dag:
@@ -64,18 +65,19 @@ with DAG(
     #     on_failure_callback=send_dbt_failure_alert,
     # )
     groups = []
-    for endpoint in ["task", "cta", "successPlan"]:
+    for endpoint in ["task", "cta", "successPlan", "activity"]:
         with TaskGroup(group_id=endpoint, dag=dag) as tg:
             extract = GainsightApiOperator(
                 task_id="fetch",
                 endpoint_type=endpoint,
                 columns_list=(
-                    columns_dict[endpoint]
+                    columns_dict.get(endpoint)
                     if endpoint in columns_dict
                     else columns_dict["task"]
                 ),
                 date_from="{{ params.date_from }}",
                 date_to="{{ params.date_to }}",
+                page_size="{{ params.page_size }}",
             )
 
             # load = SnowflakeOperator(
