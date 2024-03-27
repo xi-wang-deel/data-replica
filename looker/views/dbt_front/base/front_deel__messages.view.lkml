@@ -96,6 +96,12 @@ view: front_deel__messages {
     description: "For outbound messages, the number of seconds between starting a draft message and sending the message"
   }
 
+  dimension: business_hours_since_previous_incoming_message {
+    type: number
+    sql: ${TABLE}.business_hours_since_previous_incoming_message ;;
+    description: "Only relevant for outbound messages: business hours since previous inbound message was sent (excluding weekend days)"
+  }
+
   dimension: first_message_in_conversation {
     type: yesno
     sql: ${TABLE}.first_message_in_conversation ;;
@@ -146,7 +152,9 @@ view: front_deel__messages {
       week,
       month,
       quarter,
-      year
+      year,
+      hour_of_day,
+      day_of_week
     ]
     sql: ${TABLE}.next_replied_at ;;
     description: "For incoming messages, the timestamp of the next outbound reply"
@@ -161,7 +169,9 @@ view: front_deel__messages {
       week,
       month,
       quarter,
-      year
+      year,
+      hour_of_day,
+      day_of_week
     ]
     sql: ${TABLE}.previous_incoming_message_at ;;
     description: "For outgoing messages, the timestamp of the previous incoming message"

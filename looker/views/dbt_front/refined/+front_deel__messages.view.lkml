@@ -52,7 +52,7 @@ view: +front_deel__messages {
   }
 
   set: sla_details {
-    fields: [message_id, conversation_id, message_created_at_time, message_direction, hours_time_since_previous_incoming_message, first_outbound_message_in_conversation, follow_up_message_without_response, has_sla_message_breach]
+    fields: [message_id, conversation_id, message_created_at_time, message_direction, hours_time_since_previous_incoming_message, first_outbound_message_in_conversation, follow_up_message_without_response, has_sla_message_breach_business_hours]
   }
 #}
 
@@ -113,14 +113,36 @@ view: +front_deel__messages {
     sql_end: ${message_created_at_time} ;;
   }
 
-  dimension: has_sla_message_breach {
+  dimension: has_sla_message_breach_business_hours {
+    group_label: "SLA flags"
     type: yesno
-    sql: (${hours_time_since_previous_incoming_message} > {% parameter sla_breach_hours %}) and ${follow_up_message_without_response} = false ;;
+    sql: (${business_hours_since_previous_incoming_message} > {% parameter sla_breach_hours %})
+          and ${follow_up_message_without_response} = false
+          and ${message_direction} = 'outbound' ;;
+  }
+
+  dimension: has_sla_message_warning_business_hours {
+    group_label: "SLA flags"
+    type: yesno
+    sql: (${business_hours_since_previous_incoming_message} > {% parameter sla_warning_hours %})
+          and ${follow_up_message_without_response} = false
+          and ${message_direction} = 'outbound' ;;
+  }
+
+  dimension: has_sla_message_breach {
+    group_label: "SLA flags"
+    type: yesno
+    sql: (${hours_time_since_previous_incoming_message} > {% parameter sla_breach_hours %})
+          and ${follow_up_message_without_response} = false
+          and ${message_direction} = 'outbound' ;;
   }
 
   dimension: has_sla_message_warning {
+    group_label: "SLA flags"
     type: yesno
-    sql: (${hours_time_since_previous_incoming_message} > {% parameter sla_warning_hours %}) and ${follow_up_message_without_response} = false ;;
+    sql: (${hours_time_since_previous_incoming_message} > {% parameter sla_warning_hours %})
+          and ${follow_up_message_without_response} = false
+          and ${message_direction} = 'outbound' ;;
   }
 
   dimension: handle_time_minutes {
@@ -148,6 +170,7 @@ view: +front_deel__messages {
 #{
 
 measure: average_response_time_secs {
+  hidden: yes
   type: average
   group_label: "Average Response Time"
   sql: ${seconds_time_since_previous_incoming_message} ;;
@@ -161,6 +184,7 @@ measure: average_response_time_secs {
 }
 
   measure: average_response_time_minutes {
+    hidden: yes
     type: average
     group_label: "Average Response Time"
     sql: ${minutes_time_since_previous_incoming_message} ;;
@@ -186,7 +210,21 @@ measure: average_response_time_secs {
     drill_fields: [sla_details*]
   }
 
+  measure: average_response_time_business_hours {
+    type: average
+    group_label: "Average Response Time"
+    sql: ${business_hours_since_previous_incoming_message} ;;
+    filters: {
+      field: follow_up_message_without_response
+      value: "No"
+    }
+    value_format_name: decimal_2
+    description: "Average Response Time in business hours"
+    drill_fields: [sla_details*]
+  }
+
   measure: average_first_response_time_secs {
+    hidden: yes
     type: average
     group_label: "Average First Response Time"
     sql: ${seconds_time_since_previous_incoming_message} ;;
@@ -200,6 +238,7 @@ measure: average_response_time_secs {
   }
 
   measure: average_first_response_time_minutes {
+    hidden: yes
     type: average
     group_label: "Average First Response Time"
     sql: ${minutes_time_since_previous_incoming_message} ;;
@@ -222,6 +261,19 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_2
     description: "Average First Response Time in hours"
+    drill_fields: [sla_details*]
+  }
+
+  measure: average_first_response_time_business_hours {
+    type: average
+    group_label: "Average First Response Time"
+    sql: ${business_hours_since_previous_incoming_message} ;;
+    filters: {
+      field: first_outbound_message_in_conversation
+      value: "Yes"
+    }
+    value_format_name: decimal_2
+    description: "Average First Response Time in business hours"
     drill_fields: [sla_details*]
   }
 
@@ -331,7 +383,7 @@ measure: average_response_time_secs {
     type: count_distinct
     sql: ${message_id} ;;
     filters: {
-      field: has_sla_message_breach
+      field: has_sla_message_breach_business_hours
       value: "Yes"
     }
     group_label: "SLA Counts"
@@ -343,7 +395,7 @@ measure: average_response_time_secs {
     type: count_distinct
     sql: ${message_id} ;;
     filters: {
-      field: has_sla_message_warning
+      field: has_sla_message_warning_business_hours
       value: "Yes"
     }
     group_label: "SLA Counts"
