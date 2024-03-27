@@ -516,6 +516,12 @@ view: dim_profile {
     sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
   }
 
+  dimension: profile_current_admin_tags {
+    type: string
+    sql: ${TABLE}."PROFILE_CURRENT_ADMIN_TAGS"::text ;;
+    description: "List of tags associated to a profile in admin"
+  }
+
   dimension: days_from_dispute_to_edd1_approval {
     type: number
     sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_CDD1_APPROVAL" ;;
