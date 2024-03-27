@@ -23,6 +23,16 @@ view: +fact_org_integration_lifecycle_events {
 ############
 
 #{
+  set: detail {
+    fields: [activity_month,
+      organization_id,
+      is_active,
+      lifecycle_status,
+      first_active_month,
+      last_active_month,
+      activity_details
+    ]
+    }
 #}
 
 #########################
@@ -37,6 +47,12 @@ view: +fact_org_integration_lifecycle_events {
 #################
 
 #{
+  measure: count_organization {
+    type: count_distinct
+    description: "count unique organizations"
+    sql: ${organization_id};;
+    drill_fields: [detail*]
+  }
 #}
 
 #########################################
