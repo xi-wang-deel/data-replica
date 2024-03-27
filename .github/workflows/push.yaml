@@ -121,6 +121,8 @@ jobs:
           aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "requirements.txt"
           aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup_requirements.txt"
           aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup.sh"
+          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "requirements_2_8.txt"
+          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup_2_8.sh"
       - name: zip plugins
         run: |
           cd airflow/plugins
