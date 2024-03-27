@@ -166,15 +166,15 @@ contract_terms as (
 
 salary_usd as (
     select
-        employment_id,
+        ct.employment_id,
 
         -- Gross Salary in USD
         round(ct.worker_gross_salary / fx_sd.fx_rate, 2) as gross_salary_usd_fx_effective_date,
         round(ct.worker_gross_salary / fx_t.fx_rate, 2) as gross_salary_usd_fx_today,
 
         -- Annual Gross Salary in USD
-        round(worker_annual_gross_salary / fx_sd.fx_rate, 2) as annual_gross_salary_usd_fx_effective_date,
-        round(worker_annual_gross_salary / fx_t.fx_rate, 2) as annual_gross_salary_usd_fx_today
+        round(ct.worker_annual_gross_salary / fx_sd.fx_rate, 2) as annual_gross_salary_usd_fx_effective_date,
+        round(ct.worker_annual_gross_salary / fx_t.fx_rate, 2) as annual_gross_salary_usd_fx_today
 
     from contract_terms as ct
         left join {{ ref('int_forex') }} as fx_sd
