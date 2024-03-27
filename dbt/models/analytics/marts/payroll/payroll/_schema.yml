@@ -1720,3 +1720,107 @@ models:
       - name: task_due_at
         description: |
           {{ doc("fact_prm_pcc_activity__task_due_at") }}
+
+  - name: fact_g2n_report_item_variances
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table stores all g2n report items variances and their reasons. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_g2n_report_item_variances__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__contract_id") }}
+
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__g2n_report_item_id") }}
+
+      - name: g2n_report_item_variance_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__g2n_report_item_variance_id") }}
+
+      - name: g2n_report_item_variance_reason_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__g2n_report_item_variance_reason_id") }}
+
+      - name: last_g2n_report_item_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__last_g2n_report_item_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__payroll_event_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__payroll_report_column_id") }}
+
+      - name: has_custom_note
+        description: |
+          {{ doc("fact_g2n_report_item_variances__has_custom_note") }}
+
+      - name: last_variance_value
+        description: |
+          {{ doc("fact_g2n_report_item_variances__last_variance_value") }}
+
+      - name: variance_category
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_category") }}
+
+      - name: variance_difference
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_difference") }}
+
+      - name: variance_label
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_label") }}
+
+      - name: variance_percentual_difference
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_percentual_difference") }}
+
+      - name: variance_reason_default_note
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_reason_default_note") }}
+
+      - name: variance_reason_is_active
+        description: |
+          {{ doc("fact_g2n_report_item_variances__is_variance_reason_active") }}
+
+      - name: variance_reason_title
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_reason_title") }}
+
+      - name: variance_status
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_status") }}
+
+      - name: variance_subcategory
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_subcategory") }}
+
+      - name: variance_value
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_value") }}
+
+      - name: variance_created_at
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_created_at") }}
+
+      - name: variance_reason_created_at
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_reason_created_at") }}
+
+      - name: variance_updated_at
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_updated_at") }}
