@@ -59,7 +59,7 @@ view: deel_mobility_visa_types {
 
   dimension: region {
     type: string
-    sql: ${TABLE}.deel_mobility_region ;;
+    sql: ${TABLE}.deel_region ;;
     description: "deel mobility region of the country"
   }
 
