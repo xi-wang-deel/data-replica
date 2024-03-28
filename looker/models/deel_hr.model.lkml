@@ -107,7 +107,7 @@ explore: deel_hr_workflows {
     view_label: "Workflow Triggers"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_errors.hris_workflow_id};;
+    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_triggers.hris_workflow_id};;
   }
 
   join: deel_hr_workflow_errors {
