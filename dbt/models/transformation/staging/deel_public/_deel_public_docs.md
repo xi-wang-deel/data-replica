@@ -5446,6 +5446,10 @@ Currency used to pay for withdrawal - Currency Deel actually used for this trans
 Name of the beneficiary of the withdrawal
 {% enddocs %}
 
+{% docs stg_deel_public__withdrawal__ict_card_brand %}
+Brand of card used for instant_card_transfer (ict) payment method: VISA, MC (i.e. Mastercard), null
+{% enddocs %}
+
 {% docs stg_deel_public__withdrawal__settlement_amount %}
 Amount of sent money - Amount Deel actually used for this transaction from Deel account
 {% enddocs %}
