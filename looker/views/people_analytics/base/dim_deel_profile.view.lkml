@@ -423,13 +423,13 @@ view: dim_deel_profile {
     description: ""
   }
 
-  dimension: days_from_dispute_to_edd1_approval {
+  dimension: days_from_dispute_to_cdd1_approval {
     type: number
-    sql: ${TABLE}.days_from_dispute_to_edd1_approval ;;
+    sql: ${TABLE}.days_from_dispute_to_cdd1_approval ;;
     description: ""
   }
 
-  dimension_group: edd1_approval_date {
+  dimension_group: cdd1_approval_date {
     type: time
     timeframes: [
       raw,
@@ -440,7 +440,7 @@ view: dim_deel_profile {
       quarter,
       year
     ]
-    sql: ${TABLE}.edd1_approval_date ;;
+    sql: ${TABLE}.cdd1_approval_date ;;
     description: ""
   }
 

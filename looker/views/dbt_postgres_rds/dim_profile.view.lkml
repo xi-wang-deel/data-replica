@@ -528,7 +528,7 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
-  dimension_group: edd1_approval_date {
+  dimension_group: cdd1_approval_date {
     type: time
     timeframes: [
       time,
@@ -707,10 +707,10 @@ view: dim_profile {
     drill_fields: [detail*]
   }
 
-  measure: avg_days_from_dispute_to_edd1_approval {
+  measure: avg_days_from_dispute_to_cdd1_approval {
     type: average
     value_format: "0.00"
-    sql:  ${days_from_dispute_to_edd1_approval} ;;
+    sql:  ${days_from_dispute_to_cdd1_approval} ;;
     drill_fields: [detail*]
   }
 }

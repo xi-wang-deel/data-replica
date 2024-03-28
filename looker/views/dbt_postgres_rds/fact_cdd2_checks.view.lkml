@@ -1,10 +1,10 @@
-view: fact_edd2_checks {
+view: fact_cdd2_checks {
   sql_table_name:
     -- if dev -- dev_analytics.dbt_postgres_rds.fact_cdd2_checks
     -- if prod -- analytics.dbt_postgres_rds.fact_cdd2_checks
     ;;
 
-  dimension: edd2_check_id {
+  dimension: cdd2_check_id {
     alias: [cdd2_check_id]
     type: number
     primary_key: yes
@@ -55,6 +55,6 @@ view: fact_edd2_checks {
 
   measure: count_checks {
     type: count_distinct
-    sql: ${edd2_check_id} ;;
+    sql: ${cdd2_check_id} ;;
   }
 }
