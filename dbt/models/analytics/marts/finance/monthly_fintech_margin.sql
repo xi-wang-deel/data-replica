@@ -169,6 +169,34 @@ not_paid_invoices as (
     group by all
 ),
 
+
+payin_late_payment_fee as (
+    /*
+    The invoice total_volume, payment_exchange_fixed_revenue, fx_final_usd_amount and count_transactions are already in the payin cte
+    if we add these fields here again, we'll be double counting it.
+     */
+    select
+        date_trunc('month', fi.issued_at) as month, -- the revenue date is the child invoice issued_at
+        fm.provider as provider,
+        0 as total_volumes_usd,
+        round(sum(coalesce(tr.revenue_usd, 0)), 2) as revenue_usd,
+        0 as cost_usd,
+        round(sum(coalesce(tr.revenue_usd, 0)), 2) as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
+        false as is_not_paid_revenue
+
+    from {{ ref('base_invoices') }} as fi
+        inner join {{ ref('transactional_revenue') }} as tr
+            on
+                fi.invoice_id = tr.invoice_id
+                and tr.revenue_stream = 'late_payment_fee'
+        left join {{ ref('fintech__margin_payin') }} as fm
+            on fi.parent_invoice_id = fm.invoice_id
+    group by all
+),
+
 refund as (
     select
         date_trunc('month', paid_at) as month,
@@ -316,12 +344,31 @@ unioned as (
 
     from not_paid_invoices
     where month is not null
+
+    union all
+
+    select
+        'payin_margin' as type,
+        'late_payment_fee' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from payin_late_payment_fee
+    where month is not null
 ),
 
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['type','total_volumes_usd','count_transactions','month']) }}
+        {{ dbt_utils.generate_surrogate_key(['type', 'sub_type', 'month', 'provider']) }}
             as monthly_fintech_margin_id,
         -- Strings
         sub_type,
