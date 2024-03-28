@@ -302,33 +302,33 @@ view: +cs_activity_monthly {
     description: "The sum of all shielded ic-contracts that are active in a given month"
   }
 
-
-  measure: sum_terminations_executed {
+  measure: sum_terminations_total {
     group_label: "Termination Measures"
     type: sum
-    filters: [terminations_executed: ">0"]
-    sql: ${TABLE}.terminations_executed ;;
+    filters: [terminations_total: ">0"]
+    sql: ${TABLE}.terminations_total ;;
     description: "The total number of terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment."
-    drill_fields: [detail*, terminations_executed]
+    drill_fields: [detail*, terminations_total]
   }
 
-  measure: sum_terminations_addressable_executed {
+  measure: sum_terminations_total_addressable {
     group_label: "Termination Measures"
     type: sum
-    filters: [terminations_addressable_executed: ">0"]
-    sql: ${TABLE}.terminations_addressable_executed ;;
+    filters: [terminations_total_addressable: ">0"]
+    sql: ${TABLE}.terminations_total_addressable ;;
     description: "The number of addressable terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment."
-    drill_fields: [detail*, terminations_addressable_executed]
+    drill_fields: [detail*, terminations_total_addressable]
   }
 
-  measure: pct_terminations_addressable_executed {
+  measure: pct_terminations_addressable_total {
     group_label: "Termination Measures"
     type: number
     value_format_name: percent_0
-    sql: ${sum_terminations_addressable_executed} / nullif(${sum_terminations_executed},0) ;;
+    sql: ${sum_terminations_total_addressable} / nullif(${sum_terminations_total},0) ;;
     description: ""
-    drill_fields: [detail*, terminations_executed, terminations_addressable_executed, pct_terminations_addressable_executed]
+    drill_fields: [detail*, terminations_total, sum_terminations_total_addressable, pct_terminations_addressable_total]
   }
+
 
   measure: sum_mrr_expected {
     group_label: "Retention Measures"

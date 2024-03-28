@@ -385,25 +385,25 @@ view: cs_activity_monthly {
     description: "The sum of all shielded ic-contracts that are active in a given month"
   }
 
-  dimension: terminations_addressable_executed {
+  dimension: terminations_total_addressable {
     group_label: "Contract Dimensions"
     type: number
-    sql: ${TABLE}.terminations_addressable_executed ;;
+    sql: ${TABLE}.terminations_total_addressable ;;
     description: ""
   }
 
-  dimension: terminations_executed {
+  dimension: terminations_total {
     group_label: "Contract Dimensions"
     type: number
-    sql: ${TABLE}.terminations_executed ;;
+    sql: ${TABLE}.terminations_total ;;
     description: "The total number of terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment. See hover for detailed view."
     link: {
       label: "View Termination Details"
       url: "https://deel.cloud.looker.com/looks/6240?
-        &f[fact_contracts.organization_id]={{ cs_activity_monthly.organization_id._value }}
-        &f[fact_contracts.is_contract_terminated]=Yes
-        &f[fact_contracts.completed_at_month]={{ cs_activity_monthly.date_month._value }}
-        "
+      &f[fact_contracts.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[fact_contracts.is_contract_terminated]=Yes
+      &f[fact_contracts.completed_at_month]={{ cs_activity_monthly.date_month._value }}
+      "
     }
   }
 
