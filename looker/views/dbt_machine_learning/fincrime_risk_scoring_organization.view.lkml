@@ -71,12 +71,10 @@ view: fincrime_risk_scoring_organization {
     sql: ${TABLE}."SCORE_COMPANY_WEBSITE_URL_PROVIDED" ;;
   }
   dimension: score_cdd1_review_status {
-    alias: [score_cdd1_review_status]
     type: number
     sql: ${TABLE}."SCORE_CDD1_REVIEW_STATUS" ;;
   }
   dimension: score_cdd2_review_status {
-    alias: [score_cdd2_review_status]
     type: number
     sql: ${TABLE}."SCORE_CDD2_REVIEW_STATUS" ;;
   }

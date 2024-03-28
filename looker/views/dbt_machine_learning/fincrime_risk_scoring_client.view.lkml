@@ -74,12 +74,10 @@ view: fincrime_risk_scoring_client {
     sql: ${TABLE}."SCORE_DUPLICATE_IC" ;;
   }
   dimension: score_cdd1_status {
-    alias: [score_cdd1_status]
     type: number
     sql: ${TABLE}."SCORE_CDD1_STATUS" ;;
   }
   dimension: score_cdd2_status {
-    alias: [score_cdd2_status]
     type: number
     sql: ${TABLE}."SCORE_CDD2_STATUS" ;;
   }

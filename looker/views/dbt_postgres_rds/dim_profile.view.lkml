@@ -522,7 +522,7 @@ view: dim_profile {
     description: "List of tags associated to a profile in admin"
   }
 
-  dimension: days_from_dispute_to_edd1_approval {
+  dimension: days_from_dispute_to_cdd1_approval {
     type: number
     sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_CDD1_APPROVAL" ;;
     group_label: "Client dimensions"

@@ -5,7 +5,6 @@ view: fact_cdd1_checks {
     ;;
 
   dimension: cdd1_check_id {
-    alias: [cdd1_check_id]
     type: number
     primary_key: yes
     sql: ${TABLE}."CDD1_CHECK_ID" ;;
