@@ -16,6 +16,23 @@ with date_base as ( -- import date values for date spine
     where date <= current_date
 ),
 
+--------------------
+----------- To do: move this outside cs_activity_monthly model
+organization as (
+    select
+        organization_id,
+        name
+    from {{ ref('base_organization') }}
+),
+
+gs_company as (
+    select
+        organization_id,
+        gs_company_id
+    from {{ ref('stg_gainsight_deel__company') }}
+),
+--------------------
+
 -- Importing CTEs for different activity models
 
 ---------- Salesforce Assigment CTE
@@ -102,6 +119,17 @@ csat_typeform_daily as (
 jira_escalations_daily as (
     select *
     from {{ ref('int_jira_escalations_daily') }}
+),
+
+golden_deel_history as (
+    select
+        gd.*,
+        cam.account_csm_id as sf_owner_id
+    from {{ ref('int_golden_deel_history') }} as gd
+        left join cs_assignments_monthly as cam -- move join upstream?
+            on
+                date_trunc(month, gd.observed_at::date) = cam.date
+                and gd.organization_id = cam.organization_id
 ),
 --------------------
 
@@ -213,6 +241,16 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         max(date)::date as end_date
     from contracts_active
     group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(observed_at::date)::date as start_date,
+        max(observed_at::date)::date as end_date
+    from golden_deel_history
+    group by 1, 2
 ),
 
 combined_org_ranges as ( -- get start and end date per org per - used in date spine (truncate by month as this is a monthly model)
@@ -230,12 +268,18 @@ active_org_date_spine as ( -- create spine using start and end dates for each or
         {{ dbt_utils.generate_surrogate_key(['d.date', 'cor.organization_id', 'cor.sf_owner_id']) }} as unique_key,
         d.date,
         cor.organization_id,
-        cor.sf_owner_id
+        cor.sf_owner_id,
+        gc.gs_company_id,
+        o.name as organization_name
     from
         date_base as d
         inner join combined_org_ranges as cor
             on d.date between cor.start_date and cor.end_date
             -- use start and end date so that we have a record for each day in between
+        left join organization as o
+            on cor.organization_id = o.organization_id
+        left join gs_company as gc
+            on cor.organization_id = gc.organization_id
 ),
 
 activity_timeline_daily_agg as ( -- aggregate and define KPIs for organization activity timelines in gainsight
@@ -349,13 +393,54 @@ jira_escalations_daily_agg as ( -- aggregate and define KPIs for organization JI
     group by 1, 2, 3
 ),
 
-contract_termination_daily_agg as ( -- aggregate and define KPIs for organization IC and EOR terminations
+contract_termination_daily_agg as ( -- aggregate and define KPIs for organization IC and EOR terminations 
+-- To do: think about how to restructure table that can better reflect each product type, for now it's a wide table, each columns represent a metric product split.
     select
         date_trunc(month, date) as date,
         organization_id,
         sf_owner_id,
-        count(distinct termination_id) as terminations_executed,
-        count(distinct iff(is_addressable = true, termination_id, null)) as terminations_addressable_executed
+        count(distinct termination_id) as terminations_total,
+        count(
+            distinct iff(
+                contract_type_main = 'eor', termination_id, null
+            )
+        ) as terminations_eor,
+        count(
+            distinct iff(
+                contract_type_main = 'eor'
+                and is_addressable = true, termination_id, null
+            )
+        ) as terminations_eor_addressable,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and coalesce(is_shielded, false) = false, termination_id, null
+            )
+        ) as terminations_ic,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and coalesce(is_shielded, false) = false
+                and is_addressable = true, termination_id, null
+            )
+        ) as terminations_ic_addressable,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and is_shielded = true, termination_id, null
+            )
+        ) as terminations_shielded,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and is_shielded = true
+                and is_addressable = true, termination_id, null
+            )
+        ) as terminations_shielded_addressable,
+        count(
+            distinct iff(is_addressable = true, termination_id, null
+            )
+        ) as terminations_total_addressable
     from contract_termination_daily
     group by 1, 2, 3
 ),
@@ -401,8 +486,22 @@ contracts_active_agg as (
                 contract_type_main = 'ic'
                 and is_shielded = true, contract_oid, null
             )
-        ) as contracts_active_shielded
+        ) as contracts_active_shielded,
+        count(distinct iff(contract_type_main = 'gp', contract_oid, null)) > 0 as has_active_gp_contracts,
+        count(distinct iff(contract_type_main = 'hris', contract_oid, null)) > 0 as has_active_hris_contracts
     from contracts_active
+    group by 1, 2, 3
+),
+
+golden_deel_agg as (
+    select
+        date_trunc(month, observed_at::date) as date,
+        organization_id,
+        sf_owner_id,
+        max(is_golden_organization) as is_golden_organization,
+        avg(total_points) as total_points
+    from golden_deel_history
+    where (last_day(observed_at::date) = observed_at::date or current_date() = observed_at::date)
     group by 1, 2, 3
 ),
 
@@ -412,6 +511,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.date,
         acods.organization_id::int::text as organization_id,
         acods.sf_owner_id,
+        acods.gs_company_id,
+        acods.organization_name,
 
         -- organizations
         csmo.orgs_assigned_csm,
@@ -463,10 +564,18 @@ final as ( -- join all aggregations together and use date spine to represent all
         ca.contracts_active_eor,
         ca.contracts_active_ic,
         ca.contracts_active_shielded,
+        ca.has_active_gp_contracts,
+        ca.has_active_hris_contracts,
 
         -- contract terminations
-        ctd.terminations_executed,
-        ctd.terminations_addressable_executed,
+        ctd.terminations_eor,
+        ctd.terminations_eor_addressable,
+        ctd.terminations_ic,
+        ctd.terminations_ic_addressable,
+        ctd.terminations_shielded,
+        ctd.terminations_shielded_addressable,
+        ctd.terminations_total,
+        ctd.terminations_total_addressable,
 
         -- revenue & retention
         rm.arr_in_usd,
@@ -483,7 +592,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         cr.mrr_realized,
         cr.mrr_churned,
         cr.mrr_growth,
-        cr.mrr_contraction
+        cr.mrr_contraction,
+
+        -- golden deel
+        gd.is_golden_organization,
+        gd.total_points
 
     from
         active_org_date_spine as acods
@@ -542,6 +655,11 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date::date = rm.date::date
                 and acods.organization_id = rm.organization_id
                 and acods.sf_owner_id = rm.sf_owner_id
+        left join golden_deel_agg as gd
+            on
+                acods.date::date = gd.date::date
+                and acods.organization_id = gd.organization_id
+                and acods.sf_owner_id = gd.sf_owner_id
 )
 
 select *
