@@ -15,3 +15,8 @@ models:
     description: |
       Data Owner: Kevyn Borges
       This model flags the months that each contract contract was a revenue contributor and their activation/deactivation.
+
+  - name: Int_activation_payable_contracts
+    description: |
+      Data Owner: Kevyn Borges
+      This model flags the months that each contract contract was payable and their activation/deactivation.

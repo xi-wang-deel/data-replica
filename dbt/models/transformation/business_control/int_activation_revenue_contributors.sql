@@ -25,7 +25,7 @@ revenue_dates as (
         contract_id,
         revenue_stream_id,
         min(revenue_month)::date as min_revenue_month,
-        max(revenue_month)::date as max_revenue_month
+        dateadd(month, +1, max(revenue_month))::date as max_revenue_month --adding one extra month because of the deactivation logic
     from revenue
     group by 1, 2
 ),
@@ -63,12 +63,14 @@ final as (
             previous_revenue_cont = false
             and is_revenue_contributor = true, false
         ) as is_activated,
-        --if the contract is a revenue contributor on the actual month and not in the next,
+        --if the contract is not a revenue contributor on the actual month and not in the previous,
         -- it will classify the contract as deactivated revenue contributor for the actual month
         coalesce(
-            next_revenue_cont = false
-            and is_revenue_contributor = true, false
+            previous_revenue_cont = true
+            and is_revenue_contributor = false, false
         ) as is_deactivated
+
+
 
     from
         spine as s

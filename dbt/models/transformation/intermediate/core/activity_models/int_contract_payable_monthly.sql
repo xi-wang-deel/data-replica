@@ -15,15 +15,33 @@ with business_unit_contract_mapping as ( -- get all revenues records
     from {{ ref('business_unit_contract_mapping') }}
 ),
 
+saas_fees as (
+    select
+        parent_invoice_id,
+        transformed_contract_oid,
+        min(issued_at) as min_issued
+    from {{ ref('base_invoices') }}
+    where
+        contract_id = -208
+        and status in ('processing', 'paid')
+    group by 1, 2
+
+),
+
 base as (
     select
         i.invoice_id,
         c.contract_id,
         c.organization_id,
-        i.issued_at,
+        case
+            when c.contract_type_main = 'ic' then least(i.issued_at, sf.min_issued)
+            else i.issued_at
+        end as issued_at,
         coalesce(
-            date_trunc('month', first_value(i.issued_at) over (partition by i.contract_id order by i.issued_at)) = date_trunc('month', i.issued_at), false)
-        as is_new_contract,
+            date_trunc('month', first_value(i.issued_at) over (partition by i.contract_id order by i.issued_at)) = date_trunc('month', i.issued_at),
+            false
+        )
+            as is_new_contract,
         c.contract_type_main as contract_type,
         c.is_shielded,
         c.is_premium,
@@ -32,12 +50,23 @@ base as (
     from {{ ref('int_contracts') }} as c
         left join {{ ref('base_invoices') }} as i
             on c.contract_id = i.contract_id
-    where true
+        left join saas_fees as sf
+            on
+                i.parent_invoice_id = sf.parent_invoice_id
+                and c.contract_oid = sf.transformed_contract_oid
+    where
+        true
         and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE')
         and i.issued_at is not null
         and c.contract_id > 0
         and i.issued_at <= date_trunc(month, current_date)
-        and i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        and
+        case
+            --request made by business controls to keep the payable status aligned with how we recognize revenue from those streams[
+            when c.contract_type_main = 'ic' then i.status in ('processing', 'paid')
+            when c.contract_type_main = 'gp' then i.status in ('pending', 'preprocessing', 'processing', 'paid')
+            else i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        end
 ),
 
 final as (
