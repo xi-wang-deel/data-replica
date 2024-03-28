@@ -362,7 +362,7 @@ models:
           {{ doc("int_integration_sync_activities__deleted_month") }}
 
   - name: fact_org_integration_lifecycle_events
-    description: '{{ doc("fact_integration_monthly_activity") }}'
+    description: '{{ doc("fact_org_integration_lifecycle_events") }}'
 
     columns:
       - name: pk
