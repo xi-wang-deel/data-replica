@@ -30,7 +30,7 @@ view: +fact_activation_payable_contracts {
     drill_fields: [drill_details*]
   }
 
-  measure: count_distinct_revenue_contributors {
+  measure: count_distinct_payable_contracts {
     type: count_distinct
     sql: ${contract_id} ;;
     filters: [

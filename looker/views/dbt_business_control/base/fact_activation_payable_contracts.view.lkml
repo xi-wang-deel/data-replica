@@ -54,7 +54,7 @@ view: fact_activation_payable_contracts {
 
   dimension: is_payable {
     type: yesno
-    sql: ${TABLE}.is_revenue_contributor ;;
+    sql: ${TABLE}.is_payable ;;
     description: "Boolean field checking if the contract is payable in a given month"
   }
 
