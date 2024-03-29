@@ -4,6 +4,7 @@
     tags = ["daily"],
     unique_key = "daily_unique_key",
     on_schema_change = "sync_all_columns",
+    enabled = false
 ) }}
 
 with cte_agg as (

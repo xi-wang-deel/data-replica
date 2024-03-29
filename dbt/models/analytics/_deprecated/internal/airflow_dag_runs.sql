@@ -2,7 +2,8 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'internal_metrics',
-    tags = ['airflow']
+    tags = ['airflow'],
+    enabled = false
 ) }}
 
 with running as (

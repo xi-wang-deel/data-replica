@@ -2,7 +2,8 @@
     materialized = 'incremental',
     schema = 'vitally',
     tags = ['daily'],
-    full_refresh = false
+    full_refresh = false,
+    enabled = false
 ) }}
 
 with final as (

@@ -2,7 +2,8 @@
     schema = 'okrs',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'view',
-    tags = ['sheets', 'okr']
+    tags = ['sheets', 'okr'],
+    enabled = false
 ) }}
 
 select

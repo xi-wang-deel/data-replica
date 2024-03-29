@@ -1,7 +1,8 @@
 {{ config(
     materialized = "view",
     schema = "adhoc",
-    tags = ["hourly", "revenue"]
+    tags = ["hourly", "revenue"],
+    enabled = false
 ) }}
 
 with invoice_split as (

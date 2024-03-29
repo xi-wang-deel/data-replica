@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'pave',
-    tags = ['pave_ext']
+    tags = ['pave_ext'],
+    enabled = false
 ) }}
 
 with eor_contracts as (

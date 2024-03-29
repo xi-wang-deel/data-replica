@@ -1,6 +1,7 @@
 {{ config(
     materialized = 'view',
-    tags = ['fx', 'adhoc']
+    tags = ['fx', 'adhoc'],
+    enabled = false
 ) }}
 
 select

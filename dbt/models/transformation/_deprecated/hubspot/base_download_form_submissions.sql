@@ -1,8 +1,9 @@
-{{ config({
-    "schema": "hubspot",
-    "tags": ["hubspot"]
-  })
- }}
+{{ config(
+    schema = 'hubspot',
+    tags = ['hubspot'],
+    enabled = false
+) }}
+
 /*
 DR-2192
 Growth team advertise gated assets on LI and people download content directly on LI. They are not redirected to our website.
@@ -10,6 +11,7 @@ That is why, we cannot see them on heap but on hubspot. I wrote an overwrite rul
 This is not a perfect way but the only way to attribute them to advertised campaign.
 Overwrite rule also continue on "resource_downloads_attribution" query.
  */
+
 with oldest_download_per_piece_and_user as (
     select
         cfs.conversion_id,
