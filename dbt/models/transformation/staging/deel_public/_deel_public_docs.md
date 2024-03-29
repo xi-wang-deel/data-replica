@@ -3743,6 +3743,18 @@ The value of the eligibility rule. For example, if the eligibility rule is NUMBE
 Flag indicates if provider is administered by Deel in BanAdmin.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_benefit_providers__is_active %}
+Flag indicating if the benefit provider is active
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__is_visible_to_admin_only %}
+Flag indicating if the benefit provider is visible only on Deel Admin
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__deleted_at %}
+When the benefit provider was deleted.
+{% enddocs %}
+
 # stg_deel_public__ba_benefit_provider_plans
 
 {% docs  stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id %}
