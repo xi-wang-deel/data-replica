@@ -119,7 +119,7 @@ for idx, alert in enumerate(alert_configs):
             @task
             def send_slack_alert(comment, channel, file_name, **context):
                 """
-                Sends a slack mnessage with an attached file
+                Sends a slack message with an attached file
                 """
                 ti = context["ti"]
                 file_name = f"{file_name}.csv"

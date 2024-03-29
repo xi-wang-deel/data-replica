@@ -191,3 +191,12 @@
   message: |
     List of Zendesk assignees in the Payroll group with PTO in last 7 days
   query_path: alert_queries/payroll_zd_agent_pto.sql
+
+- name: gainsight_null_churn_reasons
+  owner: Trevor Pahigian
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: U03800LM7QD
+  message: |
+    See Gainsight Churn Reasons with NULL values below:
+  query_path: alert_queries/gainsight_null_churn_reasons.sql
