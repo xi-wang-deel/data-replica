@@ -46,7 +46,14 @@ base as (
         c.is_shielded,
         c.is_premium,
         i.amount_usd,
-        date_trunc(month, i.issued_at) as issued_month
+        date_trunc(month, i.issued_at) as issued_month,
+        case
+            --request made by business controls to keep the payable status aligned with how we recognize revenue from those streams[
+            when c.contract_type_main = 'ic' and i.status in ('processing', 'paid') then true
+            when c.contract_type_main = 'gp' and i.status in ('pending', 'preprocessing', 'processing', 'paid') then true
+            when c.contract_type_main not in ('gp', 'ic') and i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open') then true
+            else false
+        end as is_rev_recognition_aligned
     from {{ ref('int_contracts') }} as c
         left join {{ ref('base_invoices') }} as i
             on c.contract_id = i.contract_id
@@ -59,14 +66,9 @@ base as (
         and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE')
         and i.issued_at is not null
         and c.contract_id > 0
-        and i.issued_at <= date_trunc(month, current_date)
-        and
-        case
-            --request made by business controls to keep the payable status aligned with how we recognize revenue from those streams[
-            when c.contract_type_main = 'ic' then i.status in ('processing', 'paid')
-            when c.contract_type_main = 'gp' then i.status in ('pending', 'preprocessing', 'processing', 'paid')
-            else i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
-        end
+        and date_trunc(month, i.issued_at) <= date_trunc(month, current_date)
+        and is_rev_recognition_aligned = true
+
 ),
 
 final as (
