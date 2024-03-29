@@ -61,6 +61,7 @@ view: attribution {
         when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid'
         --nonpaid properly stamped mediums
         when ${TABLE}."UTM_MEDIUM" in ('organic','direct','free-company-profile','company_profile' ,'contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','in-app','self-signup','organic-community') then 'nonpaid'
+        when left(${TABLE}."UTM_MEDIUM", 4) = 'int-' then 'nonpaid'
         --nonpaid old or wrongly stamped mediums
         when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','content','banner', 'tradeshow', 'email+sequence', 'prospect newsletter') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" is null and (${TABLE}."UTM_SOURCE" is null or ${TABLE}."UTM_SOURCE" in ('direct', 'tradeshow-sponsorship', 'google')) then 'nonpaid'
@@ -104,6 +105,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
         --nonpaid
+        when left(${TABLE}."UTM_MEDIUM", 4) = 'int-' then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile', 'tradeshow', 'mm-content-synd', 'Webinar', 'organic-community', 'nonpaid', 'banner' ,'company_profile', 'email+sequence', 'prospect newsletter') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" is null and (${TABLE}."UTM_SOURCE" is null or ${TABLE}."UTM_SOURCE" in ('direct', 'tradeshow-sponsorship')) then 'nonpaid'
         --organic
