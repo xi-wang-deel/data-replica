@@ -160,14 +160,14 @@ line_items_aggregated as (
                     opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                     and opportunities.stage_name not in ('Closed Won', 'Closed Lost')
                     then
-                        opportunity_line_items.dealhub_expected_mrr
+                        opportunity_line_items.expected_mrr
             end) as {{ product.1 }}_mrr_pipeline_not_closed,
 
             sum(
                 case
                     when opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                         then
-                            opportunity_line_items.dealhub_expected_mrr
+                            opportunity_line_items.expected_mrr
                             * opportunities.win_probability
                 end
             ) as {{ product.1 }}_mrr_pipeline_expected_to_close,
@@ -177,7 +177,7 @@ line_items_aggregated as (
                     opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                     and opportunities.stage_name = 'Closed Won'
                     then
-                        opportunity_line_items.dealhub_expected_mrr
+                        opportunity_line_items.expected_mrr
             end) as {{ product.1 }}_mrr_closed_won,
 
             sum(case
@@ -185,7 +185,7 @@ line_items_aggregated as (
                     opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
                     and opportunities.stage_name = 'Closed Lost'
                     then
-                        opportunity_line_items.dealhub_expected_mrr
+                        opportunity_line_items.expected_mrr
             end) as {{ product.1 }}_mrr_closed_lost,
 
             sum(case
