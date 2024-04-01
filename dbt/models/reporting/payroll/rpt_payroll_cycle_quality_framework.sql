@@ -657,6 +657,13 @@ quality_join as (
 final as (
     select
         q.*,
+        iff(q.was_cycle_ontime = false, 1, 0)
+        + iff(q.was_cycle_accurate = false, 1, 0)
+        + iff(q.is_single_g2n_upload = false, 1, 0)
+        + iff(q.has_customer_contact = true, 1, 0)
+        + iff(q.was_rejected = true, 1, 0)
+        + iff(q.was_payment_ontime = false, 1, 0)
+            as imperfect_level,
         d.driven_by,
         p.task_template_id,
         p.completed_by_email,
