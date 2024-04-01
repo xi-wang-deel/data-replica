@@ -17,8 +17,7 @@ opportunity_line_items as (
     select
         opportunity_id,
         min(first_invoice_date) as first_invoice_date,
-        -- note: MAX on booleans will result in True if one of the rows have a True value, False otherwise
-        max(product_code like 'GP%') as has_gp,
+        sum(coalesce(expected_mrr, 0)) > 5000 as is_big_deal_size,
         sum(case when product_code = 'IC' then line_item_quantity end) as ic_quantity,
         sum(case when product_code = 'EOR' then line_item_quantity end) as eor_quantity,
         sum(case when product_code like 'GP%' then line_item_quantity end) as gp_quantity,
@@ -40,13 +39,13 @@ opportunity_revenue as (
 sqo_to_closed_won as (
     select
         opportunities.opportunity_close_date,
-        opportunity_line_items.has_gp,
+        opportunity_line_items.is_big_deal_size,
         opportunities.is_new_business,
         sum(opportunity_revenue.pipeline_arr_generated) as sqo_arr,
         sum(opportunity_revenue.closed_won_arr_forecast) as closed_won_arr,
         sum(sqo_arr) over (
             partition by
-                opportunity_line_items.has_gp,
+                opportunity_line_items.is_big_deal_size,
                 opportunities.is_new_business
             order by
                 opportunities.opportunity_close_date
@@ -54,7 +53,7 @@ sqo_to_closed_won as (
         ) as sqo_last_month,
         sum(closed_won_arr) over (
             partition by
-                opportunity_line_items.has_gp,
+                opportunity_line_items.is_big_deal_size,
                 opportunities.is_new_business
             order by
                 opportunities.opportunity_close_date
@@ -67,6 +66,7 @@ sqo_to_closed_won as (
             on opportunity_revenue.opportunity_id = opportunities.opportunity_id
         inner join opportunity_line_items
             on opportunity_revenue.opportunity_id = opportunity_line_items.opportunity_id
+    where opportunities.stage_name in ('Closed Won', 'Closed Lost')
     group by 1, 2, 3
 )
 
@@ -154,5 +154,5 @@ from opportunities
     left join sqo_to_closed_won
         on
             opportunities.sales_qualified_date = sqo_to_closed_won.opportunity_close_date
-            and opportunity_line_items.has_gp = sqo_to_closed_won.has_gp
+            and opportunity_line_items.is_big_deal_size = sqo_to_closed_won.is_big_deal_size
             and opportunities.is_new_business = sqo_to_closed_won.is_new_business

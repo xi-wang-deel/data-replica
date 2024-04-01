@@ -107,6 +107,10 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
 
+      - name: ict_card_brand
+        description: |
+          {{ doc("stg_deel_public__withdrawal__ict_card_brand") }}
+
       - name: payment_provider
         description: |
           {{ doc("stg_deel_payments__payment__provider") }}

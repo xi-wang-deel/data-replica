@@ -1,0 +1,75 @@
+version: 2
+
+models:
+
+  - name: stg_deel_mobility__processes
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Core table for the processes related to the cases
+
+    columns:
+      - name: agent_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__agent_id") }}
+
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__case_id") }}
+
+      - name: case_process_config_id
+        description: |
+          {{ doc("stg_deel_mobility__case_process_configs__case_process_config_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__process_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: process_type_id
+        description: |
+          {{ doc("stg_deel_mobility__process_types__process_type_id") }}
+
+      - name: csm_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__csm_agent_id") }}
+
+      - name: gm_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__gm_agent_id") }}
+
+      - name: hrx_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__hrx_agent_id") }}
+
+      - name: last_process_status_update_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__last_process_status_update_id") }}
+
+      - name: rejection_additional_details
+        description: |
+          {{ doc("stg_deel_mobility__processes__rejection_additional_details") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_mobility__processes__rejection_reason") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("stg_deel_mobility__processes__expected_completion_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__processes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__processes__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__processes___fivetran_synced") }}

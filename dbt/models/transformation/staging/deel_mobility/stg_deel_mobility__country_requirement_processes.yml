@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__country_requirement_processes
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that joins country requirements with processes
+
+    columns:
+      - name: country_requirement_id
+        description: |
+          {{ doc("stg_deel_mobility__country_requirements__country_requirement_id") }}
+
+      - name: country_requirement_process_id
+        description: |
+          {{ doc("stg_deel_mobility__country_requirement_processes__country_requirement_process_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: process_type_id
+        description: |
+          {{ doc("stg_deel_mobility__process_types__process_type_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__country_requirement_processes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__country_requirement_processes__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__country_requirement_processes___fivetran_synced") }}
+

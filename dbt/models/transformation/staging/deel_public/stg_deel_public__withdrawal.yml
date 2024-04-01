@@ -103,6 +103,10 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
 
+      - name: ict_card_brand
+        description: |
+          {{ doc("stg_deel_public__withdrawal__ict_card_brand") }}
+
       - name: settlement_amount
         description: |
           {{ doc("stg_deel_public__withdrawal__settlement_amount") }}

@@ -371,3 +371,71 @@ Unique key for each record in model
 {% docs int_deel_mobility__application_status_timestamps__with_authorities_last_timestamp %}
 ""
 {% enddocs %}
+
+ # int_deel_mobility__process_stage_duration
+
+{% docs int_deel_mobility__process_stage_duration__process_id %}
+Unique ID for the process
+{% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__is_last_stage %}
+if the current stage means it is the last in the process
+{% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__minutes_in_status %}
+how many minutes has the process been in this status
+{% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__next_status %}
+what is the status that followed the current one
+{% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__process_status_name %}
+Name of the process status
+{% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__unique_key %}
+unique ID for the record
+{% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__next_status_updated_at %}
+timestamp for when the process changed status
+{% enddocs %}
+
+{% docs int_deel_mobility__process_stage_duration__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+# int_deel_mobility__quote_stage_duration
+
+{% docs int_deel_mobility__quote_stage_duration__quote_id %}
+Unique ID for the quote
+{% enddocs %}
+
+{% docs int_deel_mobility__quote_stage_duration__is_current_stage %}
+is the stage the latest for the quote
+{% enddocs %}
+
+{% docs int_deel_mobility__quote_stage_duration__minutes_in_status %}
+how many minutes has the quote stayed in this status
+{% enddocs %}
+
+{% docs int_deel_mobility__quote_stage_duration__next_status %}
+what is the following status of the record one
+{% enddocs %}
+
+{% docs int_deel_mobility__quote_stage_duration__status %}
+status of the quote
+{% enddocs %}
+
+{% docs int_deel_mobility__quote_stage_duration__unique_key %}
+unique ID for the record
+{% enddocs %}
+
+{% docs int_deel_mobility__quote_stage_duration__next_status_updated_at %}
+timestamp for next status updated time
+{% enddocs %}
+
+{% docs int_deel_mobility__quote_stage_duration__updated_at %}
+Timestamp when the invoice record was last updated
+{% enddocs %}

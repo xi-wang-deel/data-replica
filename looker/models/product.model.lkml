@@ -1340,31 +1340,31 @@ explore: contract {
       relationship: one_to_many
     }
 
-    join: fact_edd1_screenings {
+    join: fact_cdd1_screenings {
       view_label: "VER CDD1 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
+      sql_on: ${dim_profile.profile_id} = ${fact_cdd1_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
-      join: fact_edd1_checks {
+      join: fact_cdd1_checks {
         view_label: "VER CDD1 Checks"
         type: left_outer
-        sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
+        sql_on: ${fact_cdd1_screenings.screening_id} = ${fact_cdd1_checks.screening_id};;
         relationship: one_to_many
       }
 
-    join: fact_edd2_screenings {
+    join: fact_cdd2_screenings {
       view_label: "VER CDD2 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
+      sql_on: ${dim_profile.profile_id} = ${fact_cdd2_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
-      join: fact_edd2_checks {
+      join: fact_cdd2_checks {
         view_label: "VER CDD2 Checks"
         type: left_outer
-        sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
+        sql_on: ${fact_cdd2_screenings.screening_id} = ${fact_cdd2_checks.screening_id};;
         relationship: one_to_many
       }
 

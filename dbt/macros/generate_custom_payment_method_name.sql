@@ -44,7 +44,7 @@ case
     -- wallet transfers
     when w.payment_method in ('transferwise', 'revolut', 'payoneer', 'pay_pal') then 'Wallet Transfer'
     -- crypto transfers
-    when w.payment_method in ('binance', 'coinbase', 'eth') then 'Crypto Transfer'
+    when w.payment_method in ('binance', 'coinbase', 'eth', 'bvnk') then 'Crypto Transfer'
     -- instant card transfers
     when w.payment_method = 'instant_card_transfer' then 'Instant Card Transfer'
     else w.payment_method

@@ -64,6 +64,8 @@ final as (
         churn_predicted_probability,
         average_ticket_sentiment,
         count_netx_days_until_payment_due,
+        count_gp_entities_milestone_due_today,
+        count_gp_entities_milestone_overdue,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

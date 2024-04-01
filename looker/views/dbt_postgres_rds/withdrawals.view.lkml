@@ -216,6 +216,13 @@ view: withdrawals {
     description: "Granular custom payment method grouping field requested in DR-8254"
   }
 
+  dimension: ict_card_brand {
+    label: "ICT Card Brand"
+    type: string
+    sql: ${TABLE}."ICT_CARD_BRAND";;
+    description: "Brand of card used for instant_card_transfer (ict) payment method: VISA, MC (i.e. Mastercard), null"
+  }
+
   dimension: is_delayed {
     type: yesno
     description: "Yes if there's at least one PROVIDER_DELAY notification, No otherwise "

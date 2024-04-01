@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__immigration_wallets
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that contains data on the different document types that a user has in its wallet
+
+    columns:
+      - name: document_type_id
+        description: |
+          {{ doc("stg_deel_mobility__document_types__document_type_id") }}
+
+      - name: immigration_wallet_id
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallets__immigration_wallet_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: latest_version_id
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallets__latest_version_id") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallets__version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallets__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallets__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallets___fivetran_synced") }}

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fact_ongoing_contractor_monthly_checks
+    description: |
+      Data Owner: Kevyn Borges
+      This model brings the business controls monthly checks for on going contracts. More info in ("https://www.notion.so/deel/Contractor-SaaS-Fee-Revenue-Control-f5a0861db71e45cc9e25d742994c5c56")
+
+  - name: fact_payg_contractor_monthly_checks
+    description: |
+      Data Owner: Kevyn Borges
+      This model brings the business controls monthly checks for payg contracts. More info in ("https://www.notion.so/deel/Contractor-SaaS-Fee-Revenue-Control-f5a0861db71e45cc9e25d742994c5c56")
+
+  - name: int_activation_revenue_contributors
+    description: |
+      Data Owner: Kevyn Borges
+      This model flags the months that each contract contract was a revenue contributor and their activation/deactivation.
+
+  - name: Int_activation_payable_contracts
+    description: |
+      Data Owner: Kevyn Borges
+      This model flags the months that each contract contract was payable and their activation/deactivation.

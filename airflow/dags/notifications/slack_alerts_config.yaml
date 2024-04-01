@@ -183,3 +183,20 @@
     When is_termination_in_progress_or_completed = TRUE, a termination for one of these contracts has already been requested, and we're now simply waiting for the contract's end date.
   query_path: alert_queries/eor_overlapping_contracts_query.sql
 
+- name: payroll_zd_agent_pto
+  owner: Elijah Evans
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06RWBMPFGD
+  message: |
+    List of Zendesk assignees in the Payroll group with PTO in last 7 days
+  query_path: alert_queries/payroll_zd_agent_pto.sql
+
+- name: gainsight_null_churn_reasons
+  owner: Trevor Pahigian
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: U03800LM7QD
+  message: |
+    See Gainsight Churn Reasons with NULL values below:
+  query_path: alert_queries/gainsight_null_churn_reasons.sql

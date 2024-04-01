@@ -71,6 +71,8 @@
             count_countries_five_eor,
             count_countries_three_eor,
             count_eor_overdue_invoices,
+            count_gp_entities_milestone_due_today,
+            count_gp_entities_milestone_overdue,
             total_eor_overdue_invoices_amount,
             has_early_invoice_processing,
             first_payment_date as min_payment_date,
@@ -189,6 +191,8 @@
             o.churn_predicted_probability,
             o.average_ticket_sentiment,
             o.count_netx_days_until_payment_due,
+            o.count_gp_entities_milestone_due_today,
+            o.count_gp_entities_milestone_overdue,
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
             o.count_eor_contracts_active as count_contracts_active_eor,
