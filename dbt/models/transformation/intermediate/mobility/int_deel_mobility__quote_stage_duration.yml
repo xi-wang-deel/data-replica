@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_deel_mobility__quote_stage_duration
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Int table that contains data for how long a quotes stays in each status
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__quote_id") }}
+
+      - name: is_current_stage
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__is_current_stage") }}
+
+      - name: minutes_in_status
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__minutes_in_status") }}
+
+      - name: next_status
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__next_status") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__status") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__unique_key") }}
+        tests:
+          - not_null
+
+      - name: next_status_updated_at
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__next_status_updated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_deel_mobility__quote_stage_duration__updated_at") }}

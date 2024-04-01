@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__country_requirements
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that contains all country requirements
+
+    columns:
+      - name: country_requirement_id
+        description: |
+          {{ doc("stg_deel_mobility__country_requirements__country_requirement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_mobility__country_requirements__country") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__country_requirements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__country_requirements__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__country_requirements___fivetran_synced") }}
