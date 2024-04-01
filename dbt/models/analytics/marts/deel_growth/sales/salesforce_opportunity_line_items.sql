@@ -32,7 +32,7 @@ final as (
         oli.line_item_quantity_first_pay_cycle,
         oli.line_item_unit_price,
         oli.line_item_list_price,
-        oli.dealhub_expected_mrr,
+        oli.expected_mrr,
 
         -- Dates
         oli.first_invoice_date,

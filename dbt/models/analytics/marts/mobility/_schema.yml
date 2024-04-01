@@ -772,3 +772,562 @@ models:
       - name: status
         description: |
           {{ doc("deel_mobility_application_stage_duration__status") }}
+
+  - name: deel_mobility_process_stage_duration
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table that contains data on how long each process stayed in each stage
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__process_id") }}
+
+      - name: is_last_stage
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__is_last_stage") }}
+
+      - name: minutes_in_status
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__minutes_in_status") }}
+
+      - name: next_status
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__next_status") }}
+
+      - name: process_status_name
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__process_status_name") }}
+
+      - name: next_status_updated_at
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__next_status_updated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__updated_at") }}
+          
+
+  - name: deel_mobility_processes
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that contains all data related with deel mobility process
+
+    columns:
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_processes__agent_id") }}
+
+      - name: case_id
+        description: |
+          {{ doc("deel_mobility_cases__case_id") }}
+
+      - name: csm_agent_id
+        description: |
+          {{ doc("deel_mobility_processes__csm_agent_id") }}
+
+      - name: gm_agent_id
+        description: |
+          {{ doc("deel_mobility_processes__gm_agent_id") }}
+
+      - name: hrx_agent_id
+        description: |
+          {{ doc("deel_mobility_processes__hrx_agent_id") }}
+
+      - name: last_status_changed_by_id
+        description: |
+          {{ doc("deel_mobility_processes__last_status_changed_by_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_processes__process_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: is_closed
+        description: |
+          {{ doc("deel_mobility_processes__is_closed") }}
+
+      - name: minutes_in_application_preparation
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_application_preparation") }}
+
+      - name: minutes_in_awaiting_applicant
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_awaiting_applicant") }}
+
+      - name: minutes_in_awaiting_documents
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_awaiting_documents") }}
+
+      - name: minutes_in_awaiting_information
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_awaiting_information") }}
+
+      - name: minutes_in_document_review
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_document_review") }}
+
+      - name: minutes_in_eligible
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_eligible") }}
+
+      - name: minutes_in_in_review
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_in_review") }}
+
+      - name: minutes_in_local_procedures
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_local_procedures") }}
+
+      - name: minutes_in_new
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_new") }}
+
+      - name: minutes_in_progress
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_progress") }}
+
+      - name: minutes_in_with_authorities
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_with_authorities") }}
+
+      - name: process_status_kind
+        description: |
+          {{ doc("deel_mobility_processes__process_status_kind") }}
+
+      - name: process_status_name
+        description: |
+          {{ doc("deel_mobility_processes__process_status_name") }}
+
+      - name: process_type_name
+        description: |
+          {{ doc("deel_mobility_processes__process_type_name") }}
+
+      - name: rejection_additional_details
+        description: |
+          {{ doc("deel_mobility_processes__rejection_additional_details") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_mobility_processes__rejection_reason") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("deel_mobility_processes__closed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_processes__created_at") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("deel_mobility_processes__expected_completion_date") }}
+
+      - name: last_status_change_at
+        description: |
+          {{ doc("deel_mobility_processes__last_status_change_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_processes__updated_at") }}
+    
+
+  - name: deel_mobility_cases
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Vladimir Kosmala - Mobility Team
+
+      Table that contains all data related to deel mobility cases
+
+    columns:
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_cases__applicant_id") }}
+
+      - name: case_id
+        description: |
+          {{ doc("deel_mobility_cases__case_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_mobility_cases__contract_oid") }}
+
+      - name: new_case_id
+        description: |
+          {{ doc("deel_mobility_cases__new_case_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_mobility_cases__organization_id") }}
+
+      - name: updated_by_id
+        description: |
+          {{ doc("deel_mobility_cases__updated_by_id") }}
+
+      - name: case_type_name
+        description: |
+          {{ doc("deel_mobility_cases__case_type_name") }}
+
+      - name: closure_note
+        description: |
+          {{ doc("deel_mobility_cases__closure_note") }}
+
+      - name: closure_reason_type
+        description: |
+          {{ doc("deel_mobility_cases__closure_reason_type") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_mobility_cases__country") }}
+
+      - name: days_to_close
+        description: |
+          {{ doc("deel_mobility_cases__days_to_close") }}
+
+      - name: deel_region
+        description: |
+          {{ doc("deel_mobility_cases__deel_region") }}
+
+      - name: has_new_case
+        description: |
+          {{ doc("deel_mobility_cases__has_new_case") }}
+
+      - name: is_onboarding
+        description: |
+          {{ doc("deel_mobility_cases__is_onboarding") }}
+
+      - name: new_case_type_name
+        description: |
+          {{ doc("deel_mobility_cases__new_case_type_name") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_cases__status") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("deel_mobility_cases__sub_region") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("deel_mobility_cases__closed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_cases__created_at") }}
+
+      - name: days_difference_to_expected_completion_date
+        description: |
+          {{ doc("deel_mobility_cases__days_difference_to_expected_completion_date") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("deel_mobility_cases__expected_completion_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_cases__updated_at") }}
+          
+
+  - name: deel_mobility_process_quotes
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that contains data on mobility process quotes and invoices
+
+    columns:
+      - name: is_invoice_paid
+        description: |
+          {{ doc("deel_mobility_process_quotes__is_invoice_paid") }}
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_processes__process_id") }}
+
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_process_quotes__quote_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_amount
+        description: |
+          {{ doc("deel_mobility_process_quotes__invoice_amount") }}
+
+      - name: invoice_amount_usd
+        description: |
+          {{ doc("deel_mobility_process_quotes__invoice_amount_usd") }}
+
+      - name: is_processed
+        description: |
+          {{ doc("deel_mobility_process_quotes__is_processed") }}
+
+      - name: minutes_in_awaiting_payment
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_in_awaiting_payment") }}
+
+      - name: minutes_in_pending_approval
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_in_pending_approval") }}
+
+      - name: minutes_in_rejected
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_in_rejected") }}
+
+      - name: minutes_to_pay
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_to_pay") }}
+
+      - name: minutes_to_process
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_to_process") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_process_quotes__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_process_quotes__created_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("deel_mobility_process_quotes__paid_at") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("deel_mobility_process_quotes__processed_at") }}
+
+  - name: deel_mobility_process_quote_items
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that contains data on the different items that compose a process quote
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_process_quotes__quote_id") }}
+
+      - name: quote_item_id
+        description: |
+          {{ doc("deel_mobility_process_quote_items__quote_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amount
+        description: |
+          {{ doc("deel_mobility_process_quote_items__amount") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_mobility_process_quote_items__description") }}
+
+      - name: quote_item_type_name
+        description: |
+          {{ doc("deel_mobility_process_quote_items__quote_item_type_name") }}
+
+      - name: report_type
+        description: |
+          {{ doc("deel_mobility_process_quote_items__report_type") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("deel_mobility_process_quote_items__usd_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_process_quote_items__created_at") }}
+
+  - name: deel_mobility_immigration_wallets
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that tracks the documents that are uploaded to the immigration wallet product
+
+    columns:
+      - name: case_id
+        description: |
+          {{ doc("deel_mobility_cases__case_id") }}
+
+      - name: document_id
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__document_id") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("deel_mobility_document_types__document_type_id") }}
+
+      - name: immigration_wallet_id
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__immigration_wallet_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: owner_id
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__owner_id") }}
+
+      - name: country_requirements_country
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__country_requirements_country") }}
+
+      - name: document_type_country
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__document_type_country") }}
+
+      - name: has_expiration
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__has_expiration") }}
+
+      - name: immigration_document_requirement_description
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__immigration_document_requirement_description") }}
+
+      - name: immigration_document_requirement_type
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__immigration_document_requirement_type") }}
+
+      - name: process_type_name
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__process_type_name") }}
+
+      - name: version
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__created_at") }}
+
+      - name: expiry_date
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__expiry_date") }}
+
+      - name: last_version_created_at
+        description: |
+          {{ doc("deel_mobility_immigration_wallets__last_version_created_at") }}
+
+  - name: deel_mobility_document_types
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that tracks the different document types that a client can opt into
+
+    columns:
+      - name: document_type_id
+        description: |
+          {{ doc("deel_mobility_document_types__document_type_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("deel_mobility_document_types__country") }}
+
+      - name: document_type_name
+        description: |
+          {{ doc("deel_mobility_document_types__document_type_name") }}
+
+      - name: estimated_timeline
+        description: |
+          {{ doc("deel_mobility_document_types__estimated_timeline") }}
+
+      - name: fee
+        description: |
+          {{ doc("deel_mobility_document_types__fee") }}
+
+      - name: fee_currency
+        description: |
+          {{ doc("deel_mobility_document_types__fee_currency") }}
+
+      - name: is_available_to_sponsor
+        description: |
+          {{ doc("deel_mobility_document_types__is_available_to_sponsor") }}
+
+      - name: support_type
+        description: |
+          {{ doc("deel_mobility_document_types__support_type") }}
+
+      - name: validity
+        description: |
+          {{ doc("deel_mobility_document_types__validity") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_document_types__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_document_types__updated_at") }}
+
+  - name: deel_mobility_process_document_submissions
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that contains data on the document that users submitted for their mobility processes
+
+    columns:
+      - name: author_id
+        description: |
+          {{ doc("deel_mobility_process_document_submissions__author_id") }}
+
+      - name: document_owner_id
+        description: |
+          {{ doc("deel_mobility_process_document_submissions__document_owner_id") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("deel_mobility_document_types__document_type_id") }}
+
+      - name: process_document_submission_id
+        description: |
+          {{ doc("deel_mobility_process_document_submissions__process_document_submission_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_processes__process_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_process_document_submissions__created_at") }}
+
+      - name: document_created_at
+        description: |
+          {{ doc("deel_mobility_process_document_submissions__document_created_at") }}

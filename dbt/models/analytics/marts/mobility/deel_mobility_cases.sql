@@ -1,0 +1,61 @@
+-- deel_mobility_cases.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'mobility',
+    unique_key = 'case_id',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- ids
+        cases.case_id,
+        cases.contract_oid,
+        cases.applicant_id,
+        cases.organization_id,
+        cases.updated_by_id,
+
+        -- other case data
+        cases.status,
+        types.case_type_name,
+        cases.is_onboarding,
+        cases.closure_reason_type,
+        cases.closure_note,
+
+        -- new case data
+        coalesce(cases.new_case_id is not null, false) as has_new_case,
+        cases.new_case_id,
+        new_case_types.case_type_name as new_case_type_name,
+
+        -- region data
+        cases.country,
+        country.deel_region,
+        country.sub_region,
+
+        -- dates & times data
+        cases.expected_completion_date,
+        cases.created_at,
+        cases.updated_at,
+        cases.closed_at,
+        datediff('days', cases.created_at, cases.closed_at) as days_to_close,
+        datediff('days', cases.expected_completion_date, cases.closed_at) as days_difference_to_expected_completion_date
+
+    from
+        {{ ref('stg_deel_mobility__cases') }} as cases
+        left join {{ ref('stg_deel_mobility__case_types') }} as types
+            on cases.case_type_id = types.case_type_id
+        left join {{ ref('dim_country') }} as country
+            on cases.country = country.alpha_2
+        left join {{ ref('stg_deel_mobility__cases') }} as new_cases
+            on cases.new_case_id = new_cases.case_id
+        left join {{ ref('stg_deel_mobility__case_types') }} as new_case_types
+            on new_cases.case_type_id = new_case_types.case_type_id
+)
+
+select *
+from
+    final

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__quote_status_updates
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that contains data on the different status that a quote goes through
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("stg_deel_mobility__process_quotes__quote_id") }}
+
+      - name: quote_status_update_id
+        description: |
+          {{ doc("stg_deel_mobility__quote_status_updates__quote_status_update_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_mobility__quote_status_updates__note") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__quote_status_updates__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__quote_status_updates__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__quote_status_updates__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__quote_status_updates___fivetran_synced") }}
+

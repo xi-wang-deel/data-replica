@@ -741,4 +741,710 @@ minimum age required for the visa
 ""
 {% enddocs %}
 
+ # stg_deel_mobility__cases
+
+{% docs stg_deel_mobility__cases__case_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__organization_id %}
+Unique ID for the organization that is requesting the case
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__country %}
+Alpha 2 code for the country for which the case is requested
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__status %}
+Current status of the case
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__new_case_id %}
+Id of the new case created in replacement of current case
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__updated_by_id %}
+Id of the user who last updated the case
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__closure_note %}
+Detailed reason for closing the case
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__closure_reason_type %}
+Reason for closing the case grouped by type
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__is_onboarding %}
+If the case was created during onboarding
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__updated_at %}
+timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__closed_at %}
+timestamp for record closure
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__expected_completion_date %}
+Date the case is expected to be completed at
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__case_types
+
+{% docs stg_deel_mobility__case_types__case_type_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_types__case_type_name %}
+Name of the case type
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_types__case_type_friendly_name %}
+Friendly name of the case type
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_types__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_types__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_types___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__case_process_configs
+
+{% docs stg_deel_mobility__case_process_configs__case_process_config_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_process_configs__config_order %}
+Order in which the processes will be performed
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_process_configs__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_process_configs__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__case_process_configs___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__process_types
+
+{% docs stg_deel_mobility__process_types__process_type_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_types__process_type_name %}
+Name of the process type
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_types__process_type_friendly_name %}
+Friendly name of the process type
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_types__description %}
+Description of the process type
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_types__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_types__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_types___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__processes
+
+{% docs stg_deel_mobility__processes__agent_id %}
+ID of the agent assigned to the case
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__process_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes___fivetran_synced %}
+""
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__csm_agent_id %}
+Id of the CSM Agent supporting the process
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__gm_agent_id %}
+Id of the GM Agent supporting the process
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__hrx_agent_id %}
+Id of the HRX Agent supporting the process
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__last_process_status_update_id %}
+Id of the last status update of the process
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__rejection_additional_details %}
+Additional explanation as to why the process was rejected
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__rejection_reason %}
+Reason for process rejection
+{% enddocs %}
+
+{% docs stg_deel_mobility__processes__expected_completion_date %}
+Expected date for the completion of the process
+{% enddocs %}
+
+
+
+ # stg_deel_mobility__process_statuses
+
+{% docs stg_deel_mobility__process_statuses__process_status_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses__process_status_description %}
+Description of the process status
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses__process_status_friendly_name %}
+Friendly name of the process status
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses__process_status_kind %}
+Process Status kind
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses__process_status_name %}
+Name of the process status
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses__process_status_order %}
+Order of the process status
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_statuses___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__process_status_updates
+
+{% docs stg_deel_mobility__process_status_updates__author_id %}
+Id of the agent who is performing the status update
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_status_updates__created_by_id %}
+Id of the agent who created the status update
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_status_updates__note %}
+Any notes the agent might have from the status change
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_status_updates__process_status_update_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_status_updates__estimated_completion_date %}
+Estimated date for the status completion
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_status_updates__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_status_updates__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_status_updates___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__document_files
+
+{% docs stg_deel_mobility__document_files__file_id %}
+Unique Id for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_files__s3_file_id %}
+Unique ID for the file in the BE table
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_files__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_files__updated_at %}
+Timestamp for record last updated time
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_files___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__documents
+
+{% docs stg_deel_mobility__documents__document_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__documents__immigration_document_requirement_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_mobility__documents__owner_id %}
+Id of the user who uploaded the document
+{% enddocs %}
+
+{% docs stg_deel_mobility__documents__is_in_immigration_wallet %}
+Boolean for the Document being uploaded in the immigration wallet
+{% enddocs %}
+
+{% docs stg_deel_mobility__documents__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__documents__updated_at %}
+timestamp for record last updated
+{% enddocs %}
+
+{% docs stg_deel_mobility__documents___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__document_types
+
+{% docs stg_deel_mobility__document_types__document_type_id %}
+Unique ID for the Record
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__country %}
+Country for which the document type is valid
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__document_type_name %}
+Name of the document type
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__estimated_timeline %}
+How long does the document type take to obtain
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__fee %}
+How much does obtaining the document type cost
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__fee_currency %}
+Currency in which the fee is charged
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__is_available_to_sponsor %}
+Boolean for can a company sponsor this document type
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__requirements %}
+Array with requirement data
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__support_type %}
+What contract types does this document type support
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__validity %}
+Timeline for the document type validity
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_types___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__immigration_wallet_versions
+
+{% docs stg_deel_mobility__immigration_wallet_versions__immigration_wallet_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallet_versions__immigration_wallet_version_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallet_versions__has_expiration %}
+Does the document have a expiration date
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallet_versions__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallet_versions__expiry_date %}
+date for record expiration date
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallet_versions__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallet_versions___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__immigration_wallets
+
+{% docs stg_deel_mobility__immigration_wallets__immigration_wallet_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallets__latest_version_id %}
+Id for the latest versions of the wallet, foreign key to wallet versions table
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallets__version %}
+What number version is the current document
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallets__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallets__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_wallets___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__process_quotes
+
+{% docs stg_deel_mobility__process_quotes__invoice_id %}
+Unique ID for the invoice related to the process quote
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quotes__invoice_public_id %}
+Public Unique ID for the invoice related to the process quote
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quotes__quote_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quotes__description %}
+Quote description
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quotes__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quotes__processed_at %}
+timestamp for when the quote is processed
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quotes__updated_at %}
+timestamp for last record update
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quotes___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__process_quote_items
+
+{% docs stg_deel_mobility__process_quote_items__quote_item_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quote_items__amount %}
+Amount charged for this item
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quote_items__currency %}
+Currency in which the amount is charged
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quote_items__usd_amount %}
+Amount charged for this item in USD
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quote_items__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quote_items__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_quote_items___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__quote_status_updates
+
+{% docs stg_deel_mobility__quote_status_updates__quote_status_update_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__quote_status_updates__note %}
+User created note about the quote status change
+{% enddocs %}
+
+{% docs stg_deel_mobility__quote_status_updates__status %}
+new status for the quote
+{% enddocs %}
+
+{% docs stg_deel_mobility__quote_status_updates__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__quote_status_updates__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__quote_status_updates___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__rejection_reasons
+
+{% docs stg_deel_mobility__rejection_reasons__rejection_reason_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__rejection_reasons__description %}
+Description of the rejection reason
+{% enddocs %}
+
+{% docs stg_deel_mobility__rejection_reasons__rejection_reason_name %}
+Name of the rejection reason
+{% enddocs %}
+
+{% docs stg_deel_mobility__rejection_reasons___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__process_document_submissions
+
+{% docs stg_deel_mobility__process_document_submissions__author_id %}
+Unique ID of the user who submitted the process document
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_document_submissions__process_document_submission_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_document_submissions__note %}
+Any notes that the uploader has
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_document_submissions__status %}
+Status of the document upload
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_document_submissions__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_document_submissions__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_document_submissions___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__process_form_submissions
+
+{% docs stg_deel_mobility__process_form_submissions__form_requirement_id %}
+
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_form_submissions__form_submission_id %}
+
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_form_submissions__process_form_submission_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_form_submissions__status %}
+Status of the form submission
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_form_submissions__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_form_submissions__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__process_form_submissions___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__country_requirement_processes
+
+{% docs stg_deel_mobility__country_requirement_processes__country_requirement_process_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__country_requirement_processes__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__country_requirement_processes__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__country_requirement_processes___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__country_requirements
+
+{% docs stg_deel_mobility__country_requirements__country_requirement_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__country_requirements__country %}
+Country of the requirement
+{% enddocs %}
+
+{% docs stg_deel_mobility__country_requirements__created_at %}
+timestamp of record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__country_requirements__updated_at %}
+timestamp of record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__country_requirements___fivetran_synced %}
+""
+{% enddocs %}
+
+
+# stg_deel_mobility__form_requirements
+
+{% docs stg_deel_mobility__form_requirements__form_id %}
+Unique ID for the form
+{% enddocs %}
+
+{% docs stg_deel_mobility__form_requirements__form_requirement_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__form_requirements__user_type %}
+User type of the user who is submitting the form
+{% enddocs %}
+
+{% docs stg_deel_mobility__form_requirements__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__form_requirements__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__form_requirements___fivetran_synced %}
+""
+{% enddocs %}
+
+
+ # stg_deel_mobility__immigration_document_requirements
+
+{% docs stg_deel_mobility__immigration_document_requirements__immigration_document_requirement_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_document_requirements__s3_file_id %}
+Unique ID for the associated BE file
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_document_requirements__description %}
+Immigration Document Requirement Description
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_document_requirements__requirement_type %}
+What document is this requirement for
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_document_requirements__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_document_requirements__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__immigration_document_requirements___fivetran_synced %}
+""
+{% enddocs %}
+
 

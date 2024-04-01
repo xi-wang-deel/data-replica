@@ -1,0 +1,50 @@
+-- stg_deel_mobility__processes.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_mobility',
+    unique_key = '',
+    tags = ['hourly']
+  )
+}}
+
+
+with final as (
+    select
+        -- IDs
+        id as process_id,
+        agent_id,
+        case_id,
+        process_type_id,
+        case_process_config_id,
+        hrx_agent_id,
+        gm_agent_id,
+        csm_agent_id,
+        last_process_status_update_id,
+
+        -- Strings
+        rejection_reason,
+        rejection_additional_details,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+        expected_completion_date::date as expected_completion_date,
+
+        -- Timestamps
+
+        created_at,
+        updated_at,
+        _fivetran_synced
+        -- Semi-structured data
+
+    from {{ source('deel_mobility', 'processes') }}
+    where
+        _fivetran_deleted = false
+)
+
+select *
+from final
