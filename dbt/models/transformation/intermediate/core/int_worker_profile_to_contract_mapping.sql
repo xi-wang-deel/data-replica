@@ -72,8 +72,7 @@ all_worker_profiles as (
 final as (
     select
         p.*,
-        eo.email_onboarded_at,
-        ops.organization_id
+        eo.email_onboarded_at
     from all_worker_profiles as p
         left join email_onboarded as eo
             on p.profile_id = eo.profile_id
