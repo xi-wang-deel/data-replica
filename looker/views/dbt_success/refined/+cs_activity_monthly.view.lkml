@@ -375,7 +375,7 @@ view: +cs_activity_monthly {
   measure: count_org_active_gp_contracts {
     group_label: "Contract Measures"
     type: count_distinct
-    filters: [has_active_gp_contracts: ">0"]
+    filters: [has_active_gp_contracts: "yes"]
     sql: ${TABLE}.organization_id ;;
     description: "The number of organization that has active gp contract in a given month"
     drill_fields: [detail*, dim_salesforce_user.user_name, count_org_active_gp_contracts, gainsight_profile]
@@ -384,7 +384,7 @@ view: +cs_activity_monthly {
   measure: count_org_active_hris_contracts {
     group_label: "Contract Measures"
     type: count_distinct
-    filters: [has_active_hris_contracts: ">0"]
+    filters: [has_active_hris_contracts: "yes"]
     sql: ${TABLE}.organization_id ;;
     description: "The number of organization that has active hris contract in a given month"
     drill_fields: [detail*, dim_salesforce_user.user_name, has_active_hris_contracts, gainsight_profile]
