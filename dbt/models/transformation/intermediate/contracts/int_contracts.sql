@@ -342,43 +342,6 @@ time_tracking as (
     group by 1
 ),
 
--- getting all eor worker profiles. Profile information is available through the employee contract.
-eor_worker_profiles as (
-    select
-        c.contract_id,
-        c.contract_type_main,
-        profile.*
-    from contracts_with_last_info as c
-        left join {{ ref('stg_deel_public__eor_contracts') }} as eor
-            on c.contract_id = eor.contract_id
-        left join contracts_with_last_info as c2
-            on eor.employee_contract_id = c2.contract_id
-        left join {{ ref('int_worker_profiles') }} as profile
-            on c2.contractor_profile_id = profile.profile_id
-    where c.contract_type_main = 'eor' and profile.worker_profile_type = 'employee'
-),
-
--- getting all other worker profiles
-other_worker_profiles as (
-    select
-        c.contract_id,
-        c.contract_type_main,
-        profile.*
-    from contracts_with_last_info as c
-        left join {{ ref('int_worker_profiles') }} as profile
-            on c.contractor_profile_id = profile.profile_id
-    where c.contract_type_main != 'eor' and profile.worker_profile_type != 'employee'
-),
-
--- merging all worker profiles
-all_worker_profiles as (
-    select *
-    from eor_worker_profiles
-    union all
-    select *
-    from other_worker_profiles
-),
-
 final as (
     select
         -- IDs
@@ -574,29 +537,22 @@ final as (
         worker_profiles.kyc as worker_kyc,
         worker_profiles.created_at as worker_created_at,
         worker_profiles.email_onboarded_at as worker_email_onboarded_at,
-        worker_profiles.first_client_invoice_at as worker_first_client_invoice_at,
         worker_profiles.last_login as worker_last_login_at,
-        worker_profiles.last_paid_invoice as worker_last_paid_invoice_at,
-        worker_profiles.profile_blocked_at as worker_profile_blocked_at,
 
         -- Client fields
-        prf_client.user_id as client_user_id,
-        prf_client.profile_type as client_profile_type,
-        prf_client.name as client_name,
-        prf_client.job_title as client_job_title,
-        prf_client.email as client_email,
-        prf_client.country as client_country,
-        prf_client.legal_company_name as client_legal_company_name,
-        prf_client.company_country as client_company_country,
-        prf_client.domain as client_domain,
-        prf_client.kyc as client_kyc,
-        prf_client.created_at as client_created_at,
-        prf_client.cdd1_approval_date as client_cdd1_approval_date,
-        prf_client.email_onboarded_at as client_email_onboarded_at,
-        prf_client.first_client_invoice_at as client_first_client_invoice_at,
-        prf_client.last_login as client_last_login_at,
-        prf_client.last_paid_invoice as client_last_paid_invoice_at,
-        prf_client.profile_blocked_at as client_profile_blocked_at,
+        client_profiles.user_id as client_user_id,
+        client_profiles.profile_type as client_profile_type,
+        client_profiles.name as client_name,
+        client_profiles.job_title as client_job_title,
+        client_profiles.email as client_email,
+        client_profiles.country as client_country,
+        client_profiles.legal_company_name as client_legal_company_name,
+        client_profiles.company_country as client_company_country,
+        client_profiles.domain as client_domain,
+        client_profiles.kyc as client_kyc,
+        client_profiles.created_at as client_created_at,
+        client_profiles.email_onboarded_at as client_email_onboarded_at,
+        client_profiles.last_login as client_last_login_at,
 
         -- Terminations
         iff(ct.contract_id is not null or (eor_ct.eor_contract_id is not null and eor_ct.status = 'COMPLETED'), true, false)
@@ -736,9 +692,9 @@ final as (
                 and contracts.contract_id = hpd.primary_contract_id
         left join {{ ref('base_organization') }} as org
             on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
-        left join {{ ref('int_profile') }} as prf_client
-            on contracts.client_profile_id = prf_client.profile_id
-        left join all_worker_profiles as worker_profiles
+        left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles
+            on contracts.contract_id = client_profiles.contract_id
+        left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
             on contracts.contract_id = worker_profiles.contract_id
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
