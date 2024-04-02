@@ -1,5 +1,9 @@
 ## int_eor_deposit_liabilities
 
+{% docs int_eor_deposit_liabilities__unique_key %}
+Unique primary surrogate key
+{% enddocs %}
+
 {% docs int_eor_deposit_liabilities__invoice_id %}
 Invoice ID from deel public invoices
 {% enddocs %}
@@ -48,6 +52,10 @@ This column is more useful in downstream models.
 
 ## int_gp_deposit_liabilities
 
+{% docs int_gp_deposit_liabilities__unique_key %}
+Unique primary surrogate key
+{% enddocs %}
+
 {% docs int_gp_deposit_liabilities__contract_id %}
 Numerical contract D from Deel platform
 {% enddocs %}
@@ -87,6 +95,10 @@ This column is more useful in downstream models.
 {% enddocs %}
 
 ## int_shield_deposit_liabilities
+
+{% docs int_shield_deposit_liabilities__unique_key %}
+Unique primary surrogate key
+{% enddocs %}
 
 {% docs int_shield_deposit_liabilities__contract_id %}
 id of the contract

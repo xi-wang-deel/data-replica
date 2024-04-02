@@ -10,6 +10,13 @@ models:
       Captures both deposits and refunds for EOR
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_eor_deposit_liabilities__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: invoice_id
         description: |
           {{ doc("int_eor_deposit_liabilities__invoice_id") }}
@@ -87,6 +94,13 @@ models:
       Captures both deposits and refunds for global payroll
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gp_deposit_liabilities__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: contract_id
         description: |
           {{ doc("int_gp_deposit_liabilities__contract_id") }}
@@ -161,6 +175,13 @@ models:
           the `public.shield_deposit_refunds` table (e.g. refunded on or off platform)
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_shield_deposit_liabilities__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: contract_id
         description: |
           {{ doc("int_shield_deposit_liabilities__contract_id") }}
