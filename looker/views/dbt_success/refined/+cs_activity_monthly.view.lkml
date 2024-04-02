@@ -22,6 +22,7 @@ view: +cs_activity_monthly {
 #----MEASURES----#
 ##################
 
+#--CS Assignment Measures
 
   measure: sum_orgs_assigned_csm {
     group_label: "CS Assignment Measures"
@@ -38,6 +39,8 @@ view: +cs_activity_monthly {
     sql: ${TABLE}.orgs_assigned_obm ;;
     description: ""
   }
+
+#--GS SP Measures
 
   measure: sum_sp_created {
     group_label: "GS SP Measures"
@@ -81,6 +84,8 @@ view: +cs_activity_monthly {
     description: ""
   }
 
+#--GS Activity Timeline Measures
+
   measure: sum_act_client_business_reviews {
     group_label: "GS Activity Timeline Measures"
     type: sum
@@ -107,6 +112,8 @@ view: +cs_activity_monthly {
     description: "The number of CTAs that are created"
     drill_fields: [detail*, cta_expected, cta_created, cta_open, cta_due, cta_overdue, cta_closed, cta_created_closed_same_month]
   }
+
+#--GS CTA Measures
 
   measure: sum_cta_expected {
     group_label: "GS CTA Measures"
@@ -213,6 +220,8 @@ view: +cs_activity_monthly {
     description: "numbers of CTAs closed (and created in the same month) divided by numbers of CTA created"
   }
 
+#--CSAT Measures
+
   measure: sum_csat_submitted_total {
     group_label: "CSAT Measures"
     type: sum
@@ -271,6 +280,8 @@ view: +cs_activity_monthly {
     description: "The average rating for OBM across CSM OBM surveys submitted. We utilize the OBM assigned to the survey submission."
   }
 
+#--JIRA Measures
+
   measure: sum_jira_cs_esc_total {
     group_label: "JIRA Measures"
     type: sum
@@ -324,6 +335,8 @@ view: +cs_activity_monthly {
     description: "The average days from creation until resolved"
   }
 
+#--Contract Measures
+
   measure: sum_contracts_active_total {
     group_label: "Contract Measures"
     type: sum
@@ -376,6 +389,8 @@ view: +cs_activity_monthly {
     description: "The number of organization that has active hris contract in a given month"
     drill_fields: [detail*, dim_salesforce_user.user_name, has_active_hris_contracts, gainsight_profile]
   }
+
+#--Termination Measures
 
   measure: sum_terminations_total {
     group_label: "Termination Measures"
@@ -458,6 +473,26 @@ view: +cs_activity_monthly {
     drill_fields: [detail*, dim_salesforce_user.user_name, sum_terminations_total, sum_terminations_total_addressable, pct_terminations_addressable_total]
   }
 
+#--Retention Measures
+
+  measure: drill_fields_company {
+    hidden: yes
+    group_label: "Retention Measures"
+    type: sum
+    sql: 0;;
+    description: "drill fields on the company level"
+    drill_fields: [date_month, organization_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_growth_and_contraction, gainsight_profile]
+  }
+
+  measure: drill_fields_csm {
+    hidden: yes
+    group_label: "Retention Measures"
+    type: sum
+    sql: 0;;
+    description: "drill fields on the csm level"
+    drill_fields: [date_month, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_growth_and_contraction]
+  }
+
   measure: sum_mrr_expected {
     group_label: "Retention Measures"
     type: sum
@@ -474,7 +509,7 @@ view: +cs_activity_monthly {
     filters: [mrr_growth: ">0"]
     sql: ${TABLE}.mrr_growth ;;
     description: "The sum of MRR Upsell (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR Upsell represents all SaaS revenue that contracts generate due to an organization bringing on new contract-revenue AFTER their first month of revenue. This is only reported for CSM assignments."
-    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, gainsight_profile]
+    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, sum_mrr_growth_and_contraction, gainsight_profile]
   }
 
   measure: sum_mrr_contraction {
@@ -484,7 +519,7 @@ view: +cs_activity_monthly {
     filters: [mrr_contraction: ">0"]
     sql: ${TABLE}.mrr_contraction ;;
     description: "The sum of MRR No Payment (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. MRR No Payment represents all SaaS revenue that contracts loss due to 2-months of not generating revenue. This is only reported for CSM assignments."
-    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, gainsight_profile]
+    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, sum_mrr_growth_and_contraction, gainsight_profile]
   }
 
   measure: neg_sum_mrr_contraction {
@@ -494,7 +529,7 @@ view: +cs_activity_monthly {
     filters: [mrr_contraction: ">0"]
     sql: ${TABLE}.mrr_contraction*-1 ;;
     description: "Measure to reflect sum_mrr_contraction converting positive values to negative."
-    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, gainsight_profile]
+    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, sum_mrr_growth_and_contraction, gainsight_profile]
   }
 
   measure: sum_mrr_growth_and_contraction{
@@ -503,7 +538,14 @@ view: +cs_activity_monthly {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_contraction - ${TABLE}.mrr_contraction ;;
     description: "Measure to reflect the sum of both sum_mrr_contraction and sum_mrr_growth"
-    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, gainsight_profile]
+    link: {
+      label: "MRR growth by logo"
+      url: "{{drill_fields_company._link}}"
+    }
+    link: {
+      label: "MRR growth by csm"
+      url: "{{drill_fields_csm._link}}"
+    }
   }
 
   measure: sum_mrr_churned {
@@ -513,7 +555,7 @@ view: +cs_activity_monthly {
     filters: [mrr_churned: ">0"]
     sql: ${TABLE}.mrr_churned ;;
     description: "The sum of MRR was lost due to cancellations (Saas Revenue mapped to contracts) during the month that the CSM was assigned to the account. This is only reported for CSM assignments."
-    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, gainsight_profile]
+    drill_fields: [detail*, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_churned, sum_mrr_growth_and_contraction, gainsight_profile]
   }
 
   measure: sum_mrr_expected {
@@ -644,6 +686,8 @@ view: +cs_activity_monthly {
     description: ""
   }
 
+#--Golden Deel Measures
+
   measure: count_golden_organization {
     group_label: "Golden Deel Measures"
     type: count_distinct
@@ -651,6 +695,15 @@ view: +cs_activity_monthly {
     sql:${organization_id};;
     description: "The count of orgs that has golden status according to Golden Deel framework"
     drill_fields: [detail*, dim_salesforce_user.user_name, sum_golden_deel_total_points, gainsight_profile]
+  }
+
+  measure: pct_golden_organization {
+    group_label: "Golden Deel Measures"
+    type: number
+    value_format_name: percent_0
+    sql:${count_golden_organization} / nullif(${sum_orgs_assigned_csm},0) ;;
+    description: "Out of all orgs that were assigned to CSMs, the pct of orgs that has golden status according to Golden Deel framework"
+    drill_fields: [detail*, dim_salesforce_user.user_name, count_golden_organization, sum_orgs_assigned_csm, gainsight_profile]
   }
 
   measure: sum_golden_deel_total_points {
