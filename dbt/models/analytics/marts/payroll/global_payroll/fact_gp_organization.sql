@@ -81,6 +81,26 @@ gainsight_projects as (
     group by all
 ),
 
+--1st regular gp cycles
+first_regular_cycles as (
+    select
+        le.organization_id,
+        pc.cycle_start_date as first_regular_cycle_start_date,
+        count(distinct pc.payroll_legal_entity_id) as count_gp_entity_onboarded,
+        sum(pc.g2n_total_employees) as count_gp_employees_onboarded
+    from analytics.dbt_payroll.fact_payroll_cycles as pc
+        left join analytics.dbt_postgres_rds.dim_legal_entity as le
+            on pc.payroll_legal_entity_id = le.legal_entity_id
+    where
+        pc.payroll_event_type = 'REGULAR'
+        and pc.experience_type = 'GP'
+        --removes future regular cycles
+        and pc.cycle_end_date <= current_date
+    group by all
+    -- gets first regular cycle: rank to capture where multiple entities onboarded
+    qualify rank() over (partition by le.organization_id order by pc.cycle_start_date asc) = 1
+),
+
 final as (
     select
         org.organization_id,
@@ -104,6 +124,8 @@ final as (
         org.first_regular_payroll_cycle_completed_at,
         org.first_regular_payroll_submitted_at,
         org.first_regular_payroll_approved_at,
+        frc.count_gp_entity_onboarded,
+        frc.count_gp_employees_onboarded,
         --all entities are is_gp_soft_churn
         org.count_entity = org.count_entity_soft_churn as is_gp_soft_churn,
         --all entities are is_gp_hard_churn
@@ -145,6 +167,8 @@ final as (
             on org.organization_id = con.organization_id
         left join gainsight_projects as gain
             on org.organization_id = gain.organization_id
+        left join first_regular_cycles as frc
+            on org.organization_id = frc.organization_id
 )
 
 select *
