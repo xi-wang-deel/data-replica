@@ -92,6 +92,7 @@ view: +fact_org_integration_lifecycle_events {
   measure: count_organization_with_churn_integration {
     group_label: "lifecycle metrics"
     type: count_distinct
+    hidden: yes
     filters: [lifecycle_status: "churn"]
     description: "count unique organizations with churn integration activities"
     sql: ${organization_id};;
@@ -101,11 +102,29 @@ view: +fact_org_integration_lifecycle_events {
   measure: count_organization_with_inactivity {
     group_label: "lifecycle metrics"
     type: count_distinct
+    hidden: yes
     filters: [lifecycle_status: "inactive"]
     description: "count unique organizations with inactive integrations"
     sql: ${organization_id};;
     drill_fields: [detail*]
   }
+
+  measure: count_organization_with_churn_integration_negative {
+    group_label: "lifecycle metrics"
+    type: number
+    description: "negative count of unique organizations with churn integration activities"
+    sql: ${count_organization_with_churn_integration} * - 1;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_organization_with_inactivity_negative {
+    group_label: "lifecycle metrics"
+    type: number
+    description: "negative count of unique organizations with inactive integrations"
+    sql: ${count_organization_with_inactivity} * - 1;;
+    drill_fields: [detail*]
+  }
+
 #}
 
 #########################################
