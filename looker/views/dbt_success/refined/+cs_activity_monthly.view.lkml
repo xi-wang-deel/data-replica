@@ -475,25 +475,6 @@ view: +cs_activity_monthly {
 
 #--Retention Measures
 
-  measure: drill_fields_company {
-    hidden: yes
-    group_label: "Retention Measures"
-    type: sum
-    sql: 0;;
-    description: "drill fields on the company level"
-    drill_fields: [date_month, organization_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_growth_and_contraction, gainsight_profile]
-  }
-
-  measure: drill_fields_csm {
-    hidden: yes
-    group_label: "Retention Measures"
-    type: sum
-    sql: 0;;
-    description: "drill fields on the csm level"
-    drill_fields: [date_month, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_growth_and_contraction]
-  }
-
-
   measure: sum_mrr_expected {
     group_label: "Retention Measures"
     type: sum
@@ -539,14 +520,6 @@ view: +cs_activity_monthly {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_contraction - ${TABLE}.mrr_contraction ;;
     description: "Measure to reflect the sum of both sum_mrr_contraction and sum_mrr_growth"
-    link: {
-      label: "MRR growth by logo"
-      url: "{{drill_fields_company._link}}"
-    }
-    link: {
-      label: "MRR growth by csm"
-      url: "{{drill_fields_csm._link}}"
-    }
   }
 
   measure: sum_mrr_churned {
