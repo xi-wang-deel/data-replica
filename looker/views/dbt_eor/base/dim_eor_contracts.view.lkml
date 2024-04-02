@@ -4537,6 +4537,7 @@ view: dim_eor_contracts {
   }
   dimension_group: resubmitted_at {
     type: time
+    description: "Timestamp that is filled when the quote is resubmitted."
     timeframes: [
       raw,
       time,
