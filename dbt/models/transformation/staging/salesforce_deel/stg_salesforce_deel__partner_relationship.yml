@@ -90,3 +90,11 @@ models:
       - name: is_partner_qualifying_source
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__is_partner_qualifying_source") }}
+
+      - name: partner_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+
+      - name: partner_manager_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}

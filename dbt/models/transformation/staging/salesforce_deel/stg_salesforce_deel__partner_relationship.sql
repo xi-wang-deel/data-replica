@@ -29,6 +29,9 @@ with final as (
         partner_type_c as partner_type,
         type_c as type,
         partner_sub_channel_c as partner_sub_channel,
+        partner_attribution_value_c as partner_attribution_value,
+        partner_manager_attribution_value_c as partner_manager_attribution_value,
+
 
         -- Numerics
 
