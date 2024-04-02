@@ -39,9 +39,10 @@ view: fact_org_integration_lifecycle_events {
   }
 
   dimension: activity_month {
-    type: date
+    type: date_month
     sql: ${TABLE}.activity_month ;;
     description: "The month of activity."
+
   }
 
   dimension: organization_id {
@@ -68,13 +69,13 @@ view: fact_org_integration_lifecycle_events {
   }
 
   dimension: first_active_month {
-    type: date
+    type: date_month
     sql: ${TABLE}.first_active_month ;;
     description: "The first month of activity."
   }
 
   dimension: last_active_month {
-    type: date
+    type: date_month
     sql: ${TABLE}.last_active_month ;;
     description: "The last month of activity."
   }
