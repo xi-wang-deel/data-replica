@@ -2571,3 +2571,8 @@ List of local providers providing meal voucher benefits in the country
 {% docs dim_ba_benefit_providers_per_country__local_providers_pension %}
 List of local providers providing pension benefits in the country
 {% enddocs %}
+
+# dim_employee_contract_additional_info
+{% docs dim_employee_contract_additional_info__years_in_same_position %}
+Provided manually by the employee: number of years worked in a similar job (ie. years of experience)
+{% enddocs %}

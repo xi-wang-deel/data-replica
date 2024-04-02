@@ -270,6 +270,8 @@ unioned as (
 final as (
     select
     -- IDs
+        {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'deposit_type']) }}
+            as unique_key,
         contract_id,
         contract_oid,
         invoice_id,

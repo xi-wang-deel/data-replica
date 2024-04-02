@@ -395,6 +395,14 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."AHV_NUMBER";;
   }
 
+  dimension: years_in_same_position {
+    type: string
+    label: "Years of Experience"
+    group_label: "Austria Specific fields"
+    sql: ${TABLE}.years_in_same_position ;;
+    description: "Provided manually by the employee: number of years worked in a similar job (ie. years of experience)"
+  }
+
   ####### MEASURES ##########
 
   measure: count {

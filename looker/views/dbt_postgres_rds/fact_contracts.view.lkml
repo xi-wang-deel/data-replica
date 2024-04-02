@@ -1065,22 +1065,6 @@ view: fact_contracts {
     description: " "
   }
 
-  dimension_group: client_cdd1_approval_date {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_cdd1_approval_date ;;
-    description: ""
-  }
-
   dimension: client_email {
     group_label: "Client"
     type: string
@@ -1104,22 +1088,6 @@ view: fact_contracts {
     description: "Date when an email started to use the platform or was deemed Onboarded"
   }
 
-  dimension_group: client_first_client_invoice_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_first_client_invoice_at ;;
-    description: "The first instance when the user pays or gets paid through Deel"
-  }
-
   dimension: client_job_title {
     group_label: "Client"
     type: string
@@ -1134,38 +1102,6 @@ view: fact_contracts {
     description: " "
   }
 
-  dimension_group: client_last_login_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_last_login_at ;;
-    description: ""
-  }
-
-  dimension_group: client_last_paid_invoice_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_last_paid_invoice_at ;;
-    description: ""
-  }
-
   dimension: client_legal_company_name {
     group_label: "Client"
     type: string
@@ -1178,22 +1114,6 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}.client_name ;;
     description: "generated full name"
-  }
-
-  dimension_group: client_profile_blocked_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_profile_blocked_at ;;
-    description: "Timestamp when the contractor profile was blocked "
   }
 
   dimension: client_profile_type {
@@ -1269,22 +1189,6 @@ view: fact_contracts {
     description: " "
   }
 
-  dimension_group: contractor_cdd1_approval_date {
-    group_label: "Employee/Contractor"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.contractor_cdd1_approval_date ;;
-    description: ""
-  }
-
   dimension: contractor_email {
     group_label: "Employee/Contractor"
     type: string
@@ -1306,22 +1210,6 @@ view: fact_contracts {
     ]
     sql: ${TABLE}.worker_email_onboarded_at ;;
     description: "Date when an email started to use the platform or was deemed Onboarded"
-  }
-
-  dimension_group: worker_first_client_invoice_at {
-    group_label: "Worker"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.worker_first_client_invoice_at ;;
-    description: "The first instance when the user pays or gets paid through Deel"
   }
 
   dimension: worker_job_title {
@@ -1373,6 +1261,22 @@ view: fact_contracts {
     description: "Tax residence country"
   }
 
+  dimension_group: client_last_login_at {
+    group_label: "Client"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.client_last_login_at ;;
+    description: ""
+  }
+
   dimension_group: worker_last_login_at {
     group_label: "Worker"
     type: time
@@ -1389,22 +1293,6 @@ view: fact_contracts {
     description: ""
   }
 
-  dimension_group: worker_last_paid_invoice_at {
-    group_label: "Worker"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.worker_last_paid_invoice_at ;;
-    description: ""
-  }
-
   dimension: worker_legal_company_name {
     group_label: "Worker"
     type: string
@@ -1417,22 +1305,6 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}.worker_name ;;
     description: "generated full name"
-  }
-
-  dimension_group: worker_profile_blocked_at {
-    group_label: "Worker"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.worker_profile_blocked_at ;;
-    description: "Timestamp when the contractor profile was blocked"
   }
 
   dimension: worker_profile_type {

@@ -3752,6 +3752,10 @@ models:
       - name: uan_number
         description: ""
 
+      - name: years_in_same_position
+        description: |
+          {{ doc("dim_employee_contract_additional_info__years_in_same_position") }}
+
   - name: fact_eor_contracts
     description: |
 

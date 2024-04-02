@@ -746,8 +746,7 @@ models:
           {{ doc("int_salesforce_users_daily__name") }}
 
       - name: account_owner_email
-        description: |
-          {{ doc("vitally_accounts_history__sf_account_owner_email") }}
+        description: 'Email of the account owner'
 
       - name: account_type
         description: |
@@ -802,8 +801,7 @@ models:
           {{ doc("base_organization__cs_customer_tier") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
         description: |
@@ -858,8 +856,7 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_industry") }}
 
       - name: is_auto_billing_enabled
-        description: |
-          {{ doc("vitally_accounts_history__is_auto_billing_enabled") }}
+        description: 'Boolean flag representing if the auto billing feature is enabled on the organization'
 
       - name: is_churn
         description: |

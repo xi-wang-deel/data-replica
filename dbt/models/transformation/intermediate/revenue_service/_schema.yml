@@ -42,10 +42,14 @@ models:
         description: |
           {{ doc('int_revenue_service_parallel_check__revenue_rs') }}
 
+      - name: revenue_delta
+        description: |
+          {{ doc('int_revenue_service_parallel_check__revenue_delta') }}
+
       - name: revenue_match
         description: |
           {{ doc('int_revenue_service_parallel_check__revenue_match') }}
 
-      - name: revenue_greatest
+      - name: revenue_estimate
         description: |
-          {{ doc('int_revenue_service_parallel_check__revenue_greatest') }}
+          {{ doc('int_revenue_service_parallel_check__revenue_estimate') }}
