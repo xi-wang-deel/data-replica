@@ -432,7 +432,7 @@ view: +cs_activity_monthly {
     group_label: "Termination Measures"
     type: sum
     filters: [terminations_eor_addressable: ">0"]
-    sql: ${TABLE}.terminations_eor_addressable ;;
+    sql: ${TABLE}.terminations_ic_addressable ;;
     description: "The total number of IC terminations that have addressable reason. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment."
     drill_fields: [detail*, sum_terminations_ic_addressable, gs_company_url]
   }
@@ -507,7 +507,7 @@ view: +cs_activity_monthly {
   measure: neg_sum_mrr_contraction {
     group_label: "Retention Measures"
     type: sum
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[<=-1000000]$0.00,,\"M\";[<=-1000]$0,\"K\";$0"
     filters: [mrr_contraction: ">0"]
     sql: ${TABLE}.mrr_contraction*-1 ;;
     description: "Measure to reflect sum_mrr_contraction converting positive values to negative."
