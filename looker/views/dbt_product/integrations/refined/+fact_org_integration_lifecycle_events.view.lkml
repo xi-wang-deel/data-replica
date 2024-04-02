@@ -62,7 +62,7 @@ view: +fact_org_integration_lifecycle_events {
     drill_fields: [detail*]
   }
 
-  measure: count_organization_with_first_integration_activity {
+  measure: count_first_time_adopted_organizations {
     group_label: "lifecycle metrics"
     type: count_distinct
     filters: [lifecycle_status: "new"]
