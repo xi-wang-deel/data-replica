@@ -131,14 +131,14 @@ view: cs_activity_monthly {
   }
 
   dimension: gs_company_id {
-    group_label: "CS Activity FK"
-    type: number
+    group_label: "CS Assignment Dimensions"
+    type: string
     sql: ${TABLE}.gs_company_id ;;
     description: "Gainsight company unique identifier"
   }
 
   dimension: organization_name {
-    group_label: "CS Activity FK"
+    group_label: "CS Assignment Dimensions"
     type: string
     sql: ${TABLE}.organization_name ;;
     description: "The name of the organization when registering on Deel platform"
