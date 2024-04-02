@@ -24,7 +24,8 @@ with final as (
         -- Numerics
         revenue_fr,
         revenue_rs,
-        revenue_greatest,
+        revenue_delta,
+        revenue_estimate,
 
         -- Booleans
         revenue_match

@@ -64,21 +64,22 @@ final as (
         -- revenues
         fr_data.invoice_revenue as revenue_fr,
         rs_data.invoice_revenue as revenue_rs,
-        coalesce(abs(revenue_fr - revenue_rs) < 0.05, false) as revenue_match, -- because of FX rounding, I put in 5 cents as the threshold
-        greatest(revenue_fr, revenue_rs) as revenue_greatest
+        coalesce(revenue_fr, 0) - coalesce(revenue_rs, 0) as revenue_delta,
+        abs(revenue_delta) < 0.05 as revenue_match, -- because of FX rounding, I put in 5 cents as the threshold
+        coalesce(revenue_fr, revenue_rs) as revenue_estimate
 
     from match_base as mb
     -- join original fr and rs tables with (revenue_stream_id + invoice_id + revenue_date)
     -- this is to get the revenue figures
-    -- filled nulls with null just to match them
+    -- filled nulls with -999 just to match them
         left join fr_data
             on
                 mb.revenue_stream_id = fr_data.revenue_stream_id
-                and coalesce(mb.invoice_id, null) = coalesce(fr_data.invoice_id, null)
+                and coalesce(mb.invoice_id, -999) = coalesce(fr_data.invoice_id, -999)
                 and mb.revenue_date = fr_data.revenue_date
         left join rs_data on
             mb.revenue_stream_id = rs_data.revenue_stream_id
-            and coalesce(mb.invoice_id, null) = coalesce(rs_data.invoice_id, null)
+            and coalesce(mb.invoice_id, -999) = coalesce(rs_data.invoice_id, -999)
             and mb.revenue_date = rs_data.revenue_date
 )
 
