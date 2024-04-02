@@ -229,7 +229,7 @@ final as (
 
         -- Dates
         ct.worker_start_date,
-        ct.worker_end_date,
+        ct.worker_end_date, -- rename to be expected_end_date - see discussion here:https://letsdeel.slack.com/archives/C06H94K2XQW/p1712062795828929?thread_ts=1711495479.374079&cid=C06H94K2XQW
         ct.worker_deel_payroll_start_date,
         ct.worker_compensation_effective_date,
         ct.onboarding_due_date
