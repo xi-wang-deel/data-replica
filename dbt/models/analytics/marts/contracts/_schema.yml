@@ -1023,8 +1023,7 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
         description: |
@@ -1662,8 +1661,7 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
         description: |
