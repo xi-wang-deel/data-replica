@@ -426,12 +426,12 @@ explore: dim_gp_employments {
     relationship: many_to_one
   }
 
-  join: dim_gp_smoke_test_logs {
-    view_label: "Global Payroll Smoke Test Logs"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_gp_employments.contract_oid} = ${dim_gp_smoke_test_logs.contract_oid} ;;
-  }
+  # join: dim_gp_smoke_test_logs {
+  #   view_label: "Global Payroll Smoke Test Logs"
+  #   type: left_outer
+  #   relationship: one_to_many
+  #   sql_on: ${dim_gp_employments.contract_oid} = ${dim_gp_smoke_test_logs.contract_oid} ;;
+  # }
 
   join: fact_hris_termination_details {
     view_label: "Global Payroll Terminations"
