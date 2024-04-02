@@ -746,6 +746,62 @@ explore:  deel_mobility_visa_applicants {
       sql_on: ${contract.contract_oid} = ${subscriptions.contract_oid};;
     }
 
+  join: cases {
+    from: deel_mobility_cases
+    view_label: "MBP Cases"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${contract.contract_oid} = ${cases.contract_oid};;
+  }
+
+    join: processes {
+      from: deel_mobility_processes
+      view_label: "MBP Processes"
+      type: full_outer
+      relationship: one_to_many
+      sql_on: ${cases.case_id} = ${processes.case_id};;
+    }
+
+      join: process_stage_duration {
+        from: deel_mobility_process_stage_duration
+        view_label: "MBP Process Stage Duration"
+        type: left_outer
+        relationship: one_to_many
+        sql_on: ${processes.process_id} = ${process_stage_duration.process_id};;
+      }
+
+      join: process_quotes {
+        from: deel_mobility_process_quotes
+        view_label: "MBP Process Quotes"
+        type: left_outer
+        relationship: one_to_many
+        sql_on: ${processes.process_id} = ${process_quotes.process_id};;
+      }
+
+        join: process_quote_items {
+          from: deel_mobility_process_quote_items
+          view_label: "MBP Process Quotes Items"
+          type: left_outer
+          relationship: one_to_many
+          sql_on: ${process_quotes.quote_id} = ${process_quote_items.quote_id};;
+        }
+
+    join: immigration_wallets {
+      from: deel_mobility_immigration_wallets
+      view_label: "MBP Immigration Wallets"
+      type: full_outer
+      relationship: one_to_many
+      sql_on: ${cases.case_id} = ${immigration_wallets.case_id};;
+    }
+
+      join: document_types {
+        from: deel_mobility_document_types
+        view_label: "MBP Document Types"
+        type: left_outer
+        relationship: many_to_one
+        sql_on: ${immigration_wallets.document_type_id} = ${document_types.document_type_id};;
+      }
+
   join: visas {
     from: deel_mobility_visas
     view_label: "MBP Visas"
