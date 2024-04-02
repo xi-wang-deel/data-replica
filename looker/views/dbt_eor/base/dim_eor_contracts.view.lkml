@@ -4535,6 +4535,20 @@ view: dim_eor_contracts {
     description: "Boolean field to determine if the quote passed AI Task 6."
     sql: ${TABLE}."IS_AI_VALIDATION_TASK_38_PASSED" ;;
   }
+  dimension_group: resubmitted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "EOR"
+    sql: ${TABLE}."RESUBMITTED_AT" ;;
+  }
 
 #}
 
