@@ -422,22 +422,6 @@ models:
         description: |
           Number of all time cost centers created
 
-  - name: dim_gp_smoke_test_logs
-    description: |
-      Data Owner: Elijah Evans, Payroll Analytics
-
-      Slack Channel ID: C05BGTUMZ9Q
-
-      Dim model for GP Smoke Tests
-
-    columns:
-      - name: unique_key
-        description: |
-          Table PK
-        tests:
-          - not_null
-          - unique
-
   - name: dim_gp_client_input_files
     description: |
       Data Owner: Joao Ducatti, Payroll
