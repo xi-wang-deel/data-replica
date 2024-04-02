@@ -439,7 +439,7 @@ view: cs_activity_monthly {
 
   dimension: has_active_hris_contracts {
     group_label: "Contract Dimensions"
-    type: number
+    type: yesno
     sql: ${TABLE}.has_active_hris_contracts ;;
     description: "This column indicates whether a organization has active HRIS contracts in a given month"
   }
