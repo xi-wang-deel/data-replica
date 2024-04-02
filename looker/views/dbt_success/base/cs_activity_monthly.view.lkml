@@ -134,14 +134,14 @@ view: cs_activity_monthly {
     group_label: "CS Activity FK"
     type: number
     sql: ${TABLE}.gs_company_id ;;
-    description: ""
+    description: "Gainsight company unique identifier"
   }
 
   dimension: organization_name {
     group_label: "CS Activity FK"
     type: string
     sql: ${TABLE}.organization_name ;;
-    description: ""
+    description: "The name of the organization when registering on Deel platform"
   }
 
   #-- Success Plans
@@ -301,7 +301,7 @@ view: cs_activity_monthly {
     group_label: "GS CTA Dimensions"
     type: number
     sql: ${TABLE}.cta_due ;;
-    description: ""
+    description: "The number of CTAs that are due in the given month"
     link: {
       label: "View Call to Action Details"
       url: "https://deel.cloud.looker.com/looks/6253?
@@ -316,28 +316,28 @@ view: cs_activity_monthly {
     group_label: "GS CTA Dimensions"
     type: number
     sql: ${TABLE}.cta_due_closed_non_overdue ;;
-    description: ""
+    description: "The number of CTAs that have a due date in the given month and were closed before the due date"
   }
 
   dimension: cta_due_closed_overdue {
     group_label: "GS CTA Dimensions"
     type: number
     sql: ${TABLE}.cta_due_closed_overdue ;;
-    description: ""
+    description: "The number of CTAs that have a due date in the given month and were closed after the due date"
   }
 
   dimension: cta_due_open_non_overdue {
     group_label: "GS CTA Dimensions"
     type: number
     sql: ${TABLE}.cta_due_open_non_overdue ;;
-    description: ""
+    description: "The number of CTAs that have a due date in the given month and are open before the due date"
   }
 
   dimension: cta_due_open_overdue {
     group_label: "GS CTA Dimensions"
     type: number
     sql: ${TABLE}.cta_due_open_overdue ;;
-    description: ""
+    description: "The number of CTAs that have a due date in the given month and are still open after the due date"
   }
 
   dimension: cta_created_closed_same_month {
