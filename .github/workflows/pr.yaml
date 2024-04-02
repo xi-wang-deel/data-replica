@@ -180,6 +180,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/orchestration
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+          DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
         run: |
           if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             mkdir $DBT_PROFILES_DIR/prod_manifest

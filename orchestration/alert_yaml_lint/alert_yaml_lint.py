@@ -75,7 +75,7 @@ def validate_alert_configs(
     """
     validator = Draft7Validator(schema)
     # collecting errors to avoid early return
-    errors = validator.iter_errors(instance=alert_configs)
+    errors = tuple(validator.iter_errors(instance=alert_configs))
 
     if errors:
         for error in errors:

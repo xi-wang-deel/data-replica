@@ -107,7 +107,7 @@ explore: deel_hr_workflows {
     view_label: "Workflow Triggers"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_errors.hris_workflow_id};;
+    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_triggers.hris_workflow_id};;
   }
 
   join: deel_hr_workflow_errors {
@@ -209,7 +209,11 @@ explore: deel_hr_hris_profiles{
       fact_contracts.status,
       fact_contracts.country,
       fact_contracts.client_profile_id,
-      fact_contracts.admin_dash_link]
+      fact_contracts.admin_dash_link,
+      fact_contracts.is_contract_terminated,
+      fact_contracts.completed_at_date,
+      fact_contracts.contract_oid
+      ]
   }
 
   join: equities_count_per_hris_profile{

@@ -78,7 +78,8 @@ deposit_paid as (
         inner join {{ ref('stg_deel_public__invoice') }} as i
             on
                 dhr.invoice_id = i.invoice_id
-                and i.status = 'paid'
+                -- some refund processes can change the status of the deposit invoice to "refunded"
+                and i.status in ('paid', 'refunded')
                 and i.deleted_at is null
         left join {{ ref('stg_deel_public__organizations') }} as o
             on teams.organization_id = o.organization_id

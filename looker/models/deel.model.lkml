@@ -266,18 +266,18 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${fact_draft_contracts.contract_id} ;;
   }
 
-  join: fact_edd1_screenings {
-    from: fact_edd1_screenings
+  join: fact_cdd1_screenings {
+    from: fact_cdd1_screenings
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_edd1_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
+    sql_on: ${fact_cdd1_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
-  join: fact_edd2_screenings {
-    from: fact_edd2_screenings
+  join: fact_cdd2_screenings {
+    from: fact_cdd2_screenings
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_edd2_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
+    sql_on: ${fact_cdd2_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
   join: contract_hourly_report {
@@ -902,19 +902,19 @@ explore: fact_poa_verifications {
   }
 }
 
-explore: fact_edd1_screenings {
+explore: fact_cdd1_screenings {
   join: client {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_edd1_screenings.profile_id} = ${client.profile_id} ;;
+    sql_on: ${fact_cdd1_screenings.profile_id} = ${client.profile_id} ;;
   }
 
   join: creator {
     from:  dim_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_edd1_screenings.creator_id} = ${creator.user_id} ;;
+    sql_on: ${fact_cdd1_screenings.creator_id} = ${creator.user_id} ;;
   }
 
   join: client_country {
@@ -924,20 +924,20 @@ explore: fact_edd1_screenings {
     sql_on: ${client.country} = ${client_country.alpha_2} ;;
   }
 
-  join: fact_edd1_checks {
-    from: fact_edd1_checks
+  join: fact_cdd1_checks {
+    from: fact_cdd1_checks
     type: left_outer
-    sql_on: ${fact_edd1_checks.screening_id} = ${fact_edd1_screenings.screening_id} ;;
+    sql_on: ${fact_cdd1_checks.screening_id} = ${fact_cdd1_screenings.screening_id} ;;
     relationship: many_to_one
   }
 }
 
-explore: fact_edd2_screenings {
+explore: fact_cdd2_screenings {
   join: client {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_edd2_screenings.profile_id} = ${client.profile_id} ;;
+    sql_on: ${fact_cdd2_screenings.profile_id} = ${client.profile_id} ;;
   }
 
   join: client_country {
@@ -947,10 +947,10 @@ explore: fact_edd2_screenings {
     sql_on: ${client.country} = ${client_country.alpha_2} ;;
   }
 
-  join: fact_edd2_checks {
-    from: fact_edd2_checks
+  join: fact_cdd2_checks {
+    from: fact_cdd2_checks
     type: left_outer
-    sql_on: ${fact_edd2_checks.screening_id} = ${fact_edd2_screenings.screening_id} ;;
+    sql_on: ${fact_cdd2_checks.screening_id} = ${fact_cdd2_screenings.screening_id} ;;
     relationship: many_to_one
   }
 }

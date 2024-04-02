@@ -12,6 +12,11 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
 <summary> See image of project and file organization </summary>
 
 ```
+- data
+   - us_states.csv
+- macros
+   - _schema.yml
+   - convert_to_full_dayname.sql
 - models
    - analytics
     - marts
@@ -505,4 +510,81 @@ Consider storing seeds in a sub-directory `data/[domain]/` if there are multiple
 <summary> ❌ Don’t use seeds for loading raw data.</summary><p></p>
 
 * Loading CSVs using seed is not performant for large files. If raw data exists in a system, we should be loading it with a proper EL pipeline. When in doubt, make sure to Slack `@data-platform`.
+</details>
+
+## [Macros](https://docs.getdbt.com/docs/build/jinja-macros#macros)
+Macros are reusable pieces of SQL or Jinja code that allow you to encapsulate and reuse common logic or transformations across the dbt project. Macros can accept arguments, making them flexible to different contexts. They are particularly useful for handling repetitive tasks, such as custom aggregations, conditional logic, or data type conversions.
+
+<details>
+<summary> Example </summary>
+
+Below is an example from the dbt documentation - displaying how a column can be an input to perform some calculation, in this case converting dollars to cents.
+```
+{% macro convert_cents_to_dollars(column_name, precision=2) %}
+  ({{ column_name }} / 100)::numeric(16, {{ precision }})
+{% endmacro %}
+```
+</details>
+
+See dbt documentation for [Jinja](https://docs.getdbt.com/guides/using-jinja?step=1). \
+See further documentation for [Jinja](https://jinja.palletsprojects.com/en/3.1.x/templates/).
+
+### Recommendations
+
+<details>
+<summary> ✅ Use macros for repeated transformations</code>.</summary><p></p>
+
+* Macros are great for encapsulating repeated logic or complex transformations that you need to apply across multiple models.
+</details>
+
+<details>
+<summary> ✅ Prefix with verbs on what a macro does and name the file name with the macro name</summary><p></p>
+
+* It is easier to quickly understand what the macro does when using imperative names such as `generate_`, `convert_`, `filter_out_`, etc.
+* Name the file with the same macro name e.g. convert_to_full_dayname.sql
+</details>
+
+<details>
+<summary> ✅ Consider adding inline-comments at the top of a macro</summary><p></p>
+
+* Especially if the macro is complex, consider adding a comment e.g.
+    ```sql
+    {#-
+        Purpose: This macro returns the last or the last non-null value using with an appropriate IGNORE NULLS option.
+        By default, it will return the last value regardless of nulls, unless ignore_nulls is set to true.
+        
+        Usage 1: {{ return_last_value('column_name', 'partition_by_column', 'order_by_column') }}
+        Usage 2: {{ return_last_value('column_name', 'partition_by_column1, partition_by_column2', 'order_by_column', true) }}
+    -#}
+    
+    {% macro return_last_value(column_name, partition_by_column, order_by_column, ignore_nulls = false) -%}
+        {% if ignore_nulls -%}
+        last_value({{ column_name }} ignore nulls) over (partition by {{ partition_by_column }} order by {{ order_by_column }})
+        {% else -%}
+        last_value({{ column_name }}) over (partition by {{ partition_by_column }} order by {{ order_by_column }})
+        {%- endif %}
+    {%- endmacro %}
+    ```
+</details>
+
+<details>
+<summary> ✅ Leverage macros from dbt-utils</summary><p></p>
+
+* A number of useful macros are already available in [dbt-utils](https://github.com/dbt-labs/dbt-utils). Important ones to take note of:
+  * [group_by](https://github.com/dbt-labs/dbt-utils?tab=readme-ov-file#group_by-source): This macro build a group by statement for fields 1…N
+  * [star](https://github.com/dbt-labs/dbt-utils?tab=readme-ov-file#star-source): This macro pulls all the columns from a table excluding the columns listed in the except argument
+  * [generate_surrogate_key](https://github.com/dbt-labs/dbt-utils?tab=readme-ov-file#generate_surrogate_key-source)**:** This macro takes a list of field names and returns a hash of the values to generate a unique key
+
+</details>
+
+<details>
+<summary> ❌ Don’t overcomplicate macros</summary><p></p>
+
+* Avoid creating overly complex macros that are difficult to understand or maintain. Keep them focused on a specific transformation.
+</details>
+
+<details>
+<summary> ❌ Don’t hardcode values</summary><p></p>
+
+* Avoid hardcoding values inside your macros whenever possible. Instead, use arguments or variables to make your macros more flexible and reusable.
 </details>

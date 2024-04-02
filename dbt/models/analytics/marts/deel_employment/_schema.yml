@@ -48,3 +48,23 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_employment__entities__created_at") }}
+
+  - name: dim_internal_employees_agg
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table is a summary of the dim_internal_employees table, it is used to aggregate the number of employees per month
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("dim_internal_employees_agg__month") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: employee_count
+        description: |
+          {{ doc("dim_internal_employees_agg__employee_count") }}

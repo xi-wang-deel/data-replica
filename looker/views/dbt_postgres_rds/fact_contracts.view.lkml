@@ -1065,7 +1065,7 @@ view: fact_contracts {
     description: " "
   }
 
-  dimension_group: client_edd1_approval_date {
+  dimension_group: client_cdd1_approval_date {
     group_label: "Client"
     type: time
     timeframes: [
@@ -1269,7 +1269,7 @@ view: fact_contracts {
     description: " "
   }
 
-  dimension_group: contractor_edd1_approval_date {
+  dimension_group: contractor_cdd1_approval_date {
     group_label: "Employee/Contractor"
     type: time
     timeframes: [
@@ -1513,15 +1513,15 @@ view: fact_contracts {
     description: "Boolean showing whether the contract is terminated or not"
   }
 
-  dimension: latest_edd1_status {
-    group_label: "Edd screenings"
+  dimension: latest_cdd1_status {
+    group_label: "cdd screenings"
     type: string
     sql: ${TABLE}.latest_cdd1_status ;;
-    description: "Status of the last edd1 screening"
+    description: "Status of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd1_created_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd1_created_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1533,11 +1533,11 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.latest_cdd1_created_at ;;
-    description: "Timestamp of creation of the last edd1 screening"
+    description: "Timestamp of creation of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd1_updated_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd1_updated_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1549,18 +1549,18 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.latest_cdd1_updated_at ;;
-    description: "Timestamp of update of the last edd1 screening"
+    description: "Timestamp of update of the last cdd1 screening"
   }
 
-  dimension: latest_edd2_status {
-    group_label: "Edd screenings"
+  dimension: latest_cdd2_status {
+    group_label: "cdd screenings"
     type: string
     sql: ${TABLE}.latest_cdd2_status ;;
-    description: "Status of the last edd1 screening"
+    description: "Status of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd2_created_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd2_created_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1572,11 +1572,11 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.latest_cdd2_created_at ;;
-    description: "Timestamp of creation of the last edd1 screening"
+    description: "Timestamp of creation of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd2_updated_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd2_updated_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1588,7 +1588,7 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.latest_cdd2_updated_at ;;
-    description: "Timestamp of update of the last edd1 screening"
+    description: "Timestamp of update of the last cdd1 screening"
   }
 
   dimension: latest_hourly_report_type {

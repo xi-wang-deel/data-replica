@@ -43,3 +43,14 @@ macros:
 
   - name: create_lookml_view
     description: "Create a Looker default well-formated LookML view which 1) retains the order of columns in your dbt relation, and 2) add column descriptions, IF they have been persisted to Snowflake"
+
+  - name: sorted_list
+    description: |
+      Outputs a concatenated list of unique elements sorted alphabetically
+    arguments:
+      - name: col
+        type: string
+        description: "Column to aggregate"
+      - name: separator
+        type: string
+        description: "List separator. Comma and space (', ') by default."

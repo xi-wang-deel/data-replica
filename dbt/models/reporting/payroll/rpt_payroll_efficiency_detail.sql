@@ -186,6 +186,36 @@ prm_tickets_country as (
     group by all
 ),
 
+active_entities as (
+    --active eor & gp entities per month and country
+    select
+        date_trunc(month, ae.date) as activity_month,
+        pe.country_code,
+        count(distinct ae.payroll_legal_entity_id) as count_active_eor_gp_entities
+    from {{ ref('fact_payroll_entities_activity') }} as ae
+        left join {{ ref('dim_payroll_entities') }} as pe
+            on ae.payroll_legal_entity_id = pe.payroll_legal_entity_id
+    where
+        ae.experience_type in ('GP', 'EOR')
+    group by all
+),
+
+payroll_cycles as (
+    --payroll cycle count by country and month
+    select
+        date_trunc(month, pc.cycle_start_date) as cycle_start_month,
+        pe.country_code,
+        count(distinct pc.payroll_event_id) as count_eor_gp_payroll_cycles
+    from {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('dim_payroll_entities') }} as pe
+            on pc.payroll_legal_entity_id = pe.payroll_legal_entity_id
+    where
+        pc.experience_type in ('EOR', 'GP')
+        --excludes future cycles
+        and pc.cycle_start_date <= current_date()
+    group by all
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['ac.activity_month','ac.country_code']) }} as unique_key,
@@ -203,6 +233,9 @@ final as (
         cec.count_cycles_per_month,
         ptc.ticket_count,
         ptc.sum_days_to_solve,
+        ae.count_active_eor_gp_entities,
+        pc.count_eor_gp_payroll_cycles,
+
         --previous month numbers
         lag(prms_agg.count_prms, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_prms,
         lag(p.count_gp_payslips, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_gp_payslips,
@@ -226,6 +259,14 @@ final as (
             on
                 ac.activity_month = ptc.ticket_month
                 and ac.country_code = ptc.country_code
+        left join active_entities as ae
+            on
+                ac.activity_month = ae.activity_month
+                and ac.country_code = ae.country_code
+        left join payroll_cycles as pc
+            on
+                ac.activity_month = pc.cycle_start_month
+                and ac.country_code = pc.country_code
     where
         ac.activity_month >= '2024-01-01'
         and ac.activity_month <= current_date()

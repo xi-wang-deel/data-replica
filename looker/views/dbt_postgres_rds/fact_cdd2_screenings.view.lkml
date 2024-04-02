@@ -1,4 +1,4 @@
-view: fact_edd2_screenings {
+view: fact_cdd2_screenings {
   sql_table_name:
     -- if dev -- dev_analytics.dbt_postgres_rds.fact_cdd2_screenings
     -- if prod -- analytics.dbt_postgres_rds.fact_cdd2_screenings

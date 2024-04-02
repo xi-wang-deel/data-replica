@@ -2014,6 +2014,38 @@ models:
       - name: tax_reduction_employee_status
         description: |
           {{ doc("stg_deel_eor_experience_tax_reduction__employee_status") }}
+          
+      - name: is_early_invoice_in_contract_currency
+        description: |
+          {{ doc("deel_public_organization__is_early_invoice_in_contract_currency") }}
+
+      - name: is_ai_validation_task_1_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_1_passed") }}
+
+      - name: is_ai_validation_task_2_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_2_passed") }}
+
+      - name: is_ai_validation_task_38_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_38_passed") }}
+
+      - name: is_ai_validation_task_3_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_3_passed") }}
+
+      - name: is_ai_validation_task_4_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_4_passed") }}
+
+      - name: is_ai_validation_task_5_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_5_passed") }}
+
+      - name: resubmitted_at
+        description: |
+          {{ doc("deel_public_eor_contracts__resubmitted_at") }}
 
   - name: eor_termination_flows
     description: |
@@ -3719,6 +3751,10 @@ models:
 
       - name: uan_number
         description: ""
+
+      - name: years_in_same_position
+        description: |
+          {{ doc("dim_employee_contract_additional_info__years_in_same_position") }}
 
   - name: fact_eor_contracts
     description: |
@@ -6096,37 +6132,65 @@ models:
         description: |
           {{ doc("dim_eor_contracts__first_redline_requested_at") }}
 
-      - name: is_early_invoice_in_contract_currency
+
+  - name: dim_ba_benefit_providers_per_country
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Shows benefit providers and types available per country
+
+    columns:
+
+      - name: legal_entity_id
         description: |
-          {{ doc("deel_public_organization__is_early_invoice_in_contract_currency") }}
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_id") }}
+        tests:
+          - unique
+          - not_null
 
-      - name: is_ai_validation_task_1_passed
+      - name: country_code
         description: |
-          {{ doc("eor_quote_validation_logs__is_ai_validation_task_1_passed") }}
+          {{ doc("dim_ba_benefit_providers_per_country__country_code") }}
 
-      - name: is_ai_validation_task_2_passed
+      - name: country_name
         description: |
-          {{ doc("eor_quote_validation_logs__is_ai_validation_task_2_passed") }}
+          {{ doc("dim_ba_benefit_providers_per_country__country_name") }}
 
-      - name: is_ai_validation_task_38_passed
+      - name: global_providers_health
         description: |
-          {{ doc("eor_quote_validation_logs__is_ai_validation_task_38_passed") }}
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_health") }}
 
-      - name: is_ai_validation_task_3_passed
+      - name: global_providers_life
         description: |
-          {{ doc("eor_quote_validation_logs__is_ai_validation_task_3_passed") }}
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_life") }}
 
-      - name: is_ai_validation_task_4_passed
+      - name: global_providers_meal_vouchers
         description: |
-          {{ doc("eor_quote_validation_logs__is_ai_validation_task_4_passed") }}
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_meal_vouchers") }}
 
-      - name: is_ai_validation_task_5_passed
+      - name: global_providers_pension
         description: |
-          {{ doc("eor_quote_validation_logs__is_ai_validation_task_5_passed") }}
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_pension") }}
 
-      - name: resubmitted_at
+      - name: legal_entity_name
         description: |
-          {{ doc("deel_public_eor_contracts__resubmitted_at") }}
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_name") }}
 
+      - name: local_providers_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_health") }}
 
+      - name: local_providers_life
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_life") }}
+
+      - name: local_providers_meal_vouchers
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_meal_vouchers") }}
+
+      - name: local_providers_pension
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_pension") }}
 

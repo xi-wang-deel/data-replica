@@ -90,11 +90,11 @@ final as (
         offcycle_payroll_events.state = 'CLOSED' as is_payroll_cycle_closed,
         payment_request.request_completed_at is not null as is_payment_completed,
         coalesce(
-            date_trunc(day, offcycle_payments.created_at) between date_trunc(day, ted.created_at) and iff(
-                ted.status = 'COMPLETED', date_trunc(day, ted.end_date::timestamp_ntz), null
-            ),
+            date_trunc(day, offcycle_payments.created_at) between date_trunc(day, ted.created_at) and date_trunc(day, ted.end_date)
+            ,
             false
         ) as is_ongoing_termination,
+        coalesce(ted.status = 'COMPLETED', false) as contract_termination_completed,
 
         -- Dates
         offcycle_payments.estimated_payday,
@@ -108,7 +108,7 @@ final as (
         payment_request.request_created_at as payment_created_at,
         payment_request.request_completed_at as payment_completed_at,
         ted.created_at as termination_requested_at,
-        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz, null) as termination_completed_end_date
+        ted.end_date::timestamp_ntz as termination_completed_end_date
 
     from offcycle_payments
         left join offcycle_payroll_events

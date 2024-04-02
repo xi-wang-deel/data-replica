@@ -158,6 +158,20 @@ view: rpt_payroll_efficiency_detail {
     description: "The previous month's number of EOR Payslips."
   }
 
+  measure: count_active_eor_gp_entities{
+    type: sum
+    label: "Count Active EOR & GP Entities"
+    sql: ${TABLE}.count_active_eor_gp_entities;;
+    description: "The number of active GP and EOR Entities."
+  }
+
+  measure: count_eor_gp_payroll_cycles{
+    type: sum
+    label: "Count EOR & GP Payroll cycles"
+    sql: ${TABLE}.count_eor_gp_payroll_cycles;;
+    description: "The number of GP and EOR Payroll Cycles."
+  }
+
 
 #}
 

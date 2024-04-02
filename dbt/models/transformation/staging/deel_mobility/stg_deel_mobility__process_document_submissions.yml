@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__process_document_submissions
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that contains data on document submissions for the different mobility processes
+
+    columns:
+      - name: author_id
+        description: |
+          {{ doc("stg_deel_mobility__process_document_submissions__author_id") }}
+
+      - name: document_id
+        description: |
+          {{ doc("stg_deel_mobility__documents__document_id") }}
+
+      - name: process_document_submission_id
+        description: |
+          {{ doc("stg_deel_mobility__process_document_submissions__process_document_submission_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__process_id") }}
+
+      - name: rejection_reason_id
+        description: |
+          {{ doc("stg_deel_mobility__rejection_reasons__rejection_reason_id") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_mobility__process_document_submissions__note") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__process_document_submissions__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__process_document_submissions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__process_document_submissions__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__process_document_submissions___fivetran_synced") }}

@@ -1,0 +1,275 @@
+version: 2
+
+models:
+  - name: month_metrics
+    description: |
+      Owner: Anthony Li  
+      Key Deel metrics aggregated by month to help business control function apply checks.
+    columns:
+      - name: month
+        description: "Month to check, primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: active_organizations
+        description: "Total number of active organisations as defined by distinct organisations with paid invoices"
+
+      - name: active_contractors
+        description: "Total number of active contractors as defined by distinct organisations with paid invoices"
+
+      - name: total_active_contracts
+        description: "Total number of active contracts as defined by fully signed contracts"
+
+      - name: total_active_noneor_contracts
+        description: "Total number of active non-eor contracts as defined by fully signed contracts"
+
+      - name: total_active_eor_contracts
+        description: "Total number of active eor contracts as defined by fully signed contracts"
+
+      - name: total_exclusive_eor_contracts_active
+        description: "Total number of active eor contracts as defined by fully signed contracts with an exclusivity end date"
+
+      - name: total_nonexclusive_eor_contracts_active
+        description: "Total number of active eor contracts as defined by fully signed contracts without an exclusivity end date"
+
+      - name: total_eor_contracts_effective
+        description: "Total number of active eor contracts as defined by fully signed effective contracts"
+
+      - name: total_exclusive_eor_contracts_effective
+        description: "Total number of active eor contracts as defined by fully signed effective contracts with an exclusivity end date"
+
+      - name: total_nonexclusive_eor_contracts_effective
+        description: "Total number of active eor contracts as defined by fully signed effective contracts without an exclusivity end date"
+
+      - name: rev_advance_fee
+        description: "Total advance fee revenue"
+
+      - name: rev_deel_cards_delivery_fee
+        description: "Total deel card delivery fee revenue"
+
+      - name: rev_deel_cards_interchange
+        description: "Total deel card interchange fee revenue"
+
+      - name: rev_deel_cards_new_fee
+        description: "Total deel card signup fee revenue"
+
+      - name: rev_deel_shield
+        description: "Total deel shield fee revenue"
+
+      - name: rev_dlocal
+        description: "Total dlocal fee revenue"
+
+      - name: rev_dpa_agreement
+        description: "Total dpa agreement fee revenue"
+
+      - name: rev_early_payout
+        description: "Total early payout fee revenue"
+
+      - name: rev_eor_revenues
+        description: "Total eor management fee revenue"
+
+      - name: rev_eor_revenues_grid
+        description: "Total eor healthcare fee revenue"
+
+      - name: rev_equipment
+        description: "Total deel equipment fee revenue"
+
+      - name: rev_fx_advance_fee
+        description: "Total deel advance fx fee revenue"
+
+      - name: rev_fx_deel_cards
+        description: "Total deel card fx fee revenue"
+
+      - name: rev_fx_deel_cards_spend
+        description: "Total deel card fx spend fee revenue"
+
+      - name: rev_fx_deel_crypto
+        description: "Total deel crypto fx fee revenue"
+
+      - name: rev_fx_payin_spread
+        description: "Total payin fx fee revenue"
+
+      - name: rev_fx_payout_spread
+        description: "Total payout fx fee revenue"
+
+      - name: rev_payin_provider_fixed
+        description: "Total payin provider fixed fee revenue"
+
+      - name: rev_pain_provider_variable
+        description: "Total payin provider variable fee revenue"
+
+      - name: rev_payment_fees
+        description: "Total payment fee revenue"
+
+      - name: rev_payoneer
+        description: "Total payoneer fee revenue"
+
+      - name: rev_payoneer_bank_transfer
+        description: "Total payoneer bank transfer fee revenue"
+
+      - name: rev_payout_exchange_fixed
+        description: "Total payout deel fx fixed fee revenue"
+
+      - name: rev_payout_exchange_variable
+        description: "Total payout deel fx variable fee revenue"
+
+      - name: rev_payout_provider_fixed
+        description: "Total payout provider fixed fee revenue"
+
+      - name: rev_payout_provider_variable
+        description: "Total payout provider variable fee revenue"
+
+      - name: rev_paypal
+        description: "Total paypal fee revenue"
+
+      - name: rev_saas_fees
+        description: "Total saas fee revenue"
+
+      - name: rev_service_fees
+        description: "Total service fee revenue"
+
+      - name: rev_transferwise_fee
+        description: "Total deel transferwise fee revenue"
+
+      - name: rev_transferwise_revenue
+        description: "Total transferwise fee revenue"
+
+      - name: rev_sorted
+        description: "Total sorted fee revenue"
+
+      - name: rev_subrental
+        description: "Total subrental fee revenue"
+
+      - name: rev_deel_premium
+        description: "Total deel premium fee revenue"
+
+  - name: contractor_fee_monthly_checks
+    description: |
+      Data Owner: Kevyn Borges
+      This model brings the business controls monthly checks for on going and payg contracts together contracts. More info in ("https://www.notion.so/deel/Contractor-SaaS-Fee-Revenue-Control-f5a0861db71e45cc9e25d742994c5c56")
+
+  - name: fintech_invoice_monthly_checks
+    description: |
+      Data Owner: Marketing & Revenue Analytics
+      This model brings the business controls monthly checks for the revenue streams under Fintech Invoice
+    columns:
+      - name: analysed_month
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__analysed_month") }}
+
+      - name: parent_fx_rate
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_fx_rate") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__revenue_stream") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_invoice_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__payment_currency") }}
+
+      - name: parent_calculated_rate
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_amount_in_local_currency") }}
+
+      - name: parent_amount_usd
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_amount_usd") }}
+
+      - name: child_exchange_fee_usd
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__child_exchange_fee_usd") }}
+
+      - name: parent_exchange_fee_usd
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_exchange_fee_usd") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__revenue_in_usd") }}
+
+      - name: impact
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__impact") }}
+
+      - name: impact_flags
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__impact_flags") }}
+
+  - name: fact_activation_revenue_contributors
+    description: |
+      Data Owner: Kevyn Borges
+      This model is responsible for concentrating the activation/deactivation of revenue contributors
+    columns:
+      - name: revenue_activation_key
+        description: |
+          {{ doc("fact_activation_revenue_contributors__revenue_activation_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: revenue_month
+        description: |
+          {{ doc("fact_activation_revenue_contributors__revenue_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_activation_revenue_contributors__contract_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("fact_activation_revenue_contributors__revenue_stream_id") }}
+
+      - name: is_activated
+        description: |
+          {{ doc("fact_activation_revenue_contributors__is_activated") }}
+
+      - name: is_deactivated
+        description: |
+          {{ doc("fact_activation_revenue_contributors__is_deactivated") }}
+
+      - name: is_revenue_contributor
+        description: |
+          {{ doc("fact_activation_revenue_contributors__is_revenue_contributor") }}
+
+  - name: fact_activation_payable_contracts
+    description: |
+      Data Owner: Kevyn Borges
+      This model is responsible for concentrating the activation/deactivation of payable_contracts
+    columns:
+      - name: payable_activation_key
+        description: | 
+          {{ doc("fact_activation_payable_contracts__payable_activation_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date_month
+        description: |
+          {{ doc("fact_activation_payable_contracts__date_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_activation_payable_contracts__contract_id") }}
+
+      - name: is_payable
+        description: |
+          {{ doc("fact_activation_payable_contracts__is_payable") }}
+
+      - name: is_payable_activated
+        description: |
+          {{ doc("fact_activation_payable_contracts__is_payable_activated") }}
+
+      - name: is_payable_deactivated
+        description: |
+          {{ doc("fact_activation_payable_contracts__is_payable_deactivated") }}

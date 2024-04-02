@@ -2521,3 +2521,58 @@ The count of Qualified Electronic Signatures in the initial SOW of the contract
 {% docs eor_onboarding_obstacle_flags__first_redline_requested_at %}
 ""
 {% enddocs %}
+
+# dim_ba_benefit_providers_per_country
+
+{% docs dim_ba_benefit_providers_per_country__legal_entity_id %}
+ID of Deel Legal Entity corresponding to the country 
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__country_code %}
+2-Letter Country Code
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__country_name %}
+Country Name
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_health %}
+List of Global providers providing health insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_life %}
+List of Global providers providing life insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_meal_vouchers %}
+List of Global providers providing meal voucher benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_pension %}
+List of Global providers providing pension benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__legal_entity_name %}
+Name of Deel Legal Entity corresponding to the country 
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_health %}
+List of local providers providing health insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_life %}
+List of local providers providing life insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_meal_vouchers %}
+List of local providers providing meal voucher benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_pension %}
+List of local providers providing pension benefits in the country
+{% enddocs %}
+
+# dim_employee_contract_additional_info
+{% docs dim_employee_contract_additional_info__years_in_same_position %}
+Provided manually by the employee: number of years worked in a similar job (ie. years of experience)
+{% enddocs %}

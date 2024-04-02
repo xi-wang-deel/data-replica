@@ -504,6 +504,26 @@ Active months span from when the integration was first activated until it is del
   }
 }
 
+explore: fact_org_integration_lifecycle_events {
+  label: "Organization Integration Lifecycle"
+  description: "This table returns organization lifecycle events on integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
+
+  from: fact_org_integration_lifecycle_events
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_org_integration_lifecycle_events.organization_id};;
+  }
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_org_integration_lifecycle_events.activity_month} = ${fact_organization_monthly.date_month}
+      and ${fact_org_integration_lifecycle_events.organization_id} = ${fact_organization_monthly.organization_id};;
+  }
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   join: dim_profile {
@@ -1318,31 +1338,31 @@ explore: contract {
       relationship: one_to_many
     }
 
-    join: fact_edd1_screenings {
+    join: fact_cdd1_screenings {
       view_label: "VER CDD1 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
+      sql_on: ${dim_profile.profile_id} = ${fact_cdd1_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
-      join: fact_edd1_checks {
+      join: fact_cdd1_checks {
         view_label: "VER CDD1 Checks"
         type: left_outer
-        sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
+        sql_on: ${fact_cdd1_screenings.screening_id} = ${fact_cdd1_checks.screening_id};;
         relationship: one_to_many
       }
 
-    join: fact_edd2_screenings {
+    join: fact_cdd2_screenings {
       view_label: "VER CDD2 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
+      sql_on: ${dim_profile.profile_id} = ${fact_cdd2_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
-      join: fact_edd2_checks {
+      join: fact_cdd2_checks {
         view_label: "VER CDD2 Checks"
         type: left_outer
-        sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
+        sql_on: ${fact_cdd2_screenings.screening_id} = ${fact_cdd2_checks.screening_id};;
         relationship: one_to_many
       }
 

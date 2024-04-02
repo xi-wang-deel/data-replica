@@ -29,3 +29,41 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 4,Publish payslips,7,Payslips,28,Payments released,Manual validation
 2,Payroll package generation,4,Send for client review,29,Payroll package client review,Client action
 3,Payouts,5,Salary payouts,31,Payout package approval,Manual validation
+4,Publish payslips,7,Payslips,32,Accounts funded,
+4,Publish payslips,7,Payslips,34,Debits confirmed,
+1,Payroll preparation,1,Employee data,301,Onboard new employees,Redirect link
+1,Payroll preparation,1,Employee data,302,Process terminations,Redirect link
+1,Payroll preparation,1,Employee data,303,Time off,Redirect link
+1,Payroll preparation,1,Employee data,304,Data updates,Redirect link
+1,Payroll preparation,2,Benefits,305,Healthcare data ingest,Manual Validation
+1,Payroll preparation,2,Benefits,306,Pension data ingest,Manual Validation
+1,Payroll preparation,2,Benefits,307,[QA] Benefits QA ,Manual Validation
+1,Payroll preparation,3,Payroll processing Inputs,308,Payroll Report,System processing
+1,Payroll preparation,3,Payroll processing Inputs,309,[QA] Payroll Report QA (eor_payroll_input),System processing
+1,Payroll preparation,3,Payroll processing Inputs,310,Adjustments Report ,System processing
+1,Payroll preparation,3,Payroll processing Inputs,311,Time off report,System processing
+1,Payroll preparation,4,Additional Reports,312,Terminations Payments Report ,System processing
+1,Payroll preparation,4,Additional Reports,313,"Payroll, Adjustments Attachments ",System processing
+1,Payroll preparation,4,Additional Reports,314,Signing bonus report,System processing
+1,Payroll preparation,5,Timesheets,315,Timesheet Reports,System processing
+2,Payroll Processing ,6,G2N,316,Upload ICP G2N ,Upload document
+2,Payroll Processing ,6,G2N,317,Generate Deel G2N,User synchronous call
+2,Payroll Processing ,6,G2N,318,[QA] Deel G2N QA (eor_output),System processing
+2,Payroll Processing ,7,Payslips,319,Upload Payslips,Upload document
+2,Payroll Processing ,7,Payslips,320,[QA] Payslips QA (eor_payslips),System processing
+2,Payroll Processing ,7,Payslips,321,Payslip splitting,System processing
+2,Payroll Processing ,7,Payslips,322,Payslip matching,System processing
+2,Payroll Processing ,8,Invoices,323,Generate Invoices (from G2N),User synchronous call
+2,Payroll Processing ,8,Invoices,324,[QA] Invoicing QA,System processing
+3,Payouts,9,Salary payouts,325,Generate Net Salary Payout Package,User synchronous call
+3,Payouts,9,Salary payouts,326,[QA] Payments QA (eor_payments),System processing
+3,Payouts,9,Salary payouts,327,Payout package approval,System processing
+3,Payouts,10,Liabilities payments,328,Upload Liabilities Report (.csv) ,Upload document
+3,Payouts,10,Liabilities payments,329,Generate Third Party Payout Package ,User synchronous call
+3,Payouts,10,Liabilities payments,330,Upload Liabilities Payment File,Manual Validation
+3,Payouts,10,Liabilities payments,331,Third Party Payout Package Approval,System processing
+3,Payouts,11,Payment milestones,332,Accounts Funded ,System processing
+3,Payouts,11,Payment milestones,333,Debits Confirmed,System processing
+4,Publishing,7,Payslips,334,Publish Payslips to employees,Info 
+4,Publishing,12,Invoices & Payments,335,Invoices issued ,Info
+4,Publishing,12,Invoices & Payments,336,Payments released ,Info

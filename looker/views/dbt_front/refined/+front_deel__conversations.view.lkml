@@ -18,6 +18,18 @@ view: +front_deel__conversations {
 ##################
 
 #{ -- this enables to expand/collapse the code inside
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "Parameter to use in the dynamic timeframes which lets you have different date aggregations (Date, Week, Month, etc)"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
 #}
 
 ############
@@ -36,10 +48,20 @@ view: +front_deel__conversations {
 
 #{
 
-  dimension: is_in_onboarding_inbox {
+  dimension: is_gsc_onboarding_inbox {
     type: yesno
-    sql: contains(lower(${conversation_inbox_names}), 'onboarding');;
-    description: "Is the conversation in the Onboarding inbox?"
+    sql: contains(lower(${conversation_inbox_names}), 'onboarding') or contains(lower(${conversation_inbox_names}), 'beta app') ;;
+    description: "Is the conversation in a GSC Onboarding inbox (Onboarding or Beta App)?"
+  }
+
+  dimension: dynamic_timeframe_conversation_created_at {
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then to_char(${conversation_created_at_date})
+      when {% parameter timeframe_picker %} = 'Week' then to_char(${conversation_created_at_week})
+      when {% parameter timeframe_picker %} = 'Month' then to_char(${conversation_created_at_month})
+      when {% parameter timeframe_picker %} = 'Quarter' then to_char(${conversation_created_at_quarter})
+    end ;;
   }
 
 #}

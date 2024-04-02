@@ -493,6 +493,7 @@ view: +cs_activity_monthly {
     drill_fields: [date_month, dim_salesforce_user.user_name, sum_mrr_growth, sum_mrr_contraction, sum_mrr_growth_and_contraction]
   }
 
+
   measure: sum_mrr_expected {
     group_label: "Retention Measures"
     type: sum

@@ -35,6 +35,7 @@ select
     conversion_rate,
     settlement_currency,
     beneficiary_name,
+    ict_card_brand,
     transaction_currency,
     transaction_currency_with_crypto,
     used_psp,

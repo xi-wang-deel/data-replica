@@ -24,6 +24,14 @@ count_entities as (
     from gp_entity_settings
 ),
 
+gp_enabled_date as (
+    select
+        payroll_legal_entity_id,
+        min(created_at) as gp_enabled_at
+    from gp_entity_settings
+    group by payroll_legal_entity_id
+),
+
 active_contracts as (
     select
         payroll_legal_entity_id,
@@ -196,7 +204,7 @@ final as (
         entities.gp_employee_app_access_allowed_at,
         entities.gp_customer_deliverables_enabled_at,
         payment_method_update.switched_to_deel_payment_at,
-        settings.created_at as gp_enabled_at,
+        gp_enabled_date.gp_enabled_at,
         first_cycle.first_payroll_cycle_generated_at,
         first_cycle.first_payroll_cycle_completed_at,
         first_cycle.first_payroll_submitted_at,
@@ -289,6 +297,8 @@ final as (
             on settings.payroll_legal_entity_id = mrc.payroll_legal_entity_id
         left join cost_centers as cc
             on settings.payroll_legal_entity_id = cc.client_legal_entity_id
+        left join gp_enabled_date
+            on settings.payroll_legal_entity_id = gp_enabled_date.payroll_legal_entity_id
 )
 
 select * exclude row_num

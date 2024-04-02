@@ -54,10 +54,29 @@ def main():
         dbt_cmd += f"dbt seed --full-refresh -s {seed_str};\n"
 
     if models_str or snapshots_str:
+        # first we need to clone all incremental models
+        models_clone = " ".join(
+            [
+                m + ",config.materialized:incremental,state:old"
+                for m in models_str.split(" ")
+                if models_str
+            ]
+        )
+        snapshots_clone = " ".join(
+            [
+                s + ",config.materialized:incremental,state:old"
+                for s in snapshots_str.split(" ")
+                if snapshots_str
+            ]
+        )
+        dbt_clone = f"dbt clone -s {models_clone} {snapshots_clone} --resource-types model --state {prod_manifest};"
         dbt_cmd += f"dbt build -s {snapshots_str} {models_str}  --defer --state {prod_manifest};\n"
 
+    log.info("Cloning downstream incremental models if any...")
+    log.info(f"dbt clone command: {dbt_clone}")
+    exe_cmd("dbt_clone", dbt_clone)
     log.info("Testing dbt changes")
-    log.info("dbt command : " + dbt_cmd)
+    log.info(f"dbt command : {dbt_cmd}")
     exe_cmd("dbt_test", dbt_cmd)
 
     return
@@ -108,6 +127,12 @@ def prep_env() -> None:
     """Prep dbt env"""
     log.info("Prepping dbt environment")
 
+    env_cmd = """
+    #!/usr/bin/env bash
+    set -e
+    cd dbt; dbt parse;
+    """
+    exe_cmd("env.sh", env_cmd)
     # update_dbt_profile("./dbt/profiles.yml", DB_PREFIX) # done in github workflow
     set_db_env_variables(DB_PREFIX)
 

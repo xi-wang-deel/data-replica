@@ -3743,6 +3743,18 @@ The value of the eligibility rule. For example, if the eligibility rule is NUMBE
 Flag indicates if provider is administered by Deel in BanAdmin.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_benefit_providers__is_active %}
+Flag indicating if the benefit provider is active
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__is_visible_to_admin_only %}
+Flag indicating if the benefit provider is visible only on Deel Admin
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__deleted_at %}
+When the benefit provider was deleted.
+{% enddocs %}
+
 # stg_deel_public__ba_benefit_provider_plans
 
 {% docs  stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id %}
@@ -5444,6 +5456,10 @@ Currency used to pay for withdrawal - Currency Deel actually used for this trans
 
 {% docs stg_deel_public__withdrawal__beneficiary_name %}
 Name of the beneficiary of the withdrawal
+{% enddocs %}
+
+{% docs stg_deel_public__withdrawal__ict_card_brand %}
+Brand of card used for instant_card_transfer (ict) payment method: VISA, MC (i.e. Mastercard), null
 {% enddocs %}
 
 {% docs stg_deel_public__withdrawal__settlement_amount %}
