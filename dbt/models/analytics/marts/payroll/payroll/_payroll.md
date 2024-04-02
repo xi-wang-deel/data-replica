@@ -830,6 +830,10 @@ Source of the action, should be PCC meaning Payroll Control Center
 Email of the user who completed the task
 {% enddocs %}
 
+{% docs fact_pcc_tasks__is_prm_active_now %}
+Boolean indicates whether the prm is current active at Deel
+{% enddocs %}
+
 
 # dim_prm_cfm_countries
 

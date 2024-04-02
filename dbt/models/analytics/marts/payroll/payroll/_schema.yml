@@ -1421,6 +1421,10 @@ models:
         description: |
           {{ doc("fact_pcc_tasks__task_started_at") }}
 
+      - name: is_prm_active_now
+        description: |
+          {{ doc("fact_pcc_tasks__is_prm_active_now") }}
+
   - name: dim_prm_cfm_countries
     description: |
       Data Owner: Joao Ducatti, Payroll
@@ -1824,3 +1828,4 @@ models:
       - name: variance_updated_at
         description: |
           {{ doc("fact_g2n_report_item_variances__variance_updated_at") }}
+    
