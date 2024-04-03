@@ -163,6 +163,22 @@ Hours a ticket was in Rebranding In Progress Status
 Hours a ticket was in Getting more Info from Reporter Status
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_hours_as_upload_in_progress %}
+Hours a ticket was in Upload in Progress
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_pending_another_team %}
+Hours a ticket was in Pending Another Team
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_legal_review %}
+Hours a ticket was in Legal Review
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_pending_entity_setup %}
+Hours a ticket was in Pending Entity Setup
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_business_hours_as_new %}
 Business Hours a ticket was in New Status
 {% enddocs %}
@@ -317,6 +333,22 @@ Business Hours a ticket was in Rebranding In Progress Status
 
 {% docs dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter %}
 Business Hours a ticket was in Getting more Info from Reporter Status
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_upload_in_progress %}
+Business Hours a ticket was in Upload in Progress
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_pending_another_team %}
+Business Hours a ticket was in Pending Another Team
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_legal_review %}
+Business Hours a ticket was in Legal Review
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_pending_entity_setup %}
+Business Hours a ticket was in Pending Entity Setup
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_as_new_in_sprint %}
