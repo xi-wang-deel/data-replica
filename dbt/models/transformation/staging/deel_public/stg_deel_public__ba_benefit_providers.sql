@@ -19,6 +19,7 @@ with final as (
         benefit_type,
         name as benefit_provider_name,
         country,
+        currency::text as currency,
         -- Numerics
         billing_period_rule,
         eligibility_rule,

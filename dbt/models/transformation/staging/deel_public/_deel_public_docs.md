@@ -3755,6 +3755,11 @@ Flag indicating if the benefit provider is visible only on Deel Admin
 When the benefit provider was deleted.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_benefit_providers__currency %}
+Plan cost currency configured for a provider.
+{% enddocs %}
+
+
 # stg_deel_public__ba_benefit_provider_plans
 
 {% docs  stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id %}

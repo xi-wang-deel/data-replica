@@ -96,6 +96,7 @@ with final as (
         c.data['additionalInfo']['ahvNumber']::varchar as ahv_number,
         c.data['additionalInfo']['yearsInSamePosition']::varchar as years_in_same_position
 
+
     from
         {{ ref('stg_deel_public__contract') }} as c
     where
