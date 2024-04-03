@@ -2275,6 +2275,151 @@ dimension_group: sla_start_timer{
                   Business Owner: Ivan Ivanko."
   }
 
+  dimension: gtm_product_feature {
+    label: "Product Feature"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_feature ;;
+    description: "GTM Project: Product Feature -
+    label: Product Feature
+    Source: JIRA customfield_14664 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_this_ticket_is_related_to {
+    label: "This ticket is related to"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_this_ticket_is_related_to ;;
+    description: "GTM Project: This ticket is related to -
+    label: This ticket is related to
+    Source: JIRA customfield_14698 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_pmm {
+    label: "PMM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_pmm ;;
+    description: "GTM Project: PMM -
+    label: PMM
+    Source: JIRA customfield_14691 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_ops_pf {
+    label: "Product ops PF"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_ops_pf ;;
+    description: "GTM Project: Product ops PF -
+    label: Product ops PF
+    Source: JIRA customfield_14693 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_head {
+    label: "Product Head"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_head ;;
+    description: "GTM Project: Product Head -
+    label: Product Head
+    Source: JIRA customfield_14684 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_ops_gtm {
+    label: "Product Ops GTM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_ops_gtm ;;
+    description: "GTM Project: Product Ops GTM -
+    label: Product Ops GTM
+    Source: JIRA customfield_14694 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_data_analyst {
+    label: "Product Data Analyst"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_data_analyst ;;
+    description: "GTM Project: Product Data Analyst -
+    label: Product Data Analyst
+    Source: JIRA customfield_14692 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_engineering_manager {
+    label: "Engineering Manager"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_engineering_manager ;;
+    description: "GTM Project: Engineering Manager -
+    label: Engineering Manager
+    Source: JIRA customfield_14687 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_engineering_director {
+    label: "Engineering Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_engineering_director ;;
+    description: "GTM Project: Engineering Director -
+    label: Engineering Director
+    Source: JIRA customfield_14686 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_lead_product_ops {
+    label: "Lead Product Ops"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_lead_product_ops ;;
+    description: "GTM Project: Lead Product Ops -
+    label: Lead Product Ops
+    Source: JIRA customfield_14695 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_designer {
+    label: "Product Designer"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_designer ;;
+    description: "GTM Project: Product Designer -
+    label: Product Designer
+    Source: JIRA customfield_14695 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_lead_designer {
+    label: "Lead Designer"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_lead_designer ;;
+    description: "GTM Project: Lead Designer -
+    label: Lead Designer
+    Source: JIRA customfield_14690 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_design_director {
+    label: "Design Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_design_director ;;
+    description: "GTM Project: Design Director -
+    label: Design Director
+    Source: JIRA customfield_14688 -
+    Business Owner: Ivan Ivanko."
+  }
+
+
+
   dimension: gtm_success_metric {
     label: "Success Metric"
     group_label: "GTM"
