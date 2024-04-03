@@ -6436,6 +6436,10 @@ References public.advance_external_repayments.id
 Left to pay
 {% enddocs %}
 
+{% docs stg_deel_public__repayments__exchange_fees %}
+JSON of exchange fee. Kept as JSON because one repayment_id might have more than one exchange fee.
+{% enddocs %}
+
 {% docs stg_deel_public__repayments__currency_rates %}
 JSON of currency exchange rates
 {% enddocs %}
