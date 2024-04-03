@@ -866,6 +866,27 @@ view: fact_invoices {
     description: " Early Payout Fee"
   }
 
+  dimension: fee_credit_applied {
+    type: number
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}."FEE_CREDIT_APPLIED" ;;
+    description: "The amount of invoice paid using Deel billing credits"
+  }
+
+  dimension: invoice_transactions_amount {
+    type: number
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}."INVOICE_TRANSACTIONS_AMOUNT" ;;
+    description: "The sum of pay-in transaction associated with the invoice"
+  }
+
+  dimension: client_balance_transactions_amount {
+    type: number
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}."CLIENT_BALANCE_TRANSACTIONS_AMOUNT" ;;
+    description: "The amount of invoice paid using client balance"
+  }
+
   dimension: early_payout_fee_USD {
     type: number
     group_label: "Early Payout"
@@ -1368,7 +1389,7 @@ view: fact_invoices {
     type: yesno
     sql: case when (${automation_rule_id} > 0 or ${automation_rule_id} = -202) -- Automated
             and ${days_paid_before_due} >= 0 -- On-time
-            and ${actual_amount_paid} is null -- With correct amount
+            and ${is_paid_with_correct_amount} = true -- With correct amount
             then true else false end ;;
     description: "Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)"
   }
@@ -1390,7 +1411,7 @@ view: fact_invoices {
   dimension: is_paid_with_correct_amount {
     group_label: "»Parent invoice dimensions"
     type: yesno
-    sql: case when ${actual_amount_paid} is null then true else false end ;;
+    sql: (round(${payment_amount} - ifnull(${fee_credit_applied},0) - ifnull(${client_balance_transactions_amount},0),2) = round(${invoice_transactions_amount},2)) or ${invoice_transactions_amount} is null ;;
     description: "Invoice paid with correct amount (actual_amount_paid is null)"
   }
 
@@ -1842,7 +1863,7 @@ view: fact_invoices {
     sql: DIV0(${count_exact_paid}, ${count});;
     drill_fields: [detail*]
     value_format_name: percent_1
-    description: "% of paid parent invoices that paid on-time"
+    description: "% of paid parent invoices that paid with actual amount = payment amount"
   }
 
   measure: pct_on_time_paid_invoices {
@@ -1851,7 +1872,7 @@ view: fact_invoices {
     sql: DIV0(${count_not_late_paid}, ${count});;
     drill_fields: [detail*]
     value_format_name: percent_1
-    description: "% of paid parent invoices that paid with actual amount = payment amount"
+    description: "% of paid parent invoices that paid on-time"
   }
 
 ###############################################
