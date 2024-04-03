@@ -294,6 +294,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_rollout_plan") }}
 
+      - name: gtm_product_feature
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_feature") }}
+
+      - name: gtm_this_ticket_is_related_to
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_this_ticket_is_related_to") }}
+
       - name: gtm_product_director
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_director") }}
@@ -301,6 +309,54 @@ models:
       - name: gtm_product_ops_manager
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_ops_manager") }}
+
+      - name: gtm_pmm
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_pmm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_head
+        description: |
+          {{ doc("int_jira_deel__gtm_product_head") }}
+
+      - name: gtm_product_ops_gtm
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_gtm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_data_analyst
+        description: |
+          {{ doc("int_jira_deel__gtm_product_data_analyst") }}
+
+      - name: gtm_engineering_manager
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_manager") }}
+
+      - name: gtm_engineering_director
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_director") }}
+
+      - name: gtm_lead_product_ops
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_product_ops") }}
+
+      - name: gtm_product_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_product_designer") }}
+
+      - name: gtm_lead_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_designer") }}
+
+      - name: gtm_design_director
+        description: |
+          {{ doc("int_jira_deel__gtm_design_director") }}
 
       - name: gtm_success_metric
         description: |
@@ -2045,6 +2101,20 @@ models:
       - name: issue_added_during_sprint
         description: |
           {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
+
+  - name: int_jira_deel__base_customfields
+    description: |
+      Data Owner: OPS Analytics Engineering
+
+      This model is for storing manual mappings between customfields and looker fields defined by endusers.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
 
   - name: int_jira_escalations_daily
     description: |

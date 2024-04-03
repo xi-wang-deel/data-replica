@@ -148,6 +148,20 @@ Source: JIRA customfield_13864 -
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gtm_product_feature %}
+GTM Project: Product Feature -
+label: Product Feature
+Source: JIRA customfield_14664 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_this_ticket_is_related_to %}
+GTM Project: This ticket is related to -
+label: This ticket is related to
+Source: JIRA customfield_14698 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gtm_product_director %}
 GTM Project: Product Director -
 label: Product Director
@@ -158,7 +172,84 @@ Business Owner: Ivan Ivanko.
 {% docs int_jira_deel_issues__gtm_product_ops_manager %}
 GTM Project: Product Ops Manager -
 label: Product Ops Manager
-Source: JIRA customfield_13929 -
+Source: JIRA customfield_13929, customfield_14685-
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_pmm %}
+GTM Project: PMM -
+label: PMM
+Source: JIRA customfield_14691 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_ops_pf %}
+GTM Project: Product ops PF -
+label: Product ops PF
+Source: JIRA customfield_14693 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_head %}
+GTM Project: Product Head -
+label: Product Head
+Source: JIRA customfield_14684 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_ops_gtm %}
+GTM Project: Product Ops GTM -
+label: Product Ops GTM
+Source: JIRA customfield_14694 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_data_analyst %}
+GTM Project: Product Data Analyst -
+label: Product Data Analyst
+Source: JIRA customfield_14692 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_engineering_manager %}
+GTM Project: Engineering Manager -
+label: Engineering Manager
+Source: JIRA customfield_14687 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_engineering_director %}
+GTM Project: Engineering Director -
+label: Engineering Director
+Source: JIRA customfield_14686 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_lead_product_ops %}
+GTM Project: Lead Product Ops -
+label: Lead Product Ops
+Source: JIRA customfield_14695 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_designer %}
+GTM Project: Product Designer -
+label: Product Designer
+Source: JIRA customfield_14695 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_lead_designer %}
+GTM Project: Lead Designer -
+label: Lead Designer
+Source: JIRA customfield_14690 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_design_director %}
+GTM Project: Design Director -
+label: Design Director
+Source: JIRA customfield_14688 -
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
