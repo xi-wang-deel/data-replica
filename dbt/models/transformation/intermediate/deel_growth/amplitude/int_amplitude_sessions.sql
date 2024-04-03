@@ -17,6 +17,7 @@ with events as (
             -1,
             (select max(session_date)::date from {{ this }})
         )
+        and event_at <= current_date
     {% endif %}
 ),
 

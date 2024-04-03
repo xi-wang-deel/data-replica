@@ -17,6 +17,7 @@ with events as (
             -1,
             (select max(event_at)::date from {{ this }})
         )
+        and event_at <= current_date
     {% endif %}
 ),
 
@@ -36,6 +37,7 @@ final as (
         direct_employee_profile_uuid,
         hris_employee_profile_uuid,
         peo_employee_profile_uuid,
+        profile_id,
         zendesk_ticket_id,
         agent_id,
 
