@@ -64,12 +64,6 @@ processed_syncs as (
             else false
         end as is_outstanding,
 
-        iff(
-            sync_status = 'sync_failed' and next_sync_status = 'sync_completed' and next_sync_created_at <= sync_created_at + interval '1 day',
-            true,
-            false
-        ) as is_resolved_next_date,
-
         iff(last_sync_status = 'sync_failed' and row_num = 1, true, false) as is_now_outstanding,
 
         -- finding the first failed sync within a group of sync failures
@@ -83,6 +77,12 @@ processed_syncs as (
         end as sync_group_resolved_at,
 
         iff(sync_group_resolved_at is not null, true, false) as is_resolved,
+        iff(
+            sync_status = 'sync_failed' and next_sync_status = 'sync_completed'
+            and sync_group_resolved_at::date <= sync_group_first_failed_at::date + interval '1 day',
+            true,
+            false
+        ) as is_resolved_next_date,
 
         datediff(day, sync_group_first_failed_at, sync_group_resolved_at) as number_of_days_to_resolve,
 
