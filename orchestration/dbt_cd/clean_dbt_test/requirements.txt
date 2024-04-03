@@ -1,2 +1,2 @@
-requests==2.26.0
-snowflake-connector-python==2.5.1
+requests==2.31.0
+snowflake-connector-python==3.6.0
