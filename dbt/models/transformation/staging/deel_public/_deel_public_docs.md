@@ -3755,6 +3755,11 @@ Flag indicating if the benefit provider is visible only on Deel Admin
 When the benefit provider was deleted.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_benefit_providers__currency %}
+Plan cost currency configured for a provider.
+{% enddocs %}
+
+
 # stg_deel_public__ba_benefit_provider_plans
 
 {% docs  stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id %}
@@ -6429,6 +6434,10 @@ References public.advance_external_repayments.id
 
 {% docs stg_deel_public__repayments__left_to_pay %}
 Left to pay
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__exchange_fees %}
+JSON of exchange fee. Kept as JSON because one repayment_id might have more than one exchange fee.
 {% enddocs %}
 
 {% docs stg_deel_public__repayments__currency_rates %}

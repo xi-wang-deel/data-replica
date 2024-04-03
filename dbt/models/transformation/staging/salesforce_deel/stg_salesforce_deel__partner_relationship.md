@@ -80,3 +80,7 @@ The last time the partner relationship information was modified in any way
 {% docs stg_salesforce_deel_partner_relationship__is_partner_qualifying_source %}
 Boolean field, will be true when it's a qualifying source
 {% enddocs %}
+
+{% docs stg_salesforce_deel_partner_relationship__partner_attribution_value %}
+Field used to measure the attribution revenue for a partner manager. It's used for managing partner crediting.
+{% enddocs %}

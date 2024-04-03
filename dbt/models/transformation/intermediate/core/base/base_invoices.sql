@@ -222,6 +222,53 @@ child_invoice_due_dates as (
     group by 1
 ),
 
+-- CTE to for the perfect payment identification
+invoice_transactions as (
+    select
+        invoices.invoice_id,
+        invoice_transactions_lookup.payments_transaction_id,
+        invoice_transactions.amount,
+        count(invoice_transactions_lookup.payments_transaction_id) over (partition by invoices.invoice_id) as transactions_per_invoice_count
+    from
+        {{ ref('stg_deel_public__invoice_payments_transactions') }} as invoice_transactions_lookup
+        left join {{ ref('base_deel_payments__payment_transactions') }} as invoice_transactions
+            on invoice_transactions_lookup.payments_transaction_id = invoice_transactions.payment_transaction_id
+        left join invoices as invoices
+            on invoice_transactions_lookup.invoice_id = invoices.invoice_id
+    where invoice_transactions.type = 'INCOMING'
+    group by 1, 2, 3
+),
+
+invoice_transactions_totals as (
+    select
+        invoice_id,
+        payments_transaction_id,
+        abs(amount) as invoice_transactions_amount --incoming transactions are negative, for the further calculations we need them positive
+    from invoice_transactions
+    where transactions_per_invoice_count = 1
+    group by 1, 2, 3
+
+    union all
+
+    select
+        invoice_id,
+        invoice_id as payments_transaction_id,
+        sum(abs(amount)) as invoice_transactions_amount --incoming transactions are negative, for the further calculations we need them positive
+    from invoice_transactions
+    where transactions_per_invoice_count > 1
+    group by 1, 2
+),
+
+client_balance_transactions as (
+    select
+        balance_transactions.item_id as invoice_id,
+        abs(sum(balance_transactions.amount)) as client_balance_transactions_amount
+    from
+        {{ ref('stg_deel_public__client_balance_transactions') }} as balance_transactions
+    where balance_transactions.type = 'PAYMENT'
+    group by 1
+),
+
 -- Early Payout logic for early payout amount fields
 early_payout_transaction as (
     select
@@ -491,6 +538,9 @@ final as (
         i.filename,
         i.ref,
         i.fee_credit_applied,
+        sum(i.payment_amount) over (partition by transactions_totals.payments_transaction_id) as total_payment_amount,
+        transactions_totals.invoice_transactions_amount * i.payment_amount / total_payment_amount as invoice_transactions_amount,
+        balance_transactions.client_balance_transactions_amount,
         i.charge_back,
         i.terminate_contract_after_payment,
         i.is_payable_off_platform,
@@ -790,6 +840,11 @@ final as (
         left join one_off_tool_invoices_service_period as ootisp
             on i.invoice_id = ootisp.invoice_id
 
+        -- Invoice transactions
+        left join invoice_transactions_totals as transactions_totals
+            on i.invoice_id = transactions_totals.invoice_id
+        left join client_balance_transactions as balance_transactions
+            on i.invoice_id = balance_transactions.invoice_id
 )
 
 select
@@ -870,6 +925,8 @@ select
     fee,
     deel_fee,
     fee_credit_applied,
+    invoice_transactions_amount,
+    client_balance_transactions_amount,
     adjustment,
     fx_rate,
     fx_rate_payment,

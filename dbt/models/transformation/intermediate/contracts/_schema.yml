@@ -1565,6 +1565,11 @@ models:
         description: |
           {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
 
+      - name: employee_selected_provider_currency
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_currency") }}
+
+
   - name: int_all_contracts_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team

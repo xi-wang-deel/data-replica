@@ -900,6 +900,18 @@ models:
         description: |
           {{ doc("base_invoices__first_child_due_date") }}
 
+      - name: client_balance_transactions_amount
+        description: |
+          {{ doc("base_invoices__client_balance_transactions_amount") }}
+
+      - name: invoice_transactions_amount
+        description: |
+          {{ doc("base_invoices__invoice_transactions_amount") }}
+
+      - name: fee_credit_applied
+        description: |
+          {{ doc("base_invoices__fee_credit_applied") }}
+
   - name: fact_saas_fees
     description: "Fact table of SaaS (software as a service) fees"
     Owner: Guillermo Garcia

@@ -643,6 +643,18 @@ models:
         description: |
           {{ doc("base_invoices__first_child_due_date") }}
 
+      - name: client_balance_transactions_amount
+        description: |
+          {{ doc("base_invoices__client_balance_transactions_amount") }}
+
+      - name: invoice_transactions_amount
+        description: |
+          {{ doc("base_invoices__invoice_transactions_amount") }}
+
+      - name: fee_credit_applied
+        description: |
+          {{ doc("base_invoices__fee_credit_applied") }}
+
   - name: base_profile_organization_contract_mapping
     description: Profile to org mapping, including contracts
     tests:

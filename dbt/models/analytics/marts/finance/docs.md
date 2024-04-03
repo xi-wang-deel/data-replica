@@ -610,6 +610,12 @@ Admin url link to contractor profile
 Type of the transaction, either pay-in or pay-out
 {% enddocs %}
 
+{% docs contractor_balances__transaction_subtype %}
+Add more granularity for the transaction type. 
+Pay-out: withdrawal or deel advance
+Pay-in: invoice, deel advance or deel cards
+{% enddocs %}
+
 {% docs contractor_balances__transaction_currency %}
 Currency of the transaction
 {% enddocs %}
@@ -687,7 +693,8 @@ boolean to check if transaction is_deel_shield or is_deel_card or is_deel_advanc
 {% enddocs %}
 
 {% docs contractor_balances__is_amount_consistent %}
-boolean to check if amount is consistent. For payout it compares with initial withdrawal amount from contractor_withdrawals_fintech_margin and for pay_in with invoice amount
+boolean to check if amount is consistent. 
+It can compare amounts for: margin models, deel cards (TMS amount), and deel advance.
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__is_deel_internal %}

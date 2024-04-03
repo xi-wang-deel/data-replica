@@ -309,6 +309,18 @@ Timestamp when the invoice first was in pending status, according to frontend pl
 Min child invoice due date for the parent invoice
 {% enddocs %}
 
+{% docs base_invoices__client_balance_transactions_amount %}
+The amount of invoice paid using client balance
+{% enddocs %}
+
+{% docs base_invoices__invoice_transactions_amount %}
+The sum of pay-in transaction associated with the invoice
+{% enddocs %}
+
+{% docs base_invoices__fee_credit_applied %}
+The amount of invoice paid using Deel billing credits
+{% enddocs %}
+
 # base_organization.sql
 
 {% docs base_organization__organization_id %}

@@ -555,6 +555,14 @@ explore: fact_payment_requests {
     relationship: many_to_one
     sql_on: ${fact_payment_requests.method_uuid} = ${payments_method.payment_method_uuid} ;;
   }
+  join: dim_user {
+    from:  dim_user
+    view_label: "Assignee User Data"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.assignee_per_country_user_id} = ${dim_user.user_id} ;;
+    fields: [dim_user.email]
+  }
 }
 
 explore: payment_requests_joined {}
