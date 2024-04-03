@@ -76,10 +76,10 @@ lead_contact as (
         coalesce(contacts.sub_status, leads.sub_status) as prospect_sub_status,
         coalesce(contacts.status_details, leads.status_details) as prospect_status_details,
         contact_opportunity.opportunity_type,
-        leads.industry as prospect_company_industry,
+        coalesce(contacts.account_industry, leads.industry) as prospect_company_industry,
         coalesce(contacts.country_name, leads.country_name) as prospect_country_name,
-        leads.company as prospect_company,
-        leads.website as prospect_company_website,
+        coalesce(contacts.account_name, leads.company) as prospect_company,
+        coalesce(contacts.account_website, leads.website) as prospect_company_website,
         coalesce(contacts.frontier_score, leads.frontier_score) as prospect_frontier_score,
 
         -- Numerics
