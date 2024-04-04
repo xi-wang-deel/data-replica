@@ -186,6 +186,9 @@ models:
         description: |
           {{ doc("deel_public__hris_termination_checks_is_end_date_confirmed_with_client") }}
 
+      - name: client_confirmed_at
+        description: "Datetime for client confirmation. Action = 'CLIENT_CONFIRMED'"
+
   - name: variable_compensation_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
