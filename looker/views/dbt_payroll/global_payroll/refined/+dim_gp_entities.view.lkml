@@ -9,6 +9,13 @@ view: +dim_gp_entities {
     sql:${TABLE}."GP_ENABLED_AT" is not null and not ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
   }
 
+  dimension: has_parallel_payroll {
+    group_label: "Entity Information"
+    description: "Boolean flag identify entities that run parallel payroll"
+    type: yesno
+    sql:${TABLE}."FIRST_PARALLEL_PAYROLL_CYCLE_GENERATED_AT" IS NOT NULL;;
+  }
+
   measure: count_organizations {
     group_label: "Count metrics"
     type: count_distinct
