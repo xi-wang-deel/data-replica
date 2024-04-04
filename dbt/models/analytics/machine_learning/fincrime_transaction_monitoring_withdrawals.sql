@@ -271,6 +271,7 @@ select
     coalesce(adt.is_monitor, false) as is_monitor,
     prof.name as profile_name,
     prof.legal_company_name,
+    prof.email,
     prof.created_at as profile_created_at,
     datediff(month, prof.created_at, current_date()) as profile_lifetime_months,
     coalesce(withd.beneficiary_name = profile_name or withd.beneficiary_name = prof.legal_company_name, false) as name_matches,

@@ -14,6 +14,7 @@ with client_for_contractor_pay_ins as (
         cont.contractor_profile_id as contractor_id,
         cont.contract_oid,
         cont.organization_id,
+        cont.client_email,
         tr.invoice_id,
         tr.amount_usd,
         tr.created_at,
@@ -23,14 +24,14 @@ with client_for_contractor_pay_ins as (
         {{ ref('fact_transactions') }} as tr
         left join {{ ref('int_contracts') }} as cont
             on tr.contract_id = cont.contract_id
-        left join {{ ref('dim_profile') }} as prof
-            on tr.profile_id = prof.profile_id
+        left join {{ ref('dim_profile') }} as profco
+            on tr.profile_id = profco.profile_id
         left join {{ ref('dim_organization') }} as dorg
             on cont.organization_id = dorg.organization_id
     where
         tr.transaction_type = 'pay_in'
-        and prof.profile_type = 'contractor'
-        and prof.domain not in ('deel', 'letsdeel')
+        and profco.profile_type = 'contractor'
+        and profco.domain not in ('deel', 'letsdeel')
 ),
 
 client_for_contractor_pay_ins_last_month as (
@@ -214,6 +215,7 @@ select
     mai.company_size_segment,
     mai.cs_customer_tier,
     mai.is_one_off,
+    mai.client_email,
     coalesce(adtco.is_safe, false) as is_contractor_safe,
     coalesce(adtco.is_monitor, false) as is_contractor_monitor,
     coalesce(adtcl.is_safe, false) as is_client_safe,
