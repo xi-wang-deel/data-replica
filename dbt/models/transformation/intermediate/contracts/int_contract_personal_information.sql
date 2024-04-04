@@ -308,6 +308,7 @@ select
         when c.country = 'BE' and nullif(employee_contract_additional_info.social_security::text, '') is not null then 'Social Security from contract additional info'
         when nullif(employee_contract_additional_info.tax_payer_number::text, '') is not null then 'tax_payer_number from contract additional info'
         when nullif(employee_contract_additional_info.tax_id::text, '') is not null then 'tax_id from contract additional info'
+        when nullif(c.data:additionalInfo:TIN::text, '') is not null then 'TIN from contract additional info'
         when nullif(us_employee_bank_info.data['taxID']::text, '') is not null then 'taxID from bank details'
     end as bank_information_tax_id_type,
 
@@ -316,6 +317,7 @@ select
         when c.country = 'BE' and nullif(employee_contract_additional_info.social_security::text, '') is not null then employee_contract_additional_info.social_security::text
         when nullif(employee_contract_additional_info.tax_payer_number::text, '') is not null then employee_contract_additional_info.tax_payer_number::text
         when nullif(employee_contract_additional_info.tax_id::text, '') is not null then employee_contract_additional_info.tax_id::text
+        when nullif(c.data:additionalInfo:TIN::text, '') is not null then c.data:additionalInfo:TIN::text
         when nullif(us_employee_bank_info.data['taxID']::text, '') is not null then us_employee_bank_info.data['taxID']::text
     end as bank_information_tax_id,
 
