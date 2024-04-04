@@ -109,8 +109,9 @@ invoice_overdue_entity as (
 
     from prep_invoice_overdue_entity as ovn --ovn = overdue_now
         left join prep_invoice_overdue_entity as hbo --hbo = has been overdue
-            on ovn.recipient_legal_entity_id = hbo.recipient_legal_entity_id
-            and ovn.invoice_id = hbo.invoice_id
+            on
+                ovn.recipient_legal_entity_id = hbo.recipient_legal_entity_id
+                and ovn.invoice_id = hbo.invoice_id
     group by ovn.recipient_legal_entity_id
 ),
 
