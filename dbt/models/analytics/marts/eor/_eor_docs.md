@@ -2021,6 +2021,10 @@ Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefi
 Boolean indicating if job title/description was edited by an internal Deel employee to validate quote.
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_job_scope_and_title_from_template %}
+Flag indicating if job scope was filled via a pre-existing template
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
