@@ -62,6 +62,12 @@ deposit_hourly_report as (
     group by all
 ),
 
+contracts_with_refunds_refunded_off_platform as (
+    select distinct eor_contract_id
+    from {{ ref('stg_deel_public__eor_deposit_refunds') }}
+    where is_refunded_off_platform = true
+),
+
 deposit_paid as (
     select
         c.contract_oid,
@@ -78,7 +84,7 @@ deposit_paid as (
         o.name as organization_name,
         le.legal_entity_id,
         le.name as legal_entity_name,
-        ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform,
+        ec.refunded_off_platform_at is not null or cwrrop.eor_contract_id is not null as is_contract_refunded_off_platform,
         i.money_received_at is null as is_money_received_at_missing,
         dhr.deposit_type
     from contracts as c
@@ -90,6 +96,8 @@ deposit_paid as (
             on
                 ec.eor_id = eors.eor_id
                 and (eors.is_affiliate = true or eors.is_deel = true)
+        left join contracts_with_refunds_refunded_off_platform as cwrrop
+            on ec.eor_contract_id = cwrrop.eor_contract_id
         inner join deposit_hourly_report as dhr
             on c.contract_id = dhr.contract_id
         inner join invoices as i
@@ -121,7 +129,7 @@ deposit_refund as (
         o.name as organization_name,
         le.legal_entity_id,
         le.name as legal_entity_name,
-        ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform
+        ec.refunded_off_platform_at is not null or cwrrop.eor_contract_id is not null as is_contract_refunded_off_platform
     from contracts as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
@@ -131,6 +139,8 @@ deposit_refund as (
             on
                 ec.eor_id = eors.eor_id
                 and (eors.is_affiliate = true or eors.is_deel = true)
+        left join contracts_with_refunds_refunded_off_platform as cwrrop
+            on ec.eor_contract_id = cwrrop.eor_contract_id
         inner join {{ ref('stg_deel_public__eor_deposit_refunds') }} as edr
             on
                 ec.eor_contract_id = edr.eor_contract_id
