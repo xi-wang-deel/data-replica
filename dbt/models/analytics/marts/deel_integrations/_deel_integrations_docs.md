@@ -116,9 +116,8 @@ Active months span from when the integration was first activated until it is del
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID**: C05BE04PLTF  
 **Dev Owner**: Integrations  
-**Model description**: This table returns organization lifecycle events on integrations, with one row per organization per month.  
+**Model description**: This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month.  
 It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`.
-
 {% enddocs %}
 
 {% docs fact_org_integration_lifecycle_events__lifecycle_status %}
