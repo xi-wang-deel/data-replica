@@ -19,6 +19,23 @@ with contracts as (
     where contract_type = 'eor'
 ),
 
+invoices as (
+    select
+        invoice_id,
+        root_invoice_id,
+        contract_id,
+        refund_for,
+        transaction_id,
+        amount,
+        payment_amount,
+        status,
+        currency,
+        payment_currency,
+        issued_at,
+        money_received_at
+    from {{ ref('stg_deel_public__invoice') }}
+),
+
 deposit_hourly_report as (
     select
         hr.contract_id,
@@ -75,12 +92,11 @@ deposit_paid as (
                 and (eors.is_affiliate = true or eors.is_deel = true)
         inner join deposit_hourly_report as dhr
             on c.contract_id = dhr.contract_id
-        inner join {{ ref('stg_deel_public__invoice') }} as i
+        inner join invoices as i
             on
                 dhr.invoice_id = i.invoice_id
                 -- some refund processes can change the status of the deposit invoice to "refunded"
                 and i.status in ('paid', 'refunded')
-                and i.deleted_at is null
         left join {{ ref('stg_deel_public__organizations') }} as o
             on teams.organization_id = o.organization_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
@@ -94,13 +110,13 @@ deposit_refund as (
     select
         c.contract_oid,
         c.contract_id,
-        ri.invoice_id as credit_note_invoice_id,
-        coalesce(ri.currency, c.currency) as currency,
-        ri.amount as credit_note_amount,
-        ri.issued_at as credit_note_issue_date,
-        ri.money_received_at,
-        ri.payment_currency,
-        ri.payment_amount as refund_payment_amount,
+        cn.invoice_id as credit_note_invoice_id,
+        coalesce(cn.currency, c.currency) as currency,
+        cn.amount as credit_note_amount,
+        cn.issued_at as credit_note_issue_date,
+        cn.money_received_at,
+        cn.payment_currency,
+        cn.payment_amount as refund_payment_amount,
         teams.organization_id,
         o.name as organization_name,
         le.legal_entity_id,
@@ -119,16 +135,22 @@ deposit_refund as (
             on
                 ec.eor_contract_id = edr.eor_contract_id
                 and edr.deleted_at is null
-        inner join {{ ref('stg_deel_public__invoice') }} as ri
+        inner join invoices as ri
+            on edr.refund_invoice_id = ri.root_invoice_id
+        -- there are scenarios where a credit note is not connected via a parent refund statement to eor_deposit_refunds
+        -- therefore, we join back onto the refunds on refund_for to get any credit notes that were missed for refunding
+        -- a given deposit invoice
+        inner join invoices as cn
             on
-                edr.refund_invoice_id = ri.root_invoice_id
-                and ri.deleted_at is null
+                ri.refund_for = cn.refund_for
+                and c.contract_id = cn.contract_id
         left join {{ ref('stg_deel_public__organizations') }} as o
             on teams.organization_id = o.organization_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on
                 teams.organization_id = le.organization_id
                 and c.client_legal_entity_id = le.legal_entity_id
+    group by all
 
 ),
 
