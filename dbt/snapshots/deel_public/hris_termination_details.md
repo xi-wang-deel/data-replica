@@ -89,3 +89,7 @@ desired end date
 {% docs deel_public_hris_termination_details__confirmed_client_notification %}
 OPS confirmation that client has been notified of a change in the contract end date
 {% enddocs %}
+
+{% docs deel_public_hris_termination_details__client_confirmed_at %}
+Datetime when client confirmed contract termination. Action = 'CLIENT_CONFIRMED'
+{% enddocs %}
