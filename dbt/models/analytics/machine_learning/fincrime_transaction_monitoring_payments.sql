@@ -194,11 +194,13 @@ lifetime_medians as (
 admin_tags as (
     select
         profile_id,
-        coalesce(lower(tag_name) = 'tm-safe', false) as is_safe,
-        coalesce(lower(tag_name) = 'tm-monitor', false) as is_monitor
+        max(coalesce(lower(tag_name) = 'tm-safe', false)) as is_safe,
+        max(coalesce(lower(tag_name) = 'tm-monitor', false)) as is_monitor,
+        max(coalesce(lower(tag_name) = 'deeler', false)) as is_deeler
     from
         {{ ref('product_admin_tags') }}
     where profile_id is not null
+    group by profile_id
 )
 
 select
@@ -262,3 +264,5 @@ from client_for_contractor_pay_ins_last_month as mai
         on mai.contractor_id = adtco.profile_id
     left join admin_tags as adtcl
         on mai.client_id = adtcl.profile_id
+where
+    adtcl.is_deeler != true

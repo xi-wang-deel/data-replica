@@ -248,11 +248,13 @@ withdrawal_method_ratio_last_6_months as (
 admin_tags as (
     select
         profile_id,
-        coalesce(lower(tag_name) = 'tm-safe', false) as is_safe,
-        coalesce(lower(tag_name) = 'tm-monitor', false) as is_monitor
+        max(coalesce(lower(tag_name) = 'tm-safe', false)) as is_safe,
+        max(coalesce(lower(tag_name) = 'tm-monitor', false)) as is_monitor,
+        max(coalesce(lower(tag_name) = 'deeler', false)) as is_deeler
     from
         {{ ref('product_admin_tags') }}
     where profile_id is not null
+    group by profile_id
 )
 
 select
@@ -295,8 +297,11 @@ from
     left join {{ ref('dim_profile') }} as prof
         on withd.withdrawer_profile_id = prof.profile_id
     left join withdrawal_method_ratio_last_6_months as wmr
-        on withd.withdrawer_profile_id = wmr.withdrawer_profile_id
+        on
+            withd.withdrawer_profile_id = wmr.withdrawer_profile_id
+            and withd.payment_method = wmr.payment_method
     left join admin_tags as adt
         on withd.withdrawer_profile_id = adt.profile_id
 where
     prof.domain not in ('deel', 'letsdeel')
+    and adt.is_deeler != true
