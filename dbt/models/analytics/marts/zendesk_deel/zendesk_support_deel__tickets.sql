@@ -450,6 +450,7 @@ select
     t.tags_client_profiletype,
     t.tags_employee_profiletype,
     t.tags_contractor_profiletype,
+    t.is_tagged_email_ticket,
     t.is_allow_channelback,
     t.has_incidents,
     t.is_public,

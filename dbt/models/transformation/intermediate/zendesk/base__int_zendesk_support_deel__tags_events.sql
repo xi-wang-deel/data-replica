@@ -115,7 +115,7 @@ min_max as (--6:CTE to determine the moment the tag was inserted in the ticket
     select
         ticket_id,{% for row in results_descriptions %}--noqa
             min(case when {{ row[2] }} then updated end) as {{ row[0] }}_min_at,--noqa ---- Loop to bring sql_logic for each row and assign the event_name to the dimension
-            {% endfor %}{% for row in results_descriptions %}{% if row[0] == 'is_tagged_cx_escalated_to_external_teams' %}--noqa -- filtering out only the dimension we care to get the max timestamp
+            {% endfor %}{% for row in results_descriptions %}{% if row[0] in ['is_tagged_cx_escalated_to_external_teams', 'is_tagged_norah_pod', 'is_tagged_client_pod', 'is_tagged_country_pod', 'is_tagged_core_pod', 'is_tagged_reviews_pod'] %}--noqa -- filtering out only the dimension we care to get the max timestamp
             max(case when user_id not in (387334646758, 9673283190289) and  {{ row[2] }} then updated end) as {{ row[0] }}_max_at,{% endif %}{% endfor %}--noqa
             min(iff(tag like 'organization_id_%', right(tag, charindex('_', reverse(tag)) - 1), null)) as ticket_linked_organization_id --noqa
     from
