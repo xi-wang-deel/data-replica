@@ -217,6 +217,22 @@ view: fact_hris_termination_details {
     sql: ${TABLE}."MINUTES_TO_SUBMIT_TERMINATION_REQUEST" ;;
   }
 
+  dimension_group: client_confirmation_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CLIENT_CONFIRMED_AT";;
+    description: "Date when client confirmed contract termination"
+  }
+
+
 ##################
 #--- MEASURES ---#
 ##################
