@@ -126,7 +126,8 @@ country_maturity as (
         left join prms_agg
             on
                 ac.country_code = prms_agg.country_code
-                and ac.activity_month = prms_agg.prm_month
+                --use previous month prm_count for country maturity calculation
+                and add_months(ac.activity_month, -1) = prms_agg.prm_month
 ),
 
 --most common cycle type per month in each country
