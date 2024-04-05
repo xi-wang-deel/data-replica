@@ -53,34 +53,40 @@ with final_aggregations as (
 ),
 
 remove_orgs_with_deel_accounts as (
-    select distinct dorg.organization_id
-    from {{ ref('dim_user') }} as du
-        left join {{ ref('stg_deel_public__profile') }} as dp on du.user_id = dp.user_id
-        left join {{ ref('stg_deel_public__organizations') }} as dorg on dp.last_organization_id = dorg.organization_id
+    select distinct org.organization_id
+    from {{ ref('dim_user') }} as user
+        left join {{ ref('stg_deel_public__profile') }} as profile
+            on user.user_id = profile.user_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on profile.last_organization_id = org.organization_id
     where
-        (du.email like '%deel.com%' or du.email like '%deel.wtf%')
-        and dorg.organization_id is not null
-        and dp.profile_type = 'client'
+        (contains(user.email, 'deel.com') or contains(user.email, 'deel.wtf'))
+        and org.organization_id is not null
+        and profile.profile_type = 'client'
+),
+
+final as (
+    select
+        final_agg.organization_id,
+        final_agg.created_date,
+        final_agg.cs_customer_tier,
+        final_agg.onboarding_step_completed_by_profile_id,
+        'organization' as profile_type,
+        final_agg.current_step,
+        final_agg.previous_step,
+        final_agg.current_step_completed_datetime,
+        final_agg.previous_step_completed_datetime,
+        final_agg.seconds_spent_at_each_step,
+        final_agg.minutes_spent_at_each_step,
+        final_agg.funnel_steps_number,
+        final_agg.signup_or_onboarding_step,
+        sum(coalesce(final_agg.minutes_spent_at_each_step, 0)) over (partition by final_agg.organization_id) as total_time_spent_on_all_steps,
+        final_agg.groups_minutes_spent_on_each_step,
+        final_agg.groups_minutes_spent_on_each_step_number
+    from final_aggregations as final_agg
+        left join remove_orgs_with_deel_accounts as deel_accounts
+            on final_agg.organization_id = deel_accounts.organization_id
+    where deel_accounts.organization_id is null
 )
 
-select
-    fa.organization_id,
-    fa.created_date,
-    fa.cs_customer_tier,
-    fa.onboarding_step_completed_by_profile_id,
-    'organization' as profile_type,
-    fa.current_step,
-    fa.previous_step,
-    fa.current_step_completed_datetime,
-    fa.previous_step_completed_datetime,
-    fa.seconds_spent_at_each_step,
-    fa.minutes_spent_at_each_step,
-    fa.funnel_steps_number,
-    fa.signup_or_onboarding_step,
-    sum(coalesce(fa.minutes_spent_at_each_step, 0)) over (partition by fa.organization_id) as total_time_spent_on_all_steps,
-    fa.groups_minutes_spent_on_each_step,
-    fa.groups_minutes_spent_on_each_step_number
-from final_aggregations as fa
-    left join remove_orgs_with_deel_accounts as rda
-        on fa.organization_id = rda.organization_id
-where rda.organization_id is null
+select * from final
