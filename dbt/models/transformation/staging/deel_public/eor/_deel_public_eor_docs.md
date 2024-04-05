@@ -562,6 +562,10 @@ Months left to accrue
 {% docs deel_public_eor__eors_is_countersign_enabled %}
 {% enddocs %}
 
+{% docs deel_public_eor__eors_is_deel_or_affiliate %}
+is_deel = true or is_affiliate = true
+{% enddocs %}
+
 {% docs deel_public_eor__eors_payment_due_day %}
 {% enddocs %}
 
