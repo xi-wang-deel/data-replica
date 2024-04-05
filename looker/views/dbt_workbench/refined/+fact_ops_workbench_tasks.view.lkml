@@ -102,6 +102,14 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_0
   }
 
+  measure: avg_handling_time_from_in_progress {
+    type: average
+    sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw});;
+    drill_fields: [drill_details*]
+    description: "Time case was first moved to IN PROGRESS till DONE status in minutes"
+    value_format_name: decimal_0
+  }
+
   measure: avg_resolution_time {
     type: average
     sql: datediff(minutes, ${created_raw}, ${completed_raw});;
