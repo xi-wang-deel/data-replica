@@ -1231,6 +1231,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
 
+      - name: pf_impact_calculation
+        description: |
+          {{ doc("int_jira_deel_issues__pf_impact_calculation") }}
+
       - name: pf_times_duedate_updated
         description: |
           {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}
@@ -1314,6 +1318,10 @@ models:
       - name: pci_url5
         description: |
           {{ doc("int_jira_deel_issues__pci_url5") }}
+
+      - name: pci_incentive_source
+        description: |
+          {{ doc("int_jira_deel_issues__pci_incentive_source") }}
 
       - name: opsf_business_unit
         description: |
@@ -1978,6 +1986,10 @@ models:
       - name: contractor_email
         description: |
           { doc("int_jira_deel_issues__contractor_email") }}
+
+      - name: clients_email
+        description: |
+          { doc("int_jira_deel_issues__clients_email") }}
 
       - name: withdrawal_provider
         description: |
