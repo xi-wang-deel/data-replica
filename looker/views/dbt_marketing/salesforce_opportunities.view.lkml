@@ -1056,6 +1056,7 @@ view: salesforce_opportunities {
       qualifying_source_category,
       qualifying_source_category_cleaned,
       partner_lead_source,
+      qualifying_horsemen,
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,

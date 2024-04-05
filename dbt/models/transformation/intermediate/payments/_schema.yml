@@ -1042,7 +1042,7 @@ models:
 
       - name: client_ref
         description: |
-          {{ doc("stg_deel_payments__payment__client_ref") }}
+          {{ doc("int_payments_treasury_transfer_payment__transaction_id") }}
 
       - name: provider_ref
         description: |
