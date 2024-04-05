@@ -337,15 +337,27 @@ explore: salesforce_prospects {
 
 explore: salesforce_opportunity_line_items {
   join: salesforce_opportunities {
-  relationship: many_to_one
-  sql_on: ${salesforce_opportunity_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
-  fields: [
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunity_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+    fields: [
       salesforce_opportunities.opportunities_dimensions*
     ]
   }
   join: salesforce_accounts {
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+  join: dim_country {
+    view_label: "Billing Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_billing_country_name} = ${dim_country.country} ;;
+  }
+  join: account_owner_current {
+    view_label: "User: Account Owner - Current"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_current.user_id} ;;
   }
   join: opportunity_owner_current {
     view_label: "User: Opportunity Owner - Current"
