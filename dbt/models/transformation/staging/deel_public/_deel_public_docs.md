@@ -3743,6 +3743,23 @@ The value of the eligibility rule. For example, if the eligibility rule is NUMBE
 Flag indicates if provider is administered by Deel in BanAdmin.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_benefit_providers__is_active %}
+Flag indicating if the benefit provider is active
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__is_visible_to_admin_only %}
+Flag indicating if the benefit provider is visible only on Deel Admin
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__deleted_at %}
+When the benefit provider was deleted.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__currency %}
+Plan cost currency configured for a provider.
+{% enddocs %}
+
+
 # stg_deel_public__ba_benefit_provider_plans
 
 {% docs  stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id %}
@@ -5446,6 +5463,13 @@ Currency used to pay for withdrawal - Currency Deel actually used for this trans
 Name of the beneficiary of the withdrawal
 {% enddocs %}
 
+{% docs stg_deel_public__withdrawal__ict_card_brand %}
+Brand of card used for instant_card_transfer (ict) payment method
+
+VISA, MC (i.e. Mastercard), masked_card_number, null
+masked_card_number is labelled when the card number that is ingested is masked/redacted, e.g. "**** **** **** 1234", and so we are unable to label otherwise.
+{% enddocs %}
+
 {% docs stg_deel_public__withdrawal__settlement_amount %}
 Amount of sent money - Amount Deel actually used for this transaction from Deel account
 {% enddocs %}
@@ -6413,6 +6437,10 @@ References public.advance_external_repayments.id
 
 {% docs stg_deel_public__repayments__left_to_pay %}
 Left to pay
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__exchange_fees %}
+JSON of exchange fee. Kept as JSON because one repayment_id might have more than one exchange fee.
 {% enddocs %}
 
 {% docs stg_deel_public__repayments__currency_rates %}

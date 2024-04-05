@@ -329,6 +329,18 @@ job_scope_updates as (
 
 ),
 
+job_scope_templates as (
+
+    select distinct
+        trim(title) as title,
+        trim(content) as content
+    from {{ ref('stg_deel_public__scopes') }}
+    where
+        profile_id is null -- Job scope is from a template if profile_id and team_id are both null
+        and team_id is null
+
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -746,7 +758,10 @@ final as (
         eorcountry.is_ea_wet_ink_signature_required,
 
         -- EOR Job Scope Updates
-        jso.eor_contract_id is not null as was_job_title_or_scope_edited_by_deel_employee
+        jso.eor_contract_id is not null as was_job_title_or_scope_edited_by_deel_employee,
+
+        -- Boolean: Is EOR Job Scope from a template?
+        scopes.title is not null as is_job_scope_and_title_from_template
 
     from
         -- Primary Joins
@@ -835,8 +850,13 @@ final as (
             on ec.country_data_version_id = eorcountry.country_data_id
         left join job_scope_updates as jso
             on ec.eor_contract_id = jso.eor_contract_id
+        left join job_scope_templates as scopes
+            on
+                trim(es.job_title) = scopes.title
+                and trim(es.scope) = scopes.content
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
+
 )
 
 -- Order columns by type
@@ -1011,6 +1031,7 @@ select
     is_onboarding_solved,
     was_job_title_or_scope_edited_by_deel_employee,
     is_early_invoice_in_contract_currency,
+    is_job_scope_and_title_from_template,
 
     -- Dates
     contract_effective_date,

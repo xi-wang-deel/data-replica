@@ -32,9 +32,10 @@ view: cs_activity_monthly {
 
   set: detail {
     fields: [
+      date_month,
       organization_id,
-      sf_owner_id,
-      date_month
+      organization_name,
+      sf_owner_id
     ]
   }
 
@@ -98,6 +99,9 @@ view: cs_activity_monthly {
 
   #}
 
+
+  #-- Orginizations
+
   dimension: organization_id {
     group_label: "CS Activity FK"
     type: string
@@ -125,6 +129,22 @@ view: cs_activity_monthly {
     sql: ${TABLE}.orgs_assigned_obm ;;
     description: ""
   }
+
+  dimension: gs_company_id {
+    group_label: "CS Assignment Dimensions"
+    type: string
+    sql: ${TABLE}.gs_company_id ;;
+    description: "Gainsight company unique identifier"
+  }
+
+  dimension: organization_name {
+    group_label: "CS Assignment Dimensions"
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "The name of the organization when registering on Deel platform"
+  }
+
+  #-- Success Plans
 
   dimension: sp_created {
     group_label: "GS SP Dimensions"
@@ -161,6 +181,8 @@ view: cs_activity_monthly {
     description: ""
   }
 
+  #-- activity timeline
+
   dimension: act_client_business_reviews {
     group_label: "GS Activity Timeline Dimensions"
     type: number
@@ -191,6 +213,8 @@ view: cs_activity_monthly {
         "
     }
   }
+
+  #-- cta
 
   dimension: cta_expected {
     group_label: "GS CTA Dimensions"
@@ -240,23 +264,6 @@ view: cs_activity_monthly {
     }
   }
 
-  dimension: cta_due {
-    group_label: "GS CTA Dimensions"
-    type: number
-    sql: ${TABLE}.cta_due ;;
-    description: ""
-    link: {
-      label: "View Call to Action Details"
-      url: "https://deel.cloud.looker.com/looks/6253?
-        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
-        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
-        &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
-        &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.last_date_of_month._value }}, {{ cs_activity_monthly.current_date._value }}
-        &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
-        "
-    }
-  }
-
   dimension: cta_overdue {
     group_label: "GS CTA Dimensions"
     type: number
@@ -265,13 +272,13 @@ view: cs_activity_monthly {
     link: {
       label: "View Call to Action Details"
       url: "https://deel.cloud.looker.com/looks/6253?
-        &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
-        &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
-        &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
-        &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
-        &f[gainsight_call_to_action.due_date]= before {{ cs_activity_monthly.last_date_of_month._value }}
-        &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
-        "
+      &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+      &f[gainsight_call_to_action.created_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+      &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.date_month._value }}, before {{ cs_activity_monthly.date_month._value }}
+      &f[gainsight_call_to_action.due_date]= before {{ cs_activity_monthly.last_date_of_month._value }}
+      &f[gainsight_call_to_action.closed_date]=after {{ cs_activity_monthly.next_month._value }}, NULL
+      "
     }
   }
 
@@ -283,11 +290,54 @@ view: cs_activity_monthly {
     link: {
       label: "View Call to Action Details"
       url: "https://deel.cloud.looker.com/looks/6253?
+      &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
+      &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
+      "
+    }
+  }
+
+  dimension: cta_due {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due ;;
+    description: "The number of CTAs that are due in the given month"
+    link: {
+      label: "View Call to Action Details"
+      url: "https://deel.cloud.looker.com/looks/6253?
         &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
         &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
-        &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
+        &f[gainsight_call_to_action.due_date]= {{ cs_activity_monthly.last_date_of_month._value }}
         "
     }
+  }
+
+  dimension: cta_due_closed_non_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due_closed_non_overdue ;;
+    description: "The number of CTAs that have a due date in the given month and were closed before the due date"
+  }
+
+  dimension: cta_due_closed_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due_closed_overdue ;;
+    description: "The number of CTAs that have a due date in the given month and were closed after the due date"
+  }
+
+  dimension: cta_due_open_non_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due_open_non_overdue ;;
+    description: "The number of CTAs that have a due date in the given month and are open before the due date"
+  }
+
+  dimension: cta_due_open_overdue {
+    group_label: "GS CTA Dimensions"
+    type: number
+    sql: ${TABLE}.cta_due_open_overdue ;;
+    description: "The number of CTAs that have a due date in the given month and are still open after the due date"
   }
 
   dimension: cta_created_closed_same_month {
@@ -295,15 +345,6 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.cta_created_closed_same_month ;;
     description: "The number of CTAs was created and closed in the same month"
-    link: {
-      label: "View Call to Action Details"
-      url: "https://deel.cloud.looker.com/looks/6253?
-      &f[gainsight_call_to_action.organization_id]={{ cs_activity_monthly.organization_id._value }}
-      &f[gainsight_call_to_action.sf_owner_id]={{ cs_activity_monthly.sf_owner_id._value }}
-      &f[gainsight_call_to_action.closed_date]={{ cs_activity_monthly.date_month._value }}
-      &f[gainsight_call_to_action.created_date]={{ cs_activity_monthly.date_month._value }}
-      "
-    }
   }
 
   dimension: cta_avg_days_to_close {
@@ -319,6 +360,8 @@ view: cs_activity_monthly {
     sql: ${TABLE}.csat_submitted_total ;;
     description: ""
   }
+
+  #-- csat
 
   dimension: csat_submitted_obm {
     group_label: "CSAT Dimensions"
@@ -357,6 +400,8 @@ view: cs_activity_monthly {
     }
   }
 
+  #-- contract active
+
   dimension: contracts_active_total {
     group_label: "Contract Dimensions"
     type: number
@@ -385,27 +430,87 @@ view: cs_activity_monthly {
     description: "The sum of all shielded ic-contracts that are active in a given month"
   }
 
-  dimension: terminations_addressable_executed {
+  dimension: has_active_gp_contracts {
     group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.terminations_addressable_executed ;;
-    description: ""
+    type: yesno
+    sql: ${TABLE}.has_active_gp_contracts ;;
+    description: "This column indicates whether a organization has active GP contracts in a given month"
   }
 
-  dimension: terminations_executed {
+  dimension: has_active_hris_contracts {
+    group_label: "Contract Dimensions"
+    type: yesno
+    sql: ${TABLE}.has_active_hris_contracts ;;
+    description: "This column indicates whether a organization has active HRIS contracts in a given month"
+  }
+
+  #-- contract active
+
+  dimension: terminations_eor {
     group_label: "Contract Dimensions"
     type: number
-    sql: ${TABLE}.terminations_executed ;;
+    sql: ${TABLE}.terminations_eor ;;
+    description: "The sum of all eor contracts that are terminated in a given month"
+  }
+
+  dimension: terminations_eor_addressable {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_eor_addressable ;;
+    description: "The sum of all eor contracts that are terminated with addressable reasons in a given month"
+  }
+
+  dimension: terminations_ic {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_ic ;;
+    description: "The sum of all ic contracts that are terminated in a given month"
+  }
+
+  dimension: terminations_ic_addressable {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_ic_addressable ;;
+    description: "The sum of all ic contracts that are terminated with addressable reasons in a given month"
+  }
+
+  dimension: terminations_shielded {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_shielded ;;
+    description: "The sum of all shielded ic-contracts that are terminated in a given month"
+  }
+
+  dimension: terminations_shielded_addressable {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_shielded_addressable ;;
+    description: "The sum of all shielded ic-contracts that are terminated with addressable reasons in a given month"
+  }
+
+  dimension: terminations_total_addressable {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_total_addressable ;;
+    description: "The sum of all contracts that are terminated with addressable reasons in a given month"
+  }
+
+  dimension: terminations_total {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.terminations_total ;;
     description: "The total number of terminations completed. We present termination data on the day of the contract completion. This only accounts for IC and EOR at the moment. See hover for detailed view."
     link: {
       label: "View Termination Details"
       url: "https://deel.cloud.looker.com/looks/6240?
-        &f[fact_contracts.organization_id]={{ cs_activity_monthly.organization_id._value }}
-        &f[fact_contracts.is_contract_terminated]=Yes
-        &f[fact_contracts.completed_at_month]={{ cs_activity_monthly.date_month._value }}
-        "
+      &f[fact_contracts.organization_id]={{ cs_activity_monthly.organization_id._value }}
+      &f[fact_contracts.is_contract_terminated]=Yes
+      &f[fact_contracts.completed_at_month]={{ cs_activity_monthly.date_month._value }}
+      "
     }
   }
+
+  #-- jira
 
   dimension: jira_cs_esc_total {
     group_label: "JIRA Dimensions"
@@ -480,6 +585,8 @@ view: cs_activity_monthly {
     sql: ${TABLE}.jira_cs_esc_avg_days_to_resolution ;;
     description: "The average days between creation until resolved."
   }
+
+  #-- revenue & retention
 
   dimension: mrr_expected {
     group_label: "Revenue & Retention Dimensions"
@@ -623,6 +730,21 @@ view: cs_activity_monthly {
     type: number
     sql: ${TABLE}.orgs_retained ;;
     description: ""
+  }
+
+  #-- golden deel
+  dimension: is_golden_organization {
+    group_label: "Golden Deel Dimensions"
+    type: yesno
+    sql: ${TABLE}.is_golden_organization ;;
+    description: "Flag (T/F) indicating if an organization is Golden organization. Golden organization has at least 10 points collected from features, products and integratios"
+  }
+
+  dimension: total_points {
+    group_label: "Golden Deel Dimensions"
+    type: number
+    sql: ${TABLE}.total_points ;;
+    description: "Part of CSM scoring system - sum of feature, product and integration points"
   }
 
 

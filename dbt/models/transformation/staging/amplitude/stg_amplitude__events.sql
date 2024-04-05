@@ -19,6 +19,7 @@ final as (
         amplitude_id,
         device_id,
         session_id,
+        event_properties['profile_id'] as profile_id,
         user_properties['CONTRACTOR'] as contractor_profile_uuid,
         user_properties['CLIENT'] as client_profile_uuid,
         user_properties['EMPLOYEE'] as employee_profile_uuid,
@@ -74,7 +75,7 @@ final as (
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
         -- Booleans
-        event_properties['deel_internal']::boolean as is_deel_internal,
+        try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,
 
         -- Timestamps
         event_time as event_at,

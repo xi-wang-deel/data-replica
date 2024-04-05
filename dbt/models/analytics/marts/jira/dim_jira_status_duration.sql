@@ -93,6 +93,11 @@ status_duration as (
         sum(case when status = 'Sent to Vensure' then date_diff_hours else 0 end) as total_hours_as_sent_to_vensure,
         sum(case when status = 'Rebranding in progress' then date_diff_hours else 0 end) as total_hours_as_rebranding_in_progress,
         sum(case when status = 'Getting more info from reporter' then date_diff_hours else 0 end) as total_hours_as_getting_info_from_reporter,
+        sum(case when status ilike 'upload % in progress' then date_diff_hours else 0 end) as total_hours_as_upload_in_progress,
+        sum(case when status = 'Pending Another Team' then date_diff_hours else 0 end) as total_hours_as_pending_another_team,
+        sum(case when status = 'Legal Review' then date_diff_hours else 0 end) as total_hours_as_legal_review,
+        sum(case when lower(status) = 'pending entity setup' then date_diff_hours else 0 end) as total_hours_as_pending_entity_setup,
+
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in business hours (excluding weekends)
@@ -112,7 +117,8 @@ status_duration as (
         sum(case when status = 'Ready for Development' then date_diff_business_hours else 0 end) as total_business_hours_as_ready_for_dev,
         sum(case when status = 'Pending' then date_diff_business_hours else 0 end) as total_business_hours_as_pending,
         sum(case when status = 'Pending Call' then date_diff_business_hours else 0 end) as total_business_hours_as_pending_call,
-        sum(case when status = 'Pending Requestor' then date_diff_business_hours else 0 end) as total_business_hours_as_pending_requestor,
+        sum(case when status in ('Pending Requestor', 'Pending Requester') then date_diff_business_hours else 0 end)
+            as total_business_hours_as_pending_requestor,
         sum(case when status not in ('Resolved', 'Solved') then date_diff_business_hours else 0 end)
             as total_business_hours_until_final_solved_without_inbetween_temporary_solved,
         sum(case when status = 'In Review' then date_diff_business_hours else 0 end) as total_business_hours_as_in_review,
@@ -138,6 +144,11 @@ status_duration as (
         sum(case when status = 'Rebranding in progress' then date_diff_business_hours else 0 end) as total_business_hours_as_rebranding_in_progress,
         sum(case when status = 'Getting more info from reporter' then date_diff_business_hours else 0 end)
             as total_business_hours_as_getting_info_from_reporter,
+        sum(case when status ilike 'upload % in progress' then date_diff_business_hours else 0 end) as total_business_hours_as_upload_in_progress,
+        sum(case when status = 'Pending Another Team' then date_diff_business_hours else 0 end) as total_business_hours_as_pending_another_team,
+        sum(case when status = 'Legal Review' then date_diff_business_hours else 0 end) as total_business_hours_as_legal_review,
+        sum(case when lower(status) = 'pending entity setup' then date_diff_business_hours else 0 end)
+            as total_business_hours_as_pending_entity_setup,
 
         -- MORE STATUSES TO ADD HERE.
 

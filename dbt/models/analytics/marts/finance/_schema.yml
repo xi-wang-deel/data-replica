@@ -36,6 +36,10 @@ models:
           - accepted_values:
               values: ["pay_in", "pay_out"]
 
+      - name: transaction_subtype
+        description: |
+          {{ doc("contractor_balances__transaction_subtype") }}                            
+
       - name: transaction_currency
         description: |
           {{ doc("contractor_balances__transaction_currency") }}

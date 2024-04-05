@@ -16,6 +16,7 @@ with organization_activity_monthly as (
         min(case when is_active then activity_month end) over (partition by organization_id) as first_active_month,
         max(case when is_active then activity_month end) over (partition by organization_id) as last_active_month
     from {{ ref('fact_integration_monthly_activity') }}
+    where integration_built_by = 'deel'
     qualify  -- keep rows where is_active true when there are multiple occurrences
         row_number() over (partition by organization_id, activity_month order by is_active desc) = 1
 
@@ -104,9 +105,10 @@ final as (
                 unioned.activity_month = integration_info.activity_month
                 and unioned.organization_id = integration_info.organization_id
 
+    -- including rows up the current month
+    where unioned.activity_month <= date_trunc('month', current_date)::date
+
 )
 
 select * exclude (previous_month_is_active, integration_details_array_filled)
 from final
--- including rows up the current month
-where activity_month <= date_trunc('month', current_date)::date

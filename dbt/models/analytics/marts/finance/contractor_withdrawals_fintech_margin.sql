@@ -206,8 +206,11 @@ final as (
 
         --------------------------------------------------
         iff(w.is_deel_card, t.amount, p.amount) as final_withdrawal_amount,
-        iff(w.is_deel_card, t.usd_amount, p.amount_usd) as final_withdrawal_amount_usd,
-
+        case
+            when w.is_deel_card then t.usd_amount
+            when p.to_currency = 'USD' then p.to_currency_amount
+            else p.amount / payment_platform_conversion_live_rate
+        end as final_withdrawal_amount_usd,
         case
             when final_withdrawal_currency = t.currency then 1
             when t.is_provider_dlocal then t.provider_fx_rate

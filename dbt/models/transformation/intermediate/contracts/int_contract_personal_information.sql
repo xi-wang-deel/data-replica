@@ -14,6 +14,7 @@ select
     us_employee_profile.profile_id as employee_id,
     c.contract_oid as employee_oid,
     IFF(eor_contract.contract_id is not null, 'eor', c.contract_type) as contract_type,
+    es.employee_legal_name as full_employee_legal_name,
     us_employee_profile.first_name as first_name,
     us_employee_profile.last_name as last_name,
     c.gender as gender,
@@ -33,10 +34,12 @@ select
     coalesce(hp_address.zip, p_address.zip, us_employee_profile.company_data:zip) as zip,
     TRY_TO_DATE(
         coalesce(
+            nullif(employee_contract_additional_info.dob, ''),
             hris_p.date_of_birth::text,
             us_employee_profile.birth_date::text,
             nullif(us_employee_profile.company_data:personal:birthDate, ''),
             nullif(c.data:additionalInfo:dob, '')
+
         )
     ) as dob,
     c.data:additionalInfo:maritalStatus as marital_status,
@@ -50,7 +53,9 @@ select
             else us_employee_profile.company_data:phone:number
         end,
         us_employee_profile.company_data:phone,
-        us_employee_profile.company_data:personal:phone
+        us_employee_profile.company_data:personal:phone,
+        c.data:additionalInfo:phoneNumber,
+        employee_contract_additional_info.phone_number
     ) as phone_number,
     us_employee_employment_active_term.job_title as job_title,
     COALESCE(es.salary, us_employee_employment_active_term.rate) as salary,
@@ -303,6 +308,7 @@ select
         when c.country = 'BE' and nullif(employee_contract_additional_info.social_security::text, '') is not null then 'Social Security from contract additional info'
         when nullif(employee_contract_additional_info.tax_payer_number::text, '') is not null then 'tax_payer_number from contract additional info'
         when nullif(employee_contract_additional_info.tax_id::text, '') is not null then 'tax_id from contract additional info'
+        when nullif(c.data:additionalInfo:TIN::text, '') is not null then 'TIN from contract additional info'
         when nullif(us_employee_bank_info.data['taxID']::text, '') is not null then 'taxID from bank details'
     end as bank_information_tax_id_type,
 
@@ -311,6 +317,7 @@ select
         when c.country = 'BE' and nullif(employee_contract_additional_info.social_security::text, '') is not null then employee_contract_additional_info.social_security::text
         when nullif(employee_contract_additional_info.tax_payer_number::text, '') is not null then employee_contract_additional_info.tax_payer_number::text
         when nullif(employee_contract_additional_info.tax_id::text, '') is not null then employee_contract_additional_info.tax_id::text
+        when nullif(c.data:additionalInfo:TIN::text, '') is not null then c.data:additionalInfo:TIN::text
         when nullif(us_employee_bank_info.data['taxID']::text, '') is not null then us_employee_bank_info.data['taxID']::text
     end as bank_information_tax_id,
 
@@ -318,7 +325,7 @@ select
 
 from {{ ref('stg_deel_public__contract') }} as c
     left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on c.contract_id = eor_contract.employee_contract_id
-    left join {{ ref('stg_deel_public_eor__eor_sow') }} as es on eor_contract.contract_id = es.eor_contract_id and es.status = 'ACTIVE'
+    left join {{ ref('stg_deel_public_eor__eor_sow') }} as es on eor_contract.eor_contract_id = es.eor_contract_id and es.status = 'active'
     left join {{ ref('stg_deel_eor_experience__termination_flows') }} as tf
         on
             eor_contract.contract_id = tf.eor_contract_id

@@ -160,6 +160,85 @@ explore: salesforce_opportunities {
       and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_main_contact_opportunity_creation.partition_date} ;;
   }
 
+  join: account_partner_relationship {
+    fields: [partner_priority, partner_lead_source, qualifying_source_category, partner_type, type, partner_sub_channel, is_partner_qualifying_source, partner_attribution_value, partner_manager_attribution_value]
+    view_label: "Partner Relationship"
+    from: salesforce_partner_relationship
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.account_id} = ${salesforce_accounts.account_id};;
+  }
+
+  join: account_partner_owner_manager{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_owner_manager_id} = ${account_partner_owner_manager.user_id};;
+  }
+
+  join: account_partner_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_owner_id} = ${account_partner_owner.user_id};;
+  }
+
+  join: partner_account_partner_relationship {
+    fields: []
+    from: salesforce_partner_relationship
+    relationship: many_to_one
+    sql_on: ${partner_account_partner_relationship.partner_account_id} = ${salesforce_accounts.account_id};;
+  }
+
+  join: partner_account_partner_owner_manager{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${partner_account_partner_relationship.partner_account_owner_manager_id} = ${partner_account_partner_owner_manager.user_id};;
+  }
+
+  join: partner_account_partner_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${partner_account_partner_relationship.partner_account_owner_id} = ${partner_account_partner_owner.user_id};;
+  }
+
+  join: opportunities_partner_relationship {
+    fields: []
+    from: salesforce_partner_relationship
+    relationship: many_to_one
+    sql_on: ${opportunities_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
+  }
+
+  join: opportunities_partner_owner_manager{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${opportunities_partner_relationship.partner_account_owner_manager_id} = ${opportunities_partner_owner_manager.user_id};;
+  }
+
+  join: opportunities_partner_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${opportunities_partner_relationship.partner_account_owner_id} = ${opportunities_partner_owner.user_id};;
+  }
+
+
+  join: opportunity_partner_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_owner_id} = ${opportunity_partner_owner.user_id};;
+  }
+
   join: partnership_manager {
     fields: [name]
     view_label: "Users"
@@ -220,35 +299,6 @@ explore: salesforce_opportunities {
             and ${horseman_subregion_sqo_targets.subregion} = ${opportunity_owner_current.sub_region}
             and ${horseman_subregion_sqo_targets.horseman} = ${salesforce_opportunities.qualifying_source_category}
             and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month};;
-  }
-}
-
-explore: salesforce_partner_relationship {
-  label: "Partner Relationship"
-  join: salesforce_accounts {
-    view_label: "Accounts"
-    relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_id} = ${salesforce_partner_relationship.account_id} ;;
-  }
-
-  join: salesforce_opportunities {
-    view_label: "Opportunities"
-    relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
-  }
-
-  join: partner_account_owner {
-    view_label: "Users"
-    from:  salesforce_users
-    relationship: many_to_one
-    sql_on: ${salesforce_partner_relationship.partner_account_owner_id} = ${partner_account_owner.user_id} ;;
-  }
-
-  join: partner_manager_account_owner {
-    view_label: "Users"
-    from:  salesforce_users
-    relationship: many_to_one
-    sql_on: ${salesforce_partner_relationship.partner_account_owner_manager_id} = ${partner_manager_account_owner.user_id} ;;
   }
 }
 

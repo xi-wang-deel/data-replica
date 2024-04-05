@@ -505,10 +505,8 @@ Active months span from when the integration was first activated until it is del
 }
 
 explore: fact_org_integration_lifecycle_events {
-  label: "Integration lifecycle events"
-  description: "This table returns active months of integrations, with one row per integration per month.
-For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).
-Active months span from when the integration was first activated until it is deleted or the current month."
+  label: "Organization Integration Lifecycle"
+  description: "This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
 
   from: fact_org_integration_lifecycle_events
   join: organization {

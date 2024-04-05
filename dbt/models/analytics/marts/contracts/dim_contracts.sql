@@ -169,10 +169,7 @@ final as (
         contracts.worker_kyc,
         -- Timestamps
         contracts.worker_email_onboarded_at,
-        contracts.worker_first_client_invoice_at,
         contracts.worker_last_login_at,
-        contracts.worker_last_paid_invoice_at,
-        contracts.worker_profile_blocked_at,
         contracts.worker_created_at,
 
         -- Client fields
@@ -192,19 +189,18 @@ final as (
         contracts.client_company_country,
         contracts.client_domain,
         contracts.client_kyc,
+
         -- Dates
-        contracts.client_cdd1_approval_date,
+
         -- Strings
         contracts.client_signed_at,
         contracts.client_invited_at,
         contracts.client_created_at,
         contracts.client_email_onboarded_at,
-        contracts.client_first_client_invoice_at,
         contracts.client_last_login_at,
-        contracts.client_last_paid_invoice_at,
-        contracts.client_profile_blocked_at,
 
         -- Payments / Salary
+
         -- Strings
         contracts.confidence,
         contracts.payment_cycle_scale,

@@ -1429,21 +1429,21 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Has Long_Hold_ Exit Tag"
     type: yesno
-    sql: ${TABLE}.is_long_hold_exit = 1 ;;
+    sql: ${TABLE}.is_long_hold_exit = true ;;
     description: "Tickets that have Long Hold Exit Tag. True if tickets have the following tags: 'long_hold_exit"
   }
 
   dimension: is_fastlane_approved {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_fastlane_approved = 1 ;;
+    sql: ${TABLE}.is_fastlane_approved = true ;;
     description: "Tickets that have Fastlane Approved Tag. True if tickets have the following tags: 'fastlane_approved'"
   }
 
   dimension: is_fastlane_declined {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_fastlane_declined = 1 ;;
+    sql: ${TABLE}.is_fastlane_declined = true ;;
     description: "Tickets that have Fastlane Declined Tag. True if tickets have the following tags: 'fastlane_declined'"
   }
 
@@ -1463,49 +1463,49 @@ view: tickets{
   dimension: has_tag_client_churn_risk {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_client_churn_risk = 1 ;;
+    sql: ${TABLE}.has_tag_client_churn_risk = true ;;
     description: "True if tickets has tag client_churn_risk."
   }
 
   dimension: has_tag_csm_to_call_client_or_request_to_call_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_csm_to_call_client_or_request_to_call_client" = 1 ;;
+    sql: ${TABLE}.has_tag_csm_to_call_client_or_request_to_call_client = true ;;
     description: "True if tickets has tag csm_to_call_client or request_to_call_client."
   }
 
   dimension: has_tag_upset_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_upset_client = 1 ;;
+    sql: ${TABLE}.has_tag_upset_client = true ;;
     description: "True if tickets has tag upset_client."
   }
 
   dimension: has_tag_reviews_no_response_from_user {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_reviews_no_response_from_user = 1 ;;
+    sql: ${TABLE}.has_tag_reviews_no_response_from_user = true ;;
     description: "True if tickets has tag reviews_no_response_from_user."
   }
 
   dimension: has_tag_dsat_no_involvement {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_dsat_no_involvement = 1 ;;
+    sql: ${TABLE}.has_tag_dsat_no_involvement = true ;;
     description: "True if tickets has tag dsat_no_involvement."
   }
 
   dimension: has_tag_admin_reduced_trust {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_admin_reduced_trust = 1 ;;
+    sql: ${TABLE}.tags_admin_reduced_trust = true ;;
     description: "True if tickets has tag admin_reduced_trust."
   }
 
   dimension: has_tag_dsat_remediation {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_dsat_remediation = 1 ;;
+    sql: ${TABLE}.has_tag_dsat_remediation = true ;;
     description: "True if tickets has tag dsat_remediation."
   }
 
@@ -1527,42 +1527,42 @@ view: tickets{
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_poa = 1 ;;
+    sql: ${TABLE}.tag_poa = true ;;
     description: "True if tickets has tag poa_verification."
   }
 
   dimension: has_advance_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_advance = 1 ;;
+    sql: ${TABLE}.tag_advance = true ;;
     description: "True if tickets has tag deel_advance."
   }
 
   dimension: has_eor_quote_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_quote = 1 ;;
+    sql: ${TABLE}.tag_eor_quote = true ;;
     description: "True if tickets has tag quote_requested."
   }
 
   dimension: has_eor_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_amendment = 1 ;;
+    sql: ${TABLE}.tag_eor_amendment = true ;;
     description: "True if tickets has tag amendment_requested."
   }
 
   dimension: has_eor_quote_or_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_quote_and_amendment = 1 ;;
+    sql: ${TABLE}.tag_eor_quote_and_amendment = true ;;
     description: "True if tickets has tag quote_requested or tag amendment_requested."
   }
 
   dimension: has_tags_to_exclude_for_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_to_exclude_for_cx = 1 ;;
+    sql: ${TABLE}.tags_to_exclude_for_cx = true ;;
     description: "True if tickets has a tag requested to be excluded by CX."
   }
 
@@ -1972,21 +1972,28 @@ view: tickets{
   dimension: is_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_norah = 1 and ${TABLE}.is_client_pod is null;;
+    sql: ${TABLE}.is_norah = true and ${TABLE}.is_client_pod is null;;
     description: "Tickets Fwd to Norah Help Desk in ZD. These tags are considered as a Norah ticket: 'norah' and doesnt have 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
+  }
+
+  dimension: is_tagged_email_ticket {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.is_tagged_email_ticket = true ;;
+    description: "Tickets with these tags : 'email_ticket'"
   }
 
   dimension: is_csm_email {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_csm_email = 1 ;;
+    sql: ${TABLE}.is_csm_email = true ;;
     description: "Tickets Fwd to Norah Help Desk in ZD.These tags are considered as a CSM email ticket: 'csm_email'"
   }
 
   dimension: is_csm_email_to_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_csm_email = 1 and ${TABLE}.is_norah = 1  ;;
+    sql: ${TABLE}.is_csm_email = true and ${TABLE}.is_norah = true  ;;
     description: "Tickets Fwd to Norah Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as fwded to Norah Help Desk"
   }
 
@@ -1994,14 +2001,14 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql:${TABLE}.is_csm_email = 1 and ${TABLE}.is_norah = 1  ;;
+    sql:${TABLE}.is_csm_email = true and ${TABLE}.is_norah = true  ;;
     description: "Tickets Fwd to Norah EX Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Employee Experience L1') is considered as fwded to HRX/EX Help Desk"
   }
 
   dimension: is_slack_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_slack_norah = 1 ;;
+    sql: ${TABLE}.is_slack_norah = true ;;
     description: "Tickets Fwd to Norah from Slak into ZD. These tags are considered as a CSM Email to Norah ticket: 'halp'"
   }
 
@@ -2009,13 +2016,13 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: ${TABLE}.is_csm_email" = 1 ;;
+    sql: ${TABLE}.is_csm_email" = true ;;
     description: "CSM owned Tickets Fwd to Norah in ZD. These tags are considered as a CSM ticket: 'csm_email', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as CSM owned Tickets Fwded to Norah in ZD"
   }
 
   dimension: is_norah_spam {
     type: yesno
-    sql: ${TABLE}.is_norah_spam = 1 ;;
+    sql: ${TABLE}.is_norah_spam = true ;;
     description: "Flag for Tickets with norahspm tag. These tags are considered as a CSM ticket: 'norahspm'"
   }
 
@@ -2518,35 +2525,35 @@ view: tickets{
   dimension: has_tags_user_non_responsive {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_non_responsive = 1;;
+    sql: ${TABLE}.tags_non_responsive = true;;
     description: "True if tickets have the following tags: 'other__user_is_non-responsive_from_the_initial_message'"
   }
 
   dimension: has_tags_escalated_from_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_escalated_from_support = 1;;
+    sql: ${TABLE}.tags_escalated_from_support = true;;
     description: "True if tickets have the following tags: escalated_from_support."
   }
 
   dimension: has_tags_deescalated_to_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_deescalate_to_support = 1;;
+    sql: ${TABLE}.tags_deescalate_to_support = true;;
     description: "True if tickets have the following tags: deescalate_to_support."
   }
 
   dimension: has_tags_l2_misescalated {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_l2_misescalated = 1;;
+    sql: ${TABLE}.tags_l2_misescalated = true;;
     description: "True if tickets have the following tags: 'l2_misescalated', 'l2_marked_incorrect_level_raise'"
   }
 
   dimension: has_tags_l2_confirmed{
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_l2_confirmed = 1;;
+    sql: ${TABLE}.tags_l2_confirmed = true;;
     description: "True if tickets have the following tags: l2_confirmed."
   }
 
@@ -2562,7 +2569,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Escalated to Phone Support"
     type: yesno
-    sql: ${TABLE}.tags_escalated_to_phone_support = 1;;
+    sql: ${TABLE}.tags_escalated_to_phone_support = true;;
     description: "True if tickets have the following tags: escalated_to_phone_support."
   }
 
@@ -2570,7 +2577,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Tagged with 2FA Call Back"
     type: yesno
-    sql: ${TABLE}.tags_2fa_call_back = 1;;
+    sql: ${TABLE}.tags_2fa_call_back = true;;
     description: "True if tickets have the following tags: 2fa-call-back."
   }
 
@@ -2578,7 +2585,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Tagged with enterprise"
     type: yesno
-    sql: ${TABLE}.tags_enterprise = 1;;
+    sql: ${TABLE}.tags_enterprise = true;;
     description: "True if tickets have the following tags: enterprise."
   }
 

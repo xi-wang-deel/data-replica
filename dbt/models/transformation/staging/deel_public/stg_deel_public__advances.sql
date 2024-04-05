@@ -23,7 +23,17 @@ with final as (
         limit_version,
         tos_version,
         exchange_currency,
-
+        case
+            when advanceamount < 50 then '1. 0-49'
+            when advanceamount < 335 then '2. 50-334'
+            when advanceamount <= 500 then '3. 335-500'
+            when advanceamount <= 1000 then '4. 501-1000'
+            when advanceamount <= 1500 then '5. 1001-1500'
+            when advanceamount <= 2500 then '6. 1501-2500'
+            when advanceamount <= 3000 then '7. 2501-3000'
+            when advanceamount <= 4000 then '8. 3001-4000'
+            else '9. 4001+'
+        end as advance_amount_bucket,
         -- Numerics
         limit_amount,
         purchasedamount as purchased_amount,

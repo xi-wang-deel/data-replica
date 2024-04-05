@@ -1,0 +1,44 @@
+version: 2
+
+models:
+
+  - name: stg_deel_mobility__case_process_configs
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table to reflect the order of the processes in a case
+      
+
+    columns:
+    - name: case_process_config_id
+      description: |
+        {{ doc("stg_deel_mobility__case_process_configs__case_process_config_id") }}
+      tests:
+        - unique
+        - not_null
+
+    - name: case_type_id
+      description: |
+        {{ doc("stg_deel_mobility__case_types__case_type_id") }}
+
+    - name: process_type_id
+      description: |
+        {{ doc("stg_deel_mobility__process_types__process_type_id") }}
+
+    - name: config_order
+      description: |
+        {{ doc("stg_deel_mobility__case_process_configs__config_order") }}
+
+    - name: created_at
+      description: |
+        {{ doc("stg_deel_mobility__case_process_configs__created_at") }}
+
+    - name: updated_at
+      description: |
+        {{ doc("stg_deel_mobility__case_process_configs__updated_at") }}
+
+    - name: _fivetran_synced
+      description: |
+        {{ doc("stg_deel_mobility__case_process_configs___fivetran_synced") }}

@@ -1,10 +1,11 @@
 version: 2
 
 models:
+
   - name: stg_deel_public__ba_benefit_providers
     description: |
       Data Owner: Charles Verrell, EOR
-
+      
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
@@ -50,3 +51,19 @@ models:
       - name: is_administered_by_deel
         description: |
           {{ doc("stg_deel_public__ba_benefit_providers__is_administered_by_deel") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__is_active") }}
+
+      - name: is_visible_to_admin_only
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__is_visible_to_admin_only") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__deleted_at") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__currency") }}

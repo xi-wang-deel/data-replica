@@ -115,9 +115,9 @@ base_invoices as (
         coalesce(bc.invoice_ajustment_from_client_balance_usd, 0) as ajustment_from_client_balance_usd,
         coalesce(bc.invoice_ajustment_from_client_balance, 0) as ajustment_from_client_balance,
         i.payment_amount
-        - (deposit_refund_from_client_balance + refund_from_client_balance + ajustment_from_client_balance) as net_payment_amount,
+        + (deposit_refund_from_client_balance + refund_from_client_balance + ajustment_from_client_balance) as net_payment_amount,
         i.payment_amount_usd
-        - (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + ajustment_from_client_balance_usd) as net_payment_amount_usd,
+        + (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + ajustment_from_client_balance_usd) as net_payment_amount_usd,
         bc.invoice_id is not null as is_client_balance_transaction
 
     from {{ ref('fact_invoices') }} as i

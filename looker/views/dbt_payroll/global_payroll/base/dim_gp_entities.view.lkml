@@ -429,6 +429,22 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_SUBMITTED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_regular_payroll_approved_at {
+    group_label: "Date Fields"
+    description: "Date when an entity's first regular payroll cycle was approved"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: first_regular_payroll_cycle_end_at {
     group_label: "Date Fields"
     description: "Date when an entity's first regular payroll cycle ended."

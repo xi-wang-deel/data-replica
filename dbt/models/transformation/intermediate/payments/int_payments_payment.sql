@@ -66,7 +66,11 @@ with final as (
         data,
         exceeded_limits
     from {{ ref('base_deel_payments__payment') }}
-    where not is_treasury_transfer_payment
+    where
+        not is_treasury_transfer_payment
+        -- we are seeing an issue for GP_V2 payment method client type, where client_ref is not a numeric string
+        -- temp fix is to filter only for numeric strings
+        and try_to_number(client_ref) is not null
 )
 
 select *

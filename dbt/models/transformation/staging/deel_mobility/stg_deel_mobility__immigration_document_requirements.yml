@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__immigration_document_requirements
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that contains all immigration document requirements
+
+    columns:
+      - name: country_requirement_process_id
+        description: |
+          {{ doc("stg_deel_mobility__country_requirement_processes__country_requirement_process_id") }}
+
+      - name: immigration_document_requirement_id
+        description: |
+          {{ doc("stg_deel_mobility__immigration_document_requirements__immigration_document_requirement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: s3_file_id
+        description: |
+          {{ doc("stg_deel_mobility__immigration_document_requirements__s3_file_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_mobility__immigration_document_requirements__description") }}
+
+      - name: requirement_type
+        description: |
+          {{ doc("stg_deel_mobility__immigration_document_requirements__requirement_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__immigration_document_requirements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__immigration_document_requirements__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__immigration_document_requirements___fivetran_synced") }}
+

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__documents
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that contains links to S3 files, basically it tells us if there was a file upload for a document
+      
+
+    columns:
+      - name: document_id
+        description: |
+          {{ doc("stg_deel_mobility__documents__document_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: document_type_id
+        description: |
+          {{ doc("stg_deel_mobility__document_types__document_type_id") }}
+
+      - name: immigration_document_requirement_id
+        description: |
+          {{ doc("stg_deel_mobility__documents__immigration_document_requirement_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_deel_mobility__documents__owner_id") }}
+
+      - name: is_in_immigration_wallet
+        description: |
+          {{ doc("stg_deel_mobility__documents__is_in_immigration_wallet") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__documents__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__documents__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__documents___fivetran_synced") }}

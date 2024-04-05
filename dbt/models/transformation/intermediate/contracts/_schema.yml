@@ -515,12 +515,10 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
-        description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
+        description: "Email of the CSM agent/team"
 
       - name: cs_customer_tier
         description: |
@@ -610,18 +608,6 @@ models:
         description: |
           {{ doc("int_contracts__email_onboarded_at") }}
 
-      - name: worker_first_client_invoice_at
-        description: |
-          {{ doc("int_contracts__first_client_invoice_at") }}
-
-      - name: worker_last_paid_invoice_at
-        description: |
-          {{ doc("int_contracts__last_paid_invoice") }}
-
-      - name: worker_profile_blocked_at
-        description: |
-          {{ doc("contractor_balances__profile_blocked_at") }}
-
       - name: client_user_id
         description: |
           {{ doc("stg_deel_public__profile__profile_id") }}
@@ -673,18 +659,6 @@ models:
       - name: client_email_onboarded_at
         description: |
           {{ doc("int_contracts__email_onboarded_at") }}
-
-      - name: client_first_client_invoice_at
-        description: |
-          {{ doc("int_contracts__first_client_invoice_at") }}
-
-      - name: client_last_paid_invoice
-        description: |
-          {{ doc("int_contracts__last_paid_invoice") }}
-
-      - name: client_profile_blocked_at
-        description: |
-          {{ doc("contractor_balances__profile_blocked_at") }}
 
       - name: is_contract_terminated
         description: |
@@ -1590,6 +1564,11 @@ models:
       - name: client_dependent_contribution_value
         description: |
           {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
+
+      - name: employee_selected_provider_currency
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_currency") }}
+
 
   - name: int_all_contracts_activity
     description: |

@@ -225,6 +225,22 @@ models:
         description: |
           {{ doc("dim_jira_status_duration__total_hours_as_getting_info_from_reporter") }}
 
+      - name: total_hours_as_upload_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_upload_in_progress") }}
+
+      - name: total_hours_as_pending_another_team
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_another_team") }}
+
+      - name: total_hours_as_legal_review
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_legal_review") }}
+
+      - name: total_hours_as_pending_entity_setup
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_entity_setup") }}
+
       - name: total_business_hours_as_new
         description: |
           {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
@@ -384,6 +400,22 @@ models:
       - name: total_business_hours_as_getting_info_from_reporter
         description: |
           {{ doc("dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter") }}
+
+      - name: total_business_hours_as_upload_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_upload_in_progress") }}
+
+      - name: total_business_hours_as_pending_another_team
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_another_team") }}
+
+      - name: total_business_hours_as_legal_review
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_legal_review") }}
+
+      - name: total_business_hours_as_pending_entity_setup
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_entity_setup") }}
 
       - name: total_hours_as_new_in_sprint
         description: |
@@ -779,6 +811,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_rollout_plan") }}
 
+      - name: gtm_product_feature
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_feature") }}
+
+      - name: gtm_this_ticket_is_related_to
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_this_ticket_is_related_to") }}
+
       - name: gtm_product_director
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_director") }}
@@ -786,6 +826,54 @@ models:
       - name: gtm_product_ops_manager
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_ops_manager") }}
+
+      - name: gtm_pmm
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_pmm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_head
+        description: |
+          {{ doc("int_jira_deel__gtm_product_head") }}
+
+      - name: gtm_product_ops_gtm
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_gtm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_data_analyst
+        description: |
+          {{ doc("int_jira_deel__gtm_product_data_analyst") }}
+
+      - name: gtm_engineering_manager
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_manager") }}
+
+      - name: gtm_engineering_director
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_director") }}
+
+      - name: gtm_lead_product_ops
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_product_ops") }}
+
+      - name: gtm_product_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_product_designer") }}
+
+      - name: gtm_lead_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_designer") }}
+
+      - name: gtm_design_director
+        description: |
+          {{ doc("int_jira_deel__gtm_design_director") }}
 
       - name: gtm_success_metric
         description: |

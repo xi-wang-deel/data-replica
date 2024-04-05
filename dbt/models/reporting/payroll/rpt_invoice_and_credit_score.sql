@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'unique_key',
     schema = 'payroll',
-    tags = ['bi_daily']
+    tags = ['daily']
 ) }}
 
 /* CTE for deposit held calculation
@@ -50,7 +50,6 @@ avg_pay_date_per_invoice as (
         parent.is_paid = true
         and child.is_parent_invoice = false
         and child.is_eor_invoice = true
-        and parent.paid_at::date >= '2023-01-01'
     group by all
     having day_diff >= 0
 ),
@@ -92,7 +91,6 @@ prep_invoice_overdue_entity as (
     where
         child.is_parent_invoice = false
         and child.is_eor_invoice = true
-        and parent.paid_at::date >= '2023-01-01'
 ),
 
 invoice_overdue_entity as (
@@ -111,7 +109,9 @@ invoice_overdue_entity as (
 
     from prep_invoice_overdue_entity as ovn --ovn = overdue_now
         left join prep_invoice_overdue_entity as hbo --hbo = has been overdue
-            on ovn.recipient_legal_entity_id = hbo.recipient_legal_entity_id
+            on
+                ovn.recipient_legal_entity_id = hbo.recipient_legal_entity_id
+                and ovn.invoice_id = hbo.invoice_id
     group by ovn.recipient_legal_entity_id
 ),
 

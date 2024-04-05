@@ -1,0 +1,82 @@
+include: "/looker/views/dbt_mobility/base/deel_mobility_process_quotes.view.lkml"
+view: +deel_mobility_process_quotes {
+
+##################
+#------SETS------#
+##################
+
+#{
+  set: detail {
+    fields: [quote_id,
+            status,
+            is_processed,
+            is_invoice_paid,
+            invoice_amount_usd,
+            paid_at_raw,
+            process_id,
+            created_at_date]
+  }
+
+#}
+
+#######################
+#  CUSTOM DIMENSIONS  #
+#######################
+
+#{
+
+#}
+
+#######################
+#  CUSTOM MEASURES  #
+#######################
+
+#{
+
+  measure: number_paid_quotes {
+    type: count_distinct
+    sql: case when ${is_invoice_paid} then ${quote_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of quotes that have been paid"
+  }
+
+  measure: number_processed_quotes {
+    type: count_distinct
+    sql: case when ${is_processed} then ${quote_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of quotes that have been paid"
+  }
+
+  measure: avg_hours_to_pay {
+    type: average
+    sql: ${minutes_to_pay} / 60 ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+    description: "Average number of hours it took for the client to pay for the invoice"
+  }
+
+  measure: avg_hours_to_process {
+    type: average
+    sql: ${minutes_to_process} / 60 ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+    description: "Average number of hours it took for the quote to be processed"
+  }
+
+  measure: total_invoiced_amount_usd {
+    type: sum
+    sql: ${invoice_amount_usd} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+    description: "Average number of hours it took for the quote to be processed"
+  }
+
+  measure: total_paid_amount_usd {
+    type: sum
+    sql: case when ${is_invoice_paid} then ${invoice_amount_usd} end ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+    description: "Average number of hours it took for the quote to be processed"
+  }
+
+}

@@ -39,9 +39,10 @@ view: fact_org_integration_lifecycle_events {
   }
 
   dimension: activity_month {
-    type: date
+    type: date_month
     sql: ${TABLE}.activity_month ;;
     description: "The month of activity."
+
   }
 
   dimension: organization_id {
@@ -59,23 +60,22 @@ view: fact_org_integration_lifecycle_events {
   dimension: lifecycle_status {
     type: string
     sql: ${TABLE}.lifecycle_status ;;
-    description: "| Lifecycle Status | Definition                                                                                              |
-    |------------------|---------------------------------------------------------------------------------------------------------|
-    | new              | Organizations newly onboarded or adopting an integration for the first time.                            |
-    | retention        | Organizations active in the previous month and still active in the current month.                       |
-    | churn            | Organizations active in the previous month but inactive in the current month. They can churn multiple times. |
-    | reactivation     | Organizations previously churned but have started using again.                                          |
-    | inactive         | Organizations that have churned and are no longer active, including cases where integrations such as accounting or hris have been inactive for several months without being deleted. |"
+    description: "Lifecycle Status includes new, retention, churn, reactivation and inactive.
+    New refers to Organizations newly onboarded or adopting an integration for the first time;
+    Retention refers to Organizations active in the previous month and still active in the current month;
+    Churn refers to Organizations active in the previous month but inactive in the current month. They can churn multiple times;
+    Reactivation refers to Organizations previously churned but have started using again;
+    Inactive refers to Organizations that have churned and are no longer active, including cases where integrations such as accounting or hris have been inactive for several months without being deleted."
   }
 
   dimension: first_active_month {
-    type: date
+    type: date_month
     sql: ${TABLE}.first_active_month ;;
     description: "The first month of activity."
   }
 
   dimension: last_active_month {
-    type: date
+    type: date_month
     sql: ${TABLE}.last_active_month ;;
     description: "The last month of activity."
   }

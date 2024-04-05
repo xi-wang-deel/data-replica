@@ -18,7 +18,10 @@ contacts as (
 final as (
     select
         contacts.*,
-        accounts.frontier_score
+        accounts.frontier_score,
+        accounts.account_industry,
+        accounts.account_name,
+        accounts.account_website
     from
         contacts
         left join accounts

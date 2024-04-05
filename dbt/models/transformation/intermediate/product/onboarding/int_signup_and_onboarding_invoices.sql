@@ -71,6 +71,7 @@ hris_invoices as (
     where
         all_contracts.contract_type_main = 'hris'
         and all_contracts.is_effective = true
+        and all_contracts.deactivated_at is not null
     group by 1
 ),
 
@@ -84,6 +85,7 @@ gp_invoices as (
     where
         all_contracts.contract_type_main = 'gp'
         and all_contracts.is_effective = true
+        and all_contracts.deactivated_at is not null
     group by 1
 ),
 

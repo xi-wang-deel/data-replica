@@ -110,6 +110,27 @@ payout_cards as (
     group by 1, 2
 ),
 
+base_payin as (
+    -- This CTE removes duplicate invoices that cause duplication in fintech_revenue_usd
+    -- This duplication usually stems from issues with reconciliation
+    select
+        invoice_id,
+        paid_at,
+        provider,
+        fintech_revenue_usd,
+        fintech_fx_shield_revenue_usd,
+        late_payment_fee_revenue_usd,
+        tms_fees_usd,
+        fintech_margin_usd,
+        payin_provider_fixed_revenue_usd,
+        currency,
+        payment_currency,
+        payment_amount_usd
+    from {{ ref('fintech__margin_payin') }}
+    qualify
+        row_number() over (partition by invoice_id order by paid_at desc) = 1
+),
+
 payin as (
     select
         date_trunc('month', paid_at) as month,
@@ -123,7 +144,7 @@ payin as (
         count(distinct invoice_id) as count_transactions,
         false as is_not_paid_revenue
 
-    from {{ ref('fintech__margin_payin') }}
+    from base_payin
     group by 1, 2
 ),
 
@@ -149,10 +170,10 @@ not_paid_invoices as (
     select
         date_trunc(month, tr.revenue_date) as month,
         null as provider,
-        null as total_volumes_usd,
-        round(sum(tr.revenue_usd), 0) as revenue_usd,
+        round(sum(fi.amount_usd), 2) as total_volumes_usd,
+        round(sum(tr.revenue_usd), 2) as revenue_usd,
         null as cost_usd,
-        null as margin_usd,
+        round(sum(tr.revenue_usd), 2) as margin_usd,
         null as payment_exchange_fixed_revenue_usd,
         null as fx_final_usd_amount,
         count(distinct fi.invoice_id) as count_transactions,
@@ -163,12 +184,12 @@ not_paid_invoices as (
             on
                 fi.invoice_id = tr.invoice_id
                 and tr.revenue_category = 'Fintech invoice'
+                and tr.revenue_stream != 'late_payment_fee'
     where
         fi.status not in ('paid')
         and fi.is_parent_invoice = true
     group by all
 ),
-
 
 payin_late_payment_fee as (
     /*
@@ -176,7 +197,7 @@ payin_late_payment_fee as (
     if we add these fields here again, we'll be double counting it.
      */
     select
-        date_trunc('month', fi.issued_at) as month, -- the revenue date is the child invoice issued_at
+        date_trunc('month', tr.revenue_date) as month,
         fm.provider as provider,
         0 as total_volumes_usd,
         round(sum(coalesce(tr.revenue_usd, 0)), 2) as revenue_usd,

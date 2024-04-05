@@ -453,6 +453,12 @@ view: fact_ba_change_report {
     description: "Flag indicates if provider is administered by Deel in BanAdmin."
   }
 
+  dimension: employee_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.employee_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by employee."
+  }
+
 #}
 
 ##################

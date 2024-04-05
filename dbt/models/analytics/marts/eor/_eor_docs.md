@@ -2021,6 +2021,10 @@ Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefi
 Boolean indicating if job title/description was edited by an internal Deel employee to validate quote.
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_job_scope_and_title_from_template %}
+Flag indicating if job scope was filled via a pre-existing template
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
@@ -2520,4 +2524,59 @@ The count of Qualified Electronic Signatures in the initial SOW of the contract
 
 {% docs eor_onboarding_obstacle_flags__first_redline_requested_at %}
 ""
+{% enddocs %}
+
+# dim_ba_benefit_providers_per_country
+
+{% docs dim_ba_benefit_providers_per_country__legal_entity_id %}
+ID of Deel Legal Entity corresponding to the country 
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__country_code %}
+2-Letter Country Code
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__country_name %}
+Country Name
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_health %}
+List of Global providers providing health insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_life %}
+List of Global providers providing life insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_meal_vouchers %}
+List of Global providers providing meal voucher benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_pension %}
+List of Global providers providing pension benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__legal_entity_name %}
+Name of Deel Legal Entity corresponding to the country 
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_health %}
+List of local providers providing health insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_life %}
+List of local providers providing life insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_meal_vouchers %}
+List of local providers providing meal voucher benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_pension %}
+List of local providers providing pension benefits in the country
+{% enddocs %}
+
+# dim_employee_contract_additional_info
+{% docs dim_employee_contract_additional_info__years_in_same_position %}
+Provided manually by the employee: number of years worked in a similar job (ie. years of experience)
 {% enddocs %}

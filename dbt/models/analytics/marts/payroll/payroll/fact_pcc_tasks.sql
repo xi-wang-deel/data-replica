@@ -34,7 +34,8 @@ with all_tasks as (
         replace(lower(pro.email), '+prm', '') as completed_by_email,
         ide.job_title as completed_by_title,
         ide.department,
-        coalesce(ide.is_prm = true, false) as is_prm,
+        coalesce(prm.deel_work_email is not null, false) as is_prm,
+        coalesce(prm.is_employee_active_now = true, false) as is_prm_active_now,
         row_number() over (partition by c.cycle_id, t.template_id order by t.completed_at desc nulls last, t.created_at desc nulls last) as rank_task
     from {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }} as c
         left join {{ ref('stg_deel_payroll_control_center__payroll_tracking_phases') }} as p
@@ -49,6 +50,10 @@ with all_tasks as (
             on t.completed_by = pro.user_id
         left join {{ ref('int_deel_employees') }} as ide
             on pro.profile_id = ide.deel_profile_id
+        left join {{ ref('dim_prm_cfm_countries') }} as prm
+            on
+                replace(lower(pro.email), '+prm', '') = prm.deel_work_email
+                and prm.manager_type ilike 'prm%'
     where t.cycle_version = c.cyclecurrentversion
 ),
 
@@ -77,6 +82,7 @@ final as (
         completed_by,
         department,
         is_prm,
+        is_prm_active_now,
         completed_by_name,
         completed_by_email,
         completed_by_title

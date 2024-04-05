@@ -598,6 +598,14 @@ view: +dim_eor_contracts {
     intervals: [day, hour]
   }
 
+  dimension: is_quote_resubmitted {
+    type: yesno
+    group_label: "EOR"
+    description: "Boolean field to determine if quote was resubmitted."
+    sql:  case when ${resubmitted_at_date} is not null
+      then true else false end ;;
+  }
+
 #}
 
 #################

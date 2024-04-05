@@ -293,6 +293,16 @@ view: fact_ba_benefits {
     type:  string
     sql: case when ${client_selected_provider_name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
   }
+  dimension: client_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.client_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by client."
+  }
+  dimension: employee_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.employee_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by employee."
+  }
   measure: benefit_count {
     type: count
     drill_fields: [client_selected_plan_name, client_selected_provider_name, employee_selected_plan_name, employee_selected_provider_name]

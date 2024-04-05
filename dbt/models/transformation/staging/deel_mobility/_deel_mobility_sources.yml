@@ -48,3 +48,48 @@ sources:
         identifier: visa_requirements
       - name: applications
         identifier: applications
+      - name: cases
+        identifier: cases
+      - name: case_types
+        identifier: case_types
+      - name: case_process_configs
+        identifier: case_process_configs
+      - name: process_types
+        identifier: process_types
+      - name: processes
+        identifier: processes
+      - name: process_statuses
+        identifier: process_statuses
+      - name: process_status_updates
+        identifier: process_status_updates
+      - name: process_quote_items
+        identifier: process_quote_items
+      - name: process_quotes
+        identifier: process_quotes
+      - name: quote_status_updates
+        identifier: quote_status_updates
+      - name: immigration_wallets
+        identifier: immigration_wallets
+      - name: immigration_wallet_versions
+        identifier: immigration_wallet_versions
+      - name: documents
+        identifier: documents
+      - name: document_types
+        identifier: document_types
+      - name: document_files
+        identifier: document_files
+      - name: process_document_submissions
+        identifier: process_document_submissions
+      - name: process_form_submissions
+        identifier: process_form_submissions
+      - name: rejection_reasons
+        identifier: rejection_reasons
+      - name: immigration_document_requirements
+        identifier: immigration_document_requirements
+      - name: form_requirements
+        identifier: form_requirements
+      - name: country_requirement_processes
+        identifier: country_requirement_processes
+      - name: country_requirements
+        identifier: country_requirements
+

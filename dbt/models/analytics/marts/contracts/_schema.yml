@@ -184,6 +184,10 @@ models:
         description: |
           {{ doc("deel_public__hris_termination_checks_is_end_date_confirmed_with_client") }}
 
+      - name: client_confirmed_at
+        description: |
+          {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
   - name: variable_compensation_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
@@ -1023,8 +1027,7 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
         description: |
@@ -1662,8 +1665,7 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
         description: |
